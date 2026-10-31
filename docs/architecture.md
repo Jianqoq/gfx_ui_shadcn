@@ -11,3 +11,20 @@ opacity and focus together. Visibility hides absent parts from layout and semant
 Native style defaults must match upstream/config.ts, not the first item in a style list.
 App migration and retirement of its old library must preserve domain-specific chart behavior and
 saved application data; existing App dependencies remain until their native replacement is ready.
+
+Checkbox and Switch bind explicit checked, disabled, read-only and invalid cells. Checkbox mixed
+state is a separate cell, matching Base UI rather than overwriting its underlying checked value.
+Changes run one cancelable transaction for pointer, keyboard and native semantic activation.
+Read-only/disabled state is checked before callbacks and before commit; callback errors never
+commit the proposed value. Keyboard focus modality survives a disable/enable pair until real blur.
+
+Native opacity requires a generated opacity scope; setting a Rect property alone does not fade
+its children. Checkable controls use an opacity surface for body and glyph/thumb, with the outer
+validation/focus ring outside that scope's bounded clip. Ring alpha includes disabled opacity.
+Native acceptance checks both body pixels and pixels outside the disabled invalid control.
+
+Progress computes one clamped reading shared by all its parts. None/non-finite values are
+indeterminate and clear previous numeric semantics. Valid equal endpoints produce 0% and complete;
+reversed or non-finite domains are rejected before retiring bindings. Extreme finite domains use
+scaled differences to avoid arithmetic overflow. Default percent formatting rounds halves up and
+uses tabular figures. The same state renders a 4px Nova track and 6px Vega track without remounting.

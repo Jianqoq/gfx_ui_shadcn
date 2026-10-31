@@ -238,7 +238,13 @@ fn vertical_separator_stretches_without_changing_centered_siblings() {
         row.separator
             .configure(&Theme::default(), Orientation::Vertical);
         row.sibling.width(px(20.0)).height(px(20.0));
-        semantic_snapshot(&mut *row, ctx, (200.0, 80.0)).unwrap();
+        let snapshot = semantic_snapshot(&mut *row, ctx, (200.0, 80.0)).unwrap();
+        let node = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Separator)
+            .unwrap();
+        assert!(!node.focusable && !node.invokable);
         assert_eq!(row.separator.root.get_size().1, 80.0);
         assert_eq!(row.separator.root.get_size().0, 1.0);
         assert_eq!(row.sibling.get_size().1, 20.0);

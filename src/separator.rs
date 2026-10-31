@@ -6,7 +6,7 @@ use gfx_ui::{
     layout::StyleExt,
     macros::component,
     prelude::*,
-    semantics::SemanticOrientation,
+    semantics::{SemanticOrientation, SemanticRole},
 };
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Orientation {
@@ -28,10 +28,13 @@ impl Separator {
     pub fn configure(&mut self, theme: &Theme, orientation: Orientation) {
         self.bindings.clear();
         let t = theme.tokens.clone();
-        self.root.flex_shrink(0.0).color(
-            self.bindings
-                .value([t.dependency()], move || Brush::Solid(t.get_val().border)),
-        );
+        self.root
+            .semantic_role(SemanticRole::Separator)
+            .flex_shrink(0.0)
+            .color(
+                self.bindings
+                    .value([t.dependency()], move || Brush::Solid(t.get_val().border)),
+            );
         match orientation {
             Orientation::Horizontal => {
                 self.root

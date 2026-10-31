@@ -9,15 +9,27 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Ten release tests and the native pointer/keyboard scenario pass.
+Vega has separate size recipes. Twenty release tests and both native pointer/keyboard scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: animated transitions, complete Button link/expanded/invalid/pressed styling,
 Badge render/interactive composition, all standalone Card part composition and image/edge-to-edge
-cases, label associations, and native separator semantics still need parity review. The source
+cases, label associations and native/browser pixel parity still need review. Static separator roles now
+reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
+
+## Native checkable controls and progress
+
+Checkbox, Switch and every exported Progress part now have native implementations, release
+semantic/edge tests and a real light/dark window acceptance scene. These entries remain
+`in_progress`: transitions, expanded pointer hit targets, form/label composition, native read-only
+metadata, Vega shadow details and matching browser reference captures still require parity work.
+The native scenario checks pointer/Space/Enter activation, disabled Tab skipping, read-only state,
+mixed semantics, progress independence, group opacity and the uncropped outer validation ring.
+
+![Native control states](screenshots/native-controls.png)
 
 ## Next work and final gate
 
@@ -45,7 +57,7 @@ inventory is fixed; these gaps are work remaining, not exceptions to the complet
 | card | in_progress | cards_reject_invalid_spacing_and_retain_all_public_parts | docs/screenshots/native-foundation.png |
 | carousel | pending |  |  |
 | chart | pending |  |  |
-| checkbox | pending |  |  |
+| checkbox | in_progress | checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live, checkable_controls_reject_missing_accessible_names, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png |
 | code-block | pending |  |  |
 | collapsible | pending |  |  |
 | combobox | pending |  |  |
@@ -72,7 +84,7 @@ inventory is fixed; these gaps are work remaining, not exceptions to the complet
 | navigation-menu | pending |  |  |
 | pagination | pending |  |  |
 | popover | pending |  |  |
-| progress | pending |  |  |
+| progress | in_progress | progress_normalizes_domains_clamps_values_and_treats_nonfinite_as_indeterminate, native_progress_publishes_clamped_value_and_clears_numeric_value_when_indeterminate, progress_handles_extreme_finite_domains_and_half_up_percent_formatting, progress_rebinding_retires_old_values_and_style_updates_track_size_in_place | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png |
 | questionnaire | pending |  |  |
 | radio-group | pending |  |  |
 | resizable | pending |  |  |
@@ -85,7 +97,7 @@ inventory is fixed; these gaps are work remaining, not exceptions to the complet
 | slider | pending |  |  |
 | sonner | pending |  |  |
 | spinner | pending |  |  |
-| switch | pending |  |  |
+| switch | in_progress | switch_has_real_role_and_both_official_sizes_without_remounting, rebinding_checkable_retires_old_disabled_and_validation_sources, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png |
 | table | pending |  |  |
 | tabs | pending |  |  |
 | textarea | pending |  |  |

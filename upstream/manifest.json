@@ -264,10 +264,17 @@
       "exports": [
         "Checkbox"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/checkbox.rs",
+      "semantic_tests": [
+        "checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live",
+        "checkable_controls_reject_missing_accessible_names",
+        "transactions_veto_errors_readonly_and_disabled_never_commit"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-controls.png",
+        "docs/screenshots/native-controls-interaction.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "code-block",
@@ -751,10 +758,18 @@
         "ProgressLabel",
         "ProgressValue"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/progress.rs",
+      "semantic_tests": [
+        "progress_normalizes_domains_clamps_values_and_treats_nonfinite_as_indeterminate",
+        "native_progress_publishes_clamped_value_and_clears_numeric_value_when_indeterminate",
+        "progress_handles_extreme_finite_domains_and_half_up_percent_formatting",
+        "progress_rebinding_retires_old_values_and_style_updates_track_size_in_place"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-controls.png",
+        "docs/screenshots/native-controls-interaction.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "questionnaire",
@@ -965,10 +980,17 @@
       "exports": [
         "Switch"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/switch.rs",
+      "semantic_tests": [
+        "switch_has_real_role_and_both_official_sizes_without_remounting",
+        "rebinding_checkable_retires_old_disabled_and_validation_sources",
+        "transactions_veto_errors_readonly_and_disabled_never_commit"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-controls.png",
+        "docs/screenshots/native-controls-interaction.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "table",

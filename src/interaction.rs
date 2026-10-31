@@ -6,9 +6,10 @@ use gfx_ui::{
     var::StateCell,
 };
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct Control {
     pub state: StateCell<Interaction>,
+    focus_visible: StateCell<bool>,
 }
 fn change(state: &StateCell<Interaction>, edit: impl FnOnce(&mut Interaction)) {
     let mut value = state.get_val();
@@ -16,6 +17,21 @@ fn change(state: &StateCell<Interaction>, edit: impl FnOnce(&mut Interaction)) {
     state.set_if_changed(value);
 }
 impl Control {
+    fn focus_changed(&self, focus_visible: bool) {
+        self.focus_visible.set_if_changed(focus_visible);
+        change(&self.state, |s| s.focused = focus_visible && !s.disabled);
+    }
+    fn disabled_changed(&self, disabled: bool) {
+        change(&self.state, |s| {
+            s.disabled = disabled;
+            // Disabling can be reversed before native focus is revalidated; retain its modality.
+            s.focused = self.focus_visible.get_val() && !disabled;
+            if disabled {
+                s.hovered = false;
+                s.pressed = false;
+            }
+        });
+    }
     pub fn install<W: Widget>(
         &self,
         widget: &mut W,
@@ -24,17 +40,10 @@ impl Control {
         disabled: &StateCell<bool>,
     ) {
         let handle = widget.interaction_handle();
-        let state = self.state.clone();
+        let control = self.clone();
         scope.watch(disabled, move |disabled| {
             handle.set_enabled(!disabled);
-            change(&state, |s| {
-                s.disabled = disabled;
-                if disabled {
-                    s.hovered = false;
-                    s.pressed = false;
-                    s.focused = false;
-                }
-            });
+            control.disabled_changed(disabled);
         });
         let state = self.state.clone();
         widget.on_hovered(ctx, move |_| {
@@ -59,18 +68,35 @@ impl Control {
             change(&state, |s| s.pressed = false);
             Ok(())
         });
-        let state = self.state.clone();
+        let control = self.clone();
         widget.on_focused(ctx, move |e| {
-            change(&state, |s| s.focused = e.event.focus_visible);
+            control.focus_changed(e.event.focus_visible);
             Ok(())
         });
-        let state = self.state.clone();
+        let control = self.clone();
         widget.on_blurred(ctx, move |_| {
-            change(&state, |s| {
-                s.focused = false;
-                s.pressed = false;
-            });
+            control.focus_changed(false);
+            change(&control.state, |s| s.pressed = false);
             Ok(())
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn temporarily_disabling_preserves_keyboard_focus_until_real_blur() {
+        let control = Control::default();
+        control.focus_changed(true);
+        assert!(control.state.get_val().focused);
+        control.disabled_changed(true);
+        assert!(!control.state.get_val().focused);
+        control.disabled_changed(false);
+        assert!(control.state.get_val().focused);
+        control.focus_changed(false);
+        control.disabled_changed(true);
+        control.disabled_changed(false);
+        assert!(!control.state.get_val().focused);
     }
 }

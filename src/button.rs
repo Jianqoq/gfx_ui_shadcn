@@ -48,7 +48,9 @@ impl ButtonEvents {
 
 #[component(hierarchy:root {leading label trailing ring},initialize:initialize)]
 pub struct Button {
+    // Opacity is a subtree operation, so icons, thumb and text fade with the control.
     #[child]
+    #[opacity]
     pub root: Rect,
     #[child]
     pub leading: Svg,
