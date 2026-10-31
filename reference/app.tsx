@@ -7,7 +7,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Checkbox } from "../upstream/base/checkbox";
 import { Switch } from "../upstream/base/switch";
 import { Progress, ProgressLabel, ProgressValue } from "../upstream/base/progress";
-import { Plus } from "lucide-react";
+import { Plus, Command } from "lucide-react";
+import { Kbd, KbdGroup } from "../upstream/base/kbd";
+import { AspectRatio } from "../upstream/base/aspect-ratio";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -67,5 +69,16 @@ function Buttons() {
     </Button>)}
   </section>)}</div>;
 }
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> :
+function LayoutParts() {
+  return <div style={{display:"flex",width:920,height:640}}>{["light","dark"].map(mode=><section key={mode} className={`style-${style} ${mode === "dark" ? "dark" : ""}`}
+    style={{...theme(mode),width:"50%",padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:16}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Keyboard hints</h2>
+    <KbdGroup>{["Ctrl","Shift","K"].map(label=><Kbd key={label}>{label}</Kbd>)}</KbdGroup>
+    <Kbd><Command/>K</Kbd>
+    <div data-slot="tooltip-content" style={{width:200,height:36,padding:8,borderRadius:8,display:"flex",alignItems:"center",background:"var(--foreground)"}}><Kbd>Esc</Kbd></div>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Aspect ratio</h2>
+    {[[16/9,320,"16 : 9"],[1,120,"1 : 1"]].map(([ratio,width,label])=><div key={label} style={{width}}><AspectRatio ratio={ratio}><div style={{width:"100%",height:"100%",display:"flex",alignItems:"center",justifyContent:"center",background:"var(--muted)",color:"var(--muted-foreground)"}}>{label}</div></AspectRatio></div>)}
+  </section>)}</div>;
+}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

@@ -66,10 +66,15 @@
       "exports": [
         "AspectRatio"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/aspect_ratio.rs",
+      "semantic_tests": [
+        "tests/layout_parts.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-layout-parts.png",
+        "docs/screenshots/browser-layout-parts.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "attachment",
@@ -598,10 +603,15 @@
         "Kbd",
         "KbdGroup"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/kbd.rs",
+      "semantic_tests": [
+        "tests/layout_parts.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-layout-parts.png",
+        "docs/screenshots/browser-layout-parts.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "label",

@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Thirty release tests and three native pointer/keyboard scenarios pass.
+Vega has separate size recipes. Thirty-six release tests and four native acceptance scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -63,6 +63,19 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 
 ![Official browser button states](screenshots/browser-buttons.png)
 
+## Ratio containers and keyboard hints
+
+AspectRatio and both Kbd exports now have native parts, six semantic/layout/edge regressions and
+matching light/dark native/browser scenes. AspectRatio preserves arbitrary content and overflow,
+rejects invalid replacement ratios and derives either dimension without forcing full width. Kbd
+covers compact labels/icons, grouping and tooltip-context colors without overriding row alignment.
+Both entries remain `in_progress`: intrinsic/min-content extremes, full arbitrary-content text
+inheritance and Kbd pointer-events:none across custom interactive descendants still need review.
+
+![Native layout parts](screenshots/native-layout-parts.png)
+
+![Official browser layout parts](screenshots/browser-layout-parts.png)
+
 ## Next work and final gate
 
 1. Finish the foundation contracts and create matching upstream/native reference scenes.
@@ -77,7 +90,7 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 | accordion | pending |  |  |
 | alert-dialog | pending |  |  |
 | alert | pending |  |  |
-| aspect-ratio | pending |  |  |
+| aspect-ratio | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
 | attachment | pending |  |  |
 | avatar | pending |  |  |
 | badge | in_progress |  | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
@@ -106,7 +119,7 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 | input-otp | pending |  |  |
 | input | pending |  |  |
 | item | pending |  |  |
-| kbd | pending |  |  |
+| kbd | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
 | label | in_progress |  |  |
 | marker | pending |  |  |
 | menubar | pending |  |  |

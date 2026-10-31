@@ -84,6 +84,12 @@ try {
   await page.screenshot({path:path.join(artifacts,"browser-buttons-focus.png"),animations:"disabled"});
   await page.getByTestId("light-button-Link").hover();
   await page.screenshot({path:path.join(artifacts,"browser-buttons-link.png"),animations:"disabled"});
+  await page.setViewportSize({width:920,height:640});
+  await page.goto("http://127.0.0.1:4185/?scene=layout",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-layout-parts.png"),animations:"disabled"});
+  const ratios=await page.locator('[data-slot="aspect-ratio"]').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect();return [b.width,b.height]}));
+  assert.deepEqual(ratios,[[320,180],[120,120],[320,180],[120,120]]);
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

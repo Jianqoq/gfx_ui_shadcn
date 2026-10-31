@@ -59,3 +59,12 @@ motion. Replacement/unmount cancels the retired timeline. Native and official br
 assert held-pointer continuation outside the button, Space-only pressed visuals, immediate Enter
 activation and suppression of the one-pixel press translation for popup triggers. Pointer and Space
 press facts are independent; blur or disabling clears both. No content remount is used for hover.
+
+AspectRatio has a real dynamic layout root and does not clip, replace or remount caller content.
+Its ratio must be finite and positive; validation precedes mutation. Width stays auto so that either
+width or height can determine the other dimension. Forcing 100% width broke height-driven layouts;
+a regression now checks both directions. Kbd uses Taffy's fit-content width, not align-self:start:
+the latter incorrectly top-aligned hints inside a vertically centered row. Both fixes address their
+layout root causes. KbdGroup retains arbitrary hint children and supplies only group alignment/gap.
+Kbd parses icon replacements before retiring old bindings; its tooltip colors use the official
+context selectors and remain reactive to theme changes. Arbitrary custom content remains caller-owned.

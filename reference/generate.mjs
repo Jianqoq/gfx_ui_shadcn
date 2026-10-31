@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import postcss from "postcss";
 const root = path.resolve(import.meta.dirname, "..");
-const names = ["button", "card", "badge", "checkbox", "switch", "progress", "separator", "label"];
+const names = ["button", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd"];
 const globals = postcss.parse(await fs.readFile(path.join(root, "upstream/reference-globals.css"), "utf8"));
 const base = globals.nodes.filter(n => n.type === "atrule" && n.name === "layer" && n.params === "base").map(n => n.toString()).join("\n");
 const theme = globals.nodes.filter(n => n.type === "atrule" && n.name === "theme").map(n => n.toString()).join("\n");
