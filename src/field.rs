@@ -8,7 +8,7 @@ use crate::{checkable::CheckableState, text_field::TextFieldState};
 pub use container::{Field, FieldContent, FieldGroup, FieldSet};
 pub use error::{FieldError, FieldErrorState};
 use gfx_ui::{Color, var::StateCell};
-pub use label::{FieldLabel, FieldLabelLink, FieldLabelProps, LabelPlacement};
+pub use label::{FieldLabel, FieldLabelProps, LabelPlacement};
 pub use separator::FieldSeparator;
 pub use text::{DescriptionPosition, FieldDescription, FieldLegend, FieldTitle, LegendVariant};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

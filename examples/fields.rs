@@ -5,9 +5,9 @@ use gfx_ui_shadcn::{
     checkbox::{Checkbox, CheckboxProps},
     field::{
         ControlKind, DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription,
-        FieldError, FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelLink,
-        FieldLabelProps, FieldProps, FieldSeparator, FieldSet, FieldSetContext, FieldState,
-        FieldTitle, GroupKind, LabelPlacement, LegendVariant, Orientation,
+        FieldError, FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps,
+        FieldProps, FieldSeparator, FieldSet, FieldSetContext, FieldState, FieldTitle, GroupKind,
+        LabelPlacement, LegendVariant, Orientation,
     },
     gfx_ui::{
         self,
@@ -21,6 +21,7 @@ use gfx_ui_shadcn::{
         var::StateCell,
     },
     input::{Input, InputEvents, InputProps},
+    label::LabelLink,
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -82,7 +83,7 @@ impl Email {
         self.label.automation_id(format!("{prefix}-email-label"));
         self.label
             .link()
-            .connect(ctx, &mut *self.input, ControlKind::Text)?;
+            .connect_text_input(ctx, &mut *self.input)?;
         self.description.configure(
             theme,
             "Used for important account updates.",
@@ -172,10 +173,7 @@ impl Notification {
         self.copy
             .label
             .automation_id(format!("{prefix}-notification-label"));
-        self.copy
-            .label
-            .link()
-            .connect(ctx, &mut *self.checkbox, ControlKind::Checkbox)?;
+        self.copy.label.link().connect(ctx, &mut *self.checkbox)?;
         self.copy.description.configure(
             theme,
             "Receive occasional product news.",
@@ -243,7 +241,7 @@ impl Timezone {
         self.label.automation_id(format!("{prefix}-timezone-label"));
         self.label
             .link()
-            .connect(ctx, &mut *self.input, ControlKind::Text)?;
+            .connect_text_input(ctx, &mut *self.input)?;
         Ok(())
     }
 }
@@ -272,7 +270,7 @@ impl Security {
         theme: &Theme,
         parent: &FieldSetContext,
         checked: StateCell<bool>,
-        link: FieldLabelLink,
+        link: LabelLink,
         prefix: &str,
     ) -> anyhow::Result<()> {
         self.root.configure(
@@ -309,7 +307,7 @@ impl Security {
         self.checkbox.automation_id(format!("{prefix}-security"));
         self.root
             .style_control(&mut *self.checkbox, ControlKind::Checkbox);
-        link.connect(ctx, &mut *self.checkbox, ControlKind::Checkbox)?;
+        link.connect(ctx, &mut *self.checkbox)?;
         self.copy.root.configure(theme);
         self.copy.title.configure(theme, "Security alerts", &scope);
         self.copy.description.configure(

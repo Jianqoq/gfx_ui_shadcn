@@ -1,5 +1,6 @@
 //! Native associated labels reuse the target's focus and activation transactions.
-use super::{ControlKind, FieldContext};
+use super::FieldContext;
+use crate::label::LabelLink;
 use crate::{
     bindings::Bindings,
     style::Style,
@@ -10,7 +11,6 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     ids::ElementId,
-    input::MouseButton,
     layout::StyleExt,
     lib::taffy::Dimension,
     macros::component,
@@ -36,71 +36,6 @@ pub struct FieldLabelProps<'a> {
     pub checked: Option<&'a StateCell<bool>>,
     pub has_custom_content: bool,
 }
-/// Connect a static or dynamically built native control to its parent label after commit.
-#[derive(Clone, Default)]
-pub struct FieldLabelLink {
-    label: StateCell<Option<ElementId>>,
-    target: StateCell<Option<ElementId>>,
-    explicit_target: StateCell<bool>,
-    focus_visible: StateCell<bool>,
-    active: StateCell<bool>,
-}
-impl FieldLabelLink {
-    /// Current native focus-visible fact, shared with controls inside this label.
-    pub fn focus_visible(&self) -> &StateCell<bool> {
-        &self.focus_visible
-    }
-
-    pub fn connect<W: Widget>(
-        &self,
-        ctx: &mut BuildContext,
-        control: &mut W,
-        kind: ControlKind,
-    ) -> gfx_ui::errors::Result<()> {
-        let id = control.id();
-        let link = self.clone();
-        // Actual unmount, rather than deferred Blur, owns connection retirement. Handler teardown
-        // may already have removed Blur callbacks; an old control cannot clear its replacement.
-        ctx.on_unmount(id, move |_| {
-            if link.target.get_val() == Some(id) {
-                link.target.set(None);
-                link.focus_visible.set(false);
-            }
-            Ok(())
-        })?;
-        let link = self.clone();
-        if let Some(label) = self.label.get_val() {
-            control.semantic_labelled_by([label]);
-        }
-        control.on_mounted(ctx, move |_| {
-            if link.active.get_val()
-                && (!link.explicit_target.get_val() || link.target.get_val() == Some(id))
-            {
-                if link.target.get_val() != Some(id) {
-                    link.focus_visible.set_if_changed(false);
-                }
-                link.target.set_if_changed(Some(id));
-            }
-            Ok(())
-        });
-        let link = self.clone();
-        control.on_focused(ctx, move |e| {
-            if link.active.get_val() && link.target.get_val() == Some(id) {
-                link.focus_visible
-                    .set_if_changed(e.event.focus_visible || kind == ControlKind::Text);
-            }
-            Ok(())
-        });
-        let link = self.clone();
-        control.on_blurred(ctx, move |_| {
-            if link.active.get_val() && link.target.get_val() == Some(id) {
-                link.focus_visible.set_if_changed(false);
-            }
-            Ok(())
-        });
-        Ok(())
-    }
-}
 #[component(hierarchy:root {surface {text content} ring},initialize:initialize)]
 pub struct FieldLabel {
     #[child]
@@ -117,27 +52,18 @@ pub struct FieldLabel {
     ring: Rect,
     #[default(Bindings::default())]
     bindings: Bindings,
-    #[default(FieldLabelLink::default())]
-    link: FieldLabelLink,
+    #[default(LabelLink::default())]
+    link: LabelLink,
 }
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.link.label.set(Some(self.id()));
+        self.link.attach(ctx, self.id())?;
         // A painted focus ring is decoration, never a hit layer above the wrapped native control.
         self.ring.set_enabled(false);
-        let link = self.link.clone();
-        ctx.on_unmount(self.id(), move |_| {
-            link.active.set(false);
-            Ok(())
-        })?;
         self.bindings.attach(ctx, self.id())
     }
-    pub fn link(&self) -> FieldLabelLink {
+    pub fn link(&self) -> LabelLink {
         self.link.clone()
-    }
-    /// Associate the visible label with a native control; explicit multi-label lists may use the renderer API.
-    pub fn associate<W: Widget>(&self, control: &mut W) {
-        control.semantic_labelled_by([self.id()]);
     }
     pub fn configure(
         &mut self,
@@ -149,20 +75,10 @@ impl FieldLabel {
         if props.target == Some(self.id()) {
             return Err(anyhow::anyhow!("A label cannot target itself").into());
         }
-        self.drop_events(ctx)?;
+        // Rebinding owns this label's events, not the caller's retained custom controls.
+        self.root.drop_events(ctx)?;
         self.bindings.clear();
-        self.link.active.set(true);
-        self.link.explicit_target.set(props.target.is_some());
-        if let Some(id) = props.target {
-            if self.link.target.get_val() != Some(id) {
-                self.link.focus_visible.set(false);
-            }
-            self.link.target.set(Some(id));
-        } else if !props.has_custom_content {
-            // Removing htmlFor from a plain label must not leave its old activation target.
-            self.link.target.set(None);
-            self.link.focus_visible.set(false);
-        }
+        self.link.rebind(props.target, props.has_custom_content);
         let wrapped = props.placement == LabelPlacement::WrappedField;
         let direct = props.placement == LabelPlacement::Direct;
         let horizontal = field.horizontal.clone();
@@ -249,18 +165,7 @@ impl FieldLabel {
                 hover.set_if_changed(false);
             }
         });
-        self.root.preserve_focus_on_pointer();
-        let target = self.link.target.clone();
-        let active = self.link.active.clone();
-        self.root.on_clicked(ctx, MouseButton::Left, move |e| {
-            if active.get_val()
-                && let Some(target) = target.get_val()
-            {
-                e.request_focus_with_visibility(target, false);
-                e.request_activation(target);
-            }
-            Ok(())
-        });
+        self.link.install(ctx, self.root.as_mut());
         let t = theme.tokens.clone();
         let s = theme.style.clone();
         let radius = self
@@ -276,7 +181,7 @@ impl FieldLabel {
         self.surface.border_radius(&radius);
         let checked = props.checked.cloned().unwrap_or_default();
         let t = theme.tokens.clone();
-        let focus = self.link.focus_visible.clone();
+        let focus = self.link.focus_visible().clone();
         let hover = hovered.clone();
         let off = disabled.clone();
         let palette = self.bindings.cell(
@@ -354,95 +259,4 @@ impl FieldLabel {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn wrapped_label_decoration_does_not_occlude_its_native_control() {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let mut label = FieldLabel::build(ctx).unwrap();
-            label
-                .configure(
-                    ctx,
-                    &Theme::default(),
-                    &FieldContext::default(),
-                    FieldLabelProps {
-                        accessible_name: Some("Wrapped"),
-                        placement: LabelPlacement::WrappedField,
-                        has_custom_content: true,
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            label.width(px(160.0)).height(px(60.0));
-            let target = StateCell::new(None);
-            let output = target.clone();
-            label
-                .content
-                .handle()
-                .push_with::<Rect, _>(move |control, ctx| {
-                    control
-                        .width(px(16.0))
-                        .height(px(16.0))
-                        .automation_id("nested-control");
-                    control.on_activated(ctx, |_| Ok(()));
-                    output.set(Some(control.id()));
-                    Ok(())
-                })
-                .unwrap();
-            let snapshot =
-                gfx_ui::testing::semantic_snapshot(label.as_mut(), ctx, (160.0, 60.0)).unwrap();
-            let id = target.get_val().unwrap();
-            let node = snapshot
-                .unique_node_by_automation_id("nested-control")
-                .unwrap();
-            let mut hit = gfx_ui::hit_test::result::BoxHitTestResult::default();
-            assert!(
-                Widget::hit_test(
-                    label.as_ref(),
-                    &mut hit,
-                    (node.bounds.x + 8.0, node.bounds.y + 8.0),
-                    None
-                )
-                .unwrap()
-            );
-            assert!(
-                hit.entries().iter().any(|entry| entry.target == id),
-                "label decoration intercepted the control hit path"
-            );
-        });
-    }
-    #[test]
-    fn removing_an_explicit_target_disconnects_a_plain_label() {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let mut target = Rect::build(ctx).unwrap();
-            target.width(px(40.0)).height(px(20.0));
-            let mut label = FieldLabel::build(ctx).unwrap();
-            let theme = Theme::default();
-            let field = FieldContext::default();
-            label
-                .configure(
-                    ctx,
-                    &theme,
-                    &field,
-                    FieldLabelProps {
-                        text: "Connected",
-                        target: Some(target.id()),
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            label
-                .configure(
-                    ctx,
-                    &theme,
-                    &field,
-                    FieldLabelProps {
-                        text: "Plain",
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            assert_eq!(label.link.target.get_val(), None);
-        });
-    }
-}
+mod tests;

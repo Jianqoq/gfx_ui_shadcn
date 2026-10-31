@@ -147,6 +147,38 @@ try {
   await page.goto("http://127.0.0.1:4185/?scene=fields&style=vega",{waitUntil:"networkidle"});
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:path.join(artifacts,"browser-fields-vega.png"),animations:"disabled"});
+  await page.setViewportSize({width:920,height:520});
+  await page.goto("http://127.0.0.1:4185/?scene=labels",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-labels.png"),animations:"disabled"});
+  const labelMetrics=await page.locator('[data-testid^="light-"]').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {id:n.dataset.testid,x:r.x,y:r.y,width:r.width,height:r.height,fontSize:c.fontSize,lineHeight:c.lineHeight,fontWeight:c.fontWeight,opacity:c.opacity,cursor:c.cursor,pointerEvents:c.pointerEvents};}));
+  await fs.writeFile(path.join(artifacts,"browser-labels-metrics.json"),JSON.stringify(labelMetrics,null,2)+"\n");
+  await page.getByTestId("light-email-label").click(); assert.equal(await page.getByTestId("light-input").evaluate(n=>n===document.activeElement),true);
+  await page.getByTestId("light-checkbox-label").click(); assert.equal(await page.getByTestId("light-checkbox").getAttribute("aria-checked"),"true");
+  await page.getByTestId("light-wrapped-label").click(); assert.equal(await page.getByTestId("light-primary").getAttribute("aria-checked"),"true");
+  assert.equal(await page.getByTestId("light-secondary").getAttribute("aria-checked"),"false");
+  await page.getByTestId("light-secondary").click(); assert.equal(await page.getByTestId("light-secondary").getAttribute("aria-checked"),"true");
+  assert.equal(await page.getByTestId("light-primary").getAttribute("aria-checked"),"true");
+  await page.keyboard.press("Tab");await page.keyboard.press("Shift+Tab");
+  assert.equal(await page.getByTestId("light-secondary").evaluate(n=>n===document.activeElement),true);
+  assert.equal(await page.getByTestId("light-wrapped-label").evaluate(n=>n.matches(":has(:focus-visible)")),true);
+  await page.getByTestId("light-email-label").click();
+  assert.equal(await page.getByTestId("light-wrapped-label").evaluate(n=>n.matches(":has(:focus-visible)")),false);
+  await page.getByTestId("light-caption").click();
+  assert.equal(await page.getByTestId("light-input").evaluate(n=>n===document.activeElement),false);
+  await page.getByTestId("light-email-label").click();
+  // Locator's enabled guard retargets labels to their disabled input. A real pointer can still
+  // click the label text; use a physical mouse event to observe the browser's actual focus rule.
+  const disabledLabelBounds=await page.getByTestId("light-peer-label").boundingBox();
+  await page.mouse.click(disabledLabelBounds.x+disabledLabelBounds.width/2,disabledLabelBounds.y+disabledLabelBounds.height/2);
+  assert.equal(await page.getByTestId("light-peer").evaluate(n=>n===document.activeElement),false);
+  assert.equal(await page.getByTestId("light-input").evaluate(n=>n===document.activeElement),false);
+  await page.getByTestId("light-toggle").click(); await page.getByTestId("light-peer-label").click();
+  assert.equal(await page.getByTestId("light-peer").evaluate(n=>n===document.activeElement),true);
+  await page.screenshot({path:path.join(artifacts,"browser-labels-enabled.png"),animations:"disabled"});
+  await page.goto("http://127.0.0.1:4185/?scene=labels&style=vega",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-labels-vega.png"),animations:"disabled"});
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

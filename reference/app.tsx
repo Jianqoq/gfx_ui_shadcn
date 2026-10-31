@@ -13,6 +13,7 @@ import { AspectRatio } from "../upstream/base/aspect-ratio";
 import { Skeleton } from "../upstream/base/skeleton";
 import { Spinner } from "../upstream/base/spinner";
 import { Input } from "../upstream/base/input";
+import { Label } from "../upstream/base/label";
 import { Textarea } from "../upstream/base/textarea";
 import { Field, FieldLabel, FieldTitle, FieldDescription, FieldContent, FieldSet, FieldLegend, FieldGroup, FieldSeparator, FieldError } from "../upstream/base/field";
 import "./generated/reference.css";
@@ -160,5 +161,32 @@ function FieldsPanel({ mode }) {
   </section>;
 }
 function Fields() {return <div style={{display:"flex",width:"100%",height:860}}><FieldsPanel mode="light"/><FieldsPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
+function LabelsPanel({mode}) {
+  const [disabled,setDisabled]=React.useState(true);
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",height:"100%",padding:24,display:"flex",flexDirection:"column",gap:20,background:"var(--background)",color:"var(--foreground)"}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Native labels</h2>
+    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+      <Label htmlFor={`${mode}-label-input`} data-testid={`${mode}-email-label`}>Email address</Label>
+      <Input id={`${mode}-label-input`} data-testid={`${mode}-input`} aria-label="Email" placeholder="name@example.com"/>
+    </div>
+    <div style={{display:"flex",alignItems:"center",gap:8}}>
+      <Checkbox id={`${mode}-label-checkbox`} data-testid={`${mode}-checkbox`} aria-label="Product updates"/>
+      <Label htmlFor={`${mode}-label-checkbox`} data-testid={`${mode}-checkbox-label`}>Product updates</Label>
+    </div>
+    <Label data-testid={`${mode}-wrapped-label`} aria-label="Weekly reports">
+      <Checkbox data-testid={`${mode}-primary`} aria-label="Weekly reports"/>
+      <Checkbox data-testid={`${mode}-secondary`} aria-label="Secondary option"/>
+      Weekly reports
+    </Label>
+    <div style={{display:"flex",alignItems:"center",gap:8}}>
+      <Input id={`${mode}-label-peer`} data-testid={`${mode}-peer`} className="peer" aria-label="Disabled peer" disabled={disabled} value="Disabled" readOnly style={{width:160,flexShrink:0}}/>
+      <Label htmlFor={`${mode}-label-peer`} data-testid={`${mode}-peer-label`}>Disabled peer</Label>
+    </div>
+    <div className="group" data-disabled={disabled}><Label data-testid={`${mode}-group-label`}>Disabled group</Label></div>
+    <Label data-testid={`${mode}-caption`}>Unassociated label</Label>
+    <Button data-testid={`${mode}-toggle`} style={{alignSelf:"flex-start"}} onClick={()=>setDisabled(!disabled)}>Toggle disabled</Button>
+  </section>;
+}
+function Labels() {return <div style={{display:"flex",width:920,height:520}}><LabelsPanel mode="light"/><LabelsPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

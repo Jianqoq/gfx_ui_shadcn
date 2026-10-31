@@ -9,14 +9,14 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Seventy-three release tests and eight native acceptance scenarios pass, with separate Nova/Vega Field runs.
+Vega has separate size recipes. Seventy-nine release tests and nine native acceptance scenarios pass, with separate Nova/Vega Field and Label runs.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: remaining transition cases and system reduced-motion integration,
 Badge render/interactive composition, all standalone Card part composition and image/edge-to-edge
-cases, label associations and native/browser pixel parity still need review. Static separator roles now
+cases, full form/label composition and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
 
@@ -166,10 +166,44 @@ implemented does not establish full component parity.
 ![Official Vega Fields](screenshots/browser-fields-vega.png)
 
 
+## Native standalone Label and shared association policy
+
+Label is now a retained native container with scalar text and arbitrary custom-content paths,
+matching the official 14px/500/14px text recipe. It shares LabelLink with FieldLabel. Explicit target
+changes update both controls' accessible relationships in place. Without an explicit target, the
+first committed connected descendant is associated; the native/browser scene verifies that a
+second checkbox neither steals the label nor prevents its own independent click.
+
+Five integration regressions cover theme/layout identity, reassignment/removal of associations,
+peer-vs-group availability, source replacement and atomic failure, and rejected-candidate rollback.
+The shared native scenarios verify pointer focus, unassociated/unavailable target blur, keyboard
+focus-visible on a second descendant, disabled-state changes and first-label selection. Parent
+reconfiguration no longer removes events from caller-owned custom controls. These fixes address
+association and event ownership at their source, rather than altering the acceptance fixture.
+
+Label remains `in_progress`: full arbitrary-content style inheritance/overflow, multi-label
+composition, implicit target ordering after arbitrary retained topology reorders, exact pointer-down
+focus timing and stationary-pointer cursor updates still require work or verification. Explicit
+ordered multi-label relationships remain available through the renderer API; they are not a claim
+that the complete HTML label/form association behavior has been ported. Font rasterization remains
+part of the full native/browser parity review.
+
+![Native labels](screenshots/native-labels.png)
+
+![Official labels](screenshots/browser-labels.png)
+
+![Native enabled labels](screenshots/native-labels-enabled.png)
+
+![Official enabled labels](screenshots/browser-labels-enabled.png)
+
+![Native Vega labels](screenshots/native-labels-vega.png)
+
+![Official Vega labels](screenshots/browser-labels-vega.png)
+
 ## Next work and final gate
 
 1. Finish the foundation contracts and create matching upstream/native reference scenes.
-2. Build independent editable text, input, textarea, field, grouped/OTP inputs and native selection.
+2. Complete editable input/textarea/Field contracts; implement grouped/OTP inputs and native selection.
 3. Implement selection controllers, accessible composites, popovers/menus, dialogs and their focus rules.
 4. Complete calendar, chart, table, navigation, drag/resize and messaging components from the full list.
 5. Verify every exported part/variant and real interactions against the pinned official source.
@@ -203,14 +237,14 @@ implemented does not establish full component parity.
 | drawer | pending |  |  |
 | dropdown-menu | pending |  |  |
 | empty | pending |  |  |
-| field | in_progress (all ten exports) | tests/field.rs, tests/field_layout.rs, src/field/label.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-fields.png, disabled/narrow/vega Field captures |
+| field | in_progress (all ten exports) | tests/field.rs, tests/field_layout.rs, src/field/label/tests.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-fields.png, disabled/narrow/vega Field captures |
 | hover-card | pending |  |  |
 | input-group | pending |  |  |
 | input-otp | pending |  |  |
 | input | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
 | item | pending |  |  |
 | kbd | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
-| label | in_progress |  |  |
+| label | in_progress | tests/labels.rs, src/label/link.rs, examples/labels.rs | native/browser-labels.png, enabled/vega Label captures |
 | marker | pending |  |  |
 | menubar | pending |  |  |
 | message-scroller | pending |  |  |

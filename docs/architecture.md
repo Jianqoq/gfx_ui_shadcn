@@ -151,7 +151,7 @@ transparent. A failing-first hit-path test and real nested-control clicks cover 
 Core revalidates target
 availability and modal ownership before delivery. Wrapped labels track focus-visible from their
 committed control; native nested-control clicks toggle only once. Dynamic factories modify only
-candidate resources: FieldLabelLink publishes a target when its control actually mounts. Actual
+candidate resources: LabelLink publishes a target when its control actually mounts. Actual
 unmount clears its focus/target, since deferred Blur handlers can already have been retired; an old
 control cannot clear a replacement's link. Removing a plain label's explicit target disconnects it.
 These are lifecycle root-cause fixes with unit and real-window regression coverage.
@@ -160,3 +160,29 @@ The pinned Base UI Separator emits data-orientation while its shadcn styles sele
 Inside FieldSeparator's absolute inset/top-50% wrapper, the real browser separator therefore
 stretches over the lower 10px of the 20px row. The native part matches that observed pinned source
 behavior; the upstream files are immutable. This does not claim standalone Separator parity.
+
+Label and FieldLabel share LabelLink rather than implementing separate click/focus controllers.
+Explicit targets take priority; otherwise the first committed, connected descendant is associated.
+Later connected descendants do not steal it. Each control's relationship snapshot reads the current
+association directly, so retargeting clears the old accessible label without remounting controls or
+allocating per-control reactive subscriptions for paint/layout/theme updates. Candidate factories
+publish descendants only after Mounted. Connection ownership must be authorized before metadata is
+changed: a rejected candidate previously corrupted a committed control's accessible label, now
+covered by a failing-first rollback regression.
+
+Focus-visible belongs to any connected descendant, independently of the default associated control.
+The shared policy remembers the actual focus owner and clears it only on that owner's blur/unmount.
+Native and official browser acceptance cover keyboard focus on a second nested checkbox; tying the
+label's focus state to only its first/default target was an incorrect selector translation. Clicking
+an unassociated label or one whose target cannot focus clears the old input focus; preservation is
+only the bridge to a valid deferred focus/activation transaction.
+
+Both label skins replace only their root's owned event handlers. Recursively dropping events also
+retired caller-owned controls inside their retained custom host; a semantic invokable flag alone
+could not expose that bug because it outlives event registration. The regression checks the actual
+handler registry, with real native label/control clicks as independent interaction evidence.
+
+Standalone Label keeps the source's disabled selectors separate. A disabled group fades the entire
+surface and suppresses pointer availability; a disabled native peer fades the label and changes its
+cursor while leaving custom children enabled. peer-disabled means a real :disabled peer, such as
+Input, not Base UI's span-rendered Checkbox. The browser fixture verifies this exact distinction.

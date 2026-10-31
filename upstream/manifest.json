@@ -516,7 +516,8 @@
         "tests/field.rs",
         "tests/field_layout.rs",
         "src/field/error.rs",
-        "src/field/label.rs",
+        "src/field/label/tests.rs",
+        "src/label/link.rs",
         "examples/fields.rs"
       ],
       "visual_captures": [
@@ -660,9 +661,23 @@
         "Label"
       ],
       "native_module": "src/label.rs",
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "in_progress"
+      "semantic_tests": [
+        "tests/labels.rs",
+        "src/label/link.rs",
+        "examples/labels.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-labels.png",
+        "docs/screenshots/native-labels-enabled.png",
+        "docs/screenshots/native-labels-vega.png",
+        "docs/screenshots/browser-labels.png",
+        "docs/screenshots/browser-labels-enabled.png",
+        "docs/screenshots/browser-labels-vega.png"
+      ],
+      "status": "in_progress",
+      "implemented_exports": [
+        "Label"
+      ]
     },
     {
       "name": "marker",

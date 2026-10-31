@@ -1,8 +1,8 @@
 use gfx_ui_shadcn::{
     field::{
-        ControlKind, DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription,
-        FieldError, FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps,
-        FieldProps, FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
+        DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription, FieldError,
+        FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps, FieldProps,
+        FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
     },
     gfx_ui::{
         build::Widget,
@@ -64,7 +64,7 @@ impl Email {
         )?;
         self.label
             .link()
-            .connect(ctx, &mut *self.input, ControlKind::Text)?;
+            .connect_text_input(ctx, &mut *self.input)?;
         self.description.configure(
             theme,
             "Account updates",
