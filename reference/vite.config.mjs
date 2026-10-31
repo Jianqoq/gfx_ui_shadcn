@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [tailwindcss()],
   resolve: { dedupe: ["react", "react-dom", "@base-ui/react", "lucide-react", "class-variance-authority"], alias: {
     cn: path.resolve(import.meta.dirname, "cn.ts"),
+    "@/registry/bases/base/ui": path.resolve(import.meta.dirname, "../upstream/base"),
     "@/app/(create)/components/icon-placeholder": path.resolve(import.meta.dirname, "icons.tsx"),
   } },
   oxc: { jsx: { runtime: "automatic" } },

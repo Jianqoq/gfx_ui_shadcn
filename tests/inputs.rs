@@ -40,6 +40,8 @@ fn input_publishes_named_live_value_invalid_and_dynamic_readonly_availability() 
                 Some(AutomationValue::Text("Initial".to_owned()))
             );
             assert_eq!(node.value_settable, !readonly);
+            assert_eq!(node.read_only, Some(readonly));
+            assert_eq!(node.multiline, Some(false));
             assert_eq!(node.invalid, Some(readonly));
             assert!(node.focusable);
         }
@@ -98,7 +100,14 @@ fn empty_textarea_uses_top_padding_instead_of_centering_its_first_line() {
                 TextareaEvents::default(),
             )
             .unwrap();
-        semantic_snapshot(&mut *textarea, ctx, (240.0, 150.0)).unwrap();
+        let snapshot = semantic_snapshot(&mut *textarea, ctx, (240.0, 150.0)).unwrap();
+        let node = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::TextField)
+            .unwrap();
+        assert_eq!(node.multiline, Some(true));
+        assert_eq!(node.read_only, Some(false));
         assert_eq!(textarea.root.root.get_size().1, 64.0);
         let body = textarea.root.surface.get_base().world_bounds();
         let placeholder = textarea.root.placeholder.get_base().world_bounds();

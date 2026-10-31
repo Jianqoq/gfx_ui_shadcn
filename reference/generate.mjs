@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import postcss from "postcss";
 const root = path.resolve(import.meta.dirname, "..");
-const names = ["button", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea"];
+const names = ["button", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field"];
 // Match the component's declared classes exactly: input must not accidentally include input-otp.
 const owned = new Set();
 for (const name of names) {

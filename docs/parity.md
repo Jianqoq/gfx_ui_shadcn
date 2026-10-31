@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Fifty-six release tests and six native acceptance scenarios pass.
+Vega has separate size recipes. Sixty-three release tests and seven native acceptance scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -104,8 +104,8 @@ read-only input, long-text caret scrolling and textarea resizing. The light/dark
 matches the reference geometry. Callback cancellation, reentrant changes, retired sources and
 failed reconfiguration are covered independently of the rendered fixture.
 
-Both remain `in_progress`: full input types/attributes and validation/form composition, multiline
-accessibility metadata, full platform editing/deletion/IME presentation, constrained textarea
+Both remain `in_progress`: full input types/attributes and validation/form composition, full platform
+editing/deletion/IME presentation, constrained textarea
 scrolling, exact Vega shadows/transitions, inherited styles and system caret/motion policy still
 need implementation or verification. A close default screenshot is not full component parity.
 
@@ -114,6 +114,32 @@ need implementation or verification. A close default screenshot is not full comp
 ![Native editing state](screenshots/native-inputs-editing.png)
 
 ![Official browser editable baseline](screenshots/browser-inputs.png)
+
+## Native Field validation feedback
+
+FieldError now has native text, deduplicated list and retained arbitrary-content paths, with the
+same optional-message and child-precedence rules as the official memo. Default text/list rendering
+has matching light/dark native and official browser scenes. Tests cover dynamic errors, source
+replacement, hidden feedback, retained custom nodes and list identity through theme changes. The
+browser comparison exposed a four-pixel list-marker gutter mismatch; a layout regression verifies
+the corrected outside marker position.
+
+Native Input/Textarea now publish live read-only/multiline semantics. Field feedback uses the
+renderer relationships for labels, descriptions and errors; hidden feedback drops its relationship
+without implicitly changing validation. Disabled ancestors now suppress all descendant semantic
+actions, matching actual pointer/focus routing. Renderer regressions also cover modal/hidden and
+missing/duplicate relationship targets.
+
+Only FieldError is implemented from the ten Field exports so far. Field, FieldSet, FieldLegend,
+FieldGroup, FieldContent, FieldLabel, FieldTitle, FieldDescription and FieldSeparator remain work
+required by this registry entry. FieldError still needs inherited typography/color for arbitrary
+custom children, full static text selection and index-key retention through structural/message
+changes. Default/native font rasterization differences also remain under review. The entry stays
+`in_progress`; this feedback part does not count as a complete Field component.
+
+![Native Field feedback](screenshots/native-field-feedback.png)
+
+![Official Field feedback](screenshots/browser-field-feedback.png)
 
 ## Next work and final gate
 
@@ -152,7 +178,7 @@ need implementation or verification. A close default screenshot is not full comp
 | drawer | pending |  |  |
 | dropdown-menu | pending |  |  |
 | empty | pending |  |  |
-| field | pending |  |  |
+| field | in_progress (FieldError only) | tests/field.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-field-feedback-cleared.png |
 | hover-card | pending |  |  |
 | input-group | pending |  |  |
 | input-otp | pending |  |  |

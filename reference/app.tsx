@@ -14,6 +14,7 @@ import { Skeleton } from "../upstream/base/skeleton";
 import { Spinner } from "../upstream/base/spinner";
 import { Input } from "../upstream/base/input";
 import { Textarea } from "../upstream/base/textarea";
+import { FieldError } from "../upstream/base/field";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -102,5 +103,21 @@ function TextInputs() {
     <Textarea data-testid={`${mode}-textarea`} aria-label="Message" placeholder="Your message"/>
   </section>)}</div>;
 }
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> :
+function FeedbackPanel({ mode }) {
+  const [visible,setVisible]=React.useState(true);
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",height:"100%",padding:24,display:"flex",flexDirection:"column",gap:16,background:"var(--background)",color:"var(--foreground)"}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Field feedback</h2>
+    <div role="group" style={{display:"flex",flexDirection:"column",gap:8}}>
+      <Input data-testid={`${mode}-email`} aria-label="Email" defaultValue="Invalid email" aria-invalid={visible} aria-describedby={visible?`${mode}-feedback`:undefined} aria-errormessage={visible?`${mode}-feedback`:undefined}/>
+      <FieldError id={`${mode}-feedback`} data-testid={`${mode}-feedback`} errors={visible?[{message:"Enter a valid email address."},{message:"Enter a valid email address."}]:[]}/>
+    </div>
+    <h3 style={{fontSize:14,lineHeight:"20px",fontWeight:500}}>Multiple messages</h3>
+    <FieldError data-testid={`${mode}-multiple`} errors={[{message:"Use at least 8 characters."},{message:"Add a number or a symbol."},{message:"Use at least 8 characters."}]}/>
+    <h3 style={{fontSize:14,lineHeight:"20px",fontWeight:500}}>Custom message</h3>
+    <FieldError errors={[{message:"Ignored error"}]}>Please review your account details.</FieldError>
+    <Button data-testid={`${mode}-toggle`} style={{alignSelf:"flex-start"}} onClick={()=>setVisible(!visible)}>Toggle feedback</Button>
+  </section>;
+}
+function FieldFeedback() {return <div style={{display:"flex",width:920,height:420}}><FeedbackPanel mode="light"/><FeedbackPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

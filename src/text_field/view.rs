@@ -324,6 +324,8 @@ impl TextControl {
             .accessible_name(props.accessible_name)
             .semantic_value(&model.display)
             .semantic_invalid(&state.invalid)
+            .semantic_read_only(&state.read_only)
+            .semantic_multiline(mode == Mode::Multiline)
             .cursor_icon(CursorIcon::Text);
         self.root.interaction_handle().set_focus_target(true);
         self.root.interaction_handle().set_text_input(true);

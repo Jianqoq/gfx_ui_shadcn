@@ -110,3 +110,21 @@ initial shared center alignment incorrectly centered an empty textarea, fixed at
 Its resize affordance is a foreground overlay after the focus ring; a regular child was intercepted
 by the later ring hit layer. Native pointer-drag acceptance now verifies the real resize transaction,
 not only the handle's bounds. This fixes hit-layer ownership rather than enlarging hit geometry.
+
+
+Input/Textarea publish read-only and multiline metadata separately from enabled/setter state.
+Field relationships carry ordered label/description IDs and a separate error ID through the
+renderer snapshot into native accessibility. A hidden/error subtree never leaves a dangling ID.
+Disabled structural ancestors suppress descendant actions, including when the semantic snapshot
+starts inside that subtree. The renderer carries availability during traversal rather than adding
+an ancestor walk per semantic node; native routing and published capabilities now agree.
+
+FieldError resolves child precedence and optional-message deduplication once for its semantic and
+visual paths. Duplicate messages preserve insertion order. Missing/empty messages still count as
+unique keys before choosing scalar vs list rendering, exactly as the upstream implementation;
+a list can therefore have one or zero rendered entries. The root is Alert, multiple messages use
+List/ListItem, and no part installs focus or activation. Custom caller content is retained even
+while another branch is shown. Theme or scalar-text changes do not reconstruct list rows.
+Observer-side fallible mutations use the renderer's owner-scoped FrameErrorReporter and retire
+with their bindings; no failed list update is silently swallowed. The list marker sits outside the
+16px message gutter, fixing the source of the four-pixel native/browser mismatch.

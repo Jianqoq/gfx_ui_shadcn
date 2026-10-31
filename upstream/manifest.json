@@ -511,10 +511,21 @@
         "FieldSeparator",
         "FieldError"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/field.rs",
+      "semantic_tests": [
+        "tests/field.rs",
+        "src/field/error.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-field-feedback.png",
+        "docs/screenshots/native-field-feedback-cleared.png",
+        "docs/screenshots/browser-field-feedback.png",
+        "docs/screenshots/browser-field-feedback-cleared.png"
+      ],
+      "status": "in_progress",
+      "implemented_exports": [
+        "FieldError"
+      ]
     },
     {
       "name": "hover-card",

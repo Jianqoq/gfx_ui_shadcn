@@ -112,6 +112,18 @@ try {
   assert.equal(secondDelete,"e");
   assert.equal(singleLine,"a b");
   await fs.writeFile(path.join(artifacts,"browser-text-editing.json"),JSON.stringify({browser:browser.version(),platform:process.platform,firstDelete,secondDelete,singleLine},null,2)+"\n");
+  await page.setViewportSize({width:920,height:420});
+  await page.goto("http://127.0.0.1:4185/?scene=field",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-field-feedback.png"),animations:"disabled"});
+  assert.equal(await page.getByTestId("light-multiple").locator("li").count(),2);
+  assert.deepEqual(await page.getByTestId("light-multiple").locator("li").allTextContents(),["Use at least 8 characters.","Add a number or a symbol."]);
+  assert.equal(await page.getByTestId("light-feedback").locator("ul").count(),0);
+  await page.getByTestId("light-toggle").click();
+  assert.equal(await page.getByTestId("light-feedback").count(),0);
+  assert.equal(await page.getByTestId("light-email").getAttribute("aria-errormessage"),null);
+  assert.equal(await page.getByTestId("dark-feedback").count(),1);
+  await page.screenshot({path:path.join(artifacts,"browser-field-feedback-cleared.png"),animations:"disabled"});
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }
