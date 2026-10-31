@@ -81,3 +81,14 @@ browser's 1/.75/.5/.75/1 opacity samples. The opacity scope includes arbitrary r
 Spinner uses the official Lucide Loader2 vector and a one-second rotation of its inner SVG; its
 outer size and Status semantic bounds remain stable. Its icon tree is parsed once per configure,
 not per frame. Native Status/Alert live-region semantics come from the pinned gfx_ui revision.
+
+The editing surfaces use gfx_ui's TextEditHandle, sharing its actual shaped buffer and selection.
+This separates text mutation/navigation from the shadcn skin and avoids cloning a second buffer
+for each key. The core preserves blank paragraphs and their line endings across style rebuilds;
+pending-property materialization keeps both measurement and paint invalidation. Input-specific
+normalization, validation, history, IME and platform deletion rules remain surface responsibilities.
+
+Reference CSS extraction matches the exact cn-* classes declared by each selected upstream module.
+Prefix matching was incorrect: selecting input also included input-otp and its unrelated caret
+animation dependency. Exact ownership fixes the reference harness rather than modifying upstream.
+The inputs scene is currently a browser baseline only, not a native implementation or parity claim.

@@ -12,6 +12,8 @@ import { Kbd, KbdGroup } from "../upstream/base/kbd";
 import { AspectRatio } from "../upstream/base/aspect-ratio";
 import { Skeleton } from "../upstream/base/skeleton";
 import { Spinner } from "../upstream/base/spinner";
+import { Input } from "../upstream/base/input";
+import { Textarea } from "../upstream/base/textarea";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -89,5 +91,16 @@ function Loading() {
     <div style={{display:"flex",alignItems:"center",gap:8}}><Spinner/>Loading</div>
   </section>)}</div><div className={`style-${style}`} style={{...theme(),height:64,padding:16,display:"flex",gap:12}}><Button>Toggle visibility</Button><Button>Toggle motion</Button></div></main>;
 }
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> :
+function TextInputs() {
+  return <div style={{display:"flex",width:920,height:640}}>{["light","dark"].map(mode=><section key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",height:"100%",padding:24,display:"flex",flexDirection:"column",gap:16,background:"var(--background)",color:"var(--foreground)"}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Text inputs</h2>
+    <Input data-testid={`${mode}-input-empty`} aria-label="Email" placeholder="Your email"/>
+    <Input aria-label="Read only" value="Read only" readOnly/>
+    <Input aria-label="Disabled" value="Disabled" disabled/>
+    <Input aria-label="Invalid" value="Invalid" aria-invalid/>
+    <Input data-testid={`${mode}-input-unicode`} aria-label="Unicode" defaultValue={"e\u0301👨‍👩‍👧‍👦"}/>
+    <Textarea data-testid={`${mode}-textarea`} aria-label="Message" placeholder="Your message"/>
+  </section>)}</div>;
+}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

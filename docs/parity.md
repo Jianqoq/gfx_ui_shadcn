@@ -90,6 +90,18 @@ system motion-policy integration still need review; the final registry gate rema
 
 ![Official browser loading indicators](screenshots/browser-loading.png)
 
+## Editable surface baseline
+
+The pinned renderer now exposes a shared TextEditHandle for independent input controls. Core
+regressions cover buffer identity, first/later property application, original line endings,
+UTF-8 editing, stale cursors and selection-only movement without layout invalidation. No legacy
+component implementation is used. The matching official Input/Textarea browser scene establishes
+sizes, disabled/readonly/invalid visuals and real Windows Chrome editing behavior, with executable
+assertions for emoji/combining-character deletion and multi-line text insertion into an input.
+These entries are still pending native implementation; this reference alone does not count.
+
+![Official browser editable baseline](screenshots/browser-inputs.png)
+
 ## Next work and final gate
 
 1. Finish the foundation contracts and create matching upstream/native reference scenes.

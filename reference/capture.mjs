@@ -98,6 +98,20 @@ try {
     assert.ok(Math.abs(actual-opacity)<.00001);
   }
   await page.screenshot({path:path.join(artifacts,"browser-loading.png"),animations:"disabled"});
+  await page.setViewportSize({width:920,height:640});
+  await page.goto("http://127.0.0.1:4185/?scene=inputs",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-inputs.png"),animations:"disabled"});
+  const unicode=page.getByTestId("light-input-unicode");
+  await unicode.focus(); await page.keyboard.press("End"); await page.keyboard.press("Backspace");
+  const firstDelete=await unicode.inputValue();
+  await page.keyboard.press("Backspace"); const secondDelete=await unicode.inputValue();
+  await page.getByTestId("light-input-empty").fill("a\nb");
+  const singleLine=await page.getByTestId("light-input-empty").inputValue();
+  assert.equal(firstDelete,"e\u0301");
+  assert.equal(secondDelete,"e");
+  assert.equal(singleLine,"a b");
+  await fs.writeFile(path.join(artifacts,"browser-text-editing.json"),JSON.stringify({browser:browser.version(),platform:process.platform,firstDelete,secondDelete,singleLine},null,2)+"\n");
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }
