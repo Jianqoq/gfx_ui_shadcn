@@ -68,3 +68,16 @@ the latter incorrectly top-aligned hints inside a vertically centered row. Both 
 layout root causes. KbdGroup retains arbitrary hint children and supplies only group alignment/gap.
 Kbd parses icon replacements before retiring old bindings; its tooltip colors use the official
 context selectors and remain reactive to theme changes. Arbitrary custom content remains caller-owned.
+
+Skeleton and Spinner share one reusable linear cycle per widget. Effective visibility events and
+`Theme.motion` determine whether it runs; hidden widgets and Instant policy cancel the timeline
+and reset the visual to its initial frame. Reconfiguration removes old timelines, and unmount
+retires the trigger. A real native-window acceptance test hides all loading nodes, waits for idle,
+changes motion while hidden, restores them and verifies that animation resumes. This tests the
+actual lifecycle; no-window semantic snapshots do not deliver window visibility events.
+
+Skeleton's two-second pulse applies cubic-bezier(.4,0,.6,1) separately to each half, matching the
+browser's 1/.75/.5/.75/1 opacity samples. The opacity scope includes arbitrary retained content.
+Spinner uses the official Lucide Loader2 vector and a one-second rotation of its inner SVG; its
+outer size and Status semantic bounds remain stable. Its icon tree is parsed once per configure,
+not per frame. Native Status/Alert live-region semantics come from the pinned gfx_ui revision.

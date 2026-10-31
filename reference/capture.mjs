@@ -90,6 +90,14 @@ try {
   await page.screenshot({path:path.join(artifacts,"browser-layout-parts.png"),animations:"disabled"});
   const ratios=await page.locator('[data-slot="aspect-ratio"]').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect();return [b.width,b.height]}));
   assert.deepEqual(ratios,[[320,180],[120,120],[320,180],[120,120]]);
+  await page.setViewportSize({width:920,height:400});
+  await page.goto("http://127.0.0.1:4185/?scene=loading",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  for (const [time,opacity] of [[0,1],[500,.75],[1000,.5],[1500,.75],[2000,1]]) {
+    const actual=await page.locator('[data-slot="skeleton"]').first().evaluate((n,time)=>{const a=n.getAnimations()[0];a.pause();a.currentTime=time;return Number(getComputedStyle(n).opacity)},time);
+    assert.ok(Math.abs(actual-opacity)<.00001);
+  }
+  await page.screenshot({path:path.join(artifacts,"browser-loading.png"),animations:"disabled"});
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

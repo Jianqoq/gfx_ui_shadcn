@@ -956,10 +956,15 @@
       "exports": [
         "Skeleton"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/skeleton.rs",
+      "semantic_tests": [
+        "tests/loading.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-loading.png",
+        "docs/screenshots/browser-loading.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "slider",
@@ -990,10 +995,15 @@
       "exports": [
         "Spinner"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/spinner.rs",
+      "semantic_tests": [
+        "tests/loading.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-loading.png",
+        "docs/screenshots/browser-loading.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "switch",

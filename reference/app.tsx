@@ -10,6 +10,8 @@ import { Progress, ProgressLabel, ProgressValue } from "../upstream/base/progres
 import { Plus, Command } from "lucide-react";
 import { Kbd, KbdGroup } from "../upstream/base/kbd";
 import { AspectRatio } from "../upstream/base/aspect-ratio";
+import { Skeleton } from "../upstream/base/skeleton";
+import { Spinner } from "../upstream/base/spinner";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -80,5 +82,12 @@ function LayoutParts() {
     {[[16/9,320,"16 : 9"],[1,120,"1 : 1"]].map(([ratio,width,label])=><div key={label} style={{width}}><AspectRatio ratio={ratio}><div style={{width:"100%",height:"100%",display:"flex",alignItems:"center",justifyContent:"center",background:"var(--muted)",color:"var(--muted-foreground)"}}>{label}</div></AspectRatio></div>)}
   </section>)}</div>;
 }
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> :
+function Loading() {
+  return <main style={{width:920,height:400,display:"flex",flexDirection:"column"}}><div style={{display:"flex",flexGrow:1,minHeight:0}}>{["light","dark"].map(mode=><section key={mode} className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",height:"100%",padding:24,display:"flex",flexDirection:"column",gap:16,background:"var(--background)",color:"var(--foreground)"}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Loading states</h2>
+    <Skeleton style={{width:320,height:80}}/><Skeleton style={{width:280,height:16}}/><Skeleton style={{width:180,height:16}}/>
+    <div style={{display:"flex",alignItems:"center",gap:8}}><Spinner/>Loading</div>
+  </section>)}</div><div className={`style-${style}`} style={{...theme(),height:64,padding:16,display:"flex",gap:12}}><Button>Toggle visibility</Button><Button>Toggle motion</Button></div></main>;
+}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

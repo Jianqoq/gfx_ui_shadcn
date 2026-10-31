@@ -15,6 +15,11 @@ use std::{cell::Cell, rc::Rc, time::Duration};
 
 /// Tailwind's default cubic-bezier(.4, 0, .2, 1), solved in time rather than treating x as its parameter.
 pub(crate) fn standard(time: f32) -> f32 {
+    ease(time, 0.4, 0.2)
+}
+
+/// Cubic timing with horizontal endpoint tangents and the supplied x control points.
+pub(crate) fn ease(time: f32, first: f64, second: f64) -> f32 {
     if !time.is_finite() {
         return time;
     }
@@ -28,7 +33,7 @@ pub(crate) fn standard(time: f32) -> f32 {
     let (mut lo, mut hi) = (0.0_f64, 1.0_f64);
     for _ in 0..24 {
         let u = (lo + hi) * 0.5;
-        let x = 1.2 * (1.0 - u).powi(2) * u + 0.6 * (1.0 - u) * u * u + u * u * u;
+        let x = 3.0 * first * (1.0 - u).powi(2) * u + 3.0 * second * (1.0 - u) * u * u + u * u * u;
         if x < time {
             lo = u;
         } else {

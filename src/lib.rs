@@ -1,4 +1,5 @@
 //! Native shadcn/ui Base components, translated from the pinned official registry.
+mod animation_cycle;
 pub mod aspect_ratio;
 pub mod badge;
 mod bindings;
@@ -12,6 +13,8 @@ pub mod label;
 mod motion;
 pub mod progress;
 pub mod separator;
+pub mod skeleton;
+pub mod spinner;
 pub mod style;
 pub mod switch;
 pub mod theme;

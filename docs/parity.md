@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Thirty-six release tests and four native acceptance scenarios pass.
+Vega has separate size recipes. Forty-two release tests and five native acceptance scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -76,6 +76,20 @@ inheritance and Kbd pointer-events:none across custom interactive descendants st
 
 ![Official browser layout parts](screenshots/browser-layout-parts.png)
 
+## Native loading indicators
+
+Skeleton and Spinner now have native implementations, arbitrary Skeleton content, semantic/edge
+regressions and a matching light/dark reference scene. The real-window test verifies idle after
+hiding or disabling motion and resumption after showing. Browser samples and native unit tests
+cover the pulse's per-half easing; Spinner rotates its vector without changing layout or reparsing
+SVG data every frame. Its native Status role announces a polite atomic message without focus.
+Both entries remain `in_progress`: full surrounding-color inheritance, overflowing Skeleton content during opacity grouping, and
+system motion-policy integration still need review; the final registry gate remains unchanged.
+
+![Native loading indicators](screenshots/native-loading.png)
+
+![Official browser loading indicators](screenshots/browser-loading.png)
+
 ## Next work and final gate
 
 1. Finish the foundation contracts and create matching upstream/native reference scenes.
@@ -138,10 +152,10 @@ inheritance and Kbd pointer-events:none across custom interactive descendants st
 | separator | in_progress | vertical_separator_stretches_without_changing_centered_siblings |  |
 | sheet | pending |  |  |
 | sidebar | pending |  |  |
-| skeleton | pending |  |  |
+| skeleton | in_progress | tests/loading.rs | native/browser-loading.png |
 | slider | pending |  |  |
 | sonner | pending |  |  |
-| spinner | pending |  |  |
+| spinner | in_progress | tests/loading.rs | native/browser-loading.png |
 | switch | in_progress | switch_has_real_role_and_both_official_sizes_without_remounting, rebinding_checkable_retires_old_disabled_and_validation_sources, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
 | table | pending |  |  |
 | tabs | pending |  |  |
