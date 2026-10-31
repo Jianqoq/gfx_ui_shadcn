@@ -514,16 +514,36 @@
       "native_module": "src/field.rs",
       "semantic_tests": [
         "tests/field.rs",
-        "src/field/error.rs"
+        "tests/field_layout.rs",
+        "src/field/error.rs",
+        "src/field/label.rs",
+        "examples/fields.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
         "docs/screenshots/native-field-feedback-cleared.png",
         "docs/screenshots/browser-field-feedback.png",
-        "docs/screenshots/browser-field-feedback-cleared.png"
+        "docs/screenshots/browser-field-feedback-cleared.png",
+        "docs/screenshots/native-fields.png",
+        "docs/screenshots/native-fields-disabled.png",
+        "docs/screenshots/native-fields-narrow.png",
+        "docs/screenshots/native-fields-vega.png",
+        "docs/screenshots/browser-fields.png",
+        "docs/screenshots/browser-fields-disabled.png",
+        "docs/screenshots/browser-fields-narrow.png",
+        "docs/screenshots/browser-fields-vega.png"
       ],
       "status": "in_progress",
       "implemented_exports": [
+        "FieldSet",
+        "FieldLegend",
+        "FieldGroup",
+        "Field",
+        "FieldContent",
+        "FieldLabel",
+        "FieldTitle",
+        "FieldDescription",
+        "FieldSeparator",
         "FieldError"
       ]
     },

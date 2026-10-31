@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Sixty-three release tests and seven native acceptance scenarios pass.
+Vega has separate size recipes. Seventy-three release tests and eight native acceptance scenarios pass, with separate Nova/Vega Field runs.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -24,8 +24,7 @@ inventory is fixed; these gaps are work remaining, not exceptions to the complet
 
 Checkbox, Switch and every exported Progress part now have native implementations, release
 semantic/edge tests and a real light/dark window acceptance scene. These entries remain
-`in_progress`: checkable/progress transitions, expanded pointer hit targets, form/label composition, native read-only
-metadata, Vega shadow details and matching browser reference captures still require parity work.
+`in_progress`: checkable/progress transitions, expanded pointer hit targets, form/label composition, Vega shadow details and matching browser reference captures still require parity work.
 The native scenario checks pointer/Space/Enter activation, disabled Tab skipping, read-only state,
 mixed semantics, progress independence, group opacity and the uncropped outer validation ring.
 
@@ -130,16 +129,42 @@ without implicitly changing validation. Disabled ancestors now suppress all desc
 actions, matching actual pointer/focus routing. Renderer regressions also cover modal/hidden and
 missing/duplicate relationship targets.
 
-Only FieldError is implemented from the ten Field exports so far. Field, FieldSet, FieldLegend,
-FieldGroup, FieldContent, FieldLabel, FieldTitle, FieldDescription and FieldSeparator remain work
-required by this registry entry. FieldError still needs inherited typography/color for arbitrary
-custom children, full static text selection and index-key retention through structural/message
-changes. Default/native font rasterization differences also remain under review. The entry stays
-`in_progress`; this feedback part does not count as a complete Field component.
+All ten Field exports now have native implementations. Structural parts compose directly in an
+external native hierarchy. Release tests cover the real container breakpoint, inherited disabled
+and invalid cells, source replacement, first-legend availability, text/control geometry and atomic
+failed label reconfiguration. Checkbox and Switch now publish live read-only metadata as well.
+The native window and official browser scenes cover scalar and wrapped labels, nested-control
+clicks, focus-before-activation, disabled scopes, responsive resizing and both Nova/Vega styles.
+A real-window regression also verifies that removing a focused wrapped control retires its link.
+
+The native screenshot exposed an underlying renderer root-alias position bug; the pinned renderer
+now fixes the actual coordinate propagation, with a multi-level hierarchy regression. Browser
+comparison also establishes the exact label/title line heights, fieldset legend/content geometry
+and the pinned FieldSeparator selector quirk described in architecture.md. No upstream source is
+changed to make the reference match the native implementation.
+
+Field remains `in_progress`: inherited typography/color and overflow for arbitrary custom children,
+full static text selection, richer link/RTL/selector composition, every input/group subtype and
+FieldError index-key retention through structural/message changes still need work or verification.
+Native/browser font rasterization differences remain under review. Having every exported part
+implemented does not establish full component parity.
 
 ![Native Field feedback](screenshots/native-field-feedback.png)
 
 ![Official Field feedback](screenshots/browser-field-feedback.png)
+
+![Native composed Fields](screenshots/native-fields.png)
+
+![Official composed Fields](screenshots/browser-fields.png)
+
+![Native responsive Fields](screenshots/native-fields-narrow.png)
+
+![Official responsive Fields](screenshots/browser-fields-narrow.png)
+
+![Native Vega Fields](screenshots/native-fields-vega.png)
+
+![Official Vega Fields](screenshots/browser-fields-vega.png)
+
 
 ## Next work and final gate
 
@@ -178,7 +203,7 @@ changes. Default/native font rasterization differences also remain under review.
 | drawer | pending |  |  |
 | dropdown-menu | pending |  |  |
 | empty | pending |  |  |
-| field | in_progress (FieldError only) | tests/field.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-field-feedback-cleared.png |
+| field | in_progress (all ten exports) | tests/field.rs, tests/field_layout.rs, src/field/label.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-fields.png, disabled/narrow/vega Field captures |
 | hover-card | pending |  |  |
 | input-group | pending |  |  |
 | input-otp | pending |  |  |

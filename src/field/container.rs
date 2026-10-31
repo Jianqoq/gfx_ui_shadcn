@@ -1,0 +1,301 @@
+//! Structural parts retain arbitrary children and react to the actual container width.
+use super::{
+    ControlKind, FieldContext, FieldGroupContext, FieldLegend, FieldProps, FieldSetContext,
+    FieldState, GroupKind, Orientation,
+};
+use crate::{bindings::Bindings, style::Style, text_field::TextControl, theme::Theme};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect},
+    layout::StyleExt,
+    lib::taffy::{Dimension, LengthPercentage, LengthPercentageAuto},
+    macros::component,
+    prelude::*,
+    semantics::SemanticRole,
+    var::StateCell,
+};
+fn gap(
+    scope: &Bindings,
+    theme: &Theme,
+    nova: f32,
+    vega: f32,
+) -> gfx_ui::var::DerivedCell<LengthPercentage> {
+    let style = theme.style.clone();
+    scope.cell([style.dependency()], move || {
+        LengthPercentage::length(if style.get_val() == Style::Nova {
+            nova
+        } else {
+            vega
+        })
+    })
+}
+#[component(hierarchy:root {legend content},initialize:initialize)]
+pub struct FieldSet {
+    #[child]
+    pub root: Rect,
+    /// The first legend stays operable while the remaining fieldset is disabled.
+    #[child]
+    pub legend: FieldLegend,
+    #[child]
+    pub content: DynChildren,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(FieldSetContext::default())]
+    context: FieldSetContext,
+}
+impl FieldSet {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.legend.visible(false);
+        self.bindings.attach(ctx, self.id())
+    }
+    pub fn context(&self) -> &FieldSetContext {
+        &self.context
+    }
+    pub fn configure(
+        &mut self,
+        theme: &Theme,
+        disabled: Option<&StateCell<bool>>,
+        kind: GroupKind,
+    ) {
+        self.bindings.clear();
+        self.root
+            .color(Color::TRANSPARENT)
+            .flex_direction(flex_column())
+            .semantic_role(SemanticRole::Group)
+            .semantic_labelled_by([self.legend.id()]);
+        // Browser fieldset lays its first legend outside the anonymous flex content box.
+        // Applying its gap between legend and content would add an incorrect extra 16/24px.
+        self.content
+            .flex_direction(flex_column())
+            .width(pct(100.0))
+            .gap(&gap(
+                &self.bindings,
+                theme,
+                if kind == GroupKind::Default {
+                    16.0
+                } else {
+                    12.0
+                },
+                if kind == GroupKind::Default {
+                    24.0
+                } else {
+                    12.0
+                },
+            ));
+        let disabled = disabled.cloned().unwrap_or_default();
+        let output = self.context.disabled.clone();
+        let available = self.content.interaction_handle();
+        self.bindings.watch(&disabled, move |value| {
+            output.set_if_changed(value);
+            available.set_enabled(!value)
+        });
+    }
+}
+#[component(hierarchy:root,initialize:initialize)]
+pub struct FieldGroup {
+    #[child]
+    pub root: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(FieldGroupContext::default())]
+    context: FieldGroupContext,
+}
+impl FieldGroup {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    pub fn context(&self) -> &FieldGroupContext {
+        &self.context
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        kind: GroupKind,
+        nested: bool,
+    ) -> gfx_ui::errors::Result<()> {
+        self.root.drop_events(ctx)?;
+        self.bindings.clear();
+        let (nova, vega) = if kind == GroupKind::Checkbox {
+            (12.0, 12.0)
+        } else if nested {
+            (16.0, 16.0)
+        } else {
+            (20.0, 28.0)
+        };
+        self.root
+            .color(Color::TRANSPARENT)
+            .width(pct(100.0))
+            .flex_direction(flex_column())
+            .gap(&gap(&self.bindings, theme, nova, vega));
+        let width = self.context.inline_size.clone();
+        let id = self.id();
+        self.root.on_layout_update(ctx, move |e| {
+            width.set_if_changed(e.size(id)?.0);
+            Ok(())
+        });
+        Ok(())
+    }
+}
+#[component(hierarchy:root,initialize:initialize)]
+pub struct FieldContent {
+    #[child]
+    pub root: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl FieldContent {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    pub fn configure(&mut self, theme: &Theme) {
+        self.bindings.clear();
+        self.root
+            .color(Color::TRANSPARENT)
+            .flex_direction(flex_column())
+            .flex_grow(1.0)
+            .flex_basis(px(0.0))
+            .min_width(px(0.0))
+            .gap(&gap(&self.bindings, theme, 2.0, 4.0));
+    }
+}
+#[component(hierarchy:root,initialize:initialize)]
+pub struct Field {
+    #[child]
+    pub root: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(FieldContext::default())]
+    context: FieldContext,
+}
+impl Field {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    pub fn context(&self) -> &FieldContext {
+        &self.context
+    }
+    pub fn configure(&mut self, theme: &Theme, state: &FieldState, props: FieldProps<'_>) {
+        self.bindings.clear();
+        let local = state.disabled.clone();
+        let parent = props
+            .fieldset
+            .map(|c| c.disabled.clone())
+            .unwrap_or_default();
+        let combined = self
+            .bindings
+            .cell([local.dependency(), parent.dependency()], move || {
+                local.get_val() || parent.get_val()
+            });
+        let output = self.context.disabled.clone();
+        let enabled = self.root.interaction_handle();
+        self.bindings.watch(combined.as_state(), move |disabled| {
+            output.set_if_changed(disabled);
+            enabled.set_enabled(!disabled)
+        });
+        let output = self.context.invalid.clone();
+        self.bindings
+            .watch(&state.invalid, move |v| output.set_if_changed(v));
+        self.context.has_content.set_if_changed(props.has_content);
+        let width = props
+            .group
+            .map(|g| g.inline_size.clone())
+            .unwrap_or_default();
+        let orientation = props.orientation;
+        let horizontal = self
+            .bindings
+            .cell([width.dependency()], move || match orientation {
+                Orientation::Horizontal => true,
+                Orientation::Responsive => width.get_val() >= 448.0,
+                Orientation::Vertical => false,
+            });
+        let output = self.context.horizontal.clone();
+        self.bindings
+            .watch(horizontal.as_state(), move |v| output.set_if_changed(v));
+        let h = self.context.horizontal.clone();
+        let direction = self.bindings.cell([h.dependency()], move || {
+            if h.get_val() {
+                flex_row()
+            } else {
+                flex_column()
+            }
+        });
+        let h = self.context.horizontal.clone();
+        let has_content = props.has_content;
+        let alignment = self.bindings.cell([h.dependency()], move || {
+            if !h.get_val() {
+                gfx_ui::lib::taffy::AlignItems::STRETCH
+            } else if has_content {
+                align_start()
+            } else {
+                align_center()
+            }
+        });
+        self.root
+            .color(Color::TRANSPARENT)
+            .width(pct(100.0))
+            .flex_direction(&direction)
+            .align_items(&alignment)
+            .gap(&gap(&self.bindings, theme, 8.0, 12.0))
+            .semantic_role(SemanticRole::Group)
+            .semantic_invalid(&self.context.invalid);
+        if props.inside_label {
+            self.root.pad(&gap(&self.bindings, theme, 10.0, 12.0));
+        } else {
+            self.root.pad(px(0.0));
+        }
+        let t = theme.tokens.clone();
+        let invalid = self.context.invalid.clone();
+        let color = self
+            .bindings
+            .cell([t.dependency(), invalid.dependency()], move || {
+                if invalid.get_val() {
+                    t.get_val().destructive
+                } else {
+                    t.get_val().foreground
+                }
+            });
+        let output = self.context.foreground.clone();
+        self.bindings
+            .watch(color.as_state(), move |v| output.set_if_changed(v));
+    }
+    /// Native equivalent of the Field's direct-control width and checkbox/radio alignment selectors.
+    /// Apply caller-specific widths afterwards, just as inline styles override source classes.
+    pub fn style_control<W: Widget + StyleExt>(&self, control: &mut W, kind: ControlKind) {
+        let checkable = matches!(kind, ControlKind::Checkbox | ControlKind::Radio);
+        let h = self.context.horizontal.clone();
+        control.width(&self.bindings.cell([h.dependency()], move || {
+            if !h.get_val() {
+                Dimension::percent(1.0)
+            } else if checkable {
+                Dimension::length(16.0)
+            } else {
+                Dimension::auto()
+            }
+        }));
+        if checkable {
+            let h = self.context.horizontal.clone();
+            let content = self.context.has_content.clone();
+            control.margin_top(&self.bindings.cell(
+                [h.dependency(), content.dependency()],
+                move || {
+                    LengthPercentageAuto::length(if h.get_val() && content.get_val() {
+                        1.0
+                    } else {
+                        0.0
+                    })
+                },
+            ));
+        }
+    }
+    pub fn style_text_control(&self, control: &mut TextControl) {
+        self.style_control(control, ControlKind::Text);
+        let color = self.context.foreground.clone();
+        let paint = self
+            .bindings
+            .value([color.dependency()], move || Brush::Solid(color.get_val()));
+        control.text.color(&paint);
+        control.caret.color(&paint);
+    }
+}

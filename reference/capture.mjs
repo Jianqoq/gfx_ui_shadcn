@@ -124,6 +124,29 @@ try {
   assert.equal(await page.getByTestId("light-email").getAttribute("aria-errormessage"),null);
   assert.equal(await page.getByTestId("dark-feedback").count(),1);
   await page.screenshot({path:path.join(artifacts,"browser-field-feedback-cleared.png"),animations:"disabled"});
+  await page.setViewportSize({width:1240,height:860});
+  await page.goto("http://127.0.0.1:4185/?scene=fields",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-fields.png"),animations:"disabled"});
+  const fieldMetrics=await page.locator('[data-testid^="light-"]').evaluateAll(nodes=>nodes.map(n=>{
+    const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {id:n.dataset.testid,x:r.x,y:r.y,width:r.width,height:r.height,gap:c.gap,marginTop:c.marginTop,marginBottom:c.marginBottom,display:c.display,direction:c.flexDirection,align:c.alignItems,color:c.color,fontSize:c.fontSize,lineHeight:c.lineHeight};
+  }));
+  await fs.writeFile(path.join(artifacts,"browser-fields-metrics.json"),JSON.stringify(fieldMetrics,null,2)+"\n");
+  await page.getByTestId("light-email-label").click();assert.equal(await page.getByTestId("light-email-input").evaluate(n=>n===document.activeElement),true);
+  await page.getByTestId("light-notification-label").click();assert.equal(await page.getByTestId("light-notification").getAttribute("aria-checked"),"true");
+  await page.getByTestId("light-wrapped-label").click();assert.equal(await page.getByTestId("light-security").getAttribute("aria-checked"),"false");
+  await page.getByTestId("light-security").click();assert.equal(await page.getByTestId("light-security").getAttribute("aria-checked"),"true");
+  await page.getByTestId("light-security").click();assert.equal(await page.getByTestId("light-security").getAttribute("aria-checked"),"false");
+  await page.getByTestId("light-toggle-fields").click();assert.equal(await page.getByTestId("light-email-input").isDisabled(),true);
+  await page.screenshot({path:path.join(artifacts,"browser-fields-disabled.png"),animations:"disabled"});
+  await page.getByTestId("light-toggle-fields").click();
+  await page.setViewportSize({width:960,height:860});
+  assert.equal(await page.getByTestId("light-responsive-field").evaluate(n=>getComputedStyle(n).flexDirection),"column");
+  await page.screenshot({path:path.join(artifacts,"browser-fields-narrow.png"),animations:"disabled"});
+  await page.setViewportSize({width:1240,height:860});
+  await page.goto("http://127.0.0.1:4185/?scene=fields&style=vega",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-fields-vega.png"),animations:"disabled"});
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

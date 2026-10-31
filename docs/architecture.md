@@ -128,3 +128,35 @@ while another branch is shown. Theme or scalar-text changes do not reconstruct l
 Observer-side fallible mutations use the renderer's owner-scoped FrameErrorReporter and retire
 with their bindings; no failed list update is silently swallowed. The list marker sits outside the
 16px message gutter, fixing the source of the four-pixel native/browser mismatch.
+
+Field structural roots are plain native layout containers, so external component hierarchies can
+compose them without an opaque dynamic-host layer. FieldGroup publishes its measured inline size;
+Responsive Field follows the official 448px container breakpoint, independently of window size.
+Explicit retained contexts carry the source's ancestor selectors: orientation, content placement,
+disabled/invalid state and containing-label focus. Field controls share these state cells rather
+than copying values or remounting on resize. Direct controls retain caller-specific size overrides.
+
+FieldSet models the first legend outside the anonymous flex content box. Only that first legend
+escapes disabled availability; the remaining content inherits it. The legend's own margin, rather
+than a second root gap, separates content. FieldLabel uses the actual computed Label line height
+(14px), while FieldTitle keeps its 19.25px snug line height and descriptions use 21px. The native
+browser comparison exposed a renderer root-alias position bug: external children of a nested
+component used an ancestor's origin. The pinned core revision propagates each component root's
+layout-global position and has a permanent multi-level composition regression.
+
+Associated labels request focus before deferred activation of the target's existing transaction.
+They neither synthesize pointer input nor mutate checked values directly. The painted outer ring
+has interaction disabled: otherwise its overlay intercepts the nested control even while visually
+transparent. A failing-first hit-path test and real nested-control clicks cover this root cause.
+Core revalidates target
+availability and modal ownership before delivery. Wrapped labels track focus-visible from their
+committed control; native nested-control clicks toggle only once. Dynamic factories modify only
+candidate resources: FieldLabelLink publishes a target when its control actually mounts. Actual
+unmount clears its focus/target, since deferred Blur handlers can already have been retired; an old
+control cannot clear a replacement's link. Removing a plain label's explicit target disconnects it.
+These are lifecycle root-cause fixes with unit and real-window regression coverage.
+
+The pinned Base UI Separator emits data-orientation while its shadcn styles select data-horizontal.
+Inside FieldSeparator's absolute inset/top-50% wrapper, the real browser separator therefore
+stretches over the lower 10px of the 20px row. The native part matches that observed pinned source
+behavior; the upstream files are immutable. This does not claim standalone Separator parity.

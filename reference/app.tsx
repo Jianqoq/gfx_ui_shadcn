@@ -14,7 +14,7 @@ import { Skeleton } from "../upstream/base/skeleton";
 import { Spinner } from "../upstream/base/spinner";
 import { Input } from "../upstream/base/input";
 import { Textarea } from "../upstream/base/textarea";
-import { FieldError } from "../upstream/base/field";
+import { Field, FieldLabel, FieldTitle, FieldDescription, FieldContent, FieldSet, FieldLegend, FieldGroup, FieldSeparator, FieldError } from "../upstream/base/field";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -119,5 +119,46 @@ function FeedbackPanel({ mode }) {
   </section>;
 }
 function FieldFeedback() {return <div style={{display:"flex",width:920,height:420}}><FeedbackPanel mode="light"/><FeedbackPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> :
+function FieldsPanel({ mode }) {
+  const [disabled,setDisabled]=React.useState(false);
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",height:"100%",padding:24,display:"flex",flexDirection:"column",gap:16,background:"var(--background)",color:"var(--foreground)"}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Account settings</h2>
+    <FieldSet disabled={disabled} data-testid={`${mode}-set`}>
+      <FieldLegend data-testid={`${mode}-legend`}>Profile</FieldLegend>
+      <FieldDescription data-testid={`${mode}-legend-description`}>Choose how your account appears.</FieldDescription>
+      <FieldGroup data-testid={`${mode}-group`}>
+        <Field data-testid={`${mode}-email-field`} data-invalid="true" data-disabled={disabled}>
+          <FieldLabel data-testid={`${mode}-email-label`} htmlFor={`${mode}-email-input`}>Email address</FieldLabel>
+          <Input data-testid={`${mode}-email-input`} id={`${mode}-email-input`} aria-invalid="true" placeholder="name@example.com" aria-describedby={`${mode}-email-description ${mode}-email-error`}/>
+          <FieldDescription id={`${mode}-email-description`} data-testid={`${mode}-email-description`}>Used for important account updates.</FieldDescription>
+          <FieldError id={`${mode}-email-error`} data-testid={`${mode}-email-error`} errors={[{message:"Enter a valid email address."}]}/>
+        </Field>
+        <Field orientation="horizontal" data-testid={`${mode}-notification-field`} data-disabled={disabled}>
+          <Checkbox id={`${mode}-notification`} data-testid={`${mode}-notification`} aria-label="Product updates"/>
+          <FieldContent data-testid={`${mode}-notification-content`}>
+            <FieldLabel data-testid={`${mode}-notification-label`} htmlFor={`${mode}-notification`}>Product updates</FieldLabel>
+            <FieldDescription>Receive occasional product news.</FieldDescription>
+          </FieldContent>
+        </Field>
+        <FieldSeparator data-testid={`${mode}-separator`}>Or continue with</FieldSeparator>
+        <Field orientation="responsive" data-testid={`${mode}-responsive-field`} data-disabled={disabled}>
+          <FieldLabel data-testid={`${mode}-timezone-label`} htmlFor={`${mode}-timezone`}>Timezone</FieldLabel>
+          <Input id={`${mode}-timezone`} data-testid={`${mode}-timezone`} aria-label="Timezone" defaultValue="UTC" style={{width:260,flexShrink:0}}/>
+        </Field>
+        <FieldLabel data-testid={`${mode}-wrapped-label`} htmlFor={`${mode}-security`}>
+          <Field orientation="horizontal" data-testid={`${mode}-wrapped-field`} data-disabled={disabled}>
+            <Checkbox id={`${mode}-security`} data-testid={`${mode}-security`} aria-label="Security alerts" defaultChecked/>
+            <FieldContent>
+              <FieldTitle>Security alerts</FieldTitle>
+              <FieldDescription>Keep account protection enabled.</FieldDescription>
+            </FieldContent>
+          </Field>
+        </FieldLabel>
+      </FieldGroup>
+    </FieldSet>
+    <Button data-testid={`${mode}-toggle-fields`} style={{alignSelf:"flex-start"}} onClick={()=>setDisabled(!disabled)}>Toggle disabled</Button>
+  </section>;
+}
+function Fields() {return <div style={{display:"flex",width:"100%",height:860}}><FieldsPanel mode="light"/><FieldsPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

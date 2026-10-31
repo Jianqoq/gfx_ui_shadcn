@@ -24,6 +24,8 @@ const CHECK: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height
 pub struct CheckboxProps<'a> {
     pub accessible_name: &'a str,
     pub indeterminate: Option<&'a StateCell<bool>>,
+    /// The containing FieldLabel's native focus-visible state suppresses the inner ring.
+    pub field_label_focus: Option<&'a StateCell<bool>>,
 }
 #[component(hierarchy:root {surface {indicator} ring},initialize:initialize)]
 pub struct Checkbox {
@@ -49,11 +51,12 @@ fn colors(
     checked: bool,
     mixed: bool,
     invalid: bool,
+    field_label_focus: bool,
 ) -> ControlColors {
     let dark = t.mode == Mode::Dark;
     // Base suppresses data-checked while mixed; the pinned wrapper still renders its Check glyph.
     let selected = checked && !mixed;
-    ControlColors {
+    let mut colors = ControlColors {
         background: if selected {
             t.primary
         } else if dark {
@@ -89,7 +92,12 @@ fn colors(
         } else {
             Color::TRANSPARENT
         },
+    };
+    if field_label_focus {
+        colors.border = if selected { t.primary } else { t.input };
+        colors.ring = Color::TRANSPARENT;
     }
+    colors
 }
 impl Checkbox {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -149,6 +157,7 @@ impl Checkbox {
         let checked = state.checked.clone();
         let invalid = state.invalid.clone();
         let paint_mixed = mixed.clone();
+        let parent_focus = props.field_label_focus.cloned().unwrap_or_default();
         let palette = self.bindings.cell(
             [
                 tokens.dependency(),
@@ -156,6 +165,7 @@ impl Checkbox {
                 checked.dependency(),
                 mixed.dependency(),
                 invalid.dependency(),
+                parent_focus.dependency(),
             ],
             move || {
                 colors(
@@ -164,6 +174,7 @@ impl Checkbox {
                     checked.get_val(),
                     paint_mixed.get_val(),
                     invalid.get_val(),
+                    parent_focus.get_val(),
                 )
             },
         );
@@ -210,5 +221,36 @@ impl Checkbox {
                 if disabled.get_val() { 0.5 } else { 1.0 }
             }));
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod field_label_tests {
+    use super::*;
+    #[test]
+    fn a_focused_containing_label_owns_the_ring_and_control_border_priority() {
+        for mode in [Mode::Light, Mode::Dark] {
+            let t = Tokens::neutral(mode);
+            for (checked, mixed) in [(false, false), (true, false), (true, true)] {
+                let interaction = Interaction {
+                    focused: true,
+                    ..Default::default()
+                };
+                let normal = colors(t, interaction, checked, mixed, true, false);
+                let contained = colors(t, interaction, checked, mixed, true, true);
+                assert_ne!(normal.ring, Color::TRANSPARENT);
+                assert_eq!(contained.ring, Color::TRANSPARENT);
+                assert_eq!(
+                    contained.border,
+                    if checked && !mixed {
+                        t.primary
+                    } else {
+                        t.input
+                    }
+                );
+                assert_eq!(contained.background, normal.background);
+                assert_eq!(contained.foreground, normal.foreground);
+            }
+        }
     }
 }

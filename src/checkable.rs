@@ -77,7 +77,8 @@ pub(crate) fn install<W: Widget>(
     widget
         .accessible_name(name)
         .semantic_checked(&state.checked)
-        .semantic_invalid(&state.invalid);
+        .semantic_invalid(&state.invalid)
+        .semantic_read_only(&state.read_only);
     let state = state.clone();
     widget.on_activated(ctx, move |e| {
         state.request(|next| match &events.on_checked_change {

@@ -1,0 +1,400 @@
+use gfx_ui_shadcn::{
+    field::{
+        ControlKind, DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription,
+        FieldError, FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps,
+        FieldProps, FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
+    },
+    gfx_ui::{
+        build::Widget,
+        elements::Rect,
+        layout::StyleExt,
+        macros::component,
+        prelude::*,
+        semantics::SemanticRole,
+        testing::{semantic_snapshot, with_build_context},
+    },
+    input::{Input, InputEvents, InputProps},
+    style::Style,
+    theme::Theme,
+};
+#[component(hierarchy:root {label input description error})]
+struct Email {
+    #[child]
+    root: Field,
+    #[child]
+    label: FieldLabel,
+    #[child]
+    input: Input,
+    #[child]
+    description: FieldDescription,
+    #[child]
+    error: FieldError,
+}
+impl Email {
+    fn configure(
+        &mut self,
+        ctx: &mut gfx_ui_shadcn::gfx_ui::build::BuildContext,
+        theme: &Theme,
+    ) -> anyhow::Result<()> {
+        let state = FieldState::default();
+        state.invalid.set(true);
+        self.root.configure(theme, &state, FieldProps::default());
+        let scope = self.root.context().clone();
+        let value = scope.text_state("");
+        self.input.configure(
+            ctx,
+            theme,
+            &value,
+            InputProps {
+                accessible_name: "Email",
+                ..Default::default()
+            },
+            InputEvents::default(),
+        )?;
+        self.root.style_text_control(&mut self.input.root);
+        self.label.configure(
+            ctx,
+            theme,
+            &scope,
+            FieldLabelProps {
+                text: "Email",
+                target: Some(self.input.id()),
+                ..Default::default()
+            },
+        )?;
+        self.label
+            .link()
+            .connect(ctx, &mut *self.input, ControlKind::Text)?;
+        self.description.configure(
+            theme,
+            "Account updates",
+            DescriptionPosition::BeforeFinalSibling,
+        );
+        self.error.configure(
+            ctx,
+            theme,
+            &FieldErrorState::new(vec![Some("Invalid email".into())]),
+        )?;
+        self.input
+            .semantic_described_by([self.description.id()])
+            .semantic_error_message(self.error.id());
+        Ok(())
+    }
+}
+#[test]
+fn field_parts_compose_directly_in_an_external_native_hierarchy_with_browser_geometry() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut email = Email::build(ctx).unwrap();
+        email.configure(ctx, &theme).unwrap();
+        let s = semantic_snapshot(&mut *email, ctx, (400.0, 300.0)).unwrap();
+        assert_eq!(email.root.root.get_size().1, 107.0);
+        assert_eq!(email.label.root.get_size().1, 14.0);
+        assert_eq!(email.description.root.get_size().1, 21.0);
+        let label = email.label.get_base().world_bounds();
+        let input = email.input.get_base().world_bounds();
+        assert_eq!(input.y0, label.y1 + 8.0);
+        assert_eq!(
+            email.description.get_base().world_bounds().y0,
+            input.y1 + 4.0
+        );
+        let input = s
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::TextField)
+            .unwrap();
+        let label = s
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Label && n.name.as_deref() == Some("Email"))
+            .unwrap();
+        assert_eq!(input.labelled_by, [label.id]);
+        assert_eq!(input.invalid, Some(true));
+    });
+}
+#[component(hierarchy:root {label input})]
+struct Responsive {
+    #[child]
+    root: Field,
+    #[child]
+    label: FieldLabel,
+    #[child]
+    input: Input,
+}
+#[test]
+fn responsive_fields_use_the_container_breakpoint_and_preserve_node_identity() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let group = FieldGroupContext::default();
+        let mut field = Responsive::build(ctx).unwrap();
+        field.root.configure(
+            &theme,
+            &FieldState::default(),
+            FieldProps {
+                orientation: Orientation::Responsive,
+                group: Some(&group),
+                ..Default::default()
+            },
+        );
+        let scope = field.root.context().clone();
+        field
+            .input
+            .configure(
+                ctx,
+                &theme,
+                &scope.text_state("UTC"),
+                InputProps {
+                    accessible_name: "Timezone",
+                    ..Default::default()
+                },
+                InputEvents::default(),
+            )
+            .unwrap();
+        field.root.style_text_control(&mut field.input.root);
+        field.input.width(px(100.0));
+        field
+            .label
+            .configure(
+                ctx,
+                &theme,
+                &scope,
+                FieldLabelProps {
+                    text: "Timezone",
+                    target: Some(field.input.id()),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        let ids = (field.id(), field.label.id(), field.input.id());
+        for (width, horizontal) in [
+            (0.0, false),
+            (447.0, false),
+            (447.99, false),
+            (448.0, true),
+            (600.0, true),
+            (320.0, false),
+        ] {
+            group.inline_size.set(width);
+            semantic_snapshot(&mut *field, ctx, (400.0, 200.0)).unwrap();
+            assert_eq!(field.root.context().horizontal.get_val(), horizontal);
+            assert_eq!(
+                field.root.root.get_size().1,
+                if horizontal { 32.0 } else { 54.0 }
+            );
+            assert_eq!((field.id(), field.label.id(), field.input.id()), ids);
+        }
+        group.inline_size.set(600.0);
+        theme.style.set(Style::Vega);
+        semantic_snapshot(&mut *field, ctx, (400.0, 200.0)).unwrap();
+        assert_eq!(field.root.root.get_size().1, 36.0);
+    });
+}
+#[component(hierarchy:root {a b})]
+struct Group {
+    #[child]
+    root: FieldGroup,
+    #[child]
+    a: Rect,
+    #[child]
+    b: Rect,
+}
+#[component(hierarchy:root {a b})]
+struct Content {
+    #[child]
+    root: FieldContent,
+    #[child]
+    a: Rect,
+    #[child]
+    b: Rect,
+}
+#[test]
+fn group_and_content_spacing_follow_styles_and_reconfiguration_without_remounting() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut group = Group::build(ctx).unwrap();
+        group.a.height(px(10.0));
+        group.b.height(px(10.0));
+        group
+            .root
+            .configure(ctx, &theme, GroupKind::Default, false)
+            .unwrap();
+        for (style, height) in [(Style::Nova, 40.0), (Style::Vega, 48.0)] {
+            theme.style.set(style);
+            semantic_snapshot(&mut *group, ctx, (400.0, 200.0)).unwrap();
+            assert_eq!(group.root.root.get_size().1, height);
+        }
+        group
+            .root
+            .configure(ctx, &theme, GroupKind::Default, true)
+            .unwrap();
+        semantic_snapshot(&mut *group, ctx, (400.0, 200.0)).unwrap();
+        assert_eq!(group.root.root.get_size().1, 36.0);
+        group
+            .root
+            .configure(ctx, &theme, GroupKind::Checkbox, false)
+            .unwrap();
+        semantic_snapshot(&mut *group, ctx, (400.0, 200.0)).unwrap();
+        assert_eq!(group.root.root.get_size().1, 32.0);
+        let mut content = Content::build(ctx).unwrap();
+        content.a.height(px(10.0));
+        content.b.height(px(10.0));
+        content.root.configure(&theme);
+        for (style, height) in [(Style::Nova, 22.0), (Style::Vega, 24.0)] {
+            theme.style.set(style);
+            semantic_snapshot(&mut *content, ctx, (400.0, 200.0)).unwrap();
+            assert_eq!(content.root.root.get_size().1, height);
+        }
+    });
+}
+#[test]
+fn fieldset_disables_its_content_while_the_first_legend_remains_operable() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(false);
+        let mut set = FieldSet::build(ctx).unwrap();
+        set.configure(&theme, Some(&disabled), GroupKind::Default);
+        set.legend.configure(
+            &theme,
+            FieldTextProps {
+                text: "Profile",
+                custom: true,
+            },
+            LegendVariant::Legend,
+        );
+        set.legend
+            .content
+            .handle()
+            .push_with::<gfx_ui_shadcn::button::Button, _>(|button, ctx| {
+                button.configure(
+                    ctx,
+                    &Theme::default(),
+                    gfx_ui_shadcn::button::ButtonProps {
+                        label: "Legend action",
+                        ..Default::default()
+                    },
+                    Default::default(),
+                )?;
+                Ok(())
+            })
+            .unwrap();
+        set.content
+            .handle()
+            .push_with::<Input, _>(|input, ctx| {
+                input.configure(
+                    ctx,
+                    &Theme::default(),
+                    &gfx_ui_shadcn::input::InputState::new(""),
+                    InputProps {
+                        accessible_name: "Body input",
+                        ..Default::default()
+                    },
+                    InputEvents::default(),
+                )?;
+                Ok(())
+            })
+            .unwrap();
+        for off in [false, true, false] {
+            disabled.set(off);
+            let s = semantic_snapshot(&mut *set, ctx, (400.0, 200.0)).unwrap();
+            let input = s
+                .nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("Body input"))
+                .unwrap();
+            let legend = s
+                .nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("Legend action"))
+                .unwrap();
+            assert_eq!(input.disabled, off);
+            assert_eq!(input.focusable, !off);
+            assert!(!legend.disabled);
+            assert!(legend.focusable);
+            let group = s
+                .nodes
+                .iter()
+                .find(|n| n.role == SemanticRole::Group)
+                .unwrap();
+            assert_eq!(group.labelled_by.len(), 1);
+        }
+    });
+}
+#[test]
+fn field_context_combines_its_own_and_fieldset_disability_and_retires_previous_sources() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let first = FieldState::default();
+        let second = FieldState::default();
+        let parent = gfx_ui_shadcn::field::FieldSetContext::default();
+        let mut field = Field::build(ctx).unwrap();
+        field.configure(
+            &theme,
+            &first,
+            FieldProps {
+                fieldset: Some(&parent),
+                ..Default::default()
+            },
+        );
+        field.configure(
+            &theme,
+            &second,
+            FieldProps {
+                fieldset: Some(&parent),
+                ..Default::default()
+            },
+        );
+        first.disabled.set(true);
+        first.invalid.set(true);
+        assert!(!field.context().disabled.get_val());
+        assert!(!field.context().invalid.get_val());
+        parent.disabled.set(true);
+        assert!(field.context().disabled.get_val());
+        parent.disabled.set(false);
+        second.disabled.set(true);
+        assert!(field.context().disabled.get_val());
+        second.disabled.set(false);
+        assert!(!field.context().disabled.get_val());
+        second.invalid.set(true);
+        assert!(field.context().invalid.get_val());
+        let scope = field.context().clone();
+        let input = scope.text_state("A");
+        let checkbox = scope.checkable_state(false);
+        assert!(input.invalid.get_val() && checkbox.invalid.get_val());
+    });
+}
+#[test]
+fn invalid_label_replacement_does_not_retire_the_existing_name_and_configuration() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut label = FieldLabel::build(ctx).unwrap();
+        let field = FieldContext::default();
+        label
+            .configure(
+                ctx,
+                &theme,
+                &field,
+                FieldLabelProps {
+                    text: "Keep",
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        let id = label.id();
+        assert!(
+            label
+                .configure(
+                    ctx,
+                    &theme,
+                    &field,
+                    FieldLabelProps {
+                        text: "Lost",
+                        target: Some(id),
+                        ..Default::default()
+                    }
+                )
+                .is_err()
+        );
+        let s = semantic_snapshot(&mut *label, ctx, (200.0, 80.0)).unwrap();
+        assert!(s.nodes.iter().any(|n| n.name.as_deref() == Some("Keep")));
+    });
+}

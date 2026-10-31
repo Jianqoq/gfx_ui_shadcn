@@ -51,6 +51,7 @@ impl CheckboxExample {
             CheckboxProps {
                 accessible_name: name,
                 indeterminate: Some(&StateCell::new(mixed)),
+                field_label_focus: None,
             },
             CheckableEvents::default(),
         )?;

@@ -26,6 +26,7 @@ fn checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live() {
                 CheckboxProps {
                     accessible_name: "Select all",
                     indeterminate: Some(&mixed),
+                    field_label_focus: None,
                 },
                 CheckableEvents::default(),
             )
@@ -163,5 +164,38 @@ fn checkable_controls_reject_missing_accessible_names() {
                 )
                 .is_err()
         );
+    });
+}
+
+#[test]
+fn checkable_readonly_metadata_is_live_and_independent_from_disability_and_value() {
+    with_build_context(|ctx| {
+        let state = CheckableState::new(true);
+        let mut checkbox = Checkbox::build(ctx).unwrap();
+        checkbox
+            .configure(
+                ctx,
+                &Theme::default(),
+                &state,
+                CheckboxProps {
+                    accessible_name: "Read only",
+                    ..Default::default()
+                },
+                CheckableEvents::default(),
+            )
+            .unwrap();
+        for readonly in [false, true, false] {
+            state.read_only.set(readonly);
+            let s = semantic_snapshot(&mut *checkbox, ctx, (100.0, 50.0)).unwrap();
+            let node = s
+                .nodes
+                .iter()
+                .find(|n| n.role == SemanticRole::Checkbox)
+                .unwrap();
+            assert_eq!(node.read_only, Some(readonly));
+            assert_eq!(node.checked, Some(true));
+            assert!(!node.disabled);
+            assert!(node.focusable);
+        }
     });
 }
