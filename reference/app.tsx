@@ -7,6 +7,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Checkbox } from "../upstream/base/checkbox";
 import { Switch } from "../upstream/base/switch";
 import { Progress, ProgressLabel, ProgressValue } from "../upstream/base/progress";
+import { Plus } from "lucide-react";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -51,5 +52,20 @@ function Foundation() {
     <p>{status}</p>
   </main>;
 }
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> :
+function Buttons() {
+  return <div style={{display:"flex",width:920,height:580}}>{["light","dark"].map(mode=><section key={mode} className={`style-${style} ${mode === "dark" ? "dark" : ""}`}
+    style={{...theme(mode),width:"50%",padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:12}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Button states</h2>
+    {[
+      ["Default",{}], ["Expanded outline",{variant:"outline","aria-expanded":true}],
+      ["Expanded secondary",{variant:"secondary","aria-expanded":true}], ["Expanded ghost",{variant:"ghost","aria-expanded":true}],
+      ["Invalid",{"aria-invalid":true}], ["Disabled invalid",{disabled:true,"aria-invalid":true}],
+      ["Popup",{"aria-haspopup":"dialog"}], ["Link",{variant:"link"}],
+      ["Add item",{}], ["Icon",{size:"icon-sm","aria-label":"Icon"}], ["Destructive",{variant:"destructive"}],
+    ].map(([label,props])=><Button key={label} data-testid={`${mode}-button-${label}`} {...props}>
+      {label === "Icon" ? <Plus/> : label === "Add item" ? <><Plus data-icon="inline-start"/>{label}</> : label}
+    </Button>)}
+  </section>)}</div>;
+}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

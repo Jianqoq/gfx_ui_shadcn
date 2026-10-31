@@ -137,6 +137,7 @@ impl Default for Tokens {
 pub struct Theme {
     pub tokens: StateCell<Tokens>,
     pub style: StateCell<Style>,
+    pub motion: StateCell<gfx_ui::animation::VisualTransition>,
 }
 impl Default for Theme {
     fn default() -> Self {
@@ -148,6 +149,9 @@ impl Theme {
         Self {
             tokens: StateCell::new(Tokens::neutral(mode)),
             style: StateCell::new(style),
+            motion: StateCell::new(gfx_ui::animation::VisualTransition::Animated(
+                std::time::Duration::from_millis(150),
+            )),
         }
     }
     pub fn set_mode(&self, mode: Mode) {
@@ -169,21 +173,23 @@ fn linear(v: u8) -> f64 {
         ((x + 0.055) / 1.055).powf(2.4)
     }
 }
-fn oklch(color: Color) -> [f64; 3] {
+pub(crate) fn oklab(color: Color) -> [f64; 3] {
     let (r, g, b) = (linear(color.r), linear(color.g), linear(color.b));
     let l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b).cbrt();
     let m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b).cbrt();
     let s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b).cbrt();
     let a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
     let b = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-    [
-        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-        a.hypot(b),
-        b.atan2(a),
-    ]
+    [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, a, b]
+}
+fn oklch(color: Color) -> [f64; 3] {
+    let [light, a, b] = oklab(color);
+    [light, a.hypot(b), b.atan2(a)]
 }
 fn from_oklch([light, chroma, hue]: [f64; 3], alpha: f64) -> Color {
-    let (a, b) = (chroma * hue.cos(), chroma * hue.sin());
+    from_oklab([light, chroma * hue.cos(), chroma * hue.sin()], alpha)
+}
+pub(crate) fn from_oklab([light, a, b]: [f64; 3], alpha: f64) -> Color {
     let l = (light + 0.3963377774 * a + 0.2158037573 * b).powi(3);
     let m = (light - 0.1055613458 * a - 0.0638541728 * b).powi(3);
     let s = (light - 0.0894841775 * a - 1.291485548 * b).powi(3);

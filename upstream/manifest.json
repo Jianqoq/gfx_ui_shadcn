@@ -187,7 +187,13 @@
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
-        "docs/screenshots/browser-foundation.png"
+        "docs/screenshots/browser-foundation.png",
+        "docs/screenshots/native-buttons.png",
+        "docs/screenshots/browser-buttons.png",
+        "docs/screenshots/native-buttons-focus.png",
+        "docs/screenshots/browser-buttons-focus.png",
+        "docs/screenshots/native-buttons-link.png",
+        "docs/screenshots/browser-buttons-link.png"
       ],
       "status": "in_progress"
     },

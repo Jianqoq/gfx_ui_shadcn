@@ -7,6 +7,7 @@ pub mod checkable;
 pub mod checkbox;
 mod interaction;
 pub mod label;
+mod motion;
 pub mod progress;
 pub mod separator;
 pub mod style;

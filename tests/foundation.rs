@@ -311,3 +311,151 @@ fn card_ring_does_not_consume_layout_and_footer_border_does() {
         assert_eq!(card.footer.root.get_size().1, 65.0);
     });
 }
+
+#[test]
+fn button_invalid_and_expanded_state_stay_live_and_can_be_cleared() {
+    with_build_context(|ctx| {
+        let mut button = Button::build(ctx).unwrap();
+        let theme = Theme::default();
+        let invalid = StateCell::new(true);
+        let expanded = StateCell::new(true);
+        button
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Options",
+                    invalid: Some(&invalid),
+                    expanded: Some(&expanded),
+                    has_popup: true,
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        let id = button.id();
+        let snapshot = semantic_snapshot(&mut *button, ctx, (200.0, 50.0)).unwrap();
+        let node = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Button)
+            .unwrap();
+        assert_eq!(node.invalid, Some(true));
+        assert_eq!(node.expanded, Some(true));
+        invalid.set(false);
+        expanded.set(false);
+        let snapshot = semantic_snapshot(&mut *button, ctx, (200.0, 50.0)).unwrap();
+        let node = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Button)
+            .unwrap();
+        assert_eq!(node.invalid, Some(false));
+        assert_eq!(node.expanded, Some(false));
+        button
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Save",
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        let snapshot = semantic_snapshot(&mut *button, ctx, (200.0, 50.0)).unwrap();
+        assert_eq!(
+            snapshot
+                .nodes
+                .iter()
+                .find(|n| n.role == SemanticRole::Button)
+                .unwrap()
+                .expanded,
+            None
+        );
+        assert_eq!(button.id(), id);
+    });
+}
+
+const BUTTON_ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M0 0h24v24H0z" fill="currentColor"/></svg>"#;
+#[test]
+fn inline_icons_use_the_official_leading_and_trailing_padding() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut button = Button::build(ctx).unwrap();
+        for (size, padding) in [
+            (ButtonSize::Xs, 6.0),
+            (ButtonSize::Sm, 6.0),
+            (ButtonSize::Default, 8.0),
+            (ButtonSize::Lg, 8.0),
+        ] {
+            button
+                .configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: "Save",
+                        size,
+                        leading_icon: Some(BUTTON_ICON),
+                        trailing_icon: Some(BUTTON_ICON),
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+                .unwrap();
+            semantic_snapshot(&mut *button, ctx, (300.0, 60.0)).unwrap();
+            let left =
+                button.leading.get_base().world_bounds().x0 as f32 - button.root.get_taffy_pos().0;
+            let right = button.root.get_taffy_pos().0 + button.root.get_size().0
+                - button.trailing.get_base().world_bounds().x0 as f32
+                - button.trailing.get_base().world_bounds().width() as f32;
+            assert_eq!(left, padding + 1.0);
+            assert_eq!(right, padding + 1.0);
+        }
+    });
+}
+#[test]
+fn invalid_icon_configuration_preserves_existing_text_and_model_bindings() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let old = StateCell::new(false);
+        let mut button = Button::build(ctx).unwrap();
+        button
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Save",
+                    disabled: Some(&old),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        assert!(
+            button
+                .configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: "Delete",
+                        leading_icon: Some(BUTTON_ICON),
+                        trailing_icon: Some("not an svg"),
+                        ..Default::default()
+                    },
+                    ButtonEvents::default()
+                )
+                .is_err()
+        );
+        old.set(true);
+        let snapshot = semantic_snapshot(&mut *button, ctx, (300.0, 60.0)).unwrap();
+        let node = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Button)
+            .unwrap();
+        assert_eq!(node.name.as_deref(), Some("Save"));
+        assert!(node.disabled);
+        assert_eq!(button.label.get_buffer().lines[0].text(), "Save");
+    });
+}

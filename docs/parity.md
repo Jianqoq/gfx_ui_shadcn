@@ -9,12 +9,12 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Twenty-one release tests and both native pointer/keyboard scenarios pass.
+Vega has separate size recipes. Thirty release tests and three native pointer/keyboard scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
 
-Known foundation gaps: animated transitions, complete Button link/expanded/invalid/pressed styling,
+Known foundation gaps: remaining transition cases and system reduced-motion integration,
 Badge render/interactive composition, all standalone Card part composition and image/edge-to-edge
 cases, label associations and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
@@ -24,7 +24,7 @@ inventory is fixed; these gaps are work remaining, not exceptions to the complet
 
 Checkbox, Switch and every exported Progress part now have native implementations, release
 semantic/edge tests and a real light/dark window acceptance scene. These entries remain
-`in_progress`: transitions, expanded pointer hit targets, form/label composition, native read-only
+`in_progress`: checkable/progress transitions, expanded pointer hit targets, form/label composition, native read-only
 metadata, Vega shadow details and matching browser reference captures still require parity work.
 The native scenario checks pointer/Space/Enter activation, disabled Tab skipping, read-only state,
 mixed semantics, progress independence, group opacity and the uncropped outer validation ring.
@@ -49,6 +49,19 @@ These observations are recorded differences, not silently accepted completion cl
 ![Official browser control states](screenshots/browser-controls.png)
 
 ![Official browser foundation](screenshots/browser-foundation.png)
+
+## Button state and motion reference
+
+Button now includes reactive expanded/invalid state, Link hover underlines, disabled opacity,
+inline/icon-only sizes and retargetable color/opacity/pressed transitions. Real native and pinned
+browser tests assert pointer hold outside, Space vs Enter pressed visuals and popup suppression.
+The browser matrix caught dark Outline/Ghost selector precedence errors; regression tests now
+cover the actual computed styles. Failed SVG reconfiguration is atomic and covered by regression.
+Button remains `in_progress`: full composition and native/browser font metrics still need review.
+
+![Native button states](screenshots/native-buttons.png)
+
+![Official browser button states](screenshots/browser-buttons.png)
 
 ## Next work and final gate
 

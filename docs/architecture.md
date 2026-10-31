@@ -44,3 +44,18 @@ Checkbox explicitly uses Space-only semantic keyboard activation. Enter must not
 value; form submission remains the form controller's responsibility. Switch keeps Enter+Space.
 The same native and pinned Base UI 1.6.0 scenes assert the underlying mixed checkbox value, not
 just aria-checked="mixed", because mixed accessibility text can conceal an incorrect toggle.
+
+Button uses the same bounded opacity surface/external-ring split as checkable controls. Every SVG
+is parsed before model retirement, so a failed icon replacement leaves the previous text, events
+and disabled source intact. Link underlines are drawn against shaped text baselines and do not
+alter layout. Expanded/invalid state is reactive and cleared on reconfiguration when absent.
+Dark Outline and dark hovered Ghost intentionally follow Tailwind's higher-priority dark rules,
+including when expanded; the browser state matrix exposed and fixes this root-cause discrepancy.
+
+Transitions retain one paused timeline per bound value. They retarget from the painted value,
+shorten a reversal, interpolate premultiplied Oklab colors and use Tailwind's standard timing curve.
+`Theme.motion` defaults to 150ms; `VisualTransition::Instant` applies immediately and cancels pending
+motion. Replacement/unmount cancels the retired timeline. Native and official browser scenarios
+assert held-pointer continuation outside the button, Space-only pressed visuals, immediate Enter
+activation and suppression of the one-pixel press translation for popup triggers. Pointer and Space
+press facts are independent; blur or disabling clears both. No content remount is used for hover.

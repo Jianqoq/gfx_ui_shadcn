@@ -1,15 +1,16 @@
-//! Base Button: semantic activation, all six variants and all eight official sizes.
+//! Base Button: native semantic activation and the complete official visual state model.
 pub use crate::style::{Size as ButtonSize, Variant as ButtonVariant};
 use crate::{
     bindings::Bindings,
     interaction::Control,
+    motion,
     style::button_colors,
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
-    Brush,
+    Brush, Color,
     build::{BuildContext, Widget},
-    elements::{Rect, Svg, Text},
+    elements::{Rect, Svg, SvgDocument, Text},
     interaction::component_event::Activated,
     layout::StyleExt,
     macros::component,
@@ -17,7 +18,7 @@ use gfx_ui::{
     props::{BorderRadius, BorderWidths},
     scene::event_ctx::EventCtx,
     semantics::SemanticRole,
-    text::{TextAlign, TextWeight, TextWrap},
+    text::{TextAlign, TextUnderline, TextWeight, TextWrap},
     var::StateCell,
 };
 use std::rc::Rc;
@@ -28,6 +29,8 @@ pub struct ButtonProps<'a> {
     pub variant: ButtonVariant,
     pub size: ButtonSize,
     pub disabled: Option<&'a StateCell<bool>>,
+    pub invalid: Option<&'a StateCell<bool>>,
+    pub expanded: Option<&'a StateCell<bool>>,
     pub leading_icon: Option<&'a str>,
     pub trailing_icon: Option<&'a str>,
     pub accessible_name: Option<&'a str>,
@@ -45,13 +48,14 @@ impl ButtonEvents {
         }
     }
 }
-
-#[component(hierarchy:root {leading label trailing ring},initialize:initialize)]
+#[component(hierarchy:root {surface {leading label trailing} ring},initialize:initialize)]
 pub struct Button {
-    // Opacity is a subtree operation, so icons, thumb and text fade with the control.
+    #[child]
+    pub root: Rect,
+    // Opacity applies to the surface, while the external ring keeps its full extent.
     #[child]
     #[opacity]
-    pub root: Rect,
+    pub surface: Rect,
     #[child]
     pub leading: Svg,
     #[child]
@@ -82,40 +86,89 @@ impl Button {
         {
             return Err(anyhow::anyhow!("An icon-only Button requires an accessible name").into());
         }
-        self.drop_events(ctx)?;
-        self.bindings.clear();
         let disabled = props
             .disabled
             .cloned()
             .unwrap_or_else(|| StateCell::new(false));
+        let invalid = props
+            .invalid
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(false));
+        let expanded = props
+            .expanded
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(false));
+        let initial = button_colors(
+            theme.tokens.get_val(),
+            props.variant,
+            self.control.state.get_val(),
+            expanded.get_val(),
+            invalid.get_val(),
+        );
+        // Validate every asset before retiring the current model: a failed second icon is atomic.
+        let leading = props
+            .leading_icon
+            .map(|s| SvgDocument::parse(s, initial.foreground))
+            .transpose()?;
+        let trailing = props
+            .trailing_icon
+            .map(|s| SvgDocument::parse(s, initial.foreground))
+            .transpose()?;
+        let underline = TextUnderline::new(4.0, 1.0).map_err(anyhow::Error::new)?;
+        self.drop_events(ctx)?;
+        self.bindings.clear();
+        self.drop_animations(ctx)?;
         self.control
             .install(self.root.as_mut(), ctx, &self.bindings, &disabled);
-        let state = self.control.state.clone();
         let tokens = theme.tokens.clone();
+        let state = self.control.state.clone();
         let variant = props.variant;
-        let colors = self
-            .bindings
-            .cell([tokens.dependency(), state.dependency()], move || {
-                button_colors(tokens.get_val(), variant, state.get_val())
-            });
-        let paint = |pick: fn(crate::style::ControlColors) -> gfx_ui::Color| {
-            let colors = colors.clone();
-            self.bindings.value([colors.dependency()], move || {
-                Brush::Solid(pick(colors.get_val()))
-            })
+        let invalid_source = invalid.clone();
+        let expanded_source = expanded.clone();
+        let target = self.bindings.cell(
+            [
+                tokens.dependency(),
+                state.dependency(),
+                invalid.dependency(),
+                expanded.dependency(),
+            ],
+            move || {
+                button_colors(
+                    tokens.get_val(),
+                    variant,
+                    state.get_val(),
+                    expanded_source.get_val(),
+                    invalid_source.get_val(),
+                )
+            },
+        );
+        let colors = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            target.as_state(),
+            &theme.motion,
+        );
+        let paint = |pick: fn(crate::style::ControlColors) -> Color| {
+            let p = colors.clone();
+            self.bindings
+                .value([p.dependency()], move || Brush::Solid(pick(p.get_val())))
         };
         self.root
+            .color(Color::TRANSPARENT)
+            .border_widths(BorderWidths::all(0.0));
+        self.surface
             .color(paint(|p| p.background))
             .border_color(paint(|p| p.border));
         self.label.color(paint(|p| p.foreground));
-        let fg = colors.clone();
+        let p = colors.clone();
         let fg = self
             .bindings
-            .cell([fg.dependency()], move || fg.get_val().foreground);
+            .cell([p.dependency()], move || p.get_val().foreground);
         self.leading.current_color(&fg);
         self.trailing.current_color(&fg);
         self.ring
-            .color(gfx_ui::Color::TRANSPARENT)
+            .color(Color::TRANSPARENT)
             .border_color(paint(|p| p.ring));
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
@@ -130,45 +183,66 @@ impl Button {
             self.bindings
                 .cell([m.dependency()], move || pick(m.get_val()))
         };
+        let m = metrics.clone();
+        let height = self.bindings.cell([m.dependency()], move || {
+            gfx_ui::lib::taffy::Dimension::length(m.get_val().height)
+        });
         self.root
-            .height(&self.bindings.cell([metrics.dependency()], {
-                let m = metrics.clone();
-                move || gfx_ui::lib::taffy::Dimension::length(m.get_val().height)
-            }))
+            .height(&height)
             .flex_shrink(0.0)
             .flex_direction(flex_row())
             .align_items(align_center())
+            .justify_content(justify_center());
+        if metrics.get_val().square {
+            self.root.width(&height);
+        } else {
+            self.root.width(gfx_ui::lib::taffy::Dimension::auto());
+        }
+        self.surface
+            .height(pct(100.0))
+            .width(gfx_ui::lib::taffy::Dimension::auto())
+            .min_width(px(0.0))
+            .flex_grow(1.0)
+            .flex_direction(flex_row())
+            .align_items(align_center())
             .justify_content(justify_center())
-            .gap(&self.bindings.cell([metrics.dependency()], {
-                let m = metrics.clone();
-                move || gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().gap)
-            }))
-            .pad_left(&self.bindings.cell([metrics.dependency()], {
-                let m = metrics.clone();
-                move || gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().padding)
-            }))
-            .pad_right(&self.bindings.cell([metrics.dependency()], {
-                let m = metrics.clone();
-                move || gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().padding)
-            }))
             .border_widths(BorderWidths::all(1.0));
+        let m = metrics.clone();
+        self.surface
+            .gap(&self.bindings.cell([m.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().gap)
+            }));
+        for (leading, has_icon) in [
+            (true, props.leading_icon.is_some()),
+            (false, props.trailing_icon.is_some()),
+        ] {
+            let m = metrics.clone();
+            let padding = self.bindings.cell([m.dependency()], move || {
+                let m = m.get_val();
+                gfx_ui::lib::taffy::LengthPercentage::length(if m.square {
+                    0.0
+                } else if has_icon {
+                    if matches!(size, ButtonSize::Xs | ButtonSize::Sm) {
+                        6.0
+                    } else {
+                        8.0
+                    }
+                } else {
+                    m.padding
+                })
+            });
+            if leading {
+                self.surface.pad_left(&padding);
+            } else {
+                self.surface.pad_right(&padding);
+            }
+        }
         let m = metrics.clone();
         let radius = self.bindings.cell([m.dependency()], move || {
             BorderRadius::all(m.get_val().radius)
         });
         self.root.border_radius(&radius);
-        if matches!(
-            props.size,
-            ButtonSize::Icon | ButtonSize::IconXs | ButtonSize::IconSm | ButtonSize::IconLg
-        ) {
-            self.root
-                .width(&self.bindings.cell([metrics.dependency()], {
-                    let m = metrics.clone();
-                    move || gfx_ui::lib::taffy::Dimension::length(m.get_val().height)
-                }));
-        } else {
-            self.root.width(gfx_ui::lib::taffy::Dimension::auto());
-        }
+        self.surface.border_radius(&radius);
         self.label
             .text(props.label.to_owned())
             .font_size(&metric(|m| m.font))
@@ -179,22 +253,25 @@ impl Button {
             .min_width(px(0.0));
         self.label.wrap(TextWrap::None);
         self.label.visible(!props.label.is_empty());
-        for (icon, svg) in [
-            (&mut self.leading, props.leading_icon),
-            (&mut self.trailing, props.trailing_icon),
-        ] {
-            icon.visible(svg.is_some())
-                .width(&self.bindings.cell([metrics.dependency()], {
-                    let m = metrics.clone();
-                    move || gfx_ui::lib::taffy::Dimension::length(m.get_val().icon)
-                }))
-                .height(&self.bindings.cell([metrics.dependency()], {
-                    let m = metrics.clone();
-                    move || gfx_ui::lib::taffy::Dimension::length(m.get_val().icon)
-                }))
+        let state = self.control.state.clone();
+        self.label
+            .underline(&self.bindings.cell([state.dependency()], move || {
+                (variant == ButtonVariant::Link
+                    && state.get_val().hovered
+                    && !state.get_val().disabled)
+                    .then_some(underline)
+            }));
+        for (icon, document) in [(&mut self.leading, leading), (&mut self.trailing, trailing)] {
+            let m = metrics.clone();
+            let icon_size = self.bindings.cell([m.dependency()], move || {
+                gfx_ui::lib::taffy::Dimension::length(m.get_val().icon)
+            });
+            icon.visible(document.is_some())
+                .width(&icon_size)
+                .height(&icon_size)
                 .flex_shrink(0.0);
-            if let Some(svg) = svg {
-                icon.data(svg)?;
+            if let Some(document) = document {
+                icon.document(document);
             }
         }
         self.ring
@@ -209,14 +286,47 @@ impl Button {
             .border_radius(&self.bindings.cell([m.dependency()], move || {
                 BorderRadius::all(m.get_val().radius + 3.0)
             }));
+        let disabled_source = disabled.clone();
+        let opacity_target = self.bindings.cell([disabled_source.dependency()], move || {
+            if disabled_source.get_val() { 0.5 } else { 1.0 }
+        });
+        let opacity = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            opacity_target.as_state(),
+            &theme.motion,
+        );
+        self.surface.opacity(&opacity);
         let state = self.control.state.clone();
+        let has_popup = props.has_popup;
+        let shift = self.bindings.cell([state.dependency()], move || {
+            if state.get_val().pressed && !state.get_val().disabled && !has_popup {
+                1.0
+            } else {
+                0.0
+            }
+        });
+        let shift = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            shift.as_state(),
+            &theme.motion,
+        );
         self.root
-            .opacity(&self.bindings.cell([state.dependency()], move || {
-                if state.get_val().disabled { 0.5 } else { 1.0 }
+            .translate(&self.bindings.cell([shift.dependency()], move || {
+                gfx_ui::lib::peniko::kurbo::Affine::translate((0.0, f64::from(shift.get_val())))
             }));
         self.root
             .semantic_role(SemanticRole::Button)
-            .accessible_name(props.accessible_name.unwrap_or(props.label));
+            .accessible_name(props.accessible_name.unwrap_or(props.label))
+            .semantic_invalid(&invalid);
+        if props.expanded.is_some() {
+            self.root.semantic_expanded(&expanded);
+        } else {
+            self.root.semantics_handle().clear_expanded();
+        }
         let callback = events.on_activate;
         self.root.on_activated(ctx, move |e| {
             if let Some(callback) = &callback {

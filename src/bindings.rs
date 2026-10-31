@@ -18,6 +18,9 @@ impl Bindings {
         })?;
         Ok(())
     }
+    pub fn on_retire(&self, retire: impl FnOnce() + 'static) {
+        self.0.borrow_mut().push(Box::new(retire));
+    }
     pub fn clear(&self) {
         let retired = std::mem::take(&mut *self.0.borrow_mut());
         for cancel in retired {

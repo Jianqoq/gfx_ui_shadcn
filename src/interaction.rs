@@ -2,7 +2,7 @@
 use crate::{bindings::Bindings, style::Interaction};
 use gfx_ui::{
     build::{BuildContext, Widget},
-    input::MouseButton,
+    input::{ElementState, Key, MouseButton, NamedKey},
     var::StateCell,
 };
 
@@ -10,6 +10,8 @@ use gfx_ui::{
 pub(crate) struct Control {
     pub state: StateCell<Interaction>,
     focus_visible: StateCell<bool>,
+    pointer_pressed: StateCell<bool>,
+    space_pressed: StateCell<bool>,
 }
 fn change(state: &StateCell<Interaction>, edit: impl FnOnce(&mut Interaction)) {
     let mut value = state.get_val();
@@ -21,6 +23,27 @@ impl Control {
         self.focus_visible.set_if_changed(focus_visible);
         change(&self.state, |s| s.focused = focus_visible && !s.disabled);
     }
+    fn pointer_changed(&self, pressed: bool) {
+        self.pointer_pressed
+            .set_if_changed(pressed && !self.state.get_val().disabled);
+        self.refresh_press();
+    }
+    fn space_changed(&self, pressed: bool) {
+        self.space_pressed
+            .set_if_changed(pressed && !self.state.get_val().disabled);
+        self.refresh_press();
+    }
+    fn refresh_press(&self) {
+        change(&self.state, |s| {
+            s.pressed =
+                !s.disabled && (self.pointer_pressed.get_val() || self.space_pressed.get_val())
+        });
+    }
+    fn cancel_press(&self) {
+        self.pointer_pressed.set_if_changed(false);
+        self.space_pressed.set_if_changed(false);
+        self.refresh_press();
+    }
     fn disabled_changed(&self, disabled: bool) {
         change(&self.state, |s| {
             s.disabled = disabled;
@@ -31,6 +54,9 @@ impl Control {
                 s.pressed = false;
             }
         });
+        if disabled {
+            self.cancel_press();
+        }
     }
     pub fn install<W: Widget>(
         &self,
@@ -54,18 +80,25 @@ impl Control {
         widget.on_hovered_out(ctx, move |_| {
             change(&state, |s| {
                 s.hovered = false;
-                s.pressed = false;
             });
             Ok(())
         });
-        let state = self.state.clone();
+        let control = self.clone();
         widget.on_mouse_down(ctx, MouseButton::Left, move |_| {
-            change(&state, |s| s.pressed = true);
+            control.pointer_changed(true);
             Ok(())
         });
-        let state = self.state.clone();
+        let control = self.clone();
         widget.on_mouse_up(ctx, MouseButton::Left, move |_| {
-            change(&state, |s| s.pressed = false);
+            control.pointer_changed(false);
+            Ok(())
+        });
+        let control = self.clone();
+        widget.on_keyboard_input(ctx, move |e, _| {
+            // Native button Enter activates immediately; Space retains the pressed visual until release.
+            if e.event.logical_key == Key::Named(NamedKey::Space) {
+                control.space_changed(e.event.state == ElementState::Pressed);
+            }
             Ok(())
         });
         let control = self.clone();
@@ -76,7 +109,7 @@ impl Control {
         let control = self.clone();
         widget.on_blurred(ctx, move |_| {
             control.focus_changed(false);
-            change(&control.state, |s| s.pressed = false);
+            control.cancel_press();
             Ok(())
         });
     }
@@ -85,6 +118,27 @@ impl Control {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn pointer_and_space_hold_press_until_release_and_cancel_independently() {
+        let control = Control::default();
+        control.pointer_changed(true);
+        change(&control.state, |s| s.hovered = false);
+        assert!(control.state.get_val().pressed);
+        control.space_changed(true);
+        control.pointer_changed(false);
+        assert!(control.state.get_val().pressed);
+        control.space_changed(false);
+        assert!(!control.state.get_val().pressed);
+        control.pointer_changed(true);
+        control.space_changed(true);
+        control.disabled_changed(true);
+        control.disabled_changed(false);
+        assert!(!control.state.get_val().pressed);
+        control.space_changed(true);
+        control.cancel_press();
+        assert!(!control.state.get_val().pressed);
+    }
+
     #[test]
     fn temporarily_disabling_preserves_keyboard_focus_until_real_blur() {
         let control = Control::default();
