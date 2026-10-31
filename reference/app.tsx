@@ -1,0 +1,55 @@
+import * as React from "react";
+import { createRoot } from "react-dom/client";
+import { THEMES } from "../upstream/themes";
+import { Button } from "../upstream/base/button";
+import { Badge } from "../upstream/base/badge";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../upstream/base/card";
+import { Checkbox } from "../upstream/base/checkbox";
+import { Switch } from "../upstream/base/switch";
+import { Progress, ProgressLabel, ProgressValue } from "../upstream/base/progress";
+import "./generated/reference.css";
+const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
+function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
+const parameters = new URLSearchParams(location.search);
+const style = parameters.get("style") || "nova";
+function Panel({ mode, prefix }) {
+  const [value, setValue] = React.useState(42);
+  return <section className={`style-${style} ${mode === "dark" ? "dark" : ""}`}
+      style={{...theme(mode), width:"50%", padding:24, background:"var(--background)", color:"var(--foreground)", display:"flex", flexDirection:"column", gap:16}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Checkbox</h2>
+    <div>{[
+      ["Unchecked",false,false,false,false,false], ["Checked",true,false,false,false,false],
+      ["Mixed",false,true,false,false,false], ["Read only",false,false,false,true,false],
+      ["Disabled",true,false,true,false,false], ["Invalid",false,false,false,false,true],
+      ["Disabled invalid",false,false,true,false,true],
+    ].map(([name,checked,mixed,disabled,readOnly,invalid]) => <div key={name as string} style={{display:"flex",height:36,alignItems:"center",gap:12}}>
+      <Checkbox data-testid={`${prefix}-checkbox-${name}`} aria-label={name as string} defaultChecked={!!checked} indeterminate={!!mixed} disabled={!!disabled} readOnly={!!readOnly} aria-invalid={!!invalid}/><span>{name}</span>
+    </div>)}</div>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Switch</h2>
+    <div>{[
+      ["Notifications",false,"default",false,false], ["Enabled",true,"default",false,false],
+      ["Small",true,"sm",false,false], ["Disabled",true,"default",true,false], ["Invalid",false,"default",false,true],
+    ].map(([name,checked,size,disabled,invalid]) => <div key={name as string} style={{display:"flex",height:36,alignItems:"center",gap:12}}>
+      <Switch data-testid={`${prefix}-switch-${name}`} aria-label={name as string} defaultChecked={!!checked} size={size as "default"|"sm"} disabled={!!disabled} aria-invalid={!!invalid}/><span>{name}</span>
+    </div>)}</div>
+    <Progress value={value} data-testid={`${prefix}-progress`}><ProgressLabel>Uploading</ProgressLabel><ProgressValue/></Progress>
+    <Button data-testid={`${prefix}-complete`} onClick={()=>setValue(100)}>Complete upload</Button>
+    <Button data-testid={`${prefix}-disabled-button`} disabled>Disabled button</Button>
+  </section>;
+}
+function Foundation() {
+  const [status,setStatus] = React.useState("Ready");
+  return <main className={`style-${style}`} style={{...theme(),padding:32,display:"flex",flexDirection:"column",gap:24,color:"var(--foreground)"}}>
+    <h1 style={{fontSize:24,lineHeight:"32px",fontWeight:600}}>shadcn/ui · Native Base components</h1>
+    <p style={{color:"var(--muted-foreground)"}}>Nova · Neutral · Inter · Built directly on gfx_ui</p>
+    <div style={{display:"flex",gap:12,alignItems:"center"}}>{["default","outline","secondary","ghost","destructive","link"].map(variant=><Button key={variant} variant={variant} onClick={()=>setStatus(`Activated ${variant[0].toUpperCase()+variant.slice(1)}`)}>{variant[0].toUpperCase()+variant.slice(1)}</Button>)}</div>
+    <div style={{display:"flex",gap:12,alignItems:"center"}}>{[["xs","Extra small"],["sm","Small"],["default","Default size"],["lg","Large"]].map(([size,label])=><Button key={size} size={size}>{label}</Button>)}</div>
+    <div style={{display:"flex",gap:12,alignItems:"center"}}>{["default","secondary","outline","destructive"].map(variant=><Badge key={variant} variant={variant}>{variant==="default" ? "Badge" : variant[0].toUpperCase()+variant.slice(1)}</Badge>)}</div>
+    <Card style={{width:400}}><CardHeader><CardTitle>Scheduled reports</CardTitle><CardDescription>Weekly snapshots. No more manual exports.</CardDescription></CardHeader>
+      <CardContent><p style={{fontSize:14,lineHeight:"24px",whiteSpace:"pre-line"}}>{"Choose a schedule.\nSend to channels or teammates.\nInclude charts, tables and key metrics."}</p></CardContent>
+      <CardFooter><Button>Set up scheduled reports</Button></CardFooter></Card>
+    <p>{status}</p>
+  </main>;
+}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="foundation" ? <Foundation/> :
+  <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

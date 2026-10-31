@@ -1,2 +1,6 @@
 /target/
 /artifacts/
+
+/reference/node_modules/
+/reference/generated/
+/reference/dist/

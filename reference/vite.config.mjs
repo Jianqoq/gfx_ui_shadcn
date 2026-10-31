@@ -1,0 +1,12 @@
+import { defineConfig } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+import path from "node:path";
+export default defineConfig({
+  plugins: [tailwindcss()],
+  resolve: { dedupe: ["react", "react-dom", "@base-ui/react", "lucide-react", "class-variance-authority"], alias: {
+    cn: path.resolve(import.meta.dirname, "cn.ts"),
+    "@/app/(create)/components/icon-placeholder": path.resolve(import.meta.dirname, "icons.tsx"),
+  } },
+  oxc: { jsx: { runtime: "automatic" } },
+  server: { host: "127.0.0.1", port: 4185, strictPort: true, fs: { allow: [path.resolve(import.meta.dirname, "..")] } },
+});

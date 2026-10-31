@@ -346,6 +346,16 @@ fn main() -> anyhow::Result<()> {
                     ui.press_key(Key::Named(NamedKey::Tab)).await?;
                     ui.wait_for_id("light-checkbox-Mixed").focused(true).await?;
                     ui.press_key(Key::Named(NamedKey::Enter)).await?;
+                    anyhow::ensure!(
+                        ui.find_by_id("light-checkbox-Mixed")
+                            .await?
+                            .snapshot()
+                            .await?
+                            .checked
+                            == Some(false),
+                        "Checkbox Enter must not toggle selection"
+                    );
+                    ui.press_key(Key::Named(NamedKey::Space)).await?;
                     ui.wait_for_id("light-checkbox-Mixed").checked(true).await?;
                     let snapshot = ui.semantics_snapshot().await?;
                     anyhow::ensure!(
@@ -377,6 +387,10 @@ fn main() -> anyhow::Result<()> {
                     ui.press_key(Key::Named(NamedKey::Space)).await?;
                     ui.wait_for_id("light-switch-Notifications")
                         .checked(false)
+                        .await?;
+                    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+                    ui.wait_for_id("light-switch-Notifications")
+                        .checked(true)
                         .await?;
                     ui.find_by_id("light-complete").await?.click().await?;
                     ui.wait_for_id("light-progress").value(100.0).await?;

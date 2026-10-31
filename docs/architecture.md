@@ -28,3 +28,19 @@ indeterminate and clear previous numeric semantics. Valid equal endpoints produc
 reversed or non-finite domains are rejected before retiring bindings. Extreme finite domains use
 scaled differences to avoid arithmetic overflow. Default percent formatting rounds halves up and
 uses tabular figures. The same state renders a 4px Nova track and 6px Vega track without remounting.
+
+Browser references import the immutable official source files directly and pin the official Base UI
+package version. Fixture layout, import aliases and icon selection are the only local adapters.
+Every reference scene loads the same Inter asset as its native counterpart. Reference generated
+CSS, node_modules and build outputs are ignored; the entire harness is excluded from the Cargo
+package. Runtime components continue to depend only on Rust/gfx_ui, with no legacy component use.
+
+Card separates its decorated root from a clipped content surface. Its one-pixel outer ring occupies
+no layout space; Nova's footer border reserves one pixel before its padding. Rounded overflow is
+clipped by the surface while the ring remains outside. This fixes the root cause of the initial
+one-pixel content inset and footer misalignment found against the official browser fixture.
+
+Checkbox explicitly uses Space-only semantic keyboard activation. Enter must not toggle its bound
+value; form submission remains the form controller's responsibility. Switch keeps Enter+Space.
+The same native and pinned Base UI 1.6.0 scenes assert the underlying mixed checkbox value, not
+just aria-checked="mixed", because mixed accessibility text can conceal an incorrect toggle.

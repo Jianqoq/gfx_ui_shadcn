@@ -121,7 +121,9 @@ impl Checkbox {
             .indeterminate
             .cloned()
             .unwrap_or_else(|| StateCell::new(false));
+        // Base Checkbox reserves Enter for its form; only Space toggles keyboard selection.
         self.root
+            .activation_keys(gfx_ui::interaction::ActivationKeys::Space)
             .semantic_role(SemanticRole::Checkbox)
             .semantic_indeterminate(&mixed)
             .width(px(16.0))

@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Twenty release tests and both native pointer/keyboard scenarios pass.
+Vega has separate size recipes. Twenty-one release tests and both native pointer/keyboard scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -31,6 +31,25 @@ mixed semantics, progress independence, group opacity and the uncropped outer va
 
 ![Native control states](screenshots/native-controls.png)
 
+## Independent official browser reference
+
+`reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
+Base UI 1.6.0, React 19.2.3 and Lucide 0.474.0 from the official package manifest. It is a development
+acceptance harness, excluded from the Rust package; no browser/React runtime is linked into gfx_ui.
+It records real computed sizes/colors and runs the same pointer/Space/Enter/read-only checks as
+the native controls scene. Reference snapshots include the official base resets and radius variables.
+
+The baseline confirms 16px checkboxes, both switch sizes, and the default 4px Nova progress track.
+Full pixel parity remains open. In particular, upstream's span-rendered disabled Checkbox does not
+match its own `:disabled` opacity selector outside a Field; native controls honor the explicit
+50% disabled visual rule. Card ring/footer geometry now matches the source layout semantics; native font metrics
+and the remaining component/transition cases still require comparison.
+These observations are recorded differences, not silently accepted completion claims.
+
+![Official browser control states](screenshots/browser-controls.png)
+
+![Official browser foundation](screenshots/browser-foundation.png)
+
 ## Next work and final gate
 
 1. Finish the foundation contracts and create matching upstream/native reference scenes.
@@ -48,16 +67,16 @@ mixed semantics, progress independence, group opacity and the uncropped outer va
 | aspect-ratio | pending |  |  |
 | attachment | pending |  |  |
 | avatar | pending |  |  |
-| badge | in_progress |  | docs/screenshots/native-foundation.png |
+| badge | in_progress |  | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
 | breadcrumb | pending |  |  |
 | bubble | pending |  |  |
 | button-group | pending |  |  |
-| button | in_progress | buttons_have_real_named_semantics_and_reactive_disabled_state, all_button_variants_and_sizes_render_without_replacing_their_identity, icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models, style_switching_changes_native_layout_and_dark_mode_preserves_the_control, small_controls_cap_custom_theme_radius_like_the_official_css | docs/screenshots/native-foundation.png |
+| button | in_progress | buttons_have_real_named_semantics_and_reactive_disabled_state, all_button_variants_and_sizes_render_without_replacing_their_identity, icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models, style_switching_changes_native_layout_and_dark_mode_preserves_the_control, small_controls_cap_custom_theme_radius_like_the_official_css | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
 | calendar | pending |  |  |
-| card | in_progress | cards_reject_invalid_spacing_and_retain_all_public_parts | docs/screenshots/native-foundation.png |
+| card | in_progress | cards_reject_invalid_spacing_and_retain_all_public_parts, card_ring_does_not_consume_layout_and_footer_border_does | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
 | carousel | pending |  |  |
 | chart | pending |  |  |
-| checkbox | in_progress | checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live, checkable_controls_reject_missing_accessible_names, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png |
+| checkbox | in_progress | checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live, checkable_controls_reject_missing_accessible_names, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
 | code-block | pending |  |  |
 | collapsible | pending |  |  |
 | combobox | pending |  |  |
@@ -84,7 +103,7 @@ mixed semantics, progress independence, group opacity and the uncropped outer va
 | navigation-menu | pending |  |  |
 | pagination | pending |  |  |
 | popover | pending |  |  |
-| progress | in_progress | progress_normalizes_domains_clamps_values_and_treats_nonfinite_as_indeterminate, native_progress_publishes_clamped_value_and_clears_numeric_value_when_indeterminate, progress_handles_extreme_finite_domains_and_half_up_percent_formatting, progress_rebinding_retires_old_values_and_style_updates_track_size_in_place | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png |
+| progress | in_progress | progress_normalizes_domains_clamps_values_and_treats_nonfinite_as_indeterminate, native_progress_publishes_clamped_value_and_clears_numeric_value_when_indeterminate, progress_handles_extreme_finite_domains_and_half_up_percent_formatting, progress_rebinding_retires_old_values_and_style_updates_track_size_in_place | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
 | questionnaire | pending |  |  |
 | radio-group | pending |  |  |
 | resizable | pending |  |  |
@@ -97,7 +116,7 @@ mixed semantics, progress independence, group opacity and the uncropped outer va
 | slider | pending |  |  |
 | sonner | pending |  |  |
 | spinner | pending |  |  |
-| switch | in_progress | switch_has_real_role_and_both_official_sizes_without_remounting, rebinding_checkable_retires_old_disabled_and_validation_sources, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png |
+| switch | in_progress | switch_has_real_role_and_both_official_sizes_without_remounting, rebinding_checkable_retires_old_disabled_and_validation_sources, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
 | table | pending |  |  |
 | tabs | pending |  |  |
 | textarea | pending |  |  |

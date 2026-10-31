@@ -271,3 +271,43 @@ fn small_controls_cap_custom_theme_radius_like_the_official_css() {
     assert_eq!(Style::Vega.button(ButtonSize::Xs, 30.0).radius, 8.0);
     assert_eq!(Style::Vega.button(ButtonSize::Sm, 30.0).radius, 10.0);
 }
+
+#[test]
+fn card_ring_does_not_consume_layout_and_footer_border_does() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut card = Card::build(ctx).unwrap();
+        card.configure(
+            &theme,
+            CardProps {
+                title: "Card",
+                footer: true,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        card.width(px(400.0));
+        card.footer
+            .body
+            .handle()
+            .push_with::<Rect, _>(|body, _| {
+                body.height(px(32.0));
+                Ok(())
+            })
+            .unwrap();
+        semantic_snapshot(&mut *card, ctx, (500.0, 400.0)).unwrap();
+        let title = card.header.title.root.get_taffy_pos();
+        assert_eq!(
+            title,
+            (16.0, 16.0),
+            "a decorative outer ring must not inset Card content"
+        );
+        let footer = card.footer.root.get_taffy_pos();
+        assert_eq!(
+            card.footer.body.get_base().world_bounds().y0 as f32 - footer.1,
+            17.0,
+            "Nova footer reserves its 1px border before padding"
+        );
+        assert_eq!(card.footer.root.get_size().1, 65.0);
+    });
+}

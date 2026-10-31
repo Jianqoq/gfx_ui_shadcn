@@ -129,10 +129,16 @@ pub struct CardFooter {
     #[child]
     rule: Rect,
 }
-#[component(hierarchy:root {header content footer},initialize:initialize)]
+#[component(hierarchy:root {surface {header content footer} ring},initialize:initialize)]
 pub struct Card {
     #[child]
     pub root: Rect,
+    #[child]
+    #[clip]
+    pub surface: Rect,
+    #[child]
+    #[overlay]
+    ring: Rect,
     #[child]
     pub header: CardHeader,
     #[child]
@@ -164,22 +170,38 @@ impl Card {
             })
         };
         let t = theme.tokens.clone();
-        self.root.color(
+        self.surface.color(
             self.bindings
                 .value([t.dependency()], move || Brush::Solid(t.get_val().card)),
         );
         let t = theme.tokens.clone();
-        self.root
+        self.ring
+            .position(absolute())
+            .inset_left(px(-1.0))
+            .inset_right(px(-1.0))
+            .inset_top(px(-1.0))
+            .inset_bottom(px(-1.0))
+            .color(Color::TRANSPARENT)
             .border_color(self.bindings.value([t.dependency()], move || {
                 Brush::Solid(alpha(t.get_val().foreground, 0.1))
             }))
             .border_widths(BorderWidths::all(1.0));
         let t = theme.tokens.clone();
+        let radius = self.bindings.cell([t.dependency()], move || {
+            BorderRadius::all(t.get_val().radius * 1.4)
+        });
         self.root
+            .border_radius(&radius)
+            .border_widths(BorderWidths::all(0.0))
+            .flex_direction(flex_column());
+        self.surface.border_radius(&radius).width(pct(100.0));
+        let t = theme.tokens.clone();
+        self.ring
             .border_radius(&self.bindings.cell([t.dependency()], move || {
-                BorderRadius::all(t.get_val().radius * 1.4)
+                BorderRadius::all(t.get_val().radius * 1.4 + 1.0)
             }));
-        self.root
+        // A CSS ring paints outside; it must not add a border to the content layout.
+        self.surface
             .flex_direction(flex_column())
             .gap(&length())
             .pad_top(&length())
@@ -266,6 +288,25 @@ impl Card {
                     })
             });
         let style = theme.style.clone();
+        self.footer
+            .root
+            .border_top(&self.bindings.cell([style.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if style.get_val() == Style::Nova {
+                    1.0
+                } else {
+                    0.0
+                })
+            }));
+        let t = theme.tokens.clone();
+        self.footer
+            .root
+            .border_radius(&self.bindings.cell([t.dependency()], move || BorderRadius {
+                top_left: 0.0,
+                top_right: 0.0,
+                bottom_left: t.get_val().radius * 1.4,
+                bottom_right: t.get_val().radius * 1.4,
+            }));
+        let style = theme.style.clone();
         let t = theme.tokens.clone();
         self.footer.root.color(self.bindings.value(
             [style.dependency(), t.dependency()],
@@ -281,7 +322,7 @@ impl Card {
         self.footer
             .rule
             .position(absolute())
-            .inset_top(px(0.0))
+            .inset_top(px(-1.0))
             .inset_left(px(0.0))
             .width(pct(100.0))
             .height(px(1.0))

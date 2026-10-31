@@ -118,7 +118,8 @@
       "native_module": "src/badge.rs",
       "semantic_tests": [],
       "visual_captures": [
-        "docs/screenshots/native-foundation.png"
+        "docs/screenshots/native-foundation.png",
+        "docs/screenshots/browser-foundation.png"
       ],
       "status": "in_progress"
     },
@@ -185,7 +186,8 @@
         "small_controls_cap_custom_theme_radius_like_the_official_css"
       ],
       "visual_captures": [
-        "docs/screenshots/native-foundation.png"
+        "docs/screenshots/native-foundation.png",
+        "docs/screenshots/browser-foundation.png"
       ],
       "status": "in_progress"
     },
@@ -217,10 +219,12 @@
       ],
       "native_module": "src/card.rs",
       "semantic_tests": [
-        "cards_reject_invalid_spacing_and_retain_all_public_parts"
+        "cards_reject_invalid_spacing_and_retain_all_public_parts",
+        "card_ring_does_not_consume_layout_and_footer_border_does"
       ],
       "visual_captures": [
-        "docs/screenshots/native-foundation.png"
+        "docs/screenshots/native-foundation.png",
+        "docs/screenshots/browser-foundation.png"
       ],
       "status": "in_progress"
     },
@@ -272,7 +276,8 @@
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
-        "docs/screenshots/native-controls-interaction.png"
+        "docs/screenshots/native-controls-interaction.png",
+        "docs/screenshots/browser-controls.png"
       ],
       "status": "in_progress"
     },
@@ -767,7 +772,8 @@
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
-        "docs/screenshots/native-controls-interaction.png"
+        "docs/screenshots/native-controls-interaction.png",
+        "docs/screenshots/browser-controls.png"
       ],
       "status": "in_progress"
     },
@@ -988,7 +994,8 @@
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
-        "docs/screenshots/native-controls-interaction.png"
+        "docs/screenshots/native-controls-interaction.png",
+        "docs/screenshots/browser-controls.png"
       ],
       "status": "in_progress"
     },
@@ -1133,6 +1140,13 @@
     "upstream/styles/rhea.css": "bac4eff75a0e21d9dd90ce40634937f54730471d8f7fa50ca67b317892cf908f",
     "upstream/styles/sera.css": "c26380d5023bb63d25c03c94cae223e0a4f133f6bae0a63f77b8e4ac17483ba0",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0"
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/reference-globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
+    "upstream/reference-package.json": "f3692cbcc60e47d84859acecd97fbf0cf37358514b317fe05cd8be67ec98b1e9"
+  },
+  "behavior_packages": {
+    "@base-ui/react": "1.6.0",
+    "react": "19.2.3",
+    "lucide-react": "0.474.0"
   }
 }

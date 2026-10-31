@@ -2,3 +2,4 @@
 upstream/** -text
 assets/** -text
 *.png -text
+upstream/manifest.json text eol=lf
