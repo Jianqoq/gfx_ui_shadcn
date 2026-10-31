@@ -1,0 +1,406 @@
+//! Native anatomy and input routing shared by the two upstream editable components.
+use super::{Editor, Mode, TextFieldEvents, TextFieldState, geometry::Geometry};
+use crate::{
+    animation_cycle,
+    bindings::Bindings,
+    motion,
+    style::{ControlColors, Style},
+    theme::{FONT_FAMILY, Mode as ThemeMode, Theme, Tokens, alpha},
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{Rect, Svg, Text},
+    input::CursorIcon,
+    layout::StyleExt,
+    lib::peniko::kurbo::Affine,
+    macros::component,
+    prelude::*,
+    props::{BorderRadius, BorderWidths},
+    semantics::{AutomationValue, SemanticRole},
+    text::{TextWeight, TextWrap},
+    var::StateCell,
+};
+use std::{rc::Rc, time::Duration};
+#[derive(Clone, Copy, Default)]
+pub struct TextFieldProps<'a> {
+    pub accessible_name: &'a str,
+    pub placeholder: &'a str,
+}
+fn palette(t: Tokens, style: Style, focused: bool, disabled: bool, invalid: bool) -> ControlColors {
+    let dark = t.mode == ThemeMode::Dark;
+    ControlColors {
+        background: if disabled && style == Style::Nova {
+            alpha(t.input, if dark { 0.8 } else { 0.5 })
+        } else if dark {
+            alpha(t.input, 0.3)
+        } else {
+            Color::TRANSPARENT
+        },
+        foreground: t.foreground,
+        border: if invalid {
+            alpha(t.destructive, if dark { 0.5 } else { 1.0 })
+        } else if focused && !disabled {
+            t.ring
+        } else {
+            t.input
+        },
+        ring: if invalid {
+            alpha(t.destructive, if dark { 0.4 } else { 0.2 })
+        } else if focused && !disabled {
+            alpha(t.ring, 0.5)
+        } else {
+            Color::TRANSPARENT
+        },
+    }
+}
+#[component(hierarchy:root {surface {viewport {content {text placeholder} caret}} ring resize},initialize:initialize)]
+pub struct TextControl {
+    #[child]
+    pub root: Rect,
+    #[child]
+    #[opacity]
+    pub surface: Rect,
+    #[child]
+    #[clip]
+    pub viewport: Rect,
+    #[child]
+    pub content: Rect,
+    #[child]
+    pub text: Text,
+    #[child]
+    pub placeholder: Text,
+    #[child]
+    #[opacity]
+    pub caret: Rect,
+    #[child]
+    #[overlay]
+    ring: Rect,
+    // The focus ring is an overlay hit layer; the resize target must stay in front of it.
+    #[child]
+    #[overlay]
+    pub resize: Svg,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl TextControl {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    pub(crate) fn configure(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &TextFieldState,
+        props: TextFieldProps<'_>,
+        events: TextFieldEvents,
+        mode: Mode,
+    ) -> gfx_ui::errors::Result<()> {
+        if props.accessible_name.trim().is_empty() {
+            return Err(anyhow::anyhow!("Input requires an accessible name").into());
+        }
+        self.drop_events(ctx)?;
+        self.bindings.clear();
+        self.drop_animations(ctx)?;
+        let narrow = StateCell::new(false);
+        let small = narrow.clone();
+        self.root.on_viewport_resize_before_layout(ctx, move |e| {
+            small.set_if_changed(e.event.width < 768.0);
+            Ok(())
+        });
+        let style = theme.style.clone();
+        let font = self
+            .bindings
+            .cell([style.dependency(), narrow.dependency()], move || {
+                if style.get_val() == Style::Vega || narrow.get_val() {
+                    16.0
+                } else {
+                    14.0
+                }
+            });
+        let f = font.clone();
+        let line = self.bindings.cell([f.dependency()], move || {
+            if f.get_val() == 16.0 { 24.0 } else { 20.0 }
+        });
+        let style = theme.style.clone();
+        let height = self.bindings.cell([style.dependency()], move || {
+            gfx_ui::lib::taffy::Dimension::length(if style.get_val() == Style::Nova {
+                32.0
+            } else {
+                36.0
+            })
+        });
+        self.root
+            .color(Color::TRANSPARENT)
+            .width(pct(100.0))
+            .min_width(px(0.0))
+            .flex_direction(flex_column());
+        if mode == Mode::SingleLine {
+            self.root.height(&height);
+        } else {
+            self.root.min_height(px(64.0));
+        }
+        super::resize::install(
+            ctx,
+            self.root.as_mut(),
+            self.resize.as_mut(),
+            &self.bindings,
+            theme,
+            state,
+            mode,
+        )?;
+        self.surface
+            .width(pct(100.0))
+            .flex_grow(1.0)
+            .min_width(px(0.0))
+            .flex_direction(flex_column())
+            // A textarea's first line stays at its top padding; only a single-line input centers.
+            .justify_content(if mode == Mode::SingleLine {
+                justify_center()
+            } else {
+                justify_flex_start()
+            })
+            .pad_left(px(10.0))
+            .pad_right(px(10.0))
+            .pad_top(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
+            .pad_bottom(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
+            .border_widths(BorderWidths::all(1.0));
+        self.viewport
+            .color(Color::TRANSPARENT)
+            .width(pct(100.0))
+            .min_width(px(0.0))
+            .flex_direction(flex_column());
+        self.content
+            .color(Color::TRANSPARENT)
+            .width(pct(100.0))
+            .min_width(px(0.0))
+            .flex_direction(flex_column());
+        self.text
+            .text(mode.source(&state.value.get_ref()))
+            .family(FONT_FAMILY)
+            .font_size(&font)
+            .line_height(&line)
+            .weight(TextWeight::NORMAL);
+        self.text.wrap(if mode == Mode::SingleLine {
+            TextWrap::None
+        } else {
+            TextWrap::Word
+        });
+        self.text
+            .width(if mode == Mode::SingleLine {
+                gfx_ui::lib::taffy::Dimension::max_content()
+            } else {
+                gfx_ui::lib::taffy::Dimension::percent(1.0)
+            })
+            .min_width(px(0.0))
+            .flex_shrink(0.0);
+        self.placeholder
+            .text(props.placeholder.to_owned())
+            .family(FONT_FAMILY)
+            .font_size(&font)
+            .line_height(&line)
+            .weight(TextWeight::NORMAL)
+            .position(absolute())
+            .inset_left(px(0.0))
+            .inset_top(px(0.0))
+            .width(pct(100.0));
+        self.placeholder.wrap(if mode == Mode::SingleLine {
+            TextWrap::None
+        } else {
+            TextWrap::Word
+        });
+        let model = Editor::new(
+            &self.bindings,
+            state,
+            self.text.editing_handle(),
+            mode,
+            events,
+        );
+        model.focused.set(ctx.scene.is_focused(self.root.id()));
+        model
+            .handle
+            .selection()
+            .set_visible(model.focused.get_val());
+        let value = model.display.clone();
+        self.placeholder.visible(
+            &self
+                .bindings
+                .cell([value.dependency()], move || value.get_ref().is_empty()),
+        );
+        let tokens = theme.tokens.clone();
+        self.placeholder
+            .color(self.bindings.value([tokens.dependency()], move || {
+                Brush::Solid(tokens.get_val().muted_foreground)
+            }));
+        let tokens = theme.tokens.clone();
+        let style = theme.style.clone();
+        let disabled = state.disabled.clone();
+        let invalid = state.invalid.clone();
+        let focus = model.focused.clone();
+        let target = self.bindings.cell(
+            [
+                tokens.dependency(),
+                style.dependency(),
+                disabled.dependency(),
+                invalid.dependency(),
+                focus.dependency(),
+            ],
+            move || {
+                palette(
+                    tokens.get_val(),
+                    style.get_val(),
+                    focus.get_val(),
+                    disabled.get_val(),
+                    invalid.get_val(),
+                )
+            },
+        );
+        let input = target.clone();
+        let animated_target = self.bindings.cell([input.dependency()], move || {
+            let mut p = input.get_val();
+            p.ring = Color::TRANSPARENT;
+            p
+        });
+        let colors = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            animated_target.as_state(),
+            &theme.motion,
+        );
+        let pick = |read: fn(ControlColors) -> Color| {
+            let c = colors.clone();
+            self.bindings
+                .value([c.dependency()], move || Brush::Solid(read(c.get_val())))
+        };
+        self.surface
+            .color(pick(|p| p.background))
+            .border_color(pick(|p| p.border));
+        self.text.color(pick(|p| p.foreground));
+        self.caret.color(pick(|p| p.foreground));
+        let t = theme.tokens.clone();
+        let s = theme.style.clone();
+        let radius = self
+            .bindings
+            .cell([t.dependency(), s.dependency()], move || {
+                BorderRadius::all(
+                    t.get_val().radius * if s.get_val() == Style::Nova { 1.0 } else { 0.8 },
+                )
+            });
+        self.surface.border_radius(&radius);
+        self.root.border_radius(&radius);
+        let disabled = state.disabled.clone();
+        self.surface
+            .opacity(&self.bindings.cell([disabled.dependency()], move || {
+                if disabled.get_val() { 0.5 } else { 1.0 }
+            }));
+        self.ring
+            .color(Color::TRANSPARENT)
+            .position(absolute())
+            .inset_left(px(-3.0))
+            .inset_top(px(-3.0))
+            .inset_right(px(-3.0))
+            .inset_bottom(px(-3.0))
+            .border_widths(BorderWidths::all(3.0));
+        let r = radius.clone();
+        self.ring
+            .border_radius(&self.bindings.cell([r.dependency()], move || {
+                let radius = r.get_val();
+                BorderRadius::all(radius.top_left + 3.0)
+            }));
+        let target = target.clone();
+        let disabled = state.disabled.clone();
+        self.ring.border_color(self.bindings.value(
+            [target.dependency(), disabled.dependency()],
+            move || {
+                Brush::Solid(alpha(
+                    target.get_val().ring,
+                    if disabled.get_val() { 0.5 } else { 1.0 },
+                ))
+            },
+        ));
+        self.root
+            .semantic_role(SemanticRole::TextField)
+            .accessible_name(props.accessible_name)
+            .semantic_value(&model.display)
+            .semantic_invalid(&state.invalid)
+            .cursor_icon(CursorIcon::Text);
+        self.root.interaction_handle().set_focus_target(true);
+        self.root.interaction_handle().set_text_input(true);
+        let available = self.root.interaction_handle();
+        self.bindings.watch(&state.disabled, move |disabled| {
+            available.set_enabled(!disabled)
+        });
+        let edit = model.clone();
+        self.root.on_set_value_requested(ctx, move |e| {
+            if let AutomationValue::Text(value) = &e.event.value {
+                edit.set_value(value)?;
+            }
+            Ok(())
+        });
+        let semantics = self.root.semantics_handle();
+        let ro = state.read_only.clone();
+        let disabled = state.disabled.clone();
+        let availability = self
+            .bindings
+            .cell([ro.dependency(), disabled.dependency()], move || {
+                !ro.get_val() && !disabled.get_val()
+            });
+        self.bindings
+            .watch(availability.as_state(), move |available| {
+                semantics.set_value_settable(available)
+            });
+        let focus = model.focused.clone();
+        let disabled = state.disabled.clone();
+        let ro = state.read_only.clone();
+        self.caret
+            .visible(&self.bindings.cell(
+                [focus.dependency(), disabled.dependency(), ro.dependency()],
+                move || focus.get_val() && !disabled.get_val() && !ro.get_val(),
+            ))
+            .position(absolute())
+            .inset_left(px(0.0))
+            .inset_top(px(0.0))
+            .width(px(1.0));
+        let phase = animation_cycle::bind_restarting(
+            ctx,
+            self.caret.as_mut(),
+            &self.bindings,
+            &theme.motion,
+            Duration::from_secs(1),
+            Some(&model.revision),
+        );
+        self.caret
+            .opacity(&self.bindings.cell([phase.dependency()], move || {
+                if phase.get_val() < 0.5 { 1.0 } else { 0.0 }
+            }));
+        let geometry = Rc::new(Geometry {
+            model: model.clone(),
+            viewport: self.viewport.id(),
+            caret: StateCell::new(Affine::IDENTITY),
+            height: StateCell::new(20.0),
+            scroll: StateCell::new(0.0),
+            line: line.as_state().clone(),
+        });
+        self.caret.translate(&geometry.caret);
+        let h = geometry.height.clone();
+        self.caret
+            .height(&self.bindings.cell([h.dependency()], move || {
+                gfx_ui::lib::taffy::Dimension::length(h.get_val())
+            }));
+        let scroll = geometry.scroll.clone();
+        self.content
+            .translate(&self.bindings.cell([scroll.dependency()], move || {
+                Affine::translate((-f64::from(scroll.get_val()), 0.0))
+            }));
+        super::events::install(
+            ctx,
+            self.root.as_mut(),
+            self.text.as_mut(),
+            &self.bindings,
+            &geometry,
+            mode,
+        )?;
+        Ok(())
+    }
+}

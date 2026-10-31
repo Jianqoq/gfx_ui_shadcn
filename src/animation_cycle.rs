@@ -26,6 +26,16 @@ pub(crate) fn bind<W: Widget + StyleExt>(
     policy: &StateCell<VisualTransition>,
     period: Duration,
 ) -> StateCell<f32> {
+    bind_restarting(ctx, widget, scope, policy, period, None)
+}
+pub(crate) fn bind_restarting<W: Widget + StyleExt>(
+    ctx: &mut BuildContext,
+    widget: &mut W,
+    scope: &Bindings,
+    policy: &StateCell<VisualTransition>,
+    period: Duration,
+    restart: Option<&StateCell<u64>>,
+) -> StateCell<f32> {
     let phase = StateCell::new(0.0);
     let frame = phase.clone();
     let (id, trigger) = ctx
@@ -45,12 +55,24 @@ pub(crate) fn bind<W: Widget + StyleExt>(
         Ok(())
     });
     let motion = policy.clone();
-    let enabled = scope.cell([policy.dependency(), visible.dependency()], move || {
-        motion.get_val().duration().is_some() && visible.get_val()
-    });
+    let restart = restart.cloned().unwrap_or_else(|| StateCell::new(0));
+    let enabled = scope.cell(
+        [
+            policy.dependency(),
+            visible.dependency(),
+            restart.dependency(),
+        ],
+        move || {
+            (
+                motion.get_val().duration().is_some() && visible.get_val(),
+                restart.get_val(),
+            )
+        },
+    );
     let reset = phase.clone();
     let command = trigger.clone();
-    scope.watch(enabled.as_state(), move |enabled| {
+    scope.watch(enabled.as_state(), move |(enabled, _)| {
+        reset.set_if_changed(0.0);
         if enabled {
             command.animate(
                 gfx_ui::animation::easing::linear,
@@ -60,7 +82,6 @@ pub(crate) fn bind<W: Widget + StyleExt>(
             );
         } else {
             command.cancel();
-            reset.set_if_changed(0.0);
         }
     });
     scope.on_retire(move || {
@@ -115,6 +136,47 @@ mod tests {
             ctx.animation_manager.update_animations().unwrap();
             assert_eq!(
                 ctx.animation_manager.get(id).unwrap().state,
+                AnimationState::Pending
+            );
+        });
+    }
+    #[test]
+    fn caret_restart_resets_the_phase_without_allocating_a_second_timeline() {
+        with_build_context(|ctx| {
+            let mut root = Rect::build(ctx).unwrap();
+            let scope = Bindings::default();
+            let policy = StateCell::new(VisualTransition::Animated(Duration::from_millis(150)));
+            let revision = StateCell::new(0);
+            let phase = bind_restarting(
+                ctx,
+                root.as_mut(),
+                &scope,
+                &policy,
+                Duration::from_secs(1),
+                Some(&revision),
+            );
+            ctx.animation_manager.update_animations().unwrap();
+            let ids = ctx.animation_manager.get_component_animations(&root.id());
+            for value in 1..4 {
+                phase.set(0.75);
+                revision.set(value);
+                assert_eq!(phase.get_val(), 0.0);
+                ctx.animation_manager.update_animations().unwrap();
+                assert_eq!(
+                    ctx.animation_manager.get_component_animations(&root.id()),
+                    ids
+                );
+                assert_eq!(
+                    ctx.animation_manager.get(ids[0]).unwrap().state,
+                    AnimationState::Running
+                );
+            }
+            scope.clear();
+            ctx.animation_manager.update_animations().unwrap();
+            revision.set(5);
+            ctx.animation_manager.update_animations().unwrap();
+            assert_eq!(
+                ctx.animation_manager.get(ids[0]).unwrap().state,
                 AnimationState::Pending
             );
         });

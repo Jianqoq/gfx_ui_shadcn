@@ -91,4 +91,22 @@ normalization, validation, history, IME and platform deletion rules remain surfa
 Reference CSS extraction matches the exact cn-* classes declared by each selected upstream module.
 Prefix matching was incorrect: selecting input also included input-otp and its unrelated caret
 animation dependency. Exact ownership fixes the reference harness rather than modifying upstream.
-The inputs scene is currently a browser baseline only, not a native implementation or parity claim.
+Input and Textarea now share an independent retained native editor. Event routing, editing
+transactions/history, geometry/IME placement, and resizing are separate modules. Their skin binds
+only renderer primitives. The controller owns one shared TextEditHandle, not a second buffer.
+Cancelable/failed proposals restore both value and selection; reentrant application publications
+win over an older edit. External replacements retire history, and reconfiguration retires old
+watchers/commands. IME preedit is display-only and commits as one undoable edit. Read-only, disabled
+and retired controllers cannot mutate. Empty preedit restores the original selection.
+
+Input source values strip line breaks; pasted multi-line text inserts spaces, matching the pinned
+Windows browser acceptance. Backspace treats extended emoji sequences as a unit while deleting
+ordinary combining marks individually. Full platform editing parity is still open and documented.
+
+Caret navigation uses the shared shaped selection, scrolls long input text within a clipped
+viewport and places the native IME candidate window at the visible caret. Edits restart the same
+blink timeline instead of allocating a new one. Textarea content starts at its top padding: the
+initial shared center alignment incorrectly centered an empty textarea, fixed at the layout rule.
+Its resize affordance is a foreground overlay after the focus ring; a regular child was intercepted
+by the later ring hit layer. Native pointer-drag acceptance now verifies the real resize transaction,
+not only the handle's bounds. This fixes hit-layer ownership rather than enlarging hit geometry.

@@ -14,8 +14,10 @@ metal = ["gfx_ui/metal"]
 vulkan = ["gfx_ui/vulkan"]
 
 [dependencies]
-gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "2a537da969e3a1f518cf604edbded580b7cdc105", default-features = false }
+gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "1cbae2c2ac9dc47a67a8dbb4ead76f59f95661f2", default-features = false }
 anyhow = "1.0"
+unicode-segmentation = "1.12"
+unicode-properties = "0.1.4"
 
 [dev-dependencies]
 serde_json = "1.0"

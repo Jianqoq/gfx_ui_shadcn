@@ -569,10 +569,18 @@
       "exports": [
         "Input"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/input.rs",
+      "semantic_tests": [
+        "tests/inputs.rs",
+        "src/text_field/tests.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-inputs.png",
+        "docs/screenshots/native-inputs-editing.png",
+        "docs/screenshots/native-inputs-scroll.png",
+        "docs/screenshots/browser-inputs.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "item",
@@ -1066,10 +1074,18 @@
       "exports": [
         "Textarea"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/textarea.rs",
+      "semantic_tests": [
+        "tests/inputs.rs",
+        "src/text_field/tests.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-inputs.png",
+        "docs/screenshots/native-inputs-editing.png",
+        "docs/screenshots/native-inputs-scroll.png",
+        "docs/screenshots/browser-inputs.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "toast",

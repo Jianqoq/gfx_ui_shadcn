@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Forty-two release tests and five native acceptance scenarios pass.
+Vega has separate size recipes. Fifty-six release tests and six native acceptance scenarios pass.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -90,7 +90,7 @@ system motion-policy integration still need review; the final registry gate rema
 
 ![Official browser loading indicators](screenshots/browser-loading.png)
 
-## Editable surface baseline
+## Native editable surfaces
 
 The pinned renderer now exposes a shared TextEditHandle for independent input controls. Core
 regressions cover buffer identity, first/later property application, original line endings,
@@ -98,7 +98,20 @@ UTF-8 editing, stale cursors and selection-only movement without layout invalida
 component implementation is used. The matching official Input/Textarea browser scene establishes
 sizes, disabled/readonly/invalid visuals and real Windows Chrome editing behavior, with executable
 assertions for emoji/combining-character deletion and multi-line text insertion into an input.
-These entries are still pending native implementation; this reference alone does not count.
+Input and Textarea now have retained native skins/controllers, semantic and transaction edge
+regressions, and real native acceptance for Unicode deletion, undo, IME, disabled Tab skipping,
+read-only input, long-text caret scrolling and textarea resizing. The light/dark native baseline
+matches the reference geometry. Callback cancellation, reentrant changes, retired sources and
+failed reconfiguration are covered independently of the rendered fixture.
+
+Both remain `in_progress`: full input types/attributes and validation/form composition, multiline
+accessibility metadata, full platform editing/deletion/IME presentation, constrained textarea
+scrolling, exact Vega shadows/transitions, inherited styles and system caret/motion policy still
+need implementation or verification. A close default screenshot is not full component parity.
+
+![Native editable baseline](screenshots/native-inputs.png)
+
+![Native editing state](screenshots/native-inputs-editing.png)
 
 ![Official browser editable baseline](screenshots/browser-inputs.png)
 
@@ -143,7 +156,7 @@ These entries are still pending native implementation; this reference alone does
 | hover-card | pending |  |  |
 | input-group | pending |  |  |
 | input-otp | pending |  |  |
-| input | pending |  |  |
+| input | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
 | item | pending |  |  |
 | kbd | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
 | label | in_progress |  |  |
@@ -171,7 +184,7 @@ These entries are still pending native implementation; this reference alone does
 | switch | in_progress | switch_has_real_role_and_both_official_sizes_without_remounting, rebinding_checkable_retires_old_disabled_and_validation_sources, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
 | table | pending |  |  |
 | tabs | pending |  |  |
-| textarea | pending |  |  |
+| textarea | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
 | toast | pending |  |  |
 | toggle-group | pending |  |  |
 | toggle | pending |  |  |

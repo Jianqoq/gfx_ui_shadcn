@@ -1,0 +1,87 @@
+//! Shared state and callback contracts for native Input and Textarea.
+use gfx_ui::var::{State, StateCell};
+use std::rc::Rc;
+#[derive(Clone, Default)]
+pub struct TextFieldState {
+    pub value: State<String>,
+    pub disabled: StateCell<bool>,
+    pub read_only: StateCell<bool>,
+    pub invalid: StateCell<bool>,
+}
+impl TextFieldState {
+    pub fn new(value: impl Into<String>) -> Self {
+        Self {
+            value: State::new(value.into()),
+            ..Default::default()
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TextChangeReason {
+    Input,
+    Paste,
+    Cut,
+    Undo,
+    Redo,
+    Ime,
+    SetValue,
+}
+pub struct TextChange<'a> {
+    pub value: &'a str,
+    pub reason: TextChangeReason,
+    cancelled: bool,
+}
+impl TextChange<'_> {
+    pub fn cancel(&mut self) {
+        self.cancelled = true;
+    }
+}
+pub type TextChangeHandler = Rc<dyn Fn(&mut TextChange<'_>) -> anyhow::Result<()>>;
+pub type TextSubmitHandler = Rc<dyn Fn(&str) -> anyhow::Result<()>>;
+#[derive(Clone, Default)]
+pub struct TextFieldEvents {
+    pub on_change: Option<TextChangeHandler>,
+    pub on_submit: Option<TextSubmitHandler>,
+}
+impl TextFieldEvents {
+    pub fn new(f: impl Fn(&mut TextChange<'_>) -> anyhow::Result<()> + 'static) -> Self {
+        Self {
+            on_change: Some(Rc::new(f)),
+            ..Default::default()
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Mode {
+    SingleLine,
+    Multiline,
+}
+impl Mode {
+    pub fn source(self, value: &str) -> String {
+        match self {
+            Self::SingleLine => value
+                .chars()
+                .filter(|c| !matches!(c, '\r' | '\n'))
+                .collect(),
+            Self::Multiline => value.replace("\r\n", "\n").replace('\r', "\n"),
+        }
+    }
+    fn inserted(self, value: &str) -> String {
+        let value = value.replace("\r\n", "\n").replace('\r', "\n");
+        if self == Self::SingleLine {
+            value.replace('\n', " ")
+        } else {
+            value
+        }
+    }
+}
+
+mod model;
+pub(crate) use model::Editor;
+mod events;
+mod geometry;
+mod resize;
+mod view;
+pub use view::{TextControl, TextFieldProps};
+#[cfg(test)]
+mod tests;
