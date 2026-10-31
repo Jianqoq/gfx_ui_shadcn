@@ -1,0 +1,20 @@
+# gfx_ui_shadcn
+
+An independent native Rust translation of shadcn/ui's Base UI component registry, using gfx_ui
+primitives directly. It does not depend on gfx_components. The upstream MIT notice is retained.
+
+The source version and complete component inventory are pinned in `upstream/manifest.json`.
+The default visual system follows official `DEFAULT_CONFIG`: Base UI + Nova + Neutral + Inter.
+Vega is a separate visual style, not a synonym for Base UI or the current official default.
+
+## Status
+
+Port in progress. All 64 upstream component files are inventoried. An entry is complete only after
+native implementation, semantic/edge tests and real rendered/interaction review. An upstream source
+copy is reference material, not a native implementation. See [parity](docs/parity.md).
+
+## Local development
+
+gfx_ui is pinned to a Git commit, so no sibling checkout is required. Enable the platform backend (`--features dx12` on Windows,
+`--features metal` on macOS). Release tests are required. Run `python tools/audit.py` to inspect
+the upstream inventory; `--complete` additionally enforces the full-port completion gate.

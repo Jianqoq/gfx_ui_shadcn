@@ -1,0 +1,22 @@
+use sha2::{Digest, Sha256};
+use std::{collections::BTreeSet, path::Path};
+
+#[test]
+fn entire_official_registry_is_pinned_and_hash_verified() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let manifest: serde_json::Value =
+        serde_json::from_str(include_str!("../upstream/manifest.json")).unwrap();
+    let entries = manifest["components"].as_array().unwrap();
+    assert_eq!(entries.len(), 64);
+    let mut names = BTreeSet::new();
+    for entry in entries {
+        assert!(names.insert(entry["name"].as_str().unwrap()));
+        let bytes = std::fs::read(root.join(entry["source"].as_str().unwrap())).unwrap();
+        assert_eq!(
+            format!("{:x}", Sha256::digest(&bytes)),
+            entry["sha256"].as_str().unwrap()
+        );
+    }
+    let manifest = include_str!("../Cargo.toml");
+    assert!(!manifest.contains("gfx_components"));
+}

@@ -1,0 +1,21 @@
+[package]
+name = "gfx_ui_shadcn"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Native shadcn/ui Base components built directly on gfx_ui"
+repository = "https://github.com/Jianqoq/gfx_ui_shadcn"
+
+[features]
+default = []
+dx12 = ["gfx_ui/dx12"]
+metal = ["gfx_ui/metal"]
+vulkan = ["gfx_ui/vulkan"]
+
+[dependencies]
+gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "a1048adedb4c97d9283f01091b62e2c224809ace", default-features = false }
+anyhow = "1.0"
+
+[dev-dependencies]
+serde_json = "1.0"
+sha2 = "0.10"

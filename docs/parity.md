@@ -1,0 +1,96 @@
+# Full registry parity
+
+The full completion target remains all 64 pinned Base UI components and all their exported parts,
+variants, behavior and accessible interaction. A reference-source copy is not a native component.
+`in_progress` means that native code exists but the whole upstream contract is not yet verified.
+The completion gate remains intentionally unsatisfied until the whole inventory has evidence.
+
+## Current native foundation
+
+The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
+Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
+Vega has separate size recipes. Ten release tests and the native pointer/keyboard scenario pass.
+The screenshot below is native gfx_ui rendering, not an HTML view.
+
+![Native foundation](screenshots/native-foundation.png)
+
+Known foundation gaps: animated transitions, complete Button link/expanded/invalid/pressed styling,
+Badge render/interactive composition, all standalone Card part composition and image/edge-to-edge
+cases, label associations, and native separator semantics still need parity review. The source
+inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
+
+## Next work and final gate
+
+1. Finish the foundation contracts and create matching upstream/native reference scenes.
+2. Build independent editable text, input, textarea, field, grouped/OTP inputs and native selection.
+3. Implement selection controllers, accessible composites, popovers/menus, dialogs and their focus rules.
+4. Complete calendar, chart, table, navigation, drag/resize and messaging components from the full list.
+5. Verify every exported part/variant and real interactions against the pinned official source.
+6. Complete the replacement/retirement review and verify the whole manifest with tools/audit.py --complete.
+
+| Component | Native status | Tests | Visual/interaction evidence |
+|---|---|---|---|
+| accordion | pending |  |  |
+| alert-dialog | pending |  |  |
+| alert | pending |  |  |
+| aspect-ratio | pending |  |  |
+| attachment | pending |  |  |
+| avatar | pending |  |  |
+| badge | in_progress |  | docs/screenshots/native-foundation.png |
+| breadcrumb | pending |  |  |
+| bubble | pending |  |  |
+| button-group | pending |  |  |
+| button | in_progress | buttons_have_real_named_semantics_and_reactive_disabled_state, all_button_variants_and_sizes_render_without_replacing_their_identity, icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models, style_switching_changes_native_layout_and_dark_mode_preserves_the_control, small_controls_cap_custom_theme_radius_like_the_official_css | docs/screenshots/native-foundation.png |
+| calendar | pending |  |  |
+| card | in_progress | cards_reject_invalid_spacing_and_retain_all_public_parts | docs/screenshots/native-foundation.png |
+| carousel | pending |  |  |
+| chart | pending |  |  |
+| checkbox | pending |  |  |
+| code-block | pending |  |  |
+| collapsible | pending |  |  |
+| combobox | pending |  |  |
+| command | pending |  |  |
+| context-menu | pending |  |  |
+| dialog | pending |  |  |
+| direction | pending |  |  |
+| drawer | pending |  |  |
+| dropdown-menu | pending |  |  |
+| empty | pending |  |  |
+| field | pending |  |  |
+| hover-card | pending |  |  |
+| input-group | pending |  |  |
+| input-otp | pending |  |  |
+| input | pending |  |  |
+| item | pending |  |  |
+| kbd | pending |  |  |
+| label | in_progress |  |  |
+| marker | pending |  |  |
+| menubar | pending |  |  |
+| message-scroller | pending |  |  |
+| message | pending |  |  |
+| native-select | pending |  |  |
+| navigation-menu | pending |  |  |
+| pagination | pending |  |  |
+| popover | pending |  |  |
+| progress | pending |  |  |
+| questionnaire | pending |  |  |
+| radio-group | pending |  |  |
+| resizable | pending |  |  |
+| scroll-area | pending |  |  |
+| select | pending |  |  |
+| separator | in_progress | vertical_separator_stretches_without_changing_centered_siblings |  |
+| sheet | pending |  |  |
+| sidebar | pending |  |  |
+| skeleton | pending |  |  |
+| slider | pending |  |  |
+| sonner | pending |  |  |
+| spinner | pending |  |  |
+| switch | pending |  |  |
+| table | pending |  |  |
+| tabs | pending |  |  |
+| textarea | pending |  |  |
+| toast | pending |  |  |
+| toggle-group | pending |  |  |
+| toggle | pending |  |  |
+| tooltip | pending |  |  |
+| trace | pending |  |  |

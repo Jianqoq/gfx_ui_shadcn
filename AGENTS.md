@@ -1,0 +1,13 @@
+# gfx_ui_shadcn
+
+Implement the complete pinned shadcn/ui Base registry, directly on gfx_ui primitives.
+Do not read, copy, wrap, depend on, or use gfx_components as a reference implementation.
+The authoritative source is upstream/manifest.json and its hash-verified official source snapshot.
+Default: Base UI, Nova, Neutral, Inter. Preserve component parts, variants, semantics and behavior.
+Use independent native Rust APIs; do not add a browser runtime or ship React as the implementation.
+
+Keep status honest: source snapshots and recipe data alone are not implemented components.
+Every entry needs working native parts, semantic/edge tests and native visual/interaction evidence.
+Run cargo test --release, cargo fmt --check and cargo clippy --release --all-targets -- -D warnings.
+Document new invariants and root causes. Do not commit temporary probes or placeholder implementations.
+Do not mark the full port complete until tools/audit.py --complete passes after manual fidelity review.
