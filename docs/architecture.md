@@ -361,3 +361,8 @@ text is hidden. Their default <640px rule watches logical window size before lay
 publishes when the breakpoint changes; an explicit compact source can override it. This is the
 source's viewport breakpoint, not a pagination-container breakpoint. Theme/style changes retain
 caller children and use the source's 2px/4px list gaps and 32px/36px ellipsis footprints.
+
+Replacing a control's keyboard policy while Space is held retires that press if the new policy
+no longer accepts Space. Pointer hold remains independent, and an unchanged eligible Space policy
+preserves its existing hold. This fixes stale pressed visuals at the shared control source rather
+than resetting every press during reconfiguration or compensating in Pagination.

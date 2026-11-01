@@ -82,6 +82,16 @@ impl Control {
         keys: gfx_ui::interaction::ActivationKeys,
     ) {
         widget.activation_keys(keys);
+        // Reconfiguration can replace the policy while Space is held. Retire the press whose
+        // release the new policy ignores, while keeping pointer hold independent.
+        let accepts_space = matches!(
+            keys,
+            gfx_ui::interaction::ActivationKeys::EnterAndSpace
+                | gfx_ui::interaction::ActivationKeys::Space
+        );
+        if !accepts_space {
+            self.space_changed(false);
+        }
         let handle = widget.interaction_handle();
         let control = self.clone();
         scope.watch(disabled, move |disabled| {
@@ -113,12 +123,7 @@ impl Control {
         let control = self.clone();
         widget.on_keyboard_input(ctx, move |e, _| {
             // Native button Enter activates immediately; Space retains the pressed visual until release.
-            if matches!(
-                keys,
-                gfx_ui::interaction::ActivationKeys::EnterAndSpace
-                    | gfx_ui::interaction::ActivationKeys::Space
-            ) && e.event.logical_key == Key::Named(NamedKey::Space)
-            {
+            if accepts_space && e.event.logical_key == Key::Named(NamedKey::Space) {
                 control.space_changed(e.event.state == ElementState::Pressed);
             }
             Ok(())
@@ -174,5 +179,57 @@ mod tests {
         control.disabled_changed(true);
         control.disabled_changed(false);
         assert!(!control.state.get_val().focused);
+    }
+    #[test]
+    fn replacing_keyboard_policy_retires_only_an_ineligible_space_press() {
+        gfx_ui::testing::with_build_context(|ctx| {
+            let mut node = gfx_ui::elements::Rect::build(ctx).unwrap();
+            let control = Control::default();
+            let scope = Bindings::default();
+            let disabled = StateCell::new(false);
+            control.space_changed(true);
+            control.install_with_keys(
+                node.as_mut(),
+                ctx,
+                &scope,
+                &disabled,
+                gfx_ui::interaction::ActivationKeys::Enter,
+            );
+            assert!(
+                !control.state.get_val().pressed,
+                "Space press survived an Enter-only replacement"
+            );
+            control.pointer_changed(true);
+            control.space_changed(true);
+            node.drop_events(ctx).unwrap();
+            scope.clear();
+            control.install_with_keys(
+                node.as_mut(),
+                ctx,
+                &scope,
+                &disabled,
+                gfx_ui::interaction::ActivationKeys::None,
+            );
+            assert!(
+                control.state.get_val().pressed,
+                "keyboard policy canceled a held pointer"
+            );
+            control.pointer_changed(false);
+            assert!(!control.state.get_val().pressed);
+            control.space_changed(true);
+            node.drop_events(ctx).unwrap();
+            scope.clear();
+            control.install_with_keys(
+                node.as_mut(),
+                ctx,
+                &scope,
+                &disabled,
+                gfx_ui::interaction::ActivationKeys::Space,
+            );
+            assert!(
+                control.state.get_val().pressed,
+                "eligible Space hold was canceled"
+            );
+        });
     }
 }

@@ -472,7 +472,7 @@ scenarios verify Enter-only activation for the href-backed reference, nonactivat
 current-page replacement, Tab/Shift+Tab, preserved focus and the exact 640px text breakpoint.
 The source's accessible next/previous names survive hidden text; ellipsis is not exposed.
 
-The checkpoint has 128 passing native release tests. Thirteen corresponding links in each style
+The checkpoint has 129 passing native release tests. Thirteen corresponding links in each style
 cover all eight Button sizes plus previous/numbered/next parts. Their measured position and size
 differences are below 0.01 logical px; `node reference/compare-pagination.mjs` independently checks
 the saved native/browser evidence. This measurement is geometry evidence, not a claim of matching
