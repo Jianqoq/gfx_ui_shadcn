@@ -29,8 +29,9 @@ reversed or non-finite domains are rejected before retiring bindings. Extreme fi
 scaled differences to avoid arithmetic overflow. Default percent formatting rounds halves up and
 uses tabular figures. The same state renders a 4px Nova track and 6px Vega track without remounting.
 
-Browser references import the immutable official source files directly and pin the official Base UI
-package version. Fixture layout, import aliases and icon selection are the only local adapters.
+Browser references generate installed components from immutable official source/style files using
+the hash-verified upstream style-map creation and AST transformation functions, and pin Base UI.
+Fixture layout, local imports, TypeScript loading, style selection and icon selection are adapters.
 Every reference scene loads the same Inter asset as its native counterpart. Reference generated
 CSS, node_modules and build outputs are ignored; the entire harness is excluded from the Cargo
 package. Runtime components continue to depend only on Rust/gfx_ui, with no legacy component use.
@@ -88,9 +89,11 @@ for each key. The core preserves blank paragraphs and their line endings across 
 pending-property materialization keeps both measurement and paint invalidation. Input-specific
 normalization, validation, history, IME and platform deletion rules remain surface responsibilities.
 
-Reference CSS extraction matches the exact cn-* classes declared by each selected upstream module.
-Prefix matching was incorrect: selecting input also included input-otp and its unrelated caret
-animation dependency. Exact ownership fixes the reference harness rather than modifying upstream.
+Reference generation must preserve official utility-class precedence. Unlayered scoped cn-* CSS
+was a false reference: its component rules overrode ButtonGroup joining and consumer className.
+The installed-source pipeline fixes that root cause without editing upstream source or changing
+native padding/weights to match broken CSS. Generated TSX stays outside the shipped Rust library.
+A browser regression checks actual connected corners/borders and focus ordering after expansion.
 Input and Textarea now share an independent retained native editor. Event routing, editing
 transactions/history, geometry/IME placement, and resizing are separate modules. Their skin binds
 only renderer primitives. The controller owns one shared TextEditHandle, not a second buffer.
@@ -138,8 +141,8 @@ than copying values or remounting on resize. Direct controls retain caller-speci
 
 FieldSet models the first legend outside the anonymous flex content box. Only that first legend
 escapes disabled availability; the remaining content inherits it. The legend's own margin, rather
-than a second root gap, separates content. FieldLabel uses the actual computed Label line height
-(14px), while FieldTitle keeps its 19.25px snug line height and descriptions use 21px. The native
+than a second root gap, separates content. FieldLabel and FieldTitle use the installed recipe's 19.25px snug line height, while the standalone
+Label keeps 14px and descriptions use 21px. The native
 browser comparison exposed a renderer root-alias position bug: external children of a nested
 component used an ancestor's origin. The pinned core revision propagates each component root's
 layout-global position and has a permanent multi-level composition regression.
@@ -195,3 +198,11 @@ The core fix, component line-height regression and bundled-Inter advance test co
 of this discrepancy; component padding and weights are unchanged. The Inter test verifies the
 actual selected font bytes and the official browser's 14px/500 shaping advance. This establishes
 font/measurement agreement for that case, not complete rasterizer or optical-sizing parity.
+
+Installed FieldLabel overrides standalone Label's 14px leading-none with 19.25px leading-snug.
+The former reference cascade hid this override and led native form rows to be 5.25px too short.
+Use 19.25px for FieldLabel and retain 14px for independent Label. External hierarchy tests check
+full email height (112.25px), responsive stacked height (59.25px), and stable nodes across the
+448px orientation boundary. This fixes the component typography contract at its source, not by
+adding compensating margins to form fields. The installed browser independently asserts both
+its computed line height and composed field height.

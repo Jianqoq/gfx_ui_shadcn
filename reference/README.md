@@ -1,12 +1,26 @@
 # Official browser acceptance reference
 
-This development-only harness compiles the hash-verified upstream TSX and style files directly.
+This development-only harness uses the hash-verified official source snapshot and its exact
+create-style-map / transform-style-map implementation to generate installed Nova/Vega components.
 It is not part of the Rust library, a runtime dependency or an alternate component implementation.
 Base UI 1.6.0, React 19.2.3 and Lucide 0.474.0 match the pinned official package manifest. The lock
 file pins the local build tools. The Inter font is the same licensed font loaded by native scenes.
 
-Run npm ci, then npm run capture. Capture generates the reference CSS, starts and stops its own
-local server, and uses an installed Chromium browser for visual and interaction acceptance. For
-manual review, run npm run prepare-reference followed by npm run dev instead. Only fixture layout,
-import aliases and the upstream IconPlaceholder adapter are local; component behavior and CSS
-remain official source. Captures and metrics are acceptance evidence, not implementation status.
+Run npm ci, then npm run capture. Capture generates installed TSX and reference CSS, starts and
+stops its own local server, and uses an installed Chromium browser for visual/interaction acceptance.
+For manual review, run npm run prepare-reference followed by npm run dev instead. Generated modules,
+CSS and build outputs are ignored and excluded from the Cargo package.
+
+Fixture layout, local import aliases, TypeScript loading, style selection and IconPlaceholder are
+local adapters. Runtime source and style expansion remain official. In particular, do not simulate
+cn-* recipes with unlayered CSS: it overrides utility classes that join ButtonGroup borders and
+corners or implement consumer className. The real browser regression failed on the middle button's
+four 10px corners before this root-cause correction; it now checks square inner corners, border
+removal, group-specific small-button radii, nested gap, input flex and focus z-order. Existing visual
+references were regenerated after the correction and require native fidelity review again.
+
+Official build sources originate at the same pinned commit:
+packages/shadcn/src/styles/create-style-map.ts and transform-style-map.ts. Their exact files are
+stored under upstream/build and hash-verified by tools/audit.py. The only generated script adapters
+remove a type-only module alias and resolve local ESM imports. Captures and metrics are acceptance
+evidence, not implementation status.

@@ -113,7 +113,9 @@ impl FieldLabel {
             .visible(!props.text.is_empty())
             .family(FONT_FAMILY)
             .font_size(14.0)
-            .line_height(14.0)
+            // The installed Field recipe overrides standalone Label leading-none with leading-snug.
+            // Keeping 14px here copied the old reference cascade bug and compressed every form row.
+            .line_height(19.25)
             .weight(TextWeight::MEDIUM);
         let t = theme.tokens.clone();
         let invalid = field.invalid.clone();

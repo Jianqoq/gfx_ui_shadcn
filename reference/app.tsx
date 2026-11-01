@@ -1,21 +1,22 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { THEMES } from "../upstream/themes";
-import { Button } from "../upstream/base/button";
-import { Badge } from "../upstream/base/badge";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../upstream/base/card";
-import { Checkbox } from "../upstream/base/checkbox";
-import { Switch } from "../upstream/base/switch";
-import { Progress, ProgressLabel, ProgressValue } from "../upstream/base/progress";
+import { Button } from "./generated/components/button";
+import { ButtonGroup, ButtonGroupText, ButtonGroupSeparator } from "./generated/components/button-group";
+import { Badge } from "./generated/components/badge";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./generated/components/card";
+import { Checkbox } from "./generated/components/checkbox";
+import { Switch } from "./generated/components/switch";
+import { Progress, ProgressLabel, ProgressValue } from "./generated/components/progress";
 import { Plus, Command } from "lucide-react";
-import { Kbd, KbdGroup } from "../upstream/base/kbd";
-import { AspectRatio } from "../upstream/base/aspect-ratio";
-import { Skeleton } from "../upstream/base/skeleton";
-import { Spinner } from "../upstream/base/spinner";
-import { Input } from "../upstream/base/input";
-import { Label } from "../upstream/base/label";
-import { Textarea } from "../upstream/base/textarea";
-import { Field, FieldLabel, FieldTitle, FieldDescription, FieldContent, FieldSet, FieldLegend, FieldGroup, FieldSeparator, FieldError } from "../upstream/base/field";
+import { Kbd, KbdGroup } from "./generated/components/kbd";
+import { AspectRatio } from "./generated/components/aspect-ratio";
+import { Skeleton } from "./generated/components/skeleton";
+import { Spinner } from "./generated/components/spinner";
+import { Input } from "./generated/components/input";
+import { Label } from "./generated/components/label";
+import { Textarea } from "./generated/components/textarea";
+import { Field, FieldLabel, FieldTitle, FieldDescription, FieldContent, FieldSet, FieldLegend, FieldGroup, FieldSeparator, FieldError } from "./generated/components/field";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -188,5 +189,21 @@ function LabelsPanel({mode}) {
   </section>;
 }
 function Labels() {return <div style={{display:"flex",width:920,height:520}}><LabelsPanel mode="light"/><LabelsPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
+function GroupsPanel({mode}) {
+  const [vertical,setVertical]=React.useState(false);
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",padding:24,display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16,background:"var(--background)",color:"var(--foreground)"}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Button groups</h2>
+    <ButtonGroup data-testid={`${mode}-horizontal`}>{["Previous","Current","Next"].map(label=><Button key={label} variant="outline" data-testid={`${mode}-${label}`}>{label}</Button>)}</ButtonGroup>
+    <ButtonGroup><Button size="xs" variant="outline" data-testid={`${mode}-solo`}>Single</Button></ButtonGroup>
+    <ButtonGroup orientation="vertical" style={{width:180}} data-testid={`${mode}-vertical`}>{["First","Middle","Last"].map(label=><Button key={label} variant="outline" data-testid={`${mode}-${label}`}>{label}</Button>)}</ButtonGroup>
+    <ButtonGroup><Button>Save</Button><ButtonGroupSeparator data-testid={`${mode}-separator`}/><Button size="icon" aria-label="More"><Plus/></Button></ButtonGroup>
+    <ButtonGroup><Button>Save</Button><ButtonGroupSeparator className="w-px" data-testid={`${mode}-explicit-separator`}/><Button size="icon" aria-label="More explicit"><Plus/></Button></ButtonGroup>
+    <ButtonGroup style={{width:400}}><ButtonGroupText data-testid={`${mode}-prefix`}>https://</ButtonGroupText><Input data-testid={`${mode}-input`} value="example.com" readOnly aria-label="URL"/><Button variant="outline">Go</Button></ButtonGroup>
+    <ButtonGroup data-testid={`${mode}-nested`}><ButtonGroup><Button variant="outline">1</Button><Button variant="outline">2</Button></ButtonGroup><ButtonGroup><Button variant="outline">A</Button><Button variant="outline">B</Button></ButtonGroup></ButtonGroup>
+    <ButtonGroup><span style={{alignSelf:"center",paddingRight:8}}>Page</span><Button variant="outline">1</Button><Button variant="outline">2</Button></ButtonGroup>
+    <ButtonGroup orientation={vertical?"vertical":"horizontal"} data-testid={`${mode}-dynamic`}><Button variant="outline" onClick={()=>setVertical(!vertical)}>Orientation</Button><Button variant="outline" disabled>Disabled</Button><Button variant="outline">End</Button></ButtonGroup>
+  </section>;
+}
+function Groups(){return <div style={{display:"flex",width:1040,height:720}}><GroupsPanel mode="light"/><GroupsPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

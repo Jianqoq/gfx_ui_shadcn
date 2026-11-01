@@ -1232,7 +1232,9 @@
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
     "upstream/reference-globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
-    "upstream/reference-package.json": "f3692cbcc60e47d84859acecd97fbf0cf37358514b317fe05cd8be67ec98b1e9"
+    "upstream/reference-package.json": "f3692cbcc60e47d84859acecd97fbf0cf37358514b317fe05cd8be67ec98b1e9",
+    "upstream/build/create-style-map.ts": "8ff2b38fc151043ec62c2b18980d74b709ecb9b3f7eea69c139c285beb7cf47b",
+    "upstream/build/transform-style-map.ts": "b262a052592eef9d1d3761a8230c1dc68fcdf360415de291d6a3fb9258db4e26"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",

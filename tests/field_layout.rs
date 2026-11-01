@@ -88,8 +88,8 @@ fn field_parts_compose_directly_in_an_external_native_hierarchy_with_browser_geo
         let mut email = Email::build(ctx).unwrap();
         email.configure(ctx, &theme).unwrap();
         let s = semantic_snapshot(&mut *email, ctx, (400.0, 300.0)).unwrap();
-        assert_eq!(email.root.root.get_size().1, 107.0);
-        assert_eq!(email.label.root.get_size().1, 14.0);
+        assert_eq!(email.root.root.get_size().1, 112.25);
+        assert_eq!(email.label.root.get_size().1, 19.25);
         assert_eq!(email.description.root.get_size().1, 21.0);
         let label = email.label.get_base().world_bounds();
         let input = email.input.get_base().world_bounds();
@@ -179,7 +179,7 @@ fn responsive_fields_use_the_container_breakpoint_and_preserve_node_identity() {
             assert_eq!(field.root.context().horizontal.get_val(), horizontal);
             assert_eq!(
                 field.root.root.get_size().1,
-                if horizontal { 32.0 } else { 54.0 }
+                if horizontal { 32.0 } else { 59.25 }
             );
             assert_eq!((field.id(), field.label.id(), field.input.id()), ids);
         }

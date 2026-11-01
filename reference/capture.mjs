@@ -132,6 +132,8 @@ try {
     const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {id:n.dataset.testid,x:r.x,y:r.y,width:r.width,height:r.height,gap:c.gap,marginTop:c.marginTop,marginBottom:c.marginBottom,display:c.display,direction:c.flexDirection,align:c.alignItems,color:c.color,fontSize:c.fontSize,lineHeight:c.lineHeight};
   }));
   await fs.writeFile(path.join(artifacts,"browser-fields-metrics.json"),JSON.stringify(fieldMetrics,null,2)+"\n");
+  assert.equal(fieldMetrics.find(m=>m.id==="light-email-label").lineHeight,"19.25px");
+  assert.equal(fieldMetrics.find(m=>m.id==="light-email-field").height,112.25);
   await page.getByTestId("light-email-label").click();assert.equal(await page.getByTestId("light-email-input").evaluate(n=>n===document.activeElement),true);
   await page.getByTestId("light-notification-label").click();assert.equal(await page.getByTestId("light-notification").getAttribute("aria-checked"),"true");
   await page.getByTestId("light-wrapped-label").click();assert.equal(await page.getByTestId("light-security").getAttribute("aria-checked"),"false");
@@ -179,6 +181,37 @@ try {
   await page.goto("http://127.0.0.1:4185/?scene=labels&style=vega",{waitUntil:"networkidle"});
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:path.join(artifacts,"browser-labels-vega.png"),animations:"disabled"});
+  await page.setViewportSize({width:1040,height:720});
+  await page.goto("http://127.0.0.1:4185/?scene=groups",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-groups.png"),animations:"disabled"});
+  const groupMetrics=await page.locator('[data-testid]').evaluateAll(nodes=>nodes.map(n=>{
+    const b=n.getBoundingClientRect(),c=getComputedStyle(n);
+    return {id:n.dataset.testid,x:b.x,y:b.y,width:b.width,height:b.height,radii:[c.borderTopLeftRadius,c.borderTopRightRadius,c.borderBottomRightRadius,c.borderBottomLeftRadius],borders:[c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth],background:c.backgroundColor,shadow:c.boxShadow};
+  }));
+  await fs.writeFile(path.join(artifacts,"browser-groups-metrics.json"),JSON.stringify(groupMetrics,null,2)+"\n");
+  assert.deepEqual(groupMetrics.find(m=>m.id==="light-Current").radii,["0px","0px","0px","0px"]);
+  assert.deepEqual(groupMetrics.find(m=>m.id==="light-Current").borders,["1px","1px","1px","0px"]);
+  assert.deepEqual(groupMetrics.find(m=>m.id==="light-Previous").radii,["10px","0px","0px","10px"]);
+  assert.deepEqual(groupMetrics.find(m=>m.id==="light-Next").radii,["0px","10px","10px","0px"]);
+  assert.deepEqual(groupMetrics.find(m=>m.id==="light-Middle").borders,["0px","1px","1px","1px"]);
+  assert.deepEqual(groupMetrics.find(m=>m.id==="light-solo").radii,["10px","10px","10px","10px"]);
+  assert.equal(groupMetrics.find(m=>m.id==="light-separator").width,0);
+  assert.equal(groupMetrics.find(m=>m.id==="light-explicit-separator").width,1);
+  assert.equal(await page.getByTestId("light-nested").evaluate(n=>getComputedStyle(n).columnGap),"8px");
+  assert.equal(await page.getByTestId("light-input").evaluate(n=>getComputedStyle(n).flexGrow),"1");
+  const current=page.getByTestId("light-Current");
+  await current.focus();await page.keyboard.press("Tab");await page.keyboard.press("Shift+Tab");
+  assert.equal(await current.evaluate(n=>n.matches(":focus-visible")),true);
+  assert.equal(await current.evaluate(n=>getComputedStyle(n).zIndex),"10");
+  await page.screenshot({path:path.join(artifacts,"browser-groups-focus.png"),animations:"disabled"});
+  await page.keyboard.press("ArrowRight");assert.equal(await current.evaluate(n=>n===document.activeElement),true);
+  await page.getByTestId("light-dynamic").getByRole("button",{name:"Orientation",exact:true}).click();
+  assert.equal(await page.getByTestId("light-dynamic").getAttribute("data-orientation"),"vertical");
+  await page.keyboard.press("Tab");assert.equal(await page.getByTestId("light-dynamic").getByRole("button",{name:"End",exact:true}).evaluate(n=>n===document.activeElement),true);
+  await page.goto("http://127.0.0.1:4185/?scene=groups&style=vega",{waitUntil:"networkidle"});
+  await page.evaluate(()=>document.fonts.ready);
+  await page.screenshot({path:path.join(artifacts,"browser-groups-vega.png"),animations:"disabled"});
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

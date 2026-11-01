@@ -289,3 +289,26 @@ part of the full native/browser parity review.
 | toggle | pending |  |  |
 | tooltip | pending |  |  |
 | trace | pending |  |  |
+
+## Installed-source browser reference correction
+
+The browser harness previously compiled cn-* recipes into unlayered scoped CSS. The official
+installer instead expands those recipes into the TSX utility classes. The wrong cascade concealed
+ButtonGroup connecting corners and duplicated borders and could suppress caller className.
+The reference now executes the same pinned upstream AST style transformer. Browser acceptance
+checks the actual first/middle/last corners and borders, nested gap, small-button group radius,
+ordinary Tab/arrow behavior, focus z-order and the source's zero-width default separator behavior.
+Explicit w-px produces a one-pixel separator. Nova and Vega captures below are reference evidence;
+ButtonGroup native parts are still pending and no new component is declared verified.
+The correction also exposed FieldLabel's real 19.25px line height: native FieldLabel now matches
+that override instead of retaining standalone Label's 14px leading-none. Composed email and
+responsive stacked-field regressions failed before the fix and now match the installed browser.
+
+All browser captures were regenerated with the corrected pipeline. Previous approximate native
+comparisons must be rechecked against these installed-source results; 1:1 parity remains unproven.
+
+![Official installed Nova ButtonGroup](screenshots/browser-groups.png)
+
+![Official installed keyboard focus](screenshots/browser-groups-focus.png)
+
+![Official installed Vega ButtonGroup](screenshots/browser-groups-vega.png)
