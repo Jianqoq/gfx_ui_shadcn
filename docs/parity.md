@@ -697,3 +697,13 @@ The official install transform's unconditional Vega Content column recipe is pre
 remains in_progress: unrestricted static hierarchy overflow, raw inline/render/attribute and broad
 raster fidelity are still required. This checkpoint does not mark the registry or App retirement
 complete. See [Card details](card.md).
+
+
+## Native Empty composition
+
+All six Empty exports have independent real native roots, optional/arbitrary authored content,
+live media variants and theme bindings. The native/browser acceptance covers both styles and modes,
+with retained action interaction. Layout under an explicitly matched optical-size condition is
+checked separately from the unmodified default browser appearance; see [Empty evidence](empty.md).
+Automatic SVG/link descendant rules, balance wrapping, caller-added dashed borders, the general
+font optical axis and broader composition/raster cases keep this entry `in_progress`.

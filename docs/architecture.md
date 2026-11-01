@@ -711,3 +711,11 @@ outline width. Only that cue opts into pixel fitting; its layout/control/Text ke
 This addresses the failed-first actual focus-band comparison, rather than adjusting Taffy sizing.
 The generic PNG reader is shared by Accordion and prose-link comparisons. The new text helper
 has real source/native acceptance; rich inline composition/full component gates remain open.
+
+
+Empty has six independent native parts without a prebuilt heading/image/action template. Its real
+surface owns decoration and inherited text defaults; changing Media from Icon to Default releases
+both fixed dimensions and icon-only rounding. Source replacement and whole-window teardown retire
+all live defaults. Native tracking is em, so the source tracking-tight value is passed without a
+pixel conversion. The separate default/optical-none browser evidence in [Empty](empty.md) exposes
+the outstanding variable-font optical axis rather than hiding it with component sizing offsets.

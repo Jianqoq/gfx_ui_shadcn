@@ -1,0 +1,157 @@
+[
+  {
+    "kind": "empty",
+    "id": "icon",
+    "height": 292,
+    "children": [
+      {
+        "kind": "header",
+        "id": "icon-header",
+        "children": [
+          {
+            "kind": "media",
+            "id": "icon-media",
+            "variant": "icon",
+            "children": [
+              {
+                "kind": "icon",
+                "id": "icon-image"
+              }
+            ]
+          },
+          {
+            "kind": "title",
+            "id": "icon-title",
+            "children": [
+              {
+                "kind": "text",
+                "id": "icon-heading",
+                "text": "No projects yet"
+              }
+            ]
+          },
+          {
+            "kind": "description",
+            "id": "icon-description",
+            "children": [
+              {
+                "kind": "text",
+                "id": "icon-copy",
+                "text": "Create your first project to get started."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "content",
+        "id": "icon-content",
+        "children": [
+          {
+            "kind": "button",
+            "id": "icon-create",
+            "text": "Create project"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "empty",
+    "id": "image",
+    "height": 300,
+    "children": [
+      {
+        "kind": "header",
+        "id": "image-header",
+        "children": [
+          {
+            "kind": "media",
+            "id": "image-media",
+            "children": [
+              {
+                "kind": "image",
+                "id": "image-art",
+                "width": 64,
+                "height": 32
+              }
+            ]
+          },
+          {
+            "kind": "title",
+            "id": "image-title",
+            "children": [
+              {
+                "kind": "text",
+                "id": "image-heading",
+                "text": "Nothing to display"
+              }
+            ]
+          },
+          {
+            "kind": "description",
+            "id": "image-description",
+            "children": [
+              {
+                "kind": "text",
+                "id": "image-copy",
+                "text": "Your reports will appear here."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "content",
+        "id": "image-content",
+        "children": [
+          {
+            "kind": "button",
+            "id": "image-refresh",
+            "text": "Refresh"
+          },
+          {
+            "kind": "text",
+            "id": "image-note",
+            "text": "Last checked just now"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "empty",
+    "id": "plain",
+    "height": 150,
+    "children": [
+      {
+        "kind": "title",
+        "id": "plain-title",
+        "children": [
+          {
+            "kind": "text",
+            "id": "plain-heading",
+            "text": "No results found"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "header",
+    "id": "standalone-header",
+    "children": [
+      {
+        "kind": "title",
+        "id": "standalone-title",
+        "children": [
+          {
+            "kind": "text",
+            "id": "standalone-heading",
+            "text": "Standalone header"
+          }
+        ]
+      }
+    ]
+  }
+]

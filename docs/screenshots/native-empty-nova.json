@@ -1,0 +1,650 @@
+[
+  {
+    "box": {
+      "height": 281.3333435058594,
+      "width": 472.0,
+      "x": 24.0,
+      "y": 64.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 98.75,
+      "width": 253.9072265625,
+      "x": 133.04638671875,
+      "y": 133.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 244.0,
+      "y": 133.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-media",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 16.0,
+      "width": 16.0,
+      "x": 252.0,
+      "y": 141.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-image",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 96.30470275878906,
+      "x": 211.84765625,
+      "y": 181.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 96.30470275878906,
+      "x": 211.84765625,
+      "y": 181.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 253.9072265625,
+      "x": 133.04638671875,
+      "y": 209.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 253.9072265625,
+      "x": 133.04638671875,
+      "y": 209.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-copy",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 384.0,
+      "x": 68.0,
+      "y": 248.0416717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-icon-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 109.0062484741211,
+      "x": 205.4968719482422,
+      "y": 248.0416717529297
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-icon-create",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 281.3333435058594,
+      "width": 472.0,
+      "x": 24.0,
+      "y": 361.3333435058594
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 98.75,
+      "width": 195.3505859375,
+      "x": 162.32470703125,
+      "y": 415.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 64.0,
+      "x": 228.0,
+      "y": 415.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-media",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 64.0,
+      "x": 228.0,
+      "y": 415.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-art",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 114.80548095703125,
+      "x": 202.59725952148438,
+      "y": 463.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 114.80548095703125,
+      "x": 202.59725952148438,
+      "y": 463.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 195.3505859375,
+      "x": 162.32470703125,
+      "y": 491.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 195.3505859375,
+      "x": 162.32470703125,
+      "y": 491.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-copy",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 58.0,
+      "width": 384.0,
+      "x": 68.0,
+      "y": 530.375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 69.3125,
+      "x": 225.34375,
+      "y": 530.375
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-image-refresh",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 147.6083984375,
+      "x": 186.19580078125,
+      "y": 568.375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-image-note",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 281.3333435058594,
+      "width": 472.0,
+      "x": 24.0,
+      "y": 658.6666870117188
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-plain",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 105.04649353027344,
+      "x": 207.47674560546875,
+      "y": 789.3333740234375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-plain-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 105.04649353027344,
+      "x": 207.47674560546875,
+      "y": 789.3333740234375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-plain-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 384.0,
+      "x": 24.0,
+      "y": 956.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-standalone-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 120.28927612304688,
+      "x": 155.85536193847656,
+      "y": 956.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-standalone-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 120.28927612304688,
+      "x": 155.85536193847656,
+      "y": 956.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-standalone-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 281.3333435058594,
+      "width": 472.0,
+      "x": 544.0,
+      "y": 64.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 98.75,
+      "width": 253.9072265625,
+      "x": 653.04638671875,
+      "y": 133.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 32.0,
+      "x": 764.0,
+      "y": 133.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-media",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 16.0,
+      "width": 16.0,
+      "x": 772.0,
+      "y": 141.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-image",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 96.30470275878906,
+      "x": 731.84765625,
+      "y": 181.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 96.30470275878906,
+      "x": 731.84765625,
+      "y": 181.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 253.9072265625,
+      "x": 653.04638671875,
+      "y": 209.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 253.9072265625,
+      "x": 653.04638671875,
+      "y": 209.2916717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-copy",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 384.0,
+      "x": 588.0,
+      "y": 248.0416717529297
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-icon-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 109.0062484741211,
+      "x": 725.4968872070312,
+      "y": 248.0416717529297
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-icon-create",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 281.3333435058594,
+      "width": 472.0,
+      "x": 544.0,
+      "y": 361.3333435058594
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 98.75,
+      "width": 195.3505859375,
+      "x": 682.32470703125,
+      "y": 415.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 64.0,
+      "x": 748.0,
+      "y": 415.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-media",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 64.0,
+      "x": 748.0,
+      "y": 415.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-art",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 114.80548095703125,
+      "x": 722.5972900390625,
+      "y": 463.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 114.80548095703125,
+      "x": 722.5972900390625,
+      "y": 463.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 195.3505859375,
+      "x": 682.32470703125,
+      "y": 491.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.75,
+      "width": 195.3505859375,
+      "x": 682.32470703125,
+      "y": 491.625
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-copy",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 58.0,
+      "width": 384.0,
+      "x": 588.0,
+      "y": 530.375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 69.3125,
+      "x": 745.34375,
+      "y": 530.375
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-image-refresh",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 147.6083984375,
+      "x": 706.19580078125,
+      "y": 568.375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-image-note",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 281.3333435058594,
+      "width": 472.0,
+      "x": 544.0,
+      "y": 658.6666870117188
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-plain",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 105.04649353027344,
+      "x": 727.4767456054688,
+      "y": 789.3333740234375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-plain-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 105.04649353027344,
+      "x": 727.4767456054688,
+      "y": 789.3333740234375
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-plain-heading",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 384.0,
+      "x": 544.0,
+      "y": 956.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-standalone-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 120.28927612304688,
+      "x": 675.8553466796875,
+      "y": 956.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-standalone-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 120.28927612304688,
+      "x": 675.8553466796875,
+      "y": 956.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-standalone-heading",
+    "invokable": false
+  }
+]
