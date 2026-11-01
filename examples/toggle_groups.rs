@@ -496,9 +496,17 @@ fn main() -> anyhow::Result<()> {
                     ui.wait_for_id("light-single-a").visible().await?;
                     ui.move_mouse((1020.0, 880.0)).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
-                    ui.screenshot_full()
-                        .await?
-                        .save(format!("artifacts/native-toggle-groups{suffix}.png"))?;
+                    let image = ui.screenshot_full().await?;
+                    image.save(format!("artifacts/native-toggle-groups{suffix}.png"))?;
+                    // CSS outer shadows never tint the transparent interior of Outline controls.
+                    for id in ["light-single-a", "light-veto-item"] {
+                        let b = ui.find_by_id(id).await?.snapshot().await?.bounds;
+                        let scale = image.width() as f32 / 1040.0;
+                        let x = ((b.x + 4.0) * scale).floor() as usize;
+                        let y = ((b.y + b.height / 2.0) * scale).floor() as usize;
+                        let offset = (y * image.width() as usize + x) * 4;
+                        assert_eq!(&image.rgba8()[offset..][..4], &[255; 4], "{id} interior");
+                    }
                     let a = ui.find_by_id("light-single-a").await?;
                     let original = a.snapshot().await?;
                     ui.find_by_id("light-before").await?.focus().await?;

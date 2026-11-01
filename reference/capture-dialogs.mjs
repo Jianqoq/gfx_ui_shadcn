@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+const settle = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await Promise.all(document.getAnimations().map(a => a.finished.catch(() => {})));
+});
+const state = async page => JSON.parse(await page.getByTestId("state").textContent());
+const focus = page => page.evaluate(() => ({ id: document.activeElement?.getAttribute("data-testid"),
+  text: document.activeElement?.textContent?.slice(0,80), tag: document.activeElement?.tagName }));
+const read = page => page.locator('[data-slot^="dialog-"]').evaluateAll(nodes => nodes.map(n => {
+  const b=n.getBoundingClientRect(),c=getComputedStyle(n);
+  return { slot:n.dataset.slot, id:n.dataset.testid, x:b.x,y:b.y,width:b.width,height:b.height,
+    role:n.getAttribute("role"),modal:n.getAttribute("aria-modal"),name:n.getAttribute("aria-labelledby"),
+    description:n.getAttribute("aria-describedby"),display:c.display,direction:c.flexDirection,
+    background:c.backgroundColor,color:c.color,shadow:c.boxShadow,padding:c.padding,margin:c.margin,
+    radius:c.borderRadius,gap:c.gap,fontSize:c.fontSize,fontWeight:c.fontWeight,lineHeight:c.lineHeight,
+    blur:c.backdropFilter,animation:c.animationName,duration:c.animationDuration };
+}));
+export async function captureDialogs(page,artifacts) {
+  const evidence=[];
+  async function start(style="nova",mode="light",kind="modal",width=960) {
+    await page.setViewportSize({width,height:720});
+    await page.goto(`http://127.0.0.1:4185/?scene=dialogs&style=${style}&mode=${mode}&kind=${kind}`,{waitUntil:"networkidle"});
+    await page.evaluate(()=>document.fonts.ready);
+    await page.getByTestId("trigger").focus();await page.keyboard.press("Enter");
+  }
+  for(const style of ["nova","vega"])for(const mode of ["light","dark"]){
+    await start(style,mode);
+    const content=page.getByTestId("content");await content.waitFor({state:"visible"});
+    // The official source imports tw-animate-css and shadcn/tailwind.css. A missing import made
+    // this acceptance scene silently drop the source's enter/exit lifecycle.
+    assert.equal(await content.evaluate(n=>getComputedStyle(n).animationName),"enter");
+    await settle(page);assert.equal((await focus(page)).id,"name");
+    const nodes=await read(page);
+    const popup=nodes.find(n=>n.id==="content");
+    assert.equal(popup.width,style==="nova"?384:448);
+    assert.equal(popup.duration,"0.1s");
+    assert.equal(popup.modal,null);
+    assert.equal(nodes.find(n=>n.slot==="dialog-overlay").blur,"blur(4px)");
+    await page.mouse.move(950,710);
+    await page.screenshot({path:path.join(artifacts,`browser-dialogs-${style}-${mode}.png`),animations:"disabled"});
+    const tabs=[];
+    for(let i=0;i<6;i++){await page.keyboard.press("Tab");await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));tabs.push(await focus(page));}
+    assert.equal(tabs[4].id,"name");
+    await page.getByTestId("nested-trigger").click();await page.getByTestId("nested-content").waitFor({state:"visible"});
+    await settle(page);assert.equal((await focus(page)).id,"nested-close");
+    await page.keyboard.press("Escape");await page.getByTestId("nested-content").waitFor({state:"hidden"});
+    assert.equal((await focus(page)).id,"nested-trigger");assert.equal((await state(page)).open,true);
+    await page.keyboard.press("Escape");await content.waitFor({state:"hidden"});
+    assert.equal((await focus(page)).id,"trigger");
+    assert.equal((await state(page)).events.at(-1).reason,"escape-key");
+    await page.getByTestId("trigger").click();await content.waitFor({state:"visible"});await settle(page);
+    await page.getByTestId("name").fill("Grace Hopper");
+    await page.getByTestId("cancel").click();await content.waitFor({state:"hidden"});
+    assert.equal((await state(page)).events.at(-1).reason,"close-press");
+    assert.equal((await state(page)).complete.at(-1),false);
+    await page.getByTestId("trigger").click();await content.waitFor({state:"visible"});await settle(page);
+    assert.equal(await page.getByTestId("name").inputValue(),"Ada Lovelace");
+    // Exercise the real imperative action without manufacturing a pointer through a modal scrim.
+    await page.getByTestId("imperative-close").evaluate(n=>n.click());await content.waitFor({state:"hidden"});
+    assert.equal((await state(page)).events.at(-1).reason,"imperative-action");
+    await page.getByTestId("trigger").click();await content.waitFor({state:"visible"});await settle(page);
+    await page.setViewportSize({width:480,height:720});await settle(page);
+    const narrow=await read(page);assert.equal(narrow.find(n=>n.id==="content").width,448);
+    await page.screenshot({path:path.join(artifacts,`browser-dialogs-${style}-${mode}-narrow.png`),animations:"disabled"});
+    evidence.push({style,mode,nodes,narrow,tabs,state:await state(page)});
+  }
+  for(const kind of ["modal","nonmodal","trap","no-outside","veto","controlled","reentrant","no-close","footer-close"]){
+    await start("nova","light",kind);
+    if(kind==="controlled"||kind==="reentrant"){
+      assert.equal((await state(page)).open,false);assert.equal((await state(page)).events[0].open,true);
+      await page.getByTestId("content").waitFor({state:"hidden"});evidence.push({kind,state:await state(page)});continue;
+    }
+    await page.getByTestId("content").waitFor({state:"visible"});await settle(page);
+    const nodes=await read(page);
+    const closeCount=await page.getByTestId("content").getByRole("button",{name:"Close",exact:true}).count();
+    assert.equal(closeCount,kind==="no-close"?0:kind==="footer-close"?2:1);
+    const b=await page.getByTestId("outside").boundingBox();await page.mouse.click(b.x+b.width/2,b.y+b.height/2);
+    await settle(page);
+    const outside={focus:await focus(page),state:await state(page)};
+    if(kind==="no-outside"||kind==="veto")assert.equal(outside.state.open,true);
+    else assert.equal(outside.state.open,false);
+    if(outside.state.open){await page.keyboard.press("Escape");await settle(page);}
+    evidence.push({kind,nodes,outside,afterEscape:await state(page)});
+  }
+  await fs.writeFile(path.join(artifacts,"browser-dialogs.json"),JSON.stringify(evidence,null,2)+"\n");
+}
+if(process.argv[1]===import.meta.filename){
+  await import("./generate.mjs");
+  const {createServer}=await import("vite");const {chromium}=await import("playwright-core");
+  const artifacts=path.resolve(import.meta.dirname,"../artifacts");await fs.mkdir(artifacts,{recursive:true});
+  const server=await createServer({root:import.meta.dirname,configFile:path.join(import.meta.dirname,"vite.config.mjs")});let browser;
+  try{await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
+    const page=await browser.newPage({deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));
+    await captureDialogs(page,artifacts);assert.deepEqual(errors,[]);console.log("Official Dialog styles, focus, nested scopes, dismissal and controlled transactions verified");
+  }finally{await browser?.close();await server.close();}
+}

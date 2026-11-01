@@ -9,8 +9,8 @@ export async function captureToggleGroups(page,artifacts){
     const metrics=await page.locator('[data-slot="toggle-group"], [data-slot="toggle-group-item"]').evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return{id:n.dataset.testid,text:n.textContent,attributes:Object.fromEntries([...n.attributes].filter(a=>a.name.startsWith("data-")).map(a=>[a.name,a.value])),flow:s.flexDirection,align:s.alignItems,width:b.width,height:b.height,tabIndex:n.tabIndex,orientation:n.getAttribute("aria-orientation"),pressed:n.getAttribute("aria-pressed"),font:s.fontSize,weight:s.fontWeight,padding:[s.paddingLeft,s.paddingRight],radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomRightRadius,s.borderBottomLeftRadius],border:[s.borderLeftWidth,s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth],gap:s.gap}}));
     const single=metrics.find(n=>n.id==="light-single"),vertical=metrics.find(n=>n.id==="light-vertical");
     assert.equal(single.attributes["data-orientation"],"horizontal");assert.equal(single.attributes["data-horizontal"],undefined);
-    assert.equal(vertical.flow,"row");assert.equal(vertical.attributes["data-orientation"],"vertical");
-    const first=metrics.find(n=>n.id==="light-single-a");assert.deepEqual(first.radius,["0px","0px","0px","0px"]);assert.deepEqual(first.border,["1px","1px","1px","1px"]);
+    assert.equal(vertical.flow,"column");assert.equal(vertical.attributes["data-orientation"],"vertical");
+    const first=metrics.find(n=>n.id==="light-single-a");assert.deepEqual(first.radius,[style==="nova"?"10px":"8px","0px","0px",style==="nova"?"10px":"8px"]);assert.deepEqual(first.border,["1px","1px","1px","1px"]);
     await fs.writeFile(path.join(artifacts,`browser-toggle-groups-${style}-metrics.json`),JSON.stringify(metrics,null,2)+"\n");
     await page.mouse.move(1020,880);await page.screenshot({path:path.join(artifacts,`browser-toggle-groups${suffix}.png`),animations:"disabled"});
     const id=name=>page.getByTestId(`light-${name}`);

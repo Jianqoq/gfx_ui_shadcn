@@ -64,6 +64,7 @@ impl Model {
             variant: props.variant,
             size: props.size,
             spacing: props.spacing,
+            ..MemberConfig::default()
         });
     }
     pub(super) fn foreground(&self) -> &StateCell<Option<DynChildId>> {
@@ -122,7 +123,9 @@ impl Model {
                     .map(|(id, _)| *id)
             });
         self.0.tab_owner.set(owner);
-        let config = self.0.config.get();
+        let mut config = self.0.config.get();
+        config.orientation = state.orientation.get_val();
+        let count = items.len();
         let foreground = self.0.foreground.get_val();
         if !items
             .iter()
@@ -131,9 +134,13 @@ impl Model {
             self.0.foreground.set_if_changed(None)
         }
         batch(|| {
-            for (id, item) in items {
+            for (index, (id, item)) in items.into_iter().enumerate() {
                 item.publish(
-                    config,
+                    MemberConfig {
+                        first: index == 0,
+                        last: index + 1 == count,
+                        ..config
+                    },
                     values.iter().any(|v| v == item.value()),
                     state.disabled.get_val(),
                     owner == Some(id),
@@ -273,6 +280,10 @@ impl Model {
             item.retire()
         }
         self.0.foreground.set_if_changed(None);
+        // Unmount ends model ownership even if application code retains the group.
+        // Replace outside a RefMut so dropping user captures cannot reenter a held borrow.
+        self.0.events.replace(ToggleGroupEvents::default());
+        self.0.state.replace(ToggleGroupState::default());
     }
 }
 enum Proposed<'a> {

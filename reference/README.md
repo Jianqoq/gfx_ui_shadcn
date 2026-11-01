@@ -31,3 +31,10 @@ type-only/private declarations, and rejects unresolved star exports. Source hash
 checking or updating the inventory. This fixes the earlier regex inventory that omitted component
 roots, Direction and Toaster while including private hooks. The completion audit also runs this check;
 all 64 component entries and 387 public runtime exports remain in scope.
+
+The official shared imports are required as well as component recipes. tw-animate-css is pinned
+at 1.4.0. The immutable shadcn 4.23.0 tailwind.css snapshot under upstream/build comes from the
+integrity-checked npm tarball recorded in the manifest; no CLI dependency is loaded or shipped.
+Dialog's animation-name/duration and ToggleGroup's actual orientation/caps/borders are executable
+regressions for omissions of these imports. Missing global variants previously produced incorrect
+zero-width separator and horizontal-only visual conclusions; those conclusions are retired.

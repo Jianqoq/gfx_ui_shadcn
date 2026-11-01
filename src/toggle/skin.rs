@@ -135,16 +135,23 @@ impl Toggle {
             .align_items(align_center())
             .justify_content(justify_center())
             .gap(px(4.0))
-            .border_widths(&self.bindings.cell([variant.dependency()], {
-                let variant = variant.clone();
-                move || {
-                    BorderWidths::all(if variant.get_val() == ToggleVariant::Outline {
-                        1.0
-                    } else {
-                        0.0
-                    })
-                }
-            }));
+            .border_widths(
+                &self
+                    .bindings
+                    .cell([variant.dependency(), group.dependency()], {
+                        let variant = variant.clone();
+                        let group = group.clone();
+                        move || {
+                            group.get_val().borders(
+                                if variant.get_val() == ToggleVariant::Outline {
+                                    1.0
+                                } else {
+                                    0.0
+                                },
+                            )
+                        }
+                    }),
+            );
         self.label.color(pick(|p| p.foreground));
         let output = self.foreground.clone();
         self.bindings.watch(colors.as_state(), move |c| {
@@ -175,20 +182,42 @@ impl Toggle {
                 let m = metrics.clone();
                 move || gfx_ui::lib::taffy::LengthPercentageAuto::length(m.get_val().height)
             }))
-            .width(Dimension::fit_content());
+            .width(&self.bindings.cell([group.dependency()], {
+                let group = group.clone();
+                let grouped = self.group.is_some();
+                move || {
+                    if grouped
+                        && group.get_val().orientation == crate::separator::Orientation::Vertical
+                    {
+                        Dimension::auto()
+                    } else {
+                        Dimension::fit_content()
+                    }
+                }
+            }));
         let m = metrics.clone();
         let group_config = group.clone();
-        let radius = self
-            .bindings
-            .cell([m.dependency(), group.dependency()], move || {
-                // This pin's direction selectors do not match Base UI data attributes. Every
-                // spacing=0 item stays square, including the outer items, in the installed browser.
-                BorderRadius::all(if group_config.get_val().spacing == 0.0 {
-                    0.0
-                } else {
-                    m.get_val().radius
-                })
-            });
+        let outer = theme.tokens.clone();
+        let style = theme.style.clone();
+        let radius = self.bindings.cell(
+            [
+                m.dependency(),
+                group.dependency(),
+                outer.dependency(),
+                style.dependency(),
+            ],
+            move || {
+                group_config.get_val().radius(
+                    m.get_val().radius,
+                    outer.get_val().radius
+                        * if style.get_val() == Style::Vega {
+                            0.8
+                        } else {
+                            1.0
+                        },
+                )
+            },
+        );
         self.root.border_radius(&radius);
         self.surface.border_radius(&radius);
         for leading in [true, false] {
@@ -287,8 +316,9 @@ impl Toggle {
         let shadow_variant = variant.clone();
         let shadow_group = group.clone();
         let grouped = self.group.is_some();
+        // CSS shadow-xs knocks out the border box; transparent Toggle interiors must stay clear.
         self.root.shadow(
-            RectShadow::new(0.0, 1.0, 1.0),
+            RectShadow::new(0.0, 1.0, 1.0).outer(),
             self.bindings.value(
                 [
                     style.dependency(),

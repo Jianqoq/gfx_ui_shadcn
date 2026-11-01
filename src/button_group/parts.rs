@@ -171,8 +171,23 @@ impl ButtonGroupSeparator {
             .align_self(Some(gfx_ui::lib::taffy::AlignSelf::STRETCH))
             .width(gfx_ui::lib::taffy::Dimension::auto())
             .height(gfx_ui::lib::taffy::Dimension::auto());
-        // Pinned Base UI emits data-orientation, but the recipe selects data-vertical/horizontal.
-        // Its default cross-axis size is zero; do not invent a visible 1px line the source lacks.
+        // Official custom variants map data-horizontal/vertical to data-orientation.
+        // Missing that stylesheet in the reference had incorrectly collapsed this part to zero.
+        self.root.margin(px(0.0));
+        match props.orientation {
+            Orientation::Vertical => {
+                self.root
+                    .width(px(1.0))
+                    .margin_top(px(1.0))
+                    .margin_bottom(px(1.0));
+            }
+            Orientation::Horizontal => {
+                self.root
+                    .height(px(1.0))
+                    .margin_left(px(1.0))
+                    .margin_right(px(1.0));
+            }
+        }
         let t = theme.tokens.clone();
         self.root.color(
             self.bindings

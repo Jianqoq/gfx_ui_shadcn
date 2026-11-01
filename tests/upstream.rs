@@ -31,6 +31,14 @@ fn entire_official_registry_is_pinned_and_hash_verified() {
             entry["sha256"].as_str().unwrap()
         );
     }
+    for (source, hash) in manifest["supporting_sources"].as_object().unwrap() {
+        let bytes = std::fs::read(root.join(source)).unwrap();
+        assert_eq!(
+            format!("{:x}", Sha256::digest(bytes)),
+            hash.as_str().unwrap(),
+            "{source}"
+        );
+    }
     let manifest = include_str!("../Cargo.toml");
     assert!(!manifest.contains("gfx_components"));
 }

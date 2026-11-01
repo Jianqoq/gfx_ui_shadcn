@@ -244,3 +244,21 @@ fn native_navigation_preserves_pinned_axis_rtl_loop_and_disabled_skipping() {
         assert_eq!(model.target(b.key().unwrap(), Home), b.element());
     });
 }
+
+#[test]
+fn retired_group_releases_change_handler_captures_even_if_the_group_is_retained() {
+    let captured = Rc::new(());
+    let weak = Rc::downgrade(&captured);
+    let model = Model::default();
+    model.configure(
+        &ToggleGroupState::default(),
+        ToggleGroupProps::default(),
+        ToggleGroupEvents::new(move |_, _| {
+            let _ = captured.as_ref();
+            Ok(ChangeDecision::Accept)
+        }),
+    );
+    assert!(weak.upgrade().is_some());
+    model.retire();
+    assert!(weak.upgrade().is_none());
+}

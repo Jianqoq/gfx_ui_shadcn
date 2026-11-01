@@ -1,4 +1,4 @@
-use super::{ToggleGroupProps, model::Model};
+use super::{Orientation, ToggleGroupProps, model::Model};
 use crate::{
     bindings::Bindings,
     toggle::{Toggle, ToggleSize, ToggleState, ToggleVariant},
@@ -20,6 +20,9 @@ pub(crate) struct MemberConfig {
     pub variant: Option<ToggleVariant>,
     pub size: Option<ToggleSize>,
     pub spacing: f32,
+    pub orientation: Orientation,
+    pub first: bool,
+    pub last: bool,
 }
 impl Default for MemberConfig {
     fn default() -> Self {
@@ -28,9 +31,54 @@ impl Default for MemberConfig {
             variant: p.variant,
             size: p.size,
             spacing: p.spacing,
+            orientation: Orientation::Horizontal,
+            first: false,
+            last: false,
         }
     }
 }
+impl MemberConfig {
+    pub(crate) fn borders(self, base: f32) -> gfx_ui::props::BorderWidths {
+        let mut widths = gfx_ui::props::BorderWidths::all(base);
+        if self.spacing == 0.0 && !self.first {
+            match self.orientation {
+                Orientation::Horizontal => widths.left = 0.0,
+                Orientation::Vertical => widths.top = 0.0,
+            }
+        }
+        widths
+    }
+    pub(crate) fn radius(self, standalone: f32, joined: f32) -> gfx_ui::props::BorderRadius {
+        if self.spacing != 0.0 {
+            return gfx_ui::props::BorderRadius::all(standalone);
+        }
+        let mut radius = gfx_ui::props::BorderRadius::all(0.0);
+        match self.orientation {
+            Orientation::Horizontal => {
+                if self.first {
+                    radius.top_left = joined;
+                    radius.bottom_left = joined;
+                }
+                if self.last {
+                    radius.top_right = joined;
+                    radius.bottom_right = joined;
+                }
+            }
+            Orientation::Vertical => {
+                if self.first {
+                    radius.top_left = joined;
+                    radius.top_right = joined;
+                }
+                if self.last {
+                    radius.bottom_left = joined;
+                    radius.bottom_right = joined;
+                }
+            }
+        }
+        radius
+    }
+}
+
 struct Inner {
     model: Weak<super::model::Inner>,
     value: String,
@@ -213,6 +261,79 @@ impl Member {
         match self.0.model.upgrade() {
             Some(model) => Model(model).request(self, state, owner, events, e),
             None => Ok(false),
+        }
+    }
+}
+
+#[cfg(test)]
+mod geometry_tests {
+    use super::*;
+    #[test]
+    fn official_joined_edges_and_corners_follow_axis_and_committed_first_last_members() {
+        for end_radius in [10.0, 8.0] {
+            for (orientation, first, last, corners, borders) in [
+                (
+                    Orientation::Horizontal,
+                    true,
+                    false,
+                    [end_radius, 0.0, 0.0, end_radius],
+                    [1.0, 1.0, 1.0, 1.0],
+                ),
+                (
+                    Orientation::Horizontal,
+                    false,
+                    false,
+                    [0.0; 4],
+                    [0.0, 1.0, 1.0, 1.0],
+                ),
+                (
+                    Orientation::Horizontal,
+                    false,
+                    true,
+                    [0.0, end_radius, end_radius, 0.0],
+                    [0.0, 1.0, 1.0, 1.0],
+                ),
+                (
+                    Orientation::Vertical,
+                    true,
+                    false,
+                    [end_radius, end_radius, 0.0, 0.0],
+                    [1.0, 1.0, 1.0, 1.0],
+                ),
+                (
+                    Orientation::Vertical,
+                    false,
+                    true,
+                    [0.0, 0.0, end_radius, end_radius],
+                    [1.0, 0.0, 1.0, 1.0],
+                ),
+                (Orientation::Vertical, true, true, [end_radius; 4], [1.0; 4]),
+            ] {
+                let c = MemberConfig {
+                    spacing: 0.0,
+                    orientation,
+                    first,
+                    last,
+                    ..Default::default()
+                };
+                let r = c.radius(6.0, end_radius);
+                let b = c.borders(1.0);
+                assert_eq!(
+                    [r.top_left, r.top_right, r.bottom_right, r.bottom_left],
+                    corners
+                );
+                assert_eq!([b.left, b.top, b.right, b.bottom], borders);
+                assert_eq!(c.borders(0.0), gfx_ui::props::BorderWidths::all(0.0));
+                let separated = MemberConfig { spacing: 2.0, ..c };
+                assert_eq!(
+                    separated.radius(6.0, end_radius),
+                    gfx_ui::props::BorderRadius::all(6.0)
+                );
+                assert_eq!(
+                    separated.borders(1.0),
+                    gfx_ui::props::BorderWidths::all(1.0)
+                );
+            }
         }
     }
 }

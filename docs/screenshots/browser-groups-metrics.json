@@ -191,9 +191,9 @@
   {
     "id": "light-separator",
     "x": 78.78125,
-    "y": 264,
-    "width": 0,
-    "height": 32,
+    "y": 265,
+    "width": 1,
+    "height": 30,
     "radii": [
       "0px",
       "0px",
@@ -212,9 +212,9 @@
   {
     "id": "light-explicit-separator",
     "x": 78.78125,
-    "y": 312,
+    "y": 313,
     "width": 1,
-    "height": 32,
+    "height": 30,
     "radii": [
       "0px",
       "0px",
@@ -506,9 +506,9 @@
   {
     "id": "dark-separator",
     "x": 598.78125,
-    "y": 264,
-    "width": 0,
-    "height": 32,
+    "y": 265,
+    "width": 1,
+    "height": 30,
     "radii": [
       "0px",
       "0px",
@@ -527,9 +527,9 @@
   {
     "id": "dark-explicit-separator",
     "x": 598.78125,
-    "y": 312,
+    "y": 313,
     "width": 1,
-    "height": 32,
+    "height": 30,
     "radii": [
       "0px",
       "0px",

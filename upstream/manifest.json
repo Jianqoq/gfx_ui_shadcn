@@ -1413,11 +1413,22 @@
     "upstream/reference-globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
     "upstream/reference-package.json": "f3692cbcc60e47d84859acecd97fbf0cf37358514b317fe05cd8be67ec98b1e9",
     "upstream/build/create-style-map.ts": "8ff2b38fc151043ec62c2b18980d74b709ecb9b3f7eea69c139c285beb7cf47b",
-    "upstream/build/transform-style-map.ts": "b262a052592eef9d1d3761a8230c1dc68fcdf360415de291d6a3fb9258db4e26"
+    "upstream/build/transform-style-map.ts": "b262a052592eef9d1d3761a8230c1dc68fcdf360415de291d6a3fb9258db4e26",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",
     "react": "19.2.3",
     "lucide-react": "0.474.0"
+  },
+  "reference_packages": {
+    "shadcn": {
+      "version": "4.23.0",
+      "integrity": "sha512-lKgq7QPFgkV/6EOrMCwvEn7ZAw/YnM/grhxzJmK4cZdw3E4F3Ut2EmWvrn2E+vzJp1y/76mxU185OSkXo9Ff+Q==",
+      "source": "upstream/build/shadcn-tailwind-4.23.0.css"
+    },
+    "tw-animate-css": {
+      "version": "1.4.0"
+    }
   }
 }

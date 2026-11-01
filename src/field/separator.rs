@@ -42,16 +42,15 @@ impl FieldSeparator {
             .margin_top(px(-8.0))
             .margin_bottom(px(-8.0));
         self.rule.configure(theme, Orientation::Horizontal);
-        // The pinned Base 1.6 Separator emits data-orientation, not data-horizontal. Its official
-        // positioned wrapper therefore stretches from top:50% to bottom:0 in the real browser.
+        // Keep Separator's 1px rule. The old auto-height compensation came from a reference
+        // that omitted the official data-horizontal variant stylesheet.
         self.rule
             .root
             .position(absolute())
             .inset_left(px(0.0))
             .inset_right(px(0.0))
             .inset_top(pct(50.0))
-            .inset_bottom(px(0.0))
-            .height(gfx_ui::lib::taffy::Dimension::auto());
+            .inset_bottom(px(0.0));
         self.content
             .visible(!text.is_empty() || has_custom_content)
             .width(gfx_ui::lib::taffy::Dimension::fit_content())

@@ -12,7 +12,7 @@ pub struct ToggleGroupState {
     pub value: State<Vec<String>>,
     pub disabled: StateCell<bool>,
     pub multiple: StateCell<bool>,
-    /// Retains the requested source value; this pin's CSS/primitive still resolve horizontally.
+    /// Source styling orientation; this wrapper does not forward it to Base's keyboard controller.
     pub orientation: StateCell<Orientation>,
     pub loop_focus: StateCell<bool>,
     pub right_to_left: StateCell<bool>,

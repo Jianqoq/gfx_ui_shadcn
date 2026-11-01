@@ -419,3 +419,27 @@ fn field_title_uses_the_installed_font_size_line_height_after_class_merge() {
         }
     });
 }
+
+#[test]
+fn absolute_field_separator_keeps_the_official_one_pixel_rule() {
+    with_build_context(|ctx| {
+        for style in [Style::Nova, Style::Vega] {
+            let theme = Theme::default();
+            theme.style.set(style);
+            let mut separator = gfx_ui_shadcn::field::FieldSeparator::build(ctx).unwrap();
+            separator.configure(&theme, "Or continue with", false);
+            let snapshot = semantic_snapshot(separator.as_mut(), ctx, (300.0, 100.0)).unwrap();
+            assert_eq!(separator.rule.root.get_size(), (300.0, 1.0));
+            assert_eq!(
+                separator.rule.root.get_taffy_pos().1 - separator.root.get_taffy_pos().1,
+                10.0
+            );
+            let rule = snapshot
+                .nodes
+                .iter()
+                .find(|n| n.role == SemanticRole::Separator)
+                .unwrap();
+            assert_eq!(rule.bounds.height, 1.0);
+        }
+    });
+}

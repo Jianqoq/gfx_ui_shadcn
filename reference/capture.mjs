@@ -1,3 +1,4 @@
+import {captureDialogs} from "./capture-dialogs.mjs";
 import {captureRadioGroups} from "./capture-radio-groups.mjs";
 import {captureButtonShadows} from "./capture-button-shadows.mjs";
 import {capturePagination} from "./capture-pagination.mjs";
@@ -139,6 +140,7 @@ try {
   await page.setViewportSize({width:1240,height:860});
   await page.goto("http://127.0.0.1:4185/?scene=fields",{waitUntil:"networkidle"});
   await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('[data-slot="field-separator"] [data-slot="separator"]').first().evaluate(n=>n.getBoundingClientRect().height),1);
   await page.screenshot({path:path.join(artifacts,"browser-fields.png"),animations:"disabled"});
   const fieldMetrics=await page.locator('[data-testid^="light-"]').evaluateAll(nodes=>nodes.map(n=>{
     const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {id:n.dataset.testid,x:r.x,y:r.y,width:r.width,height:r.height,gap:c.gap,marginTop:c.marginTop,marginBottom:c.marginBottom,display:c.display,direction:c.flexDirection,align:c.alignItems,color:c.color,fontSize:c.fontSize,lineHeight:c.lineHeight};
@@ -162,6 +164,7 @@ try {
   await page.setViewportSize({width:1240,height:860});
   await page.goto("http://127.0.0.1:4185/?scene=fields&style=vega",{waitUntil:"networkidle"});
   await page.evaluate(()=>document.fonts.ready);
+  assert.equal(await page.locator('[data-slot="field-separator"] [data-slot="separator"]').first().evaluate(n=>n.getBoundingClientRect().height),1);
   await page.screenshot({path:path.join(artifacts,"browser-fields-vega.png"),animations:"disabled"});
   await page.setViewportSize({width:920,height:520});
   await page.goto("http://127.0.0.1:4185/?scene=labels",{waitUntil:"networkidle"});
@@ -210,7 +213,7 @@ try {
   assert.deepEqual(groupMetrics.find(m=>m.id==="light-Next").radii,["0px","10px","10px","0px"]);
   assert.deepEqual(groupMetrics.find(m=>m.id==="light-Middle").borders,["0px","1px","1px","1px"]);
   assert.deepEqual(groupMetrics.find(m=>m.id==="light-solo").radii,["10px","10px","10px","10px"]);
-  assert.equal(groupMetrics.find(m=>m.id==="light-separator").width,0);
+  assert.equal(groupMetrics.find(m=>m.id==="light-separator").width,1);
   assert.equal(groupMetrics.find(m=>m.id==="light-explicit-separator").width,1);
   assert.equal(await page.getByTestId("light-nested").evaluate(n=>getComputedStyle(n).columnGap),"8px");
   assert.equal(await page.getByTestId("light-input").evaluate(n=>getComputedStyle(n).flexGrow),"1");
@@ -238,6 +241,7 @@ try {
   await capturePagination(page,artifacts);
   await captureButtonShadows(page,artifacts);
   await captureRadioGroups(page,artifacts);
+  await captureDialogs(page,artifacts);
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

@@ -5,7 +5,7 @@ import postcss from "postcss";
 import { Project } from "ts-morph";
 const root = path.resolve(import.meta.dirname, "..");
 const generated = path.join(import.meta.dirname,"generated");
-const names = ["radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
+const names = ["dialog", "radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
 await fs.mkdir(generated,{recursive:true});
 // Use the pinned official install transform. Scoped cn-* CSS has a different cascade from the
 // published utility classes and incorrectly overrides group borders and consumer className.
@@ -45,6 +45,6 @@ for (const name of names) {
 const globals = postcss.parse(await fs.readFile(path.join(root, "upstream/reference-globals.css"), "utf8"));
 const base = globals.nodes.filter(n => n.type === "atrule" && n.name === "layer" && n.params === "base").map(n => n.toString()).join("\n");
 const theme = globals.nodes.filter(n => n.type === "atrule" && n.name === "theme").map(n => n.toString()).join("\n");
-let css = '@import "tailwindcss";\n@source "./";\n@source "../app.tsx";\n@custom-variant dark (&:is(.dark *));\n' + theme + '\n' + base;
+let css = '@import "tailwindcss";\n@import "tw-animate-css";\n@import "../../upstream/build/shadcn-tailwind-4.23.0.css";\n@source "./";\n@source "../app.tsx";\n@custom-variant dark (&:is(.dark *));\n' + theme + '\n' + base;
 css += `\n@font-face {font-family:Inter;src:url("../../assets/Inter.ttf");font-weight:100 900;font-display:block;}\n:root{--radius:0.625rem;--radius-sm:calc(var(--radius)*0.6);--radius-md:calc(var(--radius)*0.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--font-heading:Inter;--font-sans:Inter;}\nbody{margin:0;font-family:Inter,sans-serif;font-size:14px;line-height:20px;}\n`;
 await fs.writeFile(path.join(generated,"reference.css"),css);

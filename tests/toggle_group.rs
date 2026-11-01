@@ -113,8 +113,8 @@ fn group_value_controls_real_pressed_buttons_and_overrides_child_size_without_re
             [Some(true), Some(false), Some(true)]
         );
         for (i, b) in buttons.iter().enumerate() {
-            near(b.bounds.x, i as f32 * 28.0);
-            near(b.bounds.y, 0.0);
+            near(b.bounds.x, 0.0);
+            near(b.bounds.y, i as f32 * 28.0);
         }
     });
 }
@@ -366,7 +366,7 @@ fn invalid_spacing_replacement_is_atomic() {
 }
 
 #[test]
-fn pinned_vertical_request_retains_the_real_browser_horizontal_geometry() {
+fn official_vertical_style_stretches_members_to_the_longest_content() {
     with_build_context(|ctx| {
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         let theme = Theme::default();
@@ -395,19 +395,17 @@ fn pinned_vertical_request_retains_the_real_browser_horizontal_geometry() {
             .iter()
             .filter(|n| n.role == SemanticRole::Button)
             .collect::<Vec<_>>();
-        let mut x = 0.0;
-        for (b, width) in buttons.iter().zip([41.46875, 40.25, 93.640625]) {
-            near(b.bounds.width, width);
-            near(b.bounds.x, x);
-            near(b.bounds.y, 0.0);
+        for (index, b) in buttons.iter().enumerate() {
+            near(b.bounds.width, 93.640625);
+            near(b.bounds.x, 0.0);
+            near(b.bounds.y, index as f32 * 28.0);
             near(b.bounds.height, 28.0);
-            x += width;
         }
     });
 }
 
 #[test]
-fn real_installed_joined_outline_retains_all_borders_in_both_styles() {
+fn joined_outline_uses_one_shared_edge_in_both_styles() {
     use gfx_ui_shadcn::style::Style;
     with_build_context(|ctx| {
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
@@ -455,13 +453,13 @@ fn real_installed_joined_outline_retains_all_borders_in_both_styles() {
             for b in &buttons {
                 near(b.bounds.height, height);
             }
-            near(buttons[2].bounds.width, 76.1875);
+            near(buttons[2].bounds.width, 75.1875);
             near(
                 buttons[3].bounds.x,
                 if style == Style::Nova {
-                    140.1875
+                    139.1875
                 } else {
-                    148.1875
+                    147.1875
                 },
             );
         }

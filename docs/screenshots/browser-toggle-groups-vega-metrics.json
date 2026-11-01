@@ -11,7 +11,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 184.1875,
+    "width": 183.1875,
     "height": 36,
     "tabIndex": -1,
     "orientation": null,
@@ -60,10 +60,10 @@
       "8px"
     ],
     "radius": [
+      "8px",
       "0px",
       "0px",
-      "0px",
-      "0px"
+      "8px"
     ],
     "border": [
       "1px",
@@ -104,7 +104,7 @@
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -124,7 +124,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 76.1875,
+    "width": 75.1875,
     "height": 36,
     "tabIndex": -1,
     "orientation": null,
@@ -142,7 +142,7 @@
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -174,12 +174,12 @@
     ],
     "radius": [
       "0px",
-      "0px",
-      "0px",
+      "8px",
+      "8px",
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -346,10 +346,10 @@
       "data-spacing": "0",
       "data-testid": "light-vertical"
     },
-    "flow": "row",
-    "align": "center",
-    "width": 186.734375,
-    "height": 32,
+    "flow": "column",
+    "align": "stretch",
+    "width": 100.734375,
+    "height": 96,
     "tabIndex": -1,
     "orientation": null,
     "pressed": null,
@@ -386,7 +386,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 43.671875,
+    "width": 100.734375,
     "height": 32,
     "tabIndex": 0,
     "orientation": null,
@@ -398,8 +398,8 @@
       "8px"
     ],
     "radius": [
-      "0px",
-      "0px",
+      "8px",
+      "8px",
       "0px",
       "0px"
     ],
@@ -423,7 +423,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 42.328125,
+    "width": 100.734375,
     "height": 32,
     "tabIndex": -1,
     "orientation": null,
@@ -442,7 +442,7 @@
     ],
     "border": [
       "1px",
-      "1px",
+      "0px",
       "1px",
       "1px"
     ],
@@ -474,12 +474,12 @@
     "radius": [
       "0px",
       "0px",
-      "0px",
-      "0px"
+      "8px",
+      "8px"
     ],
     "border": [
       "1px",
-      "1px",
+      "0px",
       "1px",
       "1px"
     ],
@@ -546,10 +546,10 @@
       "8px"
     ],
     "radius": [
+      "8px",
       "0px",
       "0px",
-      "0px",
-      "0px"
+      "8px"
     ],
     "border": [
       "1px",
@@ -590,7 +590,7 @@
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -622,12 +622,12 @@
     ],
     "radius": [
       "0px",
-      "0px",
-      "0px",
+      "8px",
+      "8px",
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -864,7 +864,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 184.1875,
+    "width": 183.1875,
     "height": 36,
     "tabIndex": -1,
     "orientation": null,
@@ -913,10 +913,10 @@
       "8px"
     ],
     "radius": [
+      "8px",
       "0px",
       "0px",
-      "0px",
-      "0px"
+      "8px"
     ],
     "border": [
       "1px",
@@ -957,7 +957,7 @@
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -977,7 +977,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 76.1875,
+    "width": 75.1875,
     "height": 36,
     "tabIndex": -1,
     "orientation": null,
@@ -995,7 +995,7 @@
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -1027,12 +1027,12 @@
     ],
     "radius": [
       "0px",
-      "0px",
-      "0px",
+      "8px",
+      "8px",
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -1199,10 +1199,10 @@
       "data-spacing": "0",
       "data-testid": "dark-vertical"
     },
-    "flow": "row",
-    "align": "center",
-    "width": 186.734375,
-    "height": 32,
+    "flow": "column",
+    "align": "stretch",
+    "width": 100.734375,
+    "height": 96,
     "tabIndex": -1,
     "orientation": null,
     "pressed": null,
@@ -1239,7 +1239,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 43.671875,
+    "width": 100.734375,
     "height": 32,
     "tabIndex": 0,
     "orientation": null,
@@ -1251,8 +1251,8 @@
       "8px"
     ],
     "radius": [
-      "0px",
-      "0px",
+      "8px",
+      "8px",
       "0px",
       "0px"
     ],
@@ -1276,7 +1276,7 @@
     },
     "flow": "row",
     "align": "center",
-    "width": 42.328125,
+    "width": 100.734375,
     "height": 32,
     "tabIndex": -1,
     "orientation": null,
@@ -1295,7 +1295,7 @@
     ],
     "border": [
       "1px",
-      "1px",
+      "0px",
       "1px",
       "1px"
     ],
@@ -1327,12 +1327,12 @@
     "radius": [
       "0px",
       "0px",
-      "0px",
-      "0px"
+      "8px",
+      "8px"
     ],
     "border": [
       "1px",
-      "1px",
+      "0px",
       "1px",
       "1px"
     ],
@@ -1399,10 +1399,10 @@
       "8px"
     ],
     "radius": [
+      "8px",
       "0px",
       "0px",
-      "0px",
-      "0px"
+      "8px"
     ],
     "border": [
       "1px",
@@ -1443,7 +1443,7 @@
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"
@@ -1475,12 +1475,12 @@
     ],
     "radius": [
       "0px",
-      "0px",
-      "0px",
+      "8px",
+      "8px",
       "0px"
     ],
     "border": [
-      "1px",
+      "0px",
       "1px",
       "1px",
       "1px"

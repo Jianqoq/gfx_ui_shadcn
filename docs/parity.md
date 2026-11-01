@@ -298,8 +298,8 @@ installer instead expands those recipes into the TSX utility classes. The wrong 
 ButtonGroup connecting corners and duplicated borders and could suppress caller className.
 The reference now executes the same pinned upstream AST style transformer. Browser acceptance
 checks the actual first/middle/last corners and borders, nested gap, small-button group radius,
-ordinary Tab/arrow behavior, focus z-order and the source's zero-width default separator behavior.
-Explicit w-px produces a one-pixel separator. Nova and Vega captures below are reference evidence;
+ordinary Tab/arrow behavior and focus z-order. With the required official global state variants,
+ButtonGroupSeparator is one pixel wide with one-pixel vertical margins. Nova and Vega captures below are reference evidence;
 The later ButtonGroup implementation adds native parts below; no new component is declared verified.
 The correction also exposed FieldLabel's real 19.25px line height: native FieldLabel now matches
 that override instead of retaining standalone Label's 14px leading-none. Composed email and
@@ -321,8 +321,8 @@ vertical membership owns joined corners and single shared borders, including liv
 insert/replace/remove, hidden slots, mixed plain content, nested groups and the source's small-button
 radii. Buttons, Input and Textarea implement native membership; custom native members can observe
 read-only geometry. Text supports an optional SVG and retained custom content. Bad SVG replacement
-keeps the original content. Separator's default orientation and zero-width behavior match the pinned
-installed source. No gfx_components implementation or browser runtime is involved.
+keeps the original content. Separator's default vertical orientation, one-pixel width and inset
+geometry match the complete pinned installed source. No gfx_components implementation or browser runtime is involved.
 
 Nine new release tests cover real native bounds, 400px and 100px URL input composition, source
 replacement, atomic candidate failure, reentrant observation and unmount. A separate failing-first
@@ -410,12 +410,13 @@ and navigation edge cases. Real native and official installed windows run matchi
 Tab/Shift+Tab, arrows, RTL, Home/End, cancellation, controlled publication, hidden/disabled and retained
 reorder cases, with matching Nova/Vega baseline/focus/updated captures.
 
-The pin's requested vertical orientation is not passed to the Base primitive. Its CSS direction
-aliases also do not match emitted data-orientation attributes: the installed reference remains a
-horizontal row with square spacing-zero items and all four outline borders. The native implementation
-retains those measured rules and no aria-orientation. Source metrics and explicit browser assertions
-cover this integration mismatch; native layout tests failed before the assumption was corrected.
-These are documented upstream-version behaviors, not claims about every shadcn or Base UI version.
+The wrapper consumes requested orientation without passing it to the Base primitive, so its
+keyboard navigation remains horizontal. The complete official global stylesheet nevertheless
+maps data-vertical/horizontal to data-orientation for styling: vertical groups stack/stretch,
+joined items share one border, and endpoint caps use 10px Nova / 8px Vega rounding. The earlier
+row/square/all-borders conclusion came from missing global styles in the reference, not upstream
+behavior. Native code and failed-first regressions now follow the corrected reference.
+
 
 ToggleGroup remains in_progress: implicit missing/empty generated values, nested toolbar composition,
 arbitrary custom-child style/event inheritance, full transition timing, remaining accessibility edge
@@ -535,3 +536,29 @@ inherited styling still need review. No component is promoted solely for a close
 ![Native RadioGroup](screenshots/native-radio-groups-nova.png)
 
 ![Official RadioGroup](screenshots/browser-radio-groups-nova.png)
+
+## Complete shared CSS and Dialog reference
+
+The official globals import both tw-animate-css and shadcn/tailwind.css. The reference generator
+previously retained base/theme layers but lost those imports. A Dialog regression observed
+animation-name:none instead of enter; restored imports now exercise the actual 100ms enter/exit
+lifecycle. The exact shadcn 4.23.0 stylesheet is extracted from its integrity-checked npm package,
+hash-verified with the snapshot; only the small CSS dependency is retained, not the CLI runtime.
+
+Complete-source browser tests now cover Dialog Nova/Vega light/dark and narrow widths, backdrop
+blur, initial focus, Tab wrapping after focus sentinels settle, nested Escape/restoration, cancelled
+closing, controlled/reentrant proposals and pointer-dismissal settings. This is authoritative
+reference evidence for the pending native Dialog implementation, not a native implementation claim.
+
+Correcting the shared styles exposed the Group separator, FieldSeparator thickness and ToggleGroup layout/edge defects
+above. Their native fixes remove the wrong zero-width/horizontal-only visual compatibility paths.
+The full port and all existing in-progress component fidelity gates remain open.
+
+
+## Toggle outer-shadow interior regression
+
+Vega Outline Toggle and joined ToggleGroup now use the same Gaussian outer-shadow knockout as
+CSS shadow-xs. The earlier analytic shadow filled the caster, visibly tinting transparent light
+interiors to RGB 242/243. Native window regressions fail on both paths before the fix and require
+the source's white interior afterward. This fixes the paint model, without opaque backgrounds,
+per-control color compensation or layout changes. Nova has no such shadow.

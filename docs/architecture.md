@@ -161,10 +161,11 @@ unmount clears its focus/target, since deferred Blur handlers can already have b
 control cannot clear a replacement's link. Removing a plain label's explicit target disconnects it.
 These are lifecycle root-cause fixes with unit and real-window regression coverage.
 
-The pinned Base UI Separator emits data-orientation while its shadcn styles select data-horizontal.
-Inside FieldSeparator's absolute inset/top-50% wrapper, the real browser separator therefore
-stretches over the lower 10px of the 20px row. The native part matches that observed pinned source
-behavior; the upstream files are immutable. This does not claim standalone Separator parity.
+Official shared variants map data-horizontal to data-orientation. FieldSeparator keeps the
+Separator's explicit 1px height at top:50% inside its 20px row. The former auto-height override
+stretched it into a 10px strip because the browser reference omitted that shared stylesheet.
+Removing the compensation fixes the cause; native layout and computed-browser regressions
+protect the actual rule thickness in both styles.
 
 Label and FieldLabel share LabelLink rather than implementing separate click/focus controllers.
 Explicit targets take priority; otherwise the first committed, connected descendant is associated.
@@ -306,15 +307,15 @@ reconfigured owners cannot publish an older proposal. Explicit source publicatio
 supersedes automatic commit. Callers can reject a controlled proposal with Cancel, or explicitly set
 the shared source (even to the same value) to announce ownership of its outcome.
 
-Preserve the pinned source's actual orientation/data-selector behavior, not an inferred redesign.
-The shadcn wrapper consumes orientation without passing it to the Base primitive, so navigation
-remains horizontal. It preserves requested data-orientation, but the CSS expects data-vertical and
-data-horizontal aliases that this Base version never emits. Thus requested vertical layout remains
-a row, and spacing-zero items are all square with every outline edge retained. There is no
-aria-orientation on the Group. The installed-browser assertions record these precise attributes,
-computed styles and original dimensions. Native code reproduces these observed rules directly;
-it neither patches immutable upstream sources nor adds fake data aliases or compensating geometry.
-The earlier assumed vertical-stretch path was removed after actual DOM measurements disproved it.
+Preserve the complete official stylesheet pipeline, including shadcn's custom variants and
+`tw-animate-css`. The data-horizontal/vertical aliases map to data-orientation; they are not
+missing Base attributes. Omitting the shared stylesheet in the reference concealed vertical
+layout, joined caps and shared borders. Native orientation now controls column/stretch layout
+and committed first/last member geometry. Hover/focus does not republish membership geometry.
+The wrapper still consumes orientation without passing it to the Base primitive, so its actual
+keyboard navigation remains horizontal, with no aria-orientation. Layout and keyboard behavior
+are separate source contracts; do not infer either from an incomplete CSS harness.
+
 
 
 Owned scalar watchers register their cancellation guard and observer before the initial synchronous
@@ -411,3 +412,23 @@ twice and biased the dot; centered native layout fixes the cause. The source's o
 hit target is 38x30, offset -11/-7 from the border box, not 40x32. Its semantic bounds remain 16x16.
 A named successful native submission contains the typed value and optional form association;
 serialization and application submission/validation policy belong to the native form host.
+
+ToggleGroup retirement also releases event captures and its retained shared state. Keeping a widget
+object alive after unmount must not keep callbacks/resources owned by that removed UI alive. The
+failed-first lifecycle regression checks that ownership boundary independently of renderer removal.
+
+### Dialog source contract (native implementation pending)
+
+The complete official browser scene proves that default closing unmounts popup content after exit;
+reopening resets an uncontrolled Input to its default. Native content therefore needs a scoped
+mount factory, not a permanently hidden form. Explicit application-owned values retain their own
+ownership. Opening focuses the first tabbable descendant, with a popup fallback; closing restores
+its trigger/previous focus, and nested scopes unwind to the parent trigger. Tab guards settle on
+an animation frame in the browser; inspect the stable target rather than a transient sentinel.
+
+The Root supports modal, non-modal and trap-focus modes, cancelable controlled proposals,
+Escape/outside/close/imperative reasons and completion callbacks after the 100ms animation. Nova
+and Vega popup caps are 384/448 above the 640px breakpoint; below it both use window width minus
+32, so a narrow Nova popup can be wider than its desktop cap. Nova has an inset footer surface;
+Vega has a plain footer. Both use a 4px backdrop blur. These are source requirements for the native
+parts, not permission to substitute the existing liquid-glass material or a hard-coded modal box.

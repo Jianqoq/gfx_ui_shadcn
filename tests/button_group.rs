@@ -339,7 +339,7 @@ fn non_slot_content_does_not_join_and_nested_groups_supply_the_source_gap() {
     });
 }
 #[test]
-fn separator_matches_the_pinned_zero_width_default_and_explicit_native_override() {
+fn separator_matches_official_state_variants_and_explicit_native_override() {
     with_build_context(|ctx| {
         let theme = Theme::default();
         let mut group = ButtonGroup::build(ctx).unwrap();
@@ -378,9 +378,9 @@ fn separator_matches_the_pinned_zero_width_default_and_explicit_native_override(
             parts[0].orientation,
             Some(gfx_ui_shadcn::gfx_ui::semantics::SemanticOrientation::Vertical)
         );
-        near(parts[0].bounds.width, 0.0);
+        near(parts[0].bounds.width, 1.0);
         near(parts[1].bounds.width, 1.0);
-        near(parts[0].bounds.height, 32.0);
+        near(parts[0].bounds.height, 30.0);
     });
 }
 #[test]

@@ -31,7 +31,7 @@ pub struct ToggleGroupProps<'a> {
     pub accessible_name: Option<&'a str>,
     pub variant: Option<ToggleVariant>,
     pub size: Option<ToggleSize>,
-    /// Official spacing units (one unit is 4px); zero removes item rounding and tightens padding.
+    /// Official spacing units (one unit is 4px); zero joins borders and preserves only outer caps.
     pub spacing: f32,
 }
 impl Default for ToggleGroupProps<'_> {
@@ -105,17 +105,31 @@ impl ToggleGroup {
             .min_width(px(0.0))
             .gap(px(props.spacing * 4.0));
         let rtl = state.right_to_left.clone();
-        // The pinned CSS selects data-vertical, but the root only exposes data-orientation.
-        // Neither the requested vertical layout nor matching primitive navigation becomes active.
-        self.content
-            .flex_direction(&self.bindings.cell([rtl.dependency()], move || {
-                if rtl.get_val() {
+        let orientation = state.orientation.clone();
+        self.content.flex_direction(&self.bindings.cell(
+            [rtl.dependency(), orientation.dependency()],
+            move || {
+                if orientation.get_val() == Orientation::Vertical {
+                    flex_column()
+                } else if rtl.get_val() {
                     gfx_ui::lib::taffy::FlexDirection::RowReverse
                 } else {
                     flex_row()
                 }
-            }))
-            .align_items(align_center());
+            },
+        ));
+        let orientation = state.orientation.clone();
+        self.content
+            .align_items(&self.bindings.cell([orientation.dependency()], move || {
+                if orientation.get_val() == Orientation::Vertical {
+                    align_stretch()
+                } else {
+                    align_center()
+                }
+            }));
+        let model = self.model.clone();
+        self.bindings
+            .watch(&state.orientation, move |_| model.refresh());
         let t = theme.tokens.clone();
         let style = theme.style.clone();
         let small = props.size == Some(ToggleSize::Sm);
@@ -138,8 +152,9 @@ impl ToggleGroup {
         );
         let style = theme.style.clone();
         let shadow = props.spacing == 0.0 && props.variant == Some(ToggleVariant::Outline);
+        // CSS shadow-xs knocks out the border box; transparent Toggle interiors must stay clear.
         self.root.shadow(
-            RectShadow::new(0.0, 1.0, 1.0),
+            RectShadow::new(0.0, 1.0, 1.0).outer(),
             self.bindings.value([style.dependency()], move || {
                 Brush::Solid(if shadow && style.get_val() == Style::Vega {
                     alpha(Color::BLACK, 0.05)
