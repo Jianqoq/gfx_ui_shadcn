@@ -562,3 +562,17 @@ CSS shadow-xs. The earlier analytic shadow filled the caster, visibly tinting tr
 interiors to RGB 242/243. Native window regressions fail on both paths before the fix and require
 the source's white interior afterward. This fixes the paint model, without opaque backgrounds,
 per-control color compensation or layout changes. Nova has no such shadow.
+
+
+## Native Dialog backdrop prerequisite
+
+The pinned Core now exposes a real Gaussian Rect backdrop, independent of liquid glass. Its
+own opacity captures background before surface isolation; the background/filter history cache
+never contains foreground or faded output. Real DX12 immediate/retained tests verify 1x/1.25x/2x,
+nested effects, independent full-repaint equality, background changes, foreground-only movement
+and zero/full opacity. A failed-first pixel test also prevents capturing a surface's own shadow.
+
+Tileink's complete release/Clippy/example validation passed, including all 1,712 SVG PNGs identical
+to a clean previous commit under the same DX12 environment. These are rendering prerequisites;
+Dialog's native Root/parts, focus policies and factory lifecycle are still pending, and its status
+is not promoted by the reference scene or a newly available primitive.

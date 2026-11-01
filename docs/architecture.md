@@ -432,3 +432,9 @@ and Vega popup caps are 384/448 above the 640px breakpoint; below it both use wi
 32, so a narrow Nova popup can be wider than its desktop cap. Nova has an inset footer surface;
 Vega has a plain footer. Both use a 4px backdrop blur. These are source requirements for the native
 parts, not permission to substitute the existing liquid-glass material or a hard-coded modal box.
+
+
+The Dialog reference also verifies explicit focus policies: initialFocus=false preserves the
+trigger on open; a target ref chooses the requested initial control. finalFocus=false leaves
+BODY after unmount, while a target ref restores that chosen external control. These are distinct
+from ordinary automatic first-tabbable/trigger restoration and remain required native behavior.

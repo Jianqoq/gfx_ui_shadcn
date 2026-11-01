@@ -84,6 +84,16 @@ export async function captureDialogs(page,artifacts) {
     if(outside.state.open){await page.keyboard.press("Escape");await settle(page);}
     evidence.push({kind,nodes,outside,afterEscape:await state(page)});
   }
+  for(const kind of ["no-initial","initial-target","no-final","final-target"]){
+    await start("nova","light",kind);await settle(page);
+    const initial=await focus(page);
+    await page.keyboard.press("Escape");await page.getByTestId("content").waitFor({state:"hidden"});
+    const final=await focus(page);
+    assert.equal(initial.id,kind === "no-initial" ? "trigger" : kind === "initial-target" ? "save" : "name");
+    assert.equal(final.id,kind === "no-final" ? null : kind === "final-target" ? "outside" : "trigger");
+    if(kind === "no-final")assert.equal(final.tag,"BODY");
+    evidence.push({kind,initial,final,state:await state(page)});
+  }
   await fs.writeFile(path.join(artifacts,"browser-dialogs.json"),JSON.stringify(evidence,null,2)+"\n");
 }
 if(process.argv[1]===import.meta.filename){

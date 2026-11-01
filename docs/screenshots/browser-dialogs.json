@@ -5153,5 +5153,141 @@
         false
       ]
     }
+  },
+  {
+    "kind": "no-initial",
+    "initial": {
+      "id": "trigger",
+      "text": "Edit profile",
+      "tag": "BUTTON"
+    },
+    "final": {
+      "id": "trigger",
+      "text": "Edit profile",
+      "tag": "BUTTON"
+    },
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "initial-target",
+    "initial": {
+      "id": "save",
+      "text": "Save changes",
+      "tag": "BUTTON"
+    },
+    "final": {
+      "id": "trigger",
+      "text": "Edit profile",
+      "tag": "BUTTON"
+    },
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "no-final",
+    "initial": {
+      "id": "name",
+      "text": "",
+      "tag": "INPUT"
+    },
+    "final": {
+      "id": null,
+      "text": "Native component acceptanceOutside actionEdit profileImperative closeBackground ",
+      "tag": "BODY"
+    },
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "final-target",
+    "initial": {
+      "id": "name",
+      "text": "",
+      "tag": "INPUT"
+    },
+    "final": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    },
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    }
   }
 ]

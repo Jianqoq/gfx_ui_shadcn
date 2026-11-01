@@ -10,7 +10,7 @@ export function Dialogs({ theme, style }) {
   const [open, setOpen] = React.useState(false), [nested, setNested] = React.useState(false);
   const [outside, setOutside] = React.useState(0);
   const [events, setEvents] = React.useState<any[]>([]), [complete, setComplete] = React.useState<boolean[]>([]);
-  const actions = React.useRef(null);
+  const actions = React.useRef(null), outsideRef = React.useRef(null), saveRef = React.useRef(null);
   React.useLayoutEffect(() => {
     Object.entries(theme(mode)).forEach(([key, value]) => document.body.style.setProperty(key, value as string));
     document.body.className = `style-${style} ${mode === "dark" ? "dark" : ""}`;
@@ -19,7 +19,7 @@ export function Dialogs({ theme, style }) {
   return <main style={{ minHeight: "100vh", padding: 32, background: "var(--background)", color: "var(--foreground)" }}>
     <h1 style={{ fontSize: 24, lineHeight: "32px", fontWeight: 600, marginBottom: 24 }}>Native component acceptance</h1>
     <div style={{ display: "flex", gap: 12 }}>
-      <Button variant="outline" data-testid="outside" onClick={() => setOutside(n => n + 1)}>Outside action</Button>
+      <Button ref={outsideRef} variant="outline" data-testid="outside" onClick={() => setOutside(n => n + 1)}>Outside action</Button>
       <Dialog open={open} modal={kind === "nonmodal" ? false : kind === "trap" ? "trap-focus" : true}
         actionsRef={actions} disablePointerDismissal={kind === "no-outside"}
         onOpenChange={(next, details) => {
@@ -30,7 +30,9 @@ export function Dialogs({ theme, style }) {
           else setOpen(next);
         }} onOpenChangeComplete={next => setComplete(old => [...old, next])}>
         <DialogTrigger data-testid="trigger" render={<Button variant="outline" />}>Edit profile</DialogTrigger>
-        <DialogContent data-testid="content" showCloseButton={kind !== "no-close"}>
+        <DialogContent data-testid="content" showCloseButton={kind !== "no-close"}
+          initialFocus={kind === "no-initial" ? false : kind === "initial-target" ? saveRef : undefined}
+          finalFocus={kind === "no-final" ? false : kind === "final-target" ? outsideRef : undefined}>
           <DialogHeader data-testid="header"><DialogTitle data-testid="title">Edit profile</DialogTitle>
             <DialogDescription data-testid="description">Make changes to your profile. Save when you are finished.</DialogDescription></DialogHeader>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -45,7 +47,7 @@ export function Dialogs({ theme, style }) {
           </div>
           <DialogFooter data-testid="footer" showCloseButton={kind === "footer-close"}>
             <DialogClose data-testid="cancel" render={<Button variant="outline" />}>Cancel</DialogClose>
-            <Button data-testid="save">Save changes</Button>
+            <Button ref={saveRef} data-testid="save">Save changes</Button>
           </DialogFooter>
         </DialogContent>
         <button data-testid="imperative-close" onClick={() => actions.current?.close()}>Imperative close</button>
