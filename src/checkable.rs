@@ -1,4 +1,5 @@
 //! Two-way native checkbox/switch state and cancelable change transactions.
+mod skin;
 use crate::{bindings::Bindings, interaction::Control};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -6,6 +7,7 @@ use gfx_ui::{
     scene::event_ctx::EventCtx,
     var::StateCell,
 };
+pub(crate) use skin::colors;
 use std::rc::Rc;
 
 #[derive(Clone, Default)]

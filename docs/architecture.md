@@ -5,8 +5,9 @@ Official Base source owns anatomy and semantics; official style CSS owns dimensi
 spacing and typography. Theme tokens and style metrics are separate from interaction controllers.
 Components retain their gfx_ui nodes across state changes. Hover/focus must not remount content.
 Bindings initialize immediately, retire old sources on replacement and end with the owning node.
-Semantic activation unifies pointer, keyboard and accessibility. Disabled state changes interaction,
-opacity and focus together. Visibility hides absent parts from layout and semantic traversal.
+Semantic activation unifies pointer, keyboard and accessibility. Availability follows each pinned
+primitive: a disabled button blocks input/focus, while an ARIA-disabled span may remain focusable
+and opaque. Visibility hides absent parts from layout and semantic traversal.
 
 Native style defaults must match upstream/config.ts, not the first item in a style list.
 App migration and retirement of its old library must preserve domain-specific chart behavior and
@@ -384,3 +385,29 @@ through Ghost → Outline. Browser CSSTransition samples at 0, 37.5, 75, 112.5 a
 animated geometry/color; tests allow only Chrome's six-significant-digit length serialization.
 This closes a specific shadow gap; it does not imply Button's remaining public composition and
 attribute contracts, or every component using shadows, are fully verified.
+
+## Typed radio composition
+
+RadioGroup and RadioGroupItem use native typed values (`Clone + PartialEq`) and an explicit weak
+window-scoped context. Items may live inside arbitrary native rows. After descendant preparation,
+the group reconciles actual committed tree order; it caches that order by layout-tree scope,
+topology generation and membership revision. Ordinary paints and selection changes do not traverse
+the tree. Contexts from other windows or retired groups fail before replacing an existing item.
+
+Managed values commit only after a successful, accepted change callback and a second live-policy
+check. Controlled values only notify; explicit callback publications, including round trips, own
+the result. Rebinding retires old sources without replacing descendants or their handlers. Weak
+membership and unmount cleanup prevent retained contexts/items from resurrecting a removed group.
+
+Arrow keys wrap in both axes, follow RTL horizontally and skip disabled/invisible items. Home/End
+do nothing; Space selects and Enter does not. Readonly arrows still move focus without selecting.
+The default source Radio is a span: an ARIA-disabled checked item remains a Tab target and retains
+full opacity/focus ring. Native-button composition instead blocks focus and uses disabled opacity.
+These rules were checked against the installed pinned Base UI implementation, not inferred from
+utility class names. Group semantic disabling and native input routing therefore remain separate.
+
+The 8px dot is centered within the 16px bordered surface. Absolute insets counted the 1px border
+twice and biased the dot; centered native layout fixes the cause. The source's overflow pseudo
+hit target is 38x30, offset -11/-7 from the border box, not 40x32. Its semantic bounds remain 16x16.
+A named successful native submission contains the typed value and optional form association;
+serialization and application submission/validation policy belong to the native form host.

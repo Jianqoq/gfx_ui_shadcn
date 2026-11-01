@@ -508,3 +508,30 @@ other shadow-using components remain separate work. No component verification st
 ![Native Vega Button shadows](screenshots/native-button-shadows-vega.png)
 
 ![Official Vega Button shadows](screenshots/browser-button-shadows-vega.png)
+
+## Native RadioGroup
+
+Both exported parts now have independent native implementations with generic typed selection,
+arbitrary descendant composition, weak scoped contexts, managed/controlled transactions and named
+native submission. Release tests cover source replacement, cross-window rejection, disabled native
+button versus span semantics, dynamic ordering/removal and missing values. Real native Nova/Vega
+light/dark windows and the official browser harness exercise arrow wrapping, RTL, disabled/hidden
+skipping, Home/End no-op, Space versus Enter, readonly focus, veto and reentrant/controlled values.
+The default disabled selected span remains a Tab target and does not receive `:disabled` opacity.
+
+The comparison found and corrected a one-pixel dot bias and an oversized overflow target by using
+the actual bordered containing box. Native group order is reconciled after descendants prepare,
+with a topology/membership cache rather than a per-paint scan. Core now exposes required/RadioGroup
+semantics and permits the Focus action advertised by a semantic-disabled focusable span.
+
+The 76 matched root/group bounds differ by at most 0.01044 logical pixels in each style.
+Fractionally positioned circle antialiasing still differs (maximum RGBA-channel delta 87);
+these pixels need further renderer/reference review before visual parity is claimed.
+
+RadioGroup remains `in_progress`. Complete Field/form integration and validation/reset behavior,
+full custom render/HTML-attribute equivalents, dynamic default-tab edge cases and surrounding
+inherited styling still need review. No component is promoted solely for a close baseline capture.
+
+![Native RadioGroup](screenshots/native-radio-groups-nova.png)
+
+![Official RadioGroup](screenshots/browser-radio-groups-nova.png)

@@ -4,7 +4,7 @@ use crate::{
     checkable::{self, CheckableEvents, CheckableState},
     interaction::Control,
     style::{ControlColors, Interaction},
-    theme::{Mode, Theme, Tokens, alpha},
+    theme::{Theme, Tokens},
 };
 use gfx_ui::{
     Brush, Color,
@@ -53,52 +53,15 @@ fn colors(
     invalid: bool,
     field_label_focus: bool,
 ) -> ControlColors {
-    let dark = t.mode == Mode::Dark;
-    // Base suppresses data-checked while mixed; the pinned wrapper still renders its Check glyph.
-    let selected = checked && !mixed;
-    let mut colors = ControlColors {
-        background: if selected {
-            t.primary
-        } else if dark {
-            alpha(t.input, 0.3)
-        } else {
-            Color::TRANSPARENT
-        },
-        foreground: if selected {
-            t.primary_foreground
-        } else {
-            t.foreground
-        },
-        border: if invalid {
-            if selected {
-                t.primary
-            } else {
-                alpha(t.destructive, if dark { 0.5 } else { 1.0 })
-            }
-        } else if interaction.focused && !interaction.disabled {
-            t.ring
-        } else if selected {
-            t.primary
-        } else {
-            t.input
-        },
-        ring: if invalid {
-            alpha(
-                t.destructive,
-                (if dark { 0.4 } else { 0.2 }) * if interaction.disabled { 0.5 } else { 1.0 },
-            )
-        } else if interaction.focused && !interaction.disabled {
-            alpha(t.ring, 0.5)
-        } else {
-            Color::TRANSPARENT
-        },
-    };
-    if field_label_focus {
-        colors.border = if selected { t.primary } else { t.input };
-        colors.ring = Color::TRANSPARENT;
-    }
-    colors
+    checkable::colors(
+        t,
+        interaction,
+        checked && !mixed,
+        invalid,
+        field_label_focus,
+    )
 }
+
 impl Checkbox {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
@@ -227,6 +190,7 @@ impl Checkbox {
 #[cfg(test)]
 mod field_label_tests {
     use super::*;
+    use crate::theme::Mode;
     #[test]
     fn a_focused_containing_label_owns_the_ring_and_control_border_priority() {
         for mode in [Mode::Light, Mode::Dark] {

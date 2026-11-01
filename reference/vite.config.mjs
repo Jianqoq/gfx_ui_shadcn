@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 export default defineConfig({
   plugins: [tailwindcss()],
+  optimizeDeps: { include: ["@base-ui/react/radio-group", "@base-ui/react/radio", "@base-ui/react/direction-provider"] },
   resolve: { dedupe: ["react", "react-dom", "@base-ui/react", "lucide-react", "class-variance-authority"], alias: {
     cn: path.resolve(import.meta.dirname, "cn.ts"),
     "@/registry/bases/base/ui": path.resolve(import.meta.dirname, "../upstream/base"),

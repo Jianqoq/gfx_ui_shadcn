@@ -991,10 +991,23 @@
         "RadioGroup",
         "RadioGroupItem"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/radio_group.rs",
+      "semantic_tests": [
+        "tests/radio_group.rs",
+        "src/radio_group/state.rs",
+        "src/radio_group/item.rs",
+        "src/radio_group/model.rs",
+        "examples/radio_groups.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-radio-groups-nova.png",
+        "docs/screenshots/native-radio-groups-nova-disabled-focus.png",
+        "docs/screenshots/browser-radio-groups-nova.png",
+        "docs/screenshots/native-radio-groups-vega.png",
+        "docs/screenshots/native-radio-groups-vega-disabled-focus.png",
+        "docs/screenshots/browser-radio-groups-vega.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
