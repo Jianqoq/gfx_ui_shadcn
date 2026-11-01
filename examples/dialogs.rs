@@ -19,6 +19,8 @@ use gfx_ui_shadcn::{
 };
 #[path = "dialogs/scenario.rs"]
 mod scenario;
+#[path = "dialogs/scroll.rs"]
+mod scroll;
 use scenario::Case;
 
 #[component(hierarchy:root {title description})]
@@ -190,7 +192,7 @@ struct Actions {
     save: Button,
 }
 impl DialogFooterBody for Actions {}
-#[component(hierarchy:root {header fields footer log})]
+#[component(hierarchy:root {header fields scroll footer log document_log})]
 struct ProfileForm {
     #[child]
     root: Rect,
@@ -199,9 +201,13 @@ struct ProfileForm {
     #[child]
     fields: Fields,
     #[child]
+    scroll: scroll::PopupViewport,
+    #[child]
     footer: DialogFooter<Actions>,
     #[child]
     log: Text,
+    #[child]
+    document_log: Text,
 }
 impl ProfileForm {
     fn configure(
@@ -211,6 +217,7 @@ impl ProfileForm {
         log: &State<String>,
         case: Case,
         outside: gfx_ui::ids::ElementId,
+        document: &scroll::Probe,
     ) -> gfx_ui::errors::Result<()> {
         let theme = dialog.theme()?;
         dialog
@@ -221,6 +228,7 @@ impl ProfileForm {
         self.header.automation_id("header");
         self.header.root.configure(ctx, &theme, dialog, false)?;
         self.fields.configure(ctx, &theme)?;
+        self.scroll.configure(ctx, &theme);
         self.footer.configure(
             ctx,
             &theme,
@@ -279,6 +287,22 @@ impl ProfileForm {
                 Ok(())
             }),
         )?;
+        if scroll::enabled() {
+            for (command, mode) in [
+                ("dialog.mode-modal", DialogModal::Modal),
+                ("dialog.mode-nonmodal", DialogModal::NonModal),
+                ("dialog.mode-trap", DialogModal::TrapFocus),
+            ] {
+                let source = dialog.state()?.modal;
+                ctx.register_command(
+                    self.id(),
+                    &gfx_ui::command::Command::new(command, "Set dialog mode", move |_| {
+                        source.set(mode);
+                        Ok(())
+                    }),
+                )?;
+            }
+        }
         let disabled = dialog.state()?.disable_pointer_dismissal;
         ctx.register_command(
             self.id(),
@@ -298,6 +322,13 @@ impl ProfileForm {
             .height(px(0.0))
             .automation_id("inside-log")
             .semantic_value(log);
+        self.document_log
+            .position(absolute())
+            .width(px(0.0))
+            .height(px(0.0))
+            .visible(scroll::enabled())
+            .automation_id("inside-document-offset")
+            .semantic_value(&document.value);
         Ok(())
     }
 }
@@ -316,10 +347,18 @@ fn reason(reason: DialogChangeReason) -> &'static str {
         DialogChangeReason::None => "none",
     }
 }
-#[component(hierarchy:root {heading actions {outside trigger imperative} background {copy} dialog log},initialize:initialize)]
+#[component(hierarchy:root {page {heading actions {outside trigger imperative} background {copy} dialog} log document_log},initialize:initialize)]
 struct Scene {
     #[child]
+    #[clip]
     root: Rect,
+    #[child]
+    #[view_transform]
+    page: Rect,
+    #[child]
+    document_log: Text,
+    #[default(scroll::document())]
+    document: scroll::Probe,
     #[child]
     heading: Text,
     #[child]
@@ -359,10 +398,28 @@ impl Scene {
             .width(pct(100.0))
             .height(pct(100.0))
             .color(tokens.background)
+            .overflow_x(gfx_ui::lib::taffy::Overflow::Clip)
+            .overflow_y(gfx_ui::lib::taffy::Overflow::Clip);
+        self.page
+            .width(pct(100.0))
+            .height(pct(100.0))
+            .flex_shrink(0.0)
+            .translate(&self.document.transform)
             .pad(px(32.0))
             .gap(px(24.0))
             .flex_direction(flex_column())
             .align_items(align_start());
+        if scroll::enabled() {
+            self.page.height(px(1600.0));
+            self.document.bind(&mut self.root, ctx);
+        }
+        self.document_log
+            .position(absolute())
+            .width(px(0.0))
+            .height(px(0.0))
+            .visible(scroll::enabled())
+            .automation_id("document-offset")
+            .semantic_value(&self.document.value);
         self.heading
             .text("Native component acceptance".to_owned())
             .family(FONT_FAMILY)
@@ -434,6 +491,7 @@ impl Scene {
         state.modal.set(case.modal());
         state.disable_pointer_dismissal.set(case.no_outside());
         let reentrant_open = state.open.clone();
+        let document = self.document.clone();
         self.dialog.configure::<ProfileForm, _>(
             ctx,
             &theme,
@@ -470,11 +528,31 @@ impl Scene {
                 })),
             },
             move |form, ctx, dialog| {
-                form.configure(ctx, dialog, &body_log, case, outside)?;
+                form.configure(ctx, dialog, &body_log, case, outside, &document)?;
                 save.set(Some(form.footer.body.save.id()));
                 Ok(())
             },
         )?;
+        if scroll::enabled() {
+            // The page is deliberately a scroll observer. A window portal must bypass this
+            // covered logical parent for both device and semantic input while it is mounted.
+            let dialog = self.dialog.context();
+            self.page.on_wheel(ctx, move |_| {
+                anyhow::ensure!(
+                    dialog.popup_id().is_none(),
+                    "portal leaked Wheel to its logical parent"
+                );
+                Ok(())
+            });
+            let dialog = self.dialog.context();
+            self.page.on_scroll_by(ctx, move |_| {
+                anyhow::ensure!(
+                    dialog.popup_id().is_none(),
+                    "portal leaked ScrollBy to its logical parent"
+                );
+                Ok(())
+            });
+        }
         self.trigger.configure(
             ctx,
             &theme,
@@ -556,7 +634,14 @@ fn main() -> anyhow::Result<()> {
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
-        window = window.spawn_automation_test(1, scenario::build(width, style, mode, case));
+        window = window.spawn_automation_test(
+            1,
+            if scroll::enabled() {
+                scroll::scenario(case)
+            } else {
+                scenario::build(width, style, mode, case)
+            },
+        );
     }
     AppRunner::new(DialogApp { window }).run(())
 }

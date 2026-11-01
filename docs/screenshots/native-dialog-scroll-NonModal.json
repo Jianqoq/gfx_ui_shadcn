@@ -1,0 +1,89 @@
+{
+  "backgroundRgba": [
+    230,
+    230,
+    230,
+    255
+  ],
+  "belowPopupRgba": [
+    230,
+    230,
+    230,
+    255
+  ],
+  "case": "NonModal",
+  "documentOffset": 370,
+  "nodes": [
+    {
+      "focused": false,
+      "id": "outside",
+      "value": "None"
+    },
+    {
+      "focused": true,
+      "id": "trigger",
+      "value": "None"
+    },
+    {
+      "focused": false,
+      "id": "imperative-close",
+      "value": "None"
+    },
+    {
+      "focused": false,
+      "id": "outside-log",
+      "value": "Some(Text(\"open:trigger-press;complete:true;close:escape-key;complete:false;\"))"
+    },
+    {
+      "focused": false,
+      "id": "document-offset",
+      "value": "Some(Text(\"370\"))"
+    }
+  ],
+  "points": [
+    {
+      "document": "Some(Text(\"130\"))",
+      "inner": "Some(Text(\"0\"))",
+      "label": "outside",
+      "popup": {
+        "height": 401.0,
+        "width": 384.0,
+        "x": 288.0,
+        "y": 159.5
+      }
+    },
+    {
+      "document": "Some(Text(\"130\"))",
+      "inner": "Some(Text(\"80\"))",
+      "label": "inside",
+      "popup": {
+        "height": 401.0,
+        "width": 384.0,
+        "x": 288.0,
+        "y": 159.5
+      }
+    },
+    {
+      "document": "Some(Text(\"210\"))",
+      "inner": "Some(Text(\"260\"))",
+      "label": "edge",
+      "popup": {
+        "height": 401.0,
+        "width": 384.0,
+        "x": 288.0,
+        "y": 159.5
+      }
+    },
+    {
+      "document": "Some(Text(\"290\"))",
+      "inner": "Some(Text(\"260\"))",
+      "label": "nested-lock-retired",
+      "popup": {
+        "height": 401.0,
+        "width": 384.0,
+        "x": 288.0,
+        "y": 159.5
+      }
+    }
+  ]
+}

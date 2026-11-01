@@ -486,7 +486,10 @@
         "src/dialog/model.rs",
         "examples/dialogs.rs",
         "src/dialog/lifecycle.rs",
-        "examples/dialogs/scenario.rs"
+        "examples/dialogs/scenario.rs",
+        "examples/dialogs/scroll.rs",
+        "reference/capture-dialog-scroll.mjs",
+        "reference/compare-dialog-scroll.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",
@@ -504,7 +507,12 @@
         "docs/screenshots/native-dialogs-vega-dark-narrow.png",
         "docs/screenshots/native-dialogs-vega-dark.png",
         "docs/screenshots/native-dialogs-vega-light-narrow.png",
-        "docs/screenshots/native-dialogs-vega-light.png"
+        "docs/screenshots/native-dialogs-vega-light.png",
+        "docs/screenshots/native-dialog-scroll-Modal.png",
+        "docs/screenshots/native-dialog-scroll-Trap.png",
+        "docs/screenshots/native-dialog-scroll-NonModal.png",
+        "docs/screenshots/native-dialog-scroll-Held.png",
+        "docs/screenshots/native-dialog-scroll-ForceOpen.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

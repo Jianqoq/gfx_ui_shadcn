@@ -57,6 +57,47 @@ synchronization. The official held-exit reference proves final-focus resolution 
 Failed body construction rolls back native layout/metadata and exposes a failed state; closing
 clears that state. A close accepted before a queued mount cannot present or initialize stale data.
 
+## Scroll routing and lock ownership
+
+The pinned Base Root's useScrollLock follows logical `open && modal === true`, independently of
+whether Popup is mounting, exiting, held or being physically replaced. Native Dialog owns the
+same document lock on its zero-footprint Root, releases at logical close/exit-start, and keeps
+it across force-open content remounts. Modal changes reconcile live; TrapFocus and NonModal do
+not lock the document. Failed construction/prepare does not leave an inaccessible document lock.
+Actual Root retirement clears the registration in Scene. The cached desired value avoids repeated
+registration work, and does not reconstruct the body or change layout.
+
+DialogContent's passive full-window surface uses `ScrollParent::WindowRoot`. A portal's logical
+parent remains its native owner, but is not a scrolling viewport around the window-painted popup.
+Wheel/semantic remainders therefore bypass covered logical scrolling panels. Inner popup scrollers
+still work; an exhausted axis reaches the document only when unlocked. The renderer implements
+this route once for device input, explicit observers, semantic scrolling and reveal planning.
+This fixes the ownership/routing cause, rather than intercepting scroll in a fixture-only scrim.
+
+`SHADCN_DIALOG_SCROLL=1` adds real clipped/translated document and Popup viewports to the native
+acceptance scene; this fixture plumbing is not an implementation of the pending ScrollArea port.
+Modal, NonModal, TrapFocus, Held and ForceOpen cases test real native wheel input, inner boundaries,
+nested lock composition, actual fresh remount state and unlock while a closing popup is retained.
+Both native viewport roots install the actual `#[clip]` paint/hit wrapper as well as layout
+Overflow::Clip. Layout overflow by itself is not a native paint clip: visual review caught content
+painting below the Popup. A real screenshot regression failed first (245 vs 230 RGB on the same
+blank background row) and passes with the hierarchy clip. The comparison uses two actual samples,
+not a literal theme color. This corrects the test viewport's missing clip rather than changing
+Dialog paint geometry or introducing a rendering workaround.
+A deliberately scrollable logical-parent observer rejects leaked portal input. Per-step actual
+semantic offsets and popup bounds are recorded in native-dialog-scroll-*.json; the matching pinned
+official browser cases live in reference/capture-dialog-scroll.mjs and browser-dialog-scroll.json.
+Programmatic boundary setup in the browser precedes real wheel input, so a gesture beginning at
+an edge is tested independently of browser overshoot behavior. Native semantic/edge tests also
+cover every physical lifetime phase, failed construction and live mode changes. The live native
+and browser cases also change Modal -> NonModal -> TrapFocus -> Modal without closing the popup;
+fixture setter controls stay inside the popup so they cannot accidentally test outside dismissal.
+Run `node reference/compare-dialog-scroll.mjs` for the recorded evidence: five matched cases,
+25 actual document/inner-offset pairs, equal open Popup bounds and equal completion/proposal
+sequences. `cargo test --release --features dx12` passes 168 tests; formatting and strict all-target
+release clippy pass. The original 24 behavior scenarios and all eight layout captures were rerun;
+72 default boxes still match the official reference within 0.02 logical pixels.
+
 ## Verification and remaining parity
 
 `examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
@@ -94,7 +135,7 @@ and resolved entry policy). Generation-only/chrome updates need no scope work; l
 cannot leave the old dismissal policy installed. No render-time focus polling, hidden guard widgets,
 body reconstruction or repeated initial-focus callbacks implement this behavior.
 
-Remaining work includes scroll-lock parity, advanced mode/focus-policy replacement, focused-target
+Remaining work includes advanced mode/focus-policy replacement, focused-target
 removal, rapid reopening and broader controlled-trigger/payload matrices, pre-Root handles,
 complete nativeButton/render/empty-content and inherited rich-content behavior, dialog-specific
 haspopup/controls accessibility relationships, touch interaction policy and broader raster review.

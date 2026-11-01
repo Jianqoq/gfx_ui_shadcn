@@ -1,0 +1,418 @@
+[
+  {
+    "kind": "modal",
+    "points": [
+      {
+        "label": "outside",
+        "document": 50,
+        "inner": 0,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "inside",
+        "document": 50,
+        "inner": 80,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "edge",
+        "document": 50,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "nested-lock-retired",
+        "document": 50,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "live-nonmodal",
+        "document": 130,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "live-trap",
+        "document": 210,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "live-modal",
+        "document": 210,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      }
+    ],
+    "closedDocument": 290,
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    }
+  },
+  {
+    "kind": "nonmodal",
+    "points": [
+      {
+        "label": "outside",
+        "document": 130,
+        "inner": 0,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "inside",
+        "document": 130,
+        "inner": 80,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "edge",
+        "document": 210,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "nested-lock-retired",
+        "document": 290,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      }
+    ],
+    "closedDocument": 370,
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    }
+  },
+  {
+    "kind": "trap",
+    "points": [
+      {
+        "label": "outside",
+        "document": 130,
+        "inner": 0,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "inside",
+        "document": 130,
+        "inner": 80,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "edge",
+        "document": 210,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "nested-lock-retired",
+        "document": 290,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      }
+    ],
+    "closedDocument": 370,
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    }
+  },
+  {
+    "kind": "held",
+    "points": [
+      {
+        "label": "outside",
+        "document": 50,
+        "inner": 0,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "inside",
+        "document": 50,
+        "inner": 80,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "edge",
+        "document": 50,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "nested-lock-retired",
+        "document": 50,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "held-unlocked",
+        "document": 130,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      }
+    ],
+    "closedDocument": 210,
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 1
+    }
+  },
+  {
+    "kind": "force-open",
+    "points": [
+      {
+        "label": "outside",
+        "document": 50,
+        "inner": 0,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "inside",
+        "document": 50,
+        "inner": 80,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "edge",
+        "document": 50,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "nested-lock-retired",
+        "document": 50,
+        "inner": 260,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      },
+      {
+        "label": "force-open-remount",
+        "document": 50,
+        "inner": 0,
+        "popup": {
+          "x": 288,
+          "y": 159.5,
+          "width": 384,
+          "height": 401
+        }
+      }
+    ],
+    "closedDocument": 130,
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": null
+        }
+      ],
+      "complete": [
+        true,
+        false,
+        false
+      ],
+      "focusCalls": 0
+    }
+  }
+]

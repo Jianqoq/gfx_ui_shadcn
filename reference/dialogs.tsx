@@ -7,9 +7,11 @@ import { Input } from "./generated/components/input";
 export function Dialogs({ theme, style }) {
   const params = new URLSearchParams(location.search), mode = params.get("mode") || "light";
   const kind = params.get("kind") || "modal";
+  const scroll = params.get("scroll") === "1";
   const [open, setOpen] = React.useState(false), [nested, setNested] = React.useState(false);
   const [outside, setOutside] = React.useState(0);
   const [pointerDisabled, setPointerDisabled] = React.useState(true);
+  const [modalOverride, setModalOverride] = React.useState<undefined | boolean | "trap-focus">();
   const [focusCalls, setFocusCalls] = React.useState(0);
   const [events, setEvents] = React.useState<any[]>([]), [complete, setComplete] = React.useState<boolean[]>([]);
   const actions = React.useRef(null), outsideRef = React.useRef(null), saveRef = React.useRef(null);
@@ -18,11 +20,11 @@ export function Dialogs({ theme, style }) {
     document.body.className = `style-${style} ${mode === "dark" ? "dark" : ""}`;
     return () => { document.body.className = ""; };
   }, [mode, style]);
-  return <main style={{ minHeight: "100vh", padding: 32, background: "var(--background)", color: "var(--foreground)" }}>
+  return <main style={{ minHeight: scroll ? 1600 : "100vh", padding: 32, background: "var(--background)", color: "var(--foreground)" }}>
     <h1 style={{ fontSize: 24, lineHeight: "32px", fontWeight: 600, marginBottom: 24 }}>Native component acceptance</h1>
     <div style={{ display: "flex", gap: 12 }}>
       <Button ref={outsideRef} variant="outline" data-testid="outside" onClick={() => setOutside(n => n + 1)}>Outside action</Button>
-      <Dialog open={open} modal={kind.startsWith("nonmodal") ? false : kind.startsWith("trap") ? "trap-focus" : true}
+      <Dialog open={open} modal={modalOverride ?? (kind.startsWith("nonmodal") ? false : kind.startsWith("trap") ? "trap-focus" : true)}
         actionsRef={actions} disablePointerDismissal={kind.endsWith("no-outside") || kind === "nonmodal-focus-out-disabled" || (kind === "nonmodal-live" && pointerDisabled)}
         onOpenChange={(next, details) => {
           setEvents(old => [...old, { open: next, reason: details.reason, trigger: details.trigger?.getAttribute("data-testid") ?? null }]);
@@ -48,10 +50,20 @@ export function Dialogs({ theme, style }) {
               </DialogContent>
             </Dialog>
           </div>
+          {scroll && <div data-testid="scroll-viewport" style={{ height: 100, flexShrink: 0, overflow: "auto" }}>
+            <div style={{ height: 360, padding: 8, background: "var(--muted)" }}>Scrollable dialog content</div>
+          </div>}
           <DialogFooter data-testid="footer" showCloseButton={kind === "footer-close"}>
             <DialogClose data-testid="cancel" render={<Button variant="outline" />}>Cancel</DialogClose>
             <Button ref={saveRef} data-testid="save">Save changes</Button>
           </DialogFooter>
+          {/* Setter controls belong to the popup: clicking even a hidden outside button is still
+              an outside press in non-modal mode, rather than a pure application prop change. */}
+    {scroll && <>
+      <button hidden data-testid="mode-nonmodal" onClick={() => setModalOverride(false)}>Non-modal</button>
+      <button hidden data-testid="mode-trap" onClick={() => setModalOverride("trap-focus")}>Trap focus</button>
+      <button hidden data-testid="mode-modal" onClick={() => setModalOverride(true)}>Modal</button>
+    </>}
         </DialogContent>
         <button data-testid="imperative-close" onClick={() => (kind === "held" || kind === "force-open") ? actions.current?.unmount() : actions.current?.close()}>Imperative close</button>
       </Dialog>

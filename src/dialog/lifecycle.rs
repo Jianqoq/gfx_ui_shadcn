@@ -221,6 +221,13 @@ impl<P: Clone + 'static> Model<P> {
         }
         self.remove()
     }
+    pub fn requires_document_scroll_lock(&self) -> bool {
+        let state = self.state();
+        self.0.alive.get()
+            && state.open.get_val()
+            && state.modal.get_val() == super::DialogModal::Modal
+            && self.0.lifecycle.phase.get() != DialogStatus::Failed
+    }
     pub fn prepare(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         if !self.0.alive.get() {
             return Ok(());
@@ -333,6 +340,60 @@ impl<P: Clone + 'static> Model<P> {
 mod tests {
     use super::*;
     use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+    #[test]
+    fn document_lock_follows_logical_open_and_mode_not_the_physical_popup() {
+        let model = Model::<()>::default();
+        let state = model.state();
+        assert!(!model.requires_document_scroll_lock());
+        state.open.set(true);
+        for phase in [
+            DialogStatus::Closed,
+            DialogStatus::Mounting,
+            DialogStatus::Entering,
+            DialogStatus::Open,
+            DialogStatus::Removing,
+        ] {
+            model.0.lifecycle.phase.set(phase);
+            assert!(
+                model.requires_document_scroll_lock(),
+                "force-open physical phase {phase:?}"
+            );
+        }
+        for mode in [
+            super::super::DialogModal::TrapFocus,
+            super::super::DialogModal::NonModal,
+        ] {
+            state.modal.set(mode);
+            assert!(!model.requires_document_scroll_lock());
+        }
+        state.modal.set(super::super::DialogModal::Modal);
+        assert!(
+            model.requires_document_scroll_lock(),
+            "a live modal change reacquires the lock"
+        );
+        state.open.set(false);
+        for phase in [
+            DialogStatus::Exiting,
+            DialogStatus::Held,
+            DialogStatus::Removing,
+            DialogStatus::Closed,
+        ] {
+            model.0.lifecycle.phase.set(phase);
+            assert!(
+                !model.requires_document_scroll_lock(),
+                "closed logical phase {phase:?}"
+            );
+        }
+        state.open.set(true);
+        model.0.lifecycle.phase.set(DialogStatus::Failed);
+        assert!(
+            !model.requires_document_scroll_lock(),
+            "failed construction cannot trap the document"
+        );
+        model.0.lifecycle.phase.set(DialogStatus::Open);
+        model.retire();
+        assert!(!model.requires_document_scroll_lock());
+    }
     #[test]
     fn an_open_cycle_clears_a_canceled_or_previous_unmount_deferral() {
         with_build_context(|ctx| {

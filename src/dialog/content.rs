@@ -102,6 +102,10 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
             .unwrap_or_else(|| self.root.viewport_source());
         self.root.configure_viewport(props.viewport);
         let surface = &mut self.root.content;
+        ctx.set_scroll_parent(
+            surface.root.id(),
+            gfx_ui::scene::scroll::ScrollParent::WindowRoot,
+        )?;
         surface
             .root
             .color(Color::TRANSPARENT)

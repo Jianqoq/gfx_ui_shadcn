@@ -37,6 +37,8 @@ pub struct Dialog<P: Clone + 'static = ()> {
     pub root: DynSlot,
     #[default(Model::default())]
     model: Model<P>,
+    #[default(false)]
+    document_locked: bool,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -68,7 +70,15 @@ impl<P: Clone + 'static> Dialog<P> {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.model.prepare(ctx)
+        let result = self.model.prepare(ctx);
+        // Source useScrollLock follows logical open/modal, independently of Popup's physical
+        // lifetime. Retained exits unlock; force-open remounts keep the same owner and lock.
+        let locked = result.is_ok() && self.model.requires_document_scroll_lock();
+        if self.document_locked != locked {
+            ctx.set_document_scroll_lock(self.id(), locked)?;
+            self.document_locked = locked;
+        }
+        result
     }
     pub fn context(&self) -> DialogContext<P> {
         self.model.context()
