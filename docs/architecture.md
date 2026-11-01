@@ -335,3 +335,9 @@ and direction-aware grapheme positions. No compatibility mode or component-speci
 compensation remains. Core caret lookup includes empty paragraphs and preserves initial geometry
 before the first shape. The 48-case browser comparison exercises the actual retained native
 Text path, rather than requiring the raw shaping buffer to report integer browser baselines.
+
+Caret X placement additionally respects the cursor's boundary affinity and glyph direction:
+a soft-wrap byte boundary can belong to either visual line, RTL logical start is the physical
+right edge, and ligature carets use the same grapheme advances as pointer hits. Empty lines honor
+alignment. The pinned core isolates that geometry and has failing-first wrap/RTL/empty regressions;
+it preserves shared line tops/heights and the initial unshaped IME fallback.
