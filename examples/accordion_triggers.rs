@@ -16,7 +16,7 @@ use gfx_ui_shadcn::{
         lib::taffy::{Display, FlexWrap},
         macros::{app, component},
         prelude::*,
-        text::{TextWeight, TextWrap},
+        text::TextWeight,
         var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
@@ -80,6 +80,7 @@ impl Panel {
         let theme = Theme::default();
         theme.tokens.set(Tokens::neutral(mode));
         theme.style.set(style);
+        theme.provide_text_style(ctx, self.root.id())?;
         let log = State::new("Ready".to_owned());
         let value = State::new(vec!["first".to_owned()]);
         let state = AccordionState::controlled(value.clone());
@@ -168,15 +169,7 @@ impl Panel {
                             "second" => "Yes. Compose native content inside each item.",
                             _ => "This panel is disabled.",
                         };
-                        body.paragraph
-                            .text(text.to_owned())
-                            .family(FONT_FAMILY)
-                            .font_size(14.0)
-                            .line_height(20.0)
-                            .weight(TextWeight::NORMAL)
-                            .color(body_theme.tokens.get_val().foreground)
-                            .width(pct(100.0));
-                        body.paragraph.wrap(TextWrap::WordOrGlyph);
+                        body.paragraph.text(text.to_owned()).width(pct(100.0));
                         body.input.display(Display::Block).width(pct(100.0));
                         if id == "second" {
                             body.paragraph.margin_bottom(px(16.0));

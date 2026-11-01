@@ -23,3 +23,17 @@ the upstream inventory; `--complete` additionally enforces the full-port complet
 The current [Dialog checkpoint](docs/dialog.md) includes real native Root/Trigger/Close factories
 and teardown; examples/dialogs.rs runs the actual interaction acceptance. Remaining component and
 parity gates are tracked explicitly, and the library is not yet a complete App replacement.
+
+## Native body text
+
+For arbitrary native content, provide theme font/foreground at the application or themed
+surface root, equivalent to the reference app's font/color context:
+
+```rust
+theme.provide_text_style(ctx, root.id())?;
+```
+
+Native Text descendants inherit Inter and reactive foreground while retaining surrounding font
+size, line height and weight. Component recipes and explicit child setters override individual fields.
+Accordion Content supplies its own 14px/20px text-sm metrics while preserving inherited foreground. Dynamic children receive current defaults
+when they mount; changing a theme updates retained text without recreating their local state.

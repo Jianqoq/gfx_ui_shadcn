@@ -71,6 +71,17 @@ impl Model {
             .semantic_labelled_by(&model.0.metadata.value([reading.dependency()], move || {
                 reading.get_val().trigger.into_iter().collect::<Vec<_>>()
             }));
+        // The source Panel declares text-sm; inner native content inherits it while its own
+        // explicit Text/Input recipes remain authoritative. Foreground/family inherit the theme
+        // scope, as browser body styles do, rather than forcing a color on this Panel.
+        ctx.provide_text_style(
+            root.id(),
+            gfx_ui::text::TextStyle {
+                font_size: Some(14.0),
+                line_height: Some(20.0),
+                ..Default::default()
+            },
+        )?;
         model.init_timeline(ctx);
         let weak = model.context();
         ctx.on_unmount(root.id(), move |_| {

@@ -16,7 +16,9 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   mount-scoped local state, retained/searchable overrides, labelled region and explicit search reveal.
 - Implemented: connected Item indices, reactive view-state/snapshots, source orientation metadata
   and owner-scoped next-frame transition flags, independent of Panel height keyframes.
-- Pending: inherited body typography/descendant recipes. Complete four-part style/interaction
+- Implemented: native Panel text-sm inheritance, with theme body defaults and explicit child controls
+  retaining their own declarations.
+- Pending: paragraph/link descendant recipes. Complete four-part style/interaction
   acceptance remains required before verification.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
@@ -107,8 +109,8 @@ All layout remains delegated to official Taffy; no engine patch or sizing compen
 
 The SDK revision now publishes ordered `controls` relationships and a distinct Region role through
 native accessibility. Trigger controls are resolved only when open and when the referenced native
-part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; inherited content
-styles remain pending. No missing part is represented by a placeholder.
+part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; descendant paragraph/link
+recipes remain pending. No missing part is represented by a placeholder.
 
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
 opacity. One retained palette track follows the source 150ms standard curve; disabled opacity is
@@ -161,10 +163,16 @@ native keyboard, veto, disabled and editable-state destruction/retention in Nova
 The browser fixture composes the same official Input child. `compare_accordions.py` compares all
 12 full-composition Triggers and four initially open Panels in addition to the optional-panel scene.
 
-Body text in that authored example explicitly supplies its font and paragraph recipe. Arbitrary
-native children do not yet inherit the source Panel's text-sm, link underline and non-last paragraph
-margin rules. That shared typography/style seam is still required for full Accordion parity; the
-manifest therefore remains `in_progress`.
+The example's body Text no longer supplies font/size/line-height/weight/foreground. The native
+Panel provides text-sm (14px/20px) through the shared renderer inheritance interface, while
+`Theme::provide_text_style` supplies global Inter and reactive foreground at each
+light/dark surface root. This matches the source's body/Panel declaration layers; the Panel does
+not force a foreground over an application's inherited color. Explicit Input/Text recipes retain
+individual overrides, including the responsive Input's 16px narrow-window size.
+
+The native port still needs generic paragraph/link descendant recipes for underline/offset/hover
+and non-last paragraph margin. The example's authored paragraph spacing does not prove those
+selectors. The manifest remains `in_progress` until that remaining native behavior is accepted.
 
 ## Item order, render state and frame ownership
 
@@ -197,3 +205,18 @@ fix ownership/publication at their source rather than compensating in a particul
 actual frame delivery, rapid reversal, destructor reads and Root removal before/after layout.
 The Content tests verify that mounted flags survive the actual exit animation, then reset for both
 retained and default bodies. Inherited descendant recipes are still pending; status stays in_progress.
+
+## Inherited typography acceptance
+
+The raw-child regression failed first with a 24px line box, proving the missing Panel declaration.
+It now checks the 20px source line box without any child font recipe, an independently authored
+18px/27px control, retained IDs and one factory mount through theme/style changes. A separate
+public theme test covers preservation of outer metrics, explicit controls, late
+DynSlot content, repeated provider configuration and stale-owner rejection.
+
+The Native Accordion example relies on the shared inheritance interface for its body text and
+retains the same browser fixture. Actual light/dark Nova/Vega scenes cover 920px and 640px client
+widths. The renderer resolves defaults before shaping/layout, caches ancestor identity/topology,
+releases source subscriptions and owned producers on removal/rebinding, and treats color-only
+updates as paint changes. These are native text/style semantics, not a Taffy patch or per-example
+font compensation. Paragraph/link descendant recipes remain separately pending.

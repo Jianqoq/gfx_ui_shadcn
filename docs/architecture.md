@@ -635,3 +635,21 @@ Root retirement cancel reservations and clear retained flags even before the fir
 callback resources are dropped after replacement state publication so destructor reentry cannot
 observe a half-configured Root/Item. These rules are covered through public composition and actual
 semantic frame boundaries, not a browser runtime or legacy component adapter.
+
+
+### Inherited native text defaults
+
+`Theme::provide_text_style(ctx, owner)` supplies Inter and reactive theme foreground at an application
+or themed surface root. It preserves the host's inherited size/line-height/weight; it must not invent
+a body reset over those declarations. Component and explicit child declarations remain authoritative.
+The provider is an owned derived value retained by gfx_ui until replacement/removal, with no additional
+bridge or stale theme watcher. Parent defaults continue through arbitrary native children and late
+dynamic factories. Panel-specific styles are separate: Accordion provides only 14px/20px text-sm,
+so it preserves the parent's chosen foreground/family rather than introducing an extra color rule.
+The example no longer writes body font attributes by hand. Generic paragraph/link selector recipes
+are still required before full Accordion verification; ordinary font inheritance does not prove them.
+
+The browser fixture's body uses 14px/20px; an independently sized 20px child retains that 20px line
+height. These measured inherited values are not a reason to hardcode 16px/24px (or any font metrics)
+in the color/font-family theme provider. A failed-first public regression preserves an outer
+30px/44px declaration through theme provision, repeated binding and late dynamic Text mounting.

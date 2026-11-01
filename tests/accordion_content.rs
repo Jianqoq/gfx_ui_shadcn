@@ -633,3 +633,94 @@ fn item_state_hides_only_after_the_actual_panel_exit_for_retained_and_default_bo
         }
     });
 }
+
+#[component(hierarchy:root {plain explicit})]
+struct UnstyledContent {
+    #[child]
+    root: Rect,
+    #[child]
+    plain: Text,
+    #[child]
+    explicit: Text,
+}
+#[test]
+fn plain_native_content_inherits_panel_typography_without_overriding_explicit_controls_or_remounting()
+ {
+    with_build_context(|ctx| {
+        let mut f = Fixture::new(ctx, true, false);
+        let mounts = Rc::new(Cell::new(0));
+        let count = mounts.clone();
+        f.entry
+            .content
+            .panel
+            .configure::<UnstyledContent, _>(
+                ctx,
+                &f.theme,
+                &f.entry.context(),
+                AccordionContentProps::default(),
+                move |body, _| {
+                    count.set(count.get() + 1);
+                    body.root.display(Display::Block).width(pct(100.0));
+                    body.plain
+                        .text("Plain native content".to_owned())
+                        .automation_id("unstyled-native-text");
+                    body.explicit
+                        .text("Explicit native control".to_owned())
+                        .font_size(18.0)
+                        .line_height(27.0)
+                        .automation_id("explicit-native-text");
+                    Ok(())
+                },
+            )
+            .unwrap();
+        let snapshot = f.frame(ctx);
+        let plain = snapshot
+            .unique_node_by_automation_id("unstyled-native-text")
+            .unwrap();
+        let explicit = snapshot
+            .unique_node_by_automation_id("explicit-native-text")
+            .unwrap();
+        assert_eq!(
+            plain.bounds.height, 20.0,
+            "raw native children did not inherit the source Panel's text-sm line height"
+        );
+        assert_eq!(explicit.bounds.height, 27.0);
+        let ids = (plain.id, explicit.id);
+        f.theme.tokens.set(gfx_ui_shadcn::theme::Tokens::neutral(
+            gfx_ui_shadcn::theme::Mode::Dark,
+        ));
+        f.theme.style.set(gfx_ui_shadcn::style::Style::Vega);
+        let snapshot = f.frame(ctx);
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("unstyled-native-text")
+                .unwrap()
+                .id,
+            ids.0
+        );
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("explicit-native-text")
+                .unwrap()
+                .id,
+            ids.1
+        );
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("unstyled-native-text")
+                .unwrap()
+                .bounds
+                .height,
+            20.0
+        );
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("explicit-native-text")
+                .unwrap()
+                .bounds
+                .height,
+            27.0
+        );
+        assert_eq!(mounts.get(), 1);
+    });
+}
