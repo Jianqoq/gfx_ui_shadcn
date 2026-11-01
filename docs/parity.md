@@ -15,7 +15,7 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: remaining transition cases and system reduced-motion integration,
-Badge render/interactive composition, unrestricted Card render/inline/typed-overflow and broad raster
+Badge render/interactive composition, unrestricted Card render/inline/attribute and broad raster
 cases, full form/label composition and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.

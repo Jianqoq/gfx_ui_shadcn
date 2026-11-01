@@ -70,16 +70,23 @@ bound. Separate semantic/edge regressions cover empty cards, invalid settings, s
 redraw scheduling, actual reparenting, removal, rejected factories, cross-window/retired configuration
 and explicit descendant font/caller padding overrides.
 
-Full completion still requires unrestricted typed external hierarchy overflow, arbitrary raw inline
-text/render/tag/attribute equivalents, additional unusual image/content compositions and broad raster
-review. Core's automatic dynamic-child rounded clip covers the native factory compositions here;
-a separately authored static hierarchy currently needs its own `#[clip]` boundary. That limitation
-is explicit remaining work, not a waiver or a verified Card. App migration and legacy retirement
-also remain part of the full registry goal.
+The Card surface now also clips arbitrary external static hierarchies through every root alias,
+without requiring a second caller-authored `#[clip]`. The regression fails on Core 546c972 when
+an external child crosses the right edge, then passes on Core 9cdd697 at both that edge and a
+rounded corner in both styles/modes. Explicit caller overflow overrides still work without
+remounting. All seven parts in one external typed hierarchy additionally match the official
+installed-source default composition (24 authored boxes across Nova/Vega, 0.03px bound).
+Core owns the actual paint/input boundary, rather than a Card-specific clipping workaround.
+Its separate actual-window acceptance covers static and runtime children, aliases and portals.
+
+Full completion still requires arbitrary raw inline text/render/tag/attribute equivalents,
+additional unusual image/content compositions and broad raster review. These remain work, not
+a waiver or a verified Card. App migration and legacy retirement also remain part of the full
+registry goal.
 
 
-The current checkpoint passes 253 crate release tests, formatting and strict all-target Clippy;
-its pinned Core passes 1,250 release tests (one ignored). All ten actual native windows complete,
+The current checkpoint passes 255 crate release tests, formatting and strict all-target Clippy;
+its pinned Core and macro crates pass 1,274 release tests (one ignored). All ten actual native windows complete,
 including physical Action-button focus/click in both styles. The browser reference rerun is byte
 identical to the stored measurements. `python tools/compare_cards.py docs/screenshots` matches 440 authored boxes
 with maximum difference 0.014648 logical px and checks 18 ring/shadow/surface pixel samples.
