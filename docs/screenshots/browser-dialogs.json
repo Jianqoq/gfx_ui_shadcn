@@ -5289,5 +5289,185 @@
         false
       ]
     }
+  },
+  {
+    "kind": "modal",
+    "lifecycle": {
+      "opened": {
+        "hidden": true,
+        "bodyOverflow": "hidden",
+        "focus": "name",
+        "content": true
+      },
+      "afterTab": {
+        "id": "name",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "exiting": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "name",
+        "content": true
+      },
+      "closed": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "trigger",
+        "content": false
+      }
+    }
+  },
+  {
+    "kind": "trap",
+    "lifecycle": {
+      "opened": {
+        "hidden": true,
+        "bodyOverflow": "",
+        "focus": "name",
+        "content": true
+      },
+      "afterTab": {
+        "id": "name",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "exiting": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "name",
+        "content": true
+      },
+      "closed": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "trigger",
+        "content": false
+      }
+    }
+  },
+  {
+    "kind": "nonmodal",
+    "lifecycle": {
+      "opened": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "name",
+        "content": true
+      },
+      "afterTab": {
+        "id": "name",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "exiting": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "name",
+        "content": true
+      },
+      "closed": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "trigger",
+        "content": false
+      }
+    }
+  },
+  {
+    "kind": "no-initial",
+    "lifecycle": {
+      "opened": {
+        "hidden": true,
+        "bodyOverflow": "hidden",
+        "focus": "trigger",
+        "content": true
+      },
+      "afterTab": {
+        "id": "imperative-close",
+        "text": "Imperative close",
+        "tag": "BUTTON"
+      },
+      "exiting": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "imperative-close",
+        "content": true
+      },
+      "closed": {
+        "hidden": false,
+        "bodyOverflow": "",
+        "focus": "imperative-close",
+        "content": false
+      }
+    }
+  },
+  {
+    "kind": "trap-no-outside",
+    "moved": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    },
+    "final": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    },
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "imperative-action",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "nonmodal-no-outside",
+    "moved": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    },
+    "final": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    },
+    "state": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "imperative-action",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    }
   }
 ]

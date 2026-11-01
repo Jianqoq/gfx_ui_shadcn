@@ -20,8 +20,8 @@ export function Dialogs({ theme, style }) {
     <h1 style={{ fontSize: 24, lineHeight: "32px", fontWeight: 600, marginBottom: 24 }}>Native component acceptance</h1>
     <div style={{ display: "flex", gap: 12 }}>
       <Button ref={outsideRef} variant="outline" data-testid="outside" onClick={() => setOutside(n => n + 1)}>Outside action</Button>
-      <Dialog open={open} modal={kind === "nonmodal" ? false : kind === "trap" ? "trap-focus" : true}
-        actionsRef={actions} disablePointerDismissal={kind === "no-outside"}
+      <Dialog open={open} modal={kind.startsWith("nonmodal") ? false : kind.startsWith("trap") ? "trap-focus" : true}
+        actionsRef={actions} disablePointerDismissal={kind.endsWith("no-outside")}
         onOpenChange={(next, details) => {
           setEvents(old => [...old, { open: next, reason: details.reason, trigger: details.trigger?.getAttribute("data-testid") ?? null }]);
           if (kind === "veto" && !next) details.cancel();

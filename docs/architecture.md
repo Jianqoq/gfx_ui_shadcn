@@ -438,3 +438,18 @@ The Dialog reference also verifies explicit focus policies: initialFocus=false p
 trigger on open; a target ref chooses the requested initial control. finalFocus=false leaves
 BODY after unmount, while a target ref restores that chosen external control. These are distinct
 from ordinary automatic first-tabbable/trigger restoration and remain required native behavior.
+
+
+Dialog lifecycle acceptance now pauses the real source exit animation. At close-start the popup
+and its focused control remain mounted, while background aria-hidden and document scroll locking
+have already been removed. Return focus runs after unmount. Modal locks scroll; trap-focus hides
+background accessibility but leaves scrolling and pointer policy independent; non-modal does
+neither. Native scope flags must follow those separate lifetimes rather than one visible boolean.
+
+With initialFocus=false, the external trigger remains focused. Tab reaches the following external
+control before entering the portal. Default closing respects that external owner rather than
+stealing focus back to the trigger. A deliberate programmatic external focus is also respected by
+both trap-focus and non-modal roots when pointer/focus-out dismissal is disabled. Native Tab
+containment must therefore be independently configurable from rejection of external focus
+requests. Native Dialog will evaluate default restoration from the actual owner and close reason;
+an explicit final target remains a separate policy.

@@ -94,6 +94,63 @@ export async function captureDialogs(page,artifacts) {
     if(kind === "no-final")assert.equal(final.tag,"BODY");
     evidence.push({kind,initial,final,state:await state(page)});
   }
+  for(const kind of ["modal","trap","nonmodal","no-initial"]){
+    await start("nova","light",kind);await settle(page);
+    const inspect = () => page.evaluate(() => {
+      const outside=document.querySelector('[data-testid="outside"]');
+      let hidden=false;
+      for(let n=outside;n;n=n.parentElement)hidden ||= n.getAttribute("aria-hidden")==="true";
+      return {hidden,bodyOverflow:document.body.style.overflow,
+        focus:document.activeElement?.getAttribute("data-testid"),
+        content:!!document.querySelector('[data-testid="content"]')};
+    });
+    const opened=await inspect();
+    if(kind==="no-initial"){
+      await page.keyboard.press("Tab");await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
+    }
+    const afterTab=await focus(page);
+    // initialFocus=false leaves the opener outside the popup. Sequential traversal can still
+    // reach the next external control before entering the portal; closing must respect it.
+    if(kind==="no-initial")assert.equal(afterTab.id,"imperative-close");
+    // Pause the real source exit animation before it finishes so lifecycle assertions cannot
+    // accidentally inspect an already-unmounted popup.
+    await page.evaluate(()=>{
+      document.addEventListener("animationstart",event=>{
+        if(event.animationName==="exit"&&event.target.getAttribute("data-testid")==="content")
+          event.target.getAnimations().forEach(animation=>animation.pause());
+      },{capture:true});
+    });
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(()=>{
+      const node=document.querySelector('[data-testid="content"]');
+      return node?.getAnimations().some(a=>a.playState==="paused");
+    });
+    const exiting=await inspect();
+    assert.equal(exiting.content,true);
+    assert.equal(exiting.focus,kind==="no-initial"?afterTab.id:"name");
+    assert.equal(exiting.hidden,false);
+    assert.equal(exiting.bodyOverflow,"");
+    assert.equal(opened.bodyOverflow,kind==="modal"||kind==="no-initial"?"hidden":"");
+    await page.getByTestId("content").evaluate(n=>n.getAnimations().forEach(a=>a.finish()));
+    await page.getByTestId("content").waitFor({state:"hidden"});
+    const closed=await inspect();
+    assert.equal(closed.focus,kind==="no-initial"?afterTab.id:"trigger");
+    assert.equal(closed.content,false);
+    assert.equal(opened.hidden,kind!=="nonmodal");
+    evidence.push({kind,lifecycle:{opened,afterTab,exiting,closed}});
+  }
+  for(const kind of ["trap-no-outside","nonmodal-no-outside"]){
+    await start("nova","light",kind);await settle(page);
+    await page.getByTestId("outside").focus();
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
+    const moved=await focus(page);
+    await page.getByTestId("imperative-close").evaluate(n=>n.click());
+    await page.getByTestId("content").waitFor({state:"hidden"});
+    const final=await focus(page);
+    assert.equal(moved.id,"outside");
+    assert.equal(final.id,"outside");
+    evidence.push({kind,moved,final,state:await state(page)});
+  }
   await fs.writeFile(path.join(artifacts,"browser-dialogs.json"),JSON.stringify(evidence,null,2)+"\n");
 }
 if(process.argv[1]===import.meta.filename){
