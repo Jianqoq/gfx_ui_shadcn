@@ -670,3 +670,20 @@ owns the model. The failed-first Content factory regression verifies that the ap
 is released in that case, while a separate prose regression verifies that retained source objects
 cannot keep contexts alive. Retirement publishes the dead state before dropping application
 factories and is idempotent. This is an ownership fix, with no Taffy/layout compensation.
+
+
+### Shared binding cleanup also owns whole-window teardown
+
+`Bindings::attach` now retains an owner cleanup lease, whose Drop calls the same idempotent
+`clear` used by actual node removal. Registering only a callback body leaked application-owned
+binding resources when the whole native context closed while a caller retained the widget/scope.
+The failed-first regression reproduces that exact lifetime; a separate real-node removal control
+already passed and verifies reentrant clearing runs each retirement once. Input event rebinding
+also preserves the owner lease until actual removal or window teardown. The lease fixes the
+shared ownership seam used by native controls, without per-component window-close handlers.
+Reconfiguration still clears the existing batch and may register a new batch for its live owner.
+
+The renderer pin includes native hyperlink role and separate destination metadata. Addresses
+reach automation/AccessKit without overloading a label/value or inventing activation/focus.
+This is a prerequisite for the pending prose link implementation, not evidence that native links
+or the full Accordion recipe have been completed.

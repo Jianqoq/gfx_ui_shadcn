@@ -12,11 +12,19 @@ use std::{
 #[derive(Clone, Default)]
 pub(crate) struct Bindings(Rc<RefCell<Vec<Retire>>>);
 type Retire = Box<dyn FnOnce()>;
+struct OwnerLease(Bindings);
+impl Drop for OwnerLease {
+    fn drop(&mut self) {
+        self.0.clear();
+    }
+}
 impl Bindings {
     pub fn attach(&self, ctx: &mut BuildContext, id: ElementId) -> gfx_ui::errors::Result<()> {
-        let scope = self.clone();
+        // Node removal invokes the callback; whole-context teardown only drops it. Owning
+        // cleanup in the lease covers both paths even when the widget is retained elsewhere.
+        let lease = OwnerLease(self.clone());
         ctx.on_unmount(id, move |_| {
-            scope.clear();
+            drop(lease);
             Ok(())
         })?;
         Ok(())
@@ -79,6 +87,7 @@ impl Bindings {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
     use std::cell::Cell;
     #[test]
     fn a_callback_copied_before_replacement_cannot_publish_from_the_retired_source() {
@@ -137,5 +146,52 @@ mod tests {
         );
         replacement.set(43);
         assert_eq!(output.get(), 43);
+    }
+
+    #[test]
+    fn native_node_removal_cleans_once_and_supports_reentrant_retirement() {
+        with_build_context(|ctx| {
+            let mut owner = Rect::build(ctx).unwrap();
+            let scope = Bindings::default();
+            scope.attach(ctx, owner.id()).unwrap();
+            let count = Rc::new(Cell::new(0));
+            let calls = count.clone();
+            let reentrant = scope.clone();
+            scope.on_retire(move || {
+                reentrant.clear();
+                calls.set(calls.get() + 1);
+            });
+            owner.drop_events(ctx).unwrap();
+            assert_eq!(
+                count.get(),
+                0,
+                "input rebinding must preserve the owner cleanup lease"
+            );
+            ctx.remove(owner.id()).unwrap();
+            assert_eq!(count.get(), 1);
+            scope.clear();
+            assert_eq!(count.get(), 1);
+        });
+    }
+
+    #[test]
+    fn retained_binding_scopes_retire_when_the_native_window_context_closes() {
+        let retained = Rc::new(RefCell::new(None));
+        let output = retained.clone();
+        let released = Rc::new(Cell::new(false));
+        let flag = released.clone();
+        with_build_context(|ctx| {
+            let owner = Rect::build(ctx).unwrap();
+            let scope = Bindings::default();
+            scope.attach(ctx, owner.id()).unwrap();
+            scope.on_retire(move || flag.set(true));
+            *output.borrow_mut() = Some(scope);
+        });
+        assert!(
+            released.get(),
+            "retained bindings kept application resources after the native context closed"
+        );
+        retained.borrow().as_ref().unwrap().clear();
+        assert!(released.get());
     }
 }
