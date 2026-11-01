@@ -606,3 +606,35 @@ idempotence, explicit/suppressed final focus, reopening, parent-first removal an
 automatic entry dispatch. The native parts window also exercises the public prepare/event bridge,
 checking released background semantics with retained popup/input identity and committed focus.
 Root factory, controlled transactions and automatic enter/exit are still pending native work.
+
+
+## Native Dialog Root checkpoint
+
+This checkpoint supersedes the earlier pending-Root notes above. All ten named parts now have
+real native code, including a typed body factory, managed/controlled proposal transactions,
+weak scoped contexts, native Trigger/Close adapters, title/description associations, one source
+100ms ease timeline, actual exit teardown and completion callbacks. Static form composition puts
+the real first input in the tree before automatic entry; no test-only focus request is installed.
+
+The eight Root windows exercise first input focus, full Tab wrapping, nested closing/restoration,
+actual content retirement, edited uncontrolled values resetting on reopening, changed input ID,
+and ordered open/close completion. All 72 matching boxes differ by at most 0.01855469 logical px.
+A separate held-exit window and official browser case verify a final-focus resolver runs only at
+manual unmount, once, with no premature close completion. The programmatic native action uses the
+normal scoped command route, matching the reference's direct actionsRef invocation.
+
+Additional failed-first regressions prevent old trigger payload reuse and focus-resolver borrow
+panics. Five headless Root tests cover safe-phase factory eligibility, rollback/allocation ownership,
+retired/cross-window contexts and retained identity during chrome changes. These are separate from
+native focus/paint proof. Full default/render/empty/inheritance, non-modal focus-out/scroll-lock,
+mode/focus/outside/controlled window matrices, pre-Root detached handles, haspopup/controls semantics,
+touch and broad raster fidelity remain required work. Dialog stays in_progress.
+
+![Native Root Dialog](screenshots/native-dialogs-nova-light.png)
+
+![Native Root narrow dark Dialog](screenshots/native-dialogs-vega-dark-narrow.png)
+
+The Root checkpoint passes all 165 release tests, formatting and strict all-targets Clippy. All
+eight native style/mode/width cases also verify physical backdrop dismissal. Reconfiguring an open
+Dialog no longer repeats the initial-focus resolver: the resolved entry policy is reused until
+a real new entry. The failed-first lifecycle regression prevents this callback replay.

@@ -151,6 +151,17 @@ export async function captureDialogs(page,artifacts) {
     assert.equal(final.id,"outside");
     evidence.push({kind,moved,final,state:await state(page)});
   }
+  await start("nova", "light", "held"); await settle(page);
+  await page.keyboard.press("Escape"); await settle(page);
+  const held = { state: await state(page), focus: await focus(page), mounted: await page.getByTestId("content").count() };
+  await page.getByTestId("imperative-close").evaluate(n => n.click());
+  await page.getByTestId("content").waitFor({state:"hidden"});
+  const unmounted = { state: await state(page), focus: await focus(page) };
+  assert.equal(held.mounted, 1); assert.equal(held.focus.id, "name");
+  assert.equal(held.state.focusCalls, 0); assert.deepEqual(held.state.complete, [true]);
+  assert.equal(unmounted.state.focusCalls, 1); assert.deepEqual(unmounted.state.complete, [true, false]);
+  assert.equal(unmounted.focus.id, "trigger");
+  evidence.push({ kind: "held", held, unmounted });
   // Keep the inner popup mounted in its real exit animation while testing ownership handoff.
   await start(); await settle(page);
   await page.getByTestId("nested-trigger").click(); await settle(page);

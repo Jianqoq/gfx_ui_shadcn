@@ -18,3 +18,8 @@ copy is reference material, not a native implementation. See [parity](docs/parit
 gfx_ui is pinned to a Git commit, so no sibling checkout is required. Enable the platform backend (`--features dx12` on Windows,
 `--features metal` on macOS). Release tests are required. Run `python tools/audit.py` to inspect
 the upstream inventory; `--complete` additionally enforces the full-port completion gate.
+
+
+The current [Dialog checkpoint](docs/dialog.md) includes real native Root/Trigger/Close factories
+and teardown; examples/dialogs.rs runs the actual interaction acceptance. Remaining component and
+parity gates are tracked explicitly, and the library is not yet a complete App replacement.

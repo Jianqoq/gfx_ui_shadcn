@@ -9,6 +9,7 @@ export function Dialogs({ theme, style }) {
   const kind = params.get("kind") || "modal";
   const [open, setOpen] = React.useState(false), [nested, setNested] = React.useState(false);
   const [outside, setOutside] = React.useState(0);
+  const [focusCalls, setFocusCalls] = React.useState(0);
   const [events, setEvents] = React.useState<any[]>([]), [complete, setComplete] = React.useState<boolean[]>([]);
   const actions = React.useRef(null), outsideRef = React.useRef(null), saveRef = React.useRef(null);
   React.useLayoutEffect(() => {
@@ -24,6 +25,7 @@ export function Dialogs({ theme, style }) {
         actionsRef={actions} disablePointerDismissal={kind.endsWith("no-outside")}
         onOpenChange={(next, details) => {
           setEvents(old => [...old, { open: next, reason: details.reason, trigger: details.trigger?.getAttribute("data-testid") ?? null }]);
+          if (kind === "held" && !next) details.preventUnmountOnClose();
           if (kind === "veto" && !next) details.cancel();
           else if (kind === "controlled") {}
           else if (kind === "reentrant") setOpen(false);
@@ -32,7 +34,7 @@ export function Dialogs({ theme, style }) {
         <DialogTrigger data-testid="trigger" render={<Button variant="outline" />}>Edit profile</DialogTrigger>
         <DialogContent data-testid="content" showCloseButton={kind !== "no-close"}
           initialFocus={kind === "no-initial" ? false : kind === "initial-target" ? saveRef : undefined}
-          finalFocus={kind === "no-final" ? false : kind === "final-target" ? outsideRef : undefined}>
+          finalFocus={kind === "no-final" ? false : kind === "final-target" ? outsideRef : kind === "held" ? () => { setFocusCalls(n => n + 1); return true; } : undefined}>
           <DialogHeader data-testid="header"><DialogTitle data-testid="title">Edit profile</DialogTitle>
             <DialogDescription data-testid="description">Make changes to your profile. Save when you are finished.</DialogDescription></DialogHeader>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -50,7 +52,7 @@ export function Dialogs({ theme, style }) {
             <Button ref={saveRef} data-testid="save">Save changes</Button>
           </DialogFooter>
         </DialogContent>
-        <button data-testid="imperative-close" onClick={() => actions.current?.close()}>Imperative close</button>
+        <button data-testid="imperative-close" onClick={() => kind === "held" ? actions.current?.unmount() : actions.current?.close()}>Imperative close</button>
       </Dialog>
     </div>
     <div style={{ marginTop: 24, width: 760, height: 240, padding: 24, background: "var(--muted)",
@@ -58,6 +60,6 @@ export function Dialogs({ theme, style }) {
       Background text and structure remain visible behind the modal overlay.<br />
       Dialogs must isolate focus and pointer input without reparenting their native owners.
     </div>
-    <output hidden data-testid="state">{JSON.stringify({ open, nested, outside, events, complete })}</output>
+    <output hidden data-testid="state">{JSON.stringify({ open, nested, outside, events, complete, focusCalls })}</output>
   </main>;
 }

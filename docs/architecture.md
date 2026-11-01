@@ -417,7 +417,7 @@ ToggleGroup retirement also releases event captures and its retained shared stat
 object alive after unmount must not keep callbacks/resources owned by that removed UI alive. The
 failed-first lifecycle regression checks that ownership boundary independently of renderer removal.
 
-### Dialog source contract (Root lifecycle pending)
+### Dialog source contract and native lifetime
 
 The complete official browser scene proves that default closing unmounts popup content after exit;
 reopening resets an uncontrolled Input to its default. Native content therefore needs a scoped
@@ -475,8 +475,8 @@ Changing visibility in after_prepare was too late for that layout snapshot and l
 failed-first tests now cover initial empty, committed insertion and clear in the same layout pass.
 Only the >=640px row gets justify-end; a reversed narrow column uses normal justification.
 
-Root, Trigger, Close, transaction/dismissal wiring, focus/lifetime policies and automatic enter/exit
-are still pending. The visual fixture explicitly requests focus; it does not claim Root behavior.
+This visual-parts checkpoint preceded the Root implementation below. The visual-only fixture
+still explicitly requests focus; its scope acceptance is separate from automatic Root behavior.
 
 
 The source reference now pauses the real nested exit animation: a second Escape closes the parent
@@ -490,3 +490,36 @@ Escape. It checks actual native focus, the reappearing background semantics and 
 input identity in all eight visual cases. This is explicit scope acceptance, not a substitute for
 Root-controlled animation/factory unmount. Automatic entry work is tied to its scope, so a rapid
 close cannot dispatch an old entry after suspension; later explicit user focus requests survive.
+
+
+### Native Dialog Root and static form factories
+
+Root owns one real zero-footprint DynSlot and one reusable timeline. A typed complete native body
+is built before its Mounted entry hook, so first-tabbable focus does not depend on a delayed dynamic
+child pass. Header/Content accept static bodies; Footer distinguishes static authored rows from
+its optional committed dynamic projection. Existing parts keep their dynamic-host defaults.
+
+The mount factory is a session initializer. A logical close actually tears down its body; externally
+owned values remain external. Reconfiguration keeps a currently mounted body/IDs, updates shared
+skin sources, and replaces the factory for the next mount. Context is weak, alive-checked and
+window-scoped. Trigger leases retire individually; callback/observer resources retire with Root.
+Open transactions clone callback ownership before delivery, track explicit state publications,
+and batch accepted updates. A trigger with no payload clears prior trigger data rather than
+interpreting absence as a request to reuse stale data; a failed-first regression proves the fix.
+
+One 100ms ease track drives paint opacity/scale. An exit releases boundaries before animation ends;
+real removal ends editor ownership and resolves final focus. A source-backed held-exit regression
+found final resolvers running at exit-start. They now run only during actual popup cleanup, retain
+the current owner until then, and complete once. Focus resolver configuration is cloned before
+calling user code: a failed-first reentrant replacement test exposed a live RefCell borrow and now
+covers both initial and final callbacks. These are ownership/lifetime fixes, not extra frame delays.
+
+Five headless Root tests cover fresh identities, pre-commit closing, failed-candidate rollback,
+retirement, cross-window rejection, static associations and live close visibility without remount.
+The real window separately covers native Mounted/focus/keyboard/animation/teardown, including the
+absence of an editor caret after close. Full mode/scroll/focus-out/detached-handle/render/accessibility
+parity remains open as documented in dialog.md; no verification status is promoted.
+
+Dialog scope reconfiguration reuses the current entry policy. Initial focus resolvers run only on
+logical entry, including reopening during exit. Previously a generation/mode update reran user
+code despite no new entry; lifecycle regression coverage verifies the root-cause correction.

@@ -23,6 +23,7 @@ const CLOSE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 2
 #[derive(Clone, Copy)]
 pub struct DialogContentProps<'a> {
     pub show_close_button: bool,
+    pub show_close_button_source: Option<&'a StateCell<bool>>,
     pub labelled_by: Option<ElementId>,
     pub described_by: Option<ElementId>,
     /// Optional externally owned transition progress. New Root instances supply their timeline.
@@ -34,6 +35,7 @@ impl Default for DialogContentProps<'_> {
     fn default() -> Self {
         Self {
             show_close_button: true,
+            show_close_button_source: None,
             labelled_by: None,
             described_by: None,
             progress: None,
@@ -44,7 +46,7 @@ impl Default for DialogContentProps<'_> {
 
 #[doc(hidden)]
 #[component(hierarchy:root {overlay popup {body close}})]
-pub struct DialogSurface {
+pub struct DialogSurface<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: Rect,
     #[child]
@@ -54,21 +56,21 @@ pub struct DialogSurface {
     #[opacity]
     pub popup: Rect,
     #[child]
-    pub body: DynChildren,
+    pub body: W,
     #[child]
     pub close: Button,
 }
 
 #[component(hierarchy:root,initialize:initialize)]
-pub struct DialogContent {
+pub struct DialogContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
-    pub root: DialogPortal<DialogSurface>,
+    pub root: DialogPortal<DialogSurface<W>>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(StateCell::new((0.0,0.0)))]
     popup_size: StateCell<(f32, f32)>,
 }
-impl DialogContent {
+impl<W: Widget + StyleExt + 'static> DialogContent<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         let measured = self.popup_size.clone();
@@ -81,9 +83,6 @@ impl DialogContent {
     }
     pub fn popup_id(&self) -> ElementId {
         self.root.content.popup.id()
-    }
-    pub fn body(&self) -> gfx_ui::elements::DynChildrenHandle {
-        self.root.content.body.handle()
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -123,10 +122,12 @@ impl DialogContent {
             },
             close,
         )?;
-        surface
-            .close
-            .visible(props.show_close_button)
-            .position(absolute());
+        if let Some(visible) = props.show_close_button_source {
+            surface.close.visible(visible);
+        } else {
+            surface.close.visible(props.show_close_button);
+        }
+        surface.close.position(absolute());
         let style = theme.style.clone();
         let offset = self.bindings.cell([style.dependency()], move || {
             LengthPercentageAuto::length(if style.get_val() == Style::Nova {
@@ -222,5 +223,11 @@ impl DialogContent {
             },
         ));
         Ok(())
+    }
+}
+
+impl DialogContent<DynChildren> {
+    pub fn body(&self) -> gfx_ui::elements::DynChildrenHandle {
+        self.root.content.body.handle()
     }
 }

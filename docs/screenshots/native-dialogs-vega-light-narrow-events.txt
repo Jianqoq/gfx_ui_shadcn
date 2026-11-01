@@ -1,0 +1,1 @@
+open:trigger-press;complete:true;close:escape-key;complete:false;open:trigger-press;complete:true;close:close-press;complete:false;open:trigger-press;complete:true;close:escape-key;complete:false;open:trigger-press;complete:true;close:outside-press;complete:false;

@@ -1,35 +1,77 @@
 # Dialog
 
-Seven native visual exports are available from `gfx_ui_shadcn::dialog`: `DialogContent`,
-`DialogPortal`, `DialogOverlay`, `DialogHeader`, `DialogFooter`, `DialogTitle`, and
-`DialogDescription`. The public `Dialog`, `DialogTrigger`, and `DialogClose` parts and their
-Root lifecycle are not implemented yet. This is not a complete usable modal controller.
+All ten named parts now have native implementations: Dialog, DialogTrigger, DialogClose,
+DialogContent, DialogPortal, DialogOverlay, DialogHeader, DialogFooter, DialogTitle and
+DialogDescription. Dialog remains **in_progress**, with the remaining parity cases below.
+The implementation uses renderer primitives directly and has no browser/React runtime.
 
-`DialogContent::configure` accepts theme, optional close-button visibility, label/description IDs,
-and optional external viewport/progress cells. Progress affects paint opacity and centered scale,
-not layout. `body()` returns a native dynamic child host. Portal keeps normal ownership while
-painting and hit-testing in window coordinates. Explicit sources release old observers when
-replaced. Footer likewise accepts a logical viewport override and optional generated Close button.
-Callbacks currently belong to the caller; the visual parts do not dismiss themselves.
+## Native composition
 
-`examples/dialog_parts.rs` is a real window fixture that fixes content open, with a title,
-description, editable input and action footer. Its explicit focus request is fixture setup, not
-an implemented Root contract. Run with `SHADCN_CAPTURE=1`, optional `SHADCN_STYLE=vega`,
-`SHADCN_MODE=dark`, and `SHADCN_NARROW=1` to verify the eight reference cases. Its finite focus
-transition is settled before capture; the intentionally infinite caret animation prevents a global
-idle wait. Browser/native evidence lives in `docs/screenshots`; run
-`node reference/compare-dialogs.mjs` to check all corresponding positions and dimensions.
+Dialog is a zero-footprint native dynamic-slot owner. `context()` returns a weak, window-scoped
+association usable by triggers elsewhere in that window. Cross-window binding is rejected.
+`configure::<Body, _>` accepts theme, DialogState, DialogProps, DialogEvents and a typed body
+factory. Every logical mount constructs a fresh DialogContent<Body>; callers retain explicitly
+application-owned data in their own state. The factory configures a complete native form before
+initial focus runs. Hover, focus, animation and chrome changes do not call that factory again.
+Reconfiguration replaces the factory for the next mount and preserves the existing body/IDs.
+Theme proxies and generated-close visibility remain live for the mounted content.
 
-Required remaining behavior includes controlled/managed open state, cancelable and reentrant
-transactions, native trigger/close composition, nested scopes, mode-specific background isolation,
-initial/final focus policies, factory mounting/unmounting, source enter/exit timing, outside/Escape
-and imperative actions, and completion callbacks. These remain in scope before Dialog is verified.
+DialogContent, DialogHeader and DialogFooter accept typed static bodies as well as their default
+dynamic hosts. Static Footer rows implement the DialogFooterBody marker; dynamic hosts supply
+committed child order so an empty internal group never reserves an extra flex gap. A body can
+use context.theme(), context.state() and configure_in on Title/Description for native associations.
+The default Content has a dynamic `body()` handle; typed bodies remain ordinary native fields.
 
+`DialogTrigger<Button>` and `DialogClose<Button>` are the native equivalent of rendering a
+shadcn Button. Their adapter reuses one root, merges a cancelable activation boundary, and keeps
+pointer/keyboard/accessibility activation together. The default render is DialogButton, a native
+unstyled button. Custom native views may implement DialogAction. Trigger payload and expanded
+state are associated with the actual active trigger; replacing/removing a registration retires
+only that registration. `close_events()` connects an optional generated Footer close action.
 
-The same native fixture explicitly exercises the SDK exit boundary after its screenshot: Escape
-sets an owner state, prepare releases the scope, background semantics become available, and the
-original input remains focused with the same ID while the popup stays mounted. This validates the
-published BuildContext/EventCtx bridge. It intentionally does not claim the missing Root's 100ms
-animation, completion callback or factory teardown. The official paused nested-exit case records
-that the parent already owns Escape during a child's exit; focus returns only after final removal.
-The pinned enter/exit timing function is `ease`, not the shared control transition curve.
+## State and lifetime
+
+DialogState::new sets managed initial open state. DialogState::controlled shares an application
+open source; proposals notify without taking ownership. Open proposals preserve veto, errors,
+retirement, same-value explicit publications, round trips and reentrant changes. Opening/closing
+reasons are typed. Explicit payload publication from open_with_payload precedes its proposal,
+matching the source handle contract. Context commands fail after the owning Root retires.
+
+One retained native timeline uses the pinned 100ms CSS `ease` curve. Opacity and centered scale
+change paint only. Closing releases focus/isolation boundaries at exit-start, keeps the current
+content/focus through exit, then removes the actual subtree. The focused editor's caret animation
+retires with that subtree; it is not retained in an invisible form cache. Reopening creates a new
+uncontrolled input with its default value. Initial/final focus accept automatic, preserve/none,
+explicit target and resolver policies. Resolver callbacks run without a live configuration borrow.
+Initial resolvers run on logical entry and their resolved policy is retained for live scope-option
+updates, so replacing events/chrome never repeats application callbacks. Final resolvers run at
+actual popup unmount, not at exit-start.
+
+prevent_unmount_on_close holds the completed exit for an externally owned closing animation;
+context.unmount later removes it and emits close completion. The official held-exit reference
+proves final-focus resolution is still zero before unmount and runs exactly once afterward.
+Failed body construction rolls back native layout/metadata and exposes a failed state; closing
+clears that state. A close accepted before a queued mount cannot present or initialize stale data.
+
+## Verification and remaining parity
+
+`examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
+light/dark, wide/narrow cases exercise first-tabbable entry without a fixture focus override,
+Tab wrapping, nested Escape and trigger restoration, input editing, actual unmount, fresh input
+identity/defaults, physical backdrop dismissal and ordered completion callbacks. `SHADCN_DIALOG_KIND=held` separately verifies
+manual unmount and final-focus timing through a real scoped command, without sending a pointer
+through the retained scrim. Global idle is awaited only after real closing, when no caret remains.
+
+Run with SHADCN_CAPTURE=1 and optional SHADCN_STYLE=vega, SHADCN_MODE=dark,
+SHADCN_NARROW=1. The visual-only `examples/dialog_parts.rs` remains independent evidence for
+standalone parts. Saved evidence lives in docs/screenshots. Run
+`node reference/compare-dialogs.mjs docs/screenshots native-dialogs` for the Root window and
+`node reference/compare-dialogs.mjs` for standalone parts. Both compare 72 official boxes across
+eight captures, within 0.02 logical pixels; this does not prove identical font antialiasing.
+
+Remaining work includes full non-modal focus-out dismissal and scroll-lock parity, broader native
+controlled/veto/mode/focus-target/outside/rapid-reopen acceptance, detached pre-Root handle lifetime,
+complete nativeButton/render/empty-content and inherited rich-content behavior, dialog-specific
+haspopup/controls accessibility relationships, touch interaction policy and broader raster review.
+All remain within the original full-registry objective; the current scenes do not mark Dialog
+or the full port verified.

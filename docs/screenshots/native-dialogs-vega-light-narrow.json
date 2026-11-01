@@ -1,0 +1,74 @@
+[
+  {
+    "heading_level": null,
+    "height": 334.0,
+    "id": "content",
+    "width": 448.0,
+    "x": 16.0,
+    "y": 193.0
+  },
+  {
+    "heading_level": null,
+    "height": 42.0,
+    "id": "header",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 217.0
+  },
+  {
+    "heading_level": 2,
+    "height": 14.0,
+    "id": "title",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 217.0
+  },
+  {
+    "heading_level": null,
+    "height": 20.0,
+    "id": "description",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 239.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "name",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 315.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "nested-trigger",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 363.0
+  },
+  {
+    "heading_level": null,
+    "height": 80.0,
+    "id": "footer",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 423.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "cancel",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 467.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "save",
+    "width": 400.0,
+    "x": 40.0,
+    "y": 423.0
+  }
+]

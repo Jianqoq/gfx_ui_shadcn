@@ -124,7 +124,7 @@ fn content_uses_the_window_breakpoint_and_keeps_default_close_and_stable_layout_
         let theme = Theme::default();
         let viewport = gfx_ui_shadcn::gfx_ui::var::StateCell::new((960.0, 720.0));
         let progress = gfx_ui_shadcn::gfx_ui::var::StateCell::new(1.0);
-        let mut content = DialogContent::build(ctx).unwrap();
+        let mut content: Box<DialogContent> = DialogContent::build(ctx).unwrap();
         content
             .configure(
                 ctx,
@@ -179,7 +179,7 @@ fn replacing_a_content_viewport_retires_the_previous_source_and_removes_default_
         let theme = Theme::default();
         let first = gfx_ui_shadcn::gfx_ui::var::StateCell::new((480.0, 720.0));
         let second = gfx_ui_shadcn::gfx_ui::var::StateCell::new((960.0, 720.0));
-        let mut content = DialogContent::build(ctx).unwrap();
+        let mut content: Box<DialogContent> = DialogContent::build(ctx).unwrap();
         for source in [&first, &second] {
             content
                 .configure(
@@ -220,7 +220,7 @@ fn custom_radius_uses_the_pinned_globals_multiplier_for_popup_and_nova_footer() 
     use gfx_ui_shadcn::gfx_ui::devtools::DevtoolsStyleProperty as Property;
     with_build_context(|ctx| {
         let theme = Theme::default();
-        let mut content = DialogContent::build(ctx).unwrap();
+        let mut content: Box<DialogContent> = DialogContent::build(ctx).unwrap();
         content
             .configure(
                 ctx,
@@ -229,7 +229,7 @@ fn custom_radius_uses_the_pinned_globals_multiplier_for_popup_and_nova_footer() 
                 ButtonEvents::default(),
             )
             .unwrap();
-        let mut footer = DialogFooter::build(ctx).unwrap();
+        let mut footer: Box<DialogFooter> = DialogFooter::build(ctx).unwrap();
         footer
             .configure(
                 ctx,

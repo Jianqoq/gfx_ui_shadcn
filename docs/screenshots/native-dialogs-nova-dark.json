@@ -1,0 +1,74 @@
+[
+  {
+    "heading_level": null,
+    "height": 285.0,
+    "id": "content",
+    "width": 384.0,
+    "x": 288.0,
+    "y": 217.5
+  },
+  {
+    "heading_level": null,
+    "height": 64.0,
+    "id": "header",
+    "width": 352.0,
+    "x": 304.0,
+    "y": 233.5
+  },
+  {
+    "heading_level": 2,
+    "height": 16.0,
+    "id": "title",
+    "width": 352.0,
+    "x": 304.0,
+    "y": 233.5
+  },
+  {
+    "heading_level": null,
+    "height": 40.0,
+    "id": "description",
+    "width": 352.0,
+    "x": 304.0,
+    "y": 257.5
+  },
+  {
+    "heading_level": null,
+    "height": 32.0,
+    "id": "name",
+    "width": 352.0,
+    "x": 304.0,
+    "y": 345.5
+  },
+  {
+    "heading_level": null,
+    "height": 32.0,
+    "id": "nested-trigger",
+    "width": 352.0,
+    "x": 304.0,
+    "y": 389.5
+  },
+  {
+    "heading_level": null,
+    "height": 65.0,
+    "id": "footer",
+    "width": 384.0,
+    "x": 288.0,
+    "y": 437.5
+  },
+  {
+    "heading_level": null,
+    "height": 32.0,
+    "id": "cancel",
+    "width": 68.470703125,
+    "x": 463.7060546875,
+    "y": 454.5
+  },
+  {
+    "heading_level": null,
+    "height": 32.0,
+    "id": "save",
+    "width": 115.8232421875,
+    "x": 540.1767578125,
+    "y": 454.5
+  }
+]

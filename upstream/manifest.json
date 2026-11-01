@@ -480,7 +480,12 @@
       ],
       "native_module": "src/dialog.rs",
       "semantic_tests": [
-        "tests/dialog_parts.rs"
+        "tests/dialog_parts.rs",
+        "tests/dialog_root.rs",
+        "src/dialog/state.rs",
+        "src/dialog/model.rs",
+        "examples/dialogs.rs",
+        "src/dialog/lifecycle.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",
@@ -490,7 +495,15 @@
         "docs/screenshots/native-dialog-parts-vega-dark-narrow.png",
         "docs/screenshots/native-dialog-parts-vega-dark.png",
         "docs/screenshots/native-dialog-parts-vega-light-narrow.png",
-        "docs/screenshots/native-dialog-parts-vega-light.png"
+        "docs/screenshots/native-dialog-parts-vega-light.png",
+        "docs/screenshots/native-dialogs-nova-dark-narrow.png",
+        "docs/screenshots/native-dialogs-nova-dark.png",
+        "docs/screenshots/native-dialogs-nova-light-narrow.png",
+        "docs/screenshots/native-dialogs-nova-light.png",
+        "docs/screenshots/native-dialogs-vega-dark-narrow.png",
+        "docs/screenshots/native-dialogs-vega-dark.png",
+        "docs/screenshots/native-dialogs-vega-light-narrow.png",
+        "docs/screenshots/native-dialogs-vega-light.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

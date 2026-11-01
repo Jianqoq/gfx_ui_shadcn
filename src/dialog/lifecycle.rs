@@ -1,0 +1,369 @@
+//! One native timeline and one real dynamic slot per Root; exit never leaves a hidden form cache.
+use super::{DialogChangeReason, DialogContext, model::Model};
+use gfx_ui::{
+    animation::{PropertyAnimationTrigger, VisualTransition, easing::ease, property::Keyframe},
+    build::BuildContext,
+    elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
+    ids::ElementId,
+    interaction::component_event::ActivationSource,
+};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    time::Duration,
+};
+
+pub(super) type Factory<P> =
+    Rc<dyn Fn(&DynSlotHandle, DialogContext<P>, u64) -> anyhow::Result<DynMutationTicket>>;
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum DialogStatus {
+    #[default]
+    Closed,
+    Mounting,
+    Entering,
+    Open,
+    Exiting,
+    Held,
+    Removing,
+    Failed,
+}
+pub(super) struct Lifecycle {
+    pub phase: Cell<DialogStatus>,
+    pub slot: RefCell<Option<DynSlotHandle>>,
+    pub popup: Cell<Option<ElementId>>,
+    pub scope_pending: Cell<bool>,
+    pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
+    pub serial: Cell<u64>,
+    pub progress: gfx_ui::var::StateCell<f32>,
+    pub show_close: gfx_ui::var::StateCell<bool>,
+    pub present: gfx_ui::var::StateCell<bool>,
+    pub animation: RefCell<Option<PropertyAnimationTrigger>>,
+    animation_serial: Cell<u64>,
+    animation_done: Cell<Option<u64>>,
+    completion: Cell<Option<bool>>,
+    pub keep_mounted: Rc<Cell<bool>>,
+    pub manual_unmount: Cell<bool>,
+    opened: Cell<bool>,
+    pub reason: Cell<DialogChangeReason>,
+    pub source: Cell<Option<ActivationSource>>,
+    scope_mode: Cell<super::DialogModal>,
+    scope_generation: Cell<u64>,
+}
+impl Default for Lifecycle {
+    fn default() -> Self {
+        Self {
+            phase: Cell::new(DialogStatus::Closed),
+            slot: RefCell::default(),
+            popup: Cell::new(None),
+            scope_pending: Cell::new(false),
+            initial_focus: Cell::new(
+                gfx_ui::scene::focus_scope::FocusScopeInitialFocus::FirstTabbable,
+            ),
+            serial: Cell::new(0),
+            progress: gfx_ui::var::StateCell::new(0.0),
+            show_close: gfx_ui::var::StateCell::new(true),
+            present: gfx_ui::var::StateCell::new(false),
+            animation: RefCell::default(),
+            animation_serial: Cell::new(0),
+            animation_done: Cell::new(None),
+            completion: Cell::new(None),
+            keep_mounted: Rc::new(Cell::new(false)),
+            manual_unmount: Cell::new(false),
+            opened: Cell::new(false),
+            reason: Cell::new(DialogChangeReason::None),
+            source: Cell::new(None),
+            scope_mode: Cell::new(super::DialogModal::Modal),
+            scope_generation: Cell::new(0),
+        }
+    }
+}
+impl<P: Clone + 'static> DialogContext<P> {
+    pub fn status(&self) -> DialogStatus {
+        self.model()
+            .map_or(DialogStatus::Closed, |m| m.0.lifecycle.phase.get())
+    }
+}
+impl<P: Clone + 'static> Model<P> {
+    pub fn init_timeline(&self, ctx: &mut BuildContext, owner: ElementId) {
+        let weak = self.context();
+        let done = self.context();
+        let (id, trigger) = ctx
+            .animation_manager
+            .builder(owner, Duration::from_millis(100))
+            .property(
+                [
+                    Keyframe {
+                        time: 0.0,
+                        value: 0.0.into(),
+                    },
+                    Keyframe {
+                        time: 1.0,
+                        value: 1.0.into(),
+                    },
+                ],
+                move |value| {
+                    if let Ok(m) = weak.model() {
+                        m.0.lifecycle.progress.set_if_changed(value);
+                    }
+                },
+            )
+            .on_complete(move || {
+                if let Ok(m) = done.model() {
+                    m.0.lifecycle
+                        .animation_done
+                        .set(Some(m.0.lifecycle.animation_serial.get()));
+                    m.invalidate();
+                }
+            })
+            .build_with_trigger();
+        ctx.animation_manager.pause_animation(id);
+        self.0.lifecycle.animation.replace(Some(trigger));
+    }
+    fn transition(&self, open: bool) {
+        let l = &self.0.lifecycle;
+        l.animation_serial
+            .set(l.animation_serial.get().wrapping_add(1));
+        l.animation_done.set(None);
+        l.phase.set(if open {
+            DialogStatus::Entering
+        } else {
+            DialogStatus::Exiting
+        });
+        let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
+        l.progress.set(from);
+        if self.0.theme.motion.get_val() == VisualTransition::Instant {
+            if let Some(track) = l.animation.borrow().as_ref() {
+                track.cancel();
+            }
+            l.progress.set(to);
+            l.animation_done.set(Some(l.animation_serial.get()));
+        } else if let Some(track) = l.animation.borrow().as_ref() {
+            track.animate(
+                ease,
+                Duration::from_millis(100),
+                Duration::ZERO,
+                [
+                    Keyframe {
+                        time: 0.0,
+                        value: from.into(),
+                    },
+                    Keyframe {
+                        time: 1.0,
+                        value: to.into(),
+                    },
+                ],
+            );
+        }
+        self.invalidate();
+    }
+    pub fn mounted<E>(&self, serial: u64, e: &mut gfx_ui::scene::event_ctx::EventCtx<E>) {
+        let l = &self.0.lifecycle;
+        if !self.0.alive.get()
+            || l.serial.get() != serial
+            || !self.state().open.get_val()
+            || l.phase.get() != DialogStatus::Mounting
+        {
+            return;
+        }
+        if let Some(popup) = l.popup.get() {
+            if !e.activate_focus_scope_with_options(
+                popup,
+                self.entry_scope_options(popup, e.focused_element()),
+            ) {
+                return;
+            }
+            l.scope_pending.set(true);
+            l.scope_mode.set(self.state().modal.get_val());
+            l.scope_generation.set(self.0.generation.get());
+            l.opened.set(true);
+            self.transition(true);
+        }
+    }
+    pub fn removed(&self, serial: u64) {
+        let l = &self.0.lifecycle;
+        if !self.0.alive.get() || l.serial.get() != serial {
+            return;
+        }
+        l.popup.set(None);
+        self.0.popup_semantics.borrow_mut().take();
+        l.phase.set(DialogStatus::Closed);
+        l.animation_done.set(None);
+        if l.opened.replace(false) {
+            l.completion.set(Some(false));
+        }
+        self.invalidate();
+    }
+    fn remove(&self) -> anyhow::Result<()> {
+        let l = &self.0.lifecycle;
+        if matches!(l.phase.get(), DialogStatus::Closed | DialogStatus::Removing) {
+            return Ok(());
+        }
+        let slot = l
+            .slot
+            .borrow()
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("Dialog is not mounted"))?;
+        let ticket = slot.clear()?;
+        l.phase.set(DialogStatus::Removing);
+        let serial = l.serial.get();
+        let weak = self.context();
+        ticket.on_complete(move |outcome| {
+            if let Ok(m) = weak.model()
+                && m.0.lifecycle.serial.get() == serial
+            {
+                if matches!(outcome, DynMutationOutcome::Rejected { .. }) {
+                    m.0.lifecycle.phase.set(DialogStatus::Failed);
+                }
+                m.invalidate();
+            }
+        });
+        Ok(())
+    }
+    pub fn force_unmount(&self) -> anyhow::Result<()> {
+        self.0
+            .lifecycle
+            .manual_unmount
+            .set(self.state().open.get_val());
+        if let Some(track) = self.0.lifecycle.animation.borrow().as_ref() {
+            track.cancel();
+        }
+        self.remove()
+    }
+    pub fn prepare(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if !self.0.alive.get() {
+            return Ok(());
+        }
+        let l = &self.0.lifecycle;
+        let state = self.state();
+        let open = state.open.get_val();
+        if !open {
+            l.manual_unmount.set(false);
+        }
+        match l.phase.get() {
+            DialogStatus::Closed if open && !l.manual_unmount.get() => {
+                let factory = self
+                    .0
+                    .factory
+                    .borrow()
+                    .clone()
+                    .ok_or_else(|| anyhow::anyhow!("Dialog requires a content factory"))?;
+                let slot = l
+                    .slot
+                    .borrow()
+                    .clone()
+                    .ok_or_else(|| anyhow::anyhow!("Dialog owner has not mounted"))?;
+                let serial = l.serial.get().wrapping_add(1);
+                l.serial.set(serial);
+                l.present.set(true);
+                l.phase.set(DialogStatus::Mounting);
+                l.opened.set(false);
+                let weak = self.context();
+                factory(&slot, weak.clone(), serial)?.on_complete(move |outcome| {
+                    if let Ok(m) = weak.model()
+                        && m.0.lifecycle.serial.get() == serial
+                    {
+                        if matches!(outcome, DynMutationOutcome::Rejected { .. }) {
+                            m.0.lifecycle.phase.set(DialogStatus::Failed);
+                        }
+                        m.invalidate();
+                    }
+                });
+            }
+            DialogStatus::Mounting if !open => {
+                l.present.set(false);
+                self.remove()?;
+            }
+            DialogStatus::Entering | DialogStatus::Open if !open => {
+                if let Some(popup) = l.popup.get() {
+                    // Release isolation at exit-start. A final-focus resolver must run only at
+                    // actual unmount, including held exits and a deliberate focus change during it.
+                    ctx.suspend_focus_scope(
+                        popup,
+                        gfx_ui::scene::focus_scope::FocusScopeReturnFocus::None,
+                    );
+                }
+                self.transition(false);
+            }
+            DialogStatus::Exiting | DialogStatus::Held if open => {
+                l.keep_mounted.set(false);
+                if let Some(popup) = l.popup.get() {
+                    ctx.activate_focus_scope_with_options(
+                        popup,
+                        self.entry_scope_options(popup, ctx.focused_element()),
+                    );
+                }
+                self.transition(true);
+            }
+            DialogStatus::Failed if !open => l.phase.set(DialogStatus::Closed),
+            _ => {}
+        }
+        if open
+            && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open)
+            && (l.scope_mode.get() != state.modal.get_val()
+                || l.scope_generation.get() != self.0.generation.get())
+            && let Some(popup) = l.popup.get()
+        {
+            // Initial focus belongs to logical entry, not to live mode/chrome reconfiguration.
+            // Reuse its resolved policy so updating options never replays application callbacks.
+            ctx.activate_focus_scope_with_options(
+                popup,
+                super::focus::options(state.modal.get_val(), l.initial_focus.get()),
+            );
+            l.scope_mode.set(state.modal.get_val());
+            l.scope_generation.set(self.0.generation.get());
+        }
+        if let Some(serial) = l.animation_done.take()
+            && serial == l.animation_serial.get()
+        {
+            match l.phase.get() {
+                DialogStatus::Entering => {
+                    l.phase.set(DialogStatus::Open);
+                    l.completion.set(Some(true));
+                }
+                DialogStatus::Exiting if l.keep_mounted.get() => l.phase.set(DialogStatus::Held),
+                DialogStatus::Exiting => self.remove()?,
+                _ => {}
+            }
+        }
+        if let Some(complete) = l.completion.take() {
+            let callback = self.0.events.borrow().on_open_change_complete.clone();
+            if let Some(callback) = callback {
+                callback(complete)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+    #[test]
+    fn configuration_updates_do_not_repeat_the_initial_focus_resolver() {
+        with_build_context(|ctx| {
+            let popup = Rect::build(ctx).unwrap().id();
+            let model = Model::<()>::default();
+            let calls = Rc::new(Cell::new(0));
+            let count = calls.clone();
+            model.state().open.set(true);
+            model.0.props.replace(super::super::DialogProps {
+                initial_focus: super::super::DialogFocus::Resolve(Rc::new(move |_| {
+                    count.set(count.get() + 1);
+                    super::super::DialogFocusTarget::Auto
+                })),
+                ..Default::default()
+            });
+            model.entry_scope_options(popup, None);
+            model.0.lifecycle.phase.set(DialogStatus::Open);
+            model.0.lifecycle.popup.set(Some(popup));
+            model.0.generation.set(1);
+            model.prepare(ctx).unwrap();
+            assert_eq!(
+                calls.get(),
+                1,
+                "changing chrome/events must not replay initial focus callbacks"
+            );
+        });
+    }
+}

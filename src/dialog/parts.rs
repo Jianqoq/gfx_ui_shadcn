@@ -25,6 +25,18 @@ pub struct DialogTitle {
     bindings: Bindings,
 }
 impl DialogTitle {
+    pub fn configure_in<P: Clone + 'static>(
+        &mut self,
+        ctx: &BuildContext,
+        theme: &Theme,
+        text: &str,
+        context: &super::DialogContext<P>,
+    ) -> anyhow::Result<()> {
+        let model = context.validate(ctx)?;
+        self.configure(theme, text);
+        model.register_label(self.id(), true, &self.bindings);
+        Ok(())
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
     }
@@ -62,6 +74,18 @@ pub struct DialogDescription {
     bindings: Bindings,
 }
 impl DialogDescription {
+    pub fn configure_in<P: Clone + 'static>(
+        &mut self,
+        ctx: &BuildContext,
+        theme: &Theme,
+        text: &str,
+        context: &super::DialogContext<P>,
+    ) -> anyhow::Result<()> {
+        let model = context.validate(ctx)?;
+        self.configure(theme, text);
+        model.register_label(self.id(), false, &self.bindings);
+        Ok(())
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
     }
@@ -82,11 +106,11 @@ impl DialogDescription {
 }
 
 #[component(hierarchy:root)]
-pub struct DialogHeader {
+pub struct DialogHeader<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
-    pub root: DynChildren,
+    pub root: W,
 }
-impl DialogHeader {
+impl<W: Widget + StyleExt + 'static> DialogHeader<W> {
     pub fn configure(&mut self) {
         self.root
             .width(pct(100.0))
@@ -101,12 +125,24 @@ pub struct DialogFooterProps<'a> {
     /// An explicit logical viewport for embedding/testing; otherwise follows the owning window.
     pub viewport_width: Option<&'a StateCell<f32>>,
 }
+/// Static native rows are present by default. Dynamic hosts expose their committed child order,
+/// so an empty internal group does not reserve an extra source-level flex gap.
+pub trait DialogFooterBody: Widget + StyleExt + 'static {
+    fn committed_order(&mut self) -> Option<gfx_ui::elements::DynChildOrder> {
+        None
+    }
+}
+impl DialogFooterBody for DynChildren {
+    fn committed_order(&mut self) -> Option<gfx_ui::elements::DynChildOrder> {
+        Some(self.child_order_snapshot())
+    }
+}
 #[component(hierarchy:root {body close},initialize:initialize)]
-pub struct DialogFooter {
+pub struct DialogFooter<W: DialogFooterBody = DynChildren> {
     #[child]
     pub root: Rect,
     #[child]
-    pub body: DynChildren,
+    pub body: W,
     #[child]
     pub close: Button,
     #[default(Bindings::default())]
@@ -114,7 +150,7 @@ pub struct DialogFooter {
     #[default(StateCell::new(960.0))]
     viewport: StateCell<f32>,
 }
-impl DialogFooter {
+impl<W: DialogFooterBody> DialogFooter<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         let viewport = self.viewport.clone();
@@ -140,14 +176,17 @@ impl DialogFooter {
         // The committed-order projection publishes before the host prepares its own root.
         // Hiding an empty group in after_prepare was too late for that frame's Taffy style:
         // it left an extra flex gap on first display and on add/clear transitions.
-        let order = self.body.child_order_snapshot();
-        let present = StateCell::new(!order.get().is_empty());
-        let value = present.clone();
-        let watcher = order.watch(move |ids| {
-            value.set_if_changed(!ids.is_empty());
-        });
-        self.bindings.on_retire(move || drop(watcher));
-        self.body.visible(&present);
+        if let Some(order) = self.body.committed_order() {
+            let present = StateCell::new(!order.get().is_empty());
+            let value = present.clone();
+            let watcher = order.watch(move |ids| {
+                value.set_if_changed(!ids.is_empty());
+            });
+            self.bindings.on_retire(move || drop(watcher));
+            self.body.visible(&present);
+        } else {
+            self.body.visible(true);
+        }
         self.close.configure(
             ctx,
             theme,
