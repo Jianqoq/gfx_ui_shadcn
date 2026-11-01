@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";import path from "node:path";
+import {createServer} from "vite";import {chromium} from "playwright-core";
+const root=import.meta.dirname,artifacts=path.join(root,"../artifacts"),cases=JSON.parse(await fs.readFile(path.join(root,"../tests/fixtures/card-cases.json"),"utf8"));
+const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
+try {
+ await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
+ const page=await browser.newPage({viewport:{width:1040,height:1000},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
+ for(const style of ["nova","vega"])for(const group of Object.keys(cases)) {
+  await page.goto(`http://127.0.0.1:4185/?scene=cards&style=${style}&group=${group}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},display:s.display,padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],gap:s.gap,font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomLeftRadius,s.borderBottomRightRadius],columns:s.gridTemplateColumns,rows:s.gridTemplateRows,border:[s.borderTopWidth,s.borderBottomWidth],shadow:s.boxShadow}}));
+  const get=id=>rows.find(r=>r.id===`light-${id}`);
+  if(group==="composition") {assert.equal(get("small-title").font,"14px");assert.equal(get("small-title").line,style==="nova"?"19.25px":"21px");assert.equal(get("default").padding[2],style==="nova"?"0px":"24px");}
+  if(group==="selectors") {assert.equal(get("hidden-footer").padding[2],style==="nova"?"0px":"24px");}
+  if(group==="standalone") {assert.equal(get("alone-header").padding[3],"0px");assert.equal(get("alone-footer").padding[0],"0px");}
+  if(group==="nested")assert.equal(get("inner-default-title").font,"14px");
+  if(group==="media") {assert.equal(get("leading").padding[0],"0px");assert.notEqual(get("second").padding[0],"0px");}
+  await page.screenshot({path:path.join(artifacts,`browser-cards-${style}-${group}.png`)});all.push({style,group,rows});
+ }
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, borders, custom spacing and direct edge images passed");
+}finally{await browser?.close();await server.close()}

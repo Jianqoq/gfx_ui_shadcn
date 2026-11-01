@@ -329,12 +329,36 @@
       ],
       "native_module": "src/card.rs",
       "semantic_tests": [
-        "cards_reject_invalid_spacing_and_retain_all_public_parts",
-        "card_ring_does_not_consume_layout_and_footer_border_does"
+        "an_empty_card_has_no_invented_parts_and_invalid_spacing_is_atomic",
+        "live_size_requests_a_frame_and_replaced_sources_cannot_publish",
+        "hidden_and_nested_footers_change_nova_padding_and_removal_restores_it",
+        "structural_scope_follows_real_reparenting_and_keeps_any_small_ancestor",
+        "rejected_footer_candidates_do_not_change_card_selectors_or_leak_layout_nodes",
+        "foreign_and_retired_part_configuration_is_rejected_before_rebinding",
+        "caller_padding_and_descendant_font_overrides_survive_structural_changes",
+        "independent_card_compositions_match_official_installed_layouts"
       ],
       "visual_captures": [
-        "docs/screenshots/native-foundation.png",
-        "docs/screenshots/browser-foundation.png"
+        "docs/screenshots/native-cards-nova-composition.png",
+        "docs/screenshots/browser-cards-nova-composition.png",
+        "docs/screenshots/native-cards-nova-selectors.png",
+        "docs/screenshots/browser-cards-nova-selectors.png",
+        "docs/screenshots/native-cards-nova-standalone.png",
+        "docs/screenshots/browser-cards-nova-standalone.png",
+        "docs/screenshots/native-cards-nova-nested.png",
+        "docs/screenshots/browser-cards-nova-nested.png",
+        "docs/screenshots/native-cards-nova-media.png",
+        "docs/screenshots/browser-cards-nova-media.png",
+        "docs/screenshots/native-cards-vega-composition.png",
+        "docs/screenshots/browser-cards-vega-composition.png",
+        "docs/screenshots/native-cards-vega-selectors.png",
+        "docs/screenshots/browser-cards-vega-selectors.png",
+        "docs/screenshots/native-cards-vega-standalone.png",
+        "docs/screenshots/browser-cards-vega-standalone.png",
+        "docs/screenshots/native-cards-vega-nested.png",
+        "docs/screenshots/browser-cards-vega-nested.png",
+        "docs/screenshots/native-cards-vega-media.png",
+        "docs/screenshots/browser-cards-vega-media.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

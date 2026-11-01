@@ -37,10 +37,13 @@ Every reference scene loads the same Inter asset as its native counterpart. Refe
 CSS, node_modules and build outputs are ignored; the entire harness is excluded from the Cargo
 package. Runtime components continue to depend only on Rust/gfx_ui, with no legacy component use.
 
-Card separates its decorated root from a clipped content surface. Its one-pixel outer ring occupies
-no layout space; Nova's footer border reserves one pixel before its padding. Rounded overflow is
-clipped by the surface while the ring remains outside. This fixes the root cause of the initial
-one-pixel content inset and footer misalignment found against the official browser fixture.
+Card now has seven independent native container parts, with no precreated header/title/footer or
+surface/copy/body/rule wrappers. Its real dynamic root paints background, rounded child clip,
+outside-only ring and independent Vega shadow. The ring occupies no layout space; Nova Footer's
+border reserves one pixel before padding. Actual window/tree-local ancestry drives spacing,
+nested/hidden selectors and small-title inheritance. Stable frames reuse those structural facts;
+palette changes remain paint-only. This replaces the fixed-template root cause, rather than
+adding flags or layout offsets. See [Card composition](card.md) for evidence and remaining gates.
 
 Checkbox explicitly uses Space-only semantic keyboard activation. Enter must not toggle its bound
 value; form submission remains the form controller's responsibility. Switch keeps Enter+Space.

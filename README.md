@@ -46,3 +46,8 @@ ordinary/hidden siblings and explicit child margins retain their source semantic
 Use `prose::TextLink` with the same weak context for text anchors, with host-owned navigation,
 Enter-only activation and non-navigable placeholders. Typography remains inherited. See
 [native prose](docs/prose.md) for actual browser/native evidence and remaining composition gaps.
+
+
+[Card composition](docs/card.md) now uses seven independent native parts, arbitrary retained
+children and actual structural inheritance. Run `examples/cards.rs` for the native light/dark
+acceptance scene. Card and the full port remain in progress; the new scene is not an App migration.

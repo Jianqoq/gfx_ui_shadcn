@@ -1,0 +1,656 @@
+{
+  "composition": [
+    {
+      "kind": "card",
+      "id": "default",
+      "children": [
+        {
+          "kind": "header",
+          "id": "default-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "default-title",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "default-heading",
+                  "text": "Scheduled reports"
+                }
+              ]
+            },
+            {
+              "kind": "description",
+              "id": "default-description",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "default-copy",
+                  "text": "Weekly snapshots. No more manual exports."
+                }
+              ]
+            },
+            {
+              "kind": "action",
+              "id": "default-action",
+              "children": [
+                {
+                  "kind": "button",
+                  "id": "default-edit",
+                  "text": "Edit",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "default-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "default-body",
+              "text": "Choose a schedule.\nSend to channels or teammates."
+            }
+          ]
+        },
+        {
+          "kind": "footer",
+          "id": "default-footer",
+          "children": [
+            {
+              "kind": "button",
+              "id": "default-submit",
+              "text": "Set up reports",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "small",
+      "size": "sm",
+      "children": [
+        {
+          "kind": "header",
+          "id": "small-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "small-title",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "small-heading",
+                  "text": "Scheduled reports"
+                }
+              ]
+            },
+            {
+              "kind": "description",
+              "id": "small-description",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "small-copy",
+                  "text": "Weekly snapshots. No more manual exports."
+                }
+              ]
+            },
+            {
+              "kind": "action",
+              "id": "small-action",
+              "children": [
+                {
+                  "kind": "button",
+                  "id": "small-edit",
+                  "text": "Edit",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "small-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "small-body",
+              "text": "Small cards inherit the same body typography."
+            }
+          ]
+        },
+        {
+          "kind": "footer",
+          "id": "small-footer",
+          "children": [
+            {
+              "kind": "text",
+              "id": "small-note",
+              "text": "Updated just now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "bare",
+      "children": [
+        {
+          "kind": "content",
+          "id": "bare-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "bare-body",
+              "text": "Content without a header or footer."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "selectors": [
+    {
+      "kind": "card",
+      "id": "nested-footer",
+      "children": [
+        {
+          "kind": "content",
+          "id": "nested-footer-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "nested-footer-body",
+              "text": "A descendant footer changes Nova bottom padding."
+            },
+            {
+              "kind": "box",
+              "id": "nested-footer-wrap",
+              "children": [
+                {
+                  "kind": "footer",
+                  "id": "nested-footer-footer",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "id": "nested-footer-note",
+                      "text": "Nested footer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "hidden-footer",
+      "children": [
+        {
+          "kind": "content",
+          "id": "hidden-footer-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "hidden-footer-body",
+              "text": "Hidden descendants still participate in :has."
+            }
+          ]
+        },
+        {
+          "kind": "footer",
+          "id": "hidden-footer-footer",
+          "hidden": true,
+          "children": [
+            {
+              "kind": "text",
+              "id": "hidden-footer-note",
+              "text": "Hidden footer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "nested-action",
+      "children": [
+        {
+          "kind": "header",
+          "id": "nested-action-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "nested-action-title",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "nested-action-heading",
+                  "text": "Nested action selector"
+                }
+              ]
+            },
+            {
+              "kind": "box",
+              "id": "nested-action-wrap",
+              "children": [
+                {
+                  "kind": "action",
+                  "id": "nested-action-action",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "id": "nested-action-text",
+                      "text": "Details"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "nested-action-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "nested-action-body",
+              "text": "Grid tracks follow actual descendant slots."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "choices-card",
+      "children": [
+        {
+          "kind": "content",
+          "id": "choices-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "choices-before",
+              "text": "Choose an answer"
+            },
+            {
+              "kind": "box",
+              "id": "choices",
+              "slot": "questionnaire-choices",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "choices-a",
+                  "text": "Choice A"
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "id": "choices-after",
+              "text": "More information"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "kind": "header",
+      "id": "alone-header",
+      "children": [
+        {
+          "kind": "title",
+          "id": "alone-title",
+          "children": [
+            {
+              "kind": "text",
+              "id": "alone-heading",
+              "text": "Standalone header"
+            }
+          ]
+        },
+        {
+          "kind": "description",
+          "id": "alone-description",
+          "children": [
+            {
+              "kind": "text",
+              "id": "alone-copy",
+              "text": "No card-spacing variable is available here."
+            }
+          ]
+        },
+        {
+          "kind": "action",
+          "id": "alone-action",
+          "children": [
+            {
+              "kind": "button",
+              "id": "alone-edit",
+              "text": "Edit",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "content",
+      "id": "alone-content",
+      "children": [
+        {
+          "kind": "text",
+          "id": "alone-body",
+          "text": "Standalone content keeps caller-owned layout."
+        }
+      ]
+    },
+    {
+      "kind": "footer",
+      "id": "alone-footer",
+      "children": [
+        {
+          "kind": "text",
+          "id": "alone-note",
+          "text": "Standalone footer"
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "bordered",
+      "children": [
+        {
+          "kind": "header",
+          "id": "bordered-header",
+          "border": true,
+          "children": [
+            {
+              "kind": "title",
+              "id": "bordered-title",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "bordered-heading",
+                  "text": "Border class spacing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "bordered-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "bordered-body",
+              "text": "Borders occupy the actual border box."
+            }
+          ]
+        },
+        {
+          "kind": "footer",
+          "id": "bordered-footer",
+          "border": true,
+          "children": [
+            {
+              "kind": "text",
+              "id": "bordered-note",
+              "text": "A caller-added top border"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nested": [
+    {
+      "kind": "card",
+      "id": "outer-small",
+      "size": "sm",
+      "children": [
+        {
+          "kind": "content",
+          "id": "outer-small-content",
+          "children": [
+            {
+              "kind": "card",
+              "id": "inner-default",
+              "children": [
+                {
+                  "kind": "header",
+                  "id": "inner-default-header",
+                  "children": [
+                    {
+                      "kind": "title",
+                      "id": "inner-default-title",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "id": "inner-default-heading",
+                          "text": "Default card inside a small card"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "content",
+                  "id": "inner-default-content",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "id": "inner-default-body",
+                      "text": "Nearest card controls spacing; any small ancestor controls title size."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "outer-default",
+      "children": [
+        {
+          "kind": "content",
+          "id": "outer-default-content",
+          "children": [
+            {
+              "kind": "card",
+              "id": "inner-small",
+              "size": "sm",
+              "children": [
+                {
+                  "kind": "header",
+                  "id": "inner-small-header",
+                  "children": [
+                    {
+                      "kind": "title",
+                      "id": "inner-small-title",
+                      "children": [
+                        {
+                          "kind": "text",
+                          "id": "inner-small-heading",
+                          "text": "Small card inside a default card"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "content",
+                  "id": "inner-small-content",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "id": "inner-small-body",
+                      "text": "Nested defaults use their own spacing."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "custom",
+      "spacing": 9,
+      "children": [
+        {
+          "kind": "header",
+          "id": "custom-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "custom-title",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "custom-heading",
+                  "text": "Custom spacing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "custom-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "custom-body",
+              "text": "A native caller can override card spacing."
+            }
+          ]
+        },
+        {
+          "kind": "footer",
+          "id": "custom-footer",
+          "children": [
+            {
+              "kind": "text",
+              "id": "custom-note",
+              "text": "Custom footer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "kind": "card",
+      "id": "leading",
+      "children": [
+        {
+          "kind": "image",
+          "id": "leading-image",
+          "height": 40,
+          "children": []
+        },
+        {
+          "kind": "header",
+          "id": "leading-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "leading-title",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "leading-heading",
+                  "text": "Leading image"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "leading-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "leading-body",
+              "text": "Only a direct first image removes top padding."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "trailing",
+      "children": [
+        {
+          "kind": "content",
+          "id": "trailing-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "trailing-body",
+              "text": "A direct last image receives lower corner rounding."
+            }
+          ]
+        },
+        {
+          "kind": "image",
+          "id": "trailing-image",
+          "height": 40,
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "second",
+      "children": [
+        {
+          "kind": "box",
+          "id": "second-spacer",
+          "height": 10,
+          "children": []
+        },
+        {
+          "kind": "image",
+          "id": "second-image",
+          "height": 40,
+          "children": []
+        },
+        {
+          "kind": "content",
+          "id": "second-content",
+          "children": [
+            {
+              "kind": "text",
+              "id": "second-body",
+              "text": "A preceding element preserves top padding."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,10 @@
 use gfx_ui_shadcn::{
     badge::{Badge, BadgeProps, BadgeVariant},
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
-    card::{Card, CardProps},
+    card::{
+        Card, CardContent, CardDescription, CardFooter, CardHeader, CardProps, CardSectionProps,
+        CardTitle,
+    },
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig},
@@ -167,39 +170,84 @@ impl WidgetInit for Showcase {
                 },
             )?;
         }
-        self.card.configure(
-            &self.theme,
-            CardProps {
-                title: "Scheduled reports",
-                description: "Weekly snapshots. No more manual exports.",
-                footer: true,
-                ..Default::default()
-            },
-        )?;
+        self.card
+            .configure(ctx, &self.theme, CardProps::default())?;
         self.card.width(px(400.0));
-        let foreground = self.theme.tokens.get_val().foreground;
-        self.card.content.body.handle().push_with::<Text,_>(move |text,_| {
-            text.text("Choose a schedule.\nSend to channels or teammates.\nInclude charts, tables and key metrics.".to_owned())
-                .color(foreground).font_size(14.0).line_height(24.0).family(FONT_FAMILY);
-            Ok(())
-        })?;
         let theme = self.theme.clone();
         self.card
-            .footer
-            .body
+            .root
             .handle()
-            .push_with::<Button, _>(move |button, ctx| {
-                button.configure(
-                    ctx,
-                    &theme,
-                    ButtonProps {
-                        label: "Set up scheduled reports",
-                        ..Default::default()
-                    },
-                    ButtonEvents::default(),
-                )?;
+            .push_with::<CardHeader, _>(move |header, ctx| {
+                header.configure(ctx, &theme, CardSectionProps::default())?;
+                let t = theme.clone();
+                header
+                    .root
+                    .handle()
+                    .push_with::<CardTitle, _>(move |title, ctx| {
+                        title.configure(ctx, &t)?;
+                        title
+                            .root
+                            .handle()
+                            .push_with::<Text, _>(|text, _| {
+                                text.text("Scheduled reports".to_owned());
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
+                let t = theme.clone();
+                header
+                    .root
+                    .handle()
+                    .push_with::<CardDescription, _>(move |description, ctx| {
+                        description.configure(ctx, &t)?;
+                        description
+                            .root
+                            .handle()
+                            .push_with::<Text, _>(|text, _| {
+                                text.text("Weekly snapshots. No more manual exports.".to_owned());
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
                 Ok(())
-            })?;
+            })
+            .map_err(anyhow::Error::from)?;
+        let theme = self.theme.clone();
+        self.card.root.handle().push_with::<CardContent,_>(move |content,ctx| {
+            content.configure(ctx,&theme)?;
+            content.root.handle().push_with::<Text,_>(|text,_| {
+                text.text("Choose a schedule.\nSend to channels or teammates.\nInclude charts, tables and key metrics.".to_owned()).line_height(24.0);
+                Ok(())
+            }).map_err(anyhow::Error::from)?;Ok(())
+        }).map_err(anyhow::Error::from)?;
+        let theme = self.theme.clone();
+        self.card
+            .root
+            .handle()
+            .push_with::<CardFooter, _>(move |footer, ctx| {
+                footer.configure(ctx, &theme, CardSectionProps::default())?;
+                footer
+                    .root
+                    .handle()
+                    .push_with::<Button, _>(move |button, ctx| {
+                        button.configure(
+                            ctx,
+                            &theme,
+                            ButtonProps {
+                                label: "Set up scheduled reports",
+                                ..Default::default()
+                            },
+                            ButtonEvents::default(),
+                        )
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })
+            .map_err(anyhow::Error::from)?;
         self.status
             .text(&self.status_copy)
             .color(self.theme.tokens.get_val().foreground)
@@ -241,6 +289,8 @@ fn main() -> anyhow::Result<()> {
                         .await?;
                     ui.wait_for_id("showcase-status")
                         .value_contains("Activated Default")
+                        .await?;
+                    ui.wait_until_idle(std::time::Duration::from_secs(2))
                         .await?;
                     ui.screenshot_full()
                         .await?

@@ -15,7 +15,7 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: remaining transition cases and system reduced-motion integration,
-Badge render/interactive composition, all standalone Card part composition and image/edge-to-edge
+Badge render/interactive composition, unrestricted Card render/inline/typed-overflow and broad raster
 cases, full form/label composition and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
@@ -680,3 +680,20 @@ in_progress. This checkpoint does not mark the 64-component registry complete.
 The native root and source-correct value controller are implemented with public semantic tests.
 Item, Trigger and Content, their animation/accessibility behavior and rendered comparisons remain
 pending. See [Accordion requirements](accordion.md); the manifest is not a four-part completion claim.
+
+
+## Independent Card composition checkpoint
+
+The fixed template is removed. All seven source parts are independent native containers; caller
+content retains its real root, control state and identity. Real ancestry replaces footer/action
+flags and copy/body wrappers. A window-local weak structural index covers nested/hidden Footer and
+Header selectors, nearest spacing, any-small-ancestor title metrics and direct edge images.
+Source replacement/retirement, rejected factories, reparenting, invalid/foreign configuration and
+explicit font/padding overrides have separate regressions. Ring and Vega shadow coexist on one
+actual native root without layout border compensation; all layout uses official Taffy.
+
+The shared source/native fixture covers both styles/color modes and five composition groups.
+The official install transform's unconditional Vega Content column recipe is preserved. Card
+remains in_progress: unrestricted static hierarchy overflow, raw inline/render/attribute and broad
+raster fidelity are still required. This checkpoint does not mark the registry or App retirement
+complete. See [Card details](card.md).
