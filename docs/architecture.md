@@ -141,8 +141,9 @@ than copying values or remounting on resize. Direct controls retain caller-speci
 
 FieldSet models the first legend outside the anonymous flex content box. Only that first legend
 escapes disabled availability; the remaining content inherits it. The legend's own margin, rather
-than a second root gap, separates content. FieldLabel and FieldTitle use the installed recipe's 19.25px snug line height, while the standalone
-Label keeps 14px and descriptions use 21px. The native
+than a second root gap, separates content. FieldLabel uses the installed recipe's 19.25px snug line height; FieldTitle uses 20px after the
+official installer merges its later text-sm utility. Standalone Label keeps 14px and descriptions
+use 21px. The native
 browser comparison exposed a renderer root-alias position bug: external children of a nested
 component used an ancestor's origin. The pinned core revision propagates each component root's
 layout-global position and has a permanent multi-level composition regression.
@@ -193,7 +194,7 @@ Input, not Base UI's span-rendered Checkbox. The browser fixture verifies this e
 Text fidelity requires logical measurement before paint fitting. The renderer now shares a shaped
 size calculation between intrinsic layout and Text::measure_text_size and preserves fractional
 advances/line heights. Per-leaf ceiling previously expanded the default button from a 106.0664px
-text advance to 107px and a FieldTitle line from 19.25px to 20px, shifting later fields downward.
+text advance to 107px and fractional line boxes from 19.25px to 20px, shifting later fields downward.
 The core fix, component line-height regression and bundled-Inter advance test cover the real source
 of this discrepancy; component padding and weights are unchanged. The Inter test verifies the
 actual selected font bytes and the official browser's 14px/500 shaping advance. This establishes
@@ -320,3 +321,17 @@ delivery. That delivery can itself clear/rebind the scope. Previously the outer 
 old observer after the replacement completed, allowing a later old-source publication to overwrite
 the new value. The failing-first eager-delivery regression complements the existing copied-callback
 retirement regression; both subscription entry and later dispatch now honor the same owner lifetime.
+
+Button's surface uses the renderer's padding-box background clip, matching bg-clip-padding.
+Its transparent border remains part of layout and hit testing, but no longer adds a visible
+one-pixel background frame. The native-window regression samples the transparent edge, then
+presses that same edge to verify the original hit target. See [typography.md](typography.md)
+for measured box/line-height fixes and the shared baseline correction and remaining raster-fidelity limits.
+
+UI line geometry comes from the pinned renderer's `text_layout_runs`, shared by drawing,
+underlines and editing geometry. Font extents are rounded before upper half-leading is floored;
+fractional advances, heights and scrolling are retained. `text_hit` handles the same line boxes
+and direction-aware grapheme positions. No compatibility mode or component-specific vertical
+compensation remains. Core caret lookup includes empty paragraphs and preserves initial geometry
+before the first shape. The 48-case browser comparison exercises the actual retained native
+Text path, rather than requiring the raw shaping buffer to report integer browser baselines.

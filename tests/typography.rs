@@ -54,3 +54,49 @@ fn bundled_inter_medium_uses_the_official_browser_glyph_advance() {
         );
     });
 }
+
+#[test]
+fn native_line_baselines_match_the_installed_browser_across_sizes_and_weights() {
+    let reference: serde_json::Value = serde_json::from_str(include_str!(
+        "../docs/screenshots/browser-typography-metrics.json"
+    ))
+    .unwrap();
+    let samples = reference["samples"].as_array().unwrap();
+    assert_eq!(samples.len(), 48);
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        for sample in samples {
+            let size = sample["fontSize"].as_f64().unwrap() as f32;
+            let height: f32 = sample["lineHeight"]
+                .as_str()
+                .unwrap()
+                .trim_end_matches("px")
+                .parse()
+                .unwrap();
+            let weight = sample["fontWeight"].as_u64().unwrap() as u16;
+            let mut text = Text::build(ctx).unwrap();
+            text.text(sample["text"].as_str().unwrap().to_owned())
+                .family(FONT_FAMILY)
+                .weight(TextWeight(weight))
+                .font_size(size)
+                .line_height(height)
+                .width(Dimension::fit_content())
+                .wrap(TextWrap::None);
+            semantic_snapshot(text.as_mut(), ctx, (300.0, 80.0)).unwrap();
+            let buffer = text.get_buffer();
+            let run = gfx_ui_shadcn::gfx_ui::text::text_layout_runs(&buffer)
+                .next()
+                .unwrap();
+            assert_eq!(
+                f64::from(run.line_y),
+                sample["baseline"].as_f64().unwrap(),
+                "{size}px/{height}px weight {weight}"
+            );
+            assert_eq!(
+                f64::from(text.get_size().1),
+                sample["boxHeight"].as_f64().unwrap()
+            );
+            assert_eq!(run.line_w, buffer.layout_runs().next().unwrap().line_w);
+        }
+    });
+}

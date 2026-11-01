@@ -834,7 +834,7 @@ dependencies = [
 [[package]]
 name = "gfx_ui"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=a95d10d7e95ce012a140c89e7ab50bde7ead4187#a95d10d7e95ce012a140c89e7ab50bde7ead4187"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=32c0efd644c0ab2a87566596b27d0bfe8b07a6e8#32c0efd644c0ab2a87566596b27d0bfe8b07a6e8"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -1166,7 +1166,7 @@ dependencies = [
 [[package]]
 name = "macros"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=a95d10d7e95ce012a140c89e7ab50bde7ead4187#a95d10d7e95ce012a140c89e7ab50bde7ead4187"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=32c0efd644c0ab2a87566596b27d0bfe8b07a6e8#32c0efd644c0ab2a87566596b27d0bfe8b07a6e8"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2331,7 +2331,7 @@ dependencies = [
 [[package]]
 name = "tileink"
 version = "0.1.2"
-source = "git+https://github.com/Jianqoq/tileink.git?rev=5e35753ac64074cad87d781e5d1f22da09f6565b#5e35753ac64074cad87d781e5d1f22da09f6565b"
+source = "git+https://github.com/Jianqoq/tileink.git?rev=d551642b91853d381f9977ed3610f46475fd0d38#d551642b91853d381f9977ed3610f46475fd0d38"
 dependencies = [
  "ash",
  "block2 0.6.2",
@@ -2349,6 +2349,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.1",
  "swash",
+ "unicode-segmentation",
  "usvg",
  "windows",
 ]

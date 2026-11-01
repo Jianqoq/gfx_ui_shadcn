@@ -138,7 +138,9 @@ impl FieldTitle {
             .visible(!text.is_empty())
             .family(FONT_FAMILY)
             .font_size(14.0)
-            .line_height(19.25)
+            // Official installation merges the later text-sm utility over leading-snug.
+            // FieldTitle is 20px; FieldLabel keeps its separate 19.25px recipe.
+            .line_height(20.0)
             .weight(TextWeight::MEDIUM);
         let t = theme.tokens.clone();
         let invalid = field.invalid.clone();

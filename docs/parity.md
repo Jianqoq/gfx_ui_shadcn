@@ -168,10 +168,11 @@ implemented does not establish full component parity.
 
 ## Measured typography correction
 
-The original native/browser Field captures were not pixel-identical. A failing-first component
-regression reproduced the source's 19.25px FieldTitle being laid out at 20px. Core text measurement
+The original native/browser Field captures were not pixel-identical. Core text measurement
 was prematurely rounding both dimensions up before flex layout, expanding buttons and accumulating
 vertical offsets. Both public measurement and intrinsic layout now preserve the same shaped values.
+The later installed-source audit separately corrected FieldTitle's recipe from 19.25px to 20px;
+FieldLabel still uses 19.25px. Fractional measurement must preserve either recipe accurately.
 
 The bundled-Inter regression checks the actual selected font file and the 106.06640625px browser
 Canvas advance for “Toggle disabled” at 14px/500. Browser DOM width includes 22px of padding/border
@@ -434,3 +435,30 @@ a replacement made inside the first notification could be followed by registerin
 source. A failing-first release regression now verifies old values cannot overwrite that replacement.
 Cancellation ownership is installed before initial delivery; the fix is in the shared binding scope,
 not a group-only guard or delayed workaround.
+
+## Background clipping and vertical text placement audit
+
+The original attached images are the native capture first and official installed-browser capture
+second, both Nova/Neutral/bundled Inter. Button's omitted bg-clip-padding painted its transparent
+border; the renderer now clips only its background. A native pixel regression failed before the
+fix and passes with unchanged 32px layout/hit bounds. The paired field button's painted box is now
+126 x 30px on both paths. This is independent of the earlier fractional-width measurement fix.
+
+Installed FieldTitle uses 20px after class merging, not the raw style's 19.25px. Its failing-first
+regression covers Nova and Vega; the composed Nova wrapper is now 65px and its following button
+starts at y=476.5 on both paths. Fresh native metrics and browser typography evidence are stored
+with the captures. Narrow stills normalize pointer position on both paths; this is capture-state
+normalization, not a runtime hover fix.
+
+Tileink's shared line metrics now round font ascent/descent and floor upper half-leading before
+placing both raster and outline glyphs. The former Y truncation and old UI hit path are removed.
+Core underlines, carets and selection use the same resolved lines; empty-line caret and centered
+hit regressions also fail before their fixes. An external native test matches 48 browser-measured
+size/weight/line-height pairs, preserving exact line-box heights and glyph advances. [Detailed
+evidence and limits](typography.md) distinguish this from complete raster/optical fidelity.
+Button and Field remain in_progress.
+
+After the shared rule change, all 122 release tests, strict Clippy/formatting and all 19 native
+Nova/Vega interaction/capture scenes pass. The 11 paired Nova Field nodes have equal Y positions
+and heights, including the 65px wrapper and y=476.5 following button. Fresh native and official
+browser screenshots/metrics accompany this audit. These checks do not mark all components verified.

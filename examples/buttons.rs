@@ -192,12 +192,37 @@ fn main() -> anyhow::Result<()> {
                     let timeout = Duration::from_secs(2);
                     let button = ui.wait_for_id("light-button-Default").visible().await?;
                     ui.wait_until_idle(timeout).await?;
-                    ui.screenshot_full()
-                        .await?
-                        .save("artifacts/native-buttons.png")?;
+                    let baseline = ui.screenshot_full().await?;
+                    baseline.save("artifacts/native-buttons.png")?;
                     let original = button.snapshot().await?.bounds;
-                    ui.mouse_down_at(original.center().unwrap(), MouseButton::Left)
-                        .await?;
+                    let scale = baseline.width() as f32 / 920.0;
+                    let sample = |x: f32, y: f32| {
+                        let x = (x * scale).floor() as usize;
+                        let y = (y * scale).floor() as usize;
+                        &baseline.rgba8()[(y * baseline.width() as usize + x) * 4..][..3]
+                    };
+                    // The official bg-clip-padding leaves its transparent 1px border unfilled.
+                    // Check actual presented coverage, not just matching semantic/layout bounds.
+                    assert_eq!(
+                        sample(original.x + original.width * 0.5, original.y + 0.5),
+                        [255, 255, 255],
+                        "button background covered its transparent top border"
+                    );
+                    assert_eq!(
+                        sample(original.x + 0.5, original.y + original.height * 0.5),
+                        [255, 255, 255],
+                        "button background covered its transparent left border"
+                    );
+                    assert_eq!(
+                        sample(original.x + original.width * 0.5, original.y + 1.5),
+                        [23, 23, 23]
+                    );
+                    // Background clipping must keep the outer border box in the hit target.
+                    ui.mouse_down_at(
+                        (original.x + 0.5, original.y + original.height * 0.5),
+                        MouseButton::Left,
+                    )
+                    .await?;
                     ui.wait_until_idle(timeout).await?;
                     assert_eq!(button.snapshot().await?.bounds.y, original.y + 1.0);
                     ui.move_mouse((919.0, 570.0)).await?;

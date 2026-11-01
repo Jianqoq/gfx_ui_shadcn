@@ -556,8 +556,13 @@ fn main() -> anyhow::Result<()> {
                 "Associated labels, disabled scope and responsive resize",
                 |ui| async move {
                     ui.wait_for_id("light-group").visible().await?;
+                    ui.move_mouse((1.0,1.0)).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     let vega = std::env::var_os("SHADCN_VEGA").is_some();
+                    let layout=ui.semantics_snapshot().await?;
+                    let metrics=layout.nodes.iter().filter(|n|n.automation_id.as_deref().is_some_and(|id|id.starts_with("light-"))).map(|n|serde_json::json!({"id":n.automation_id,"x":n.bounds.x,"y":n.bounds.y,"width":n.bounds.width,"height":n.bounds.height})).collect::<Vec<_>>();
+                    let metrics_name=if vega{"artifacts/native-fields-vega-metrics.json"}else{"artifacts/native-fields-metrics.json"};
+                    std::fs::write(metrics_name,serde_json::to_vec_pretty(&metrics)?)?;
                     ui.screenshot_full().await?.save(if vega {
                         "artifacts/native-fields-vega.png"
                     } else {
@@ -605,6 +610,8 @@ fn main() -> anyhow::Result<()> {
                         .bounds;
                     let id = ui.find_by_id("light-timezone").await?.snapshot().await?.id;
                     ui.resize_logical(960, 860).await?;
+                    // Neutral stills must not depend on the preceding click's hover position.
+                    ui.move_mouse((1.0,1.0)).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     let narrow = ui
                         .find_by_id("light-responsive-field")

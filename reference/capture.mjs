@@ -1,3 +1,4 @@
+import {captureTypography} from "./capture-typography.mjs";
 import {captureToggleGroups} from "./capture-toggle-groups.mjs";
 import {captureToggles} from "./capture-toggles.mjs";
 import {captureAlerts} from "./capture-alerts.mjs";
@@ -58,6 +59,9 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:path.join(artifacts,"browser-buttons.png"),animations:"disabled"});
   const button = page.getByTestId("light-button-Default");
+  const buttonBox=await button.evaluate(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {width:b.width,height:b.height,backgroundClip:s.backgroundClip,border:[s.borderLeftWidth,s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth],padding:[s.paddingLeft,s.paddingRight],font:s.font,fontFamily:s.fontFamily}});
+  assert.equal(buttonBox.backgroundClip,"padding-box");assert.equal(buttonBox.height,32);assert.deepEqual(buttonBox.border,["1px","1px","1px","1px"]);
+  await fs.writeFile(path.join(artifacts,"browser-button-box.json"),JSON.stringify(buttonBox,null,2)+"\n");
   const translate = () => button.evaluate(n=>{
     n.getAnimations().forEach(a=>a.finish());
     return getComputedStyle(n).translate;
@@ -137,6 +141,7 @@ try {
     const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {id:n.dataset.testid,x:r.x,y:r.y,width:r.width,height:r.height,gap:c.gap,marginTop:c.marginTop,marginBottom:c.marginBottom,display:c.display,direction:c.flexDirection,align:c.alignItems,color:c.color,fontSize:c.fontSize,lineHeight:c.lineHeight};
   }));
   await fs.writeFile(path.join(artifacts,"browser-fields-metrics.json"),JSON.stringify(fieldMetrics,null,2)+"\n");
+  await captureTypography(page,artifacts);
   assert.equal(fieldMetrics.find(m=>m.id==="light-email-label").lineHeight,"19.25px");
   assert.equal(fieldMetrics.find(m=>m.id==="light-email-field").height,112.25);
   await page.getByTestId("light-email-label").click();assert.equal(await page.getByTestId("light-email-input").evaluate(n=>n===document.activeElement),true);
@@ -148,6 +153,7 @@ try {
   await page.screenshot({path:path.join(artifacts,"browser-fields-disabled.png"),animations:"disabled"});
   await page.getByTestId("light-toggle-fields").click();
   await page.setViewportSize({width:960,height:860});
+  await page.mouse.move(1,1);
   assert.equal(await page.getByTestId("light-responsive-field").evaluate(n=>getComputedStyle(n).flexDirection),"column");
   await page.screenshot({path:path.join(artifacts,"browser-fields-narrow.png"),animations:"disabled"});
   await page.setViewportSize({width:1240,height:860});

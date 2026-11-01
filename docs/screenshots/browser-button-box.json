@@ -1,0 +1,17 @@
+{
+  "width": 70.28125,
+  "height": 32,
+  "backgroundClip": "padding-box",
+  "border": [
+    "1px",
+    "1px",
+    "1px",
+    "1px"
+  ],
+  "padding": [
+    "10px",
+    "10px"
+  ],
+  "font": "500 14px / 20px Inter, sans-serif",
+  "fontFamily": "Inter, sans-serif"
+}

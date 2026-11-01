@@ -160,7 +160,10 @@ impl Button {
         self.root
             .color(Color::TRANSPARENT)
             .border_widths(BorderWidths::all(0.0));
+        // The source bg-clip-padding excludes the transparent border from visible fill;
+        // keep the full border box for layout/focus/hit testing rather than shrinking the button.
         self.surface
+            .background_clip(gfx_ui::props::BackgroundClip::PaddingBox)
             .color(paint(|p| p.background))
             .border_color(paint(|p| p.border));
         self.label.color(paint(|p| p.foreground));

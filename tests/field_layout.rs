@@ -400,20 +400,22 @@ fn invalid_label_replacement_does_not_retire_the_existing_name_and_configuration
 }
 
 #[test]
-fn field_title_preserves_the_official_fractional_line_height() {
+fn field_title_uses_the_installed_font_size_line_height_after_class_merge() {
     use gfx_ui_shadcn::field::FieldTitle;
     with_build_context(|ctx| {
+        let theme = Theme::default();
         let mut title = FieldTitle::build(ctx).unwrap();
-        title.configure(
-            &Theme::default(),
-            "Security alerts",
-            &FieldContext::default(),
-        );
-        semantic_snapshot(title.as_mut(), ctx, (300.0, 100.0)).unwrap();
-        assert_eq!(
-            title.get_base().get_size().1,
-            19.25,
-            "leading-snug is 14 * 1.375; rounding it before flex layout moves later fields down"
-        );
+        title.configure(&theme, "Security alerts", &FieldContext::default());
+        let id = title.id();
+        for style in [Style::Nova, Style::Vega] {
+            theme.style.set(style);
+            semantic_snapshot(title.as_mut(), ctx, (300.0, 100.0)).unwrap();
+            assert_eq!(
+                title.get_base().get_size().1,
+                20.0,
+                "installed text-sm removes the earlier leading-snug; FieldTitle uses 20px independently of FieldLabel's 19.25px"
+            );
+            assert_eq!(title.id(), id);
+        }
     });
 }

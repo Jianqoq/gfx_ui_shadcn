@@ -1,0 +1,79 @@
+[
+  {
+    "height": 335.5,
+    "id": "light-group",
+    "width": 572.0,
+    "x": 24.0,
+    "y": 125.0
+  },
+  {
+    "height": 19.25,
+    "id": "light-email-label",
+    "width": 572.0,
+    "x": 24.0,
+    "y": 125.0
+  },
+  {
+    "height": 32.0,
+    "id": "light-email-input",
+    "width": 572.0,
+    "x": 24.0,
+    "y": 152.25
+  },
+  {
+    "height": 16.0,
+    "id": "light-notification",
+    "width": 16.0,
+    "x": 24.0,
+    "y": 258.25
+  },
+  {
+    "height": 19.25,
+    "id": "light-notification-label",
+    "width": 110.3115234375,
+    "x": 48.0,
+    "y": 257.25
+  },
+  {
+    "height": 32.0,
+    "id": "light-responsive-field",
+    "width": 572.0,
+    "x": 24.0,
+    "y": 343.5
+  },
+  {
+    "height": 19.25,
+    "id": "light-timezone-label",
+    "width": 304.0,
+    "x": 24.0,
+    "y": 349.875
+  },
+  {
+    "height": 32.0,
+    "id": "light-timezone",
+    "width": 260.0,
+    "x": 336.0,
+    "y": 343.5
+  },
+  {
+    "height": 65.0,
+    "id": "light-wrapped-label",
+    "width": 572.0,
+    "x": 24.0,
+    "y": 395.5
+  },
+  {
+    "height": 16.0,
+    "id": "light-security",
+    "width": 16.0,
+    "x": 35.0,
+    "y": 407.5
+  },
+  {
+    "height": 32.0,
+    "id": "light-toggle-fields",
+    "width": 128.06640625,
+    "x": 24.0,
+    "y": 476.5
+  }
+]
