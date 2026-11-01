@@ -1,0 +1,119 @@
+[
+  {
+    "current": false,
+    "height": 32.0,
+    "id": "light-pages-previous",
+    "role": "Button",
+    "width": 98.078125,
+    "x": 106.2998046875,
+    "y": 72.0
+  },
+  {
+    "current": false,
+    "height": 32.0,
+    "id": "light-pages-1",
+    "role": "Button",
+    "width": 32.0,
+    "x": 206.3779296875,
+    "y": 72.0
+  },
+  {
+    "current": true,
+    "height": 32.0,
+    "id": "light-pages-2",
+    "role": "Button",
+    "width": 32.0,
+    "x": 240.3779296875,
+    "y": 72.0
+  },
+  {
+    "current": false,
+    "height": 32.0,
+    "id": "light-pages-3",
+    "role": "Button",
+    "width": 32.0,
+    "x": 274.3779296875,
+    "y": 72.0
+  },
+  {
+    "current": false,
+    "height": 32.0,
+    "id": "light-pages-next",
+    "role": "Button",
+    "width": 71.322265625,
+    "x": 342.3779296875,
+    "y": 72.0
+  },
+  {
+    "current": false,
+    "height": 24.0,
+    "id": "light-size-xs",
+    "role": "Button",
+    "width": 25.552734375,
+    "x": 134.3839874267578,
+    "y": 190.0
+  },
+  {
+    "current": false,
+    "height": 28.0,
+    "id": "light-size-sm",
+    "role": "Button",
+    "width": 30.056251525878906,
+    "x": 161.9367218017578,
+    "y": 188.0
+  },
+  {
+    "current": false,
+    "height": 32.0,
+    "id": "light-size-default",
+    "role": "Button",
+    "width": 30.8115234375,
+    "x": 193.99298095703125,
+    "y": 186.0
+  },
+  {
+    "current": false,
+    "height": 36.0,
+    "id": "light-size-lg",
+    "role": "Button",
+    "width": 30.8115234375,
+    "x": 226.80450439453125,
+    "y": 184.0
+  },
+  {
+    "current": false,
+    "height": 24.0,
+    "id": "light-size-icon-xs",
+    "role": "Button",
+    "width": 24.0,
+    "x": 259.61602783203125,
+    "y": 190.0
+  },
+  {
+    "current": false,
+    "height": 28.0,
+    "id": "light-size-icon-sm",
+    "role": "Button",
+    "width": 28.0,
+    "x": 285.61602783203125,
+    "y": 188.0
+  },
+  {
+    "current": false,
+    "height": 32.0,
+    "id": "light-size-icon",
+    "role": "Button",
+    "width": 32.0,
+    "x": 315.61602783203125,
+    "y": 186.0
+  },
+  {
+    "current": false,
+    "height": 36.0,
+    "id": "light-size-icon-lg",
+    "role": "Button",
+    "width": 36.0,
+    "x": 349.61602783203125,
+    "y": 184.0
+  }
+]

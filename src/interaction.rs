@@ -65,6 +65,23 @@ impl Control {
         scope: &Bindings,
         disabled: &StateCell<bool>,
     ) {
+        self.install_with_keys(
+            widget,
+            ctx,
+            scope,
+            disabled,
+            gfx_ui::interaction::ActivationKeys::EnterAndSpace,
+        );
+    }
+    pub fn install_with_keys<W: Widget>(
+        &self,
+        widget: &mut W,
+        ctx: &mut BuildContext,
+        scope: &Bindings,
+        disabled: &StateCell<bool>,
+        keys: gfx_ui::interaction::ActivationKeys,
+    ) {
+        widget.activation_keys(keys);
         let handle = widget.interaction_handle();
         let control = self.clone();
         scope.watch(disabled, move |disabled| {
@@ -96,7 +113,12 @@ impl Control {
         let control = self.clone();
         widget.on_keyboard_input(ctx, move |e, _| {
             // Native button Enter activates immediately; Space retains the pressed visual until release.
-            if e.event.logical_key == Key::Named(NamedKey::Space) {
+            if matches!(
+                keys,
+                gfx_ui::interaction::ActivationKeys::EnterAndSpace
+                    | gfx_ui::interaction::ActivationKeys::Space
+            ) && e.event.logical_key == Key::Named(NamedKey::Space)
+            {
                 control.space_changed(e.event.state == ElementState::Pressed);
             }
             Ok(())

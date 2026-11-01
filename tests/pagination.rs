@@ -1,0 +1,316 @@
+use gfx_ui_shadcn::{
+    button::{ButtonEvents, ButtonSize},
+    gfx_ui::{
+        build::Widget,
+        layout::StyleExt,
+        prelude::px,
+        semantics::SemanticRole,
+        testing::{semantic_snapshot, with_build_context},
+        var::StateCell,
+    },
+    pagination::*,
+    style::Style,
+    theme::{FONT_INTER, Theme},
+};
+#[test]
+fn links_publish_live_current_page_without_selection_or_identity_changes() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let active = StateCell::new(false);
+        let disabled = StateCell::new(false);
+        let mut link = PaginationLink::build(ctx).unwrap();
+        link.configure(
+            ctx,
+            &theme,
+            PaginationLinkProps {
+                label: "2",
+                is_active: Some(&active),
+                disabled: Some(&disabled),
+                ..Default::default()
+            },
+            ButtonEvents::default(),
+        )
+        .unwrap();
+        let id = link.id();
+        for (current, unavailable) in [(false, false), (true, false), (true, true), (false, false)]
+        {
+            active.set(current);
+            disabled.set(unavailable);
+            let s = semantic_snapshot(&mut *link, ctx, (200.0, 80.0)).unwrap();
+            let n = s
+                .nodes
+                .iter()
+                .find(|n| n.role == SemanticRole::Button)
+                .unwrap();
+            assert_eq!(n.current_page, Some(current));
+            assert_eq!(n.selected, None);
+            assert_eq!(n.disabled, unavailable);
+            assert_eq!(n.focusable, !unavailable);
+            assert_eq!(link.id(), id);
+        }
+        let next = StateCell::new(true);
+        link.configure(
+            ctx,
+            &theme,
+            PaginationLinkProps {
+                label: "3",
+                is_active: Some(&next),
+                ..Default::default()
+            },
+            ButtonEvents::default(),
+        )
+        .unwrap();
+        active.set(false);
+        disabled.set(true);
+        let s = semantic_snapshot(&mut *link, ctx, (200.0, 80.0)).unwrap();
+        let n = s
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Button)
+            .unwrap();
+        assert_eq!(n.current_page, Some(true));
+        assert!(!n.disabled);
+    });
+}
+#[test]
+fn all_sizes_follow_the_shared_button_recipe_and_ellipsis_is_decorative() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut link = PaginationLink::build(ctx).unwrap();
+        let mut ellipsis = PaginationEllipsis::build(ctx).unwrap();
+        for style in [Style::Nova, Style::Vega] {
+            theme.style.set(style);
+            for size in [
+                ButtonSize::Xs,
+                ButtonSize::Sm,
+                ButtonSize::Default,
+                ButtonSize::Lg,
+                ButtonSize::IconXs,
+                ButtonSize::IconSm,
+                ButtonSize::Icon,
+                ButtonSize::IconLg,
+            ] {
+                link.configure(
+                    ctx,
+                    &theme,
+                    PaginationLinkProps {
+                        label: "8",
+                        size,
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                )
+                .unwrap();
+                semantic_snapshot(&mut *link, ctx, (300.0, 80.0)).unwrap();
+                let (w, h) = link.root.root.get_size();
+                let recipe = style.button(size, theme.tokens.get_val().radius);
+                assert_eq!(h, recipe.height);
+                if recipe.square {
+                    assert_eq!(w, h);
+                }
+            }
+            ellipsis.configure(&theme).unwrap();
+            ellipsis.automation_id("decorative");
+            let s = semantic_snapshot(&mut *ellipsis, ctx, (200.0, 80.0)).unwrap();
+            assert!(s.nodes.is_empty());
+            let side = if style == Style::Nova { 32.0 } else { 36.0 };
+            assert_eq!(ellipsis.root.get_size(), (side, side));
+        }
+    });
+}
+#[test]
+fn directional_parts_keep_official_asymmetric_padding_and_compact_labels() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let compact = StateCell::new(false);
+        let mut previous = PaginationPrevious::build(ctx).unwrap();
+        let mut next = PaginationNext::build(ctx).unwrap();
+        previous
+            .configure(
+                ctx,
+                &theme,
+                PaginationDirectionProps {
+                    compact: Some(&compact),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        next.configure(
+            ctx,
+            &theme,
+            PaginationDirectionProps {
+                compact: Some(&compact),
+                ..Default::default()
+            },
+            ButtonEvents::default(),
+        )
+        .unwrap();
+        for (style, height, pw, nw, cw) in [
+            (Style::Nova, 32.0, 98.078125, 71.328125, 34.0),
+            (Style::Vega, 36.0, 100.078125, 73.328125, 36.0),
+        ] {
+            theme.style.set(style);
+            compact.set(false);
+            semantic_snapshot(&mut *previous, ctx, (400.0, 80.0)).unwrap();
+            let actual = previous.root.root.root.get_size();
+            assert!((actual.0 - pw).abs() < 0.05, "{style:?}: {actual:?}");
+            assert_eq!(actual.1, height);
+            let s = semantic_snapshot(&mut *next, ctx, (400.0, 80.0)).unwrap();
+            assert!(
+                s.nodes
+                    .iter()
+                    .any(|n| n.name.as_deref() == Some("Go to next page"))
+            );
+            assert!((next.root.root.root.get_size().0 - nw).abs() < 0.05);
+            compact.set(true);
+            semantic_snapshot(&mut *previous, ctx, (400.0, 80.0)).unwrap();
+            semantic_snapshot(&mut *next, ctx, (400.0, 80.0)).unwrap();
+            assert_eq!(previous.root.root.root.get_size(), (cw, height));
+            assert_eq!(next.root.root.root.get_size(), (cw, height));
+            assert!(!previous.root.root.label.is_visible());
+        }
+    });
+}
+#[test]
+fn invalid_replacement_preserves_the_current_link_and_its_sources() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let active = StateCell::new(true);
+        let mut link = PaginationLink::build(ctx).unwrap();
+        link.configure(
+            ctx,
+            &theme,
+            PaginationLinkProps {
+                label: "Keep",
+                is_active: Some(&active),
+                ..Default::default()
+            },
+            ButtonEvents::default(),
+        )
+        .unwrap();
+        assert!(
+            link.configure(
+                ctx,
+                &theme,
+                PaginationLinkProps {
+                    label: "Lost",
+                    leading_icon: Some("<broken"),
+                    ..Default::default()
+                },
+                ButtonEvents::default()
+            )
+            .is_err()
+        );
+        active.set(false);
+        let s = semantic_snapshot(&mut *link, ctx, (200.0, 80.0)).unwrap();
+        let n = s
+            .nodes
+            .iter()
+            .find(|n| n.role == SemanticRole::Button)
+            .unwrap();
+        assert_eq!(n.name.as_deref(), Some("Keep"));
+        assert_eq!(n.current_page, Some(false));
+    });
+}
+#[test]
+fn structural_parts_keep_external_children_and_their_semantic_domains() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut nav = Pagination::build(ctx).unwrap();
+        nav.configure(None);
+        let snapshot = semantic_snapshot(&mut *nav, ctx, (600.0, 80.0)).unwrap();
+        assert!(
+            snapshot
+                .nodes
+                .iter()
+                .any(|n| n.role == SemanticRole::Navigation
+                    && n.name.as_deref() == Some("pagination"))
+        );
+        let mut content = PaginationContent::build(ctx).unwrap();
+        content.configure(&theme, None);
+        let (child, _) = content
+            .root
+            .handle()
+            .push_with::<PaginationItem, _>(|item, _| {
+                item.configure();
+                item.root.width(px(32.0)).height(px(32.0));
+                Ok(())
+            })
+            .unwrap();
+        for style in [Style::Nova, Style::Vega] {
+            theme.style.set(style);
+            content.configure(&theme, None);
+            let snapshot = semantic_snapshot(&mut *content, ctx, (600.0, 80.0)).unwrap();
+            assert!(snapshot.nodes.iter().any(|n| n.role == SemanticRole::List));
+            assert!(
+                snapshot
+                    .nodes
+                    .iter()
+                    .any(|n| n.role == SemanticRole::ListItem)
+            );
+            assert!(content.root.contains(child));
+        }
+    });
+}
+
+#[test]
+fn content_direction_changes_order_without_replacing_items_or_retaining_old_sources() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let rtl = StateCell::new(false);
+        let mut content = PaginationContent::build(ctx).unwrap();
+        content.configure(&theme, Some(&rtl));
+        for (name, width) in [("First", 20.0), ("Second", 30.0)] {
+            content
+                .root
+                .handle()
+                .push_with::<PaginationItem, _>(move |item, _| {
+                    item.configure();
+                    item.root
+                        .width(px(width))
+                        .height(px(16.0))
+                        .accessible_name(name);
+                    Ok(())
+                })
+                .unwrap();
+        }
+        let mut identities = None;
+        for direction in [false, true, false] {
+            rtl.set(direction);
+            let snapshot = semantic_snapshot(&mut *content, ctx, (200.0, 50.0)).unwrap();
+            let first = snapshot
+                .nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("First"))
+                .unwrap();
+            let second = snapshot
+                .nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("Second"))
+                .unwrap();
+            assert_eq!(first.bounds.x > second.bounds.x, direction);
+            let ids = (first.id, second.id);
+            if let Some(expected) = identities {
+                assert_eq!(ids, expected);
+            } else {
+                identities = Some(ids);
+            }
+        }
+        content.configure(&theme, None);
+        rtl.set(true);
+        let snapshot = semantic_snapshot(&mut *content, ctx, (200.0, 50.0)).unwrap();
+        let first = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("First"))
+            .unwrap();
+        let second = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Second"))
+            .unwrap();
+        assert!(first.bounds.x < second.bounds.x);
+    });
+}

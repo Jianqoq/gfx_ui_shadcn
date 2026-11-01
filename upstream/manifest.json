@@ -885,10 +885,21 @@
         "PaginationNext",
         "PaginationPrevious"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/pagination.rs",
+      "semantic_tests": [
+        "tests/pagination.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-pagination.png",
+        "docs/screenshots/native-pagination-vega.png",
+        "docs/screenshots/native-pagination-narrow.png",
+        "docs/screenshots/native-pagination-narrow-vega.png",
+        "docs/screenshots/browser-pagination.png",
+        "docs/screenshots/browser-pagination-vega.png",
+        "docs/screenshots/browser-pagination-narrow.png",
+        "docs/screenshots/browser-pagination-narrow-vega.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

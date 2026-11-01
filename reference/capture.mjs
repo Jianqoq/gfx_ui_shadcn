@@ -1,3 +1,4 @@
+import {capturePagination} from "./capture-pagination.mjs";
 import {captureTypography} from "./capture-typography.mjs";
 import {captureToggleGroups} from "./capture-toggle-groups.mjs";
 import {captureToggles} from "./capture-toggles.mjs";
@@ -232,6 +233,7 @@ try {
   await captureAlerts(page,artifacts);
   await captureToggles(page,artifacts);
   await captureToggleGroups(page,artifacts);
+  await capturePagination(page,artifacts);
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

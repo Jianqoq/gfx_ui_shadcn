@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Ninety-one release tests and ten native acceptance scenarios pass, with separate Nova/Vega Field, Label and ButtonGroup runs.
+Vega has separate size recipes. Release tests and native acceptance scenarios cover the implemented foundation, including separate Nova/Vega Field, Label and ButtonGroup runs.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -462,3 +462,29 @@ After the shared rule change, all 122 release tests, strict Clippy/formatting an
 Nova/Vega interaction/capture scenes pass. The 11 paired Nova Field nodes have equal Y positions
 and heights, including the 65px wrapper and y=476.5 following button. Fresh native and official
 browser screenshots/metrics accompany this audit. These checks do not mark all components verified.
+
+
+## Native Pagination parts
+
+All seven Pagination exports have native parts, six release semantic/edge tests and paired
+Nova/Vega light/dark captures at wide and narrow viewport sizes. Real native and pinned browser
+scenarios verify Enter-only activation for the href-backed reference, nonactivating Space,
+current-page replacement, Tab/Shift+Tab, preserved focus and the exact 640px text breakpoint.
+The source's accessible next/previous names survive hidden text; ellipsis is not exposed.
+
+The checkpoint has 128 passing native release tests. Thirteen corresponding links in each style
+cover all eight Button sizes plus previous/numbered/next parts. Their measured position and size
+differences are below 0.01 logical px; `node reference/compare-pagination.mjs` independently checks
+the saved native/browser evidence. This measurement is geometry evidence, not a claim of matching
+all font antialiasing pixels or every composition case. See [Pagination usage](pagination.md).
+
+Pagination remains `in_progress`: complete anchor/render attribute composition, installer-enabled
+RTL icon transformation, arbitrary link content/inherited typography and the inherited Vega Button
+shadow/motion differences still need implementation or verification. Default-source RTL flow is
+captured separately from an RTL-transformed install. These are remaining parity work.
+
+![Native Pagination](screenshots/native-pagination.png)
+
+![Official Pagination](screenshots/browser-pagination.png)
+
+![Native compact Pagination](screenshots/native-pagination-narrow.png)

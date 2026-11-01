@@ -28,6 +28,9 @@ use std::rc::Rc;
 pub struct ButtonProps<'a> {
     pub label: &'a str,
     pub variant: ButtonVariant,
+    /// Reactive recipe selection without rebuilding the button or retiring focus.
+    pub variant_source: Option<&'a StateCell<ButtonVariant>>,
+    pub activation_keys: gfx_ui::interaction::ActivationKeys,
     pub size: ButtonSize,
     pub disabled: Option<&'a StateCell<bool>>,
     pub invalid: Option<&'a StateCell<bool>>,
@@ -101,9 +104,13 @@ impl Button {
             .expanded
             .cloned()
             .unwrap_or_else(|| StateCell::new(false));
+        let variant_source = props
+            .variant_source
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(props.variant));
         let initial = button_colors(
             theme.tokens.get_val(),
-            props.variant,
+            variant_source.get_val(),
             self.control.state.get_val(),
             expanded.get_val(),
             invalid.get_val(),
@@ -121,24 +128,30 @@ impl Button {
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
-        self.control
-            .install(self.root.as_mut(), ctx, &self.bindings, &disabled);
+        self.control.install_with_keys(
+            self.root.as_mut(),
+            ctx,
+            &self.bindings,
+            &disabled,
+            props.activation_keys,
+        );
         let tokens = theme.tokens.clone();
         let state = self.control.state.clone();
-        let variant = props.variant;
+        let variant = variant_source.clone();
         let invalid_source = invalid.clone();
         let expanded_source = expanded.clone();
         let target = self.bindings.cell(
             [
                 tokens.dependency(),
                 state.dependency(),
+                variant_source.dependency(),
                 invalid.dependency(),
                 expanded.dependency(),
             ],
             move || {
                 button_colors(
                     tokens.get_val(),
-                    variant,
+                    variant.get_val(),
                     state.get_val(),
                     expanded_source.get_val(),
                     invalid_source.get_val(),
@@ -274,13 +287,16 @@ impl Button {
         self.label.wrap(TextWrap::None);
         self.label.visible(!props.label.is_empty());
         let state = self.control.state.clone();
-        self.label
-            .underline(&self.bindings.cell([state.dependency()], move || {
-                (variant == ButtonVariant::Link
+        let variant = variant_source;
+        self.label.underline(&self.bindings.cell(
+            [state.dependency(), variant.dependency()],
+            move || {
+                (variant.get_val() == ButtonVariant::Link
                     && state.get_val().hovered
                     && !state.get_val().disabled)
                     .then_some(underline)
-            }));
+            },
+        ));
         for (icon, document) in [(&mut self.leading, leading), (&mut self.trailing, trailing)] {
             let m = metrics.clone();
             let icon_size = self.bindings.cell([m.dependency()], move || {

@@ -341,3 +341,23 @@ a soft-wrap byte boundary can belong to either visual line, RTL logical start is
 right edge, and ligature carets use the same grapheme advances as pointer hits. Empty lines honor
 alignment. The pinned core isolates that geometry and has failing-first wrap/RTL/empty regressions;
 it preserves shared line tops/heights and the initial unshaped IME fallback.
+
+
+Pagination keeps the official seven-part hierarchy as independently composable native widgets.
+Navigation, list and list-item roots are real dynamic containers. Current-page metadata is separate
+from selected/checked/focus state and reaches native accessibility. Ellipsis is wholly excluded,
+including its hidden descriptive copy. Applications own their page model and navigation callback;
+Pagination does not invent page-count state or change the current page itself.
+
+PaginationLink binds its active cell to Button's shared reactive variant source. Changing active
+state retargets the existing visual recipe and preserves the node, focus, callbacks and parsed
+icons. Replacing the source retires its watcher; failed icon validation leaves the previous link
+and its bindings intact. The shared control now accepts an explicit ActivationKeys policy so
+Enter-only navigation has neither Space activation nor a false Space pressed visual. Ordinary
+Button retains Enter+Space as its default.
+
+Previous/Next keep their physical asymmetric padding and default accessible names when their
+text is hidden. Their default <640px rule watches logical window size before layout and only
+publishes when the breakpoint changes; an explicit compact source can override it. This is the
+source's viewport breakpoint, not a pagination-container breakpoint. Theme/style changes retain
+caller children and use the source's 2px/4px list gaps and 32px/36px ellipsis footprints.
