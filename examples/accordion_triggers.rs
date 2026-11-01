@@ -1,23 +1,25 @@
-//! The real Header/Trigger parts, with the same optional-panel composition as the source fixture.
+//! Official Accordion anatomy; SHADCN_CONTENT adds real mount-scoped editable bodies.
 use gfx_ui_shadcn::{
     accordion::{
-        Accordion, AccordionEvents, AccordionItem, AccordionItemEvents, AccordionItemProps,
-        AccordionState, AccordionTrigger, AccordionTriggerProps,
+        Accordion, AccordionContent, AccordionContentProps, AccordionEvents, AccordionItem,
+        AccordionItemEvents, AccordionItemProps, AccordionState, AccordionTrigger,
+        AccordionTriggerProps,
     },
     button::{Button, ButtonEvents, ButtonProps},
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
-        elements::{DynChildren, Rect, Text},
+        elements::{DynChildren, DynSlot, Rect, Text},
         input::{Key, NamedKey},
         layout::StyleExt,
-        lib::taffy::FlexWrap,
+        lib::taffy::{Display, FlexWrap},
         macros::{app, component},
         prelude::*,
-        text::TextWeight,
+        text::{TextWeight, TextWrap},
         var::{State, StateCell},
     },
+    input::{Input, InputEvents, InputProps, InputState},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
 };
@@ -30,6 +32,24 @@ fn append(log: &State<String>, value: String) {
         format!("{old} | {value}")
     });
 }
+#[component(hierarchy:root {trigger panel})]
+struct Disclosure {
+    #[child]
+    root: Rect,
+    #[child]
+    trigger: AccordionTrigger,
+    #[child]
+    panel: AccordionContent,
+}
+#[component(hierarchy:root {paragraph input})]
+struct Body {
+    #[child]
+    root: Rect,
+    #[child]
+    paragraph: Text,
+    #[child]
+    input: DynSlot,
+}
 #[component(hierarchy:root {heading accordion {first second third} controls log})]
 struct Panel {
     #[child]
@@ -39,11 +59,11 @@ struct Panel {
     #[child]
     accordion: Accordion,
     #[child]
-    first: AccordionItem<AccordionTrigger>,
+    first: AccordionItem<Disclosure>,
     #[child]
-    second: AccordionItem<AccordionTrigger>,
+    second: AccordionItem<Disclosure>,
     #[child]
-    third: AccordionItem<AccordionTrigger>,
+    third: AccordionItem<Disclosure>,
     #[child]
     controls: DynChildren,
     #[child]
@@ -114,7 +134,8 @@ impl Panel {
                     Ok(())
                 }),
             )?;
-            item.content.configure(
+            item.content.root.display(Display::Block);
+            item.content.trigger.configure(
                 ctx,
                 &theme,
                 &item.context(),
@@ -124,8 +145,69 @@ impl Panel {
                 },
             )?;
             item.content
+                .trigger
                 .button_mut()
                 .automation_id(format!("{prefix}-trigger-{id}"));
+            item.content
+                .panel
+                .automation_id(format!("{prefix}-content-{id}"));
+            if std::env::var_os("SHADCN_CONTENT").is_some() {
+                let theme = theme.clone();
+                let body_theme = theme.clone();
+                let prefix = prefix.to_owned();
+                let context = item.context();
+                item.content.panel.configure::<Body, _>(
+                    ctx,
+                    &theme,
+                    &context,
+                    AccordionContentProps::default(),
+                    move |body, _ctx| {
+                        body.root.display(Display::Block).width(pct(100.0));
+                        let text = match id {
+                            "first" => "Yes. It follows the WAI-ARIA design pattern.",
+                            "second" => "Yes. Compose native content inside each item.",
+                            _ => "This panel is disabled.",
+                        };
+                        body.paragraph
+                            .text(text.to_owned())
+                            .family(FONT_FAMILY)
+                            .font_size(14.0)
+                            .line_height(20.0)
+                            .weight(TextWeight::NORMAL)
+                            .color(body_theme.tokens.get_val().foreground)
+                            .width(pct(100.0));
+                        body.paragraph.wrap(TextWrap::WordOrGlyph);
+                        body.input.display(Display::Block).width(pct(100.0));
+                        if id == "second" {
+                            body.paragraph.margin_bottom(px(16.0));
+                            let theme = body_theme.clone();
+                            let prefix = prefix.clone();
+                            body.input
+                                .handle()
+                                .set_with::<Input, _>(move |input, ctx| {
+                                    input.configure(
+                                        ctx,
+                                        &theme,
+                                        &InputState::new("Fresh body"),
+                                        InputProps {
+                                            accessible_name: "Body state",
+                                            ..Default::default()
+                                        },
+                                        InputEvents::default(),
+                                    )?;
+                                    input.automation_id(format!("{prefix}-body-input"));
+                                    input
+                                        .root
+                                        .text
+                                        .automation_id(format!("{prefix}-body-input-text"));
+                                    Ok(())
+                                })
+                                .map_err(anyhow::Error::from)?;
+                        }
+                        Ok(())
+                    },
+                )?;
+            }
         }
         self.controls
             .flex_direction(flex_row())
@@ -219,9 +301,14 @@ struct Demo {
     window: Window<Scene>,
 }
 fn main() -> anyhow::Result<()> {
+    let width = std::env::var("SHADCN_TEST_WIDTH")
+        .ok()
+        .map(|w| w.parse())
+        .transpose()?
+        .unwrap_or(920);
     let mut window = Window::new(WindowConfig {
-        title: "shadcn/ui - Native Accordion triggers".into(),
-        width: 920,
+        title: "shadcn/ui - Native Accordion".into(),
+        width,
         height: 640,
         pixel_align: false,
         default_font: Some(FONT_FAMILY),
@@ -237,13 +324,24 @@ fn main() -> anyhow::Result<()> {
         } else {
             "nova"
         };
+        let content = std::env::var_os("SHADCN_CONTENT").is_some();
+        let fixture = if content {
+            "accordions"
+        } else {
+            "accordion-triggers"
+        };
+        let fixture = if width == 920 {
+            fixture.to_owned()
+        } else {
+            format!("{fixture}-{width}")
+        };
         window=window.spawn_automation_test(1,gfx_ui::automation::AutomationScenario::new("native-accordion-triggers")
-            .step("ordinary Tab order, disabled focus, activation and Root veto",move|ui|async move{
+            .step("ordinary Tab order, disabled focus, activation and Root veto",move|ui|{let fixture=fixture.clone();async move{
                 ui.wait_for_id("light-trigger-first").visible().await?;ui.move_mouse((910.0,630.0)).await?;ui.wait_until_idle(Duration::from_secs(2)).await?;
-                ui.screenshot_full().await?.save(format!("artifacts/native-accordion-triggers-{style}.png"))?;
+                ui.screenshot_full().await?.save(format!("artifacts/native-{fixture}-{style}.png"))?;
                 let snapshot=ui.semantics_snapshot().await?;
                 let rows=snapshot.nodes.iter().filter_map(|n|n.automation_id.as_ref().map(|id|{let b=n.bounds;serde_json::json!({"id":id,"x":b.x,"y":b.y,"width":b.width,"height":b.height,"expanded":n.expanded,"disabled":n.disabled,"focusable":n.focusable})})).collect::<Vec<_>>();
-                std::fs::write(format!("artifacts/native-accordion-triggers-{style}.json"),serde_json::to_string_pretty(&rows)?)?;
+                std::fs::write(format!("artifacts/native-{fixture}-{style}.json"),serde_json::to_string_pretty(&rows)?)?;
                 ui.find_by_id("light-trigger-first").await?.focus().await?;
                 ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;ui.wait_for_id("light-trigger-first").focused(true).await?;
                 ui.press_key(Key::Named(NamedKey::Tab)).await?;ui.wait_for_id("light-trigger-second").focused(true).await?;
@@ -251,11 +349,34 @@ fn main() -> anyhow::Result<()> {
                 ui.press_key(Key::Named(NamedKey::Space)).await?;
                 assert_eq!(ui.semantics_snapshot().await?.unique_node_by_automation_id("light-trigger-disabled").unwrap().expanded,Some(false));
                 ui.find_by_id("light-trigger-first").await?.focus().await?;ui.wait_until_idle(Duration::from_secs(2)).await?;
-                ui.screenshot_full().await?.save(format!("artifacts/native-accordion-triggers-{style}-focus.png"))?;
+                ui.screenshot_full().await?.save(format!("artifacts/native-{fixture}-{style}-focus.png"))?;
                 ui.press_key(Key::Named(NamedKey::Space)).await?;
                 ui.wait_for_id("light-events").value("item:first:false | root:").await?;
                 ui.find_by_id("light-trigger-second").await?.click().await?;
                 ui.wait_for_id("light-events").value("item:first:false | root: | item:second:true | root:second").await?;
+                if content {
+                    ui.wait_for_id("light-body-input").value("Fresh body").await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let snapshot=ui.semantics_snapshot().await?;
+                    let text=snapshot.unique_node_by_automation_id("light-body-input-text").expect("editable body text");
+                    assert!(if width<768 { text.bounds.height>20.0 } else { text.bounds.height==20.0 },
+                        "late-mounted Input has the wrong responsive line height at {width}: {:?}",text.bounds);
+
+                    ui.find_by_id("light-body-input").await?.set_value("Changed body").await?;
+                    ui.find_by_id("light-trigger-second").await?.click().await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    assert!(ui.semantics_snapshot().await?.unique_node_by_automation_id("light-body-input").is_none());
+                    ui.find_by_id("light-trigger-second").await?.click().await?;
+                    ui.wait_for_id("light-body-input").value("Fresh body").await?;
+                    ui.find_by_id("light-keep").await?.click().await?;
+                    ui.find_by_id("light-body-input").await?.set_value("Retained body").await?;
+                    ui.find_by_id("light-trigger-second").await?.click().await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    ui.find_by_id("light-trigger-second").await?.click().await?;
+                    ui.wait_for_id("light-body-input").value("Retained body").await?;
+                    ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    ui.screenshot_full().await?.save(format!("artifacts/native-{fixture}-{style}-retained.png"))?;
+                }
                 ui.find_by_id("light-veto").await?.click().await?;ui.find_by_id("light-trigger-first").await?.click().await?;
                 ui.wait_until_idle(Duration::from_secs(2)).await?;
                 assert_eq!(ui.semantics_snapshot().await?.unique_node_by_automation_id("light-trigger-first").unwrap().expanded,Some(false));
@@ -264,7 +385,7 @@ fn main() -> anyhow::Result<()> {
                 let snapshot=ui.semantics_snapshot().await?;let second=snapshot.unique_node_by_automation_id("light-trigger-second").unwrap();
                 assert!(second.disabled&&second.focusable&&second.focused);assert_eq!(second.expanded,Some(true));
                 Ok(())
-            }));
+            }}));
     }
     AppRunner::new(Demo { window }).run(())
 }

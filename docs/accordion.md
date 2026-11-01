@@ -12,8 +12,10 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   ordinary Tab order, focusable ARIA disability, pointer suppression, focus ring, hover underline,
   live Item/Root rebinding and swapped Lucide chevrons. `control_id()` addresses the actual button;
   StyleExt edits the source button and `header_mut()` addresses its generated h3 wrapper.
-- Pending: Item index/state-attribute adapters, `AccordionContent`, animated mounting/measurement,
-  search reveal/retention and complete four-part native/browser acceptance.
+- Implemented: `AccordionContent` with real typed body factories, clipped native height keyframes,
+  mount-scoped local state, retained/searchable overrides, labelled region and explicit search reveal.
+- Pending: Item index/state adapters and inherited body typography/descendant recipes. Complete
+  four-part style/interaction acceptance remains required before verification.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
 ## Source requirements
@@ -55,11 +57,11 @@ application requests remain independent of input disability. Actual Item removal
 callback resources and retires weak contexts. These enforce native ownership and proposal rules;
 they are not layout workarounds.
 
-Source Item index is separately exposed as state; that native adapter remains pending. Panel is a labelled region; aria-controls is emitted by the
-trigger only while open. Closed panels unmount by default after their exit transition, with
+Source Item index is separately exposed as state; that native adapter remains pending. Panel is a
+labelled region; aria-controls is emitted by the trigger only while open. Closed panels unmount by default after their exit transition, with
 keepMounted and hiddenUntilFound overrides. Initially open panels suppress their first open
-animation; search reveal skips author motion once. These remaining lifecycle cases must be
-implemented and tested before verification.
+animation; search reveal skips author motion once. These lifecycle cases are implemented with
+focused tests and native editable-body acceptance; they do not prove the pending descendant styles.
 
 Nova uses 10px vertical trigger/panel-bottom padding; Vega uses 16px. Both use 14px medium trigger
 text, a transparent one-pixel trigger border, 16px muted chevrons, a focus-visible ring and
@@ -103,8 +105,8 @@ All layout remains delegated to official Taffy; no engine patch or sizing compen
 
 The SDK revision now publishes ordered `controls` relationships and a distinct Region role through
 native accessibility. Trigger controls are resolved only when open and when the referenced native
-part is present in the current semantic domain. Full native Panel creation/label relationships and
-animation are still pending. No missing public Content part is represented by a placeholder.
+part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; inherited content
+styles and Item state adapters remain pending. No missing part is represented by a placeholder.
 
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
 opacity. One retained palette track follows the source 150ms standard curve; disabled opacity is
@@ -118,3 +120,46 @@ child had referenced the padding box and lost one pixel on every edge. The faile
 check in `compare_accordions.py` samples the actual outer bands in both Nova/Vega focus captures;
 it allows two RGB channel levels for renderer/browser quantization. This fixes the paint-primitive
 choice, without changing Taffy, introducing a sizing probe, or compensating for a layout defect.
+
+
+## Content lifecycle and evidence
+
+`AccordionContent::configure` installs a typed factory called on each real mount, not on every
+frame or state change. Reconfiguring a live part replaces its sources and future mount factory;
+reactive application values update a currently mounted body. Configuration does not replay the
+application factory into live local state. A superseded queued factory cannot run caller setup. A committed reservation whose setup was
+skipped must be physically retired before a newly reopened value can initialize a fresh body;
+a focused lifecycle regression prevents a blank candidate from being mistaken for an open panel.
+Default closed bodies are removed after their exit completes. `keep_mounted` retains local state;
+`hidden_until_found` forces retention even when an explicit keep override is false. Hidden retained
+bodies do not appear in semantics or ordinary interaction. The native `context().reveal()` hook is
+for a host's find/search integration; it is not a claim that gfx_ui has browser find-in-page.
+It uses the cancelable Item -> Root transaction, waits for controlled publication and skips only
+the accepted next open animation. An already open Item is not toggled by search.
+
+There is one reusable paused native timeline per Content. The pinned CSS is a 200ms ease-out
+keyframe (`cubic-bezier(0,0,.58,1)`), independently of the shared 150ms control transition.
+Browser interruption measurements confirm that a direction change restarts at the authored
+0/full-height endpoint for a full duration; CSS transition reversal shortening would be incorrect.
+Initially open bodies skip that first keyframe. Both prepare and post-layout commit enter through
+one policy so a same-frame dynamic commit cannot bypass the initial/search suppression flags.
+That ordering defect and an incorrectly retired region-label binding both have failed-first tests.
+
+The expanded body is measured at its final width independently of the clipping host. A width or
+content change updates natural dimensions without restarting the current native track. No body,
+input state, glyph or application factory is rebuilt by animation/resize. Pending mutation and
+animation completions are lease checked; actual retirement releases bindings, callbacks and
+factory ownership, including retained widget handles. Pending body setup holds only a weak owner.
+
+`tests/accordion_content.rs` covers real node destruction/remount, retained identity, default closed
+laziness, root/part overrides, search cancellation/controlled publication, failed candidate rollback,
+foreign windows, queued replacement, initial open, the native keyframe curve/reversal and responsive
+wrapped-content height. `SHADCN_CAPTURE=1 SHADCN_CONTENT=1` on `accordion_triggers` executes actual
+native keyboard, veto, disabled and editable-state destruction/retention in Nova and Vega.
+The browser fixture composes the same official Input child. `compare_accordions.py` compares all
+12 full-composition Triggers and four initially open Panels in addition to the optional-panel scene.
+
+Body text in that authored example explicitly supplies its font and paragraph recipe. Arbitrary
+native children do not yet inherit the source Panel's text-sm, link underline and non-last paragraph
+margin rules. That shared typography/style seam is still required for full Accordion parity; the
+manifest therefore remains `in_progress`.

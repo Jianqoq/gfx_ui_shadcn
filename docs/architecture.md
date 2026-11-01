@@ -575,8 +575,8 @@ ARIA-disabled focus policy and Nova/Vega recipe, with separate input/visual modu
 whole normal hit subtree while retaining Tab focus and window-level portals. Style and selection
 updates retain node/glyph identity. Window/liveness validation precedes hook replacement; tokenized
 part leases prevent obsolete cleanup from removing a newer registration. Typed Item content keeps
-its authored layout mode; only intrinsic content hosts receive block flow. Native Content and Item
-index adapters remain pending; this checkpoint is not full Accordion parity.
+its authored layout mode; only intrinsic content hosts receive block flow. Native Content lifecycle is implemented; Item index and
+inherited body styles remain pending; this checkpoint is not full Accordion parity.
 
 ## Native text dependency checkpoint
 
@@ -594,4 +594,30 @@ regenerated from the exact published Git dependencies, with their real keyboard,
 cancellation, twelve-rectangle and focus-band acceptance. The Inter 14/16px light/dark samples
 retain 2.8-4.7% edge-uncertainty excess versus the browser and ink within 1.1%; these are sample
 measurements, not a universal sharpness score or pixel-identity claim. Font validation does not
-constitute full Accordion verification: native Content and Item index adapters remain pending.
+constitute full Accordion verification: Item index and inherited body typography remain pending.
+
+
+## Accordion Content ownership
+
+Content uses a real DynSlot and mount-scoped typed body factory. Selection/source changes retain
+that physical body until default exit completion; retention/search policies preserve it while
+hiding native semantics and hits. Search reveal is an explicit host hook through the same
+cancelable Item transaction. One reusable 200ms ease-out keyframe drives only the clip height;
+its authored endpoint restart differs intentionally from the shared CSS-transition retargeter.
+Final-width body measurement updates the target on resize without rebuilding the factory or
+restarting time. Initial/search motion suppression is shared by prepare and post-layout commits.
+Window identity, weak setup captures and operation serials own queued mutations and retirement.
+Permanent region-label derivations have a separate lifetime from replaceable configuration
+subscriptions. Full typography/descendant inheritance and Item index adapters remain unverified.
+
+
+## Responsive Input initialization
+
+Both pinned Input and Textarea styles use `text-base md:text-sm`: 16px below the 768px logical
+window breakpoint, 14px at/above it. Vega's previous unconditional 16px branch was incorrect.
+The full Accordion editable-body capture revealed that difference and now checks native text
+geometry in wide and narrow windows. Late controls initialize from Core's current viewport input
+before observing future resize events; waiting for the next resize produced incorrect first-paint
+metrics in dynamically mounted bodies. Focused tests cover both styles and fractional breakpoints.
+This corrects the common Input/Textarea recipe and initialization; there is no scene-specific
+font override or Taffy change.

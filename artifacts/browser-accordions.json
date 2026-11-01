@@ -30,7 +30,14 @@
           "width": 16,
           "height": 16
         },
-        "panel": "region"
+        "panel": "region",
+        "panelBox": {
+          "id": "light-content-first",
+          "x": 24,
+          "y": 106,
+          "width": 412,
+          "height": 30
+        }
       },
       {
         "id": "light-trigger-second",
@@ -60,7 +67,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "light-trigger-disabled",
@@ -90,7 +98,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-first",
@@ -120,7 +129,14 @@
           "width": 16,
           "height": 16
         },
-        "panel": "region"
+        "panel": "region",
+        "panelBox": {
+          "id": "dark-content-first",
+          "x": 484,
+          "y": 106,
+          "width": 412,
+          "height": 30
+        }
       },
       {
         "id": "dark-trigger-second",
@@ -150,7 +166,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-disabled",
@@ -180,16 +197,17 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       }
     ],
     "motion": {
       "duration": "0.2s",
       "easing": "ease-out",
-      "height": 50.65625,
-      "scrollHeight": 74
+      "height": 53.390625,
+      "scrollHeight": 78
     },
-    "events": "item:second:true | root:second | item:second:false | root: | item:second:true | root:second | item:first:true | root:first",
+    "events": "item:first:false | root: | item:second:true | root:second | item:second:false | root: | item:second:true | root:second | item:second:false | root: | item:second:true | root:second | item:first:true | root:first",
     "triggers": [
       {
         "id": "light-trigger-first",
@@ -218,7 +236,9 @@
           "y": 75,
           "width": 16,
           "height": 16
-        }
+        },
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "light-trigger-second",
@@ -248,7 +268,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "light-trigger-disabled",
@@ -278,7 +299,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-first",
@@ -307,7 +329,9 @@
           "y": 75,
           "width": 16,
           "height": 16
-        }
+        },
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-second",
@@ -337,7 +361,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-disabled",
@@ -367,7 +392,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       }
     ]
   },
@@ -402,7 +428,14 @@
           "width": 16,
           "height": 16
         },
-        "panel": "region"
+        "panel": "region",
+        "panelBox": {
+          "id": "light-content-first",
+          "x": 24,
+          "y": 118,
+          "width": 412,
+          "height": 36
+        }
       },
       {
         "id": "light-trigger-second",
@@ -432,7 +465,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "light-trigger-disabled",
@@ -462,7 +496,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-first",
@@ -492,7 +527,14 @@
           "width": 16,
           "height": 16
         },
-        "panel": "region"
+        "panel": "region",
+        "panelBox": {
+          "id": "dark-content-first",
+          "x": 484,
+          "y": 118,
+          "width": 412,
+          "height": 36
+        }
       },
       {
         "id": "dark-trigger-second",
@@ -522,7 +564,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-disabled",
@@ -552,16 +595,17 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       }
     ],
     "motion": {
       "duration": "0.2s",
       "easing": "ease-out",
-      "height": 54.765625,
-      "scrollHeight": 80
+      "height": 60.234375,
+      "scrollHeight": 88
     },
-    "events": "item:second:true | root:second | item:second:false | root: | item:second:true | root:second | item:first:true | root:first",
+    "events": "item:first:false | root: | item:second:true | root:second | item:second:false | root: | item:second:true | root:second | item:second:false | root: | item:second:true | root:second | item:first:true | root:first",
     "triggers": [
       {
         "id": "light-trigger-first",
@@ -590,7 +634,9 @@
           "y": 81,
           "width": 16,
           "height": 16
-        }
+        },
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "light-trigger-second",
@@ -620,7 +666,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "light-trigger-disabled",
@@ -650,7 +697,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-first",
@@ -679,7 +727,9 @@
           "y": 81,
           "width": 16,
           "height": 16
-        }
+        },
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-second",
@@ -709,7 +759,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       },
       {
         "id": "dark-trigger-disabled",
@@ -739,7 +790,8 @@
           "width": 16,
           "height": 16
         },
-        "panel": null
+        "panel": null,
+        "panelBox": null
       }
     ]
   }

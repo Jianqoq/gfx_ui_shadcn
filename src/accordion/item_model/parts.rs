@@ -6,6 +6,9 @@ pub(in crate::accordion) struct ItemReading {
     pub open: bool,
     pub disabled: bool,
     pub panel: Option<ElementId>,
+    pub trigger: Option<ElementId>,
+    pub keep_mounted: bool,
+    pub hidden_until_found: bool,
 }
 impl AccordionItemContext {
     pub(in crate::accordion) fn changes(&self) -> anyhow::Result<StateCell<u64>> {
@@ -28,6 +31,9 @@ impl AccordionItemContext {
             open: state.value.get_ref().contains(&value),
             disabled: disabled || state.disabled.get_val(),
             panel: model.0.parts.get()[1].map(|part| part.0),
+            trigger: model.0.parts.get()[0].map(|part| part.0),
+            keep_mounted: state.keep_mounted.get_val(),
+            hidden_until_found: state.hidden_until_found.get_val(),
         })
     }
     pub(in crate::accordion) fn register_part(

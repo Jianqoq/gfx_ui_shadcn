@@ -108,22 +108,18 @@ impl TextControl {
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
-        let narrow = StateCell::new(false);
+        // A popup/factory can mount after the last resize. Seed from this frame's viewport;
+        // the event below then handles actual future resizes without replaying old events.
+        let narrow = StateCell::new(ctx.viewport_size().is_some_and(|size| size.0 < 768.0));
         let small = narrow.clone();
         self.root.on_viewport_resize_before_layout(ctx, move |e| {
             small.set_if_changed(e.event.width < 768.0);
             Ok(())
         });
-        let style = theme.style.clone();
-        let font = self
-            .bindings
-            .cell([style.dependency(), narrow.dependency()], move || {
-                if style.get_val() == Style::Vega || narrow.get_val() {
-                    16.0
-                } else {
-                    14.0
-                }
-            });
+        // Both source styles use text-base md:text-sm. Vega does not force a larger font.
+        let font = self.bindings.cell([narrow.dependency()], move || {
+            if narrow.get_val() { 16.0 } else { 14.0 }
+        });
         let f = font.clone();
         let line = self.bindings.cell([f.dependency()], move || {
             if f.get_val() == 16.0 { 24.0 } else { 20.0 }

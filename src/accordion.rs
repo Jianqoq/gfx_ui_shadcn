@@ -1,9 +1,13 @@
 //! Native Accordion parts and transactional values from the pinned Base UI primitive.
+mod content;
 mod item;
 mod item_model;
 mod model;
 mod state;
 mod trigger;
+pub use content::{
+    AccordionContent, AccordionContentContext, AccordionContentProps, AccordionContentStatus,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,

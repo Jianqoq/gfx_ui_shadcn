@@ -181,3 +181,95 @@ fn invalid_input_replacement_preserves_the_previous_control_and_source() {
         );
     });
 }
+
+#[test]
+fn both_source_styles_use_the_medium_breakpoint_instead_of_a_fixed_vega_font() {
+    use gfx_ui_shadcn::{style::Style, theme::Mode};
+    with_build_context(|ctx| {
+        let theme = Theme::new(Mode::Light, Style::Vega);
+        let mut input = Input::build(ctx).unwrap();
+        input
+            .configure(
+                ctx,
+                &theme,
+                &InputState::new("Desktop input"),
+                InputProps {
+                    accessible_name: "Desktop",
+                    ..Default::default()
+                },
+                InputEvents::default(),
+            )
+            .unwrap();
+        let mut textarea = Textarea::build(ctx).unwrap();
+        textarea
+            .configure(
+                ctx,
+                &theme,
+                &TextareaState::new("Desktop textarea"),
+                TextareaProps {
+                    accessible_name: "Desktop textarea",
+                    ..Default::default()
+                },
+                TextareaEvents::default(),
+            )
+            .unwrap();
+        // Both pinned styles have text-base md:text-sm; style alone cannot force 16px.
+        assert_eq!(input.root.text.get_font_size(), 14.0);
+        assert_eq!(textarea.root.text.get_font_size(), 14.0);
+        theme.style.set(Style::Nova);
+        assert_eq!(input.root.text.get_font_size(), 14.0);
+        assert_eq!(textarea.root.text.get_font_size(), 14.0);
+    });
+}
+
+#[test]
+fn late_inputs_seed_the_actual_window_breakpoint_with_fractional_boundary_coverage() {
+    use gfx_ui_shadcn::gfx_ui::elements::Rect;
+    use gfx_ui_shadcn::{style::Style, theme::Mode};
+    with_build_context(|ctx| {
+        let mut frame = Rect::build(ctx).unwrap();
+        for width in [640.0, 767.5, 768.0, 960.0] {
+            semantic_snapshot(&mut *frame, ctx, (width, 640.0)).unwrap();
+            for style in [Style::Nova, Style::Vega] {
+                let theme = Theme::new(Mode::Light, style);
+                let mut input = Input::build(ctx).unwrap();
+                input
+                    .configure(
+                        ctx,
+                        &theme,
+                        &InputState::new("Mounted later"),
+                        InputProps {
+                            accessible_name: "Late",
+                            ..Default::default()
+                        },
+                        InputEvents::default(),
+                    )
+                    .unwrap();
+                let mut textarea = Textarea::build(ctx).unwrap();
+                textarea
+                    .configure(
+                        ctx,
+                        &theme,
+                        &TextareaState::new("Mounted later"),
+                        TextareaProps {
+                            accessible_name: "Late textarea",
+                            ..Default::default()
+                        },
+                        TextareaEvents::default(),
+                    )
+                    .unwrap();
+                let expected = if width < 768.0 { 16.0 } else { 14.0 };
+                assert_eq!(
+                    input.root.text.get_font_size(),
+                    expected,
+                    "Input {style:?} at {width}"
+                );
+                assert_eq!(
+                    textarea.root.text.get_font_size(),
+                    expected,
+                    "Textarea {style:?} at {width}"
+                );
+            }
+        }
+    });
+}

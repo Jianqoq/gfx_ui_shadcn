@@ -74,3 +74,23 @@ for scene in source:
         # Browser/renderer 8-bit alpha rounding can differ by one channel level.
         assert difference <= 2, (style, "focus ring", x, y, ref(x, y), native(x, y))
 print("Both native focus rings match the source's outer three-pixel band")
+
+
+# Complete four-part compositions use the same authored Text and Input children. Native Panel
+# geometry is measured from its real clipping host, not inferred from the Trigger's new position.
+full_count = 0
+for scene in source:
+    native = json.loads((root / f"native-accordions-{scene['style']}.json").read_text(encoding="utf-8"))
+    for expected in scene["initial"]:
+        rows = [row for row in native if row["id"] == expected["id"]]
+        assert len(rows) == 1, (scene["style"], "full Trigger", expected["id"])
+        delta = max(abs(rows[0][key] - value) for key, value in expected["box"].items())
+        assert delta <= 0.02, (scene["style"], expected["id"], delta)
+        if expected["panelBox"] is not None:
+            box = expected["panelBox"]
+            panels = [row for row in native if row["id"] == box["id"]]
+            assert len(panels) == 1, (scene["style"], "Panel", box["id"])
+            delta = max(abs(panels[0][key] - value) for key, value in box.items() if key != "id")
+            assert delta <= 0.02, (scene["style"], box["id"], delta)
+            full_count += 1
+print(f"12 complete-composition Triggers and {full_count} open Panels match browser geometry")

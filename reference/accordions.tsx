@@ -1,6 +1,7 @@
 import * as React from "react";
 import {Accordion, AccordionItem, AccordionTrigger, AccordionContent} from "./generated/components/accordion";
 import {Button} from "./generated/components/button";
+import {Input} from "./generated/components/input";
 export function Accordions({style, theme}) {
   return <div style={{display:"flex",width:920,minHeight:640}}>{["light","dark"].map(mode =>
     <AccordionPanel key={mode} mode={mode} style={style} theme={theme}/>)}</div>;
@@ -23,7 +24,7 @@ function AccordionPanel({mode, style, theme}) {
         ["disabled","Disabled item","This panel is disabled."]].map(([id,label,body]) =>
         <AccordionItem key={id} value={id} disabled={id==="disabled"} onOpenChange={open=>trace(`item:${id}:${open}`)} data-testid={`${mode}-item-${id}`}>
           <AccordionTrigger data-testid={`${mode}-trigger-${id}`}>{label}</AccordionTrigger>
-          {showContent?<AccordionContent data-testid={`${mode}-content-${id}`}><p>{body}</p>{id==="second"?<input data-testid={`${mode}-body-input`} defaultValue="Fresh body" style={{font:"inherit",border:"1px solid var(--input)",height:28,padding:4,width:200}}/>:null}</AccordionContent>:null}
+          {showContent?<AccordionContent data-testid={`${mode}-content-${id}`}><p>{body}</p>{id==="second"?<Input data-testid={`${mode}-body-input`} aria-label="Body state" defaultValue="Fresh body"/>:null}</AccordionContent>:null}
         </AccordionItem>)}
     </Accordion>
     <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
