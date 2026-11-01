@@ -685,5 +685,24 @@ Reconfiguration still clears the existing batch and may register a new batch for
 
 The renderer pin includes native hyperlink role and separate destination metadata. Addresses
 reach automation/AccessKit without overloading a label/value or inventing activation/focus.
-This is a prerequisite for the pending prose link implementation, not evidence that native links
-or the full Accordion recipe have been completed.
+This metadata prerequisite alone does not prove native link styling or completion of the full
+Accordion recipe. Text-link acceptance and the remaining composition work are recorded below.
+
+
+### Native text-link policy and source decoration
+
+TextLink separates routing/activation from its source skin. It keeps a stable layout/control host,
+a Text label and an out-of-flow focus cue. A weak prose context applies only within actual native
+ancestry, cached across unchanged frames. Its hover provider declares only foreground, preserving
+outer type metrics and explicit Text declarations; color changes use Core's paint-only path.
+Navigation requires a host handler and destination together. Invalid/foreign/retired configurations
+fail before replacing bindings. Replacement/window cleanup retires old route guards, while URL
+metadata remains separate from names/values. Removing href revokes activation/focus and resumes
+cursor inheritance without disabling hover. The placeholder's visible content is exposed as static
+text; raw native Text drawing cannot be assumed to supply an anchor's accessible name automatically.
+
+The source auto-focus cue paints a 2px device-fitted stroke at rest despite its 1px computed CSS
+outline width. Only that cue opts into pixel fitting; its layout/control/Text keep exact coordinates.
+This addresses the failed-first actual focus-band comparison, rather than adjusting Taffy sizing.
+The generic PNG reader is shared by Accordion and prose-link comparisons. The new text helper
+has real source/native acceptance; rich inline composition/full component gates remain open.

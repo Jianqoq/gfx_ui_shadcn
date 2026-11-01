@@ -1,0 +1,165 @@
+//! Text anchors use native activation; navigation belongs to the host application.
+mod skin;
+use super::ProseContext;
+use crate::{bindings::Bindings, interaction::Control, theme::Theme};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    elements::{Rect, Text},
+    input::CursorIcon,
+    interaction::{ActivationKeys, component_event::Activated},
+    layout::LayoutTreeScope,
+    macros::component,
+    scene::event_ctx::EventCtx,
+    semantics::SemanticRole,
+    var::StateCell,
+};
+use std::{cell::Cell, rc::Rc};
+
+#[derive(Clone, Copy, Default)]
+pub struct TextLinkProps<'a> {
+    pub label: &'a str,
+    /// None is a non-navigable anchor placeholder; Some("") is still a real destination.
+    pub href: Option<&'a str>,
+    pub accessible_name: Option<&'a str>,
+}
+pub type TextLinkHandler = Rc<dyn Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()>>;
+#[derive(Clone, Default)]
+pub struct TextLinkEvents {
+    pub on_activate: Option<TextLinkHandler>,
+}
+impl TextLinkEvents {
+    /// The host decides how absolute, relative and fragment destinations navigate.
+    pub fn new(
+        handler: impl Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()> + 'static,
+    ) -> Self {
+        Self {
+            on_activate: Some(Rc::new(handler)),
+        }
+    }
+}
+
+/// A native text link, or anchor placeholder. Text typography remains inherited; StyleExt edits
+/// its layout/focus host and `label` exposes explicit text declarations. It does not launch a URL.
+#[component(hierarchy:root {label ring},initialize:initialize,prepare:prepare)]
+pub struct TextLink {
+    #[child]
+    pub root: Rect,
+    #[child]
+    pub label: Text,
+    #[child]
+    #[overlay]
+    ring: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(Control::default())]
+    control: Control,
+    #[default(None)]
+    window: Option<LayoutTreeScope>,
+    #[default(None)]
+    context: Option<ProseContext>,
+    #[default(StateCell::new(false))]
+    scoped: StateCell<bool>,
+    #[default(None)]
+    prepared: Option<(u64, bool)>,
+}
+impl TextLink {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.window = Some(ctx.tree.scope().clone());
+        self.initialize_skin();
+        self.bindings.attach(ctx, self.id())
+    }
+    fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.window.as_ref() == Some(ctx.tree.scope()),
+            "TextLink belongs to another window"
+        );
+        anyhow::ensure!(ctx.tree.has_node(self.id()), "TextLink has retired");
+        Ok(())
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: Option<&ProseContext>,
+        props: TextLinkProps<'_>,
+        events: TextLinkEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.validate(ctx)?;
+        if let Some(context) = context {
+            context.validate(ctx)?;
+        }
+        if props.href.is_some() != events.on_activate.is_some() {
+            return Err(anyhow::anyhow!(
+                "TextLink needs both a destination and navigation handler, or neither"
+            )
+            .into());
+        }
+        self.bindings.clear();
+        self.root.drop_events(ctx)?;
+        self.context = context.cloned();
+        self.prepared = None;
+        let current = Rc::new(Cell::new(true));
+        let retire = current.clone();
+        self.bindings.on_retire(move || retire.set(false));
+        self.control.install_with_keys(
+            self.root.as_mut(),
+            ctx,
+            &self.bindings,
+            &StateCell::new(false),
+            ActivationKeys::Enter,
+        );
+        self.label.text(props.label.to_owned());
+        let actionable = props.href.is_some();
+        self.bind_skin(ctx, theme, actionable)?;
+        // A raw native Text is drawing content, not a browser text node. Publish the control's
+        // default name explicitly so its visible label is never an unnamed native Link.
+        self.root
+            .accessible_name(props.accessible_name.unwrap_or(props.label));
+        match (props.href, events.on_activate) {
+            (Some(href), Some(handler)) => {
+                self.root
+                    .semantic_role(SemanticRole::Link)
+                    .semantic_url(href);
+                self.root.cursor_icon(CursorIcon::Pointer);
+                let href = href.to_owned();
+                self.root.on_activated(ctx, move |event| {
+                    if current.get() {
+                        handler(&href, event)?;
+                    }
+                    Ok(())
+                });
+            }
+            _ => {
+                self.root.semantic_role(SemanticRole::Label);
+                self.root.semantics_handle().clear_url();
+                self.root.clear_cursor_icon();
+            }
+        }
+        // Focus handlers and a former configuration can install capabilities. Reset both policies
+        // explicitly so a placeholder still hovers but has no stale Tab/native/default action.
+        self.root
+            .interaction_handle()
+            .set_activation_target(actionable);
+        self.root.interaction_handle().set_focus_target(actionable);
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.validate(ctx)?;
+        let live = self.context.as_ref().is_some_and(ProseContext::is_alive);
+        let key = (ctx.tree.structure_generation(), live);
+        if self.prepared == Some(key) {
+            return Ok(());
+        }
+        let active = self
+            .context
+            .as_ref()
+            .map(|context| context.applies(ctx, self.id()))
+            .transpose()?
+            .unwrap_or(false);
+        self.scoped.set_if_changed(active);
+        self.prepared = Some(key);
+        Ok(())
+    }
+}
+#[cfg(test)]
+mod tests;

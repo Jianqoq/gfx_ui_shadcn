@@ -65,30 +65,36 @@ impl ProseContext {
         );
         Ok(())
     }
-    pub(super) fn paragraph_spacing(
+    pub(super) fn applies(&self, ctx: &BuildContext, id: ElementId) -> anyhow::Result<bool> {
+        Ok(self.descendant_scope(ctx, id)?.is_some())
+    }
+    fn descendant_scope(
         &self,
         ctx: &BuildContext,
         id: ElementId,
-    ) -> anyhow::Result<f32> {
+    ) -> anyhow::Result<Option<Rc<Inner>>> {
         let Some(scope) = self.0.upgrade().filter(|scope| scope.alive.get()) else {
-            return Ok(0.0);
+            return Ok(None);
         };
         anyhow::ensure!(
             scope.window == *ctx.tree.scope(),
             "Prose context belongs to another window"
         );
-        Ok(
-            if ctx
-                .tree
-                .node(id)?
-                .ancestors()
-                .skip(1)
-                .any(|node| node.id() == scope.owner)
-            {
-                scope.paragraph_spacing
-            } else {
-                0.0
-            },
-        )
+        let descendant = ctx
+            .tree
+            .node(id)?
+            .ancestors()
+            .skip(1)
+            .any(|node| node.id() == scope.owner);
+        Ok(descendant.then_some(scope))
+    }
+    pub(super) fn paragraph_spacing(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+    ) -> anyhow::Result<f32> {
+        Ok(self
+            .descendant_scope(ctx, id)?
+            .map_or(0.0, |scope| scope.paragraph_spacing))
     }
 }

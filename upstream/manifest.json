@@ -23,7 +23,8 @@
         "tests/accordion_content.rs",
         "tests/accordion_state.rs",
         "tests/theme_typography.rs",
-        "src/prose/tests.rs"
+        "src/prose/tests.rs",
+        "src/prose/link/tests.rs"
       ],
       "visual_captures": [
         "artifacts/browser-accordion-triggers-nova.png",
@@ -45,7 +46,23 @@
         "artifacts/browser-accordions-vega-retained.png",
         "artifacts/native-accordions-vega.png",
         "artifacts/native-accordions-vega-focus.png",
-        "artifacts/native-accordions-vega-retained.png"
+        "artifacts/native-accordions-vega-retained.png",
+        "artifacts/native-prose-links-nova.png",
+        "artifacts/native-prose-links-nova-hover.png",
+        "artifacts/native-prose-links-nova-placeholder-hover.png",
+        "artifacts/native-prose-links-nova-focus.png",
+        "artifacts/native-prose-links-vega.png",
+        "artifacts/native-prose-links-vega-hover.png",
+        "artifacts/native-prose-links-vega-placeholder-hover.png",
+        "artifacts/native-prose-links-vega-focus.png",
+        "artifacts/browser-prose-links-nova.png",
+        "artifacts/browser-prose-links-nova-hover.png",
+        "artifacts/browser-prose-links-nova-placeholder-hover.png",
+        "artifacts/browser-prose-links-nova-focus.png",
+        "artifacts/browser-prose-links-vega.png",
+        "artifacts/browser-prose-links-vega-hover.png",
+        "artifacts/browser-prose-links-vega-placeholder-hover.png",
+        "artifacts/browser-prose-links-vega-focus.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

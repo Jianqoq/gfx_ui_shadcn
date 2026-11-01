@@ -43,4 +43,6 @@ Use `prose::Paragraph` for native paragraph structure. Within Accordion Content,
 `panel.context().prose()?` supplies actual descendant spacing through
 `paragraph.configure(ctx, Some(&prose))?`. No manually authored 16px spacer is required;
 ordinary/hidden siblings and explicit child margins retain their source semantics.
-See [native prose](docs/prose.md). Generic links are still pending.
+Use `prose::TextLink` with the same weak context for text anchors, with host-owned navigation,
+Enter-only activation and non-navigable placeholders. Typography remains inherited. See
+[native prose](docs/prose.md) for actual browser/native evidence and remaining composition gaps.

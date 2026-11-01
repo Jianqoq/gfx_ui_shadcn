@@ -36,5 +36,37 @@ gaps across light/dark Nova/Vega compositions. The example uses a lone Paragraph
 bodies and a Paragraph + actual Input for editable bodies, without an implementation-only empty
 slot or a hand-authored margin. Official Taffy is unchanged.
 
-The generic link descendant recipe and native hyperlink interaction remain pending. This
-paragraph checkpoint alone does not verify all Accordion parts or the complete registry.
+## Native text anchors
+
+`TextLink` accepts text, an optional destination, an optional accessible-name override and a host
+navigation callback. A destination and handler are supplied together; neither makes an anchor
+placeholder. An empty destination is still a real link. The host resolves/routes the supplied
+string; the library does not invent a browser base URL. Reconfiguration preserves the native node.
+A failed/foreign/retired configuration is rejected before retiring the current callback sources.
+
+With a real ancestor prose context, links and placeholders receive the source underline (3px
+baseline offset, 1px stroke for the reference 14px text) and hover foreground. Idle foreground,
+family, size and line height remain inherited. Actual ancestry is cached by structural generation
+and context liveness. Hover changes only text paint; it does not reshape text or recreate content.
+Typography and route state live separately from the source skin. The visible label supplies the
+native accessible name unless explicitly overridden. A navigable anchor has Link role and its
+own URL; a placeholder publishes ordinary static text without Tab focus or native activation.
+
+Only Enter activates a link; Space does not. Pointer and native/programmatic activation use the
+same host handler and propagate errors. The native auto-focus cue uses a device-fitted 2px stroke
+around the source 1px offset path, while layout/Text remain fractional. A failed-first actual
+pixel comparison caught an incorrectly thin, antialiased 1px cue. The fix changes the cue paint
+policy, not Taffy coordinates or the link's measured box. Old configuration callbacks carry an
+owned retirement guard and cannot navigate after replacement/removal/window teardown.
+
+`reference/prose-links.tsx` composes the pinned official Accordion and Button with native browser
+anchors, including a non-navigable placeholder and descender-heavy text. Browser and native
+scenarios verify Enter/Space, Tab skipping, href/placeholder changes without remounting and a
+fresh local counter after Accordion close/reopen. `compare_prose_links.py` compares 28 actual
+boxes, 16 underline bars, hover colors and the source auto-focus bands across light/dark Nova/Vega.
+The default-name regression failed first: raw native Text does not imply browser name-from-content.
+The component now publishes its name explicitly; the scene's output also declares its native Status.
+
+This helper covers text-labelled anchors. Rich inline anchor-child composition and complete
+four-part/polymorphic Accordion acceptance remain unverified. Neither this helper nor the
+paragraph checkpoint alone completes the registry or permits retiring the App's old library.

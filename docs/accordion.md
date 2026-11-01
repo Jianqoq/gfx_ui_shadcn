@@ -20,8 +20,10 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   retaining their own declarations.
 - Implemented: native Paragraph descendants with actual non-last-sibling spacing and weak
   window-scoped prose contexts. See [native prose](prose.md).
-- Pending: link descendant recipes and native hyperlink behavior. Complete four-part
-  style/interaction acceptance remains required before verification.
+- Implemented: native text-link descendant defaults, readable accessible names, Enter-only
+  navigation and placeholder state, with actual browser/native interaction and pixel evidence.
+- Pending: rich inline anchor-child composition and complete four-part/polymorphic
+  style/interaction acceptance before verification.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
 ## Source requirements
@@ -67,7 +69,7 @@ Source Item index is separately exposed as connected native tree state. Panel is
 labelled region; aria-controls is emitted by the trigger only while open. Closed panels unmount by default after their exit transition, with
 keepMounted and hiddenUntilFound overrides. Initially open panels suppress their first open
 animation; search reveal skips author motion once. These lifecycle cases are implemented with
-focused tests and native editable-body acceptance; they do not prove the pending descendant styles.
+focused tests and native editable-body acceptance; they alone do not prove descendant styles.
 
 Nova uses 10px vertical trigger/panel-bottom padding; Vega uses 16px. Both use 14px medium trigger
 text, a transparent one-pixel trigger border, 16px muted chevrons, a focus-visible ring and
@@ -111,8 +113,8 @@ All layout remains delegated to official Taffy; no engine patch or sizing compen
 
 The SDK revision now publishes ordered `controls` relationships and a distinct Region role through
 native accessibility. Trigger controls are resolved only when open and when the referenced native
-part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; descendant link
-recipes remain pending. No missing part is represented by a placeholder.
+part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; rich inline anchor-child
+recipes remain unverified. No missing part is represented by a placeholder.
 
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
 opacity. One retained palette track follows the source 150ms standard curve; disabled opacity is
@@ -173,8 +175,8 @@ not force a foreground over an application's inherited color. Explicit Input/Tex
 individual overrides, including the responsive Input's 16px narrow-window size.
 
 The native Paragraph recipe now resolves non-last spacing from actual native ancestry/siblings;
-the example no longer authors the margin. Generic link underline/offset/hover and native hyperlink
-behavior remain pending. The manifest remains `in_progress` until that behavior is accepted.
+the example no longer authors the margin. TextLink supplies underline/offset/hover and native hyperlink
+behavior for text anchors; richer anchor-child composition remains unverified. The manifest remains `in_progress` until that behavior is accepted.
 
 ## Item order, render state and frame ownership
 
@@ -206,7 +208,7 @@ fix ownership/publication at their source rather than compensating in a particul
 `tests/accordion_state.rs` covers tree/dynamic order, stable values, rebinds, orientation/disability,
 actual frame delivery, rapid reversal, destructor reads and Root removal before/after layout.
 The Content tests verify that mounted flags survive the actual exit animation, then reset for both
-retained and default bodies. Link descendant recipes are still pending; status stays in_progress.
+retained and default bodies. Rich inline anchor-child composition remains unverified; status stays in_progress.
 
 ## Inherited typography acceptance
 
@@ -221,7 +223,7 @@ retains the same browser fixture. Actual light/dark Nova/Vega scenes cover 920px
 widths. The renderer resolves defaults before shaping/layout, caches ancestor identity/topology,
 releases source subscriptions and owned producers on removal/rebinding, and treats color-only
 updates as paint changes. These are native text/style semantics, not a Taffy patch or per-example
-font compensation. Paragraph spacing is separately accepted through actual native/browser boxes; link recipes remain pending.
+font compensation. Paragraph spacing is separately accepted through actual native/browser boxes; text-link recipes are accepted separately while rich composition remains unverified.
 
 
 ## Native paragraph and window teardown acceptance
@@ -238,3 +240,19 @@ application factory survived window destruction. An explicit on-unmount callback
 run when that context itself is dropped. Content now owns cleanup in a Drop lease and makes
 retirement idempotent, invalidating weak contexts before releasing factories outside model borrows.
 This fixes resource ownership at teardown, rather than adding an example-specific cleanup.
+
+
+## Text-link descendant acceptance
+
+`prose::TextLink` uses the current Panel's weak prose context and real native ancestry. Its default
+accessible name is the displayed label; missing names were caught by a failed-first native semantic
+regression. Navigable links publish separate URL metadata and respond to Enter, pointer and native
+activation. Placeholders remain readable static text, preserve hover styles and skip Tab/actions.
+Their native IDs survive destination changes; default Panel close/reopen instead creates fresh
+body/local state. Foreign/retired/invalid configuration cannot release an existing valid route.
+
+The actual source/native light/dark Nova/Vega scenes match 28 boxes within 0.014 logical px, all
+16 sampled underline bars (including descender text), hover foregrounds and straight auto-focus
+bands. A failed-first pixel assertion caught the too-thin focus cue; only its device-fitted paint
+changed. See [native prose](prose.md) for the interface and remaining composition limitations.
+The overall component remains in_progress until the full source surface is independently accepted.

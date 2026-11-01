@@ -1,0 +1,184 @@
+[
+  {
+    "box": {
+      "height": 42.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 64.0
+    },
+    "focusable": true,
+    "href": null,
+    "id": "light-trigger",
+    "invokable": true,
+    "name": "Inherited link styles"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 136.5615234375,
+      "x": 24.0,
+      "y": 106.0
+    },
+    "focusable": true,
+    "href": "#docs",
+    "id": "light-doc",
+    "invokable": true,
+    "name": "Read documentation"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 128.43359375,
+      "x": 24.0,
+      "y": 138.0
+    },
+    "focusable": false,
+    "href": null,
+    "id": "light-placeholder",
+    "invokable": false,
+    "name": "Placeholder anchor"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 107.693359375,
+      "x": 24.0,
+      "y": 170.0
+    },
+    "focusable": true,
+    "href": "../next",
+    "id": "light-next",
+    "invokable": true,
+    "name": "Next destination"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 140.2734375,
+      "x": 24.0,
+      "y": 202.0
+    },
+    "focusable": true,
+    "href": "#glyphs",
+    "id": "light-glyphs",
+    "invokable": true,
+    "name": "Typography & glyphs"
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 145.5869140625,
+      "x": 24.0,
+      "y": 234.0
+    },
+    "focusable": true,
+    "href": null,
+    "id": "light-toggle",
+    "invokable": true,
+    "name": "Toggle destination"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 35.548828125,
+      "x": 24.0,
+      "y": 278.0
+    },
+    "focusable": false,
+    "href": null,
+    "id": "light-status",
+    "invokable": false,
+    "name": "Ready"
+  },
+  {
+    "box": {
+      "height": 42.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 64.0
+    },
+    "focusable": true,
+    "href": null,
+    "id": "dark-trigger",
+    "invokable": true,
+    "name": "Inherited link styles"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 136.5615234375,
+      "x": 484.0,
+      "y": 106.0
+    },
+    "focusable": true,
+    "href": "#docs",
+    "id": "dark-doc",
+    "invokable": true,
+    "name": "Read documentation"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 128.43359375,
+      "x": 484.0,
+      "y": 138.0
+    },
+    "focusable": false,
+    "href": null,
+    "id": "dark-placeholder",
+    "invokable": false,
+    "name": "Placeholder anchor"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 107.693359375,
+      "x": 484.0,
+      "y": 170.0
+    },
+    "focusable": true,
+    "href": "../next",
+    "id": "dark-next",
+    "invokable": true,
+    "name": "Next destination"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 140.2734375,
+      "x": 484.0,
+      "y": 202.0
+    },
+    "focusable": true,
+    "href": "#glyphs",
+    "id": "dark-glyphs",
+    "invokable": true,
+    "name": "Typography & glyphs"
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 145.5869140625,
+      "x": 484.0,
+      "y": 234.0
+    },
+    "focusable": true,
+    "href": null,
+    "id": "dark-toggle",
+    "invokable": true,
+    "name": "Toggle destination"
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 35.548828125,
+      "x": 484.0,
+      "y": 278.0
+    },
+    "focusable": false,
+    "href": null,
+    "id": "dark-status",
+    "invokable": false,
+    "name": "Ready"
+  }
+]
