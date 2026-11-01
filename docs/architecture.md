@@ -477,3 +477,16 @@ Only the >=640px row gets justify-end; a reversed narrow column uses normal just
 
 Root, Trigger, Close, transaction/dismissal wiring, focus/lifetime policies and automatic enter/exit
 are still pending. The visual fixture explicitly requests focus; it does not claim Root behavior.
+
+
+The source reference now pauses the real nested exit animation: a second Escape closes the parent
+while the inner popup remains mounted and its button remains focused. Parent/child unmount ends
+with focus on the original outer trigger. Both styles also assert the source animation is 100ms
+`ease`, distinct from the common 150ms control transition curve.
+
+Core suspension separates this exit-start boundary from final restoration. The native Dialog-parts
+scene activates a scope in Mounted, then drives suspension through BuildContext preparation after
+Escape. It checks actual native focus, the reappearing background semantics and unchanged popup/
+input identity in all eight visual cases. This is explicit scope acceptance, not a substitute for
+Root-controlled animation/factory unmount. Automatic entry work is tied to its scope, so a rapid
+close cannot dispatch an old entry after suspension; later explicit user focus requests survive.

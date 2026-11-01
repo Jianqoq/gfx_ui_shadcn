@@ -7,11 +7,14 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
+        input::{Key, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
+        scene::event_ctx::{FocusScopeOptions, FocusScopeReturnFocus},
         semantics::SemanticRole,
         text::TextWeight,
+        var::StateCell,
     },
     input::{Input, InputEvents, InputProps, InputState},
     style::Style,
@@ -74,7 +77,7 @@ impl Fields {
         Ok(())
     }
 }
-#[component(hierarchy:root {heading actions {outside trigger imperative} background {copy} dialog},initialize:initialize)]
+#[component(hierarchy:root {heading actions {outside trigger imperative} background {copy} dialog},initialize:initialize,prepare:prepare)]
 struct Scene {
     #[child]
     root: Rect,
@@ -94,8 +97,21 @@ struct Scene {
     copy: Text,
     #[child]
     dialog: DialogContent,
+    #[default(StateCell::new(false))]
+    exit_requested: StateCell<bool>,
 }
 impl Scene {
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if self.exit_requested.get_val() {
+            self.exit_requested.set(false);
+            let before = ctx.focused_element();
+            assert!(
+                ctx.suspend_focus_scope(self.dialog.popup_id(), FocusScopeReturnFocus::Previous)
+            );
+            assert_eq!(ctx.focused_element(), before);
+        }
+        Ok(())
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let style = if std::env::var("SHADCN_STYLE").as_deref() == Ok("vega") {
             Style::Vega
@@ -138,6 +154,7 @@ impl Scene {
             },
             ButtonEvents::default(),
         )?;
+        self.outside.automation_id("outside");
         self.trigger.configure(
             ctx,
             &theme,
@@ -170,6 +187,24 @@ impl Scene {
             DialogContentProps::default(),
             ButtonEvents::default(),
         )?;
+        // Explicit SDK acceptance: release isolation during prepare, leaving these static parts
+        // mounted/focused. Root's automatic transition/factory-unmount controller remains pending.
+        let popup_id = self.dialog.popup_id();
+        self.dialog.root.content.popup.on_mounted(ctx, move |e| {
+            assert!(e.activate_focus_scope_with_options(popup_id, FocusScopeOptions::default()));
+            Ok(())
+        });
+        let exit = self.exit_requested.clone();
+        self.dialog
+            .root
+            .content
+            .popup
+            .on_dismiss_requested(ctx, move |e| {
+                assert!(e.focused_element().is_some());
+                exit.set(true);
+                e.request_redraw();
+                Ok(())
+            });
         self.dialog.root.content.popup.automation_id("content");
         let popup = self.dialog.root.content.popup.semantics_handle();
         let t = theme.clone();
@@ -357,6 +392,24 @@ fn main() -> anyhow::Result<()> {
                     std::fs::write(
                         format!("artifacts/native-dialog-parts-{style}-{mode}{suffix}.json"),
                         serde_json::to_string_pretty(&nodes)?,
+                    )?;
+                    assert!(snapshot.unique_node_by_automation_id("outside").is_none());
+                    let before = snapshot.unique_node_by_automation_id("name").unwrap().id;
+                    ui.press_key(Key::Named(NamedKey::Escape)).await?;
+                    ui.wait_for_id("outside").visible().await?;
+                    ui.wait_for_id("name").focused(true).await?;
+                    let exiting = ui.semantics_snapshot().await?;
+                    let after = exiting.unique_node_by_automation_id("name").unwrap().id;
+                    assert_eq!(before, after);
+                    assert!(exiting.unique_node_by_automation_id("content").is_some());
+                    std::fs::write(
+                        format!("artifacts/native-dialog-exit-{style}-{mode}{suffix}.json"),
+                        serde_json::to_string_pretty(&serde_json::json!({
+                            "outside_initially_isolated": true,
+                            "outside_released": exiting.unique_node_by_automation_id("outside").is_some(),
+                            "focus_retained": before == after,
+                            "popup_remains_mounted": exiting.unique_node_by_automation_id("content").is_some()
+                        }))?,
                     )?;
                     Ok(())
                 },

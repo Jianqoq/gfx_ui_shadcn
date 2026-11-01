@@ -6473,5 +6473,84 @@
         false
       ]
     }
+  },
+  {
+    "kind": "nested-exit-handoff",
+    "innerExit": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ]
+      },
+      "focus": {
+        "id": "nested-close",
+        "text": "Close nested",
+        "tag": "BUTTON"
+      }
+    },
+    "handoff": {
+      "state": {
+        "open": false,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          },
+          {
+            "open": false,
+            "reason": "escape-key",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ]
+      },
+      "focus": {
+        "id": "nested-close",
+        "text": "Close nested",
+        "tag": "BUTTON"
+      },
+      "innerMounted": 1
+    },
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ]
+    },
+    "finalFocus": {
+      "id": "trigger",
+      "text": "Edit profile",
+      "tag": "BUTTON"
+    }
   }
 ]

@@ -597,3 +597,12 @@ not verified; geometry evidence does not prove complete font raster or behaviora
 ![Native Nova Dialog parts](screenshots/native-dialog-parts-nova-light.png)
 
 ![Native narrow dark Vega Dialog parts](screenshots/native-dialog-parts-vega-dark-narrow.png)
+
+
+Dialog's next lifecycle prerequisite has separate real evidence: the official nested-exit case
+keeps child animation paused, confirms immediate parent Escape ownership and eventual restoration
+to the outer trigger. Core release tests cover suspension, all independent boundary domains,
+idempotence, explicit/suppressed final focus, reopening, parent-first removal and rapid close before
+automatic entry dispatch. The native parts window also exercises the public prepare/event bridge,
+checking released background semantics with retained popup/input identity and committed focus.
+Root factory, controlled transactions and automatic enter/exit are still pending native work.

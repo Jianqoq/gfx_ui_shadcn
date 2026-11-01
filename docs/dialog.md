@@ -24,3 +24,12 @@ Required remaining behavior includes controlled/managed open state, cancelable a
 transactions, native trigger/close composition, nested scopes, mode-specific background isolation,
 initial/final focus policies, factory mounting/unmounting, source enter/exit timing, outside/Escape
 and imperative actions, and completion callbacks. These remain in scope before Dialog is verified.
+
+
+The same native fixture explicitly exercises the SDK exit boundary after its screenshot: Escape
+sets an owner state, prepare releases the scope, background semantics become available, and the
+original input remains focused with the same ID while the popup stays mounted. This validates the
+published BuildContext/EventCtx bridge. It intentionally does not claim the missing Root's 100ms
+animation, completion callback or factory teardown. The official paused nested-exit case records
+that the parent already owns Escape during a child's exit; focus returns only after final removal.
+The pinned enter/exit timing function is `ease`, not the shared control transition curve.

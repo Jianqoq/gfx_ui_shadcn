@@ -35,7 +35,7 @@ export async function captureDialogs(page,artifacts) {
     const nodes=await read(page);
     const popup=nodes.find(n=>n.id==="content");
     assert.equal(popup.width,style==="nova"?384:448);
-    assert.equal(popup.duration,"0.1s");
+    assert.equal(popup.duration,"0.1s"); assert.equal(popup.easing,"ease");
     assert.equal(popup.modal,null);
     assert.equal(nodes.find(n=>n.slot==="dialog-overlay").blur,"blur(4px)");
     await page.mouse.move(950,710);
@@ -151,6 +151,30 @@ export async function captureDialogs(page,artifacts) {
     assert.equal(final.id,"outside");
     evidence.push({kind,moved,final,state:await state(page)});
   }
+  // Keep the inner popup mounted in its real exit animation while testing ownership handoff.
+  await start(); await settle(page);
+  await page.getByTestId("nested-trigger").click(); await settle(page);
+  await page.evaluate(() => {
+    document.addEventListener("animationstart", event => {
+      if (event.animationName === "exit" && ["content", "nested-content"].includes(event.target.getAttribute("data-testid")))
+        event.target.getAnimations().forEach(animation => animation.pause());
+    });
+  });
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelector('[data-testid="nested-content"]')?.getAnimations().some(a => a.playState === "paused"));
+  const innerExit = { state: await state(page), focus: await focus(page) };
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelector('[data-testid="content"]')?.getAnimations().some(a => a.playState === "paused"));
+  const handoff = { state: await state(page), focus: await focus(page),
+    innerMounted: await page.getByTestId("nested-content").count() };
+  assert.equal(innerExit.state.open, true); assert.equal(innerExit.state.nested, false);
+  assert.equal(innerExit.focus.id, "nested-close");
+  assert.equal(handoff.state.open, false); assert.equal(handoff.state.nested, false);
+  assert.equal(handoff.state.events.at(-1).reason, "escape-key");
+  assert.equal(handoff.innerMounted, 1); assert.equal(handoff.focus.id, "nested-close");
+  await page.locator('[data-slot="dialog-content"]').evaluateAll(nodes => nodes.forEach(n => n.getAnimations().forEach(a => a.finish())));
+  await page.getByTestId("content").waitFor({state:"hidden"});
+  evidence.push({ kind: "nested-exit-handoff", innerExit, handoff, final: await state(page), finalFocus: await focus(page) });
   await fs.writeFile(path.join(artifacts,"browser-dialogs.json"),JSON.stringify(evidence,null,2)+"\n");
 }
 if(process.argv[1]===import.meta.filename){
