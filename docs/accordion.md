@@ -5,10 +5,11 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
 
 ## Current implementation
 
-- Implemented: `Accordion` native root, retained arbitrary child content, weak window-scoped
-  context, default/controlled values and cancelable/error-returning proposals.
-- Pending: `AccordionItem`, `AccordionTrigger`, `AccordionContent`, their styles, actual keyboard
-  and accessibility acceptance, animated mounting/measurement, and native/browser captures.
+- Implemented: `Accordion` native root and `AccordionItem` retained decorated body, stable generated
+  values, weak window-scoped contexts, default/controlled values and shared cancelable/error-returning
+  Item -> Root proposals. Item accepts arbitrary typed or dynamic native content.
+- Pending: Item index/state-attribute adapters, `AccordionTrigger`, `AccordionContent`, their styles,
+  actual keyboard/accessibility acceptance, animated mounting/measurement, and native/browser captures.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
 ## Source requirements
@@ -36,8 +37,21 @@ opacity apply to its disabled state; preserve focused keyboard semantics instead
 hard-disabled button policy. Trigger default Header is provided by the Base primitive. Chevron
 up/down are swapped on expansion; do not replace that behavior with a rotation animation.
 
-An omitted Item value uses a stable generated ID, not its CompositeList index. Item index is
-still separately exposed as state. Panel is a labelled region; aria-controls is emitted by the
+An omitted Item value uses a stable generated ID, not its CompositeList index. Reconfiguring or
+reordering the native Item retains that fallback; explicit duplicate values share open state.
+The native border resolves the actual last sibling before layout, including non-Item siblings.
+Its topology cache reads live child IDs without allocating or walking Item bodies. Item itself
+installs no focus or activation target and does not hard-disable its arbitrary descendants.
+
+Item onOpenChange and Root onValueChange share one transaction. An Item cancellation/error,
+retirement or Root configuration replacement prevents the older Root callback/commit. The Root
+captures the value revision before either callback so an explicit application write from Item is
+preserved. Input disability is checked before callbacks and again before commit; explicit
+application requests remain independent of input disability. Actual Item removal releases its
+callback resources and retires weak contexts. These enforce native ownership and proposal rules;
+they are not layout workarounds.
+
+Source Item index is separately exposed as state; that native adapter remains pending. Panel is a labelled region; aria-controls is emitted by the
 trigger only while open. Closed panels unmount by default after their exit transition, with
 keepMounted and hiddenUntilFound overrides. Initially open panels suppress their first open
 animation; search reveal skips author motion once. These remaining lifecycle cases must be

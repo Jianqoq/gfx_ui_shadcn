@@ -1,5 +1,8 @@
 use gfx_ui_shadcn::{
-    accordion::{Accordion, AccordionEvents, AccordionState},
+    accordion::{
+        Accordion, AccordionEvents, AccordionItem, AccordionItemEvents, AccordionItemProps,
+        AccordionState,
+    },
     gfx_ui::{
         build::Widget,
         elements::Rect,
@@ -191,5 +194,340 @@ fn caller_content_is_a_direct_child_of_the_public_accordion_root() {
             Some(root.id()),
             "source Root must not add a layout wrapper"
         );
+    });
+}
+
+#[test]
+fn item_owns_a_stable_generated_value_and_reads_live_root_configuration() {
+    with_build_context(|ctx| {
+        let theme = gfx_ui_shadcn::theme::Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        let first = AccordionState::default();
+        root.configure(ctx, &first, AccordionEvents::default())
+            .unwrap();
+        let mut item: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps::default(),
+            AccordionItemEvents::default(),
+        )
+        .unwrap();
+        let context = item.context();
+        let generated = context.value().unwrap();
+        let mut other: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        other
+            .configure(
+                ctx,
+                &theme,
+                &root.context(),
+                AccordionItemProps::default(),
+                AccordionItemEvents::default(),
+            )
+            .unwrap();
+        assert_ne!(generated, other.context().value().unwrap());
+        context.request_open(true).unwrap();
+        assert_eq!(&*first.value.get_ref(), std::slice::from_ref(&generated));
+        assert!(context.is_open().unwrap());
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps::default(),
+            AccordionItemEvents::default(),
+        )
+        .unwrap();
+        assert_eq!(context.value().unwrap(), generated);
+        let replacement = AccordionState::default();
+        root.configure(ctx, &replacement, AccordionEvents::default())
+            .unwrap();
+        assert!(!context.is_open().unwrap());
+        replacement.disabled.set(true);
+        assert!(context.is_disabled().unwrap());
+        context.request_open(true).unwrap();
+        assert_eq!(&*replacement.value.get_ref(), &[generated]);
+    });
+}
+
+#[test]
+fn item_callback_precedes_root_and_shares_cancellation_and_explicit_publications() {
+    with_build_context(|ctx| {
+        let theme = gfx_ui_shadcn::theme::Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        let state = AccordionState::default();
+        let order = Rc::new(RefCell::new(Vec::new()));
+        let seen = order.clone();
+        root.configure(
+            ctx,
+            &state,
+            AccordionEvents::new(move |_, _| {
+                seen.borrow_mut().push("root");
+                Ok(())
+            }),
+        )
+        .unwrap();
+        let mut item: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        let seen = order.clone();
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps {
+                value: Some("a"),
+                ..Default::default()
+            },
+            AccordionItemEvents::new(move |next, _| {
+                assert!(next);
+                seen.borrow_mut().push("item");
+                Ok(())
+            }),
+        )
+        .unwrap();
+        item.context().request_open(true).unwrap();
+        assert_eq!(&*order.borrow(), &["item", "root"]);
+        assert_eq!(&*state.value.get_ref(), &["a"]);
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps {
+                value: Some("a"),
+                ..Default::default()
+            },
+            AccordionItemEvents::new(|_, details| {
+                details.cancel();
+                Ok(())
+            }),
+        )
+        .unwrap();
+        order.borrow_mut().clear();
+        assert!(!item.context().request_open(false).unwrap());
+        assert!(order.borrow().is_empty(), "canceled Item called Root");
+        assert_eq!(&*state.value.get_ref(), &["a"]);
+        let published = state.value.clone();
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps {
+                value: Some("a"),
+                ..Default::default()
+            },
+            AccordionItemEvents::new(move |_, _| {
+                published.set(vec!["application".into()]);
+                Ok(())
+            }),
+        )
+        .unwrap();
+        item.context().request_open(false).unwrap();
+        assert_eq!(
+            &*state.value.get_ref(),
+            &["application"],
+            "Item publication was overwritten by an older Root proposal"
+        );
+    });
+}
+
+#[test]
+fn item_border_follows_actual_sibling_order_including_non_items() {
+    with_build_context(|ctx| {
+        let theme = gfx_ui_shadcn::theme::Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        root.configure(ctx, &AccordionState::default(), AccordionEvents::default())
+            .unwrap();
+        let context = root.context();
+        let item_id = Rc::new(Cell::new(None));
+        let output = item_id.clone();
+        root.root
+            .handle()
+            .push_with::<AccordionItem<Rect>, _>(move |item, ctx| {
+                output.set(Some(item.id()));
+                item.configure(
+                    ctx,
+                    &theme,
+                    &context,
+                    AccordionItemProps::default(),
+                    AccordionItemEvents::default(),
+                )?;
+                item.content.width(px(100.0)).height(px(30.0));
+                Ok(())
+            })
+            .unwrap();
+        semantic_snapshot(&mut *root, ctx, (320.0, 240.0)).unwrap();
+        let id = item_id.get().unwrap();
+        assert_eq!(ctx.tree.size(id).unwrap().1, 30.0);
+        let (tail, _) = root
+            .root
+            .handle()
+            .push_with::<Rect, _>(|child, _| {
+                child.height(px(20.0));
+                Ok(())
+            })
+            .unwrap();
+        semantic_snapshot(&mut *root, ctx, (320.0, 240.0)).unwrap();
+        assert_eq!(
+            ctx.tree.size(id).unwrap().1,
+            31.0,
+            "non-Item sibling must still make this not-last"
+        );
+        root.root.handle().remove(tail).unwrap();
+        semantic_snapshot(&mut *root, ctx, (320.0, 240.0)).unwrap();
+        assert_eq!(ctx.tree.size(id).unwrap().1, 30.0);
+    });
+}
+
+#[test]
+fn explicit_item_values_are_not_indexes_and_duplicate_values_share_open_state() {
+    with_build_context(|ctx| {
+        let theme = gfx_ui_shadcn::theme::Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        let state = AccordionState::controlled(State::new(vec!["shared".into()]));
+        root.configure(ctx, &state, AccordionEvents::default())
+            .unwrap();
+        let own_disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(false);
+        let mut first: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        first
+            .configure(
+                ctx,
+                &theme,
+                &root.context(),
+                AccordionItemProps {
+                    value: Some("shared"),
+                    disabled: Some(&own_disabled),
+                },
+                AccordionItemEvents::default(),
+            )
+            .unwrap();
+        let mut second: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        second
+            .configure(
+                ctx,
+                &theme,
+                &root.context(),
+                AccordionItemProps {
+                    value: Some("shared"),
+                    ..Default::default()
+                },
+                AccordionItemEvents::default(),
+            )
+            .unwrap();
+        assert!(first.context().is_open().unwrap());
+        assert!(second.context().is_open().unwrap());
+        own_disabled.set(true);
+        assert!(first.context().is_disabled().unwrap());
+        assert!(!second.context().is_disabled().unwrap());
+        first.context().request_open(false).unwrap();
+        assert!(
+            first.context().is_open().unwrap(),
+            "controlled Item committed without its owner"
+        );
+        state.value.set(Vec::new());
+        assert!(!first.context().is_open().unwrap());
+        assert!(!second.context().is_open().unwrap());
+    });
+}
+
+#[test]
+fn failed_or_root_canceled_item_requests_never_publish_and_replacement_retires_sources() {
+    with_build_context(|ctx| {
+        let theme = gfx_ui_shadcn::theme::Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        let state = AccordionState::default();
+        let root_calls = Rc::new(Cell::new(0));
+        let count = root_calls.clone();
+        root.configure(
+            ctx,
+            &state,
+            AccordionEvents::new(move |_, details| {
+                count.set(count.get() + 1);
+                details.cancel();
+                Ok(())
+            }),
+        )
+        .unwrap();
+        let mut item: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        let old_disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(false);
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps {
+                disabled: Some(&old_disabled),
+                ..Default::default()
+            },
+            AccordionItemEvents::new(|_, _| anyhow::bail!("Item rejected")),
+        )
+        .unwrap();
+        assert!(item.context().request_open(true).is_err());
+        assert_eq!(root_calls.get(), 0);
+        assert!(state.value.get_ref().is_empty());
+        item.configure(
+            ctx,
+            &theme,
+            &root.context(),
+            AccordionItemProps::default(),
+            AccordionItemEvents::default(),
+        )
+        .unwrap();
+        old_disabled.set(true);
+        assert!(!item.context().is_disabled().unwrap());
+        assert!(!item.context().request_open(true).unwrap());
+        assert_eq!(root_calls.get(), 1);
+        assert!(state.value.get_ref().is_empty());
+        let snapshot = semantic_snapshot(&mut *item, ctx, (320.0, 240.0)).unwrap();
+        assert!(
+            snapshot
+                .nodes
+                .iter()
+                .all(|node| !node.focusable && !node.clickable)
+        );
+    });
+}
+
+#[test]
+fn actual_item_removal_retires_weak_context_and_application_callback_resources() {
+    struct Released(Rc<Cell<bool>>);
+    impl Drop for Released {
+        fn drop(&mut self) {
+            self.0.set(true);
+        }
+    }
+    with_build_context(|ctx| {
+        let theme = gfx_ui_shadcn::theme::Theme::default();
+        let mut root = Accordion::build(ctx).unwrap();
+        root.configure(ctx, &AccordionState::default(), AccordionEvents::default())
+            .unwrap();
+        let parent = root.context();
+        let released = Rc::new(Cell::new(false));
+        let context = Rc::new(RefCell::new(None));
+        let output = context.clone();
+        let guard = Released(released.clone());
+        let (id, _) = root
+            .root
+            .handle()
+            .push_with::<AccordionItem, _>(move |item, ctx| {
+                item.configure(
+                    ctx,
+                    &theme,
+                    &parent,
+                    AccordionItemProps::default(),
+                    AccordionItemEvents::new(move |_, _| {
+                        let _guard = &guard;
+                        Ok(())
+                    }),
+                )?;
+                *output.borrow_mut() = Some(item.context());
+                Ok(())
+            })
+            .unwrap();
+        semantic_snapshot(&mut *root, ctx, (320.0, 240.0)).unwrap();
+        let context = context.borrow().as_ref().unwrap().clone();
+        assert!(!released.get());
+        root.root.handle().remove(id).unwrap();
+        semantic_snapshot(&mut *root, ctx, (320.0, 240.0)).unwrap();
+        assert!(released.get());
+        assert!(context.value().is_err());
+        assert!(context.request_open(true).is_err());
     });
 }

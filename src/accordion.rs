@@ -1,4 +1,6 @@
 //! Native Accordion root and transactional values from the pinned Base UI primitive.
+mod item;
+mod item_model;
 mod model;
 mod state;
 use gfx_ui::{
@@ -8,6 +10,8 @@ use gfx_ui::{
     macros::component,
     prelude::*,
 };
+pub use item::{AccordionItem, AccordionItemProps};
+pub use item_model::{AccordionItemContext, AccordionItemEvents, AccordionOpenChangeHandler};
 pub use model::AccordionContext;
 use model::Model;
 pub use state::{

@@ -566,5 +566,9 @@ an extra decorated host. Values keep the pinned array semantics, including first
 in single mode, ordered appends/removal in multiple mode and application-owned controlled writes.
 Proposals release borrows before callbacks; a newer explicit publication or configuration wins.
 Weak window-scoped contexts reject cross-window composition and actual retirement. Unmount also
-releases callback/source ownership, even while an external host retains the widget. The Item,
-Trigger and Content port remains incomplete; this root checkpoint is not full Accordion parity.
+releases callback/source ownership, even while an external host retains the widget. Item now owns
+its decorated Rect and typed/dynamic native body, with a stable generated value independent of
+position. The not-last bottom border follows actual siblings (including non-Items) and is cached by
+topology revision. Its callback precedes Root in the same cancelable transaction, with the value
+revision captured before both callbacks. Trigger, Content and Item index adapters remain pending;
+this checkpoint is not full Accordion parity.

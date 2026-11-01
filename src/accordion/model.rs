@@ -96,6 +96,16 @@ impl Model {
         open: bool,
         details: &mut AccordionChangeEvent,
     ) -> anyhow::Result<bool> {
+        self.request_with(value, open, details, |_| Ok(()), || true)
+    }
+    fn request_with(
+        &self,
+        value: &str,
+        open: bool,
+        details: &mut AccordionChangeEvent,
+        before_root: impl FnOnce(&mut AccordionChangeEvent) -> anyhow::Result<()>,
+        item_is_current: impl Fn() -> bool,
+    ) -> anyhow::Result<bool> {
         let generation = self.0.generation.get();
         let (state, handler) = {
             let config = self.0.config.borrow();
@@ -113,10 +123,24 @@ impl Model {
             value,
             open,
         );
+        let current = |details: &AccordionChangeEvent| {
+            !details.is_canceled()
+                && self.0.alive.get()
+                && self.0.generation.get() == generation
+                && item_is_current()
+                && (details.reason != AccordionChangeReason::TriggerPress
+                    || !state.disabled.get_val())
+        };
+        // Item and Root share one proposal boundary. Capture the value revision before either
+        // callback so an explicit Item publication cannot be overwritten by the Root commit.
+        before_root(details)?;
+        if !current(details) {
+            return Ok(false);
+        }
         if let Some(handler) = handler {
             handler(&next, details)?;
         }
-        if details.is_canceled() || !self.0.alive.get() || self.0.generation.get() != generation {
+        if !current(details) {
             return Ok(false);
         }
         // An explicit same-value publication or round trip by application code still wins.
@@ -144,6 +168,17 @@ impl AccordionContext {
             open,
             &mut AccordionChangeEvent::new(AccordionChangeReason::None, None, None),
         )
+    }
+    pub(super) fn request_item(
+        &self,
+        value: &str,
+        open: bool,
+        details: &mut AccordionChangeEvent,
+        before_root: impl FnOnce(&mut AccordionChangeEvent) -> anyhow::Result<()>,
+        item_is_current: impl Fn() -> bool,
+    ) -> anyhow::Result<bool> {
+        self.model()?
+            .request_with(value, open, details, before_root, item_is_current)
     }
     pub(super) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
