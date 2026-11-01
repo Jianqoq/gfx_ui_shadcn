@@ -724,3 +724,61 @@ fn plain_native_content_inherits_panel_typography_without_overriding_explicit_co
         assert_eq!(mounts.get(), 1);
     });
 }
+
+#[test]
+fn closing_a_native_context_releases_a_retained_panels_application_factory() {
+    struct Resource(Rc<Cell<bool>>);
+    impl Drop for Resource {
+        fn drop(&mut self) {
+            self.0.set(true);
+        }
+    }
+    let released = Rc::new(Cell::new(false));
+    let retained = Rc::new(std::cell::RefCell::new(None));
+    let output = retained.clone();
+    let flag = released.clone();
+    with_build_context(|ctx| {
+        let mut owner = Accordion::build(ctx).unwrap();
+        owner
+            .configure(ctx, &AccordionState::default(), AccordionEvents::default())
+            .unwrap();
+        let mut item: Box<AccordionItem> = AccordionItem::build(ctx).unwrap();
+        item.configure(
+            ctx,
+            &Theme::default(),
+            &owner.context(),
+            AccordionItemProps::default(),
+            AccordionItemEvents::default(),
+        )
+        .unwrap();
+        let mut panel = AccordionContent::build(ctx).unwrap();
+        let resource = Resource(flag);
+        panel
+            .configure::<Text, _>(
+                ctx,
+                &Theme::default(),
+                &item.context(),
+                AccordionContentProps::default(),
+                move |body, _| {
+                    let _ = &resource;
+                    body.text("Application factory".to_owned());
+                    Ok(())
+                },
+            )
+            .unwrap();
+        *output.borrow_mut() = Some(panel);
+    });
+    assert!(
+        released.get(),
+        "a retained panel kept application resources after its native window context closed"
+    );
+    assert!(
+        retained
+            .borrow()
+            .as_ref()
+            .unwrap()
+            .context()
+            .prose()
+            .is_err()
+    );
+}

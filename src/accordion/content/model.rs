@@ -40,14 +40,23 @@ pub(super) struct Inner {
     pub factory: RefCell<Option<Factory>>,
     pub lifecycle: Lifecycle,
     pub reading: StateCell<ItemReading>,
+    prose: crate::prose::ProseScope,
 }
 #[derive(Clone)]
 pub(super) struct Model(pub Rc<Inner>);
+struct Retirement(Model);
+impl Drop for Retirement {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
+
 /// Weak, window-local lifecycle access. `reveal` is the native search/before-match integration.
 #[derive(Clone)]
 pub struct AccordionContentContext(Weak<Inner>);
 impl Model {
     pub fn new(ctx: &mut BuildContext, root: &mut DynSlot) -> gfx_ui::errors::Result<Self> {
+        let prose = crate::prose::ProseScope::new(ctx, root.id(), 16.0)?;
         let model = Self(Rc::new(Inner {
             alive: Cell::new(true),
             scope: ctx.tree.scope().clone(),
@@ -61,6 +70,7 @@ impl Model {
             factory: RefCell::default(),
             lifecycle: Lifecycle::default(),
             reading: StateCell::default(),
+            prose,
         }));
         // Element metadata outlives configuration subscriptions. Sharing their scope froze the
         // region label at its initial empty value when configure retired the old subscriptions.
@@ -83,11 +93,11 @@ impl Model {
             },
         )?;
         model.init_timeline(ctx);
-        let weak = model.context();
+        // A callback body is not invoked when the whole native context is dropped. Own the
+        // cleanup as a Drop lease too, or a retained widget keeps its application factory alive.
+        let retirement = Retirement(model.clone());
         ctx.on_unmount(root.id(), move |_| {
-            if let Ok(model) = weak.model() {
-                model.retire();
-            }
+            drop(retirement);
             Ok(())
         })?;
         Ok(model)
@@ -250,7 +260,9 @@ impl Model {
         Ok(())
     }
     pub fn retire(&self) {
-        self.0.alive.set(false);
+        if !self.0.alive.replace(false) {
+            return;
+        }
         self.0.bindings.clear();
         self.0.metadata.clear();
         if let Some(track) = self.0.lifecycle.animation.borrow().as_ref() {
@@ -266,6 +278,11 @@ impl Model {
     }
 }
 impl AccordionContentContext {
+    /// Source descendant rules for native Paragraph content. The handle stays weak and only
+    /// styles actual descendants of this Panel, including later dynamic content.
+    pub fn prose(&self) -> anyhow::Result<crate::prose::ProseContext> {
+        Ok(self.model()?.0.prose.context())
+    }
     pub(super) fn model(&self) -> anyhow::Result<Model> {
         self.0
             .upgrade()

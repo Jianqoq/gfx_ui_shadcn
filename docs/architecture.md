@@ -646,10 +646,27 @@ The provider is an owned derived value retained by gfx_ui until replacement/remo
 bridge or stale theme watcher. Parent defaults continue through arbitrary native children and late
 dynamic factories. Panel-specific styles are separate: Accordion provides only 14px/20px text-sm,
 so it preserves the parent's chosen foreground/family rather than introducing an extra color rule.
-The example no longer writes body font attributes by hand. Generic paragraph/link selector recipes
-are still required before full Accordion verification; ordinary font inheritance does not prove them.
+The example no longer writes body font attributes by hand. Native Paragraph spacing is resolved
+separately through its weak prose context; link recipes remain required before full Accordion
+verification. Ordinary font inheritance alone does not prove either descendant recipe.
 
 The browser fixture's body uses 14px/20px; an independently sized 20px child retains that 20px line
 height. These measured inherited values are not a reason to hardcode 16px/24px (or any font metrics)
 in the color/font-family theme provider. A failed-first public regression preserves an outer
 30px/44px declaration through theme provision, repeated binding and late dynamic Text mounting.
+
+
+### Prose ancestry and whole-window retirement
+
+Native Paragraph accepts a weak window-local prose context. A recipe participates only within
+its owner's actual ancestry; non-last-child means the actual parent's last element, including
+ordinary/hidden siblings. Structural generation plus source liveness cache this lookup. Binding
+the margin source once preserves a caller's later inline declaration through reorders. This
+resolves the generic source selector instead of teaching each example a fixed spacer.
+
+Prose and Accordion Content use on-unmount cleanup leases whose Drop also executes retirement.
+Only registering a callback body misses whole-context destruction when a retained widget still
+owns the model. The failed-first Content factory regression verifies that the application resource
+is released in that case, while a separate prose regression verifies that retained source objects
+cannot keep contexts alive. Retirement publishes the dead state before dropping application
+factories and is idempotent. This is an ownership fix, with no Taffy/layout compensation.

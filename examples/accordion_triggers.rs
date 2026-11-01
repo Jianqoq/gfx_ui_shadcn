@@ -10,7 +10,7 @@ use gfx_ui_shadcn::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
-        elements::{DynChildren, DynSlot, Rect, Text},
+        elements::{DynChildren, Rect, Text},
         input::{Key, NamedKey},
         layout::StyleExt,
         lib::taffy::{Display, FlexWrap},
@@ -20,6 +20,7 @@ use gfx_ui_shadcn::{
         var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
+    prose::Paragraph,
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
 };
@@ -42,13 +43,13 @@ struct Disclosure {
     panel: AccordionContent,
 }
 #[component(hierarchy:root {paragraph input})]
-struct Body {
+struct EditableBody {
     #[child]
     root: Rect,
     #[child]
-    paragraph: Text,
+    paragraph: Paragraph,
     #[child]
-    input: DynSlot,
+    input: Input,
 }
 #[component(hierarchy:root {heading accordion {first second third} controls log})]
 struct Panel {
@@ -154,52 +155,63 @@ impl Panel {
                 .automation_id(format!("{prefix}-content-{id}"));
             if std::env::var_os("SHADCN_CONTENT").is_some() {
                 let theme = theme.clone();
-                let body_theme = theme.clone();
-                let prefix = prefix.to_owned();
                 let context = item.context();
-                item.content.panel.configure::<Body, _>(
-                    ctx,
-                    &theme,
-                    &context,
-                    AccordionContentProps::default(),
-                    move |body, _ctx| {
-                        body.root.display(Display::Block).width(pct(100.0));
-                        let text = match id {
-                            "first" => "Yes. It follows the WAI-ARIA design pattern.",
-                            "second" => "Yes. Compose native content inside each item.",
-                            _ => "This panel is disabled.",
-                        };
-                        body.paragraph.text(text.to_owned()).width(pct(100.0));
-                        body.input.display(Display::Block).width(pct(100.0));
-                        if id == "second" {
-                            body.paragraph.margin_bottom(px(16.0));
-                            let theme = body_theme.clone();
-                            let prefix = prefix.clone();
+                let prose = item.content.panel.context().prose()?;
+                if id == "second" {
+                    let body_theme = theme.clone();
+                    let prefix = prefix.to_owned();
+                    item.content.panel.configure::<EditableBody, _>(
+                        ctx,
+                        &theme,
+                        &context,
+                        AccordionContentProps::default(),
+                        move |body, ctx| {
+                            body.root.display(Display::Block).width(pct(100.0));
+                            body.paragraph.configure(ctx, Some(&prose))?;
+                            body.paragraph
+                                .root
+                                .automation_id(format!("{prefix}-paragraph-second"));
+                            body.paragraph
+                                .content
+                                .text("Yes. Compose native content inside each item.".to_owned());
+                            body.input.configure(
+                                ctx,
+                                &body_theme,
+                                &InputState::new("Fresh body"),
+                                InputProps {
+                                    accessible_name: "Body state",
+                                    ..Default::default()
+                                },
+                                InputEvents::default(),
+                            )?;
+                            body.input.automation_id(format!("{prefix}-body-input"));
                             body.input
-                                .handle()
-                                .set_with::<Input, _>(move |input, ctx| {
-                                    input.configure(
-                                        ctx,
-                                        &theme,
-                                        &InputState::new("Fresh body"),
-                                        InputProps {
-                                            accessible_name: "Body state",
-                                            ..Default::default()
-                                        },
-                                        InputEvents::default(),
-                                    )?;
-                                    input.automation_id(format!("{prefix}-body-input"));
-                                    input
-                                        .root
-                                        .text
-                                        .automation_id(format!("{prefix}-body-input-text"));
-                                    Ok(())
-                                })
-                                .map_err(anyhow::Error::from)?;
-                        }
-                        Ok(())
-                    },
-                )?;
+                                .root
+                                .text
+                                .automation_id(format!("{prefix}-body-input-text"));
+                            Ok(())
+                        },
+                    )?;
+                } else {
+                    let prefix = prefix.to_owned();
+                    let text = if id == "first" {
+                        "Yes. It follows the WAI-ARIA design pattern."
+                    } else {
+                        "This panel is disabled."
+                    };
+                    item.content.panel.configure::<Paragraph, _>(
+                        ctx,
+                        &theme,
+                        &context,
+                        AccordionContentProps::default(),
+                        move |body, ctx| {
+                            body.configure(ctx, Some(&prose))?;
+                            body.root.automation_id(format!("{prefix}-paragraph-{id}"));
+                            body.content.text(text.to_owned());
+                            Ok(())
+                        },
+                    )?;
+                }
             }
         }
         self.controls
@@ -293,6 +305,19 @@ impl WidgetInit for Scene {
 struct Demo {
     window: Window<Scene>,
 }
+fn metrics(snapshot: &gfx_ui::semantics::AutomationSnapshot) -> Vec<serde_json::Value> {
+    snapshot
+        .nodes
+        .iter()
+        .filter_map(|node| {
+            node.automation_id.as_ref().map(|id| {
+                let b = node.bounds;
+                serde_json::json!({"id":id,"x":b.x,"y":b.y,"width":b.width,"height":b.height,
+            "expanded":node.expanded,"disabled":node.disabled,"focusable":node.focusable})
+            })
+        })
+        .collect()
+}
 fn main() -> anyhow::Result<()> {
     let width = std::env::var("SHADCN_TEST_WIDTH")
         .ok()
@@ -333,7 +358,7 @@ fn main() -> anyhow::Result<()> {
                 ui.wait_for_id("light-trigger-first").visible().await?;ui.move_mouse((910.0,630.0)).await?;ui.wait_until_idle(Duration::from_secs(2)).await?;
                 ui.screenshot_full().await?.save(format!("artifacts/native-{fixture}-{style}.png"))?;
                 let snapshot=ui.semantics_snapshot().await?;
-                let rows=snapshot.nodes.iter().filter_map(|n|n.automation_id.as_ref().map(|id|{let b=n.bounds;serde_json::json!({"id":id,"x":b.x,"y":b.y,"width":b.width,"height":b.height,"expanded":n.expanded,"disabled":n.disabled,"focusable":n.focusable})})).collect::<Vec<_>>();
+                let rows=metrics(&snapshot);
                 std::fs::write(format!("artifacts/native-{fixture}-{style}.json"),serde_json::to_string_pretty(&rows)?)?;
                 ui.find_by_id("light-trigger-first").await?.focus().await?;
                 ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;ui.wait_for_id("light-trigger-first").focused(true).await?;
@@ -368,6 +393,8 @@ fn main() -> anyhow::Result<()> {
                     ui.find_by_id("light-trigger-second").await?.click().await?;
                     ui.wait_for_id("light-body-input").value("Retained body").await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let rows=metrics(&ui.semantics_snapshot().await?);
+                    std::fs::write(format!("artifacts/native-{fixture}-{style}-retained.json"),serde_json::to_string_pretty(&rows)?)?;
                     ui.screenshot_full().await?.save(format!("artifacts/native-{fixture}-{style}-retained.png"))?;
                 }
                 ui.find_by_id("light-veto").await?.click().await?;ui.find_by_id("light-trigger-first").await?.click().await?;

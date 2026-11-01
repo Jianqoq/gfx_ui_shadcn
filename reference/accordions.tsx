@@ -24,7 +24,7 @@ function AccordionPanel({mode, style, theme}) {
         ["disabled","Disabled item","This panel is disabled."]].map(([id,label,body]) =>
         <AccordionItem key={id} value={id} disabled={id==="disabled"} onOpenChange={open=>trace(`item:${id}:${open}`)} data-testid={`${mode}-item-${id}`}>
           <AccordionTrigger data-testid={`${mode}-trigger-${id}`}>{label}</AccordionTrigger>
-          {showContent?<AccordionContent data-testid={`${mode}-content-${id}`}><p>{body}</p>{id==="second"?<Input data-testid={`${mode}-body-input`} aria-label="Body state" defaultValue="Fresh body"/>:null}</AccordionContent>:null}
+          {showContent?<AccordionContent data-testid={`${mode}-content-${id}`}><p data-testid={`${mode}-paragraph-${id}`}>{body}</p>{id==="second"?<Input data-testid={`${mode}-body-input`} aria-label="Body state" defaultValue="Fresh body"/>:null}</AccordionContent>:null}
         </AccordionItem>)}
     </Accordion>
     <div style={{display:"flex",flexWrap:"wrap",gap:8}}>

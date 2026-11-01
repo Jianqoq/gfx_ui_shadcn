@@ -94,3 +94,31 @@ for scene in source:
             assert delta <= 0.02, (scene["style"], box["id"], delta)
             full_count += 1
 print(f"12 complete-composition Triggers and {full_count} open Panels match browser geometry")
+
+
+# Source p boxes and paragraph -> Input spacing are separate assertions: matching the outer
+# Panel height alone could conceal an extra implementation-only placeholder or a guessed margin.
+paragraphs = inputs = 0
+for scene in source:
+    for phase in ["initial", "retained"]:
+        suffix = "" if phase == "initial" else "-retained"
+        native = json.loads((root / f"native-accordions-{scene['style']}{suffix}.json").read_text(encoding="utf-8"))
+        def row(box):
+            matches = [item for item in native if item["id"] == box["id"]]
+            assert len(matches) == 1, (scene["style"], phase, box["id"])
+            actual = matches[0]
+            assert max(abs(actual[key] - value) for key, value in box.items() if key != "id") <= 0.02, (scene["style"], phase, box, actual)
+            return actual
+        for expected in scene[phase]:
+            if expected["paragraphBox"] is None:
+                continue
+            paragraph = row(expected["paragraphBox"])
+            paragraphs += 1
+            if expected["inputBox"] is not None:
+                control = row(expected["inputBox"])
+                gap = control["y"] - paragraph["y"] - paragraph["height"]
+                assert abs(gap - expected["paragraphMargin"]) <= 0.02, (scene["style"], phase, "paragraph margin", gap, expected["paragraphMargin"])
+                inputs += 1
+            else:
+                assert expected["paragraphMargin"] == 0
+print(f"{paragraphs} native paragraph boxes and {inputs} paragraph/Input margins match the source")

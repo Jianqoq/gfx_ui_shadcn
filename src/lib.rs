@@ -19,6 +19,7 @@ pub mod label;
 mod motion;
 pub mod pagination;
 pub mod progress;
+pub mod prose;
 pub mod radio_group;
 pub mod separator;
 pub mod skeleton;

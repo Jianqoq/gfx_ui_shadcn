@@ -37,3 +37,10 @@ Native Text descendants inherit Inter and reactive foreground while retaining su
 size, line height and weight. Component recipes and explicit child setters override individual fields.
 Accordion Content supplies its own 14px/20px text-sm metrics while preserving inherited foreground. Dynamic children receive current defaults
 when they mount; changing a theme updates retained text without recreating their local state.
+
+
+Use `prose::Paragraph` for native paragraph structure. Within Accordion Content,
+`panel.context().prose()?` supplies actual descendant spacing through
+`paragraph.configure(ctx, Some(&prose))?`. No manually authored 16px spacer is required;
+ordinary/hidden siblings and explicit child margins retain their source semantics.
+See [native prose](docs/prose.md). Generic links are still pending.

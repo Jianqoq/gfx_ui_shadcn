@@ -18,8 +18,10 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   and owner-scoped next-frame transition flags, independent of Panel height keyframes.
 - Implemented: native Panel text-sm inheritance, with theme body defaults and explicit child controls
   retaining their own declarations.
-- Pending: paragraph/link descendant recipes. Complete four-part style/interaction
-  acceptance remains required before verification.
+- Implemented: native Paragraph descendants with actual non-last-sibling spacing and weak
+  window-scoped prose contexts. See [native prose](prose.md).
+- Pending: link descendant recipes and native hyperlink behavior. Complete four-part
+  style/interaction acceptance remains required before verification.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
 ## Source requirements
@@ -109,7 +111,7 @@ All layout remains delegated to official Taffy; no engine patch or sizing compen
 
 The SDK revision now publishes ordered `controls` relationships and a distinct Region role through
 native accessibility. Trigger controls are resolved only when open and when the referenced native
-part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; descendant paragraph/link
+part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; descendant link
 recipes remain pending. No missing part is represented by a placeholder.
 
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
@@ -170,9 +172,9 @@ light/dark surface root. This matches the source's body/Panel declaration layers
 not force a foreground over an application's inherited color. Explicit Input/Text recipes retain
 individual overrides, including the responsive Input's 16px narrow-window size.
 
-The native port still needs generic paragraph/link descendant recipes for underline/offset/hover
-and non-last paragraph margin. The example's authored paragraph spacing does not prove those
-selectors. The manifest remains `in_progress` until that remaining native behavior is accepted.
+The native Paragraph recipe now resolves non-last spacing from actual native ancestry/siblings;
+the example no longer authors the margin. Generic link underline/offset/hover and native hyperlink
+behavior remain pending. The manifest remains `in_progress` until that behavior is accepted.
 
 ## Item order, render state and frame ownership
 
@@ -204,7 +206,7 @@ fix ownership/publication at their source rather than compensating in a particul
 `tests/accordion_state.rs` covers tree/dynamic order, stable values, rebinds, orientation/disability,
 actual frame delivery, rapid reversal, destructor reads and Root removal before/after layout.
 The Content tests verify that mounted flags survive the actual exit animation, then reset for both
-retained and default bodies. Inherited descendant recipes are still pending; status stays in_progress.
+retained and default bodies. Link descendant recipes are still pending; status stays in_progress.
 
 ## Inherited typography acceptance
 
@@ -219,4 +221,20 @@ retains the same browser fixture. Actual light/dark Nova/Vega scenes cover 920px
 widths. The renderer resolves defaults before shaping/layout, caches ancestor identity/topology,
 releases source subscriptions and owned producers on removal/rebinding, and treats color-only
 updates as paint changes. These are native text/style semantics, not a Taffy patch or per-example
-font compensation. Paragraph/link descendant recipes remain separately pending.
+font compensation. Paragraph spacing is separately accepted through actual native/browser boxes; link recipes remain pending.
+
+
+## Native paragraph and window teardown acceptance
+
+The full native example now uses `Paragraph` and `AccordionContentContext::prose()` for inherited
+non-last-child spacing. The official browser fixture supplies matching paragraph IDs and actual
+retained-body measurements. The comparison covers eight paragraph boxes and two paragraph/Input
+gaps in addition to Trigger/Panel geometry. A synchronous source assertion confirms that a hidden
+following element still participates in `:not(:last-child)`; native tests cover the same case.
+All eight real native scenarios (Nova/Vega, 920/640px, with/without Content) pass interaction checks.
+
+A failed-first regression retained Content beyond its native build context and found that its
+application factory survived window destruction. An explicit on-unmount callback body does not
+run when that context itself is dropped. Content now owns cleanup in a Drop lease and makes
+retirement idempotent, invalidating weak contexts before releasing factories outside model borrows.
+This fixes resource ownership at teardown, rather than adding an example-specific cleanup.

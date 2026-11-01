@@ -21,6 +21,16 @@
   },
   {
     "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "height": 20.0,
+    "id": "light-paragraph-first",
+    "width": 412.0,
+    "x": 24.0,
+    "y": 106.0
+  },
+  {
+    "disabled": false,
     "expanded": false,
     "focusable": true,
     "height": 42.0,
@@ -105,6 +115,16 @@
     "focusable": false,
     "height": 30.0,
     "id": "dark-content-first",
+    "width": 412.0,
+    "x": 484.0,
+    "y": 106.0
+  },
+  {
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "height": 20.0,
+    "id": "dark-paragraph-first",
     "width": 412.0,
     "x": 484.0,
     "y": 106.0
