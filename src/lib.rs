@@ -9,6 +9,7 @@ pub mod button_group;
 pub mod card;
 pub mod checkable;
 pub mod checkbox;
+pub mod dialog;
 pub mod field;
 pub mod input;
 mod interaction;

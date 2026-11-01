@@ -1,0 +1,83 @@
+[
+  {
+    "heading_level": null,
+    "height": 290.0,
+    "id": "content",
+    "name": null,
+    "width": 448.0,
+    "x": 256.0,
+    "y": 215.0
+  },
+  {
+    "heading_level": null,
+    "height": 42.0,
+    "id": "header",
+    "name": null,
+    "width": 400.0,
+    "x": 280.0,
+    "y": 239.0
+  },
+  {
+    "heading_level": 2,
+    "height": 14.0,
+    "id": "title",
+    "name": "Edit profile",
+    "width": 400.0,
+    "x": 280.0,
+    "y": 239.0
+  },
+  {
+    "heading_level": null,
+    "height": 20.0,
+    "id": "description",
+    "name": "Make changes to your profile. Save when you are finished.",
+    "width": 400.0,
+    "x": 280.0,
+    "y": 261.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "name",
+    "name": "Name",
+    "width": 400.0,
+    "x": 280.0,
+    "y": 337.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "nested-trigger",
+    "name": "Open nested dialog",
+    "width": 400.0,
+    "x": 280.0,
+    "y": 385.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "footer",
+    "name": null,
+    "width": 400.0,
+    "x": 280.0,
+    "y": 445.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "cancel",
+    "name": "Cancel",
+    "width": 68.470703125,
+    "x": 487.7060546875,
+    "y": 445.0
+  },
+  {
+    "heading_level": null,
+    "height": 36.0,
+    "id": "save",
+    "name": "Save changes",
+    "width": 115.8232421875,
+    "x": 564.1767578125,
+    "y": 445.0
+  }
+]

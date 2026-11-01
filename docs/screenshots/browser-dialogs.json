@@ -28,7 +28,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -54,7 +55,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -80,7 +82,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -107,7 +110,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -134,7 +138,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -161,7 +166,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -188,7 +194,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -215,7 +250,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -242,7 +278,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -269,7 +306,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -295,7 +361,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "narrow": [
@@ -324,7 +391,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -350,7 +418,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -376,7 +445,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -403,7 +473,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -430,7 +501,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -457,7 +529,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -484,7 +557,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 32,
+        "y": 315.5,
+        "width": 416,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -511,7 +613,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -538,7 +641,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -565,7 +669,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 32,
+        "y": 424.5,
+        "width": 416,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -591,7 +724,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "tabs": [
@@ -707,7 +841,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -733,7 +868,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -759,7 +895,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -786,7 +923,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -813,7 +951,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -840,7 +979,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -867,7 +1007,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "oklab(1 0 0 / 0.045)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -894,7 +1063,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -921,7 +1091,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -948,7 +1119,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.922 0 0)",
+        "color": "oklch(0.205 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -974,7 +1174,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "narrow": [
@@ -1003,7 +1204,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -1029,7 +1231,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -1055,7 +1258,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -1082,7 +1286,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -1109,7 +1314,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -1136,7 +1342,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -1163,7 +1370,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 32,
+        "y": 315.5,
+        "width": 416,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "oklab(1 0 0 / 0.045)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -1190,7 +1426,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -1217,7 +1454,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -1244,7 +1482,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 32,
+        "y": 424.5,
+        "width": 416,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.922 0 0)",
+        "color": "oklch(0.205 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -1270,7 +1537,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "tabs": [
@@ -1386,7 +1654,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -1412,7 +1681,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -1438,7 +1708,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -1465,7 +1736,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -1492,7 +1764,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -1519,7 +1792,8 @@
         "lineHeight": "14px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -1546,7 +1820,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 280,
+        "y": 337,
+        "width": 400,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -1573,7 +1876,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -1600,7 +1904,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -1627,7 +1932,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 564.171875,
+        "y": 445,
+        "width": 115.828125,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -1653,7 +1987,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "narrow": [
@@ -1682,7 +2017,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -1708,7 +2044,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -1734,7 +2071,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -1761,7 +2099,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -1788,7 +2127,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -1815,7 +2155,8 @@
         "lineHeight": "14px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -1842,7 +2183,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 40,
+        "y": 315,
+        "width": 400,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "normal",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -1869,7 +2239,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -1896,7 +2267,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -1923,7 +2295,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 40,
+        "y": 423,
+        "width": 400,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -1949,7 +2350,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "tabs": [
@@ -2065,7 +2467,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -2091,7 +2494,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -2117,7 +2521,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -2144,7 +2549,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -2171,7 +2577,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -2198,7 +2605,8 @@
         "lineHeight": "14px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -2225,7 +2633,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 280,
+        "y": 337,
+        "width": 400,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "oklab(1 0 0 / 0.045)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -2252,7 +2689,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -2279,7 +2717,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -2306,7 +2745,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 564.171875,
+        "y": 445,
+        "width": 115.828125,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.922 0 0)",
+        "color": "oklch(0.205 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -2332,7 +2800,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "narrow": [
@@ -2361,7 +2830,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -2387,7 +2857,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -2413,7 +2884,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -2440,7 +2912,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -2467,7 +2940,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -2494,7 +2968,8 @@
         "lineHeight": "14px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -2521,7 +2996,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 40,
+        "y": 315,
+        "width": 400,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "oklab(1 0 0 / 0.045)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "normal",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -2548,7 +3052,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -2575,7 +3080,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -2602,7 +3108,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 40,
+        "y": 423,
+        "width": 400,
+        "height": 36,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.922 0 0)",
+        "color": "oklch(0.205 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "8px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -2628,7 +3163,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "tabs": [
@@ -2743,7 +3279,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -2769,7 +3306,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -2795,7 +3333,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -2822,7 +3361,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -2849,7 +3389,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -2876,7 +3417,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -2903,7 +3445,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -2930,7 +3501,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -2957,7 +3529,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -2984,7 +3557,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -3010,7 +3612,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {
@@ -3091,7 +3694,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -3117,7 +3721,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -3143,7 +3748,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -3170,7 +3776,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -3197,7 +3804,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -3224,7 +3832,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -3251,7 +3860,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -3278,7 +3916,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -3305,7 +3944,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -3332,7 +3972,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -3358,7 +4027,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {
@@ -3439,7 +4109,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -3465,7 +4136,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -3491,7 +4163,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -3518,7 +4191,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -3545,7 +4219,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -3572,7 +4247,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -3599,7 +4275,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -3626,7 +4331,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -3653,7 +4359,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -3680,7 +4387,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -3706,7 +4442,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {
@@ -3787,7 +4524,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -3813,7 +4551,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -3839,7 +4578,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -3866,7 +4606,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -3893,7 +4634,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -3920,7 +4662,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -3947,7 +4690,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -3974,7 +4746,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -4001,7 +4774,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -4028,7 +4802,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -4054,7 +4857,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {
@@ -4129,7 +4933,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -4155,7 +4960,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -4181,7 +4987,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -4208,7 +5015,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -4235,7 +5043,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -4262,7 +5071,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -4289,7 +5099,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -4316,7 +5155,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -4343,7 +5183,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -4370,7 +5211,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -4396,7 +5266,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {
@@ -4512,7 +5383,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -4538,7 +5410,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -4564,7 +5437,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -4591,7 +5465,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -4618,7 +5493,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -4645,7 +5521,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -4672,7 +5549,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -4699,7 +5605,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -4726,7 +5633,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -4753,7 +5661,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 540.171875,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {
@@ -4834,7 +5771,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-portal",
@@ -4860,7 +5798,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-overlay",
@@ -4886,7 +5825,8 @@
         "lineHeight": "20px",
         "blur": "blur(4px)",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-content",
@@ -4913,7 +5853,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "enter",
-        "duration": "0.1s"
+        "duration": "0.1s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-header",
@@ -4940,7 +5881,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-title",
@@ -4967,7 +5909,8 @@
         "lineHeight": "16px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-description",
@@ -4994,7 +5937,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "input",
+        "id": "name",
+        "x": 304,
+        "y": 345.5,
+        "width": 352,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "block",
+        "direction": "row",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklch(0.145 0 0)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "padding": "4px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-trigger",
@@ -5021,7 +5993,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-footer",
@@ -5048,7 +6021,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -5075,7 +6049,36 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
+      },
+      {
+        "slot": "button",
+        "id": "save",
+        "x": 472.15625,
+        "y": 454.5,
+        "width": 115.828125,
+        "height": 32,
+        "role": null,
+        "modal": null,
+        "name": null,
+        "description": null,
+        "display": "flex",
+        "direction": "row",
+        "background": "oklch(0.205 0 0)",
+        "color": "oklch(0.985 0 0)",
+        "shadow": "none",
+        "padding": "0px 10px",
+        "margin": "0px",
+        "radius": "10px",
+        "gap": "6px",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "blur": "none",
+        "animation": "none",
+        "duration": "0s",
+        "easing": "ease"
       },
       {
         "slot": "dialog-close",
@@ -5101,7 +6104,8 @@
         "lineHeight": "20px",
         "blur": "none",
         "animation": "none",
-        "duration": "0s"
+        "duration": "0s",
+        "easing": "ease"
       }
     ],
     "outside": {

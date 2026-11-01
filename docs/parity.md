@@ -574,5 +574,26 @@ and zero/full opacity. A failed-first pixel test also prevents capturing a surfa
 
 Tileink's complete release/Clippy/example validation passed, including all 1,712 SVG PNGs identical
 to a clean previous commit under the same DX12 environment. These are rendering prerequisites;
-Dialog's native Root/parts, focus policies and factory lifecycle are still pending, and its status
+Dialog's native Root, focus policies and factory lifecycle are still pending, and its status
 is not promoted by the reference scene or a newly available primitive.
+
+
+## Native Dialog visual parts
+
+Seven exports now have real native implementations: Content, Portal, Overlay, Header, Footer,
+Title and Description. Eight release tests cover source line boxes, accessible Heading level,
+backdrop, responsive geometry, source replacement, stable IDs during fading, custom radii, and
+Footer insertion/clear without stale layout. All 153 crate release tests and strict Clippy pass.
+Eight native Nova/Vega, light/dark, wide/narrow captures match 72 corresponding official boxes
+within 0.02 logical pixels. `node reference/compare-dialogs.mjs` validates the retained evidence.
+
+The source's default Nova desktop popup is 384x285 and Vega is 448x290 in this fixture; narrow
+popups are both 448px wide with reversed action order. These are real native windows, including
+Gaussian backdrop and focused editing. The example fixes the popup open and requests input focus
+explicitly. Root, Trigger and Close, automatic transitions, dismissal, controlled transactions,
+focus/restoration and factory unmount behavior remain required work. Dialog is in_progress,
+not verified; geometry evidence does not prove complete font raster or behavioral fidelity.
+
+![Native Nova Dialog parts](screenshots/native-dialog-parts-nova-light.png)
+
+![Native narrow dark Vega Dialog parts](screenshots/native-dialog-parts-vega-dark-narrow.png)

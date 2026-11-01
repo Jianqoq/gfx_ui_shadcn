@@ -478,10 +478,21 @@
         "DialogTitle",
         "DialogTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/dialog.rs",
+      "semantic_tests": [
+        "tests/dialog_parts.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",
+        "docs/screenshots/native-dialog-parts-nova-dark.png",
+        "docs/screenshots/native-dialog-parts-nova-light-narrow.png",
+        "docs/screenshots/native-dialog-parts-nova-light.png",
+        "docs/screenshots/native-dialog-parts-vega-dark-narrow.png",
+        "docs/screenshots/native-dialog-parts-vega-dark.png",
+        "docs/screenshots/native-dialog-parts-vega-light-narrow.png",
+        "docs/screenshots/native-dialog-parts-vega-light.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

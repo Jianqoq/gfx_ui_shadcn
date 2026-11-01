@@ -8,14 +8,14 @@ const settle = page => page.evaluate(async () => {
 const state = async page => JSON.parse(await page.getByTestId("state").textContent());
 const focus = page => page.evaluate(() => ({ id: document.activeElement?.getAttribute("data-testid"),
   text: document.activeElement?.textContent?.slice(0,80), tag: document.activeElement?.tagName }));
-const read = page => page.locator('[data-slot^="dialog-"]').evaluateAll(nodes => nodes.map(n => {
+const read = page => page.locator('[data-slot^="dialog-"], [data-testid="name"], [data-testid="save"]').evaluateAll(nodes => nodes.map(n => {
   const b=n.getBoundingClientRect(),c=getComputedStyle(n);
   return { slot:n.dataset.slot, id:n.dataset.testid, x:b.x,y:b.y,width:b.width,height:b.height,
     role:n.getAttribute("role"),modal:n.getAttribute("aria-modal"),name:n.getAttribute("aria-labelledby"),
     description:n.getAttribute("aria-describedby"),display:c.display,direction:c.flexDirection,
     background:c.backgroundColor,color:c.color,shadow:c.boxShadow,padding:c.padding,margin:c.margin,
     radius:c.borderRadius,gap:c.gap,fontSize:c.fontSize,fontWeight:c.fontWeight,lineHeight:c.lineHeight,
-    blur:c.backdropFilter,animation:c.animationName,duration:c.animationDuration };
+    blur:c.backdropFilter,animation:c.animationName,duration:c.animationDuration,easing:c.animationTimingFunction };
 }));
 export async function captureDialogs(page,artifacts) {
   const evidence=[];

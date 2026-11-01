@@ -417,7 +417,7 @@ ToggleGroup retirement also releases event captures and its retained shared stat
 object alive after unmount must not keep callbacks/resources owned by that removed UI alive. The
 failed-first lifecycle regression checks that ownership boundary independently of renderer removal.
 
-### Dialog source contract (native implementation pending)
+### Dialog source contract (Root lifecycle pending)
 
 The complete official browser scene proves that default closing unmounts popup content after exit;
 reopening resets an uncontrolled Input to its default. Native content therefore needs a scoped
@@ -453,3 +453,27 @@ both trap-focus and non-modal roots when pointer/focus-out dismissal is disabled
 containment must therefore be independently configurable from rejection of external focus
 requests. Native Dialog will evaluate default restoration from the actual owner and close reason;
 an explicit final target remains a separate policy.
+
+
+### Native Dialog visual parts
+
+DialogPortal retains a zero-footprint real owner with a separate full-window portal surface. Its
+placement uses the neutral owner's global origin, never the previously translated surface. Window
+resize updates logical dimensions before layout; explicit viewport sources retire on replacement.
+The SDK registers zero-sized origin owners even when geometry never changes, so descendants remain
+reachable to semantics and focus without a fake size/offset workaround.
+
+DialogContent composes that portal, the Gaussian 4px black/10 backdrop, a centered popup and the
+optional Close button. One shared phase changes opacity/scale only, retaining layout and identity.
+The popup ring is an outside hard shadow, not an inset layout border. The pinned globals define
+radius-xl as radius * 1.4; adding four pixels only matched the default token accidentally. Title
+publishes a level-two Heading with its exact source line box. Description and explicit semantic
+label/description associations remain independent.
+
+Footer's committed child-order projection determines body presence before its root is prepared.
+Changing visibility in after_prepare was too late for that layout snapshot and left an extra gap;
+failed-first tests now cover initial empty, committed insertion and clear in the same layout pass.
+Only the >=640px row gets justify-end; a reversed narrow column uses normal justification.
+
+Root, Trigger, Close, transaction/dismissal wiring, focus/lifetime policies and automatic enter/exit
+are still pending. The visual fixture explicitly requests focus; it does not claim Root behavior.
