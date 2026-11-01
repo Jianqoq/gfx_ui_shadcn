@@ -24,6 +24,7 @@ try {
   const page=await browser.newPage({viewport:{width:920,height:750},deviceScaleFactor:1});
   const errors=[]; page.on("pageerror",e=>errors.push(e.message));
   await page.goto("http://127.0.0.1:4185/",{waitUntil:"networkidle"});
+  assert.equal(await page.evaluate(()=>document.compatMode),"CSS1Compat","reference document must use HTML standards mode");
   await page.evaluate(()=>document.fonts.ready);
   await page.getByTestId("light-checkbox-Unchecked").waitFor();
   assert.deepEqual(errors,[]);

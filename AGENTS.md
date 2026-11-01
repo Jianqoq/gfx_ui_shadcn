@@ -5,6 +5,8 @@ Do not read, copy, wrap, depend on, or use gfx_components as a reference impleme
 The authoritative source is upstream/manifest.json and its hash-verified official source snapshot.
 Default: Base UI, Nova, Neutral, Inter. Preserve component parts, variants, semantics and behavior.
 Use independent native Rust APIs; do not add a browser runtime or ship React as the implementation.
+Use official Taffy dependencies only. Do not vendor, patch or maintain a Taffy fork.
+Known upstream layout differences are accepted; document them without component-local compensation.
 
 Keep status honest: source snapshots and recipe data alone are not implemented components.
 Every entry needs working native parts, semantic/edge tests and native visual/interaction evidence.

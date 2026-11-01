@@ -63,9 +63,13 @@ activation and suppression of the one-pixel press translation for popup triggers
 press facts are independent; blur or disabling clears both. No content remount is used for hover.
 
 AspectRatio has a real dynamic layout root and does not clip, replace or remount caller content.
-Its ratio must be finite and positive; validation precedes mutation. Width stays auto so that either
-width or height can determine the other dimension. Forcing 100% width broke height-driven layouts;
-a regression now checks both directions. Kbd uses Taffy's fit-content width, not align-self:start:
+Its root is an ordinary relative block: either dimension can determine the other, and content-based
+minimums follow the same layout algorithm as every other native block. Zero, negative and non-finite
+ratios select automatic sizing, matching invalid/degenerate CSS rather than retaining a stale ratio.
+The optional generic root preserves caller-owned decoration and arbitrary composed content without
+another layout wrapper. All layout is delegated to official Taffy. Upstream intrinsic/automatic
+minimum sizing differences are recorded in `aspect-ratio.md`; do not vendor, patch or maintain a
+Taffy fork, and do not compensate through component-local height probes. Kbd uses Taffy's fit-content width, not align-self:start:
 the latter incorrectly top-aligned hints inside a vertically centered row. Both fixes address their
 layout root causes. KbdGroup retains arbitrary hint children and supplies only group alignment/gap.
 Kbd parses icon replacements before retiring old bindings; its tooltip colors use the official

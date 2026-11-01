@@ -64,9 +64,13 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 
 ## Ratio containers and keyboard hints
 
-AspectRatio and both Kbd exports now have native parts, six semantic/layout/edge regressions and
+AspectRatio and both Kbd exports now have native parts, nine semantic/layout/edge regressions and
 matching light/dark native/browser scenes. AspectRatio preserves arbitrary content and overflow,
-rejects invalid replacement ratios and derives either dimension without forcing full width. Kbd
+uses automatic sizing for invalid/degenerate ratios and derives either dimension without forcing
+full width. A 70-case standards-mode official capture records expected content minimums,
+percentage/intrinsic sizes, empty containers, both box models, overflow and Block/Flex/Grid parents.
+It is reference evidence, not a claim of native equality for every case. Official Taffy still has
+known sizing differences; they remain upstream limitations, without a maintained Taffy fork. Kbd
 covers compact labels/icons, grouping and tooltip-context colors without overriding row alignment.
 Both entries remain `in_progress`: intrinsic/min-content extremes, full arbitrary-content text
 inheritance and Kbd pointer-events:none across custom interactive descendants still need review.

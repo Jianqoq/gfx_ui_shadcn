@@ -131,7 +131,7 @@ impl Panel {
             (&mut self.wide, 16.0 / 9.0, 320.0, "16 : 9", "wide"),
             (&mut self.square, 1.0, 120.0, "1 : 1", "square"),
         ] {
-            aspect.configure(ratio)?;
+            aspect.configure(ratio);
             aspect.root.width(px(width));
             aspect.automation_id(format!("{prefix}-{name}"));
             let theme = theme.clone();
