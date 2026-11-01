@@ -578,12 +578,20 @@ part leases prevent obsolete cleanup from removing a newer registration. Typed I
 its authored layout mode; only intrinsic content hosts receive block flow. Native Content and Item
 index adapters remain pending; this checkpoint is not full Accordion parity.
 
-## Text raster dependency checkpoint
+## Native text dependency checkpoint
 
-The Core dependency includes Tileink's merged removal of duplicate smoothing after Harmony
-channel-area integration. Nova/Vega native screenshots were regenerated with that exact Git
-lock. This changes no component font family, weight, baseline, style recipe or layout primitive.
-The real keyboard/disabled/cancellation scenarios, twelve Trigger rectangles and focus rings
-still pass against the browser reference. It is a partial clarity improvement; remaining
-browser/native edge differences are being investigated separately and do not constitute full
-Accordion verification.
+The Core dependency now pins merged Tileink native Windows glyph masks and one correcting
+coverage transfer. DirectWrite supplies ordinary font masks from the same embedded font bytes;
+layout, node identity and source style recipes remain native Rust/gfx_ui. Cached masks stay
+color independent. Correcting texels before fractional interpolation and using one encoded
+premultiplied RGBA representation keeps opacity-group insertion and motion from increasing ink.
+Color emoji, explicit outline expansion and unsupported native faces retain the portable adapter.
+
+The dependency has failed-first native-mask, variable-weight, buffer-boundary and GPU color
+regressions. Actual fading, eighth-pixel movement, large-coordinate cancellation and SVG fallback
+passed; the complete SVG baseline remains byte identical. Nova/Vega native Trigger captures are
+regenerated from the exact published Git dependencies, with their real keyboard, disabled,
+cancellation, twelve-rectangle and focus-band acceptance. The Inter 14/16px light/dark samples
+retain 2.8-4.7% edge-uncertainty excess versus the browser and ink within 1.1%; these are sample
+measurements, not a universal sharpness score or pixel-identity claim. Font validation does not
+constitute full Accordion verification: native Content and Item index adapters remain pending.
