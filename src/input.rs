@@ -25,3 +25,12 @@ impl Input {
             .configure(ctx, theme, state, props, events, Mode::SingleLine)
     }
 }
+
+impl crate::button_group::ButtonGroupMember for Input {
+    fn set_button_group_item(&mut self, item: crate::button_group::ButtonGroupItem) {
+        self.root.set_group_item(item);
+    }
+    fn manages_group_focus() -> bool {
+        true
+    }
+}

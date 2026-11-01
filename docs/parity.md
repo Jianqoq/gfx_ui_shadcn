@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Eighty-one release tests and nine native acceptance scenarios pass, with separate Nova/Vega Field and Label runs.
+Vega has separate size recipes. Ninety-one release tests and ten native acceptance scenarios pass, with separate Nova/Vega Field, Label and ButtonGroup runs.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -234,7 +234,7 @@ part of the full native/browser parity review.
 | badge | in_progress |  | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
 | breadcrumb | pending |  |  |
 | bubble | pending |  |  |
-| button-group | pending |  |  |
+| button-group | in_progress (all three parts) | tests/button_group.rs, src/bindings.rs | native/browser-groups.png, focus/vega/reordered captures |
 | button | in_progress | buttons_have_real_named_semantics_and_reactive_disabled_state, all_button_variants_and_sizes_render_without_replacing_their_identity, icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models, style_switching_changes_native_layout_and_dark_mode_preserves_the_control, small_controls_cap_custom_theme_radius_like_the_official_css | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
 | calendar | pending |  |  |
 | card | in_progress | cards_reject_invalid_spacing_and_retain_all_public_parts, card_ring_does_not_consume_layout_and_footer_border_does | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
@@ -299,7 +299,7 @@ The reference now executes the same pinned upstream AST style transformer. Brows
 checks the actual first/middle/last corners and borders, nested gap, small-button group radius,
 ordinary Tab/arrow behavior, focus z-order and the source's zero-width default separator behavior.
 Explicit w-px produces a one-pixel separator. Nova and Vega captures below are reference evidence;
-ButtonGroup native parts are still pending and no new component is declared verified.
+The later ButtonGroup implementation adds native parts below; no new component is declared verified.
 The correction also exposed FieldLabel's real 19.25px line height: native FieldLabel now matches
 that override instead of retaining standalone Label's 14px leading-none. Composed email and
 responsive stacked-field regressions failed before the fix and now match the installed browser.
@@ -312,3 +312,32 @@ comparisons must be rechecked against these installed-source results; 1:1 parity
 ![Official installed keyboard focus](screenshots/browser-groups-focus.png)
 
 ![Official installed Vega ButtonGroup](screenshots/browser-groups-vega.png)
+
+## Native ButtonGroup and connected parts
+
+All three parts are native: ButtonGroup, ButtonGroupText and ButtonGroupSeparator. Horizontal and
+vertical membership owns joined corners and single shared borders, including live reordering,
+insert/replace/remove, hidden slots, mixed plain content, nested groups and the source's small-button
+radii. Buttons, Input and Textarea implement native membership; custom native members can observe
+read-only geometry. Text supports an optional SVG and retained custom content. Bad SVG replacement
+keeps the original content. Separator's default orientation and zero-width behavior match the pinned
+installed source. No gfx_components implementation or browser runtime is involved.
+
+Nine new release tests cover real native bounds, 400px and 100px URL input composition, source
+replacement, atomic candidate failure, reentrant observation and unmount. A separate failing-first
+watcher regression covers already-copied callbacks publishing after their scope was replaced.
+The real window checks ring pixels in front of siblings, unchanged bounds/IDs and no membership
+geometry recomputation from focus, ordinary Tab/Shift+Tab/arrows, disabled skipping, orientation
+changes and stable-ID reordering. Both Nova and Vega run the same interaction acceptance.
+
+ButtonGroup stays in_progress: arbitrary custom render/font/color inheritance, remaining slotted component adapters and later Select
+trigger/trailing hidden-input composition still require implementation or verification, alongside
+broader raster/RTL fidelity. These remaining cases are part of the full target.
+
+![Native Nova ButtonGroup](screenshots/native-groups.png)
+
+![Native keyboard focus above the next sibling](screenshots/native-groups-focus.png)
+
+![Native retained reordering](screenshots/native-groups-reordered.png)
+
+![Native Vega ButtonGroup](screenshots/native-groups-vega.png)

@@ -4,6 +4,7 @@ pub mod aspect_ratio;
 pub mod badge;
 mod bindings;
 pub mod button;
+pub mod button_group;
 pub mod card;
 pub mod checkable;
 pub mod checkbox;

@@ -206,3 +206,33 @@ full email height (112.25px), responsive stacked height (59.25px), and stable no
 448px orientation boundary. This fixes the component typography contract at its source, not by
 adding compensating margins to form fields. The installed browser independently asserts both
 its computed line height and composed field height.
+
+ButtonGroup is an ordinary retained group, not a roving-tab composite. Its typed handle queues
+native children with membership installed before setup. Core's read-only committed order controls
+first/last slotted-child geometry before child preparation; reservations and rejected candidates
+never change live joining. Plain children are excluded, hidden slotted children still count as CSS
+structural siblings, and nested groups introduce the source's 8px gap. Reorder/insert/remove preserve
+surviving widget identities. Model publications happen outside container borrows and batch all
+geometry cells, allowing observers to enqueue a later structural commit safely.
+
+The foreground source is presentation-only. Button uses its actual focus-visible/disabled facts;
+Input/Textarea use their native editing focus. Other custom members retain ordinary native focus
+events. Focus does not publish membership geometry, reorder layout/Tab traversal, rebuild children
+or touch their values. A real-window test samples the focused middle button's ring over its next
+sibling, checks stable IDs/bounds, and observes zero membership recomputations across focus/Tab.
+It also verifies ordinary arrow behavior, disabled skipping, orientation changes and live reordering.
+
+Member adapters apply the same joined corners to body and external ring and bind the four-edge
+border source to core's paint/layout synchronization. Group-specific small-button radii follow the
+parent recipe. Input flexes to remaining space; Textarea keeps its own sizing. The native opacity
+envelope preserves the skin's padding+border minimum: 22px normally, 21px for the tested horizontal
+middle input. Otherwise flex-basis:0 reduced its semantic/focus box to zero while its inner surface
+still painted an inset. Installed-browser and native layout regressions independently check the
+100px URL group, including prefix width and input position. This fixes the box-model boundary.
+ButtonGroupSeparator defaults to Vertical independently of standalone Separator. Its pinned
+zero-cross-axis-size selector behavior is preserved; explicit native size overrides remain possible.
+
+Owned effect watchers have an active guard in addition to subscription removal. State delivery
+copies callbacks; a callback copied before reconfiguration used to overwrite the replacement's
+new value even after unsubscription. A failing-first test reproduces this precise replacement
+sequence. Clearing/replacing/unmounting the scope now prevents copied retired callbacks publishing.

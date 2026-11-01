@@ -2,6 +2,7 @@
 pub use crate::style::{Size as ButtonSize, Variant as ButtonVariant};
 use crate::{
     bindings::Bindings,
+    button_group::{ButtonGroupItem, ButtonGroupMember, ring_radius},
     interaction::Control,
     motion,
     style::button_colors,
@@ -69,6 +70,8 @@ pub struct Button {
     bindings: Bindings,
     #[default(Control::default())]
     control: Control,
+    #[default(None)]
+    group: Option<ButtonGroupItem>,
 }
 impl Button {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -241,6 +244,20 @@ impl Button {
         let radius = self.bindings.cell([m.dependency()], move || {
             BorderRadius::all(m.get_val().radius)
         });
+        let radius = if let Some(group) = &self.group {
+            self.surface
+                .border_widths(&group.border_widths(&self.bindings, 1.0));
+            group.radius(
+                &self.bindings,
+                &radius,
+                matches!(
+                    size,
+                    ButtonSize::Xs | ButtonSize::Sm | ButtonSize::IconXs | ButtonSize::IconSm
+                ),
+            )
+        } else {
+            radius
+        };
         self.root.border_radius(&radius);
         self.surface.border_radius(&radius);
         self.label
@@ -281,11 +298,12 @@ impl Button {
             .inset_top(px(-3.0))
             .inset_bottom(px(-3.0))
             .border_widths(BorderWidths::all(3.0));
-        let m = metrics.clone();
-        self.ring
-            .border_radius(&self.bindings.cell([m.dependency()], move || {
-                BorderRadius::all(m.get_val().radius + 3.0)
-            }));
+        let r = radius.clone();
+        self.ring.border_radius(
+            &self
+                .bindings
+                .cell([r.dependency()], move || ring_radius(r.get_val())),
+        );
         let disabled_source = disabled.clone();
         let opacity_target = self.bindings.cell([disabled_source.dependency()], move || {
             if disabled_source.get_val() { 0.5 } else { 1.0 }
@@ -334,6 +352,19 @@ impl Button {
             }
             Ok(())
         });
+        if let Some(group) = &self.group {
+            group.watch_focus(&self.bindings, &self.control.state, |state| {
+                state.focused && !state.disabled
+            });
+        }
         Ok(())
+    }
+}
+impl ButtonGroupMember for Button {
+    fn set_button_group_item(&mut self, item: ButtonGroupItem) {
+        self.group = Some(item);
+    }
+    fn manages_group_focus() -> bool {
+        true
     }
 }

@@ -3,6 +3,7 @@ use super::{Editor, Mode, TextFieldEvents, TextFieldState, geometry::Geometry};
 use crate::{
     animation_cycle,
     bindings::Bindings,
+    button_group::{ButtonGroupItem, ring_radius},
     motion,
     style::{ControlColors, Style},
     theme::{FONT_FAMILY, Mode as ThemeMode, Theme, Tokens, alpha},
@@ -82,8 +83,13 @@ pub struct TextControl {
     pub resize: Svg,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    group: Option<ButtonGroupItem>,
 }
 impl TextControl {
+    pub(crate) fn set_group_item(&mut self, item: ButtonGroupItem) {
+        self.group = Some(item);
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())
     }
@@ -133,7 +139,6 @@ impl TextControl {
         self.root
             .color(Color::TRANSPARENT)
             .width(pct(100.0))
-            .min_width(px(0.0))
             .flex_direction(flex_column());
         if mode == Mode::SingleLine {
             self.root.height(&height);
@@ -287,6 +292,30 @@ impl TextControl {
                     t.get_val().radius * if s.get_val() == Style::Nova { 1.0 } else { 0.8 },
                 )
             });
+        let radius = if let Some(group) = &self.group {
+            let borders = group.border_widths(&self.bindings, 1.0);
+            self.surface.border_widths(&borders);
+            // CSS border-box sizing never shrinks below padding+border. The outer native opacity
+            // envelope must preserve that floor as well, including when flex-basis is zero.
+            let widths = borders.clone();
+            self.root
+                .min_width(&self.bindings.cell([widths.dependency()], move || {
+                    let widths = widths.get_val();
+                    gfx_ui::lib::taffy::LengthPercentageAuto::length(
+                        20.0 + widths.left + widths.right,
+                    )
+                }));
+            if mode == Mode::SingleLine {
+                self.root
+                    .flex_grow(1.0)
+                    .flex_shrink(1.0)
+                    .flex_basis(px(0.0));
+            }
+            group.radius(&self.bindings, &radius, false)
+        } else {
+            self.root.min_width(px(22.0));
+            radius
+        };
         self.surface.border_radius(&radius);
         self.root.border_radius(&radius);
         let disabled = state.disabled.clone();
@@ -303,11 +332,11 @@ impl TextControl {
             .inset_bottom(px(-3.0))
             .border_widths(BorderWidths::all(3.0));
         let r = radius.clone();
-        self.ring
-            .border_radius(&self.bindings.cell([r.dependency()], move || {
-                let radius = r.get_val();
-                BorderRadius::all(radius.top_left + 3.0)
-            }));
+        self.ring.border_radius(
+            &self
+                .bindings
+                .cell([r.dependency()], move || ring_radius(r.get_val())),
+        );
         let target = target.clone();
         let disabled = state.disabled.clone();
         self.ring.border_color(self.bindings.value(
@@ -395,6 +424,16 @@ impl TextControl {
             .translate(&self.bindings.cell([scroll.dependency()], move || {
                 Affine::translate((-f64::from(scroll.get_val()), 0.0))
             }));
+        if let Some(group) = &self.group {
+            let focus = model.focused.clone();
+            let disabled = state.disabled.clone();
+            let available = self
+                .bindings
+                .cell([focus.dependency(), disabled.dependency()], move || {
+                    focus.get_val() && !disabled.get_val()
+                });
+            group.watch_focus(&self.bindings, available.as_state(), |focused| focused);
+        }
         super::events::install(
             ctx,
             self.root.as_mut(),

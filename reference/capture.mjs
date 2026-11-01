@@ -200,6 +200,12 @@ try {
   assert.equal(groupMetrics.find(m=>m.id==="light-explicit-separator").width,1);
   assert.equal(await page.getByTestId("light-nested").evaluate(n=>getComputedStyle(n).columnGap),"8px");
   assert.equal(await page.getByTestId("light-input").evaluate(n=>getComputedStyle(n).flexGrow),"1");
+  const narrowGroup=await page.getByTestId("light-input").evaluate(n=>{
+    n.parentElement.style.width="100px";
+    const parts=[...n.parentElement.children].map(c=>c.getBoundingClientRect().width);
+    n.parentElement.style.width="400px";return parts;
+  });
+  assert.equal(narrowGroup[0],70.703125);assert.equal(narrowGroup[1],21);assert.equal(narrowGroup[2],39.921875);
   const current=page.getByTestId("light-Current");
   await current.focus();await page.keyboard.press("Tab");await page.keyboard.press("Shift+Tab");
   assert.equal(await current.evaluate(n=>n.matches(":focus-visible")),true);

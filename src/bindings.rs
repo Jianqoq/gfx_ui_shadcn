@@ -3,7 +3,10 @@ use gfx_ui::{
     ids::ElementId,
     var::{Dependency, Derived, DerivedCell, StateCell},
 };
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
 
 /// Own computations with the node, including when application code retains the widget after removal.
 #[derive(Clone, Default)]
@@ -53,7 +56,55 @@ impl Bindings {
     }
     pub fn watch<T: Copy + 'static>(&self, source: &StateCell<T>, apply: impl Fn(T) + 'static) {
         apply(source.get_val());
-        let watch = source.watch(apply);
-        self.0.borrow_mut().push(Box::new(move || drop(watch)));
+        // Source delivery copies callbacks before invocation. Unsubscribing alone cannot cancel
+        // a callback already copied by that publication; a replacement must still win.
+        let active = Rc::new(Cell::new(true));
+        let live = active.clone();
+        let watch = source.watch(move |value| {
+            if active.get() {
+                apply(value);
+            }
+        });
+        self.on_retire(move || {
+            live.set(false);
+            drop(watch)
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+    #[test]
+    fn a_callback_copied_before_replacement_cannot_publish_from_the_retired_source() {
+        let old = StateCell::new(0);
+        let current = StateCell::new(42);
+        let scope = Bindings::default();
+        let value = Rc::new(Cell::new(-1));
+        let owner = scope.clone();
+        let next = current.clone();
+        let output = value.clone();
+        let _first = old.watch(move |v| {
+            if v == 1 {
+                owner.clear();
+                let output = output.clone();
+                owner.watch(&next, move |v| output.set(v));
+            }
+        });
+        let output = value.clone();
+        scope.watch(&old, move |v| output.set(v));
+        assert_eq!(value.get(), 0);
+        old.set(1);
+        assert_eq!(
+            value.get(),
+            42,
+            "a copied callback outlived its owned binding"
+        );
+        current.set(50);
+        assert_eq!(value.get(), 50);
+        scope.clear();
+        current.set(60);
+        assert_eq!(value.get(), 50);
     }
 }

@@ -170,10 +170,21 @@
         "ButtonGroupText",
         "ButtonGroupSeparator"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending"
+      "native_module": "src/button_group.rs",
+      "semantic_tests": [
+        "tests/button_group.rs",
+        "src/bindings.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-groups.png",
+        "docs/screenshots/native-groups-focus.png",
+        "docs/screenshots/native-groups-vega.png",
+        "docs/screenshots/native-groups-reordered.png",
+        "docs/screenshots/browser-groups.png",
+        "docs/screenshots/browser-groups-focus.png",
+        "docs/screenshots/browser-groups-vega.png"
+      ],
+      "status": "in_progress"
     },
     {
       "name": "button",
