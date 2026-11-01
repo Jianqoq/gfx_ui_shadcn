@@ -577,3 +577,13 @@ updates retain node/glyph identity. Window/liveness validation precedes hook rep
 part leases prevent obsolete cleanup from removing a newer registration. Typed Item content keeps
 its authored layout mode; only intrinsic content hosts receive block flow. Native Content and Item
 index adapters remain pending; this checkpoint is not full Accordion parity.
+
+## Text raster dependency checkpoint
+
+The Core dependency includes Tileink's merged removal of duplicate smoothing after Harmony
+channel-area integration. Nova/Vega native screenshots were regenerated with that exact Git
+lock. This changes no component font family, weight, baseline, style recipe or layout primitive.
+The real keyboard/disabled/cancellation scenarios, twelve Trigger rectangles and focus rings
+still pass against the browser reference. It is a partial clarity improvement; remaining
+browser/native edge differences are being investigated separately and do not constitute full
+Accordion verification.
