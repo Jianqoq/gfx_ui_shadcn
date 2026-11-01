@@ -514,12 +514,28 @@ the current owner until then, and complete once. Focus resolver configuration is
 calling user code: a failed-first reentrant replacement test exposed a live RefCell borrow and now
 covers both initial and final callbacks. These are ownership/lifetime fixes, not extra frame delays.
 
-Five headless Root tests cover fresh identities, pre-commit closing, failed-candidate rollback,
+Six headless Root tests cover fresh identities, pre-commit closing, failed-candidate rollback,
 retirement, cross-window rejection, static associations and live close visibility without remount.
 The real window separately covers native Mounted/focus/keyboard/animation/teardown, including the
 absence of an editor caret after close. Full mode/scroll/focus-out/detached-handle/render/accessibility
 parity remains open as documented in dialog.md; no verification status is promoted.
 
 Dialog scope reconfiguration reuses the current entry policy. Initial focus resolvers run only on
-logical entry, including reopening during exit. Previously a generation/mode update reran user
+focus entry, including reopening during exit or physical remount. Previously a generation/mode update reran user
 code despite no new entry; lifecycle regression coverage verifies the root-cause correction.
+
+
+### Dialog physical unmount versus logical open
+
+Source browser acceptance confirms actionsRef.unmount does not change the logical open source.
+When it remains true, a fresh uncontrolled form remounts, the old managed trigger retires, and
+another true completion is not emitted. A later logical close still emits false. The earlier
+manual-unmount suppression incorrectly kept an open dialog permanently absent. Root now lets its
+normal slot lifecycle remount, tracks open completion independently of physical mount, and clears
+managed trigger ownership only after final-focus resolution. Controlled trigger sources remain
+application-owned. Failed-first Root and real native force-open regressions cover this root fix.
+The closing deferral is also synchronized to false while open, including external state changes
+and canceled closes, rather than leaking a previous cycle into a later close.
+
+The example's native scenario policy/assertions live in examples/dialogs/scenario.rs, separate from
+its authored layout and form construction. No scenario policy is shipped by the component library.

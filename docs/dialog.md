@@ -43,13 +43,17 @@ content/focus through exit, then removes the actual subtree. The focused editor'
 retires with that subtree; it is not retained in an invisible form cache. Reopening creates a new
 uncontrolled input with its default value. Initial/final focus accept automatic, preserve/none,
 explicit target and resolver policies. Resolver callbacks run without a live configuration borrow.
-Initial resolvers run on logical entry and their resolved policy is retained for live scope-option
+Initial resolvers run on focus entry/reentry and their resolved policy is retained for live scope-option
 updates, so replacing events/chrome never repeats application callbacks. Final resolvers run at
 actual popup unmount, not at exit-start.
 
 prevent_unmount_on_close holds the completed exit for an externally owned closing animation;
-context.unmount later removes it and emits close completion. The official held-exit reference
-proves final-focus resolution is still zero before unmount and runs exactly once afterward.
+context.unmount later removes it and emits close completion. Actual popup teardown clears managed
+trigger ownership, even if an imperative unmount leaves logical open true; application-controlled
+trigger IDs remain application-owned. If logical open stays true, the source remounts a fresh
+form without emitting a second open completion; the native controller follows that contract.
+A logically open cycle clears any previous/canceled closing deferral, matching the source render
+synchronization. The official held-exit reference proves final-focus resolution is still zero before unmount and runs exactly once afterward.
 Failed body construction rolls back native layout/metadata and exposes a failed state; closing
 clears that state. A close accepted before a queued mount cannot present or initialize stale data.
 
@@ -58,7 +62,8 @@ clears that state. A close accepted before a queued mount cannot present or init
 `examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
 light/dark, wide/narrow cases exercise first-tabbable entry without a fixture focus override,
 Tab wrapping, nested Escape and trigger restoration, input editing, actual unmount, fresh input
-identity/defaults, physical backdrop dismissal and ordered completion callbacks. `SHADCN_DIALOG_KIND=held` separately verifies
+identity/defaults, physical backdrop dismissal and ordered completion callbacks.
+`SHADCN_DIALOG_KIND=held` separately verifies
 manual unmount and final-focus timing through a real scoped command, without sending a pointer
 through the retained scrim. Global idle is awaited only after real closing, when no caret remains.
 
@@ -69,8 +74,16 @@ standalone parts. Saved evidence lives in docs/screenshots. Run
 `node reference/compare-dialogs.mjs` for standalone parts. Both compare 72 official boxes across
 eight captures, within 0.02 logical pixels; this does not prove identical font antialiasing.
 
-Remaining work includes full non-modal focus-out dismissal and scroll-lock parity, broader native
-controlled/veto/mode/focus-target/outside/rapid-reopen acceptance, detached pre-Root handle lifetime,
+The separate scenario module also runs the controlled, reentrant, veto, nonmodal, trap,
+no-outside, trap-no-outside, nonmodal-no-outside, no-close, footer-close, no-initial, initial-target,
+no-final, final-target and force-open cases. All 17 scenarios (including modal and held) have real
+native acceptance. Rejected closes stay mounted; controlled/reentrant proposals never mount;
+explicit focus targets and suppression follow the official browser. Force-open proves fresh input
+identity/defaults and the source completion sequence [true, false, false] after the later Escape.
+JSON metadata evidence is saved as docs/screenshots/native-dialog-case-*.json.
+
+Remaining work includes full non-modal focus-out dismissal and scroll-lock parity, live mode/focus
+policy replacement, rapid reopening and broader controlled-trigger/payload matrices, pre-Root handles,
 complete nativeButton/render/empty-content and inherited rich-content behavior, dialog-specific
 haspopup/controls accessibility relationships, touch interaction policy and broader raster review.
 All remain within the original full-registry objective; the current scenes do not mark Dialog

@@ -237,7 +237,6 @@ impl<P: Clone + 'static> Model<P> {
             self.0.lifecycle.source.set(source);
             if next {
                 self.0.lifecycle.keep_mounted.set(false);
-                self.0.lifecycle.manual_unmount.set(false);
             }
             self.refresh();
         }

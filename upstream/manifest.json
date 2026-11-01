@@ -485,7 +485,8 @@
         "src/dialog/state.rs",
         "src/dialog/model.rs",
         "examples/dialogs.rs",
-        "src/dialog/lifecycle.rs"
+        "src/dialog/lifecycle.rs",
+        "examples/dialogs/scenario.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-dialog-parts-nova-dark-narrow.png",

@@ -1,0 +1,30 @@
+[
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "outside",
+    "name": "Outside action",
+    "value": "None"
+  },
+  {
+    "expanded": false,
+    "focused": false,
+    "id": "trigger",
+    "name": "Edit profile",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "imperative-close",
+    "name": "Imperative close",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "outside-log",
+    "name": null,
+    "value": "Some(Text(\"open:trigger-press;complete:true;close:escape-key;complete:false;\"))"
+  }
+]

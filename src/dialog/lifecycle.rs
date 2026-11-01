@@ -42,7 +42,7 @@ pub(super) struct Lifecycle {
     animation_done: Cell<Option<u64>>,
     completion: Cell<Option<bool>>,
     pub keep_mounted: Rc<Cell<bool>>,
-    pub manual_unmount: Cell<bool>,
+    open_completed: Cell<bool>,
     opened: Cell<bool>,
     pub reason: Cell<DialogChangeReason>,
     pub source: Cell<Option<ActivationSource>>,
@@ -68,7 +68,7 @@ impl Default for Lifecycle {
             animation_done: Cell::new(None),
             completion: Cell::new(None),
             keep_mounted: Rc::new(Cell::new(false)),
-            manual_unmount: Cell::new(false),
+            open_completed: Cell::new(false),
             opened: Cell::new(false),
             reason: Cell::new(DialogChangeReason::None),
             source: Cell::new(None),
@@ -220,10 +220,6 @@ impl<P: Clone + 'static> Model<P> {
         Ok(())
     }
     pub fn force_unmount(&self) -> anyhow::Result<()> {
-        self.0
-            .lifecycle
-            .manual_unmount
-            .set(self.state().open.get_val());
         if let Some(track) = self.0.lifecycle.animation.borrow().as_ref() {
             track.cancel();
         }
@@ -237,10 +233,14 @@ impl<P: Clone + 'static> Model<P> {
         let state = self.state();
         let open = state.open.get_val();
         if !open {
-            l.manual_unmount.set(false);
+            l.open_completed.set(false);
+        } else {
+            // Base synchronizes this flag to false while open, including canceled closes and
+            // application-owned state changes that bypass an imperative open proposal.
+            l.keep_mounted.set(false);
         }
         match l.phase.get() {
-            DialogStatus::Closed if open && !l.manual_unmount.get() => {
+            DialogStatus::Closed if open => {
                 let factory = self
                     .0
                     .factory
@@ -318,7 +318,10 @@ impl<P: Clone + 'static> Model<P> {
             match l.phase.get() {
                 DialogStatus::Entering => {
                     l.phase.set(DialogStatus::Open);
-                    l.completion.set(Some(true));
+                    // Physical remount with unchanged logical open is not a second open cycle.
+                    if !l.open_completed.replace(true) {
+                        l.completion.set(Some(true));
+                    }
                 }
                 DialogStatus::Exiting if l.keep_mounted.get() => l.phase.set(DialogStatus::Held),
                 DialogStatus::Exiting => self.remove()?,
@@ -339,6 +342,17 @@ impl<P: Clone + 'static> Model<P> {
 mod tests {
     use super::*;
     use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+    #[test]
+    fn an_open_cycle_clears_a_canceled_or_previous_unmount_deferral() {
+        with_build_context(|ctx| {
+            let model = Model::<()>::default();
+            model.state().open.set(true);
+            model.0.lifecycle.phase.set(DialogStatus::Open);
+            model.0.lifecycle.keep_mounted.set(true);
+            model.prepare(ctx).unwrap();
+            assert!(!model.0.lifecycle.keep_mounted.get());
+        });
+    }
     #[test]
     fn configuration_updates_do_not_repeat_the_initial_focus_resolver() {
         with_build_context(|ctx| {

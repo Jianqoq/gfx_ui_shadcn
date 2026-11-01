@@ -221,3 +221,83 @@ fn static_header_composition_and_show_close_replacement_preserve_the_popup() {
         );
     });
 }
+
+#[component(hierarchy:root {trigger dialog})]
+struct TriggerHost {
+    #[child]
+    root: gfx_ui_shadcn::gfx_ui::elements::Rect,
+    #[child]
+    trigger: DialogTrigger<Button>,
+    #[child]
+    dialog: Dialog,
+}
+#[test]
+fn forced_unmount_retires_managed_trigger_ownership_even_if_open_remains_true() {
+    with_build_context(|ctx| {
+        let mut host = TriggerHost::build(ctx).unwrap();
+        let state = DialogState::new(false);
+        let theme = Theme::default();
+        host.dialog
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                DialogProps::default(),
+                DialogEvents::default(),
+                |body, _, _| {
+                    body.text("Content".to_owned());
+                    Ok(())
+                },
+            )
+            .unwrap();
+        host.trigger
+            .configure(
+                ctx,
+                &theme,
+                &host.dialog.context(),
+                ButtonProps {
+                    label: "Open",
+                    ..Default::default()
+                },
+                None,
+                DialogActionEvents::default(),
+            )
+            .unwrap();
+        let context = host.dialog.context();
+        context.open(Some(host.trigger.id())).unwrap();
+        for _ in 0..2 {
+            semantic_snapshot(host.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        }
+        assert_eq!(state.trigger.get_val(), Some(host.trigger.id()));
+        let first_popup = context.popup_id().unwrap();
+        context.unmount().unwrap();
+        let snapshot = semantic_snapshot(host.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert!(
+            state.open.get_val(),
+            "unmount does not publish a new logical open value"
+        );
+        assert_eq!(
+            state.trigger.get_val(),
+            None,
+            "actual unmount retires the managed active trigger"
+        );
+        assert_eq!(
+            snapshot
+                .nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("Open"))
+                .unwrap()
+                .expanded,
+            Some(false)
+        );
+        for _ in 0..2 {
+            semantic_snapshot(host.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        }
+        assert!(
+            context.popup_id().is_some(),
+            "an unchanged open=true source must remount fresh content"
+        );
+        assert_ne!(context.popup_id(), Some(first_popup));
+        assert_eq!(state.trigger.get_val(), None);
+    });
+}

@@ -7,18 +7,19 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
-        input::{Key, ModifiersState, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
         text::TextWeight,
-        var::State,
+        var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
-use std::time::Duration;
+#[path = "dialogs/scenario.rs"]
+mod scenario;
+use scenario::Case;
 
 #[component(hierarchy:root {title description})]
 struct Heading {
@@ -208,6 +209,7 @@ impl ProfileForm {
         ctx: &mut BuildContext,
         dialog: &DialogContext,
         log: &State<String>,
+        case: Case,
     ) -> gfx_ui::errors::Result<()> {
         let theme = dialog.theme()?;
         dialog
@@ -221,7 +223,10 @@ impl ProfileForm {
         self.footer.configure(
             ctx,
             &theme,
-            DialogFooterProps::default(),
+            DialogFooterProps {
+                show_close_button: case == Case::FooterClose,
+                ..Default::default()
+            },
             dialog.close_events(),
         )?;
         self.footer.automation_id("footer");
@@ -247,6 +252,13 @@ impl ProfileForm {
             ButtonEvents::default(),
         )?;
         self.footer.body.save.automation_id("save");
+        let context = dialog.clone();
+        ctx.register_command(
+            self.id(),
+            &gfx_ui::command::Command::new("dialog.unmount", "Unmount dialog", move |_| {
+                context.unmount()
+            }),
+        )?;
         // Native equivalent of the reference's hidden output: metadata-only, outside layout/paint.
         self.log
             .position(absolute())
@@ -350,12 +362,31 @@ impl Scene {
             .border_color(tokens.border)
             .border_radius(gfx_ui::props::BorderRadius::all(14.0));
         self.copy.text("Background text and structure remain visible behind the modal overlay.\nDialogs must isolate focus and pointer input without reparenting their native owners.".to_owned()).family(FONT_FAMILY).font_size(16.0).line_height(24.0).color(tokens.foreground);
-        let held = std::env::var("SHADCN_DIALOG_KIND").as_deref() == Ok("held");
+        let case = Case::from_env()?;
+        let held = case == Case::Held;
         let log = self.events.clone();
         let complete = log.clone();
         let body_log = log.clone();
         let final_log = log.clone();
-        let final_focus = if held {
+        let outside = self.outside.id();
+        let save = StateCell::new(None);
+        let initial_target = save.clone();
+        let initial_focus = if case == Case::NoInitial {
+            DialogFocus::None
+        } else if case == Case::InitialTarget {
+            DialogFocus::Resolve(std::rc::Rc::new(move |_| {
+                initial_target
+                    .get_val()
+                    .map_or(DialogFocusTarget::None, DialogFocusTarget::Target)
+            }))
+        } else {
+            DialogFocus::Auto
+        };
+        let final_focus = if case == Case::NoFinal {
+            DialogFocus::None
+        } else if case == Case::FinalTarget {
+            DialogFocus::Target(outside)
+        } else if held {
             DialogFocus::Resolve(std::rc::Rc::new(move |_| {
                 append(&final_log, "final-focus");
                 DialogFocusTarget::Auto
@@ -363,18 +394,33 @@ impl Scene {
         } else {
             DialogFocus::Auto
         };
+        let state = if case == Case::Controlled {
+            DialogState::controlled(StateCell::new(false))
+        } else {
+            DialogState::new(false)
+        };
+        state.modal.set(case.modal());
+        state.disable_pointer_dismissal.set(case.no_outside());
+        let reentrant_open = state.open.clone();
         self.dialog.configure::<ProfileForm, _>(
             ctx,
             &theme,
-            &DialogState::new(false),
+            &state,
             DialogProps {
+                initial_focus,
                 final_focus,
-                ..Default::default()
+                show_close_button: case != Case::NoClose,
             },
             DialogEvents {
                 on_open_change: Some(std::rc::Rc::new(move |open, e| {
                     if held && !open {
                         e.prevent_unmount_on_close();
+                    }
+                    if case == Case::Veto && !open {
+                        e.cancel();
+                    }
+                    if case == Case::Reentrant {
+                        reentrant_open.set(false);
                     }
                     append(
                         &log,
@@ -391,7 +437,11 @@ impl Scene {
                     Ok(())
                 })),
             },
-            move |form, ctx, dialog| form.configure(ctx, dialog, &body_log),
+            move |form, ctx, dialog| {
+                form.configure(ctx, dialog, &body_log, case)?;
+                save.set(Some(form.footer.body.save.id()));
+                Ok(())
+            },
         )?;
         self.trigger.configure(
             ctx,
@@ -406,13 +456,6 @@ impl Scene {
             DialogActionEvents::default(),
         )?;
         self.trigger.automation_id("trigger");
-        let unmount = self.dialog.context();
-        ctx.register_command(
-            self.id(),
-            &gfx_ui::command::Command::new("dialog.unmount", "Unmount dialog", move |_| {
-                unmount.unmount()
-            }),
-        )?;
         let context = self.dialog.context();
         self.imperative.configure_action(
             ctx,
@@ -468,7 +511,7 @@ fn main() -> anyhow::Result<()> {
     } else {
         "light"
     };
-    let held = std::env::var("SHADCN_DIALOG_KIND").as_deref() == Ok("held");
+    let case = Case::from_env()?;
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Dialog".into(),
         width,
@@ -481,90 +524,7 @@ fn main() -> anyhow::Result<()> {
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
-        window = window.spawn_automation_test(1, gfx_ui::automation::AutomationScenario::new("native-dialogs")
-            .step("real Root factory, default focus, nested Escape, restoration and fresh form state", move |ui| async move {
-                ui.wait_for_id("trigger").visible().await?;
-                ui.find_by_id("trigger").await?.focus().await?;
-                ui.press_key(Key::Named(NamedKey::Enter)).await?;
-                ui.wait_for_id("name").focused(true).await?;
-                let mut expected = "open:trigger-press;complete:true;".to_owned();
-                ui.wait_for_id("inside-log").value(expected.clone()).await?;
-                gfx_ui::lib::tokio::time::sleep(Duration::from_millis(160)).await;
-                ui.move_mouse((width as f32 - 10.0, 710.0)).await?; ui.render_frame().await?;
-                let snapshot = ui.semantics_snapshot().await?;
-                let first_input = snapshot.unique_node_by_automation_id("name").unwrap().id;
-                let ids = ["content","header","title","description","name","nested-trigger","footer","cancel","save"];
-                let nodes = snapshot.nodes.iter().filter_map(|n| n.automation_id.as_ref().filter(|id| ids.contains(&id.as_str())).map(|id| {
-                    let b=n.bounds;serde_json::json!({"id":id,"x":b.x,"y":b.y,"width":b.width,"height":b.height,"heading_level":n.heading_level})
-                })).collect::<Vec<_>>();
-                assert_eq!(nodes.len(),9);
-                let suffix = if width < 640 { "-narrow" } else { "" };
-                ui.screenshot_full().await?.save(format!("artifacts/native-dialogs-{style}-{mode}{suffix}.png"))?;
-                std::fs::write(format!("artifacts/native-dialogs-{style}-{mode}{suffix}.json"),serde_json::to_string_pretty(&nodes)?)?;
-                if held {
-                    ui.press_key(Key::Named(NamedKey::Escape)).await?;
-                    gfx_ui::lib::tokio::time::sleep(Duration::from_millis(160)).await;
-                    ui.render_frame().await?;
-                    expected.push_str("close:escape-key;");
-                    ui.wait_for_id("outside-log").value(expected.clone()).await?;
-                    ui.wait_for_id("name").focused(true).await?;
-                    assert!(ui.semantics_snapshot().await?.unique_node_by_automation_id("content").is_some());
-                    // The reference invokes actionsRef without sending a pointer through its scrim.
-                    ui.invoke_command("dialog.unmount").await?;
-                    ui.wait_until_idle(Duration::from_secs(2)).await?;
-                    expected.push_str("final-focus;complete:false;");
-                    ui.wait_for_id("outside-log").value(expected).await?;
-                    assert!(ui.semantics_snapshot().await?.unique_node_by_automation_id("content").is_none());
-                    return Ok(());
-                }
-                for _ in 0..5 { ui.press_key(Key::Named(NamedKey::Tab)).await?; }
-                ui.wait_for_id("name").focused(true).await?;
-                ui.find_by_id("nested-trigger").await?.click().await?;
-                ui.wait_for_id("nested-close").focused(true).await?;
-                ui.press_key(Key::Named(NamedKey::Escape)).await?;
-                ui.wait_until_idle(Duration::from_secs(2)).await?;
-                ui.wait_for_id("nested-trigger").focused(true).await?;
-                let snapshot=ui.semantics_snapshot().await?;
-                assert!(snapshot.unique_node_by_automation_id("nested-content").is_none());
-                assert!(snapshot.unique_node_by_automation_id("content").is_some());
-                ui.press_key(Key::Named(NamedKey::Escape)).await?;
-                ui.wait_until_idle(Duration::from_secs(2)).await?;
-                ui.wait_for_id("trigger").focused(true).await?;
-                expected.push_str("close:escape-key;complete:false;");
-                ui.wait_for_id("outside-log").value(expected.clone()).await?;
-                assert!(ui.semantics_snapshot().await?.unique_node_by_automation_id("name").is_none());
-                ui.find_by_id("trigger").await?.click().await?;
-                ui.wait_for_id("name").focused(true).await?;
-                expected.push_str("open:trigger-press;complete:true;");
-                ui.wait_for_id("inside-log").value(expected.clone()).await?;
-                ui.wait_for_id("name").value("Ada Lovelace").await?;
-                let reopened = ui.semantics_snapshot().await?.unique_node_by_automation_id("name").unwrap().id;
-                assert_ne!(first_input, reopened, "default closing must unmount, not cache a hidden form");
-                ui.set_modifiers(ModifiersState::CONTROL).await?; ui.press_key(Key::Character("a".to_owned())).await?;
-                ui.set_modifiers(ModifiersState::empty()).await?; ui.type_text("Grace Hopper").await?;
-                ui.wait_for_id("name").value("Grace Hopper").await?;
-                ui.find_by_id("cancel").await?.click().await?; ui.wait_until_idle(Duration::from_secs(2)).await?;
-                expected.push_str("close:close-press;complete:false;");
-                ui.wait_for_id("outside-log").value(expected.clone()).await?;
-                ui.find_by_id("trigger").await?.click().await?; ui.wait_for_id("name").value("Ada Lovelace").await?;
-                ui.wait_for_id("name").focused(true).await?;
-                expected.push_str("open:trigger-press;complete:true;");
-                ui.wait_for_id("inside-log").value(expected.clone()).await?;
-                ui.press_key(Key::Named(NamedKey::Escape)).await?; ui.wait_until_idle(Duration::from_secs(2)).await?;
-                expected.push_str("close:escape-key;complete:false;");
-                ui.wait_for_id("outside-log").value(expected.clone()).await?;
-                ui.find_by_id("trigger").await?.click().await?;
-                ui.wait_for_id("name").focused(true).await?;
-                expected.push_str("open:trigger-press;complete:true;");
-                ui.wait_for_id("inside-log").value(expected.clone()).await?;
-                ui.click((10.0, 10.0), gfx_ui::input::MouseButton::Left).await?;
-                ui.wait_until_idle(Duration::from_secs(2)).await?;
-                expected.push_str("close:outside-press;complete:false;");
-                ui.wait_for_id("outside-log").value(expected.clone()).await?;
-                ui.wait_for_id("trigger").focused(true).await?;
-                std::fs::write(format!("artifacts/native-dialogs-{style}-{mode}{suffix}-events.txt"), expected)?;
-                Ok(())
-            }));
+        window = window.spawn_automation_test(1, scenario::build(width, style, mode, case));
     }
     AppRunner::new(DialogApp { window }).run(())
 }

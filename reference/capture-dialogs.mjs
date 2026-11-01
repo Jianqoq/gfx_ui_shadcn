@@ -162,6 +162,21 @@ export async function captureDialogs(page,artifacts) {
   assert.equal(unmounted.state.focusCalls, 1); assert.deepEqual(unmounted.state.complete, [true, false]);
   assert.equal(unmounted.focus.id, "trigger");
   evidence.push({ kind: "held", held, unmounted });
+  await start("nova", "light", "force-open"); await settle(page);
+  await page.getByTestId("name").fill("Grace Hopper");
+  await page.evaluate(() => { window.forcedInput = document.querySelector('[data-testid="name"]'); });
+  await page.getByTestId("imperative-close").evaluate(n => n.click());
+  await page.waitForFunction(() => document.querySelector('[data-testid="name"]') !== window.forcedInput);
+  await settle(page);
+  const forced = { state: await state(page), expanded: await page.getByTestId("trigger").getAttribute("aria-expanded"), focus: await focus(page), value: await page.getByTestId("name").inputValue() };
+  assert.equal(forced.state.open, true); assert.equal(forced.expanded, "false");
+  assert.equal(forced.value, "Ada Lovelace"); assert.equal(forced.focus.id, "name");
+  assert.deepEqual(forced.state.complete, [true, false]);
+  await page.keyboard.press("Escape"); await page.getByTestId("content").waitFor({state:"hidden"});
+  const forcedClosed = { state: await state(page), focus: await focus(page) };
+  assert.deepEqual(forcedClosed.state.complete, [true, false, false]);
+  assert.equal(forcedClosed.state.events.at(-1).trigger, null); assert.equal(forcedClosed.focus.id, "trigger");
+  evidence.push({ kind: "force-open", forced, forcedClosed });
   // Keep the inner popup mounted in its real exit animation while testing ownership handoff.
   await start(); await settle(page);
   await page.getByTestId("nested-trigger").click(); await settle(page);

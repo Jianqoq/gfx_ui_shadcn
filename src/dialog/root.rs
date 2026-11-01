@@ -168,11 +168,14 @@ impl<P: Clone + 'static> Dialog<P> {
                                 });
                                 let policy = final_owner.final_focus_target(popup, focused, inside);
                                 ctx.suspend_focus_scope(popup, policy);
-                                let state = final_owner.state();
-                                if !state.controlled_trigger && !state.open.get_val() {
-                                    state.trigger.set_if_changed(None);
-                                }
                             }
+                            // Actual popup teardown retires managed trigger ownership even when an
+                            // imperative unmount leaves logical open=true. Resolve final focus first.
+                            let state = final_owner.state();
+                            if !state.controlled_trigger {
+                                state.trigger.set_if_changed(None);
+                            }
+                            final_owner.0.lifecycle.keep_mounted.set(false);
                             if !final_owner.0.alive.get() {
                                 final_owner.0.props.replace(DialogProps::default());
                             }

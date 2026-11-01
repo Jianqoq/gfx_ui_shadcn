@@ -6562,6 +6562,65 @@
     }
   },
   {
+    "kind": "force-open",
+    "forced": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "focusCalls": 0
+      },
+      "expanded": "false",
+      "focus": {
+        "id": "name",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "value": "Ada Lovelace"
+    },
+    "forcedClosed": {
+      "state": {
+        "open": false,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          },
+          {
+            "open": false,
+            "reason": "escape-key",
+            "trigger": null
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          false
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "trigger",
+        "text": "Edit profile",
+        "tag": "BUTTON"
+      }
+    }
+  },
+  {
     "kind": "nested-exit-handoff",
     "innerExit": {
       "state": {

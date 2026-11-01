@@ -638,3 +638,18 @@ The Root checkpoint passes all 165 release tests, formatting and strict all-targ
 eight native style/mode/width cases also verify physical backdrop dismissal. Reconfiguring an open
 Dialog no longer repeats the initial-focus resolver: the resolved entry policy is reused until
 a real new entry. The failed-first lifecycle regression prevents this callback replay.
+
+
+## Dialog state and focus matrix
+
+All 167 release tests, formatting and strict all-targets Clippy pass. Seventeen real native
+scenarios now cover modal/nonmodal/trap policies, controlled/reentrant/vetoed proposals,
+backdrop opt-out, default/footer/no Close, custom/suppressed initial/final focus, held exits and
+forced physical remount with unchanged logical open. The official browser independently verifies
+the latter remounts a fresh input and emits [true, false, false] through a later Escape.
+
+Failed-first regressions fixed stale managed trigger ownership and closing deferral state, and
+removed the incorrect persistent suppression of remounting while logical open remains true.
+Eight final style/mode/width windows retain all 72 source geometry matches. Full focus-out, scroll
+lock, advanced handle/render/inheritance/accessibility/touch and raster parity remain open;
+this expanded native evidence does not promote the component or registry to verified.

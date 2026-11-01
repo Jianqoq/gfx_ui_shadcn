@@ -52,7 +52,7 @@ export function Dialogs({ theme, style }) {
             <Button ref={saveRef} data-testid="save">Save changes</Button>
           </DialogFooter>
         </DialogContent>
-        <button data-testid="imperative-close" onClick={() => kind === "held" ? actions.current?.unmount() : actions.current?.close()}>Imperative close</button>
+        <button data-testid="imperative-close" onClick={() => (kind === "held" || kind === "force-open") ? actions.current?.unmount() : actions.current?.close()}>Imperative close</button>
       </Dialog>
     </div>
     <div style={{ marginTop: 24, width: 760, height: 240, padding: 24, background: "var(--muted)",
