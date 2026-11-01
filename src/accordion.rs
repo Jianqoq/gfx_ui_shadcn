@@ -1,0 +1,58 @@
+//! Native Accordion root and transactional values from the pinned Base UI primitive.
+mod model;
+mod state;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    elements::DynChildren,
+    layout::StyleExt,
+    macros::component,
+    prelude::*,
+};
+pub use model::AccordionContext;
+use model::Model;
+pub use state::{
+    AccordionChangeEvent, AccordionChangeHandler, AccordionChangeReason, AccordionEvents,
+    AccordionState,
+};
+
+#[component(hierarchy:root,initialize:initialize)]
+pub struct Accordion {
+    #[child]
+    pub root: DynChildren,
+    #[default(None)]
+    model: Option<Model>,
+}
+impl Accordion {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let model = Model::new(ctx);
+        let owner = model.clone();
+        ctx.on_unmount(self.id(), move |_| {
+            owner.retire();
+            Ok(())
+        })?;
+        self.model = Some(model);
+        // The source Root is one plain flex node. An extra decorated host changes containing
+        // blocks and direct-child semantics; use the retained dynamic root itself.
+        self.root.width(pct(100.0)).flex_direction(flex_column());
+        Ok(())
+    }
+    pub fn context(&self) -> AccordionContext {
+        self.model
+            .as_ref()
+            .expect("initialized Accordion")
+            .context()
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &BuildContext,
+        state: &AccordionState,
+        events: AccordionEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.context().validate(ctx)?;
+        self.model
+            .as_ref()
+            .expect("initialized Accordion")
+            .configure(state, events);
+        Ok(())
+    }
+}

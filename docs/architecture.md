@@ -560,3 +560,11 @@ a live dismissal change now updates atomically without rebuilding the body or re
 focus. The real native matrix covers veto/disable, direct and reverse focus, both trapped modes,
 forward continuation and enabling dismissal while already open. Work happens on actual focus/Tab
 transactions or changed scope options, without per-frame subtree traversal or data work.
+
+Accordion Root is one real dynamic flex root, preserving direct caller-child ownership without
+an extra decorated host. Values keep the pinned array semantics, including first-value comparison
+in single mode, ordered appends/removal in multiple mode and application-owned controlled writes.
+Proposals release borrows before callbacks; a newer explicit publication or configuration wins.
+Weak window-scoped contexts reject cross-window composition and actual retirement. Unmount also
+releases callback/source ownership, even while an external host retains the widget. The Item,
+Trigger and Content port remains incomplete; this root checkpoint is not full Accordion parity.

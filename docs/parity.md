@@ -230,7 +230,7 @@ part of the full native/browser parity review.
 
 | Component | Native status | Tests | Visual/interaction evidence |
 |---|---|---|---|
-| accordion | pending |  |  |
+| accordion | in_progress | tests/accordion.rs |  |
 | alert-dialog | pending |  |  |
 | alert | pending |  |  |
 | aspect-ratio | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
@@ -674,3 +674,9 @@ The SDK passes 1,181 library tests (one ignored), integration/doc tests and stri
 Eight native style/mode/width windows retain the 72 corresponding official geometry checks.
 Remaining scroll-lock, advanced focus/handle/render/accessibility/touch and raster work keeps Dialog
 in_progress. This checkpoint does not mark the 64-component registry complete.
+
+## Accordion root checkpoint
+
+The native root and source-correct value controller are implemented with public semantic tests.
+Item, Trigger and Content, their animation/accessibility behavior and rendered comparisons remain
+pending. See [Accordion requirements](accordion.md); the manifest is not a four-part completion claim.

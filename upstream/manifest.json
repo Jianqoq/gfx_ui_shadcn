@@ -16,10 +16,12 @@
         "AccordionItem",
         "AccordionTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
+      "native_module": "src/accordion.rs",
+      "semantic_tests": [
+        "tests/accordion.rs"
+      ],
       "visual_captures": [],
-      "status": "pending",
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
