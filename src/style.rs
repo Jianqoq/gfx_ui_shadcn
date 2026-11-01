@@ -116,7 +116,7 @@ pub(crate) struct Interaction {
     pub disabled: bool,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub(crate) struct ControlColors {
+pub struct ControlColors {
     pub background: Color,
     pub foreground: Color,
     pub border: Color,

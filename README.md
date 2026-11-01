@@ -1,7 +1,7 @@
 # gfx_ui_shadcn
 
 An independent native Rust translation of shadcn/ui's Base UI component registry, using gfx_ui
-primitives directly. It does not depend on gfx_components. The upstream MIT notice is retained; bundled Lucide-derived vectors retain their ISC notice in `assets/ISC-Lucide.txt`.
+primitives directly. It does not depend on gfx_components. The upstream MIT notice and Base UI MIT notice (`assets/MIT-Base-UI.txt`) are retained; bundled Lucide-derived vectors retain their ISC notice in `assets/ISC-Lucide.txt`.
 
 The source version and complete component inventory are pinned in `upstream/manifest.json`.
 The default visual system follows official `DEFAULT_CONFIG`: Base UI + Nova + Neutral + Inter.

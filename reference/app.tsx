@@ -1,3 +1,5 @@
+import {Toggle} from "./generated/components/toggle";
+import {ToggleGroup,ToggleGroupItem} from "./generated/components/toggle-group";
 import {Alert,AlertTitle,AlertDescription,AlertAction} from "./generated/components/alert";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
@@ -224,5 +226,22 @@ function AlertsPanel({mode}){
   </section>;
 }
 function Alerts(){return <div style={{display:"flex",width:1040,height:740}}><AlertsPanel mode="light"/><AlertsPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
+
+function ToggleIcon({marker}){return <svg data-icon={marker} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 4h8a4 4 0 0 1 0 8H6m0 0h9a4 4 0 0 1 0 8H6V4"/></svg>}
+function TogglesPanel({mode}){
+  const [status,setStatus]=React.useState("Ready");
+  const [generation,setGeneration]=React.useState(0);
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:12}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Toggle</h2>
+    {[["Default",{}],["Pressed",{defaultPressed:true}],["Outline",{variant:"outline"}],["Outline pressed",{variant:"outline",defaultPressed:true}],["Disabled",{disabled:true}],["Disabled pressed",{disabled:true,defaultPressed:true}],["Invalid",{"aria-invalid":true}],["Invalid outline",{"aria-invalid":true,variant:"outline"}],["Small",{size:"sm"}],["Large",{size:"lg"}]].map(([label,props])=><Toggle key={label} {...props} data-testid={`${mode}-toggle-${label}`}>{label}</Toggle>)}
+    <div style={{display:"flex",gap:12,alignItems:"center"}}><Toggle aria-label="Bold" data-testid={`${mode}-toggle-icon`} onPressedChange={next=>setStatus(next?"Bold on":"Bold off")}><ToggleIcon/></Toggle><Toggle data-testid={`${mode}-toggle-leading`}><ToggleIcon marker="inline-start"/>Bold text</Toggle><Toggle data-testid={`${mode}-toggle-trailing`} size="sm">Bold text<ToggleIcon marker="inline-end"/></Toggle></div>
+    <Toggle data-testid={`${mode}-toggle-custom`} data-generation={generation}><span data-testid={`${mode}-toggle-custom-child`} onClick={event=>{event.stopPropagation();setStatus("Custom clicked")}}>Custom content</span></Toggle>
+    <Button data-testid={`${mode}-toggle-reconfigure`} onClick={()=>{setGeneration(g=>g+1);setStatus("Ready")}}>Reconfigure</Button>
+    <Toggle variant="outline" data-testid={`${mode}-toggle-cancel`} onPressedChange={(_,details)=>{details.cancel();setStatus("Canceled")}}>Cancel change</Toggle>
+    <div data-testid={`${mode}-toggle-status`}>{status}</div>
+    {parameters.has("groups")&&<ToggleGroup data-testid={`${mode}-group-single`} defaultValue={["b"]} spacing={0} variant="outline"><ToggleGroupItem value="a">A</ToggleGroupItem><ToggleGroupItem value="b">B</ToggleGroupItem><ToggleGroupItem value="disabled" disabled>Disabled</ToggleGroupItem><ToggleGroupItem value="c">C</ToggleGroupItem></ToggleGroup>}
+  </section>;
+}
+function Toggles(){return <div style={{display:"flex",width:1040,height:840}}><TogglesPanel mode="light"/><TogglesPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="toggles" ? <Toggles/> : parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

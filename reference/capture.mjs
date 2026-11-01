@@ -1,3 +1,4 @@
+import {captureToggles} from "./capture-toggles.mjs";
 import {captureAlerts} from "./capture-alerts.mjs";
 import "./generate.mjs";
 import {checkExports} from "./check-exports.mjs";
@@ -222,6 +223,7 @@ try {
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:path.join(artifacts,"browser-groups-vega.png"),animations:"disabled"});
   await captureAlerts(page,artifacts);
+  await captureToggles(page,artifacts);
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

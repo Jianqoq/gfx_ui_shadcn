@@ -1,0 +1,97 @@
+//! Native two-state button, translated from the pinned Base Toggle.
+mod skin;
+mod state;
+pub mod style;
+use crate::{bindings::Bindings, interaction::Control, theme::Theme};
+use gfx_ui::{
+    Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect, Svg, SvgDocument, Text},
+    macros::component,
+    var::StateCell,
+};
+pub use state::{ToggleEvents, ToggleState};
+pub use style::{ToggleMetrics, ToggleSize, ToggleVariant, ToggleVisualState};
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ToggleIconPosition {
+    #[default]
+    Default,
+    InlineStart,
+    InlineEnd,
+}
+#[derive(Clone, Copy, Default)]
+pub struct ToggleProps<'a> {
+    pub label: &'a str,
+    pub accessible_name: Option<&'a str>,
+    pub variant: ToggleVariant,
+    pub size: ToggleSize,
+    pub icon: Option<&'a str>,
+    /// Corresponds to an SVG's optional inline-start / inline-end data marker.
+    pub icon_position: ToggleIconPosition,
+    pub custom: bool,
+}
+#[component(hierarchy:root {surface {leading label trailing content} ring},initialize:initialize)]
+pub struct Toggle {
+    #[child]
+    pub root: Rect,
+    #[child]
+    #[opacity]
+    pub surface: Rect,
+    #[child]
+    pub leading: Svg,
+    #[child]
+    pub label: Text,
+    #[child]
+    pub trailing: Svg,
+    #[child]
+    pub content: DynChildren,
+    #[child]
+    #[overlay]
+    ring: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(Control::default())]
+    control: Control,
+    #[default(StateCell::default())]
+    foreground: StateCell<Color>,
+}
+impl Toggle {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    /// Stable foreground for caller-authored native SVG/text children.
+    pub fn foreground(&self) -> StateCell<Color> {
+        self.foreground.clone()
+    }
+    pub fn configure(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &ToggleState,
+        props: ToggleProps<'_>,
+        events: ToggleEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        // Parse first so malformed replacements preserve the previous live model and handlers.
+        let document = props
+            .icon
+            .map(|icon| SvgDocument::parse(icon, theme.tokens.get_val().foreground))
+            .transpose()?;
+        // Rebinding owns only this control's root handlers/timelines. Recursive teardown
+        // retired caller-owned dynamic content even though those nodes remained mounted.
+        self.root.drop_events(ctx)?;
+        self.bindings.clear();
+        self.root.drop_animations(ctx)?;
+        self.control
+            .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
+        self.apply_skin(ctx, theme, state, props, document);
+        state::install(
+            self.root.as_mut(),
+            ctx,
+            &self.bindings,
+            state,
+            props.accessible_name.unwrap_or(props.label),
+            events,
+        );
+        Ok(())
+    }
+}

@@ -1,0 +1,284 @@
+use super::{
+    Toggle, ToggleIconPosition, ToggleProps, ToggleState,
+    style::{self, ToggleSize, ToggleVariant, ToggleVisualState},
+};
+use crate::{
+    motion,
+    style::{ControlColors, Style},
+    theme::{FONT_FAMILY, Theme, alpha},
+};
+use gfx_ui::{
+    Brush, Color,
+    animation::VisualTransition,
+    build::{BuildContext, Widget},
+    elements::SvgDocument,
+    layout::StyleExt,
+    lib::taffy::Dimension,
+    prelude::*,
+    props::{BorderRadius, BorderWidths, RectShadow},
+    semantics::SemanticRole,
+    text::{TextWeight, TextWrap},
+};
+impl Toggle {
+    pub(super) fn apply_skin(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &ToggleState,
+        props: ToggleProps<'_>,
+        document: Option<SvgDocument>,
+    ) {
+        let tokens = theme.tokens.clone();
+        let interaction = self.control.state.clone();
+        let pressed = state.pressed.clone();
+        let invalid = state.invalid.clone();
+        let variant = props.variant;
+        let target = self.bindings.cell(
+            [
+                tokens.dependency(),
+                interaction.dependency(),
+                pressed.dependency(),
+                invalid.dependency(),
+            ],
+            move || {
+                let i = interaction.get_val();
+                style::colors(
+                    tokens.get_val(),
+                    variant,
+                    ToggleVisualState {
+                        hovered: i.hovered,
+                        focus_visible: i.focused,
+                        pressed: pressed.get_val(),
+                        disabled: i.disabled,
+                        invalid: invalid.get_val(),
+                    },
+                )
+            },
+        );
+        // Vega transitions color and box-shadow only; its background/border and opacity change
+        // immediately. Exclude those channels so pressing a Vega toggle creates no unused animation.
+        let full = target.clone();
+        let style = theme.style.clone();
+        let animated_target =
+            self.bindings
+                .cell([full.dependency(), style.dependency()], move || {
+                    let c = full.get_val();
+                    if style.get_val() == Style::Nova {
+                        c
+                    } else {
+                        ControlColors {
+                            background: Color::TRANSPARENT,
+                            border: Color::TRANSPARENT,
+                            ..c
+                        }
+                    }
+                });
+        let animated = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            animated_target.as_state(),
+            &theme.motion,
+        );
+        let full = target.clone();
+        let style = theme.style.clone();
+        let colors = self.bindings.cell(
+            [full.dependency(), style.dependency(), animated.dependency()],
+            move || {
+                let a = animated.get_val();
+                if style.get_val() == Style::Nova {
+                    a
+                } else {
+                    let t = full.get_val();
+                    ControlColors {
+                        background: t.background,
+                        border: t.border,
+                        ..a
+                    }
+                }
+            },
+        );
+        let pick = |f: fn(ControlColors) -> Color| {
+            let colors = colors.clone();
+            self.bindings.value([colors.dependency()], move || {
+                Brush::Solid(f(colors.get_val()))
+            })
+        };
+        self.root
+            .color(Color::TRANSPARENT)
+            .border_widths(BorderWidths::all(0.0))
+            .semantic_role(SemanticRole::Button)
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .justify_content(justify_center());
+        self.surface
+            .color(pick(|p| p.background))
+            .border_color(pick(|p| p.border))
+            .height(pct(100.0))
+            .width(Dimension::auto())
+            .min_width(px(0.0))
+            .flex_grow(1.0)
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .justify_content(justify_center())
+            .gap(px(4.0))
+            .border_widths(BorderWidths::all(
+                if props.variant == ToggleVariant::Outline {
+                    1.0
+                } else {
+                    0.0
+                },
+            ));
+        self.label.color(pick(|p| p.foreground));
+        let output = self.foreground.clone();
+        self.bindings.watch(colors.as_state(), move |c| {
+            output.set_if_changed(c.foreground);
+        });
+        self.leading.current_color(&self.foreground);
+        self.trailing.current_color(&self.foreground);
+        let tokens = theme.tokens.clone();
+        let style = theme.style.clone();
+        let size = props.size;
+        let metrics = self
+            .bindings
+            .cell([tokens.dependency(), style.dependency()], move || {
+                style::metrics(style.get_val(), size, tokens.get_val().radius)
+            });
+        let m = metrics.clone();
+        let height = self.bindings.cell([m.dependency()], move || {
+            Dimension::length(m.get_val().height)
+        });
+        self.root
+            .height(&height)
+            .min_width(&self.bindings.cell([metrics.dependency()], {
+                let m = metrics.clone();
+                move || gfx_ui::lib::taffy::LengthPercentageAuto::length(m.get_val().height)
+            }))
+            .width(Dimension::fit_content());
+        let m = metrics.clone();
+        let radius = self.bindings.cell([m.dependency()], move || {
+            BorderRadius::all(m.get_val().radius)
+        });
+        self.root.border_radius(&radius);
+        self.surface.border_radius(&radius);
+        for leading in [true, false] {
+            let marker = props.icon.is_some()
+                && props.icon_position
+                    == if leading {
+                        ToggleIconPosition::InlineStart
+                    } else {
+                        ToggleIconPosition::InlineEnd
+                    };
+            let padding = if marker {
+                if size == ToggleSize::Sm { 6.0 } else { 8.0 }
+            } else {
+                10.0
+            };
+            if leading {
+                self.surface.pad_left(px(padding));
+            } else {
+                self.surface.pad_right(px(padding));
+            }
+        }
+        let m = metrics.clone();
+        self.label
+            .text(props.label.to_owned())
+            .visible(!props.label.is_empty())
+            .family(FONT_FAMILY)
+            .font_size(
+                &self
+                    .bindings
+                    .cell([m.dependency()], move || m.get_val().font),
+            )
+            .line_height(20.0)
+            .weight(TextWeight::MEDIUM)
+            .flex_shrink(0.0)
+            .wrap(TextWrap::None);
+        self.content
+            .visible(props.custom)
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .gap(px(4.0));
+        let end = props.icon_position == ToggleIconPosition::InlineEnd;
+        for (trailing, icon) in [(false, &mut self.leading), (true, &mut self.trailing)] {
+            let m = metrics.clone();
+            let size = self.bindings.cell([m.dependency()], move || {
+                Dimension::length(m.get_val().icon)
+            });
+            icon.width(&size)
+                .height(&size)
+                .flex_shrink(0.0)
+                .visible(document.is_some() && trailing == end);
+            if trailing == end
+                && let Some(document) = &document
+            {
+                icon.document(document.clone());
+            }
+        }
+        let disabled = state.disabled.clone();
+        let opacity_target = self.bindings.cell([disabled.dependency()], move || {
+            if disabled.get_val() { 0.5 } else { 1.0 }
+        });
+        let policy = theme.motion.clone();
+        let style = theme.style.clone();
+        let opacity_policy =
+            self.bindings
+                .cell([policy.dependency(), style.dependency()], move || {
+                    if style.get_val() == Style::Vega {
+                        VisualTransition::Instant
+                    } else {
+                        policy.get_val()
+                    }
+                });
+        let opacity = motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            opacity_target.as_state(),
+            opacity_policy.as_state(),
+        );
+        self.surface.opacity(&opacity);
+        let style = theme.style.clone();
+        let opacity_source = opacity.clone();
+        self.root.shadow(
+            RectShadow::new(0.0, 1.0, 1.0),
+            self.bindings.value(
+                [style.dependency(), opacity_source.dependency()],
+                move || {
+                    Brush::Solid(
+                        if variant == ToggleVariant::Outline && style.get_val() == Style::Vega {
+                            alpha(Color::rgba(0, 0, 0, 0.05), opacity_source.get_val())
+                        } else {
+                            Color::TRANSPARENT
+                        },
+                    )
+                },
+            ),
+        );
+        let color = colors.clone();
+        let opacity_source = opacity.clone();
+        // A CSS focus ring is paint-only. A live overlay Rect otherwise wins the hit tree
+        // before caller-owned children, even while its border color is transparent.
+        self.ring.interaction_handle().set_enabled(false);
+        self.ring
+            .color(Color::TRANSPARENT)
+            .position(absolute())
+            .inset(px(-3.0))
+            .border_widths(BorderWidths::all(3.0))
+            .border_color(self.bindings.value(
+                [color.dependency(), opacity_source.dependency()],
+                move || Brush::Solid(alpha(color.get_val().ring, opacity_source.get_val())),
+            ));
+        let r = radius.clone();
+        self.ring
+            .border_radius(&self.bindings.cell([r.dependency()], move || {
+                let c = r.get_val();
+                BorderRadius {
+                    top_left: c.top_left + 3.0,
+                    top_right: c.top_right + 3.0,
+                    bottom_left: c.bottom_left + 3.0,
+                    bottom_right: c.bottom_right + 3.0,
+                }
+            }));
+    }
+}

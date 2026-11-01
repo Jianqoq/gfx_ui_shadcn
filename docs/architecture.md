@@ -263,3 +263,24 @@ The Alert work exposed two core root causes: component root aliases replaced the
 children when application children were added, and text min-content measurement used max-content
 width. Both are corrected in the pinned gfx_ui revision, with independent failing-first regressions.
 The native component does not compensate with painted offsets or overflow clipping.
+
+
+Toggle owns an independent pressed boolean on a native Button role. Pressed is neither checked
+nor selected; the core snapshot, AccessKit tree and automation wait contract retain that distinction,
+including absent versus false. Pointer, Space, Enter and accessibility activation share one request.
+Cancellation, callback errors, disabling or retiring an owner do not commit a pending proposal.
+A callback's explicit controlled publication supersedes the proposal, avoiding stale overwrites and
+extra revisions. Reconfiguration disconnects only the old model and root-owned handlers/timelines;
+it preserves caller-owned dynamic children and their actual event registrations.
+
+The Toggle focus ring is a paint-only, interaction-disabled overlay. Otherwise it intercepts custom
+content even when transparent. Real-window acceptance failed on this occlusion, then exposed the
+separate recursive-handler teardown bug after reconfiguration. The same acceptance now checks
+click delivery and stable child identity before and after replacement, with the parent focused so
+its visible ring cannot mask the regression. These are root-cause fixes, not hit-test offsets.
+
+The public native toggle recipe retains Nova/Vega size, minimum width, optional SVG data markers,
+outline, invalid, pressed, hover and focus-visible rules. Nova transitions all supported channels;
+Vega transitions foreground and ring, with background/border and disabled opacity immediate.
+The disabled opacity envelope includes caller content; Vega's outline shadow scales independently.
+Stable foreground output lets caller-authored content explicitly follow the native palette.

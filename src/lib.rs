@@ -24,4 +24,5 @@ pub mod switch;
 pub mod text_field;
 pub mod textarea;
 pub mod theme;
+pub mod toggle;
 pub use gfx_ui;

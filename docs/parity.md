@@ -286,7 +286,7 @@ part of the full native/browser parity review.
 | textarea | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
 | toast | pending |  |  |
 | toggle-group | pending |  |  |
-| toggle | pending |  |  |
+| toggle | in_progress | tests/toggle.rs; src/toggle/state.rs | native/browser-toggles.png; Nova/Vega and keyboard focus |
 | tooltip | pending |  |  |
 | trace | pending |  |  |
 
@@ -368,3 +368,28 @@ implementation or review. Passing the current scenes does not prove those remain
 ![Official Nova Alert](screenshots/browser-alerts.png)
 
 ![Native Vega Alert](screenshots/native-alerts-vega.png)
+
+
+## Native Toggle
+
+Toggle and the exported toggle recipe have native implementations with default/outline, all three
+sizes, optional marked/unmarked SVG, pressed, invalid, disabled, pointer and keyboard activation.
+Eight release tests cover actual native intrinsic dimensions against installed-browser measurements,
+font sizing, palettes, source replacement, atomic malformed-SVG replacement and accepted/canceled/
+failed/disabled/retired/controlled change transactions. Native window acceptance in Nova and Vega
+checks pointer/Space/Enter, cancellation, keyboard focus rings and caller-owned content event
+retention through parent reconfiguration. Its pressed automation property matches aria-pressed.
+
+The custom-content interaction case explicitly stops DOM propagation in the browser and uses the
+native default non-bubbling Clicked event. Unstopped descendant DOM bubbling is not automatically
+implemented and remains an open parity requirement; this scene does not prove that contract.
+Arbitrary custom content/font inheritance, further RTL/raster fidelity, and transition timing review
+also remain open. Toggle stays in_progress, not verified. The browser additionally establishes
+ToggleGroup's first-item Tab stop, disabled skipping, arrows/Home/End and focus-without-selection
+behavior, but ToggleGroup has no native implementation yet and remains pending.
+
+![Native Nova Toggle](screenshots/native-toggles.png)
+
+![Official Nova Toggle](screenshots/browser-toggles.png)
+
+![Native Vega keyboard focus](screenshots/native-toggles-focus-vega.png)
