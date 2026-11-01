@@ -591,3 +591,45 @@ fn a_foreign_window_configuration_is_rejected_before_replacing_live_content_bind
         assert_eq!(f.mounts.get(), 2);
     });
 }
+
+#[test]
+fn item_state_hides_only_after_the_actual_panel_exit_for_retained_and_default_bodies() {
+    with_build_context(|ctx| {
+        for retained in [false, true] {
+            let mut f = Fixture::new(ctx, true, retained);
+            f.theme.motion.set(VisualTransition::Animated(
+                std::time::Duration::from_millis(150),
+            ));
+            f.frame(ctx);
+            let state = f.entry.context().view_state().unwrap();
+            assert_eq!(
+                state.get_val().transition_status,
+                Some(AccordionTransitionStatus::Idle)
+            );
+            f.state.value.set(vec![]);
+            assert!(!state.get_val().hidden);
+            f.frame(ctx);
+            assert_eq!(
+                state.get_val().transition_status,
+                Some(AccordionTransitionStatus::Ending)
+            );
+            sample_panel(&mut f, ctx, 100);
+            assert!(!state.get_val().hidden);
+            sample_panel(&mut f, ctx, 201);
+            assert!(state.get_val().hidden);
+            assert_eq!(state.get_val().transition_status, None);
+            assert_eq!(f.removals.get(), usize::from(!retained));
+            f.state.value.set(vec!["entry".into()]);
+            assert!(!state.get_val().hidden);
+            assert_eq!(
+                state.get_val().transition_status,
+                Some(AccordionTransitionStatus::Starting)
+            );
+            f.frame(ctx);
+            assert_eq!(
+                state.get_val().transition_status,
+                Some(AccordionTransitionStatus::Idle)
+            );
+        }
+    });
+}

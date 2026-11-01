@@ -21,6 +21,7 @@ struct Inner {
     config: RefCell<Config>,
     bindings: Bindings,
     changed: StateCell<u64>,
+    indices: super::index::Indices,
 }
 #[derive(Clone)]
 pub(super) struct Model(Rc<Inner>);
@@ -36,6 +37,7 @@ impl Model {
             config: RefCell::default(),
             bindings: Bindings::default(),
             changed: StateCell::default(),
+            indices: super::index::Indices::default(),
         }))
     }
     pub fn context(&self) -> AccordionContext {
@@ -51,9 +53,9 @@ impl Model {
             state: state.clone(),
             events,
         });
-        // Dropping an application closure can itself read or replace the context. Release the
-        // RefCell borrow first, then stop if that destructor installed a newer configuration.
-        drop(retired);
+        // Retain old callback resources until the new sources and all Item flags are coherent.
+        // Their destructors may inspect or replace the context; release them after publication,
+        // outside every model borrow, so no half-old snapshot or resurrected watcher is exposed.
         if !self.0.alive.get() || self.0.generation.get() != generation {
             return;
         }
@@ -70,7 +72,13 @@ impl Model {
             let watch = source.watch(move |_| Self::notify(&weak, generation));
             self.0.bindings.on_retire(move || drop(watch));
         }
+        let weak = Rc::downgrade(&self.0);
+        let watch = state
+            .orientation
+            .watch(move |_| Self::notify(&weak, generation));
+        self.0.bindings.on_retire(move || drop(watch));
         Self::notify(&Rc::downgrade(&self.0), generation);
+        drop(retired);
     }
     fn notify(weak: &Weak<Inner>, generation: u64) {
         if let Some(inner) = weak
@@ -86,6 +94,10 @@ impl Model {
             .generation
             .set(self.0.generation.get().wrapping_add(1));
         self.0.bindings.clear();
+        // An Item removed before its first prepare still has index -1. Retirement must notify
+        // every subscriber directly, rather than relying on a changed index to clear its flags.
+        self.0.changed.set(self.0.changed.get_val().wrapping_add(1));
+        self.0.indices.retire();
         // Actual unmount retires application callbacks and source ownership even when a host
         // retains the widget/controller. This fixes lifetime ownership, not just notifications.
         self.0.config.replace(Config::default());
@@ -151,6 +163,26 @@ impl Model {
     }
 }
 impl AccordionContext {
+    pub(super) fn same_instance(&self, other: &Self) -> bool {
+        Weak::ptr_eq(&self.0, &other.0)
+    }
+    pub(super) fn register_index(
+        &self,
+        id: gfx_ui::ids::ElementId,
+        index: &StateCell<isize>,
+        scope: &Bindings,
+    ) -> anyhow::Result<()> {
+        self.model()?.0.indices.register(id, index, scope);
+        Ok(())
+    }
+    pub(super) fn refresh_indices(
+        &self,
+        ctx: &BuildContext,
+        anchor: gfx_ui::ids::ElementId,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        self.model()?.0.indices.refresh(ctx.tree, anchor)
+    }
     fn model(&self) -> anyhow::Result<Model> {
         self.0
             .upgrade()

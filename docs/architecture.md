@@ -621,3 +621,17 @@ before observing future resize events; waiting for the next resize produced inco
 metrics in dynamically mounted bodies. Focused tests cover both styles and fractional breakpoints.
 This corrects the common Input/Textarea recipe and initialization; there is no scene-specific
 font override or Taffy change.
+
+
+### Accordion Item frame state and composite order
+
+Root owns tokenized Item membership; native preparation sorts connected Items in actual tree order
+only when topology/membership changes. Registration order and generated fallback values never
+stand in for source indices. A path-pruned traversal excludes arbitrary body subtrees and unrelated
+siblings. View state is one retained reactive source per Item, with source orientation metadata
+and mounted/transition flags. Next-frame status uses owner-scoped native callbacks independently
+of Panel keyframes; the Panel completing its current exit releases the mounted flag. Unmount and
+Root retirement cancel reservations and clear retained flags even before the first layout. Old
+callback resources are dropped after replacement state publication so destructor reentry cannot
+observe a half-configured Root/Item. These rules are covered through public composition and actual
+semantic frame boundaries, not a browser runtime or legacy component adapter.

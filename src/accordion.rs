@@ -1,5 +1,6 @@
 //! Native Accordion parts and transactional values from the pinned Base UI primitive.
 mod content;
+mod index;
 mod item;
 mod item_model;
 mod model;
@@ -16,12 +17,15 @@ use gfx_ui::{
     prelude::*,
 };
 pub use item::{AccordionItem, AccordionItemProps};
-pub use item_model::{AccordionItemContext, AccordionItemEvents, AccordionOpenChangeHandler};
+pub use item_model::{
+    AccordionItemContext, AccordionItemEvents, AccordionItemSnapshot, AccordionItemState,
+    AccordionOpenChangeHandler, AccordionTransitionStatus,
+};
 pub use model::AccordionContext;
 use model::Model;
 pub use state::{
     AccordionChangeEvent, AccordionChangeHandler, AccordionChangeReason, AccordionEvents,
-    AccordionState,
+    AccordionOrientation, AccordionState,
 };
 pub use trigger::{AccordionTrigger, AccordionTriggerProps};
 

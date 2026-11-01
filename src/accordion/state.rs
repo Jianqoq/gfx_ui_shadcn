@@ -6,10 +6,18 @@ use gfx_ui::{
 };
 use std::rc::Rc;
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AccordionOrientation {
+    #[default]
+    Vertical,
+    Horizontal,
+}
+
 #[derive(Clone, Default)]
 pub struct AccordionState {
     pub value: State<Vec<String>>,
     pub disabled: StateCell<bool>,
+    pub orientation: StateCell<AccordionOrientation>,
     pub multiple: StateCell<bool>,
     pub keep_mounted: StateCell<bool>,
     pub hidden_until_found: StateCell<bool>,

@@ -14,8 +14,10 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   StyleExt edits the source button and `header_mut()` addresses its generated h3 wrapper.
 - Implemented: `AccordionContent` with real typed body factories, clipped native height keyframes,
   mount-scoped local state, retained/searchable overrides, labelled region and explicit search reveal.
-- Pending: Item index/state adapters and inherited body typography/descendant recipes. Complete
-  four-part style/interaction acceptance remains required before verification.
+- Implemented: connected Item indices, reactive view-state/snapshots, source orientation metadata
+  and owner-scoped next-frame transition flags, independent of Panel height keyframes.
+- Pending: inherited body typography/descendant recipes. Complete four-part style/interaction
+  acceptance remains required before verification.
 - The manifest stays `in_progress`; this is not a completed four-part component.
 
 ## Source requirements
@@ -57,7 +59,7 @@ application requests remain independent of input disability. Actual Item removal
 callback resources and retires weak contexts. These enforce native ownership and proposal rules;
 they are not layout workarounds.
 
-Source Item index is separately exposed as state; that native adapter remains pending. Panel is a
+Source Item index is separately exposed as connected native tree state. Panel is a
 labelled region; aria-controls is emitted by the trigger only while open. Closed panels unmount by default after their exit transition, with
 keepMounted and hiddenUntilFound overrides. Initially open panels suppress their first open
 animation; search reveal skips author motion once. These lifecycle cases are implemented with
@@ -106,7 +108,7 @@ All layout remains delegated to official Taffy; no engine patch or sizing compen
 The SDK revision now publishes ordered `controls` relationships and a distinct Region role through
 native accessibility. Trigger controls are resolved only when open and when the referenced native
 part is present in the current semantic domain. Native Panel creation, label relationships and animation are now implemented; inherited content
-styles and Item state adapters remain pending. No missing part is represented by a placeholder.
+styles remain pending. No missing part is represented by a placeholder.
 
 The Trigger's `transition-all` applies to its foreground, focus border and ring as well as disabled
 opacity. One retained palette track follows the source 150ms standard curve; disabled opacity is
@@ -163,3 +165,35 @@ Body text in that authored example explicitly supplies its font and paragraph re
 native children do not yet inherit the source Panel's text-sm, link underline and non-last paragraph
 margin rules. That shared typography/style seam is still required for full Accordion parity; the
 manifest therefore remains `in_progress`.
+
+## Item order, render state and frame ownership
+
+`AccordionItemContext::index()` exposes the source CompositeList position independently of stable
+Item values. Reorder, removal and membership replacement follow actual native tree order, including
+disabled/hidden Items; ordinary non-Item siblings do not count. Sorting is cached by document root,
+structural generation and membership revision. Only paths to registered members are visited;
+unchanged frames do not walk arbitrary Item bodies. Tokenized cleanup cannot remove a newer lease.
+
+`view_state()` provides reactive index/open/hidden/disabled/orientation/transition flags, and
+`snapshot()` pairs them with the full Root value array. Orientation remains metadata: Base UI 1.6
+removed roving Accordion keyboard behavior. The native model does not invent horizontal layout or
+arrow-key navigation for that deprecated option.
+
+Opening publishes `Starting`, followed by `Idle` on the next actual frame. Closing defers `Ending`
+to that frame; the current Panel's exit completion clears mounted/phase and then publishes hidden,
+including retained bodies. As in the source primitive, opening an Item with no Panel leaves its
+mounted flag set after closing because no Panel completes the exit. The status clock is the shared
+owner-scoped native frame callback, not an invalid zero-duration animation or a small timer.
+Reversal cancels the exact earlier reservation; removed owners cannot receive later callbacks.
+
+Root/Item configuration releases old application callbacks only after the new sources and render
+flags agree. Destructor-time reads previously mixed new values with old flags; focused failed-first
+regressions cover both replacement paths. Root retirement notifies every subscriber explicitly:
+relying on index changes missed Items removed before their first prepare (still at index -1).
+Retained public state sources reset when that logical Root or the actual Item is retired. These
+fix ownership/publication at their source rather than compensating in a particular Trigger/Panel.
+
+`tests/accordion_state.rs` covers tree/dynamic order, stable values, rebinds, orientation/disability,
+actual frame delivery, rapid reversal, destructor reads and Root removal before/after layout.
+The Content tests verify that mounted flags survive the actual exit animation, then reset for both
+retained and default bodies. Inherited descendant recipes are still pending; status stays in_progress.

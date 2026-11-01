@@ -36,6 +36,7 @@ impl<W: Widget + StyleExt + 'static> AccordionItem<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
         let model = ItemModel::new(ctx, self.id());
+        model.init_state_clock(ctx)?;
         let owner = model.clone();
         ctx.on_unmount(self.id(), move |_| {
             owner.retire();
@@ -53,6 +54,10 @@ impl<W: Widget + StyleExt + 'static> AccordionItem<W> {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model
+            .as_ref()
+            .expect("initialized Item")
+            .refresh_index(ctx)?;
         let generation = ctx.tree.structure_generation();
         if self.structure == Some(generation) {
             return Ok(());

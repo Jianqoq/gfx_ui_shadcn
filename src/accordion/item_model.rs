@@ -1,5 +1,6 @@
 //! Retained Item identity and the shared Item -> Root proposal boundary.
 mod parts;
+mod view_state;
 use super::{AccordionChangeEvent, AccordionChangeReason, AccordionContext};
 use crate::bindings::Bindings;
 use gfx_ui::{build::BuildContext, ids::ElementId, layout::LayoutTreeScope, var::StateCell};
@@ -8,6 +9,7 @@ use std::{
     cell::{Cell, RefCell},
     rc::{Rc, Weak},
 };
+pub use view_state::{AccordionItemSnapshot, AccordionItemState, AccordionTransitionStatus};
 
 pub type AccordionOpenChangeHandler =
     Rc<dyn Fn(bool, &mut AccordionChangeEvent) -> anyhow::Result<()>>;
@@ -36,11 +38,16 @@ struct Inner {
     generation: Cell<u64>,
     scope: LayoutTreeScope,
     fallback: String,
+    id: ElementId,
+    index: StateCell<isize>,
+    membership: Bindings,
+    registered_root: RefCell<Option<AccordionContext>>,
     config: RefCell<Config>,
     bindings: Bindings,
     changed: StateCell<u64>,
     parts: Cell<[Option<(ElementId, u64)>; 2]>,
     serial: Cell<u64>,
+    view: view_state::ViewState,
 }
 #[derive(Clone)]
 pub(super) struct ItemModel(Rc<Inner>);
@@ -55,12 +62,24 @@ impl ItemModel {
             scope: ctx.tree.scope().clone(),
             // Base generates an ID once per mounted Item, independently of its list index.
             fallback: format!("accordion-item-{id:?}"),
+            id,
+            index: StateCell::new(-1),
+            membership: Bindings::default(),
+            registered_root: RefCell::default(),
             config: RefCell::default(),
             bindings: Bindings::default(),
             changed: StateCell::default(),
             parts: Cell::default(),
             serial: Cell::default(),
+            view: view_state::ViewState::default(),
         }))
+    }
+    pub fn refresh_index(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        let root = self.0.config.borrow().root.clone();
+        if let Some(root) = root {
+            root.refresh_indices(ctx, self.0.id)?;
+        }
+        Ok(())
     }
     pub fn context(&self) -> AccordionItemContext {
         AccordionItemContext(Rc::downgrade(&self.0))
@@ -86,11 +105,26 @@ impl ItemModel {
             disabled: disabled.cloned().unwrap_or_default(),
             events,
         });
-        // A callback destructor may inspect or replace this Item; never drop it under a borrow.
-        drop(previous);
+        // Keep old resources until the new sources and render flags are coherent. Their
+        // destructors may inspect or replace this Item; release them outside every model borrow.
         if !self.0.alive.get() || self.0.generation.get() != generation {
             return Ok(());
         }
+        let same_root = self
+            .0
+            .registered_root
+            .borrow()
+            .as_ref()
+            .is_some_and(|old| old.same_instance(root));
+        if !same_root {
+            self.0.membership.clear();
+            self.0.registered_root.replace(Some(root.clone()));
+            root.register_index(self.0.id, &self.0.index, &self.0.membership)?;
+        }
+        let weak = Rc::downgrade(&self.0);
+        self.0
+            .bindings
+            .watch(&self.0.index, move |_| Self::notify(&weak, generation));
         let root_changes = root.changes()?;
         let disabled = self.0.config.borrow().disabled.clone();
         let weak = Rc::downgrade(&self.0);
@@ -101,6 +135,7 @@ impl ItemModel {
         self.0
             .bindings
             .watch(&disabled, move |_| Self::notify(&weak, generation));
+        drop(previous);
         Ok(())
     }
     fn notify(weak: &Weak<Inner>, generation: u64) {
@@ -108,6 +143,12 @@ impl ItemModel {
             .upgrade()
             .filter(|i| i.alive.get() && i.generation.get() == generation)
         {
+            let model = ItemModel(inner.clone());
+            // A retired logical Root is no longer a live render source. Clear retained public
+            // flags as well; keeping the previous open/index values outlived their owner.
+            if model.update_view().is_err() {
+                model.retire_view();
+            }
             inner.changed.set(inner.changed.get_val().wrapping_add(1));
         }
     }
@@ -117,6 +158,9 @@ impl ItemModel {
             .generation
             .set(self.0.generation.get().wrapping_add(1));
         self.0.bindings.clear();
+        self.0.membership.clear();
+        self.retire_view();
+        self.0.registered_root.replace(None);
         self.0.parts.set([None; 2]);
         self.0.config.replace(Config::default());
     }
@@ -179,6 +223,10 @@ impl AccordionItemContext {
             "AccordionItem context belongs to another window"
         );
         Ok(())
+    }
+    /// Connected composite position; -1 before native preparation or while detached.
+    pub fn index(&self) -> anyhow::Result<isize> {
+        Ok(self.model()?.0.index.get_val())
     }
     pub fn value(&self) -> anyhow::Result<String> {
         Ok(self.model()?.0.config.borrow().value.clone())

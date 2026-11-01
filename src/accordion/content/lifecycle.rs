@@ -206,6 +206,10 @@ impl Model {
         l.visible.set_if_changed(false);
         l.height.set_if_changed(Dimension::length(0.0));
         l.progress.set(0.0);
+        let item = self.0.config.borrow().item.clone();
+        if let Some(item) = item {
+            item.panel_finished_closing(self.0.owner)?;
+        }
         if retained {
             l.phase.set(AccordionContentStatus::Retained);
             Ok(())
