@@ -1,8 +1,9 @@
-//! Native Accordion root and transactional values from the pinned Base UI primitive.
+//! Native Accordion parts and transactional values from the pinned Base UI primitive.
 mod item;
 mod item_model;
 mod model;
 mod state;
+mod trigger;
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
@@ -18,6 +19,7 @@ pub use state::{
     AccordionChangeEvent, AccordionChangeHandler, AccordionChangeReason, AccordionEvents,
     AccordionState,
 };
+pub use trigger::{AccordionTrigger, AccordionTriggerProps};
 
 #[component(hierarchy:root,initialize:initialize)]
 pub struct Accordion {

@@ -18,9 +18,19 @@
       ],
       "native_module": "src/accordion.rs",
       "semantic_tests": [
-        "tests/accordion.rs"
+        "tests/accordion.rs",
+        "tests/accordion_parts.rs"
       ],
-      "visual_captures": [],
+      "visual_captures": [
+        "artifacts/browser-accordion-triggers-nova.png",
+        "artifacts/browser-accordion-triggers-nova-focus.png",
+        "artifacts/browser-accordion-triggers-vega.png",
+        "artifacts/browser-accordion-triggers-vega-focus.png",
+        "artifacts/native-accordion-triggers-nova.png",
+        "artifacts/native-accordion-triggers-nova-focus.png",
+        "artifacts/native-accordion-triggers-vega.png",
+        "artifacts/native-accordion-triggers-vega-focus.png"
+      ],
       "status": "in_progress",
       "recipe_exports": []
     },

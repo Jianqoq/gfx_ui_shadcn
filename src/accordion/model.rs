@@ -169,6 +169,9 @@ impl AccordionContext {
             &mut AccordionChangeEvent::new(AccordionChangeReason::None, None, None),
         )
     }
+    pub(super) fn changes(&self) -> anyhow::Result<StateCell<u64>> {
+        Ok(self.model()?.0.changed.clone())
+    }
     pub(super) fn request_item(
         &self,
         value: &str,

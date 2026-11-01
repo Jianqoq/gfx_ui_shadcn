@@ -570,5 +570,10 @@ releases callback/source ownership, even while an external host retains the widg
 its decorated Rect and typed/dynamic native body, with a stable generated value independent of
 position. The not-last bottom border follows actual siblings (including non-Items) and is cached by
 topology revision. Its callback precedes Root in the same cancelable transaction, with the value
-revision captured before both callbacks. Trigger, Content and Item index adapters remain pending;
-this checkpoint is not full Accordion parity.
+revision captured before both callbacks. Trigger now provides the native h3/Button hierarchy,
+ARIA-disabled focus policy and Nova/Vega recipe, with separate input/visual modules. It guards the
+whole normal hit subtree while retaining Tab focus and window-level portals. Style and selection
+updates retain node/glyph identity. Window/liveness validation precedes hook replacement; tokenized
+part leases prevent obsolete cleanup from removing a newer registration. Typed Item content keeps
+its authored layout mode; only intrinsic content hosts receive block flow. Native Content and Item
+index adapters remain pending; this checkpoint is not full Accordion parity.

@@ -3,7 +3,7 @@ use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect},
+    elements::{DynChildren, DynSlot, Rect},
     layout::StyleExt,
     lib::taffy::Display,
     macros::component,
@@ -43,7 +43,13 @@ impl<W: Widget + StyleExt + 'static> AccordionItem<W> {
         })?;
         self.model = Some(model);
         self.root.display(Display::Block).color(Color::TRANSPARENT);
-        self.content.display(Display::Block);
+        // Only the intrinsic content hosts need ordinary block flow. A typed child owns its
+        // layout recipe; overriding it here changed composed buttons from flex to block.
+        if std::any::TypeId::of::<W>() == std::any::TypeId::of::<DynChildren>()
+            || std::any::TypeId::of::<W>() == std::any::TypeId::of::<DynSlot>()
+        {
+            self.content.display(Display::Block);
+        }
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
