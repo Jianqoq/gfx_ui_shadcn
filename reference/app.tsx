@@ -1,3 +1,4 @@
+import {Alert,AlertTitle,AlertDescription,AlertAction} from "./generated/components/alert";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { THEMES } from "../upstream/themes";
@@ -205,5 +206,23 @@ function GroupsPanel({mode}) {
   </section>;
 }
 function Groups(){return <div style={{display:"flex",width:1040,height:720}}><GroupsPanel mode="light"/><GroupsPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
+
+function AlertIcon(){return <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/></svg>}
+function AlertsPanel({mode}){
+  const [destructive,setDestructive]=React.useState(false);
+  const [action,setAction]=React.useState(true);
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:16}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Alerts</h2>
+    <Alert data-testid={`${mode}-alert-icon`}><AlertIcon/><AlertTitle>Scheduled report ready</AlertTitle><AlertDescription>Your report is ready to download.</AlertDescription></Alert>
+    <Alert data-testid={`${mode}-alert-plain`}><AlertTitle>Connection restored</AlertTitle><AlertDescription>All updates are now synchronized.</AlertDescription></Alert>
+    <Alert data-testid={`${mode}-alert-title`}><AlertTitle>Changes saved</AlertTitle></Alert>
+    <Alert data-testid={`${mode}-alert-description`}><AlertDescription>All your changes have been saved.</AlertDescription></Alert>
+    <Alert variant={destructive?"default":"destructive"} data-testid={`${mode}-alert-error`}><AlertIcon/><AlertTitle>Unable to save</AlertTitle><AlertDescription>Please check your connection and try again.</AlertDescription></Alert>
+    <Alert data-testid={`${mode}-alert-action`}><AlertIcon/><AlertTitle>Item moved</AlertTitle><AlertDescription>You can restore the previous location.</AlertDescription>{action&&<AlertAction><Button size="xs" variant="outline" onClick={()=>setAction(false)} data-testid={`${mode}-alert-dismiss`}>Undo</Button></AlertAction>}</Alert>
+    <Alert data-testid={`${mode}-alert-wrap`}><AlertIcon/><AlertTitle>Check your configuration</AlertTitle><AlertDescription>The selected history range includes dates without data. Review the configuration before starting a new replay.</AlertDescription></Alert>
+    <Button style={{alignSelf:"flex-start"}} onClick={()=>setDestructive(!destructive)} data-testid={`${mode}-alert-toggle`}>Toggle variant</Button>
+  </section>;
+}
+function Alerts(){return <div style={{display:"flex",width:1040,height:740}}><AlertsPanel mode="light"/><AlertsPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

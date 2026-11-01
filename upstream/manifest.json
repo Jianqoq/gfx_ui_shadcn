@@ -56,10 +56,21 @@
         "AlertDescription",
         "AlertTitle"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/alert.rs",
+      "semantic_tests": [
+        "tests/alert.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-alerts.png",
+        "docs/screenshots/native-alerts-vega.png",
+        "docs/screenshots/native-alerts-updated.png",
+        "docs/screenshots/native-alerts-updated-vega.png",
+        "docs/screenshots/browser-alerts.png",
+        "docs/screenshots/browser-alerts-vega.png",
+        "docs/screenshots/browser-alerts-updated.png",
+        "docs/screenshots/browser-alerts-updated-vega.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

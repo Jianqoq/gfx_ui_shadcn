@@ -242,3 +242,24 @@ Direct runtime declarations, aliased/barrel exports and exported recipe helpers 
 helpers and type-only exports do not. The source SHA is checked before inventory updates. This is a
 root-cause correction for omitted roots/barrels and falsely public hooks, not a reduction of scope.
 The completion gate checks all 64 registry entries and 387 public runtime exports.
+
+Alert is a real grid root with independently mounted AlertTitle, AlertDescription and AlertAction
+parts. Its optional direct SVG spans two rows; title column placement follows icon presence. Grid
+tracks retain auto min-content semantics rather than hiding overflow with a zero minimum. Titles
+and descriptions explicitly use word wrapping. Nova and Vega keep their distinct padding, column
+gap and action insets. All four parts preserve node identity across variant/theme/text replacement.
+
+AlertContext retains stable color/style outputs across root reconfiguration. Related palette colors
+publish in one batch so observers and reentrant replacements never see a partially updated palette.
+Action membership counts mounted parts, including hidden ones, and ends on actual unmount or
+candidate rollback. Factories may configure a detached action before the normal candidate commit;
+known ancestry must belong to the supplied Alert. A caller can use an absolute DynSlot for optional
+actions without adding a flow/grid item. Native Rect paint requests a retry when a child factory or
+unmount changes its parent's style after preparation; no stale-padding frame is presented. Headless
+semantic_snapshot prepares one frame without paint, so the lifecycle regression explicitly drives
+the preparation and subsequent property flush, while real-window acceptance checks presented bounds.
+
+The Alert work exposed two core root causes: component root aliases replaced their private layout
+children when application children were added, and text min-content measurement used max-content
+width. Both are corrected in the pinned gfx_ui revision, with independent failing-first regressions.
+The native component does not compensate with painted offsets or overflow clipping.

@@ -341,3 +341,30 @@ broader raster/RTL fidelity. These remaining cases are part of the full target.
 ![Native retained reordering](screenshots/native-groups-reordered.png)
 
 ![Native Vega ButtonGroup](screenshots/native-groups-vega.png)
+
+## Native Alert parts
+
+Alert, AlertTitle, AlertDescription and AlertAction are implemented directly with native Rect,
+SVG, Text and caller-owned dynamic content. The source's default/destructive palettes, direct
+muted/destructive description colors, 16px SVG, two-row icon span, 14px/20px text, 500 title weight,
+border/radius, optional name and Alert live-region role are retained. Nova and Vega use their real
+padding/gaps/action insets. Mounted-but-hidden actions continue to reserve the source's 72px right
+padding; actual removal and failed candidate construction retire membership.
+
+Nine release tests cover external composition, actual grid geometry, responsive word wrapping,
+live text and source replacement, invalid SVG/size atomicity, hidden actions, queued removal and
+rollback, coherent palette delivery, stable nodes and the absence of implicit Tab focus. Real native
+windows in both styles assert presented action-title widths before/after Undo, unchanged identity,
+variant changes and removal of the actual button. Browser captures use the pinned official install
+transform and record original Nova/Vega DOM bounds, tracks, padding, text and action positions.
+
+Alert remains in_progress. Arbitrary rich text and link decoration/interaction, inherited styling
+of custom native children, detection/styling of additional caller-authored direct SVG children,
+text-balance/text-pretty line-breaking equivalence and broader RTL/raster fidelity still require
+implementation or review. Passing the current scenes does not prove those remaining contracts.
+
+![Native Nova Alert](screenshots/native-alerts.png)
+
+![Official Nova Alert](screenshots/browser-alerts.png)
+
+![Native Vega Alert](screenshots/native-alerts-vega.png)

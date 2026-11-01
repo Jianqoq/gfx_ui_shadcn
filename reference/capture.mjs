@@ -1,3 +1,4 @@
+import {captureAlerts} from "./capture-alerts.mjs";
 import "./generate.mjs";
 import {checkExports} from "./check-exports.mjs";
 await checkExports();
@@ -220,6 +221,7 @@ try {
   await page.goto("http://127.0.0.1:4185/?scene=groups&style=vega",{waitUntil:"networkidle"});
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:path.join(artifacts,"browser-groups-vega.png"),animations:"disabled"});
+  await captureAlerts(page,artifacts);
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }

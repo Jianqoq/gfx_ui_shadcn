@@ -1,4 +1,5 @@
 //! Native shadcn/ui Base components, translated from the pinned official registry.
+pub mod alert;
 mod animation_cycle;
 pub mod aspect_ratio;
 pub mod badge;
