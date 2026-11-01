@@ -55,20 +55,24 @@ impl Bindings {
         value
     }
     pub fn watch<T: Copy + 'static>(&self, source: &StateCell<T>, apply: impl Fn(T) + 'static) {
-        apply(source.get_val());
+        // Own cancellation before the eager delivery: that callback may clear/rebind this
+        // scope. Registering afterward resurrected an observer from the retired source.
+        let apply = Rc::new(apply);
+        let notify = apply.clone();
         // Source delivery copies callbacks before invocation. Unsubscribing alone cannot cancel
         // a callback already copied by that publication; a replacement must still win.
         let active = Rc::new(Cell::new(true));
         let live = active.clone();
         let watch = source.watch(move |value| {
             if active.get() {
-                apply(value);
+                notify(value);
             }
         });
         self.on_retire(move || {
             live.set(false);
             drop(watch)
         });
+        apply(source.get_val());
     }
 }
 
@@ -106,5 +110,32 @@ mod tests {
         scope.clear();
         current.set(60);
         assert_eq!(value.get(), 50);
+    }
+    #[test]
+    fn initial_watch_delivery_cannot_register_an_old_observer_after_scope_replacement() {
+        let old = StateCell::new(0);
+        let replacement = StateCell::new(42);
+        let output = Rc::new(Cell::new(-1));
+        let scope = Bindings::default();
+        let owner = scope.clone();
+        let new = replacement.clone();
+        let out = output.clone();
+        scope.watch(&old, move |value| {
+            out.set(value);
+            if value == 0 {
+                owner.clear();
+                let out = out.clone();
+                owner.watch(&new, move |v| out.set(v));
+            }
+        });
+        assert_eq!(output.get(), 42);
+        old.set(7);
+        assert_eq!(
+            output.get(),
+            42,
+            "initial delivery retired the old subscription before it could be registered"
+        );
+        replacement.set(43);
+        assert_eq!(output.get(), 43);
     }
 }

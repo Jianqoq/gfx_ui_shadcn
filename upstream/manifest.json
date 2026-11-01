@@ -1274,10 +1274,26 @@
         "ToggleGroup",
         "ToggleGroupItem"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/toggle_group.rs",
+      "semantic_tests": [
+        "tests/toggle_group.rs",
+        "src/toggle_group/model/tests.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-toggle-groups.png",
+        "docs/screenshots/native-toggle-groups-vega.png",
+        "docs/screenshots/native-toggle-groups-focus.png",
+        "docs/screenshots/native-toggle-groups-focus-vega.png",
+        "docs/screenshots/native-toggle-groups-updated.png",
+        "docs/screenshots/native-toggle-groups-updated-vega.png",
+        "docs/screenshots/browser-toggle-groups.png",
+        "docs/screenshots/browser-toggle-groups-vega.png",
+        "docs/screenshots/browser-toggle-groups-focus.png",
+        "docs/screenshots/browser-toggle-groups-focus-vega.png",
+        "docs/screenshots/browser-toggle-groups-updated.png",
+        "docs/screenshots/browser-toggle-groups-updated-vega.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

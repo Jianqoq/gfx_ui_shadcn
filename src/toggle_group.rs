@@ -1,0 +1,169 @@
+//! Native retained ToggleGroup with roving focus and shared, transactional selection.
+mod children;
+mod member;
+mod model;
+mod state;
+pub use crate::separator::Orientation;
+pub use crate::toggle::Toggle as ToggleGroupItem;
+use crate::{
+    bindings::Bindings,
+    style::Style,
+    theme::{Theme, alpha},
+    toggle::{ToggleSize, ToggleVariant},
+};
+pub use children::ToggleGroupHandle;
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect},
+    layout::StyleExt,
+    macros::component,
+    prelude::*,
+    props::{BorderRadius, RectShadow},
+    semantics::SemanticRole,
+};
+pub(crate) use member::Member;
+use model::Model;
+pub use state::{ToggleGroupEvents, ToggleGroupState};
+
+#[derive(Clone, Copy)]
+pub struct ToggleGroupProps<'a> {
+    pub accessible_name: Option<&'a str>,
+    pub variant: Option<ToggleVariant>,
+    pub size: Option<ToggleSize>,
+    /// Official spacing units (one unit is 4px); zero removes item rounding and tightens padding.
+    pub spacing: f32,
+}
+impl Default for ToggleGroupProps<'_> {
+    fn default() -> Self {
+        Self {
+            accessible_name: None,
+            variant: None,
+            size: None,
+            spacing: 2.0,
+        }
+    }
+}
+#[component(hierarchy:root {content},initialize:initialize)]
+pub struct ToggleGroup {
+    #[child]
+    pub root: Rect,
+    #[child]
+    content: DynChildren,
+    #[default(Model::default())]
+    model: Model,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(Bindings::default())]
+    lifetime: Bindings,
+}
+impl ToggleGroup {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())?;
+        self.lifetime.attach(ctx, self.id())?;
+        self.content.foreground_child(self.model.foreground());
+        let model = self.model.clone();
+        let watch = self
+            .content
+            .child_order_snapshot()
+            .watch(move |ids| model.commit(ids));
+        self.lifetime.on_retire(move || drop(watch));
+        let model = self.model.clone();
+        ctx.on_unmount(self.id(), move |_| {
+            model.retire();
+            Ok(())
+        })?;
+        Ok(())
+    }
+    pub fn handle(&self) -> ToggleGroupHandle {
+        ToggleGroupHandle {
+            host: self.content.handle(),
+            model: self.model.clone(),
+        }
+    }
+    pub fn configure(
+        &mut self,
+        theme: &Theme,
+        state: &ToggleGroupState,
+        props: ToggleGroupProps<'_>,
+        events: ToggleGroupEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        if !props.spacing.is_finite() || props.spacing < 0.0 || !(props.spacing * 4.0).is_finite() {
+            return Err(
+                anyhow::anyhow!("toggle group spacing must be finite and nonnegative").into(),
+            );
+        }
+        self.bindings.clear();
+        self.model.configure(state, props, events);
+        self.root
+            .color(Color::TRANSPARENT)
+            .width(gfx_ui::lib::taffy::Dimension::fit_content())
+            .semantic_role(SemanticRole::Group)
+            .accessible_name(props.accessible_name.unwrap_or(""));
+        self.content
+            .flex_grow(1.0)
+            .min_width(px(0.0))
+            .gap(px(props.spacing * 4.0));
+        let rtl = state.right_to_left.clone();
+        // The pinned CSS selects data-vertical, but the root only exposes data-orientation.
+        // Neither the requested vertical layout nor matching primitive navigation becomes active.
+        self.content
+            .flex_direction(&self.bindings.cell([rtl.dependency()], move || {
+                if rtl.get_val() {
+                    gfx_ui::lib::taffy::FlexDirection::RowReverse
+                } else {
+                    flex_row()
+                }
+            }))
+            .align_items(align_center());
+        let t = theme.tokens.clone();
+        let style = theme.style.clone();
+        let small = props.size == Some(ToggleSize::Sm);
+        let radius = self
+            .bindings
+            .cell([t.dependency(), style.dependency()], move || {
+                let radius = t.get_val().radius;
+                radius
+                    * if style.get_val() == Style::Vega || small {
+                        0.8
+                    } else {
+                        1.0
+                    }
+            });
+        let rc = radius.clone();
+        self.root.border_radius(
+            &self
+                .bindings
+                .cell([rc.dependency()], move || BorderRadius::all(rc.get_val())),
+        );
+        let style = theme.style.clone();
+        let shadow = props.spacing == 0.0 && props.variant == Some(ToggleVariant::Outline);
+        self.root.shadow(
+            RectShadow::new(0.0, 1.0, 1.0),
+            self.bindings.value([style.dependency()], move || {
+                Brush::Solid(if shadow && style.get_val() == Style::Vega {
+                    alpha(Color::BLACK, 0.05)
+                } else {
+                    Color::TRANSPARENT
+                })
+            }),
+        );
+        let model = self.model.clone();
+        self.bindings
+            .watch(&state.disabled, move |_| model.refresh());
+        let active = std::rc::Rc::new(std::cell::Cell::new(true));
+        let live = active.clone();
+        let model = self.model.clone();
+        let watch = state.value.watch(move || {
+            if active.get() {
+                model.refresh()
+            }
+        });
+        self.bindings.on_retire(move || {
+            live.set(false);
+            drop(watch)
+        });
+        self.model.refresh();
+        Ok(())
+    }
+}

@@ -60,6 +60,7 @@ pub(super) fn install<W: Widget>(
     ctx: &mut BuildContext,
     scope: &Bindings,
     state: &ToggleState,
+    group: Option<crate::toggle_group::Member>,
     name: &str,
     events: ToggleEvents,
 ) {
@@ -72,6 +73,10 @@ pub(super) fn install<W: Widget>(
     scope.on_retire(move || owner.set(false));
     let state = state.clone();
     widget.on_activated(ctx, move |event| {
+        if let Some(group) = &group {
+            group.request(&state, || active.get(), &events, event)?;
+            return Ok(());
+        }
         state.request(
             || active.get(),
             |next| match &events.on_pressed_change {

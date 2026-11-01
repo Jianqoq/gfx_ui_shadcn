@@ -1,3 +1,4 @@
+import {DirectionProvider} from "@base-ui/react/direction-provider";
 import {Toggle} from "./generated/components/toggle";
 import {ToggleGroup,ToggleGroupItem} from "./generated/components/toggle-group";
 import {Alert,AlertTitle,AlertDescription,AlertAction} from "./generated/components/alert";
@@ -243,5 +244,24 @@ function TogglesPanel({mode}){
   </section>;
 }
 function Toggles(){return <div style={{display:"flex",width:1040,height:840}}><TogglesPanel mode="light"/><TogglesPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="toggles" ? <Toggles/> : parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
+
+function ToggleGroupsPanel({mode}){
+  const [status,setStatus]=React.useState("Ready");const [single,setSingle]=React.useState(["b"]);const [multi,setMulti]=React.useState(["a"]);const [controlled,setControlled]=React.useState([]);
+  const [disabledA,setDisabledA]=React.useState(false);const [hiddenB,setHiddenB]=React.useState(false);const [order,setOrder]=React.useState(["a","b","disabled","c"]);
+  const section=(label,content)=><div style={{display:"flex",flexDirection:"column",gap:6,alignItems:"flex-start"}}><div>{label}</div>{content}</div>;
+  return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",alignItems:"flex-start",gap:12}}>
+    <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>ToggleGroup</h2>
+    <Button data-testid={`${mode}-before`}>Before group</Button>
+    {section("Single · joined outline",<ToggleGroup aria-label="Single" value={single} onValueChange={setSingle} variant="outline" spacing={0} data-testid={`${mode}-single`}>{order.map(v=><ToggleGroupItem key={v} value={v} data-testid={`${mode}-single-${v}`} disabled={v==="disabled" || (v==="a" && disabledA)} style={v==="b" && hiddenB?{display:"none"}:undefined}>{v==="disabled"?"Disabled":v.toUpperCase()}</ToggleGroupItem>)}</ToggleGroup>)}
+    {section("Multiple · 8px gap",<ToggleGroup aria-label="Multiple" multiple value={multi} onValueChange={setMulti} data-testid={`${mode}-multiple`}>{["a","b","c"].map(v=><ToggleGroupItem key={v} value={v} data-testid={`${mode}-multiple-${v}`}>{v.toUpperCase()}</ToggleGroupItem>)}</ToggleGroup>)}
+    {section("Vertical · small",<ToggleGroup aria-label="Vertical" orientation="vertical" variant="outline" size="sm" spacing={0} defaultValue={["buy"]} data-testid={`${mode}-vertical`}>{["Buy","Sell","Longer label"].map(v=><ToggleGroupItem key={v} size="lg" value={v.toLowerCase()} data-testid={`${mode}-vertical-${v}`}>{v}</ToggleGroupItem>)}</ToggleGroup>)}
+    {section("RTL",<DirectionProvider direction="rtl"><ToggleGroup dir="rtl" aria-label="RTL" variant="outline" spacing={0} defaultValue={["b"]} data-testid={`${mode}-rtl`}>{["a","b","c"].map(v=><ToggleGroupItem key={v} value={v} data-testid={`${mode}-rtl-${v}`}>{v.toUpperCase()}</ToggleGroupItem>)}</ToggleGroup></DirectionProvider>)}
+    {section("Cancellation",<ToggleGroup aria-label="Cancellation" variant="outline" onValueChange={(_,details)=>{details.cancel();setStatus("Group veto")}}><ToggleGroupItem value="item" data-testid={`${mode}-veto-item`} onPressedChange={(_,details)=>{details.cancel();setStatus("Item veto")}}>Item veto</ToggleGroupItem><ToggleGroupItem value="group" data-testid={`${mode}-veto-group`}>Group veto</ToggleGroupItem></ToggleGroup>)}
+    {section("Controlled publication",<ToggleGroup aria-label="Controlled" variant="outline" value={controlled} onValueChange={()=>{setControlled(["b"]);setStatus("Controlled B")}}><ToggleGroupItem value="a" data-testid={`${mode}-controlled-a`}>A</ToggleGroupItem><ToggleGroupItem value="b" data-testid={`${mode}-controlled-b`}>B</ToggleGroupItem></ToggleGroup>)}
+    <div style={{display:"flex",gap:8}}><Button data-testid={`${mode}-disable-a`} onClick={()=>setDisabledA(true)}>Disable A</Button><Button data-testid={`${mode}-hide-b`} onClick={()=>setHiddenB(true)}>Hide B</Button><Button data-testid={`${mode}-reverse`} onClick={()=>setOrder(["c","a","b","disabled"])}>Reorder</Button><Button data-testid={`${mode}-reset`} onClick={()=>{setDisabledA(false);setHiddenB(false);setSingle(["b"]);setStatus("Ready")}}>Reset</Button></div>
+    <div data-testid={`${mode}-group-status`}>{status}</div>
+  </section>;
+}
+function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="toggle-groups" ? <ToggleGroups/> : parameters.get("scene")==="toggles" ? <Toggles/> : parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

@@ -32,19 +32,31 @@ impl Toggle {
         let interaction = self.control.state.clone();
         let pressed = state.pressed.clone();
         let invalid = state.invalid.clone();
-        let variant = props.variant;
+        let group = self.group.as_ref().map(|g| g.config()).unwrap_or_default();
+        let group_config = group.clone();
+        let own_variant = props.variant;
+        let variant = self.bindings.cell([group.dependency()], move || {
+            group_config.get_val().variant.unwrap_or(own_variant)
+        });
+        let group_config = group.clone();
+        let own_size = props.size;
+        let size = self.bindings.cell([group.dependency()], move || {
+            group_config.get_val().size.unwrap_or(own_size)
+        });
+        let palette_variant = variant.clone();
         let target = self.bindings.cell(
             [
                 tokens.dependency(),
                 interaction.dependency(),
                 pressed.dependency(),
                 invalid.dependency(),
+                variant.dependency(),
             ],
             move || {
                 let i = interaction.get_val();
                 style::colors(
                     tokens.get_val(),
-                    variant,
+                    palette_variant.get_val(),
                     ToggleVisualState {
                         hovered: i.hovered,
                         focus_visible: i.focused,
@@ -110,7 +122,8 @@ impl Toggle {
             .semantic_role(SemanticRole::Button)
             .flex_direction(flex_row())
             .align_items(align_center())
-            .justify_content(justify_center());
+            .justify_content(justify_center())
+            .flex_shrink(if self.group.is_some() { 0.0 } else { 1.0 });
         self.surface
             .color(pick(|p| p.background))
             .border_color(pick(|p| p.border))
@@ -122,13 +135,16 @@ impl Toggle {
             .align_items(align_center())
             .justify_content(justify_center())
             .gap(px(4.0))
-            .border_widths(BorderWidths::all(
-                if props.variant == ToggleVariant::Outline {
-                    1.0
-                } else {
-                    0.0
-                },
-            ));
+            .border_widths(&self.bindings.cell([variant.dependency()], {
+                let variant = variant.clone();
+                move || {
+                    BorderWidths::all(if variant.get_val() == ToggleVariant::Outline {
+                        1.0
+                    } else {
+                        0.0
+                    })
+                }
+            }));
         self.label.color(pick(|p| p.foreground));
         let output = self.foreground.clone();
         self.bindings.watch(colors.as_state(), move |c| {
@@ -138,12 +154,17 @@ impl Toggle {
         self.trailing.current_color(&self.foreground);
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
-        let size = props.size;
-        let metrics = self
-            .bindings
-            .cell([tokens.dependency(), style.dependency()], move || {
-                style::metrics(style.get_val(), size, tokens.get_val().radius)
-            });
+        let metric_size = size.clone();
+        let metrics = self.bindings.cell(
+            [tokens.dependency(), style.dependency(), size.dependency()],
+            move || {
+                style::metrics(
+                    style.get_val(),
+                    metric_size.get_val(),
+                    tokens.get_val().radius,
+                )
+            },
+        );
         let m = metrics.clone();
         let height = self.bindings.cell([m.dependency()], move || {
             Dimension::length(m.get_val().height)
@@ -156,9 +177,18 @@ impl Toggle {
             }))
             .width(Dimension::fit_content());
         let m = metrics.clone();
-        let radius = self.bindings.cell([m.dependency()], move || {
-            BorderRadius::all(m.get_val().radius)
-        });
+        let group_config = group.clone();
+        let radius = self
+            .bindings
+            .cell([m.dependency(), group.dependency()], move || {
+                // This pin's direction selectors do not match Base UI data attributes. Every
+                // spacing=0 item stays square, including the outer items, in the installed browser.
+                BorderRadius::all(if group_config.get_val().spacing == 0.0 {
+                    0.0
+                } else {
+                    m.get_val().radius
+                })
+            });
         self.root.border_radius(&radius);
         self.surface.border_radius(&radius);
         for leading in [true, false] {
@@ -169,15 +199,29 @@ impl Toggle {
                     } else {
                         ToggleIconPosition::InlineEnd
                     };
-            let padding = if marker {
-                if size == ToggleSize::Sm { 6.0 } else { 8.0 }
-            } else {
-                10.0
-            };
+            let config = group.clone();
+            let size = size.clone();
+            let grouped = self.group.is_some();
+            let padding = self
+                .bindings
+                .cell([config.dependency(), size.dependency()], move || {
+                    let joined = grouped && config.get_val().spacing == 0.0;
+                    gfx_ui::lib::taffy::LengthPercentage::length(if joined {
+                        if marker { 6.0 } else { 8.0 }
+                    } else if marker {
+                        if size.get_val() == ToggleSize::Sm {
+                            6.0
+                        } else {
+                            8.0
+                        }
+                    } else {
+                        10.0
+                    })
+                });
             if leading {
-                self.surface.pad_left(px(padding));
+                self.surface.pad_left(&padding);
             } else {
-                self.surface.pad_right(px(padding));
+                self.surface.pad_right(&padding);
             }
         }
         let m = metrics.clone();
@@ -240,13 +284,24 @@ impl Toggle {
         self.surface.opacity(&opacity);
         let style = theme.style.clone();
         let opacity_source = opacity.clone();
+        let shadow_variant = variant.clone();
+        let shadow_group = group.clone();
+        let grouped = self.group.is_some();
         self.root.shadow(
             RectShadow::new(0.0, 1.0, 1.0),
             self.bindings.value(
-                [style.dependency(), opacity_source.dependency()],
+                [
+                    style.dependency(),
+                    opacity_source.dependency(),
+                    variant.dependency(),
+                    group.dependency(),
+                ],
                 move || {
                     Brush::Solid(
-                        if variant == ToggleVariant::Outline && style.get_val() == Style::Vega {
+                        if shadow_variant.get_val() == ToggleVariant::Outline
+                            && style.get_val() == Style::Vega
+                            && !(grouped && shadow_group.get_val().spacing == 0.0)
+                        {
                             alpha(Color::rgba(0, 0, 0, 0.05), opacity_source.get_val())
                         } else {
                             Color::TRANSPARENT

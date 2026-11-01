@@ -285,7 +285,7 @@ part of the full native/browser parity review.
 | tabs | pending |  |  |
 | textarea | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
 | toast | pending |  |  |
-| toggle-group | pending |  |  |
+| toggle-group | in_progress | tests/toggle_group.rs; src/toggle_group/model/tests.rs | native/browser-toggle-groups.png; Nova/Vega, focus and reorder |
 | toggle | in_progress | tests/toggle.rs; src/toggle/state.rs | native/browser-toggles.png; Nova/Vega and keyboard focus |
 | tooltip | pending |  |  |
 | trace | pending |  |  |
@@ -384,12 +384,53 @@ The custom-content interaction case explicitly stops DOM propagation in the brow
 native default non-bubbling Clicked event. Unstopped descendant DOM bubbling is not automatically
 implemented and remains an open parity requirement; this scene does not prove that contract.
 Arbitrary custom content/font inheritance, further RTL/raster fidelity, and transition timing review
-also remain open. Toggle stays in_progress, not verified. The browser additionally establishes
-ToggleGroup's first-item Tab stop, disabled skipping, arrows/Home/End and focus-without-selection
-behavior, but ToggleGroup has no native implementation yet and remains pending.
+also remain open. Toggle stays in_progress, not verified. The subsequent ToggleGroup implementation below uses the same pressed/activation contract.
 
 ![Native Nova Toggle](screenshots/native-toggles.png)
 
 ![Official Nova Toggle](screenshots/browser-toggles.png)
 
 ![Native Vega keyboard focus](screenshots/native-toggles-focus-vega.png)
+
+
+## Native ToggleGroup
+
+ToggleGroup and ToggleGroupItem have working native parts. The typed queue supplies context to the
+same Toggle root before setup; values and membership come from the retained parent. Single/multiple
+selection, deselection, optional group recipe overrides, one-entry Tab traversal, pointer and keyboard
+focus, RTL, loop policy, Home/End, hidden/disabled skipping and painter promotion do not rebuild
+children. Item callbacks precede group callbacks; either can veto or fail, and explicit controlled
+publications win over an in-flight proposal. Rebind/unmount/failed-candidate lifetimes retire ownership.
+
+Twelve release tests cover actual bounds and installed Inter widths in both styles, source replacement,
+invalid spacing atomicity, shared pressed/disabled semantics, live Tab policy, committed reorder,
+failed factory rollback, transaction ordering/cancellation/errors/controlled updates/retirement,
+and navigation edge cases. Real native and official installed windows run matching pointer, Space,
+Tab/Shift+Tab, arrows, RTL, Home/End, cancellation, controlled publication, hidden/disabled and retained
+reorder cases, with matching Nova/Vega baseline/focus/updated captures.
+
+The pin's requested vertical orientation is not passed to the Base primitive. Its CSS direction
+aliases also do not match emitted data-orientation attributes: the installed reference remains a
+horizontal row with square spacing-zero items and all four outline borders. The native implementation
+retains those measured rules and no aria-orientation. Source metrics and explicit browser assertions
+cover this integration mismatch; native layout tests failed before the assumption was corrected.
+These are documented upstream-version behaviors, not claims about every shadcn or Base UI version.
+
+ToggleGroup remains in_progress: implicit missing/empty generated values, nested toolbar composition,
+arbitrary custom-child style/event inheritance, full transition timing, remaining accessibility edge
+cases (including empty/all-disabled composites) and broader RTL/raster fidelity still need review.
+Its standalone custom-content bubbling gap remains the Toggle gap documented above. Passing this
+scene does not declare the complete registry or even these two components fully verified.
+
+![Official Nova ToggleGroup](screenshots/browser-toggle-groups.png)
+
+![Native Nova ToggleGroup](screenshots/native-toggle-groups.png)
+
+![Native focus and retained reorder](screenshots/native-toggle-groups-updated.png)
+
+
+The ToggleGroup review also exposed an eager binding initialization bug shared by native parts:
+a replacement made inside the first notification could be followed by registering the retired
+source. A failing-first release regression now verifies old values cannot overwrite that replacement.
+Cancellation ownership is installed before initial delivery; the fix is in the shared binding scope,
+not a group-only guard or delayed workaround.

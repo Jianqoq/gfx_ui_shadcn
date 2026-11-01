@@ -48,6 +48,8 @@ pub struct Toggle {
     #[child]
     #[overlay]
     ring: Rect,
+    #[default(None)]
+    pub(crate) group: Option<crate::toggle_group::Member>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(Control::default())]
@@ -81,14 +83,22 @@ impl Toggle {
         self.root.drop_events(ctx)?;
         self.bindings.clear();
         self.root.drop_animations(ctx)?;
+        let state = match self.group.clone() {
+            Some(member) => {
+                let scope = self.bindings.clone();
+                member.bind(&scope, self, ctx, state)
+            }
+            None => state.clone(),
+        };
         self.control
             .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
-        self.apply_skin(ctx, theme, state, props, document);
+        self.apply_skin(ctx, theme, &state, props, document);
         state::install(
             self.root.as_mut(),
             ctx,
             &self.bindings,
-            state,
+            &state,
+            self.group.clone(),
             props.accessible_name.unwrap_or(props.label),
             events,
         );

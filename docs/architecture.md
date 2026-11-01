@@ -284,3 +284,39 @@ outline, invalid, pressed, hover and focus-visible rules. Nova transitions all s
 Vega transitions foreground and ring, with background/border and disabled opacity immediate.
 The disabled opacity envelope includes caller content; Vega's outline shadow scales independently.
 Stable foreground output lets caller-authored content explicitly follow the native palette.
+
+
+ToggleGroup supplies retained context before a queued ToggleGroupItem's setup. The item is the
+same native Toggle implementation, with group-owned pressed state, combined availability, optional
+variant/size overrides and cancelable selection. The parent reads only committed child order;
+reservations and failed candidate factories never affect the live list, focus entry or values.
+Members hold a weak model reference, preventing an internal owner/member retention cycle.
+Reordering and removal retain surviving widgets. Removing a selected item does not delete the
+source value, matching the primitive's externally owned value array.
+
+Each group has one sequential Tab entry, initially its first enabled visible member regardless of
+selection. Every available member remains pointer/programmatically focusable and exposes Button +
+pressed semantics. Focus updates direct Tab policies and presentation-only painter foreground,
+without recomputing selection, style membership, child order or layout. Arrows, Home/End, looping,
+RTL and disabled/hidden skipping request normal deferred native focus. Space/Enter/pointer/accessibility
+use the same item-then-group transaction. Either callback can cancel/error; disabled, retired and
+reconfigured owners cannot publish an older proposal. Explicit source publication in either callback
+supersedes automatic commit. Callers can reject a controlled proposal with Cancel, or explicitly set
+the shared source (even to the same value) to announce ownership of its outcome.
+
+Preserve the pinned source's actual orientation/data-selector behavior, not an inferred redesign.
+The shadcn wrapper consumes orientation without passing it to the Base primitive, so navigation
+remains horizontal. It preserves requested data-orientation, but the CSS expects data-vertical and
+data-horizontal aliases that this Base version never emits. Thus requested vertical layout remains
+a row, and spacing-zero items are all square with every outline edge retained. There is no
+aria-orientation on the Group. The installed-browser assertions record these precise attributes,
+computed styles and original dimensions. Native code reproduces these observed rules directly;
+it neither patches immutable upstream sources nor adds fake data aliases or compensating geometry.
+The earlier assumed vertical-stretch path was removed after actual DOM measurements disproved it.
+
+
+Owned scalar watchers register their cancellation guard and observer before the initial synchronous
+delivery. That delivery can itself clear/rebind the scope. Previously the outer watch registered its
+old observer after the replacement completed, allowing a later old-source publication to overwrite
+the new value. The failing-first eager-delivery regression complements the existing copied-callback
+retirement regression; both subscription entry and later dispatch now honor the same owner lifetime.

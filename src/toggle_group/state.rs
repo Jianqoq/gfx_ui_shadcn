@@ -1,0 +1,46 @@
+//! Shared native ToggleGroup selection sources and cancelable change callback.
+use super::Orientation;
+use crate::checkable::ChangeDecision;
+use gfx_ui::{
+    interaction::component_event::Activated,
+    scene::event_ctx::EventCtx,
+    var::{State, StateCell},
+};
+use std::rc::Rc;
+#[derive(Clone)]
+pub struct ToggleGroupState {
+    pub value: State<Vec<String>>,
+    pub disabled: StateCell<bool>,
+    pub multiple: StateCell<bool>,
+    /// Retains the requested source value; this pin's CSS/primitive still resolve horizontally.
+    pub orientation: StateCell<Orientation>,
+    pub loop_focus: StateCell<bool>,
+    pub right_to_left: StateCell<bool>,
+}
+impl Default for ToggleGroupState {
+    fn default() -> Self {
+        Self {
+            value: State::default(),
+            disabled: StateCell::default(),
+            multiple: StateCell::default(),
+            orientation: StateCell::default(),
+            loop_focus: StateCell::new(true),
+            right_to_left: StateCell::default(),
+        }
+    }
+}
+pub type ToggleGroupHandler =
+    Rc<dyn Fn(&[String], &mut EventCtx<Activated>) -> anyhow::Result<ChangeDecision>>;
+#[derive(Clone, Default)]
+pub struct ToggleGroupEvents {
+    pub on_value_change: Option<ToggleGroupHandler>,
+}
+impl ToggleGroupEvents {
+    pub fn new(
+        f: impl Fn(&[String], &mut EventCtx<Activated>) -> anyhow::Result<ChangeDecision> + 'static,
+    ) -> Self {
+        Self {
+            on_value_change: Some(Rc::new(f)),
+        }
+    }
+}
