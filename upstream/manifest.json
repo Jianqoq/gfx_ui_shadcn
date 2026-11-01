@@ -228,7 +228,9 @@
         "icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models",
         "style_switching_changes_native_layout_and_dark_mode_preserves_the_control",
         "small_controls_cap_custom_theme_radius_like_the_official_css",
-        "tests/typography.rs"
+        "tests/typography.rs",
+        "src/button/shadow.rs",
+        "examples/button_shadows.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
@@ -238,7 +240,15 @@
         "docs/screenshots/native-buttons-focus.png",
         "docs/screenshots/browser-buttons-focus.png",
         "docs/screenshots/native-buttons-link.png",
-        "docs/screenshots/browser-buttons-link.png"
+        "docs/screenshots/browser-buttons-link.png",
+        "docs/screenshots/native-button-shadows-nova.png",
+        "docs/screenshots/native-button-shadows-active-nova.png",
+        "docs/screenshots/browser-button-shadows-nova.png",
+        "docs/screenshots/browser-button-shadows-active-nova.png",
+        "docs/screenshots/native-button-shadows-vega.png",
+        "docs/screenshots/native-button-shadows-active-vega.png",
+        "docs/screenshots/browser-button-shadows-vega.png",
+        "docs/screenshots/browser-button-shadows-active-vega.png"
       ],
       "status": "in_progress",
       "recipe_exports": [

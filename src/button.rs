@@ -1,4 +1,5 @@
-//! Base Button: native semantic activation and the complete official visual state model.
+//! Base Button: native semantic activation and official visual state recipes.
+mod shadow;
 pub use crate::style::{Size as ButtonSize, Variant as ButtonVariant};
 use crate::{
     bindings::Bindings,
@@ -173,6 +174,14 @@ impl Button {
         self.root
             .color(Color::TRANSPARENT)
             .border_widths(BorderWidths::all(0.0));
+        shadow::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            &mut self.surface,
+            theme,
+            &variant_source,
+        );
         // The source bg-clip-padding excludes the transparent border from visible fill;
         // keep the full border box for layout/focus/hit testing rather than shrinking the button.
         self.surface

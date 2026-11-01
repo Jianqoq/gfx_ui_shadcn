@@ -1,3 +1,4 @@
+import {ButtonShadows} from "./button-shadows";
 import {PaginationScene} from "./pagination";
 import {DirectionProvider} from "@base-ui/react/direction-provider";
 import {Toggle} from "./generated/components/toggle";
@@ -264,5 +265,5 @@ function ToggleGroupsPanel({mode}){
   </section>;
 }
 function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="pagination" ? <PaginationScene style={style} theme={theme}/> : parameters.get("scene")==="toggle-groups" ? <ToggleGroups/> : parameters.get("scene")==="toggles" ? <Toggles/> : parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
+createRoot(document.getElementById("root")!).render(parameters.get("scene")==="button-shadows" ? <ButtonShadows style={style} theme={theme}/> : parameters.get("scene")==="pagination" ? <PaginationScene style={style} theme={theme}/> : parameters.get("scene")==="toggle-groups" ? <ToggleGroups/> : parameters.get("scene")==="toggles" ? <Toggles/> : parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
   <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);

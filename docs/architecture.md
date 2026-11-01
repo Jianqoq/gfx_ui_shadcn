@@ -366,3 +366,21 @@ Replacing a control's keyboard policy while Space is held retires that press if 
 no longer accepts Space. Pointer hold remains independent, and an unchanged eligible Space policy
 preserves its existing hold. This fixes stale pressed visuals at the shared control source rather
 than resetting every press during reconfiguration or compensating in Pagination.
+
+
+Button's Vega Outline recipe binds the official `shadow-xs` offset, Gaussian sigma and color to
+one retained motion progress source. Nova and the other variants have no such shadow. Changes
+reuse the widget, semantic identity, layout and data; color and geometry animate on the existing
+150ms cubic(.4,0,.2,1) timeline. Surface opacity includes the current shadow, so disabled fades the
+combined output once. CSS outer-shadow paint is provided by Core's explicit `.outer()` mode:
+Gaussian convolution followed by border-box knockout. Analytic exponential SDF shadows are a
+different effect and cannot be substituted or made faithful by reducing their alpha.
+
+The paired button-shadows reference renders six normal/disabled variants in both modes. Its dark
+canvas is intentionally gray with unchanged official dark tokens, exposing accidental black
+interiors under translucent fills. Acceptance samples actual browser/native composite pixels,
+checks at most one byte per RGBA channel of difference, and verifies retained identity/bounds
+through Ghost → Outline. Browser CSSTransition samples at 0, 37.5, 75, 112.5 and 150ms verify
+animated geometry/color; tests allow only Chrome's six-significant-digit length serialization.
+This closes a specific shadow gap; it does not imply Button's remaining public composition and
+attribute contracts, or every component using shadows, are fully verified.

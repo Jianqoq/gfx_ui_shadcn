@@ -1,0 +1,534 @@
+{
+  "nodes": [
+    {
+      "height": 36.0,
+      "id": "light-default-normal",
+      "width": 68.8193359375,
+      "x": 24.0,
+      "y": 64.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-default-disabled",
+      "width": 68.8193359375,
+      "x": 108.8193359375,
+      "y": 64.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-outline-normal",
+      "width": 67.3564453125,
+      "x": 24.0,
+      "y": 116.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-outline-disabled",
+      "width": 67.3564453125,
+      "x": 107.3564453125,
+      "y": 116.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-secondary-normal",
+      "width": 93.01171875,
+      "x": 24.0,
+      "y": 168.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-secondary-disabled",
+      "width": 93.01171875,
+      "x": 133.01171875,
+      "y": 168.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-ghost-normal",
+      "width": 59.857421875,
+      "x": 24.0,
+      "y": 220.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-ghost-disabled",
+      "width": 59.857421875,
+      "x": 99.857421875,
+      "y": 220.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-destructive-normal",
+      "width": 97.3935546875,
+      "x": 24.0,
+      "y": 272.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-destructive-disabled",
+      "width": 97.3935546875,
+      "x": 137.3935546875,
+      "y": 272.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-link-normal",
+      "width": 45.3037109375,
+      "x": 24.0,
+      "y": 324.0
+    },
+    {
+      "height": 36.0,
+      "id": "light-link-disabled",
+      "width": 45.3037109375,
+      "x": 85.3037109375,
+      "y": 324.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-default-normal",
+      "width": 68.8193359375,
+      "x": 544.0,
+      "y": 64.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-default-disabled",
+      "width": 68.8193359375,
+      "x": 628.8193359375,
+      "y": 64.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-outline-normal",
+      "width": 67.3564453125,
+      "x": 544.0,
+      "y": 116.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-outline-disabled",
+      "width": 67.3564453125,
+      "x": 627.3564453125,
+      "y": 116.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-secondary-normal",
+      "width": 93.01171875,
+      "x": 544.0,
+      "y": 168.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-secondary-disabled",
+      "width": 93.01171875,
+      "x": 653.01171875,
+      "y": 168.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-ghost-normal",
+      "width": 59.857421875,
+      "x": 544.0,
+      "y": 220.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-ghost-disabled",
+      "width": 59.857421875,
+      "x": 619.857421875,
+      "y": 220.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-destructive-normal",
+      "width": 97.3935546875,
+      "x": 544.0,
+      "y": 272.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-destructive-disabled",
+      "width": 97.3935546875,
+      "x": 657.3935546875,
+      "y": 272.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-link-normal",
+      "width": 45.3037109375,
+      "x": 544.0,
+      "y": 324.0
+    },
+    {
+      "height": 36.0,
+      "id": "dark-link-disabled",
+      "width": 45.3037109375,
+      "x": 605.3037109375,
+      "y": 324.0
+    }
+  ],
+  "pixels": [
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        23,
+        23,
+        23,
+        255
+      ],
+      "id": "light-default-normal"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        139,
+        139,
+        139,
+        255
+      ],
+      "id": "light-default-disabled"
+    },
+    {
+      "below": [
+        251,
+        251,
+        251,
+        255
+      ],
+      "body": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "id": "light-outline-normal"
+    },
+    {
+      "below": [
+        253,
+        253,
+        253,
+        255
+      ],
+      "body": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "id": "light-outline-disabled"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        245,
+        245,
+        245,
+        255
+      ],
+      "id": "light-secondary-normal"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        250,
+        250,
+        250,
+        255
+      ],
+      "id": "light-secondary-disabled"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "id": "light-ghost-normal"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "id": "light-ghost-disabled"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        253,
+        229,
+        230,
+        255
+      ],
+      "id": "light-destructive-normal"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        254,
+        242,
+        242,
+        255
+      ],
+      "id": "light-destructive-disabled"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "id": "light-link-normal"
+    },
+    {
+      "below": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "body": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "id": "light-link-disabled"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        229,
+        229,
+        229,
+        255
+      ],
+      "id": "dark-default-normal"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        179,
+        179,
+        179,
+        255
+      ],
+      "id": "dark-default-disabled"
+    },
+    {
+      "below": [
+        126,
+        126,
+        126,
+        255
+      ],
+      "body": [
+        133,
+        133,
+        133,
+        255
+      ],
+      "id": "dark-outline-normal"
+    },
+    {
+      "below": [
+        127,
+        127,
+        127,
+        255
+      ],
+      "body": [
+        131,
+        131,
+        131,
+        255
+      ],
+      "id": "dark-outline-disabled"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        38,
+        38,
+        38,
+        255
+      ],
+      "id": "dark-secondary-normal"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        83,
+        83,
+        83,
+        255
+      ],
+      "id": "dark-secondary-disabled"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "id": "dark-ghost-normal"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "id": "dark-ghost-disabled"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        153,
+        122,
+        123,
+        255
+      ],
+      "id": "dark-destructive-normal"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        141,
+        125,
+        126,
+        255
+      ],
+      "id": "dark-destructive-disabled"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "id": "dark-link-normal"
+    },
+    {
+      "below": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "body": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "id": "dark-link-disabled"
+    }
+  ]
+}

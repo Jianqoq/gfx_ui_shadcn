@@ -479,8 +479,8 @@ the saved native/browser evidence. This measurement is geometry evidence, not a 
 all font antialiasing pixels or every composition case. See [Pagination usage](pagination.md).
 
 Pagination remains `in_progress`: complete anchor/render attribute composition, installer-enabled
-RTL icon transformation, arbitrary link content/inherited typography and the inherited Vega Button
-shadow/motion differences still need implementation or verification. Default-source RTL flow is
+RTL icon transformation and arbitrary link content/inherited typography still require parity work.
+The inherited Vega Outline shadow now has separate native/browser verification below. Default-source RTL flow is
 captured separately from an RTL-transformed install. These are remaining parity work.
 
 ![Native Pagination](screenshots/native-pagination.png)
@@ -488,3 +488,23 @@ captured separately from an RTL-transformed install. These are remaining parity 
 ![Official Pagination](screenshots/browser-pagination.png)
 
 ![Native compact Pagination](screenshots/native-pagination-narrow.png)
+
+
+## Gaussian Vega Button outer shadows
+
+Vega Outline now renders `shadow-xs` with Gaussian sigma 1, offset (0, 1), the source's 5% black,
+and unshifted border-box knockout. Nova and the other Button variants have no such shadow. Dark
+mode is deliberately presented over a gray canvas in this acceptance scene: a translucent surface
+must not expose a black shadow interior. All 24 normal/disabled states in both styles match the
+browser's sampled RGBA values within one byte; geometry differs by at most 0.02 logical px.
+Ghost → Outline preserves native identity and layout, including the final real shadow pixels.
+
+Five samples of the real browser CSSTransition verify the same offset, blur and color interpolation.
+A zero-alpha shadow disables its effect extent, including during disabled opacity grouping; its
+regression fails before the fix. Core native acceptance independently checks actual Gaussian/hard
+shadow output at 1x, 1.25x and 2x DPI. Complete composition, typography raster fidelity and the
+other shadow-using components remain separate work. No component verification status is promoted.
+
+![Native Vega Button shadows](screenshots/native-button-shadows-vega.png)
+
+![Official Vega Button shadows](screenshots/browser-button-shadows-vega.png)

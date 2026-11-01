@@ -1,3 +1,4 @@
+import {captureButtonShadows} from "./capture-button-shadows.mjs";
 import {capturePagination} from "./capture-pagination.mjs";
 import {captureTypography} from "./capture-typography.mjs";
 import {captureToggleGroups} from "./capture-toggle-groups.mjs";
@@ -234,6 +235,7 @@ try {
   await captureToggles(page,artifacts);
   await captureToggleGroups(page,artifacts);
   await capturePagination(page,artifacts);
+  await captureButtonShadows(page,artifacts);
   assert.deepEqual(errors,[]);
   console.log("Official Base 1.6.0 browser reference and keyboard acceptance passed");
 } finally { await browser?.close(); await server.close(); }
