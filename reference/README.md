@@ -24,3 +24,10 @@ packages/shadcn/src/styles/create-style-map.ts and transform-style-map.ts. Their
 stored under upstream/build and hash-verified by tools/audit.py. The only generated script adapters
 remove a type-only module alias and resolve local ESM imports. Captures and metrics are acceptance
 evidence, not implementation status.
+
+Run npm run check-exports to verify the complete pinned public runtime surface. The TypeScript
+syntax-tree check records direct exports, aliases, external re-exports and exported recipes, excludes
+type-only/private declarations, and rejects unresolved star exports. Source hashes are verified before
+checking or updating the inventory. This fixes the earlier regex inventory that omitted component
+roots, Direction and Toaster while including private hooks. The completion audit also runs this check;
+all 64 component entries and 387 public runtime exports remain in scope.

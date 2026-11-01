@@ -1,4 +1,6 @@
 import "./generate.mjs";
+import {checkExports} from "./check-exports.mjs";
+await checkExports();
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";

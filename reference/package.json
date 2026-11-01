@@ -5,7 +5,8 @@
   "scripts": {
     "prepare-reference": "node generate.mjs",
     "dev": "vite --host 127.0.0.1",
-    "capture": "node capture.mjs"
+    "capture": "node capture.mjs",
+    "check-exports": "node --test check-exports.test.mjs && node check-exports.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.6.0",

@@ -236,3 +236,9 @@ Owned effect watchers have an active guard in addition to subscription removal. 
 copies callbacks; a callback copied before reconfiguration used to overwrite the replacement's
 new value even after unsubscription. A failing-first test reproduces this precise replacement
 sequence. Clearing/replacing/unmounting the scope now prevents copied retired callbacks publishing.
+
+The completion inventory is derived from the pinned TypeScript syntax tree, not regular expressions.
+Direct runtime declarations, aliased/barrel exports and exported recipe helpers all count; private
+helpers and type-only exports do not. The source SHA is checked before inventory updates. This is a
+root-cause correction for omitted roots/barrels and falsely public hooks, not a reduction of scope.
+The completion gate checks all 64 registry entries and 387 public runtime exports.

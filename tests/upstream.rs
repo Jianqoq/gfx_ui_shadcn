@@ -11,6 +11,20 @@ fn entire_official_registry_is_pinned_and_hash_verified() {
     let mut names = BTreeSet::new();
     for entry in entries {
         assert!(names.insert(entry["name"].as_str().unwrap()));
+        let exports = entry["exports"].as_array().unwrap();
+        assert!(
+            !exports.is_empty(),
+            "{}: public runtime exports are missing",
+            entry["name"]
+        );
+        let unique = exports
+            .iter()
+            .map(|name| name.as_str().unwrap())
+            .collect::<BTreeSet<_>>();
+        assert_eq!(unique.len(), exports.len());
+        for recipe in entry["recipe_exports"].as_array().unwrap() {
+            assert!(unique.contains(recipe.as_str().unwrap()));
+        }
         let bytes = std::fs::read(root.join(entry["source"].as_str().unwrap())).unwrap();
         assert_eq!(
             format!("{:x}", Sha256::digest(&bytes)),
