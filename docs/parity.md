@@ -9,7 +9,7 @@ The completion gate remains intentionally unsatisfied until the whole inventory 
 
 The independent crate resolves gfx_ui from its private Git repository and Tileink from a pinned
 Git version. It has no gfx_components dependency. Nova/Neutral/Inter matches DEFAULT_CONFIG;
-Vega has separate size recipes. Seventy-nine release tests and nine native acceptance scenarios pass, with separate Nova/Vega Field and Label runs.
+Vega has separate size recipes. Eighty-one release tests and nine native acceptance scenarios pass, with separate Nova/Vega Field and Label runs.
 The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
@@ -166,6 +166,20 @@ implemented does not establish full component parity.
 ![Official Vega Fields](screenshots/browser-fields-vega.png)
 
 
+## Measured typography correction
+
+The original native/browser Field captures were not pixel-identical. A failing-first component
+regression reproduced the source's 19.25px FieldTitle being laid out at 20px. Core text measurement
+was prematurely rounding both dimensions up before flex layout, expanding buttons and accumulating
+vertical offsets. Both public measurement and intrinsic layout now preserve the same shaped values.
+
+The bundled-Inter regression checks the actual selected font file and the 106.06640625px browser
+Canvas advance for “Toggle disabled” at 14px/500. Browser DOM width includes 22px of padding/border
+and its 1/64px layout quantization. This verifies a real font/measurement contract, without changing
+weights to compensate for rendering differences. The native capture set is refreshed after the fix.
+Baseline/edge rasterization and optical sizing at other sizes still need broader fidelity review;
+passing functional acceptance is not a pixel-parity completion claim.
+
 ## Native standalone Label and shared association policy
 
 Label is now a retained native container with scalar text and arbitrary custom-content paths,
@@ -237,7 +251,7 @@ part of the full native/browser parity review.
 | drawer | pending |  |  |
 | dropdown-menu | pending |  |  |
 | empty | pending |  |  |
-| field | in_progress (all ten exports) | tests/field.rs, tests/field_layout.rs, src/field/label/tests.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-fields.png, disabled/narrow/vega Field captures |
+| field | in_progress (all ten exports) | tests/field.rs, tests/field_layout.rs, tests/typography.rs, src/field/label/tests.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-fields.png, disabled/narrow/vega Field captures |
 | hover-card | pending |  |  |
 | input-group | pending |  |  |
 | input-otp | pending |  |  |

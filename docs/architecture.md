@@ -186,3 +186,12 @@ Standalone Label keeps the source's disabled selectors separate. A disabled grou
 surface and suppresses pointer availability; a disabled native peer fades the label and changes its
 cursor while leaving custom children enabled. peer-disabled means a real :disabled peer, such as
 Input, not Base UI's span-rendered Checkbox. The browser fixture verifies this exact distinction.
+
+Text fidelity requires logical measurement before paint fitting. The renderer now shares a shaped
+size calculation between intrinsic layout and Text::measure_text_size and preserves fractional
+advances/line heights. Per-leaf ceiling previously expanded the default button from a 106.0664px
+text advance to 107px and a FieldTitle line from 19.25px to 20px, shifting later fields downward.
+The core fix, component line-height regression and bundled-Inter advance test cover the real source
+of this discrepancy; component padding and weights are unchanged. The Inter test verifies the
+actual selected font bytes and the official browser's 14px/500 shaping advance. This establishes
+font/measurement agreement for that case, not complete rasterizer or optical-sizing parity.

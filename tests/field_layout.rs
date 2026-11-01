@@ -398,3 +398,22 @@ fn invalid_label_replacement_does_not_retire_the_existing_name_and_configuration
         assert!(s.nodes.iter().any(|n| n.name.as_deref() == Some("Keep")));
     });
 }
+
+#[test]
+fn field_title_preserves_the_official_fractional_line_height() {
+    use gfx_ui_shadcn::field::FieldTitle;
+    with_build_context(|ctx| {
+        let mut title = FieldTitle::build(ctx).unwrap();
+        title.configure(
+            &Theme::default(),
+            "Security alerts",
+            &FieldContext::default(),
+        );
+        semantic_snapshot(title.as_mut(), ctx, (300.0, 100.0)).unwrap();
+        assert_eq!(
+            title.get_base().get_size().1,
+            19.25,
+            "leading-snug is 14 * 1.375; rounding it before flex layout moves later fields down"
+        );
+    });
+}

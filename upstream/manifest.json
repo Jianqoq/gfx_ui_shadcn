@@ -188,7 +188,8 @@
         "all_button_variants_and_sizes_render_without_replacing_their_identity",
         "icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models",
         "style_switching_changes_native_layout_and_dark_mode_preserves_the_control",
-        "small_controls_cap_custom_theme_radius_like_the_official_css"
+        "small_controls_cap_custom_theme_radius_like_the_official_css",
+        "tests/typography.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
@@ -518,7 +519,8 @@
         "src/field/error.rs",
         "src/field/label/tests.rs",
         "src/label/link.rs",
-        "examples/fields.rs"
+        "examples/fields.rs",
+        "tests/typography.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
