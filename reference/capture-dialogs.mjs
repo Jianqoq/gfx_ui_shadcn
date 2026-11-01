@@ -151,6 +151,49 @@ export async function captureDialogs(page,artifacts) {
     assert.equal(final.id,"outside");
     evidence.push({kind,moved,final,state:await state(page)});
   }
+  for (const kind of ["nonmodal-focus-out", "nonmodal-focus-out-disabled", "nonmodal-trigger-focus", "nonmodal-veto-focus-out", "nonmodal-live", "trap-focus-out", "modal-focus-out"]) {
+    await start("nova", "light", kind); await settle(page);
+    await page.getByTestId(kind === "nonmodal-trigger-focus" ? "trigger" : "outside").focus();
+    await settle(page);
+    const programmed = { state: await state(page), focus: await focus(page) };
+    // The pinned Portal preserves programmatic external focus. Its forward Tab guard owns the
+    // focus-out close; translating the documentation as every external .focus() would differ.
+    assert.equal(programmed.state.open, true); assert.equal(programmed.state.events.length, 1);
+    let tabbed = null;
+    if (kind === "nonmodal-trigger-focus") {
+      await page.keyboard.press("Tab"); assert.equal((await focus(page)).id, "name");
+      await page.keyboard.press("Shift+Tab"); assert.equal((await focus(page)).id, "trigger");
+      assert.equal((await state(page)).events.length, 1);
+      await page.keyboard.press("Escape");
+    } else if (kind === "trap-focus-out" || kind === "modal-focus-out") {
+      await page.keyboard.press("Escape");
+    } else {
+      await page.getByTestId("name").focus();
+      for (let i=0; i<5; i++) await page.keyboard.press("Tab");
+      await settle(page); tabbed = { state: await state(page), focus: await focus(page) };
+      assert.equal(tabbed.focus.id, "imperative-close");
+      if (kind === "nonmodal-focus-out" || kind === "nonmodal-veto-focus-out") {
+        assert.equal(tabbed.state.events.at(-1).reason, "focus-out");
+        assert.equal(tabbed.state.open, kind === "nonmodal-veto-focus-out");
+      } else {
+        assert.equal(tabbed.state.open, true); assert.equal(tabbed.state.events.length, 1);
+        if (kind === "nonmodal-live") {
+          await page.getByTestId("name").focus();
+          await page.getByTestId("enable-dismissal").evaluate(n => n.click());
+          await page.evaluate(() => new Promise(r => requestAnimationFrame(r)));
+          for (let i=0; i<5; i++) await page.keyboard.press("Tab");
+          await settle(page);
+          assert.equal((await state(page)).events.at(-1).reason, "focus-out");
+          assert.equal((await state(page)).open, false);
+        } else await page.keyboard.press("Escape");
+      }
+    }
+    if (kind !== "nonmodal-veto-focus-out") {
+      await page.getByTestId("content").waitFor({state:"hidden"});
+      assert.equal((await focus(page)).id, kind === "nonmodal-trigger-focus" ? "trigger" : kind === "trap-focus-out" || kind === "modal-focus-out" ? "outside" : "imperative-close");
+    }
+    evidence.push({ kind, programmed, tabbed, final: await state(page), finalFocus: await focus(page) });
+  }
   await start("nova", "light", "held"); await settle(page);
   await page.keyboard.press("Escape"); await settle(page);
   const held = { state: await state(page), focus: await focus(page), mounted: await page.getByTestId("content").count() };

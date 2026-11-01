@@ -46,8 +46,7 @@ pub(super) struct Lifecycle {
     opened: Cell<bool>,
     pub reason: Cell<DialogChangeReason>,
     pub source: Cell<Option<ActivationSource>>,
-    scope_mode: Cell<super::DialogModal>,
-    scope_generation: Cell<u64>,
+    scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
 }
 impl Default for Lifecycle {
     fn default() -> Self {
@@ -72,8 +71,7 @@ impl Default for Lifecycle {
             opened: Cell::new(false),
             reason: Cell::new(DialogChangeReason::None),
             source: Cell::new(None),
-            scope_mode: Cell::new(super::DialogModal::Modal),
-            scope_generation: Cell::new(0),
+            scope_options: Cell::new(None),
         }
     }
 }
@@ -166,15 +164,12 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         if let Some(popup) = l.popup.get() {
-            if !e.activate_focus_scope_with_options(
-                popup,
-                self.entry_scope_options(popup, e.focused_element()),
-            ) {
+            let options = self.entry_scope_options(popup, e.focused_element());
+            if !e.activate_focus_scope_with_options(popup, options) {
                 return;
             }
             l.scope_pending.set(true);
-            l.scope_mode.set(self.state().modal.get_val());
-            l.scope_generation.set(self.0.generation.get());
+            l.scope_options.set(Some(options));
             l.opened.set(true);
             self.transition(true);
         }
@@ -185,6 +180,7 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         l.popup.set(None);
+        l.scope_options.set(None);
         self.0.popup_semantics.borrow_mut().take();
         l.phase.set(DialogStatus::Closed);
         l.animation_done.set(None);
@@ -285,32 +281,27 @@ impl<P: Clone + 'static> Model<P> {
                 self.transition(false);
             }
             DialogStatus::Exiting | DialogStatus::Held if open => {
-                l.keep_mounted.set(false);
                 if let Some(popup) = l.popup.get() {
-                    ctx.activate_focus_scope_with_options(
-                        popup,
-                        self.entry_scope_options(popup, ctx.focused_element()),
-                    );
+                    let options = self.entry_scope_options(popup, ctx.focused_element());
+                    if ctx.activate_focus_scope_with_options(popup, options) {
+                        l.scope_options.set(Some(options));
+                    }
                 }
                 self.transition(true);
             }
             DialogStatus::Failed if !open => l.phase.set(DialogStatus::Closed),
             _ => {}
         }
-        if open
-            && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open)
-            && (l.scope_mode.get() != state.modal.get_val()
-                || l.scope_generation.get() != self.0.generation.get())
-            && let Some(popup) = l.popup.get()
-        {
-            // Initial focus belongs to logical entry, not to live mode/chrome reconfiguration.
-            // Reuse its resolved policy so updating options never replays application callbacks.
-            ctx.activate_focus_scope_with_options(
-                popup,
-                super::focus::options(state.modal.get_val(), l.initial_focus.get()),
-            );
-            l.scope_mode.set(state.modal.get_val());
-            l.scope_generation.set(self.0.generation.get());
+        if open && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open) {
+            let options = self.live_scope_options();
+            if l.scope_options.get() != Some(options)
+                && let Some(popup) = l.popup.get()
+                && ctx.activate_focus_scope_with_options(popup, options)
+            {
+                // Reuse the resolved entry policy. Live mode, dismissal and trigger/Tab-anchor
+                // changes update atomically without rerunning initial-focus user callbacks.
+                l.scope_options.set(Some(options));
+            }
         }
         if let Some(serial) = l.animation_done.take()
             && serial == l.animation_serial.get()

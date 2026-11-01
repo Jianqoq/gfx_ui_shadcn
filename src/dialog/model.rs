@@ -265,7 +265,10 @@ impl<P: Clone + 'static> Model<P> {
         let policy = self.0.props.borrow().initial_focus.clone();
         let initial = policy.initial(&self.focus_context(popup, focused));
         self.0.lifecycle.initial_focus.set(initial);
-        focus::options(self.state().modal.get_val(), initial)
+        self.live_scope_options()
+    }
+    pub fn live_scope_options(&self) -> gfx_ui::scene::focus_scope::FocusScopeOptions {
+        focus::options(&self.state(), self.0.lifecycle.initial_focus.get())
     }
     pub fn final_focus_target(
         &self,

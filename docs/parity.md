@@ -653,3 +653,20 @@ removed the incorrect persistent suppression of remounting while logical open re
 Eight final style/mode/width windows retain all 72 source geometry matches. Full focus-out, scroll
 lock, advanced handle/render/inheritance/accessibility/touch and raster parity remain open;
 this expanded native evidence does not promote the component or registry to verified.
+
+
+## Dialog Portal focus continuation
+
+The official and native scenarios now include seven additional focus/Tab cases (24 native cases
+in total). Direct external programmatic focus stays open; forward Tab exits to the control after
+the trigger and requests focus-out closing; reverse Tab returns to the trigger and stays open.
+Veto, disabled closing and enabling it while open match the pinned browser. A failed-first native
+continuation check exposed the old physical-controller ordering. SDK regression coverage verifies
+logical anchors, nested traps, programmatic-only owners and invalid anchors, and typed focus origin
+prevents confusing programmatic focus visibility with keyboard navigation.
+
+All 167 crate release tests and strict all-targets Clippy pass against published SDK 8ede6263.
+The SDK passes 1,181 library tests (one ignored), integration/doc tests and strict release Clippy.
+Eight native style/mode/width windows retain the 72 corresponding official geometry checks.
+Remaining scroll-lock, advanced focus/handle/render/accessibility/touch and raster work keeps Dialog
+in_progress. This checkpoint does not mark the 64-component registry complete.

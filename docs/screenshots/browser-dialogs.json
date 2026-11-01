@@ -6501,6 +6501,482 @@
     }
   },
   {
+    "kind": "nonmodal-focus-out",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "outside",
+        "text": "Outside action",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": {
+      "state": {
+        "open": false,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          },
+          {
+            "open": false,
+            "reason": "focus-out",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "imperative-close",
+        "text": "Imperative close",
+        "tag": "BUTTON"
+      }
+    },
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "focus-out",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "imperative-close",
+      "text": "Imperative close",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "kind": "nonmodal-focus-out-disabled",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "outside",
+        "text": "Outside action",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "imperative-close",
+        "text": "Imperative close",
+        "tag": "BUTTON"
+      }
+    },
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "imperative-close",
+      "text": "Imperative close",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "kind": "nonmodal-trigger-focus",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "trigger",
+        "text": "Edit profile",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": null,
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "trigger",
+      "text": "Edit profile",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "kind": "nonmodal-veto-focus-out",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "outside",
+        "text": "Outside action",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          },
+          {
+            "open": false,
+            "reason": "focus-out",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "imperative-close",
+        "text": "Imperative close",
+        "tag": "BUTTON"
+      }
+    },
+    "final": {
+      "open": true,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "focus-out",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "imperative-close",
+      "text": "Imperative close",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "kind": "nonmodal-live",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "outside",
+        "text": "Outside action",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "imperative-close",
+        "text": "Imperative close",
+        "tag": "BUTTON"
+      }
+    },
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "focus-out",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "imperative-close",
+      "text": "Imperative close",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "kind": "trap-focus-out",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "outside",
+        "text": "Outside action",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": null,
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "kind": "modal-focus-out",
+    "programmed": {
+      "state": {
+        "open": true,
+        "nested": false,
+        "outside": 0,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-press",
+            "trigger": "trigger"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "focusCalls": 0
+      },
+      "focus": {
+        "id": "outside",
+        "text": "Outside action",
+        "tag": "BUTTON"
+      }
+    },
+    "tabbed": null,
+    "final": {
+      "open": false,
+      "nested": false,
+      "outside": 0,
+      "events": [
+        {
+          "open": true,
+          "reason": "trigger-press",
+          "trigger": "trigger"
+        },
+        {
+          "open": false,
+          "reason": "escape-key",
+          "trigger": "trigger"
+        }
+      ],
+      "complete": [
+        true,
+        false
+      ],
+      "focusCalls": 0
+    },
+    "finalFocus": {
+      "id": "outside",
+      "text": "Outside action",
+      "tag": "BUTTON"
+    }
+  },
+  {
     "kind": "held",
     "held": {
       "state": {

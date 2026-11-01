@@ -9,6 +9,7 @@ export function Dialogs({ theme, style }) {
   const kind = params.get("kind") || "modal";
   const [open, setOpen] = React.useState(false), [nested, setNested] = React.useState(false);
   const [outside, setOutside] = React.useState(0);
+  const [pointerDisabled, setPointerDisabled] = React.useState(true);
   const [focusCalls, setFocusCalls] = React.useState(0);
   const [events, setEvents] = React.useState<any[]>([]), [complete, setComplete] = React.useState<boolean[]>([]);
   const actions = React.useRef(null), outsideRef = React.useRef(null), saveRef = React.useRef(null);
@@ -22,11 +23,11 @@ export function Dialogs({ theme, style }) {
     <div style={{ display: "flex", gap: 12 }}>
       <Button ref={outsideRef} variant="outline" data-testid="outside" onClick={() => setOutside(n => n + 1)}>Outside action</Button>
       <Dialog open={open} modal={kind.startsWith("nonmodal") ? false : kind.startsWith("trap") ? "trap-focus" : true}
-        actionsRef={actions} disablePointerDismissal={kind.endsWith("no-outside")}
+        actionsRef={actions} disablePointerDismissal={kind.endsWith("no-outside") || kind === "nonmodal-focus-out-disabled" || (kind === "nonmodal-live" && pointerDisabled)}
         onOpenChange={(next, details) => {
           setEvents(old => [...old, { open: next, reason: details.reason, trigger: details.trigger?.getAttribute("data-testid") ?? null }]);
           if (kind === "held" && !next) details.preventUnmountOnClose();
-          if (kind === "veto" && !next) details.cancel();
+          if ((kind === "veto" || kind === "nonmodal-veto-focus-out") && !next) details.cancel();
           else if (kind === "controlled") {}
           else if (kind === "reentrant") setOpen(false);
           else setOpen(next);
@@ -60,6 +61,7 @@ export function Dialogs({ theme, style }) {
       Background text and structure remain visible behind the modal overlay.<br />
       Dialogs must isolate focus and pointer input without reparenting their native owners.
     </div>
+    <button hidden data-testid="enable-dismissal" onClick={() => setPointerDisabled(false)}>Enable outside dismissal</button>
     <output hidden data-testid="state">{JSON.stringify({ open, nested, outside, events, complete, focusCalls })}</output>
   </main>;
 }

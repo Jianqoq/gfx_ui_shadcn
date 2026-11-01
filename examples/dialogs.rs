@@ -210,6 +210,7 @@ impl ProfileForm {
         dialog: &DialogContext,
         log: &State<String>,
         case: Case,
+        outside: gfx_ui::ids::ElementId,
     ) -> gfx_ui::errors::Result<()> {
         let theme = dialog.theme()?;
         dialog
@@ -258,6 +259,37 @@ impl ProfileForm {
             &gfx_ui::command::Command::new("dialog.unmount", "Unmount dialog", move |_| {
                 context.unmount()
             }),
+        )?;
+        ctx.register_command(
+            self.id(),
+            &gfx_ui::command::Command::new("dialog.focus-outside", "Focus outside", move |e| {
+                anyhow::ensure!(
+                    e.request_focus(outside),
+                    "outside target must remain focusable"
+                );
+                Ok(())
+            }),
+        )?;
+        let context = dialog.clone();
+        ctx.register_command(
+            self.id(),
+            &gfx_ui::command::Command::new("dialog.focus-trigger", "Focus trigger", move |e| {
+                let target = context.state()?.trigger.get_val().unwrap();
+                anyhow::ensure!(e.request_focus(target), "trigger must remain focusable");
+                Ok(())
+            }),
+        )?;
+        let disabled = dialog.state()?.disable_pointer_dismissal;
+        ctx.register_command(
+            self.id(),
+            &gfx_ui::command::Command::new(
+                "dialog.enable-focus-out",
+                "Enable outside dismissal",
+                move |_| {
+                    disabled.set(false);
+                    Ok(())
+                },
+            ),
         )?;
         // Native equivalent of the reference's hidden output: metadata-only, outside layout/paint.
         self.log
@@ -416,7 +448,7 @@ impl Scene {
                     if held && !open {
                         e.prevent_unmount_on_close();
                     }
-                    if case == Case::Veto && !open {
+                    if matches!(case, Case::Veto | Case::NonModalVetoFocusOut) && !open {
                         e.cancel();
                     }
                     if case == Case::Reentrant {
@@ -438,7 +470,7 @@ impl Scene {
                 })),
             },
             move |form, ctx, dialog| {
-                form.configure(ctx, dialog, &body_log, case)?;
+                form.configure(ctx, dialog, &body_log, case, outside)?;
                 save.set(Some(form.footer.body.save.id()));
                 Ok(())
             },

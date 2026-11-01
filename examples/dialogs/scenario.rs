@@ -26,6 +26,13 @@ pub enum Case {
     FinalTarget,
     Held,
     ForceOpen,
+    NonModalFocusOut,
+    NonModalFocusOutDisabled,
+    NonModalTriggerFocus,
+    NonModalVetoFocusOut,
+    NonModalLive,
+    TrapFocusOut,
+    ModalFocusOut,
 }
 impl Case {
     pub fn from_env() -> anyhow::Result<Self> {
@@ -51,21 +58,50 @@ impl Case {
                 "final-target" => Self::FinalTarget,
                 "held" => Self::Held,
                 "force-open" => Self::ForceOpen,
+                "nonmodal-focus-out" => Self::NonModalFocusOut,
+                "nonmodal-focus-out-disabled" => Self::NonModalFocusOutDisabled,
+                "nonmodal-trigger-focus" => Self::NonModalTriggerFocus,
+                "nonmodal-veto-focus-out" => Self::NonModalVetoFocusOut,
+                "nonmodal-live" => Self::NonModalLive,
+                "trap-focus-out" => Self::TrapFocusOut,
+                "modal-focus-out" => Self::ModalFocusOut,
                 unknown => anyhow::bail!("Unknown Dialog scenario: {unknown}"),
             },
         )
     }
     pub fn modal(self) -> DialogModal {
         match self {
-            Self::NonModal | Self::NonModalNoOutside => DialogModal::NonModal,
-            Self::Trap | Self::TrapNoOutside => DialogModal::TrapFocus,
+            Self::NonModal
+            | Self::NonModalNoOutside
+            | Self::NonModalFocusOut
+            | Self::NonModalFocusOutDisabled
+            | Self::NonModalTriggerFocus
+            | Self::NonModalVetoFocusOut
+            | Self::NonModalLive => DialogModal::NonModal,
+            Self::Trap | Self::TrapNoOutside | Self::TrapFocusOut => DialogModal::TrapFocus,
             _ => DialogModal::Modal,
         }
+    }
+    fn focus_out(self) -> bool {
+        matches!(
+            self,
+            Self::NonModalFocusOut
+                | Self::NonModalFocusOutDisabled
+                | Self::NonModalTriggerFocus
+                | Self::NonModalVetoFocusOut
+                | Self::NonModalLive
+                | Self::TrapFocusOut
+                | Self::ModalFocusOut
+        )
     }
     pub fn no_outside(self) -> bool {
         matches!(
             self,
-            Self::NoOutside | Self::TrapNoOutside | Self::NonModalNoOutside
+            Self::NoOutside
+                | Self::TrapNoOutside
+                | Self::NonModalNoOutside
+                | Self::NonModalFocusOutDisabled
+                | Self::NonModalLive
         )
     }
 }
@@ -259,6 +295,9 @@ async fn run(
     Ok(())
 }
 async fn matrix(ui: &UiAutomation, case: Case, mut expected: String) -> anyhow::Result<()> {
+    if case.focus_out() {
+        return focus_out(ui, case, expected).await;
+    }
     if case == Case::ForceOpen {
         let first = ui
             .semantics_snapshot()
@@ -375,4 +414,78 @@ async fn record(ui: &UiAutomation, case: Case) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&nodes)?,
     )?;
     Ok(())
+}
+
+async fn forward_tab_out(ui: &UiAutomation) -> anyhow::Result<()> {
+    ui.find_by_id("name").await?.focus().await?;
+    for _ in 0..5 {
+        ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    }
+    ui.wait_for_id("imperative-close").focused(true).await?;
+    Ok(())
+}
+async fn focus_out(ui: &UiAutomation, case: Case, mut expected: String) -> anyhow::Result<()> {
+    ui.invoke_command(if case == Case::NonModalTriggerFocus {
+        "dialog.focus-trigger"
+    } else {
+        "dialog.focus-outside"
+    })
+    .await?;
+    ui.wait_for_id("inside-log").value(expected.clone()).await?;
+    assert!(
+        ui.semantics_snapshot()
+            .await?
+            .unique_node_by_automation_id("content")
+            .is_some()
+    );
+    let final_target;
+    if case == Case::NonModalTriggerFocus {
+        ui.wait_for_id("trigger").focused(true).await?;
+        ui.press_key(Key::Named(NamedKey::Tab)).await?;
+        ui.wait_for_id("name").focused(true).await?;
+        ui.set_modifiers(ModifiersState::SHIFT).await?;
+        ui.press_key(Key::Named(NamedKey::Tab)).await?;
+        ui.set_modifiers(ModifiersState::empty()).await?;
+        ui.wait_for_id("trigger").focused(true).await?;
+        ui.press_key(Key::Named(NamedKey::Escape)).await?;
+        expected.push_str("close:escape-key;complete:false;");
+        final_target = "trigger";
+    } else if matches!(case, Case::TrapFocusOut | Case::ModalFocusOut) {
+        ui.press_key(Key::Named(NamedKey::Escape)).await?;
+        expected.push_str("close:escape-key;complete:false;");
+        final_target = "outside";
+    } else {
+        forward_tab_out(ui).await?;
+        final_target = "imperative-close";
+        if matches!(case, Case::NonModalFocusOut | Case::NonModalVetoFocusOut) {
+            expected.push_str("close:focus-out;");
+            if case == Case::NonModalVetoFocusOut {
+                ui.wait_for_id("inside-log").value(expected).await?;
+                assert!(
+                    ui.semantics_snapshot()
+                        .await?
+                        .unique_node_by_automation_id("content")
+                        .is_some()
+                );
+                return record(ui, case).await;
+            }
+            expected.push_str("complete:false;");
+        } else {
+            ui.wait_for_id("inside-log").value(expected.clone()).await?;
+            if case == Case::NonModalLive {
+                ui.find_by_id("name").await?.focus().await?;
+                ui.invoke_command("dialog.enable-focus-out").await?;
+                ui.render_frame().await?;
+                forward_tab_out(ui).await?;
+                expected.push_str("close:focus-out;complete:false;");
+            } else {
+                ui.press_key(Key::Named(NamedKey::Escape)).await?;
+                expected.push_str("close:escape-key;complete:false;");
+            }
+        }
+    }
+    ui.wait_until_idle(Duration::from_secs(2)).await?;
+    ui.wait_for_id("outside-log").value(expected).await?;
+    ui.wait_for_id(final_target).focused(true).await?;
+    record(ui, case).await
 }

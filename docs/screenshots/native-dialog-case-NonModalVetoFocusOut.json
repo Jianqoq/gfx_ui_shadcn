@@ -1,0 +1,107 @@
+[
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "outside",
+    "name": "Outside action",
+    "value": "None"
+  },
+  {
+    "expanded": true,
+    "focused": false,
+    "id": "trigger",
+    "name": "Edit profile",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": true,
+    "id": "imperative-close",
+    "name": "Imperative close",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "content",
+    "name": null,
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "header",
+    "name": null,
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "title",
+    "name": "Edit profile",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "description",
+    "name": "Make changes to your profile. Save when you are finished.",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "name",
+    "name": "Name",
+    "value": "Some(Text(\"Ada Lovelace\"))"
+  },
+  {
+    "expanded": false,
+    "focused": false,
+    "id": "nested-trigger",
+    "name": "Open nested dialog",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "footer",
+    "name": null,
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "cancel",
+    "name": "Cancel",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "save",
+    "name": "Save changes",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "inside-log",
+    "name": null,
+    "value": "Some(Text(\"open:trigger-press;complete:true;close:focus-out;\"))"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": null,
+    "name": "Close",
+    "value": "None"
+  },
+  {
+    "expanded": null,
+    "focused": false,
+    "id": "outside-log",
+    "name": null,
+    "value": "Some(Text(\"open:trigger-press;complete:true;close:focus-out;\"))"
+  }
+]

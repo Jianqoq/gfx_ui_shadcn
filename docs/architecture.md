@@ -539,3 +539,20 @@ and canceled closes, rather than leaking a previous cycle into a later close.
 
 The example's native scenario policy/assertions live in examples/dialogs/scenario.rs, separate from
 its authored layout and form construction. No scenario policy is shipped by the component library.
+
+
+### Dialog Portal keyboard order and focus-out policy
+
+The current SDK adds opt-in focus-out requests with typed origin/direction and a logical Tab anchor.
+The official browser proves that the pinned Portal does not close on a direct external .focus():
+its forward Tab guard closes and continues to the control after the trigger, while reverse Tab
+returns to the trigger without closing. Native Root follows that actual contract instead of a
+blanket close-on-blur approximation. The SDK projects only keyboard order; layout, paint and native
+semantic ownership are unchanged. Programmatic-only current owners retain their position.
+
+Root derives live scope options from current mode, dismissal and active trigger, retaining only
+the resolved entry policy. Comparing the full options replaces separate mode/generation caches;
+a live dismissal change now updates atomically without rebuilding the body or rerunning initial
+focus. The real native matrix covers veto/disable, direct and reverse focus, both trapped modes,
+forward continuation and enabling dismissal while already open. Work happens on actual focus/Tab
+transactions or changed scope options, without per-frame subtree traversal or data work.

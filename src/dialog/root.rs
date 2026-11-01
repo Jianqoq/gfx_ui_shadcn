@@ -6,6 +6,7 @@ use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynSlot,
+    interaction::component_event::{DismissSource, FocusOrigin},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -186,16 +187,29 @@ impl<P: Clone + 'static> Dialog<P> {
                             .root
                             .content
                             .popup
-                            .on_dismiss_requested(ctx, move |_| {
+                            .on_dismiss_requested(ctx, move |e| {
                                 let model = dismissed.model()?;
-                                if model.state().open.get_val() {
-                                    model.request(
-                                        false,
-                                        super::DialogChangeReason::EscapeKey,
-                                        None,
-                                        None,
-                                        None,
-                                    )?;
+                                let state = model.state();
+                                let reason = match e.event.source {
+                                    DismissSource::Escape => super::DialogChangeReason::EscapeKey,
+                                    DismissSource::Backdrop | DismissSource::OutsidePointer
+                                        if !state.disable_pointer_dismissal.get_val() =>
+                                    {
+                                        super::DialogChangeReason::OutsidePress
+                                    }
+                                    DismissSource::FocusOut {
+                                        origin: FocusOrigin::KeyboardNavigation { reverse: false },
+                                    } if state.modal.get_val() == super::DialogModal::NonModal
+                                        && !state.disable_pointer_dismissal.get_val() =>
+                                    {
+                                        super::DialogChangeReason::FocusOut
+                                    }
+                                    // The pinned Portal closes on its forward Tab guard. A direct
+                                    // programmatic move or reverse traversal preserves the popup.
+                                    _ => return Ok(()),
+                                };
+                                if state.open.get_val() {
+                                    model.request(false, reason, None, None, None)?;
                                 }
                                 Ok(())
                             });

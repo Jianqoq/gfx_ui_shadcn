@@ -82,8 +82,20 @@ explicit focus targets and suppression follow the official browser. Force-open p
 identity/defaults and the source completion sequence [true, false, false] after the later Escape.
 JSON metadata evidence is saved as docs/screenshots/native-dialog-case-*.json.
 
-Remaining work includes full non-modal focus-out dismissal and scroll-lock parity, live mode/focus
-policy replacement, rapid reopening and broader controlled-trigger/payload matrices, pre-Root handles,
+Non-modal keyboard order is projected after the actual trigger, independently of the controller's
+layout position. The pinned browser keeps direct programmatic external focus and backward Tab to
+the trigger; its forward Portal guard requests focus-out closing. Native dismissal uses typed focus
+origin/direction to match that distinction. A veto or disable_pointer_dismissal leaves the popup
+open, and enabling that source while open updates the scope without rerunning initial focus.
+Seven more real-window cases cover these paths, for 24 native scenarios in total.
+
+The active scope cache compares the complete derived options (mode, dismissal, trigger/Tab anchor
+and resolved entry policy). Generation-only/chrome updates need no scope work; live source changes
+cannot leave the old dismissal policy installed. No render-time focus polling, hidden guard widgets,
+body reconstruction or repeated initial-focus callbacks implement this behavior.
+
+Remaining work includes scroll-lock parity, advanced mode/focus-policy replacement, focused-target
+removal, rapid reopening and broader controlled-trigger/payload matrices, pre-Root handles,
 complete nativeButton/render/empty-content and inherited rich-content behavior, dialog-specific
 haspopup/controls accessibility relationships, touch interaction policy and broader raster review.
 All remain within the original full-registry objective; the current scenes do not mark Dialog

@@ -66,19 +66,26 @@ impl DialogFocus {
         }
     }
 }
-pub(super) fn options(
-    mode: DialogModal,
+pub(super) fn options<P: Clone + 'static>(
+    state: &super::DialogState<P>,
     initial_focus: FocusScopeInitialFocus,
 ) -> FocusScopeOptions {
+    let mode = state.modal.get_val();
     FocusScopeOptions {
         trap_focus: mode != DialogModal::NonModal,
         restrict_focus_requests: false,
-        // Content always renders its own full-window backdrop. It must receive its outside press,
-        // while the same backdrop prevents the covered background from receiving that gesture.
+        // Content's own full-window backdrop receives the outside press and covers background input.
         block_background_pointer: false,
         isolate_semantics: mode != DialogModal::NonModal,
         initial_focus,
+        tab_anchor: if mode == DialogModal::NonModal {
+            state.trigger.get_val()
+        } else {
+            None
+        },
         return_focus: FocusScopeReturnFocus::Previous,
         dismiss_on_escape: true,
+        dismiss_on_focus_out: mode == DialogModal::NonModal
+            && !state.disable_pointer_dismissal.get_val(),
     }
 }
