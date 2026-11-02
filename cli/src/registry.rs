@@ -189,7 +189,7 @@ impl Registry {
                 })?;
             let source = component.native_module.as_ref().with_context(|| {
                 format!(
-                    "{name} has no native implementation yet ({})",
+                    "{name} is not ready for native source installation ({})",
                     component.status
                 )
             })?;

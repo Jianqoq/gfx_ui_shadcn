@@ -1,0 +1,377 @@
+//! Typed values and cancelable proposals are independent of mounting, labels and popup geometry.
+use gfx_ui::{
+    interaction::component_event::ActivationSource,
+    var::{State, StateCell},
+};
+use std::rc::Rc;
+#[derive(Clone, Debug, PartialEq)]
+pub enum SelectSelection<T> {
+    Single(Option<T>),
+    Multiple(Vec<T>),
+}
+impl<T> Default for SelectSelection<T> {
+    fn default() -> Self {
+        Self::Single(None)
+    }
+}
+impl<T> SelectSelection<T> {
+    pub fn multiple(&self) -> bool {
+        matches!(self, Self::Multiple(_))
+    }
+    pub fn is_empty(&self) -> bool {
+        match self {
+            Self::Single(value) => value.is_none(),
+            Self::Multiple(values) => values.is_empty(),
+        }
+    }
+    pub fn values(&self) -> &[T] {
+        match self {
+            Self::Single(value) => value.as_slice(),
+            Self::Multiple(values) => values,
+        }
+    }
+}
+pub type SelectText<T> = Rc<dyn Fn(&T) -> String>;
+pub(super) type Equality<T> = Rc<dyn Fn(&T, &T) -> bool>;
+#[derive(Clone)]
+pub struct SelectState<T: Clone + PartialEq + 'static = String> {
+    pub value: State<SelectSelection<T>>,
+    pub open: StateCell<bool>,
+    pub disabled: StateCell<bool>,
+    pub read_only: StateCell<bool>,
+    pub required: StateCell<bool>,
+    pub invalid: StateCell<bool>,
+    pub modal: StateCell<bool>,
+    pub highlight_item_on_hover: StateCell<bool>,
+    pub(super) controlled_value: bool,
+    pub(super) controlled_open: bool,
+    pub(super) equal: Equality<T>,
+    pub(super) label: SelectText<T>,
+    pub(super) custom_label: bool,
+    pub(super) submission: SelectText<T>,
+}
+impl<T: Clone + PartialEq + 'static> SelectState<T> {
+    fn make(
+        value: State<SelectSelection<T>>,
+        controlled_value: bool,
+        label: SelectText<T>,
+    ) -> Self {
+        Self {
+            value,
+            controlled_value,
+            controlled_open: false,
+            open: StateCell::new(false),
+            disabled: StateCell::new(false),
+            read_only: StateCell::new(false),
+            required: StateCell::new(false),
+            invalid: StateCell::new(false),
+            modal: StateCell::new(true),
+            highlight_item_on_hover: StateCell::new(true),
+            equal: Rc::new(|a, b| a == b),
+            submission: label.clone(),
+            label,
+            custom_label: true,
+        }
+    }
+    pub fn single_with(value: Option<T>, label: impl Fn(&T) -> String + 'static) -> Self {
+        Self::make(
+            State::new(SelectSelection::Single(value)),
+            false,
+            Rc::new(label),
+        )
+    }
+    pub fn multiple_with(values: Vec<T>, label: impl Fn(&T) -> String + 'static) -> Self {
+        Self::make(
+            State::new(SelectSelection::Multiple(values)),
+            false,
+            Rc::new(label),
+        )
+    }
+    pub fn controlled_with(
+        value: State<SelectSelection<T>>,
+        label: impl Fn(&T) -> String + 'static,
+    ) -> Self {
+        Self::make(value, true, Rc::new(label))
+    }
+    pub fn with_controlled_open(mut self, open: StateCell<bool>) -> Self {
+        self.open = open;
+        self.controlled_open = true;
+        self
+    }
+    pub fn with_comparison(mut self, equal: impl Fn(&T, &T) -> bool + 'static) -> Self {
+        self.equal = Rc::new(equal);
+        self
+    }
+    pub fn with_submission(mut self, serialize: impl Fn(&T) -> String + 'static) -> Self {
+        self.submission = Rc::new(serialize);
+        self
+    }
+    pub fn display_value(&self) -> String {
+        self.value
+            .get_ref()
+            .values()
+            .iter()
+            .map(|v| (self.label)(v))
+            .collect::<Vec<_>>()
+            .join(", ")
+    }
+    pub(super) fn available(&self) -> bool {
+        !self.disabled.get_val() && !self.read_only.get_val()
+    }
+    pub(super) fn selected(&self, value: &T) -> bool {
+        self.value
+            .get_ref()
+            .values()
+            .iter()
+            .any(|v| (self.equal)(v, value))
+    }
+    pub(super) fn choosing(&self, value: T) -> SelectSelection<T> {
+        match self.value.get_ref().clone() {
+            SelectSelection::Single(_) => SelectSelection::Single(Some(value)),
+            SelectSelection::Multiple(mut values) => {
+                if values.iter().any(|v| (self.equal)(v, &value)) {
+                    values.retain(|v| !(self.equal)(v, &value));
+                } else {
+                    values.push(value);
+                }
+                SelectSelection::Multiple(values)
+            }
+        }
+    }
+    /// Every route crosses one transaction. User callbacks may publish even an equal value;
+    /// its revision wins over the default commit, including publications from other observers.
+    pub(super) fn propose(
+        &self,
+        next: SelectSelection<T>,
+        valid: impl Fn() -> bool,
+        accept: impl FnOnce(&SelectSelection<T>) -> anyhow::Result<bool>,
+    ) -> anyhow::Result<bool> {
+        if !valid() || !self.available() {
+            return Ok(false);
+        }
+        let revision = self.value.revision();
+        if !accept(&next)? || !valid() || !self.available() {
+            return Ok(false);
+        }
+        if !self.controlled_value && self.value.revision() == revision {
+            self.value.set_if_changed(next);
+        }
+        Ok(true)
+    }
+}
+impl<T: Clone + PartialEq + ToString + 'static> SelectState<T> {
+    pub fn new(value: Option<T>) -> Self {
+        Self {
+            custom_label: false,
+            ..Self::single_with(value, T::to_string)
+        }
+    }
+    pub fn multiple(values: Vec<T>) -> Self {
+        Self {
+            custom_label: false,
+            ..Self::multiple_with(values, T::to_string)
+        }
+    }
+    pub fn controlled(value: State<SelectSelection<T>>) -> Self {
+        Self {
+            custom_label: false,
+            ..Self::controlled_with(value, T::to_string)
+        }
+    }
+}
+impl Default for SelectState<String> {
+    fn default() -> Self {
+        Self::new(None)
+    }
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SelectChangeReason {
+    TriggerPress,
+    OutsidePress,
+    EscapeKey,
+    WindowResize,
+    ItemPress,
+    FocusOut,
+    ListNavigation,
+    CancelOpen,
+    #[default]
+    None,
+}
+pub struct SelectChangeEvent {
+    pub reason: SelectChangeReason,
+    pub source: Option<ActivationSource>,
+    canceled: bool,
+}
+impl SelectChangeEvent {
+    pub(super) fn new(reason: SelectChangeReason, source: Option<ActivationSource>) -> Self {
+        Self {
+            reason,
+            source,
+            canceled: false,
+        }
+    }
+    pub fn cancel(&mut self) {
+        self.canceled = true;
+    }
+    pub fn is_canceled(&self) -> bool {
+        self.canceled
+    }
+}
+pub type SelectValueHandler<T> =
+    Rc<dyn Fn(&SelectSelection<T>, &mut SelectChangeEvent) -> anyhow::Result<()>>;
+pub type SelectOpenHandler = Rc<dyn Fn(bool, &mut SelectChangeEvent) -> anyhow::Result<()>>;
+pub struct SelectEvents<T: Clone + PartialEq + 'static = String> {
+    pub on_value_change: Option<SelectValueHandler<T>>,
+    pub on_open_change: Option<SelectOpenHandler>,
+    pub on_open_change_complete: Option<Rc<dyn Fn(bool) -> anyhow::Result<()>>>,
+}
+impl<T: Clone + PartialEq + 'static> Clone for SelectEvents<T> {
+    fn clone(&self) -> Self {
+        Self {
+            on_value_change: self.on_value_change.clone(),
+            on_open_change: self.on_open_change.clone(),
+            on_open_change_complete: self.on_open_change_complete.clone(),
+        }
+    }
+}
+impl<T: Clone + PartialEq + 'static> Default for SelectEvents<T> {
+    fn default() -> Self {
+        Self {
+            on_value_change: None,
+            on_open_change: None,
+            on_open_change_complete: None,
+        }
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+    #[test]
+    fn typed_single_and_multiple_values_preserve_order_and_custom_equality() {
+        let state = SelectState::multiple(vec!["A".to_owned(), "b".to_owned(), "a".to_owned()])
+            .with_comparison(|a, b| a.eq_ignore_ascii_case(b));
+        assert!(state.selected(&"a".to_owned()));
+        assert_eq!(
+            state.choosing("a".to_owned()),
+            SelectSelection::Multiple(vec!["b".to_owned()])
+        );
+        assert_eq!(
+            state.choosing("c".to_owned()),
+            SelectSelection::Multiple(vec![
+                "A".to_owned(),
+                "b".to_owned(),
+                "a".to_owned(),
+                "c".to_owned()
+            ])
+        );
+    }
+    #[test]
+    fn controlled_cancel_error_disable_and_retirement_do_not_default_commit() {
+        let state = SelectState::new(Some(1));
+        assert!(
+            !state
+                .propose(SelectSelection::Single(Some(2)), || true, |_| Ok(false))
+                .unwrap()
+        );
+        assert!(
+            state
+                .propose(
+                    SelectSelection::Single(Some(2)),
+                    || true,
+                    |_| anyhow::bail!("veto")
+                )
+                .is_err()
+        );
+        assert_eq!(*state.value.get_ref(), SelectSelection::Single(Some(1)));
+        let live = Cell::new(true);
+        assert!(
+            !state
+                .propose(
+                    SelectSelection::Single(Some(2)),
+                    || live.get(),
+                    |_| {
+                        live.set(false);
+                        Ok(true)
+                    }
+                )
+                .unwrap()
+        );
+        state.disabled.set(true);
+        assert!(
+            !state
+                .propose(
+                    SelectSelection::Single(Some(2)),
+                    || true,
+                    |_| panic!("disabled callback")
+                )
+                .unwrap()
+        );
+        state.disabled.set(false);
+        state.read_only.set(true);
+        assert!(
+            !state
+                .propose(
+                    SelectSelection::Single(Some(2)),
+                    || true,
+                    |_| panic!("readonly callback")
+                )
+                .unwrap()
+        );
+        let value = State::new(SelectSelection::Single(Some(7)));
+        let controlled = SelectState::controlled(value.clone());
+        assert!(
+            controlled
+                .propose(SelectSelection::Single(Some(8)), || true, |_| Ok(true))
+                .unwrap()
+        );
+        assert_eq!(*value.get_ref(), SelectSelection::Single(Some(7)));
+    }
+    #[test]
+    fn explicit_reentrant_publications_including_equal_values_supersede_the_proposal() {
+        let state = SelectState::new(Some(1));
+        state
+            .propose(
+                SelectSelection::Single(Some(2)),
+                || true,
+                |_| {
+                    state.value.set(SelectSelection::Single(Some(1)));
+                    Ok(true)
+                },
+            )
+            .unwrap();
+        assert_eq!(*state.value.get_ref(), SelectSelection::Single(Some(1)));
+        state
+            .propose(
+                SelectSelection::Single(Some(2)),
+                || true,
+                |_| {
+                    state.value.set(SelectSelection::Single(Some(9)));
+                    Ok(true)
+                },
+            )
+            .unwrap();
+        assert_eq!(*state.value.get_ref(), SelectSelection::Single(Some(9)));
+    }
+    #[test]
+    fn objects_have_independent_display_submission_and_native_typed_equality() {
+        #[derive(Clone, PartialEq)]
+        struct Object {
+            key: u32,
+            name: &'static str,
+        }
+        let state = SelectState::single_with(
+            Some(Object {
+                key: 3,
+                name: "Cash",
+            }),
+            |v| v.name.to_owned(),
+        )
+        .with_submission(|v| v.key.to_string());
+        assert_eq!(state.display_value(), "Cash");
+        assert_eq!(
+            (state.submission)(state.value.get_ref().values().first().unwrap()),
+            "3"
+        );
+    }
+}

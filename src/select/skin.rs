@@ -1,0 +1,283 @@
+use crate::{
+    bindings::Bindings,
+    theme::{FONT_FAMILY, Theme},
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{Rect, Svg, Text},
+    props::BorderRadius,
+    var::StateCell,
+};
+pub(super) const CHECK: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg>"##;
+pub(super) const DOWN: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"##;
+pub(super) struct ItemPaint<'a> {
+    pub disabled: &'a StateCell<bool>,
+    pub highlighted: &'a StateCell<bool>,
+}
+pub(super) fn item(
+    ctx: &mut BuildContext,
+    root: &mut Rect,
+    label: &mut Text,
+    icon: &mut Svg,
+    b: &Bindings,
+    theme: &Theme,
+    inputs: ItemPaint<'_>,
+) -> gfx_ui::errors::Result<()> {
+    let (disabled, active) = (inputs.disabled, inputs.highlighted);
+    let tokens = theme.tokens.clone();
+    let a = active.clone();
+    root.color(b.value([tokens.dependency(), a.dependency()], move || {
+        Brush::Solid(if a.get_val() {
+            tokens.get_val().accent
+        } else {
+            Color::TRANSPARENT
+        })
+    }));
+    let style = theme.style.clone();
+    let py = b.cell([style.dependency()], move || {
+        gfx_ui::lib::taffy::LengthPercentage::length(
+            if style.get_val() == crate::style::Style::Nova {
+                4.0
+            } else {
+                6.0
+            },
+        )
+    });
+    let style = theme.style.clone();
+    let px = b.cell([style.dependency()], move || {
+        gfx_ui::lib::taffy::LengthPercentage::length(
+            if style.get_val() == crate::style::Style::Nova {
+                6.0
+            } else {
+                8.0
+            },
+        )
+    });
+    use gfx_ui::layout::StyleExt;
+    root.pad_top(&py).pad_bottom(&py).pad_left(&px).gap(&px);
+    let tokens = theme.tokens.clone();
+    let style = theme.style.clone();
+    root.border_radius(&b.cell([tokens.dependency(), style.dependency()], move || {
+        BorderRadius::all(
+            (tokens.get_val().radius
+                * if style.get_val() == crate::style::Style::Nova {
+                    0.8
+                } else {
+                    0.6
+                })
+            .max(0.),
+        )
+    }));
+    let t = theme.tokens.clone();
+    let a = active.clone();
+    let fg = b.cell([t.dependency(), a.dependency()], move || {
+        if a.get_val() {
+            t.get_val().accent_foreground
+        } else {
+            t.get_val().popover_foreground
+        }
+    });
+    let color = fg.clone();
+    label
+        .family(FONT_FAMILY)
+        .font_size(14.)
+        .line_height(20.)
+        .color(b.value([color.dependency()], move || Brush::Solid(color.get_val())));
+    icon.current_color(&fg);
+    let d = disabled.clone();
+    root.opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
+    theme.provide_text_style(ctx, root.id())?;
+    Ok(())
+}
+
+pub(super) fn trigger<
+    W: gfx_ui::build::Widget + gfx_ui::layout::StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
+>(
+    ctx: &mut BuildContext,
+    s: &mut super::trigger::Surface<W>,
+    b: &Bindings,
+    theme: &Theme,
+    view: super::model::View,
+    interaction: StateCell<crate::style::Interaction>,
+    size: super::trigger::SelectSize,
+) -> gfx_ui::errors::Result<()> {
+    use gfx_ui::{layout::StyleExt, prelude::*, props::BorderWidths, text::TextStyle};
+    let style = theme.style.clone();
+    s.root.height(&b.cell([style.dependency()], move || {
+        gfx_ui::lib::taffy::Dimension::length(match (style.get_val(), size) {
+            (crate::style::Style::Nova, super::trigger::SelectSize::Default) => 32.,
+            (crate::style::Style::Nova, _) => 28.,
+            (_, super::trigger::SelectSize::Default) => 36.,
+            _ => 32.,
+        })
+    }));
+    s.root
+        .color(Color::TRANSPARENT)
+        .border_widths(BorderWidths::all(0.));
+    s.surface
+        .width(pct(100.))
+        .height(pct(100.))
+        .flex_grow(1.)
+        .flex_direction(flex_row())
+        .align_items(align_center())
+        .justify_content(justify_space_between())
+        .gap(px(6.))
+        .pad_top(px(8.))
+        .pad_bottom(px(8.))
+        .pad_left(px(10.))
+        .pad_right(px(8.))
+        .border_widths(BorderWidths::all(1.));
+    s.content.flex_grow(1.).min_width(px(0.));
+    let t = theme.tokens.clone();
+    let style = theme.style.clone();
+    let radius = b.cell([t.dependency(), style.dependency()], move || {
+        BorderRadius::all(trigger_radius(t.get_val().radius, style.get_val(), size))
+    });
+    s.surface.border_radius(&radius);
+    s.root.border_radius(&radius);
+    let t = theme.tokens.clone();
+    let a = interaction.clone();
+    let v = view.clone();
+    let target = b.cell(
+        [
+            t.dependency(),
+            a.dependency(),
+            v.invalid.dependency(),
+            v.empty.dependency(),
+        ],
+        move || {
+            let t = t.get_val();
+            let a = a.get_val();
+            let dark = t.mode == crate::theme::Mode::Dark;
+            crate::style::ControlColors {
+                background: if dark {
+                    crate::theme::alpha(t.input, if a.hovered { 0.5 } else { 0.3 })
+                } else {
+                    Color::TRANSPARENT
+                },
+                foreground: if v.empty.get_val() {
+                    t.muted_foreground
+                } else {
+                    t.foreground
+                },
+                border: if v.invalid.get_val() {
+                    crate::theme::alpha(t.destructive, if dark { 0.5 } else { 1. })
+                } else if a.focused {
+                    t.ring
+                } else {
+                    t.input
+                },
+                ring: if v.invalid.get_val() {
+                    crate::theme::alpha(t.destructive, if dark { 0.4 } else { 0.2 })
+                } else if a.focused {
+                    crate::theme::alpha(t.ring, 0.5)
+                } else {
+                    Color::TRANSPARENT
+                },
+            }
+        },
+    );
+    let colors = crate::motion::bind(ctx, s.root.id(), b, target.as_state(), &theme.motion);
+    let style = theme.style.clone();
+    let shadow_target = b.cell([style.dependency()], move || {
+        if style.get_val() == crate::style::Style::Vega {
+            1.0
+        } else {
+            0.0
+        }
+    });
+    let shadow = crate::motion::bind(ctx, s.root.id(), b, shadow_target.as_state(), &theme.motion);
+    let p = shadow.clone();
+    let geometry = b.cell([p.dependency()], move || {
+        gfx_ui::props::RectShadow::new(0.0, p.get_val(), p.get_val())
+            .outer()
+            .strength(if p.get_val() > 0.0 { 1.0 } else { 0.0 })
+    });
+    s.surface.shadow(
+        &geometry,
+        b.value([shadow.dependency()], move || {
+            Brush::Solid(crate::theme::alpha(Color::BLACK, 0.05 * shadow.get_val()))
+        }),
+    );
+    let c = colors.clone();
+    s.surface.color(b.value([c.dependency()], move || {
+        Brush::Solid(c.get_val().background)
+    }));
+    let c = colors.clone();
+    s.surface
+        .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
+    let d = view.disabled.clone();
+    s.surface
+        .opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
+    s.ring
+        .position(absolute())
+        .inset_left(px(-3.))
+        .inset_right(px(-3.))
+        .inset_top(px(-3.))
+        .inset_bottom(px(-3.))
+        .color(Color::TRANSPARENT)
+        .border_widths(BorderWidths::all(3.));
+    let t = theme.tokens.clone();
+    let style = theme.style.clone();
+    s.ring
+        .border_radius(&b.cell([t.dependency(), style.dependency()], move || {
+            BorderRadius::all(trigger_radius(t.get_val().radius, style.get_val(), size) + 3.)
+        }));
+    let c = colors.clone();
+    s.ring
+        .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().ring)));
+    let t = theme.tokens.clone();
+    s.arrow
+        .current_color(&b.cell([t.dependency()], move || t.get_val().muted_foreground));
+    let c = colors.clone();
+    ctx.provide_text_style(
+        s.root.id(),
+        b.value([c.dependency()], move || TextStyle {
+            family: Some(FONT_FAMILY),
+            font_size: Some(14.),
+            line_height: Some(20.),
+            color: Some(Brush::Solid(c.get_val().foreground)),
+            ..Default::default()
+        }),
+    )?;
+    Ok(())
+}
+
+fn trigger_radius(radius: f32, style: crate::style::Style, size: super::SelectSize) -> f32 {
+    match (style, size) {
+        (crate::style::Style::Nova, super::SelectSize::Default) => radius.max(0.0),
+        (crate::style::Style::Nova, super::SelectSize::Sm) => (radius * 0.8).clamp(0.0, 10.0),
+        _ => (radius * 0.8).max(0.0),
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn radius_caps_follow_actual_official_computed_styles() {
+        let rows: serde_json::Value = serde_json::from_str(include_str!(
+            "../../tests/fixtures/select-radius-browser.json"
+        ))
+        .unwrap();
+        for row in rows.as_array().unwrap() {
+            let style = if row["style"] == "nova" {
+                crate::style::Style::Nova
+            } else {
+                crate::style::Style::Vega
+            };
+            let size = if row["size"] == "small" {
+                super::super::SelectSize::Sm
+            } else {
+                super::super::SelectSize::Default
+            };
+            assert!(
+                (trigger_radius(row["radius"].as_f64().unwrap() as f32, style, size)
+                    - row["computed"].as_f64().unwrap() as f32)
+                    .abs()
+                    < 0.001,
+                "{row}"
+            );
+        }
+    }
+}

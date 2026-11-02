@@ -1,0 +1,866 @@
+[
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 24.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-default-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 48.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-default-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 56.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-default-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 56.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 104.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-small-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 128.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-small-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 134.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-small-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 180.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 204.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 212.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-disabled-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 284.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-disabled-trigger",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 292.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-disabled-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 340.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-readonly-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 364.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-readonly-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 372.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-readonly-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 420.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-invalid-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 444.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-invalid-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 452.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-invalid-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 500.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-multiple-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 524.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-multiple-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 532.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-multiple-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 580.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-controlled-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 604.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-controlled-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 612.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-controlled-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 660.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-cancel-value-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 684.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-cancel-value-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 692.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-cancel-value-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 740.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-cancel-open-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 764.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-cancel-open-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 772.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-cancel-open-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 820.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-long-label-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 844.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-long-label-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 852.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-long-label-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 900.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-scroll-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 924.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-scroll-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 932.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-scroll-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 24.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-default-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 48.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-default-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 56.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-default-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 56.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 104.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-small-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 128.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-small-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 134.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-small-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 180.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-selected-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 204.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-selected-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 212.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-selected-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-disabled-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 284.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-disabled-trigger",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 292.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-disabled-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 340.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-readonly-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 364.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-readonly-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 372.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-readonly-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 420.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-invalid-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 444.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-invalid-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 452.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-invalid-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 500.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-multiple-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 524.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-multiple-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 532.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-multiple-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 580.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-controlled-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 604.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-controlled-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 612.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-controlled-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 660.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-cancel-value-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 684.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-cancel-value-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 692.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-cancel-value-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 740.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-cancel-open-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 764.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-cancel-open-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 772.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-cancel-open-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 820.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-long-label-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 844.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-long-label-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 852.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-long-label-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 900.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-scroll-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 544.0,
+      "y": 924.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-scroll-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 555.0,
+      "y": 932.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-scroll-value",
+    "invokable": false
+  }
+]

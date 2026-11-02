@@ -1,0 +1,240 @@
+//! One window-owned collection; callbacks run without collection/configuration borrows.
+mod collection;
+mod navigation;
+mod node;
+mod selection;
+#[cfg(test)]
+mod tests;
+use super::{SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState};
+use crate::bindings::Bindings;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    interaction::component_event::ActivationSource,
+    layout::LayoutTreeScope,
+    var::{State, StateCell},
+};
+pub(super) use node::Node;
+use std::{
+    cell::{Cell, RefCell},
+    collections::HashMap,
+    rc::{Rc, Weak},
+};
+#[derive(Clone, Default)]
+pub(super) struct View {
+    pub open: StateCell<bool>,
+    pub disabled: StateCell<bool>,
+    pub read_only: StateCell<bool>,
+    pub invalid: StateCell<bool>,
+    pub required: StateCell<bool>,
+    pub modal: StateCell<bool>,
+    pub text: State<String>,
+    pub empty: StateCell<bool>,
+}
+struct Configuration<T: Clone + PartialEq + 'static> {
+    state: SelectState<T>,
+    events: SelectEvents<T>,
+}
+pub(super) struct Inner<T: Clone + PartialEq + 'static> {
+    alive: Cell<bool>,
+    owner: ElementId,
+    scope: LayoutTreeScope,
+    generation: Cell<u64>,
+    command: Cell<u64>,
+    configuration: RefCell<Option<Configuration<T>>>,
+    nodes: RefCell<HashMap<ElementId, Weak<node::Entry<T>>>>,
+    order: RefCell<Vec<ElementId>>,
+    membership: Cell<u64>,
+    structure: Cell<Option<(u64, u64)>>,
+    epoch: Cell<u64>,
+    prepared: Cell<Option<(u64, u64, u64)>>,
+    pub view: View,
+    pub active: StateCell<Option<ElementId>>,
+    pub force_mount: StateCell<bool>,
+    previous_open: Cell<bool>,
+    pub trigger: Cell<Option<ElementId>>,
+    anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    bindings: Bindings,
+    redraw: Rc<Cell<bool>>,
+    typing: RefCell<navigation::Typeahead>,
+}
+pub(super) struct Model<T: Clone + PartialEq + 'static>(Rc<Inner<T>>);
+impl<T: Clone + PartialEq + 'static> Clone for Model<T> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+}
+pub struct SelectContext<T: Clone + PartialEq + 'static = String>(Weak<Inner<T>>);
+impl<T: Clone + PartialEq + 'static> Clone for SelectContext<T> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+}
+struct Lease<T: Clone + PartialEq + 'static>(Model<T>);
+impl<T: Clone + PartialEq + 'static> Drop for Lease<T> {
+    fn drop(&mut self) {
+        self.0.retire()
+    }
+}
+impl<T: Clone + PartialEq + 'static> SelectContext<T> {
+    pub(super) fn model(&self) -> anyhow::Result<Model<T>> {
+        self.0
+            .upgrade()
+            .filter(|m| m.alive.get())
+            .map(Model)
+            .ok_or_else(|| anyhow::anyhow!("Select context has retired"))
+    }
+    pub fn state(&self) -> anyhow::Result<SelectState<T>> {
+        self.model()?.state()
+    }
+    pub fn open(&self) -> anyhow::Result<bool> {
+        self.model()?
+            .request_open(true, SelectChangeReason::None, None)
+    }
+    pub fn close(&self) -> anyhow::Result<bool> {
+        self.model()?
+            .request_open(false, SelectChangeReason::None, None)
+    }
+    pub fn displayed_value(&self) -> anyhow::Result<State<String>> {
+        Ok(self.model()?.0.view.text.clone())
+    }
+}
+impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        let model = Self(Rc::new(Inner {
+            alive: Cell::new(true),
+            owner: root.id(),
+            scope: ctx.tree.scope().clone(),
+            generation: Cell::new(0),
+            command: Cell::new(0),
+            configuration: RefCell::default(),
+            nodes: RefCell::default(),
+            order: RefCell::default(),
+            membership: Cell::new(0),
+            structure: Cell::new(None),
+            epoch: Cell::new(0),
+            prepared: Cell::new(None),
+            view: View::default(),
+            active: StateCell::new(None),
+            force_mount: StateCell::new(false),
+            previous_open: Cell::new(false),
+            trigger: Cell::new(None),
+            anchor: StateCell::new(None),
+            bindings: Bindings::default(),
+            redraw: root.get_base().get_redraw_signal(),
+            typing: RefCell::default(),
+        }));
+        let lease = Lease(model.clone());
+        ctx.on_unmount(root.id(), move |_| {
+            drop(lease);
+            Ok(())
+        })?;
+        Ok(model)
+    }
+    pub fn context(&self) -> SelectContext<T> {
+        SelectContext(Rc::downgrade(&self.0))
+    }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.0.alive.get() && ctx.tree.has_node(self.0.owner),
+            "Select root has retired"
+        );
+        anyhow::ensure!(
+            self.0.scope == *ctx.tree.scope(),
+            "Select context belongs to another window"
+        );
+        Ok(())
+    }
+    pub fn configure(
+        &self,
+        ctx: &BuildContext,
+        state: &SelectState<T>,
+        events: SelectEvents<T>,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        self.0.bindings.clear();
+        self.0
+            .generation
+            .set(self.0.generation.get().wrapping_add(1));
+        let old = self.0.configuration.replace(Some(Configuration {
+            state: state.clone(),
+            events,
+        }));
+        drop(old);
+        let weak = self.context();
+        let generation = self.0.generation.get();
+        let watch = state.value.watch(move || {
+            if let Ok(m) = weak.model()
+                && m.0.generation.get() == generation
+            {
+                m.invalidate()
+            }
+        });
+        self.0.bindings.on_retire(move || drop(watch));
+        for (source, target) in [
+            (&state.open, &self.0.view.open),
+            (&state.disabled, &self.0.view.disabled),
+            (&state.read_only, &self.0.view.read_only),
+            (&state.invalid, &self.0.view.invalid),
+            (&state.required, &self.0.view.required),
+            (&state.modal, &self.0.view.modal),
+        ] {
+            let target = target.clone();
+            let weak = self.context();
+            self.0.bindings.watch(source, move |v| {
+                target.set_if_changed(v);
+                if let Ok(m) = weak.model() {
+                    m.invalidate()
+                }
+            });
+        }
+        self.invalidate();
+        Ok(())
+    }
+    pub fn state(&self) -> anyhow::Result<SelectState<T>> {
+        self.0
+            .configuration
+            .borrow()
+            .as_ref()
+            .map(|c| c.state.clone())
+            .ok_or_else(|| anyhow::anyhow!("Select is not configured"))
+    }
+    pub fn view(&self) -> View {
+        self.0.view.clone()
+    }
+    pub fn invalidate(&self) {
+        if self.0.alive.get() {
+            self.0.epoch.set(self.0.epoch.get().wrapping_add(1));
+            self.0.redraw.set(true)
+        }
+    }
+    pub fn force_mount(&self) {
+        self.0.force_mount.set_if_changed(true);
+        self.invalidate()
+    }
+    pub fn wants_content(&self) -> bool {
+        self.0.force_mount.get_val() || self.0.view.open.get_val()
+    }
+    pub fn retire(&self) {
+        if !self.0.alive.replace(false) {
+            return;
+        }
+        self.0.bindings.clear();
+        // Parts may be retained outside the zero-footprint owner. Retiring the root must
+        // withdraw their interaction and visible state as well as releasing callbacks.
+        self.0.view.disabled.set(true);
+        self.0.view.open.set(false);
+        self.0.view.text.set(String::new());
+        self.0.view.empty.set(true);
+        let nodes = std::mem::take(&mut *self.0.nodes.borrow_mut());
+        for weak in nodes.values() {
+            if let Some(node) = weak.upgrade() {
+                Node(node).retire()
+            }
+        }
+        let old = self.0.configuration.take();
+        drop(old);
+        self.0.order.borrow_mut().clear();
+        self.0.trigger.set(None);
+    }
+}

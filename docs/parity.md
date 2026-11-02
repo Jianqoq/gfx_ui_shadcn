@@ -280,7 +280,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | pending |  | 0 | 0 |
 | scroll-area | pending |  | 0 | 0 |
-| select | pending |  | 0 | 0 |
+| select | in_progress |  | 6 | 4 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | pending |  | 0 | 0 |
@@ -877,3 +877,7 @@ Both official styles/themes have real source/native capture evidence: 200 nonemp
 integer-axis image/border/blend pixel samples and 320 SVG stroke transect samples. [Avatar](avatar.md) records ownership semantics,
 regressions and the remaining required timed/resource/nested/DPR/accessibility gates. It remains
 in_progress and is not a claim that the full library or App migration is complete.
+
+Select has seven native parts and real closed-trigger evidence; Content and both arrows remain pending, so source installation stays unavailable. See [Select](select.md).
+
+Global-theme radius review remains required for earlier recipes: the generated CSS uses multiplicative radius families; offset formulas only coincide with them at the default neutral radius. Select now compares actual global-radius browser readings.

@@ -38,6 +38,7 @@ mod popup_parts;
 pub mod progress;
 pub mod prose;
 pub mod radio_group;
+pub mod select;
 pub mod separator;
 pub mod sheet;
 pub mod skeleton;

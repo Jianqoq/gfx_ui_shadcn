@@ -1,0 +1,333 @@
+use super::*;
+use gfx_ui::{
+    elements::{DynChildren, Rect},
+    input::NamedKey,
+    macros::component,
+    testing::with_build_context,
+};
+use std::time::{Duration, Instant};
+#[component(hierarchy:root {a b c d})]
+struct Host {
+    #[child]
+    root: DynChildren,
+    #[child]
+    a: Rect,
+    #[child]
+    b: Rect,
+    #[child]
+    c: Rect,
+    #[child]
+    d: Rect,
+}
+fn members(ctx: &mut BuildContext, host: &mut Host, m: &Model<String>) -> Vec<Node<String>> {
+    [
+        (&mut host.a, "Apple", false),
+        (&mut host.b, "Apricot", true),
+        (&mut host.c, "Banana", false),
+        (&mut host.d, "Blueberry", false),
+    ]
+    .into_iter()
+    .map(|(root, text, disabled)| {
+        Node::new(
+            ctx,
+            root.as_mut(),
+            m,
+            text.to_lowercase(),
+            text.into(),
+            StateCell::new(disabled),
+        )
+        .unwrap()
+    })
+    .collect()
+}
+#[test]
+fn arrows_include_disabled_items_typeahead_skips_them_and_closed_multiple_does_nothing() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(None::<String>);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        assert_eq!(
+            m.target(Some(nodes[0].id()), NamedKey::ArrowDown),
+            Some(nodes[1].id())
+        );
+        let now = Instant::now();
+        m.typeahead_at('a', now).unwrap();
+        assert!(state.selected(&"apple".into()));
+        assert!(!state.open.get_val());
+        m.typeahead_at('b', now + Duration::from_secs(1)).unwrap();
+        assert!(state.selected(&"banana".into()));
+        m.typeahead_at('b', now + Duration::from_millis(1100))
+            .unwrap();
+        assert!(state.selected(&"blueberry".into()));
+        state.value.set(SelectSelection::Multiple(vec![]));
+        m.typeahead_at('a', now + Duration::from_secs(2)).unwrap();
+        assert!(state.value.get_ref().is_empty());
+        assert!(
+            !m.choose(&nodes[1], SelectChangeReason::ItemPress, None)
+                .unwrap()
+        );
+    });
+}
+#[test]
+fn a_vetoed_or_controlled_single_value_still_proposes_close_but_multiple_stays_open() {
+    for (controlled, cancel, multiple) in [
+        (false, true, false),
+        (true, false, false),
+        (false, false, true),
+    ] {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let m = Model::new(ctx, host.root.as_ref()).unwrap();
+            let initial = if multiple {
+                SelectSelection::Multiple(vec![])
+            } else {
+                SelectSelection::Single(Some("apple".into()))
+            };
+            let state = if controlled {
+                SelectState::controlled(State::new(initial))
+            } else {
+                let s = SelectState::new(None);
+                s.value.set(initial);
+                s
+            };
+            state.open.set(true);
+            m.configure(
+                ctx,
+                &state,
+                SelectEvents {
+                    on_value_change: Some(Rc::new(move |_, event| {
+                        if cancel {
+                            event.cancel()
+                        }
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            let nodes = members(ctx, &mut host, &m);
+            m.prepare(ctx).unwrap();
+            m.choose(&nodes[2], SelectChangeReason::ItemPress, None)
+                .unwrap();
+            assert_eq!(state.open.get_val(), multiple);
+            assert_eq!(state.selected(&"banana".into()), multiple);
+        });
+    }
+}
+#[test]
+fn window_and_member_leases_release_values_and_never_remove_a_replacement_registration() {
+    let (root, node) = with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        m.configure(ctx, &SelectState::default(), SelectEvents::default())
+            .unwrap();
+        let old = Node::new(
+            ctx,
+            host.a.as_mut(),
+            &m,
+            "old".into(),
+            "Old".into(),
+            StateCell::new(false),
+        )
+        .unwrap();
+        let new = Node::new(
+            ctx,
+            host.a.as_mut(),
+            &m,
+            "new".into(),
+            "New".into(),
+            StateCell::new(false),
+        )
+        .unwrap();
+        old.retire();
+        m.prepare(ctx).unwrap();
+        assert_eq!(m.members().len(), 1);
+        (m.context(), new)
+    });
+    assert!(root.state().is_err());
+    assert!(!node.alive());
+    assert!(node.value().is_none());
+}
+#[test]
+fn explicit_open_publications_and_canceled_replacements_own_the_outcome() {
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::default();
+        let open = state.open.clone();
+        m.configure(
+            ctx,
+            &state,
+            SelectEvents {
+                on_open_change: Some(Rc::new(move |_, _| {
+                    open.set(false);
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert!(
+            m.request_open(true, SelectChangeReason::TriggerPress, None)
+                .unwrap()
+        );
+        assert!(!state.open.get_val());
+        m.configure(
+            ctx,
+            &state,
+            SelectEvents {
+                on_open_change: Some(Rc::new(|_, e| {
+                    e.cancel();
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert!(
+            !m.request_open(true, SelectChangeReason::TriggerPress, None)
+                .unwrap()
+        );
+        assert!(!state.open.get_val());
+    });
+}
+
+#[test]
+fn explicit_label_formatters_override_item_labels_and_empty_serialized_single_values_use_placeholder()
+ {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        m.configure(
+            ctx,
+            &SelectState::single_with(Some("apple".to_owned()), |v| format!("Custom {v}")),
+            SelectEvents::default(),
+        )
+        .unwrap();
+        let _nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        assert_eq!(&*m.view().text.get_ref(), "Custom apple");
+        m.configure(
+            ctx,
+            &SelectState::new(Some(String::new())),
+            SelectEvents::default(),
+        )
+        .unwrap();
+        m.prepare(ctx).unwrap();
+        assert!(m.view().empty.get_val());
+    });
+}
+#[test]
+fn stable_preparation_reuses_collection_readings_instead_of_reshaping_values_every_frame() {
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let calls = Rc::new(Cell::new(0));
+        let out = calls.clone();
+        let state = SelectState::single_with(Some("apple".to_owned()), move |v| {
+            out.set(out.get() + 1);
+            v.clone()
+        });
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        m.prepare(ctx).unwrap();
+        let first = calls.get();
+        assert!(first > 0);
+        for _ in 0..20 {
+            m.prepare(ctx).unwrap();
+        }
+        assert_eq!(calls.get(), first);
+        state
+            .value
+            .set(SelectSelection::Single(Some("banana".to_owned())));
+        m.prepare(ctx).unwrap();
+        let changed = calls.get();
+        assert!(changed > first);
+        m.prepare(ctx).unwrap();
+        assert_eq!(calls.get(), changed);
+    });
+}
+
+#[test]
+fn an_externally_retained_trigger_view_is_disabled_when_its_root_window_retires() {
+    let view = with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::default();
+        state.open.set(true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        m.prepare(ctx).unwrap();
+        m.view()
+    });
+    assert!(view.disabled.get_val());
+    assert!(!view.open.get_val());
+    assert!(view.text.get_ref().is_empty());
+}
+
+#[test]
+fn real_option_row_heights_match_the_frozen_official_style_matrix() {
+    use crate::{
+        select::{SelectItem, SelectItemProps},
+        style::Style,
+        theme::{FONT_INTER, Mode, Theme},
+    };
+    use gfx_ui::{layout::StyleExt, prelude::*, testing::settled_semantic_snapshot};
+    #[component(hierarchy:root {item})]
+    struct Row {
+        #[child]
+        root: DynChildren,
+        #[child]
+        item: SelectItem<String>,
+    }
+    let source: serde_json::Value =
+        serde_json::from_str(include_str!("../../../tests/fixtures/select-browser.json")).unwrap();
+    for (name, style) in [("nova", Style::Nova), ("vega", Style::Vega)] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let mut row = Row::build(ctx).unwrap();
+            row.root.width(px(212.)).flex_direction(flex_column());
+            let m = Model::new(ctx, row.root.as_ref()).unwrap();
+            m.configure(ctx, &SelectState::default(), SelectEvents::default())
+                .unwrap();
+            row.item
+                .configure(
+                    ctx,
+                    &Theme::new(Mode::Light, style),
+                    &m.context(),
+                    SelectItemProps::new("apple".to_owned(), "Apple"),
+                )
+                .unwrap();
+            row.item.automation_id("option");
+            m.prepare(ctx).unwrap();
+            let snapshot = settled_semantic_snapshot(row.as_mut(), ctx, (212., 200.)).unwrap();
+            let reference = source
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|s| s["style"] == name)
+                .unwrap()["operations"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|o| o["action"] == "pointer align=true")
+                .unwrap()["geometry"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|n| n["id"] == "light-selected-apple")
+                .unwrap();
+            assert_eq!(
+                f64::from(
+                    snapshot
+                        .unique_node_by_automation_id("option")
+                        .unwrap()
+                        .bounds
+                        .height
+                ),
+                reference["box"]["height"].as_f64().unwrap()
+            );
+        });
+    }
+}

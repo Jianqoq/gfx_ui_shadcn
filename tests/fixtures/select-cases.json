@@ -1,0 +1,57 @@
+[
+  {
+    "id": "default",
+    "size": "default"
+  },
+  {
+    "id": "small",
+    "size": "sm"
+  },
+  {
+    "id": "selected",
+    "value": "banana"
+  },
+  {
+    "id": "disabled",
+    "disabled": true
+  },
+  {
+    "id": "readonly",
+    "readOnly": true,
+    "value": "banana"
+  },
+  {
+    "id": "invalid",
+    "invalid": true
+  },
+  {
+    "id": "multiple",
+    "multiple": true,
+    "value": [
+      "apple",
+      "banana"
+    ]
+  },
+  {
+    "id": "controlled",
+    "controlled": true,
+    "value": "banana"
+  },
+  {
+    "id": "cancel-value",
+    "cancelValue": true,
+    "value": "banana"
+  },
+  {
+    "id": "cancel-open",
+    "cancelOpen": true
+  },
+  {
+    "id": "long-label",
+    "value": "long"
+  },
+  {
+    "id": "scroll",
+    "longList": true
+  }
+]

@@ -1418,9 +1418,21 @@
         "SelectValue"
       ],
       "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "semantic_tests": [
+        "src/select/state.rs",
+        "src/select/model/tests.rs",
+        "src/select/model/navigation.rs",
+        "src/select/trigger.rs",
+        "src/select/skin.rs",
+        "tests/select.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-selects-nova.png",
+        "docs/screenshots/browser-selects-nova.png",
+        "docs/screenshots/native-selects-vega.png",
+        "docs/screenshots/browser-selects-vega.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
