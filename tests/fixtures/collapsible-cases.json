@@ -1,0 +1,43 @@
+[
+  {
+    "id": "default",
+    "label": "Default disclosure"
+  },
+  {
+    "id": "initial",
+    "label": "Initially open",
+    "open": true
+  },
+  {
+    "id": "retained",
+    "label": "Keep mounted",
+    "keep": true
+  },
+  {
+    "id": "found",
+    "label": "Searchable content",
+    "found": true,
+    "disabled": true
+  },
+  {
+    "id": "disabled",
+    "label": "Disabled disclosure",
+    "disabled": true
+  },
+  {
+    "id": "override",
+    "label": "Enabled override",
+    "disabled": true,
+    "triggerDisabled": false
+  },
+  {
+    "id": "controlled",
+    "label": "Controlled proposal",
+    "controlled": true
+  },
+  {
+    "id": "veto",
+    "label": "Canceled proposal",
+    "veto": true
+  }
+]

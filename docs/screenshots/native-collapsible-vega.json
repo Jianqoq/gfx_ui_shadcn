@@ -1,0 +1,618 @@
+[
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 60.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-default",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 119.4853515625,
+      "x": 32.0,
+      "y": 68.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-default-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 77.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 109.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-initial",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 83.3095703125,
+      "x": 32.0,
+      "y": 117.0
+    },
+    "disabled": false,
+    "expanded": true,
+    "focusable": true,
+    "heading": null,
+    "id": "light-initial-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 40.0,
+      "width": 396.0,
+      "x": 32.0,
+      "y": 137.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-initial-panel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 388.0,
+      "x": 36.0,
+      "y": 141.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-initial-body",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 89.5322265625,
+      "x": 36.0,
+      "y": 141.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": true,
+    "heading": null,
+    "id": "light-initial-increment",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 8.83203125,
+      "x": 133.5322265625,
+      "y": 147.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-initial-counter",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 198.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-retained",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 96.072265625,
+      "x": 32.0,
+      "y": 206.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-retained-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 77.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 247.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-found",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 128.501953125,
+      "x": 32.0,
+      "y": 255.0
+    },
+    "disabled": true,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-found-trigger",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 8.0,
+      "width": 396.0,
+      "x": 32.0,
+      "y": 275.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-found-panel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 42.732421875,
+      "x": 32.0,
+      "y": 291.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": true,
+    "heading": null,
+    "id": "light-found-find",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 336.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-disabled",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 129.3837890625,
+      "x": 32.0,
+      "y": 344.0
+    },
+    "disabled": true,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-disabled-trigger",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 385.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-override",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 112.08203125,
+      "x": 32.0,
+      "y": 393.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-override-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 434.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-controlled",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 129.9716796875,
+      "x": 32.0,
+      "y": 442.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-controlled-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 24.0,
+      "y": 483.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "light-veto",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 124.1953125,
+      "x": 32.0,
+      "y": 491.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "light-veto-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 60.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-default",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 119.4853515625,
+      "x": 492.0,
+      "y": 68.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-default-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 77.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 109.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-initial",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 83.3095703125,
+      "x": 492.0,
+      "y": 117.0
+    },
+    "disabled": false,
+    "expanded": true,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-initial-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 40.0,
+      "width": 396.0,
+      "x": 492.0,
+      "y": 137.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-initial-panel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 388.0,
+      "x": 496.0,
+      "y": 141.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-initial-body",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 89.5322265625,
+      "x": 496.0,
+      "y": 141.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-initial-increment",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 8.83203125,
+      "x": 593.5322265625,
+      "y": 147.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-initial-counter",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 198.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-retained",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 96.072265625,
+      "x": 492.0,
+      "y": 206.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-retained-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 77.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 247.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-found",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 128.501953125,
+      "x": 492.0,
+      "y": 255.0
+    },
+    "disabled": true,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-found-trigger",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 8.0,
+      "width": 396.0,
+      "x": 492.0,
+      "y": 275.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-found-panel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 42.732421875,
+      "x": 492.0,
+      "y": 291.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-found-find",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 336.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-disabled",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 129.3837890625,
+      "x": 492.0,
+      "y": 344.0
+    },
+    "disabled": true,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-disabled-trigger",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 385.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-override",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 112.08203125,
+      "x": 492.0,
+      "y": 393.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-override-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 434.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-controlled",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 129.9716796875,
+      "x": 492.0,
+      "y": 442.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-controlled-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 37.0,
+      "width": 412.0,
+      "x": 484.0,
+      "y": 483.0
+    },
+    "disabled": false,
+    "expanded": null,
+    "focusable": false,
+    "heading": null,
+    "id": "dark-veto",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 124.1953125,
+      "x": 492.0,
+      "y": 491.0
+    },
+    "disabled": false,
+    "expanded": false,
+    "focusable": true,
+    "heading": null,
+    "id": "dark-veto-trigger",
+    "invokable": true
+  }
+]

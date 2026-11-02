@@ -719,3 +719,14 @@ both fixed dimensions and icon-only rounding. Source replacement and whole-windo
 all live defaults. Native tracking is em, so the source tracking-tight value is passed without a
 pixel conversion. The separate default/optical-none browser evidence in [Empty](empty.md) exposes
 the outstanding variable-font optical axis rather than hiding it with component sizing offsets.
+
+
+Collapsible's pinned wrapper is deliberately unstyled. Its three native parts add no Accordion
+padding, chevron or default height keyframe. Root open proposals are cancelable and preserve
+controlled ownership, explicit publications and newer requests. Trigger disability can inherit
+or explicitly override Root while retaining Tab focus. Root does not semantically disable the
+whole Panel subtree. Content physically unmounts by default; retention preserves its typed body.
+Until-found hides body layout/paint/input while retaining the Panel's own padding/background.
+The body visibility alias adds no layout node and never replaces the caller's own visibility.
+Visibility publishes immediately when a factory closes its owner; queued safe-phase removal
+cannot paint obsolete content for one frame. Source evidence and remaining gates: [Collapsible](collapsible.md).

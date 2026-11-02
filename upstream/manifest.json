@@ -451,10 +451,28 @@
         "CollapsibleContent",
         "CollapsibleTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/collapsible.rs",
+      "semantic_tests": [
+        "open_proposals_preserve_cancel_errors_controlled_and_explicit_publications",
+        "reentrant_requests_and_retired_sources_cannot_overwrite_the_current_root",
+        "default_closed_content_is_not_constructed_and_close_releases_its_state",
+        "keep_mounted_retains_local_state_and_live_retention_can_release_it",
+        "hidden_until_found_keeps_own_padding_but_skips_children_and_can_reveal_disabled_roots",
+        "trigger_disabled_override_and_expanded_relationships_follow_the_primitive",
+        "rejected_body_factory_is_not_retried_every_frame_and_reconfiguration_recovers",
+        "foreign_reconfiguration_is_atomic_and_window_teardown_releases_factories",
+        "retained_visibility_does_not_overwrite_a_callers_hidden_body",
+        "body_type_replacement_remounts_only_content_and_preserves_the_panel_identity",
+        "closing_from_the_content_factory_never_publishes_a_visible_closed_body",
+        "native_collapsible_composition_matches_the_official_browser_without_geometry_offsets"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-collapsible-nova.png",
+        "docs/screenshots/native-collapsible-vega.png",
+        "docs/screenshots/browser-collapsible-nova.png",
+        "docs/screenshots/browser-collapsible-vega.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

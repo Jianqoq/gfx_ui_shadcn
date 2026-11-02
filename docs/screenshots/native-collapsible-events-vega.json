@@ -1,0 +1,62 @@
+[
+  {
+    "id": "light-default",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-default",
+    "open": false,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-default",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-retained",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-retained",
+    "open": false,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-retained",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-found",
+    "open": true,
+    "reason": "none"
+  },
+  {
+    "id": "light-override",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-controlled",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-veto",
+    "open": true,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-default",
+    "open": false,
+    "reason": "trigger-press"
+  },
+  {
+    "id": "light-default",
+    "open": true,
+    "reason": "trigger-press"
+  }
+]

@@ -1,0 +1,2332 @@
+[
+  {
+    "style": "nova",
+    "rows": [
+      {
+        "id": "light-default",
+        "box": {
+          "x": 24,
+          "y": 60,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-default-trigger",
+        "box": {
+          "x": 32,
+          "y": 68,
+          "width": 119.5,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial",
+        "box": {
+          "x": 24,
+          "y": 109,
+          "width": 412,
+          "height": 73
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-initial-trigger",
+        "box": {
+          "x": 32,
+          "y": 117,
+          "width": 83.3125,
+          "height": 20
+        },
+        "expanded": "true",
+        "disabled": "false",
+        "controls": "base-ui-_r_1_",
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial-panel",
+        "box": {
+          "x": 32,
+          "y": 137,
+          "width": 396,
+          "height": 36
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial-body",
+        "box": {
+          "x": 36,
+          "y": 141,
+          "width": 388,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial-increment",
+        "box": {
+          "x": 36,
+          "y": 141,
+          "width": 83.75,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-initial-counter",
+        "box": {
+          "x": 127.75,
+          "y": 145,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained",
+        "box": {
+          "x": 24,
+          "y": 194,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-retained-trigger",
+        "box": {
+          "x": 32,
+          "y": 202,
+          "width": 96.078125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained-panel",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "",
+        "display": "none",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained-body",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained-increment",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-retained-counter",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found",
+        "box": {
+          "x": 24,
+          "y": 243,
+          "width": 412,
+          "height": 77
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-found-trigger",
+        "box": {
+          "x": 32,
+          "y": 251,
+          "width": 128.515625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-panel",
+        "box": {
+          "x": 32,
+          "y": 271,
+          "width": 396,
+          "height": 8
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "until-found",
+        "display": "block",
+        "contentVisibility": "hidden",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-body",
+        "box": {
+          "x": 36,
+          "y": 275,
+          "width": 388,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-increment",
+        "box": {
+          "x": 36,
+          "y": 275,
+          "width": 83.75,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-found-counter",
+        "box": {
+          "x": 127.75,
+          "y": 279,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-find",
+        "box": {
+          "x": 32,
+          "y": 287,
+          "width": 42.734375,
+          "height": 24
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-disabled",
+        "box": {
+          "x": 24,
+          "y": 332,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-disabled-trigger",
+        "box": {
+          "x": 32,
+          "y": 340,
+          "width": 129.390625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-override",
+        "box": {
+          "x": 24,
+          "y": 381,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-override-trigger",
+        "box": {
+          "x": 32,
+          "y": 389,
+          "width": 112.09375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-controlled",
+        "box": {
+          "x": 24,
+          "y": 430,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-controlled-trigger",
+        "box": {
+          "x": 32,
+          "y": 438,
+          "width": 129.984375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-veto",
+        "box": {
+          "x": 24,
+          "y": 479,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-veto-trigger",
+        "box": {
+          "x": 32,
+          "y": 487,
+          "width": 124.203125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-default",
+        "box": {
+          "x": 484,
+          "y": 60,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-default-trigger",
+        "box": {
+          "x": 492,
+          "y": 68,
+          "width": 119.5,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial",
+        "box": {
+          "x": 484,
+          "y": 109,
+          "width": 412,
+          "height": 73
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-initial-trigger",
+        "box": {
+          "x": 492,
+          "y": 117,
+          "width": 83.3125,
+          "height": 20
+        },
+        "expanded": "true",
+        "disabled": "false",
+        "controls": "base-ui-_r_9_",
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial-panel",
+        "box": {
+          "x": 492,
+          "y": 137,
+          "width": 396,
+          "height": 36
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial-body",
+        "box": {
+          "x": 496,
+          "y": 141,
+          "width": 388,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial-increment",
+        "box": {
+          "x": 496,
+          "y": 141,
+          "width": 83.75,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-initial-counter",
+        "box": {
+          "x": 587.75,
+          "y": 145,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained",
+        "box": {
+          "x": 484,
+          "y": 194,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-retained-trigger",
+        "box": {
+          "x": 492,
+          "y": 202,
+          "width": 96.078125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained-panel",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "",
+        "display": "none",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained-body",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained-increment",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-retained-counter",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found",
+        "box": {
+          "x": 484,
+          "y": 243,
+          "width": 412,
+          "height": 77
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-found-trigger",
+        "box": {
+          "x": 492,
+          "y": 251,
+          "width": 128.515625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-panel",
+        "box": {
+          "x": 492,
+          "y": 271,
+          "width": 396,
+          "height": 8
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "until-found",
+        "display": "block",
+        "contentVisibility": "hidden",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-body",
+        "box": {
+          "x": 496,
+          "y": 275,
+          "width": 388,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-increment",
+        "box": {
+          "x": 496,
+          "y": 275,
+          "width": 83.75,
+          "height": 28
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-found-counter",
+        "box": {
+          "x": 587.75,
+          "y": 279,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-find",
+        "box": {
+          "x": 492,
+          "y": 287,
+          "width": 42.734375,
+          "height": 24
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-disabled",
+        "box": {
+          "x": 484,
+          "y": 332,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-disabled-trigger",
+        "box": {
+          "x": 492,
+          "y": 340,
+          "width": 129.390625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-override",
+        "box": {
+          "x": 484,
+          "y": 381,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-override-trigger",
+        "box": {
+          "x": 492,
+          "y": 389,
+          "width": 112.09375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-controlled",
+        "box": {
+          "x": 484,
+          "y": 430,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-controlled-trigger",
+        "box": {
+          "x": 492,
+          "y": 438,
+          "width": 129.984375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-veto",
+        "box": {
+          "x": 484,
+          "y": 479,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-veto-trigger",
+        "box": {
+          "x": 492,
+          "y": 487,
+          "width": 124.203125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "rows": [
+      {
+        "id": "light-default",
+        "box": {
+          "x": 24,
+          "y": 60,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-default-trigger",
+        "box": {
+          "x": 32,
+          "y": 68,
+          "width": 119.5,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial",
+        "box": {
+          "x": 24,
+          "y": 109,
+          "width": 412,
+          "height": 77
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-initial-trigger",
+        "box": {
+          "x": 32,
+          "y": 117,
+          "width": 83.3125,
+          "height": 20
+        },
+        "expanded": "true",
+        "disabled": "false",
+        "controls": "base-ui-_r_1_",
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial-panel",
+        "box": {
+          "x": 32,
+          "y": 137,
+          "width": 396,
+          "height": 40
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial-body",
+        "box": {
+          "x": 36,
+          "y": 141,
+          "width": 388,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-initial-increment",
+        "box": {
+          "x": 36,
+          "y": 141,
+          "width": 89.53125,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-initial-counter",
+        "box": {
+          "x": 133.53125,
+          "y": 147,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained",
+        "box": {
+          "x": 24,
+          "y": 198,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-retained-trigger",
+        "box": {
+          "x": 32,
+          "y": 206,
+          "width": 96.078125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained-panel",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "",
+        "display": "none",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained-body",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-retained-increment",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-retained-counter",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found",
+        "box": {
+          "x": 24,
+          "y": 247,
+          "width": 412,
+          "height": 77
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-found-trigger",
+        "box": {
+          "x": 32,
+          "y": 255,
+          "width": 128.515625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-panel",
+        "box": {
+          "x": 32,
+          "y": 275,
+          "width": 396,
+          "height": 8
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "until-found",
+        "display": "block",
+        "contentVisibility": "hidden",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-body",
+        "box": {
+          "x": 36,
+          "y": 279,
+          "width": 388,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-increment",
+        "box": {
+          "x": 36,
+          "y": 279,
+          "width": 89.53125,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-found-counter",
+        "box": {
+          "x": 133.53125,
+          "y": 285,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-found-find",
+        "box": {
+          "x": 32,
+          "y": 291,
+          "width": 42.734375,
+          "height": 24
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "light-disabled",
+        "box": {
+          "x": 24,
+          "y": 336,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-disabled-trigger",
+        "box": {
+          "x": 32,
+          "y": 344,
+          "width": 129.390625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-override",
+        "box": {
+          "x": 24,
+          "y": 385,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-override-trigger",
+        "box": {
+          "x": 32,
+          "y": 393,
+          "width": 112.09375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-controlled",
+        "box": {
+          "x": 24,
+          "y": 434,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-controlled-trigger",
+        "box": {
+          "x": 32,
+          "y": 442,
+          "width": 129.984375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "light-veto",
+        "box": {
+          "x": 24,
+          "y": 483,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "light-veto-trigger",
+        "box": {
+          "x": 32,
+          "y": 491,
+          "width": 124.203125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.708 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-default",
+        "box": {
+          "x": 484,
+          "y": 60,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-default-trigger",
+        "box": {
+          "x": 492,
+          "y": 68,
+          "width": 119.5,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial",
+        "box": {
+          "x": 484,
+          "y": 109,
+          "width": 412,
+          "height": 77
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-initial-trigger",
+        "box": {
+          "x": 492,
+          "y": 117,
+          "width": 83.3125,
+          "height": 20
+        },
+        "expanded": "true",
+        "disabled": "false",
+        "controls": "base-ui-_r_9_",
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial-panel",
+        "box": {
+          "x": 492,
+          "y": 137,
+          "width": 396,
+          "height": 40
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial-body",
+        "box": {
+          "x": 496,
+          "y": 141,
+          "width": 388,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-initial-increment",
+        "box": {
+          "x": 496,
+          "y": 141,
+          "width": 89.53125,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-initial-counter",
+        "box": {
+          "x": 593.53125,
+          "y": 147,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained",
+        "box": {
+          "x": 484,
+          "y": 198,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-retained-trigger",
+        "box": {
+          "x": 492,
+          "y": 206,
+          "width": 96.078125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained-panel",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "",
+        "display": "none",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained-body",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-retained-increment",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-retained-counter",
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found",
+        "box": {
+          "x": 484,
+          "y": 247,
+          "width": 412,
+          "height": 77
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-found-trigger",
+        "box": {
+          "x": 492,
+          "y": 255,
+          "width": 128.515625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-panel",
+        "box": {
+          "x": 492,
+          "y": 275,
+          "width": 396,
+          "height": 8
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": "until-found",
+        "display": "block",
+        "contentVisibility": "hidden",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "4px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-body",
+        "box": {
+          "x": 496,
+          "y": 279,
+          "width": 388,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-increment",
+        "box": {
+          "x": 496,
+          "y": 279,
+          "width": 89.53125,
+          "height": 32
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-found-counter",
+        "box": {
+          "x": 593.53125,
+          "y": 285,
+          "width": 8.84375,
+          "height": 20
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": true,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-found-find",
+        "box": {
+          "x": 492,
+          "y": 291,
+          "width": 42.734375,
+          "height": 24
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "flex",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-disabled",
+        "box": {
+          "x": 484,
+          "y": 336,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-disabled-trigger",
+        "box": {
+          "x": 492,
+          "y": 344,
+          "width": 129.390625,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "true",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-override",
+        "box": {
+          "x": 484,
+          "y": 385,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-override-trigger",
+        "box": {
+          "x": 492,
+          "y": 393,
+          "width": 112.09375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-controlled",
+        "box": {
+          "x": 484,
+          "y": 434,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-controlled-trigger",
+        "box": {
+          "x": 492,
+          "y": 442,
+          "width": 129.984375,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      },
+      {
+        "id": "dark-veto",
+        "box": {
+          "x": 484,
+          "y": 483,
+          "width": 412,
+          "height": 37
+        },
+        "expanded": null,
+        "disabled": null,
+        "controls": null,
+        "tabIndex": -1,
+        "hidden": null,
+        "display": "block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "8px",
+        "border": "1px"
+      },
+      {
+        "id": "dark-veto-trigger",
+        "box": {
+          "x": 492,
+          "y": 491,
+          "width": 124.203125,
+          "height": 20
+        },
+        "expanded": "false",
+        "disabled": "false",
+        "controls": null,
+        "tabIndex": 0,
+        "hidden": null,
+        "display": "inline-block",
+        "contentVisibility": "visible",
+        "outline": "oklab(0.556 0 0 / 0.5) none 3px",
+        "hiddenAncestor": false,
+        "padding": "0px",
+        "border": "0px"
+      }
+    ]
+  }
+]

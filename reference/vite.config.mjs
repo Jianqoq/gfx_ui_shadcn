@@ -3,7 +3,8 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 export default defineConfig({
   plugins: [tailwindcss()],
-  optimizeDeps: { include: ["@base-ui/react/accordion", "@base-ui/react/dialog", "@base-ui/react/radio-group", "@base-ui/react/radio", "@base-ui/react/direction-provider"] },
+  // Prebuild newly enabled Base primitives with the same React instance before first paint.
+  optimizeDeps: { include: ["@base-ui/react/collapsible", "@base-ui/react/accordion", "@base-ui/react/dialog", "@base-ui/react/radio-group", "@base-ui/react/radio", "@base-ui/react/direction-provider"] },
   resolve: { dedupe: ["react", "react-dom", "@base-ui/react", "lucide-react", "class-variance-authority"], alias: {
     cn: path.resolve(import.meta.dirname, "cn.ts"),
     "@/registry/bases/base/ui": path.resolve(import.meta.dirname, "../upstream/base"),

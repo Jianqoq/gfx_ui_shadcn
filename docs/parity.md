@@ -707,3 +707,15 @@ with retained action interaction. Layout under an explicitly matched optical-siz
 checked separately from the unmodified default browser appearance; see [Empty evidence](empty.md).
 Automatic SVG/link descendant rules, balance wrapping, caller-added dashed borders, the general
 font optical axis and broader composition/raster cases keep this entry `in_progress`.
+
+
+## Native Collapsible
+
+All three parts have native roots, transactional open state, pointer/keyboard activation,
+retained/unmounted content and native beforematch/reveal integration. Real official and native
+windows compare 88 visible boxes (maximum 0.014648px), 24 ordered change events and 12 surface/
+border samples without font normalization or geometry offsets. Twelve semantic/edge/layout
+regressions include a failing-first same-frame factory-close flash test. The entry remains
+`in_progress`: unrestricted render/attribute/name composition, source transition/dimension state,
+authored motion, additional nested/portal/RTL/form cases and broad raster/focus checks remain.
+See [Collapsible](collapsible.md).

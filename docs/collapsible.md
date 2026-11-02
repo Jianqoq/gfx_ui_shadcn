@@ -1,0 +1,90 @@
+# Native Collapsible
+
+The pinned shadcn Base wrapper exports Collapsible, CollapsibleTrigger and CollapsibleContent
+and adds no visual recipe or default motion. Its underlying primitive is Base UI 1.6.0. The
+native parts therefore do not acquire Accordion typography, chevrons, panel padding or a 200ms
+animation. Borders, padding, buttons and backgrounds in the acceptance scene are authored by
+that scene on both sides. This entry remains `in_progress` against its complete contract.
+
+## Interface and ownership
+
+Collapsible owns one real block/DynChildren root and a weak, window-local context. Configure it
+with CollapsibleState and CollapsibleEvents. An uncontrolled state commits an accepted proposal;
+a controlled state notifies its owner without publishing. Cancellation and callback errors prevent
+commit. Explicit publications, same-value revisions, a newer reentrant request, retirement and
+model replacement supersede an older proposal. Callbacks and resource destructors run outside
+model borrows. Replaced sources and whole-window teardown retire their observers/resources.
+
+CollapsibleTrigger is one actual button-like DynChildren root. content_mut() accepts arbitrary
+native content; accessible_name declares its control name. No text/chevron is invented. Disabled
+inherits Root unless the caller explicitly supplies a value/source, so false can override a disabled
+Root. ARIA disability retains Tab focus and does not fade the primitive; ordinary pointer hits and
+activation are suppressed. Enter/Space use the Core's native button activation policy. Expanded and
+controls relationships follow the live Root and registered Panel; closed triggers expose no controls.
+The default native auto-focus outline still needs broader raster/platform review.
+
+CollapsibleContent owns one real block/DynSlot surface. Layout overrides live on the part and
+surface()/surface_mut() expose its actual painted root; the child slot remains private and
+lifecycle-owned. Its typed factory configures a fresh caller
+body per logical mount. Default closed panels do not construct that body; closing really removes
+it, and reopening reconstructs local state. keep_mounted retains the existing body and its state.
+hidden_until_found also forces retention, skips body layout/paint/input while preserving the
+Panel's own box decoration/padding, and exposes context.reveal() for native find-in-page/beforematch.
+Reveal reports reason:none, is cancelable and works even when Root is disabled.
+
+A private root alias changes inherited body visibility without adding a layout element or overwriting
+caller-authored visibility. The same compile-time proxy protocol forwards all renderer/portal/drag
+and teardown hooks for Trigger and body aliases. The proxy adds no layout node, widget registry or additional dynamic dispatch; the Slot
+still uses Core's normal typed dynamic-child protocol. The application body is a direct layout child of the actual Panel.
+
+Panel configuration/factory ownership is separate from physical lifecycle work. Existing retained
+bodies survive same-type configuration; a type replacement remounts only the body. Queued callbacks
+carry a configuration serial and cannot resurrect replaced/retired content. A rejected factory
+surfaces its error and does not retry every frame; reconfiguration can recover. Structural work
+runs in Core safe mutation phases, with ordinary stable frames doing no reconstruction.
+
+## Root-cause regression
+
+Closing Root from inside its content factory used to let the obsolete body appear for one frame:
+only a redraw request was published, leaving visibility stale until the next preparation. A
+failing-first regression checks that same committing frame. Visibility now updates immediately
+with the source change; actual removal remains queued in the safe phase. This fixes the cause
+without an artificial frame delay, extra wrapper, layout offset or eager data reconstruction.
+
+The browser harness also prebuilds the newly enabled Base UI entry point with its common React
+instance. Otherwise Vite's first-load dependency reload could mix two module generations and
+produce an invalid-hook error. The real browser scenario rejects all page errors and covers this
+reference-loader fix; no official component source is modified.
+
+## Evidence and remaining gates
+
+The shared case inputs exercise all three parts, initially open/closed, true unmount/reset,
+retention, until-found own padding and reveal, disabled Tab focus, explicit enabled override,
+controlled/canceled proposals and native pointer/Enter/Space. Browser and native event sequences
+are compared in order. Both Nova/Vega and light/dark have actual window captures. DOM measurements
+of hidden-until-found descendants can still return boxes; those descendants are explicitly excluded
+from visible-layout comparison, while the Panel's visible own box remains compared and pixel-checked.
+
+Semantic/edge regressions additionally cover source retirement, reentrant proposals, cross-window
+atomicity, failed factories/recovery, caller-hidden bodies, body type replacement, same-frame
+factory-close safety and whole-window teardown with a retained widget. A strict headless layout
+regression compares the same authored boxes with the unmodified official browser (0.03px bound).
+No Taffy change, font normalization, geometry compensation or old component dependency is used.
+
+Full parity still needs native equivalents of unrestricted render/custom-tag/standard attribute
+composition and automatic names from contents, source transition-status/dimension variables and
+author-defined transition/keyframe lifecycles, additional nested/portal/RTL cases, form integration
+and broader focus/raster review. Native find integration is an explicit reveal interface; it is not
+a claim that an application-wide browser find UI already exists. These are remaining requirements,
+not waivers or a completed component. The full registry/App migration objective remains active.
+
+![Actual native Collapsible](screenshots/native-collapsible-nova.png)
+
+![Official installed Collapsible](screenshots/browser-collapsible-nova.png)
+
+
+This checkpoint passes 273 crate release tests, formatting and strict release all-target Clippy.
+The two actual native window scenarios pass. They match 88 visible official-source boxes (maximum
+0.014648 logical px), 24 ordered change events and 12 panel/border pixel samples. The pinned source
+hashes and 64-component/387-export inventory remain intact; complete registry fidelity and App
+migration/legacy retirement remain unproven and unfinished.
