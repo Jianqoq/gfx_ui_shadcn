@@ -1,0 +1,280 @@
+//! Initial selected alignment freezes its anchor; ordinary positioning continues tracking it.
+use super::{SelectContentProps, Surface};
+use crate::select::{
+    model::Model,
+    position::{AlignedInput, aligned},
+    scroll::{Row, Scroll},
+};
+use crate::{
+    anchored::{self, AnchorRect, Placement, Side},
+    bindings::Bindings,
+    direction::{Direction, DirectionReading, use_direction},
+};
+use gfx_ui::{
+    build::{BuildContext, Widget, WidgetTraceNode},
+    elements::Rect,
+    layout::StyleExt,
+    lib::{peniko::kurbo::Affine, taffy::Dimension},
+    scene::scene_ctx::SceneCtx,
+    var::StateCell,
+};
+pub(super) struct Layout {
+    pub props: SelectContentProps,
+    pub matrix: StateCell<Affine>,
+    direction: DirectionReading,
+    viewport: StateCell<(f32, f32)>,
+    width: StateCell<Dimension>,
+    height: StateCell<Dimension>,
+    _bindings: Bindings,
+    was_open: bool,
+    placed: bool,
+    placement: Option<Placement>,
+    natural: f64,
+}
+impl Layout {
+    pub fn new(ctx: &mut BuildContext, root: &mut Rect, scroll: &Scroll) -> anyhow::Result<Self> {
+        let bindings = Bindings::default();
+        bindings.attach(ctx, root.id())?;
+        let direction = use_direction(ctx, root)?;
+        let viewport = StateCell::new(ctx.viewport_size().unwrap_or((960., 720.)));
+        let v = viewport.clone();
+        root.on_mounted(ctx, move |e| {
+            v.set_if_changed(e.window_size()?);
+            Ok(())
+        });
+        let v = viewport.clone();
+        root.on_viewport_resize_before_layout(ctx, move |e| {
+            v.set_if_changed(e.window_size()?);
+            Ok(())
+        });
+        let height = StateCell::new(Dimension::length(0.));
+        let h = height.clone();
+        bindings.watch(&scroll.0.height, move |v| {
+            h.set_if_changed(Dimension::length(v as f32));
+        });
+        Ok(Self {
+            props: SelectContentProps::default(),
+            matrix: StateCell::new(Affine::IDENTITY),
+            direction,
+            viewport,
+            width: StateCell::new(Dimension::length(144.)),
+            height,
+            _bindings: bindings,
+            was_open: false,
+            placed: false,
+            placement: None,
+            natural: 0.,
+        })
+    }
+    pub fn bind(&self, popup: &mut Rect) {
+        popup.width(&self.width).height(&self.height);
+    }
+    pub fn configure(&mut self, props: SelectContentProps) -> anyhow::Result<()> {
+        self.props = props;
+        self.placed = false;
+        Ok(())
+    }
+    pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.direction.prepare(ctx)?;
+        if let Some(v) = ctx.viewport_size() {
+            self.viewport.set_if_changed(v);
+        }
+        Ok(())
+    }
+    pub fn closed(&mut self) {
+        self.was_open = false;
+        self.placed = false;
+    }
+    pub fn measure<
+        T: Clone + PartialEq + 'static,
+        W: Widget + StyleExt + WidgetTraceNode + 'static,
+    >(
+        &mut self,
+        ctx: &mut SceneCtx,
+        s: &mut Surface<W>,
+        model: &Model<T>,
+        scroll: &Scroll,
+        progress: f32,
+    ) -> anyhow::Result<bool> {
+        if !model.value_is_measured() {
+            return Ok(false);
+        }
+        let Some(anchor) = model.anchor() else {
+            return Ok(false);
+        };
+        let width = anchor.width.max(144.);
+        self.width.set_if_changed(Dimension::length(width as f32));
+        let content = f64::from(s.body.get_base().get_size().1);
+        let actual_width = f64::from(s.popup.get_base().get_size().0);
+        if (actual_width - width).abs() > 0.03 || content <= 0. {
+            return Ok(false);
+        }
+        let open = model.view().open.get_val();
+        let viewport = self
+            .props
+            .viewport
+            .as_ref()
+            .unwrap_or(&self.viewport)
+            .get_val();
+        anyhow::ensure!(
+            [viewport.0, viewport.1]
+                .into_iter()
+                .all(|v| v.is_finite() && v >= 0.),
+            "invalid Select viewport"
+        );
+        let viewport = (f64::from(viewport.0), f64::from(viewport.1));
+        scroll.0.viewport.set(viewport.1);
+        let natural = content
+            .min(f64::from(self.props.max_height))
+            .min((viewport.1 - 10.).max(0.));
+        let initial = anchored::resolve_dropdown(
+            anchor,
+            (width, natural),
+            viewport,
+            self.props.position,
+            self.direction.source().get_val(),
+            Direction::Ltr,
+        )?
+        .placement;
+        let available = match initial.side {
+            Side::Top => (anchor.y - self.props.position.side_offset - 5.).max(0.),
+            Side::Bottom => {
+                (viewport.1 - anchor.y - anchor.height - self.props.position.side_offset - 5.)
+                    .max(0.)
+            }
+            _ => viewport.1 - 10.,
+        };
+        let max_height = available.min(f64::from(self.props.max_height));
+        scroll.0.max_height.set(max_height);
+        if !open {
+            self.matrix.set_if_changed(Affine::IDENTITY);
+            return Ok(false);
+        }
+        if !self.was_open {
+            self.was_open = true;
+            self.placed = false;
+            scroll.0.aligned.set(None);
+        }
+        let body = s.body.get_base().world_bounds();
+        if self.natural != content {
+            self.placed = false;
+        }
+        if !self.placed {
+            let rows = model
+                .members()
+                .iter()
+                .filter_map(|n| n.bounds())
+                .map(|b| Row {
+                    top: b.y - body.y0,
+                    height: b.height,
+                })
+                .collect();
+            scroll.0.rows.replace(rows);
+        }
+        self.natural = content;
+        if !self.placed {
+            let text = model
+                .alignment_node()
+                .and_then(|n| n.text())
+                .map(|b| AnchorRect {
+                    x: b.x - body.x0,
+                    y: b.y - body.y0,
+                    ..b
+                });
+            let aligned = if self.props.align_item_with_trigger {
+                aligned(AlignedInput {
+                    trigger: anchor,
+                    value: model.value_geometry(),
+                    text,
+                    viewport,
+                    width,
+                    natural_height: content,
+                    max_height,
+                    direction: self.direction.source().get_val(),
+                })?
+            } else {
+                None
+            };
+            scroll.0.aligned.set(aligned);
+            if let Some(p) = aligned {
+                scroll.metrics(content, p.height.min(max_height));
+                scroll.publish(p.scroll);
+            }
+            self.placed = true;
+        }
+        let (x, y, height, origin, side) = if let Some(p) = scroll.0.aligned.get() {
+            (
+                p.x,
+                p.y,
+                p.height.min(max_height),
+                (width / 2., content / 2.),
+                Side::Bottom,
+            )
+        } else {
+            let height = content
+                .min(f64::from(self.props.max_height))
+                .min((viewport.1 - 10.).max(0.));
+            let p = anchored::resolve_dropdown(
+                anchor,
+                (width, height),
+                viewport,
+                self.props.position,
+                self.direction.source().get_val(),
+                Direction::Ltr,
+            )?
+            .placement;
+            let available = match p.side {
+                Side::Top => (anchor.y - self.props.position.side_offset - 5.).max(0.),
+                Side::Bottom => {
+                    (viewport.1 - anchor.y - anchor.height - self.props.position.side_offset - 5.)
+                        .max(0.)
+                }
+                _ => viewport.1 - 10.,
+            };
+            let height = height.min(available);
+            scroll.metrics(content, height);
+            let p = anchored::resolve_dropdown(
+                anchor,
+                (width, height),
+                viewport,
+                self.props.position,
+                self.direction.source().get_val(),
+                Direction::Ltr,
+            )?
+            .placement;
+            self.placement = Some(p);
+            (p.x, p.y, height, p.origin, p.side)
+        };
+        scroll.metrics(content, height);
+        let parent = s.popup.get_base().get_parent_pos();
+        let local = ctx.tree.layout(s.popup.id())?.location;
+        let scale = f64::from(ctx.scale_factor());
+        let x = (x * scale + 0.5).floor() / scale;
+        let y = (y * scale + 0.5).floor() / scale;
+        let left = f64::from(1. - progress);
+        let (dx, dy) = if self.props.align_item_with_trigger {
+            (0., 0.)
+        } else {
+            match side {
+                Side::Top => (0., 8.),
+                Side::Bottom => (0., -8.),
+                Side::Left | Side::InlineStart => (8., 0.),
+                _ => (-8., 0.),
+            }
+        };
+        let zoom = if self.props.align_item_with_trigger {
+            1.
+        } else {
+            0.95 + 0.05 * f64::from(progress)
+        };
+        self.matrix.set_if_changed(
+            Affine::translate((
+                x - f64::from(parent.0 + local.x) + dx * left,
+                y - f64::from(parent.1 + local.y) + dy * left,
+            )) * Affine::translate(origin)
+                * Affine::scale(zoom)
+                * Affine::translate((-origin.0, -origin.1)),
+        );
+        Ok(true)
+    }
+}

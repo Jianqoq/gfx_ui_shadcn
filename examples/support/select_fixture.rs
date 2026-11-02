@@ -26,8 +26,14 @@ pub struct Case {
 fn label(value: &str) -> String {
     match value {
         "apple" => "Apple",
+        "apricot" => "Apricot",
         "banana" => "Banana",
+        "blueberry" => "Blueberry",
+        "cherry" => "Cherry",
         "long" => "A very long selection label with details",
+        v if v.starts_with("option-") => {
+            return format!("Option {}", v.trim_start_matches("option-"));
+        }
         v => v,
     }
     .into()
@@ -53,7 +59,7 @@ impl Case {
             .font_size(12.)
             .line_height(16.)
             .weight(TextWeight::NORMAL);
-        let state = if spec["multiple"] == true {
+        let mut state = if spec["multiple"] == true {
             SelectState::multiple_with(
                 spec["value"]
                     .as_array()
@@ -69,11 +75,49 @@ impl Case {
                 label(v)
             })
         };
+        if spec["controlled"] == true {
+            state = SelectState::controlled_with(state.value.clone(), |v: &String| label(v));
+        }
         state.disabled.set(spec["disabled"] == true);
         state.read_only.set(spec["readOnly"] == true);
         state.invalid.set(spec["invalid"] == true);
-        self.select
-            .configure(ctx, &state, SelectEvents::default())?;
+        let cancel_value = spec["cancelValue"] == true;
+        let cancel_open = spec["cancelOpen"] == true;
+        self.select.configure(
+            ctx,
+            &state,
+            SelectEvents {
+                on_value_change: Some(std::rc::Rc::new(move |_, e| {
+                    if cancel_value {
+                        e.cancel();
+                    }
+                    Ok(())
+                })),
+                on_open_change: Some(std::rc::Rc::new(move |_, e| {
+                    if cancel_open {
+                        e.cancel();
+                    }
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        )?;
+        let menu_id = id.clone();
+        let long = spec["longList"] == true;
+        let theme_for_menu = theme.clone();
+        self.select.set_content::<Menu, _>(
+            ctx,
+            theme,
+            SelectContentProps::default(),
+            move |content, ctx, context| {
+                content
+                    .popup_mut()
+                    .automation_id(format!("{menu_id}-content"));
+                content
+                    .body_mut()
+                    .configure(ctx, &theme_for_menu, context, &menu_id, long)
+            },
+        )?;
         let context = self.select.context();
         self.trigger.configure(
             ctx,
@@ -101,12 +145,17 @@ impl Case {
     }
 }
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+    root.surface_mut()
+        .color(gfx_ui_shadcn::gfx_ui::Color::WHITE);
     root.flex_direction(flex_row())
         .width(px(1040.))
         .height(px(1100.));
     let cases: serde_json::Value =
         serde_json::from_str(include_str!("../../tests/fixtures/select-cases.json")).unwrap();
     for (prefix, mode) in [("light", Mode::Light), ("dark", Mode::Dark)] {
+        if std::env::var("SHADCN_SELECT_MODE").is_ok_and(|m| m != prefix) {
+            continue;
+        }
         let theme = Theme::new(mode, style);
         theme
             .motion
@@ -130,6 +179,9 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                     .color(theme.tokens.get_val().background);
                 theme.provide_text_style(ctx, column.id())?;
                 for spec in cases.as_array().unwrap() {
+                    if std::env::var("SHADCN_SELECT_CASE").is_ok_and(|name| spec["id"] != name) {
+                        continue;
+                    }
                     let spec = spec.clone();
                     let theme = theme.clone();
                     column
@@ -144,4 +196,83 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
             .map_err(anyhow::Error::from)?;
     }
     Ok(())
+}
+
+#[component(hierarchy:root {group {heading items separator}})]
+pub struct Menu {
+    #[child]
+    root: DynChildren,
+    #[child]
+    group: SelectGroup,
+    #[child]
+    heading: SelectLabel,
+    #[child]
+    items: DynChildren,
+    #[child]
+    separator: SelectSeparator,
+}
+impl Menu {
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &SelectContext<String>,
+        id: &str,
+        long: bool,
+    ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+        self.root
+            .width(pct(100.))
+            .flex_direction(flex_column())
+            .gap(px(0.));
+        self.group
+            .width(pct(100.))
+            .flex_shrink(0.)
+            .automation_id(format!("{id}-group"));
+        self.heading
+            .configure(ctx, theme, &self.group.context(), "Fruits")?;
+        self.heading.automation_id(format!("{id}-label"));
+        self.separator.configure(ctx, theme)?;
+        self.separator.automation_id(format!("{id}-separator"));
+        self.items
+            .width(pct(100.))
+            .flex_direction(flex_column())
+            .gap(px(0.));
+        let values: Vec<String> = if long {
+            (0..60).map(|i| format!("option-{i}")).collect()
+        } else {
+            ["apple", "apricot", "banana", "blueberry", "cherry", "long"]
+                .into_iter()
+                .map(str::to_owned)
+                .collect()
+        };
+        for value in values {
+            let label = if long {
+                format!("Option {}", value.trim_start_matches("option-"))
+            } else {
+                label(&value)
+            };
+            let theme = theme.clone();
+            let context = context.clone();
+            let id = format!("{id}-{value}");
+            self.items
+                .handle()
+                .push_with::<SelectItem<String>, _>(move |item, ctx| {
+                    let disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(value == "apricot");
+                    item.configure(
+                        ctx,
+                        &theme,
+                        &context,
+                        SelectItemProps {
+                            value,
+                            label: &label,
+                            disabled: Some(&disabled),
+                        },
+                    )?;
+                    item.automation_id(id);
+                    Ok(())
+                })
+                .map_err(anyhow::Error::from)?;
+        }
+        Ok(())
+    }
 }

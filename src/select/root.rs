@@ -88,15 +88,17 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
         Ok(())
     }
     /// Declare a content factory once. Logical value, open and appearance changes retain its tree.
-    pub fn set_content<C, F>(
+    pub fn set_content<W, F>(
         &mut self,
         ctx: &BuildContext,
+        theme: &crate::theme::Theme,
+        props: super::SelectContentProps,
         factory: F,
     ) -> gfx_ui::errors::Result<()>
     where
-        C: Widget + StyleExt + WidgetTraceNode + 'static,
+        W: Widget + StyleExt + WidgetTraceNode + 'static,
         F: for<'a> Fn(
-                &mut Box<C>,
+                &mut Box<super::SelectContent<T, W>>,
                 &mut BuildContext<'a>,
                 &SelectContext<T>,
             ) -> gfx_ui::errors::Result<()>
@@ -105,14 +107,17 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
         self.model.as_ref().unwrap().validate(ctx)?;
         let context = self.context();
         let body = Rc::new(factory);
+        let theme = theme.clone();
         let factory = Rc::new(move |slot: &DynSlotHandle| {
             let body = body.clone();
             let context = context.clone();
-            let (_, ticket) = slot.set_with::<C, _>(move |widget, ctx| {
-                let model = context.model()?;
-                widget.visible(&model.view().open);
-                body(widget, ctx, &context)
-            })?;
+            let theme = theme.clone();
+            let props = props.clone();
+            let (_, ticket) =
+                slot.set_with::<super::SelectContent<T, W>, _>(move |widget, ctx| {
+                    widget.configure(ctx, &theme, &context, props)?;
+                    body(widget, ctx, &context)
+                })?;
             Ok(ticket)
         });
         self.factory.replace(Some(factory));

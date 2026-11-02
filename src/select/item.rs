@@ -198,6 +198,24 @@ impl<T: Clone + PartialEq + 'static> SelectItem<T> {
     fn prepare_item(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
         self.inner.before_compute_layout(ctx, v)
     }
+    fn measured(
+        &mut self,
+        _: &mut gfx_ui::scene::scene_ctx::SceneCtx,
+    ) -> gfx_ui::errors::Result<bool> {
+        let rect = |b: gfx_ui::lib::peniko::kurbo::Rect| crate::anchored::AnchorRect {
+            x: b.x0,
+            y: b.y0,
+            width: b.width(),
+            height: b.height(),
+        };
+        if let Some(n) = &self.inner.node {
+            n.measured(
+                rect(self.inner.root.get_base().world_bounds()),
+                rect(self.inner.label.get_base().world_bounds()),
+            );
+        }
+        Ok(false)
+    }
     fn hit_item(
         &self,
         out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
@@ -226,4 +244,4 @@ impl<T: Clone + PartialEq + 'static> SelectItem<T> {
         &mut self.inner.label
     }
 }
-crate::native_alias::native_alias!([<T:Clone+PartialEq+'static>]SelectItem<T> => Surface<T>,build:Self::build_item,before:Self::prepare_item,hit:Self::hit_item);
+crate::native_alias::native_alias!([<T:Clone+PartialEq+'static>]SelectItem<T> => Surface<T>,build:Self::build_item,before:Self::prepare_item,hit:Self::hit_item,after:Self::measured);

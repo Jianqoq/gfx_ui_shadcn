@@ -3,7 +3,7 @@ mod placement;
 #[cfg(test)]
 mod tests;
 use crate::direction::Direction;
-pub(crate) use placement::resolve_arrow;
+pub(crate) use placement::{resolve_arrow, resolve_dropdown};
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct AnchorRect {
     pub x: f64,

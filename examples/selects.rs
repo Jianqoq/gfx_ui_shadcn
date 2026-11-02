@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/select_fixture.rs"]
 mod fixture;
+#[path = "selects/popup.rs"]
+mod popup;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -81,7 +83,14 @@ fn main() -> anyhow::Result<()> {
                 Ok(())
             },
         );
-        window = window.spawn_automation_test(1, scenario);
+        window = window.spawn_automation_test(
+            1,
+            if std::env::var_os("SHADCN_SELECT_POPUP").is_some() {
+                popup::scenario(style)
+            } else {
+                scenario
+            },
+        );
     }
     AppRunner::new(Demo { window }).run(())
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "all_assertions_completed": true,
+    "case": "selected",
+    "mode": "dark",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "cancel-open",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "cancel-value",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "controlled",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "multiple",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "readonly",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "scroll",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "selected",
+    "mode": "light",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "selected",
+    "mode": "dark",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "case": "selected",
+    "mode": "light",
+    "style": "vega"
+  }
+]

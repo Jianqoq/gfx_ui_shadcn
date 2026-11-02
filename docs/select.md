@@ -1,84 +1,117 @@
 # Select — native parts in progress
 
-The pinned Base source exports ten Select parts. Native Root, Trigger, Value, Group, Label,
-Item and Separator now exist. Content and its two scrolling arrows are not implemented yet.
-The registry therefore has no installable Select module. This is a component checkpoint, not
-complete Select parity or an App migration.
+All ten pinned Base exports now have native parts: Root, Trigger, Value, Content, Group, Label,
+Item, Separator and both scroll arrows. Select remains `in_progress` and unavailable to source
+installation until the remaining behavior/composition gates below pass. This is not complete
+Select parity, full-registry verification, or App migration/legacy retirement.
 
-## Current contracts
+## Ownership and state
 
 `SelectState<T>` keeps actual typed single/multiple values, independent display/submission
 formatting and caller-supplied equality. Controlled values/open state remain application-owned.
 Cancelable proposals preserve explicit publications, including equal-value writes, and reject
-results from retired or replaced configurations. Value callbacks run outside state/collection
-borrows. A canceled/controlled single item proposal still requests close; multiple selection
-retains the popup. Closed-trigger typeahead changes a single value without opening.
+results from retired or replaced configurations. Callbacks run outside state/collection borrows.
+A canceled/controlled single item proposal still requests close; multiple selection retains the
+popup. Closed-trigger typeahead changes a single value without opening.
 
-The root owns weak window-local registrations and a lazy content factory. Trigger focus can
-request an inert mounted collection for closed typeahead. Membership follows actual native tree
-order; a retired registration cannot erase its replacement. Window teardown releases factories,
-callbacks and typed item values. Externally retained trigger readings are disabled and cleared.
-Stable preparation reuses the collection/display readings until state, membership or structure
-changes. It does not rebuild a list or reshape labels on every animation frame.
+The root owns weak window-local registrations and a lazy `SelectContent<T, W>` factory. Its
+`set_content` callback receives the real content, whose `body_mut()` exposes caller-owned content.
+Trigger focus can mount an inert collection for closed typeahead. Open, hover, theme, viewport and
+selection changes retain that tree. Membership follows actual native tree order, and a retired
+registration cannot erase its replacement. Window teardown releases callbacks and typed values;
+a retained scroll context becomes inert even when teardown only drops native event hooks.
 
-Arrow navigation includes disabled items, as the pinned Base list-navigation configuration
-explicitly passes an empty disabled-indices array. Pointer activation and selection reject disabled
-items; typeahead skips them. Its 750ms session, repeated-character cycling and double-letter
-exceptions, empty-label handling and UTF-16 key-length guard follow the actual pinned hook. Ctrl/Alt/Meta shortcuts do not become typeahead; Space
-continues an active session. Custom label formatting precedes mounted labels. An empty serialized
-single value uses the placeholder, while an empty multiple collection is the empty multiple state.
+Stable root preparation reuses collection/display readings until state, membership or structure
+changes. The geometry pass refreshes this cached collection after queued descendants commit, so
+initial selected text never uses a stale member map. It does not rebuild the list or reshape its
+labels on every animation frame. Initial highlight waits for lazy items once; later intentional
+highlight clearing is preserved.
 
-The native trigger opens on primary mousedown, not release. gfx_ui now carries press-time modifiers
-through MouseDown and bubbling. Keyboard/accessibility activation remains explicit. Group labels
-reference their actual window-owned native group. Trigger semantics expose the current value and
-distinguish disabled from read-only. Palette/size/disabled/invalid/selection readings remain reactive.
+## Navigation, geometry and presentation
+
+Arrow navigation includes disabled items, matching the pinned source's empty disabled-indices
+array. Selection and pointer activation reject disabled items; typeahead skips them. The 750ms
+session, repeated-character cycling, double-letter exceptions, empty-label handling and UTF-16
+key-length guard follow the pinned hook. Ctrl/Alt/Meta shortcuts do not typeahead. Space continues
+an active session. Closed Home/End are inert; opening ArrowUp enters the last item when no value
+is selected. Custom label formatting precedes mounted labels. An empty serialized single value
+uses the placeholder, while an empty multiple collection is the empty multiple state.
+
+The trigger opens on primary mousedown, with actual press modifiers. Keyboard/accessibility
+activation remains explicit. Trigger and Value publish measured native world geometry; Value
+measurement does not depend on dispatched position events, so native/offscreen layout agrees.
+Groups label their actual native group. Trigger semantics expose the value and distinguish
+disabled from read-only. The retained closed popup is excluded from pointer/focus/AX participation.
+
+Content implements selected-item text alignment, viewport collision fallback, independent CSS
+available-height and positioner extents, clipped fractional scrolling and source scroll growth.
+Wheel input consumes only actual movement. Arrows advance through real, potentially nonuniform
+rows on the source's 40ms hover cadence; they are pointer-only overlays. Geometry uses official
+Taffy, with no component-local text offsets or Taffy fork.
+
+`anchored::resolve_dropdown` shares the positioning algorithm with regular popup placement but
+preserves Base's `DROPDOWN_COLLISION_AVOIDANCE` policy: dropdowns stay on their requested axis
+and scroll, while ordinary popups can use perpendicular fallback sides. Without that distinction,
+a long Select incorrectly obtained a full-height sideways capacity. The real native/browser
+viewport matrix first failed with 620px versus 319px before this policy was corrected.
+
+Native focus/dismiss scopes track logical open state independently of retained paint. Keyboard
+selection, Escape, focus restoration, controlled values, cancellation and retained identity are
+exercised in real windows. Full focus/Tab/pointer and normal-motion lifecycle parity are still
+required; the existence of these boundaries is not evidence that every source edge is complete.
 
 ## Evidence and root causes
 
-`src/select/state.rs`, `src/select/model/tests.rs`, `src/select/model/navigation.rs` and
-`tests/select.rs` cover typed equality, ownership, cancellation, navigation, matching, retirement,
-stable-frame reuse, semantic values, group labels and source spacing.
+- `src/select/state.rs`, `model/tests.rs`, `model/navigation.rs`, `position.rs`, `scroll.rs` and
+  `tests/select.rs` cover typed equality, ownership, cancellation, lazy collection timing,
+  navigation, matching, retirement, stable-frame reuse, semantic values, groups and source spacing.
+- `reference/selects.tsx` renders the immutable generated official Select with Base UI 1.6.0.
+  Its real Portal is nested inside a zero-footprint themed portal host. This fixes the reference
+  harness's former missing popup color variables without changing the component implementation
+  or adding an extra flow gap. Captures assert that popup background is not transparent.
+- `capture-select-positioning.mjs` records 18 actual browser placement cases across both styles:
+  selected/empty values, top/bottom fallback, left/right collision and long first/middle/last
+  selections. Both pure geometry and actual native part layouts match these readings.
+- The 144 closed Case/Trigger/Value boxes match within 0.02px. Twelve actual global-radius
+  readings verify multiplicative radius families and the Nova small-trigger cap. Closed paint
+  verification covers 16 ring/shadow samples.
+- Ten actual native input scenarios completed across both styles/themes, controlled/canceled
+  values, multiple selection, read-only/canceled opening and a long list. Keyboard selection,
+  Escape, return focus and retained content identity are asserted by the acceptance program.
+- `tools/check_select_popup_captures.py` checks 52 common native/browser popup boxes and 20
+  actual background/selection/separator/ring samples across both styles/themes. Full glyph
+  raster, all animation samples and exhaustive interaction parity remain unverified.
 
-`reference/selects.tsx` uses the immutable generated official Select with Base UI 1.6.0.
-`capture-selects.mjs` captures actual pointer/keyboard/controlled behavior and both visual styles.
-`tests/fixtures/select-browser.json` is that browser evidence. The native acceptance program
-`examples/selects.rs` currently covers closed Trigger/Value rendering only. Its 144 Case/Trigger/Value
-boxes match the frozen browser within 0.02px across Nova/Vega and both color modes.
+Several regressions failed before their fixes: closed Home/End opening, delayed items losing
+initial highlight, hook-drop teardown leaving retained scrolling live, repeated dimension binding
+preventing quiescence, and measurement using a stale collection before the new native items were
+indexed. These fix controller/layout ownership causes rather than compensating fixture coordinates.
 
 The first native trigger text was 3px too low (5px for the small size). gfx_ui's unqualified
-`align_center()` helper incorrectly supplied official Taffy's `SAFE_CENTER`. Padding left less
-cross-axis space than the line box, so safe alignment fell back to the start. Independent core
-regressions reproduced the same result without Select. Unqualified helpers now preserve CSS's
-default overflow policy. Official Taffy is unchanged; no per-size text translation was added.
-Core commits: `0eabafe9` (press metadata), `268f1e8f` (alignment mapping).
+`align_center()` supplied `SAFE_CENTER`; insufficient cross-axis room then fell back to start.
+Independent core regressions reproduced that behavior. Core now preserves the unqualified CSS
+policy without changing official Taffy. Core commits: `0eabafe9` (press modifiers), `268f1e8f`
+(alignment mapping). Root/value geometry and native popup tests cover the resulting alignment.
 
-Twelve actual global-theme radius/size/style readings are in
-`tests/fixtures/select-radius-browser.json`; regenerate with
-`reference/capture-select-radius.mjs`. Native radius uses the source's multiplicative md/sm
-families and the Nova small-trigger cap. Error rings inherit the actual trigger corner before
-adding their spread. A real Vega corner sample first failed with the former generic ring radius.
-`tools/check_select_captures.py` compares all 144 boxes and representative actual ring/shadow
-pixels, while leaving text raster and popup fidelity explicitly unverified.
-
-Label/empty-value and stable-frame regressions first failed before their fixes. Root retirement's
-retained trigger-state regression also first failed. These address the controller and style-mapping
-causes rather than hiding differences in fixture coordinates.
-
-Closed screenshots: [Nova native](screenshots/native-selects-nova.png),
+Closed captures: [Nova native](screenshots/native-selects-nova.png),
 [Nova browser](screenshots/browser-selects-nova.png),
 [Vega native](screenshots/native-selects-vega.png),
 [Vega browser](screenshots/browser-selects-vega.png).
+Popup examples: [Nova light native](screenshots/native-select-popup-nova-light-selected.png),
+[Nova light browser](screenshots/browser-select-popup-nova-light-selected.png),
+[Vega dark native](screenshots/native-select-popup-vega-dark-selected.png),
+[Vega dark browser](screenshots/browser-select-popup-vega-dark-selected.png).
 
-## Required next work
+## Remaining required gates
 
-- Complete the real Content surface, measured selected-text alignment, normal anchored positioning,
-  clipping and scrollbar/arrows. Preserve the source's selected-item alignment fallback, scroll
-  growth and resize-close policy rather than positioning an ordinary Popover under the trigger.
-- Finish popup focus/Tab/outside/Escape boundaries, selected initial focus, persistent force-mounted
-  closed collections, opening/closing completion, blur/session synchronization and retained transitions.
-- Match mouse press-drag-release selection and its source delay guards; finish rich/custom item
-  composition, form/Field integration and dynamic hidden/removed item policies.
-- Complete multi-select/nullable/long-list semantics, popup accessibility relations, pixel/animation
-  review and actual native/browser popup interactions before exposing Select through the installer.
+- Mouse press/drag/release selection and the source's delay/movement guards, touch modality,
+  arrow hover timing/growth and wheel interaction in actual windows, not just pure calculations.
+- Full Tab/outside/Escape boundaries, blur/typeahead reset, resize-close and focus removal policies;
+  event completion/reentrancy and retained normal-positioning 100ms entry/exit paint. In particular,
+  closing paint must retain/project placement while fading, rather than resetting its matrix.
+- Truly empty/force-open/read-only collections, runtime hidden/removed items, custom/rich item
+  composition, multiple/nullable values, RTL and transformed/DPR layout/interaction captures.
+- Form/Field integration and complete native accessibility relations, including controls,
+  multiselectable state and nested popup interactions.
 
-The full 64-component port remains unverified until its existing completion gate passes.
+The full 64-component port and actual App migration/retirement remain required.

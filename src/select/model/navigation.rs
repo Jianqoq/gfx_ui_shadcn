@@ -55,6 +55,29 @@ impl Typeahead {
     }
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn navigate_trigger(&self, key: NamedKey) -> anyhow::Result<Option<ElementId>> {
+        let state = self.state()?;
+        if !state.available() {
+            return Ok(None);
+        }
+        if state.open.get_val() {
+            return Ok(self.target(self.active().get_val(), key));
+        }
+        // The reference hook only opens on main-axis arrows. Home/End belong to the open list.
+        if !matches!(key, NamedKey::ArrowUp | NamedKey::ArrowDown) {
+            return Ok(None);
+        }
+        let generation = self.0.generation.get();
+        if self.request_open(
+            true,
+            SelectChangeReason::ListNavigation,
+            Some(ActivationSource::Keyboard),
+        )? && self.0.generation.get() == generation
+        {
+            self.0.opening_last.set(key == NamedKey::ArrowUp);
+        }
+        Ok(None)
+    }
     pub fn initial_target(&self, last: bool) -> Option<ElementId> {
         let nodes = self.members();
         let state = self.state().ok()?;
@@ -146,6 +169,32 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         character(key, modifiers, typing)
     }
 }
+impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn active(&self) -> StateCell<Option<ElementId>> {
+        self.0.active.clone()
+    }
+    pub fn highlight(&self, node: &Node<T>) {
+        if node.alive() && self.0.view.open.get_val() {
+            self.0.active.set_if_changed(Some(node.id()));
+            self.invalidate()
+        }
+    }
+    pub fn entry_target(&self) -> Option<ElementId> {
+        self.active()
+            .get_val()
+            .or_else(|| self.initial_target(self.0.opening_last.get()))
+    }
+    pub fn clear_highlight(&self) {
+        if self.0.active.get_val().is_some() {
+            self.0.active.set(None);
+            self.invalidate();
+        }
+    }
+    pub fn reset_typing(&self) {
+        self.0.typing.replace(navigation::Typeahead::default());
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

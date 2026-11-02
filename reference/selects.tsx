@@ -1,3 +1,4 @@
+import { Select as BaseSelect } from "@base-ui/react/select";
 import * as React from "react";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectLabel, SelectItem, SelectSeparator } from "./generated/components/select";
 import cases from "../tests/fixtures/select-cases.json";
@@ -5,18 +6,20 @@ export const OPTIONS = [{ value: "apple", label: "Apple" }, { value: "apricot", 
 function Case({ spec, mode }) {
   const id = `${mode}-${spec.id}`, events = React.useRef([]), [revision, refresh] = React.useState(0), [value, setValue] = React.useState(spec.value ?? (spec.multiple ? [] : null));
   const items = spec.longList ? Array.from({ length: 60 }, (_, i) => ({ value: `option-${i}`, label: `Option ${i}` })) : OPTIONS;
+  const [portal,setPortal]=React.useState<HTMLElement|null>(null);
   const initial = React.useRef(value).current;
   const props = spec.controlled ? { value } : { defaultValue: initial };
   const report = (kind, v, d) => { events.current.push({ kind, value: v, reason: d.reason }); refresh(x => x + 1); if ((kind === "value" && spec.cancelValue) || (kind === "open" && spec.cancelOpen)) d.cancel(); };
   return <section data-testid={`${id}-case`} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
+    <div ref={setPortal} style={{position:"absolute",width:0,height:0}} />
     <label style={{ fontSize: 12, lineHeight: "16px" }}>{spec.id}</label>
     <Select {...props} items={items} multiple={spec.multiple} disabled={spec.disabled} readOnly={spec.readOnly} onValueChange={(v, d) => { report("value", v, d); if (!spec.controlled && !spec.cancelValue) setValue(v); }} onOpenChange={(v, d) => report("open", v, d)}>
       <SelectTrigger data-testid={`${id}-trigger`} aria-label={spec.id} aria-invalid={spec.invalid || undefined} size={spec.size || "default"} style={{ width: 220 }}><SelectValue data-testid={`${id}-value`} placeholder="Choose fruit" /></SelectTrigger>
-      <SelectContent data-testid={`${id}-content`} alignItemWithTrigger={new URLSearchParams(location.search).get("align") === "false" ? false : true}>
+      {portal && <BaseSelect.Portal container={portal}><SelectContent data-testid={`${id}-content`} alignItemWithTrigger={new URLSearchParams(location.search).get("align") === "false" ? false : true}>
         <SelectGroup data-testid={`${id}-group`}><SelectLabel data-testid={`${id}-label`}>Fruits</SelectLabel>{items.map(item => <SelectItem key={item.value} value={item.value} disabled={item.disabled} data-testid={`${id}-${item.value}`}>{item.label}</SelectItem>)}<SelectSeparator data-testid={`${id}-separator`} /></SelectGroup>
-      </SelectContent>
+      </SelectContent></BaseSelect.Portal>}
     </Select>
     <output data-testid={`${id}-state`} style={{ display: "none" }}>{JSON.stringify({ value, events: events.current, revision })}</output>
   </section>;
 }
-export function Selects({ style, theme }) { const query = new URLSearchParams(location.search), name = query.get("case"), mode = query.get("mode"); return <main style={{ display: "flex", width: 1040, minHeight: 1100 }}>{["light", "dark"].filter(m => !mode || m === mode).map(m => <div key={m} className={`style-${style} ${m === "dark" ? "dark" : ""}`} style={{ ...theme(m), width: 520, minHeight: 1100, padding: 24, background: "var(--background)", color: "var(--foreground)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 20 }}>{cases.filter(c => !name || c.id === name).map(c => <Case key={c.id} spec={c} mode={m} />)}</div>)}</main> }
+export function Selects({ style, theme }) { const query = new URLSearchParams(location.search), name = query.get("case"), mode = query.get("mode"); return <main style={{ display: "flex", width: 1040, minHeight: 1100 }}>{["light", "dark"].filter(m => !mode || m === mode).map(m => <div key={m} className={`style-${style} ${m === "dark" ? "dark" : ""}`} style={{ ...theme(m), width: 520, minHeight: 1100, padding: 24, background: "var(--background)", color: "var(--foreground)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 20 }}>{cases.filter(c => !name || c.id === name).map(c => <Case key={c.id} spec={query.has("value") ? { ...c, value: query.get("value") || null } : c} mode={m} />)}</div>)}</main> }

@@ -1424,13 +1424,23 @@
         "src/select/model/navigation.rs",
         "src/select/trigger.rs",
         "src/select/skin.rs",
-        "tests/select.rs"
+        "tests/select.rs",
+        "src/select/position.rs",
+        "src/select/scroll.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",
         "docs/screenshots/browser-selects-nova.png",
         "docs/screenshots/native-selects-vega.png",
-        "docs/screenshots/browser-selects-vega.png"
+        "docs/screenshots/browser-selects-vega.png",
+        "docs/screenshots/native-select-popup-nova-light-selected.png",
+        "docs/screenshots/browser-select-popup-nova-light-selected.png",
+        "docs/screenshots/native-select-popup-nova-dark-selected.png",
+        "docs/screenshots/browser-select-popup-nova-dark-selected.png",
+        "docs/screenshots/native-select-popup-vega-light-selected.png",
+        "docs/screenshots/browser-select-popup-vega-light-selected.png",
+        "docs/screenshots/native-select-popup-vega-dark-selected.png",
+        "docs/screenshots/browser-select-popup-vega-dark-selected.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

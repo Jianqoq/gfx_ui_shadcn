@@ -36,6 +36,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             state.open.set(next);
         }
         if next {
+            self.0.opening_last.set(false);
             self.force_mount();
         }
         self.invalidate();
@@ -91,5 +92,23 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         self.invalidate();
         Ok(accepted)
+    }
+}
+
+impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn complete(&self, open: bool) -> anyhow::Result<()> {
+        if !self.0.alive.get() || self.state()?.open.get_val() != open {
+            return Ok(());
+        }
+        let callback = self
+            .0
+            .configuration
+            .borrow()
+            .as_ref()
+            .and_then(|c| c.events.on_open_change_complete.clone());
+        if let Some(f) = callback {
+            f(open)?;
+        }
+        Ok(())
     }
 }

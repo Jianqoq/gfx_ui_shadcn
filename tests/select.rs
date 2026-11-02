@@ -126,3 +126,152 @@ fn groups_label_their_actual_native_group_and_separator_preserves_the_source_spa
         });
     }
 }
+
+#[test]
+fn retained_popup_matches_real_browser_alignment_and_becomes_inert_after_close() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{layout::StyleExt, prelude::*},
+        select::SelectContext,
+        theme::{Mode, Theme},
+    };
+    use std::{cell::RefCell, rc::Rc};
+    let source: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/select-browser.json")).unwrap();
+    for (name, style) in [("nova", Style::Nova), ("vega", Style::Vega)] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let mut root = DynChildren::build(ctx).unwrap();
+            root.width(px(1040.))
+                .height(px(1100.))
+                .pad_top(px(24.))
+                .pad_left(px(24.));
+            let context = Rc::new(RefCell::new(None::<SelectContext<String>>));
+            let c = context.clone();
+            root.handle()
+                .push_with::<fixture::Case, _>(move |case, ctx| {
+                    let theme = Theme::new(Mode::Light, style);
+                    theme
+                        .motion
+                        .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                    case.configure(
+                        ctx,
+                        &theme,
+                        &serde_json::json!({"id":"selected","value":"banana"}),
+                        "light",
+                    )?;
+                    let context = case.select.context();
+                    context.open()?;
+                    c.replace(Some(context));
+                    Ok(())
+                })
+                .unwrap();
+            let snapshot = frames::idle(root.as_mut(), ctx, (1040., 1100.)).unwrap();
+            let popup = snapshot
+                .unique_node_by_automation_id("light-selected-content")
+                .expect("open popup must be exposed");
+            let reference = source
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|s| s["style"] == name)
+                .unwrap()["operations"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|o| o["action"] == "pointer align=true")
+                .unwrap()["geometry"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|n| n["id"] == "light-selected-content")
+                .unwrap();
+            for (axis, value) in [
+                ("x", popup.bounds.x),
+                ("y", popup.bounds.y),
+                ("width", popup.bounds.width),
+                ("height", popup.bounds.height),
+            ] {
+                let expected = reference["box"][axis].as_f64().unwrap();
+                assert!(
+                    (f64::from(value) - expected).abs() < 0.03,
+                    "{name} {axis}: {value} != {expected}"
+                );
+            }
+            let identity = popup.id;
+            context.borrow().as_ref().unwrap().close().unwrap();
+            let closed = frames::idle(root.as_mut(), ctx, (1040., 1100.)).unwrap();
+            assert!(
+                closed
+                    .unique_node_by_automation_id("light-selected-content")
+                    .is_none()
+            );
+            context.borrow().as_ref().unwrap().open().unwrap();
+            let reopened = frames::idle(root.as_mut(), ctx, (1040., 1100.)).unwrap();
+            assert_eq!(
+                reopened
+                    .unique_node_by_automation_id("light-selected-content")
+                    .unwrap()
+                    .id,
+                identity
+            );
+        });
+    }
+}
+
+#[test]
+fn actual_native_long_lists_and_viewport_collisions_match_the_browser_matrix() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{layout::StyleExt, prelude::*},
+        theme::{Mode, Theme},
+    };
+    let cases: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/select-positioning-browser.json")).unwrap();
+    for c in cases.as_array().unwrap() {
+        let style = if c["style"] == "nova" {
+            Style::Nova
+        } else {
+            Style::Vega
+        };
+        let width = c["viewport"][0].as_f64().unwrap() as f32;
+        let height = c["viewport"][1].as_f64().unwrap() as f32;
+        let x = c["trigger"]["x"].as_f64().unwrap() as f32;
+        let y = c["trigger"]["y"].as_f64().unwrap() as f32 - 24.;
+        let selection = c["selection"].as_str().unwrap();
+        let spec = serde_json::json!({"id":"matrix","value":if selection.is_empty(){None}else{Some(selection)},"longList":c["longList"]});
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let mut root = DynChildren::build(ctx).unwrap();
+            root.width(px(width)).height(px(height));
+            root.handle()
+                .push_with::<fixture::Case, _>(move |case, ctx| {
+                    let theme = Theme::new(Mode::Light, style);
+                    theme
+                        .motion
+                        .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                    case.configure(ctx, &theme, &spec, "light")?;
+                    case.position(absolute()).inset_left(px(x)).inset_top(px(y));
+                    case.select.context().open()?;
+                    Ok(())
+                })
+                .unwrap();
+            let snapshot = frames::idle(root.as_mut(), ctx, (width, height)).unwrap();
+            let popup = snapshot
+                .unique_node_by_automation_id("light-matrix-content")
+                .unwrap();
+            for (axis, value) in [
+                ("x", popup.bounds.x),
+                ("y", popup.bounds.y),
+                ("width", popup.bounds.width),
+                ("height", popup.bounds.height),
+            ] {
+                let expected = c["popup"][axis].as_f64().unwrap();
+                assert!(
+                    (f64::from(value) - expected).abs() < 0.03,
+                    "{} {} {axis}: {value} != {expected}",
+                    c["style"],
+                    c["name"]
+                );
+            }
+        });
+    }
+}

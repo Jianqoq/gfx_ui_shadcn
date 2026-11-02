@@ -1,0 +1,157 @@
+//! Source scrolling arrows are pointer-only overlays with a 40ms, item-based hover cadence.
+use super::SelectScrollContext;
+use crate::{bindings::Bindings, owner::Owner, theme::Theme};
+use gfx_ui::{
+    Brush,
+    build::{BuildContext, FrameCallbackTrigger, Widget},
+    elements::{Rect, Svg},
+    layout::StyleExt,
+    macros::{WidgetTrace, component},
+    prelude::*,
+};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    time::Duration,
+};
+#[component(hierarchy:root {icon})]
+pub(super) struct Surface {
+    #[child]
+    pub root: Rect,
+    #[child]
+    pub icon: Svg,
+}
+#[derive(WidgetTrace)]
+pub struct SelectScrollButton<const UP: bool> {
+    #[widget_trace]
+    inner: Box<Surface>,
+    owner: Owner,
+    bindings: Bindings,
+}
+pub type SelectScrollUpButton = SelectScrollButton<true>;
+pub type SelectScrollDownButton = SelectScrollButton<false>;
+impl<const UP: bool> SelectScrollButton<UP> {
+    fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
+        let inner = Surface::build(ctx)?;
+        let owner = Owner::new(ctx, inner.root.as_ref(), "Select scroll arrow")?;
+        let bindings = Bindings::default();
+        bindings.attach(ctx, inner.id())?;
+        Ok(Box::new(Self {
+            inner,
+            owner,
+            bindings,
+        }))
+    }
+    fn prepare_arrow(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
+        self.inner.before_compute_layout(ctx, v)
+    }
+    fn hit(
+        &self,
+        r: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        p: (f32, f32),
+        c: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+    ) -> gfx_ui::errors::Result<bool> {
+        self.inner.hit_test(r, p, c)
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &SelectScrollContext,
+    ) -> gfx_ui::errors::Result<()> {
+        self.owner.validate(ctx)?;
+        let scroll = context.state(ctx)?;
+        self.inner.root.drop_events(ctx)?;
+        self.bindings.clear();
+        let visible = if UP {
+            scroll.0.up.clone()
+        } else {
+            scroll.0.down.clone()
+        };
+        self.inner
+            .root
+            .position(absolute())
+            .width(pct(100.))
+            .height(px(24.))
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .justify_content(justify_center())
+            .visible(&visible);
+        if UP {
+            self.inner.root.inset_top(px(0.));
+        } else {
+            self.inner.root.inset_bottom(px(0.));
+        }
+        self.inner.root.semantics_handle().set_excluded(true);
+        let tokens = theme.tokens.clone();
+        self.inner
+            .root
+            .color(self.bindings.value([tokens.dependency()], move || {
+                Brush::Solid(tokens.get_val().popover)
+            }));
+        self.inner.icon.data(if UP {
+            super::skin::UP
+        } else {
+            super::skin::DOWN
+        })?;
+        self.inner.icon.width(px(16.)).height(px(16.));
+        let t = theme.tokens.clone();
+        self.inner.icon.current_color(
+            &self
+                .bindings
+                .cell([t.dependency()], move || t.get_val().popover_foreground),
+        );
+        let timer = Rc::new(RefCell::new(None::<FrameCallbackTrigger>));
+        let weak = Rc::downgrade(&timer);
+        let s = Rc::downgrade(&scroll.0);
+        let trigger = ctx.frame_callback(self.id(), move || {
+            if let (Some(s), Some(t)) = (s.upgrade(), weak.upgrade())
+                && super::scroll::Scroll(s).step(UP)?
+                && let Some(t) = t.borrow().as_ref()
+            {
+                t.request_after(Duration::from_millis(40));
+            }
+            Ok(())
+        })?;
+        *timer.borrow_mut() = Some(trigger.clone());
+        let last = Rc::new(Cell::new(None));
+        let entered = last.clone();
+        self.inner.root.on_hovered(ctx, move |e| {
+            entered.set(Some((e.event.x, e.event.y)));
+            Ok(())
+        });
+        let t = trigger.clone();
+        let previous = last.clone();
+        let armed = Rc::new(Cell::new(false));
+        let a = armed.clone();
+        self.inner.root.on_mouse_move(ctx, move |e| {
+            if previous.replace(Some((e.event.x, e.event.y))) != Some((e.event.x, e.event.y))
+                && !a.replace(true)
+            {
+                t.request_after(Duration::from_millis(40));
+            }
+            Ok(())
+        });
+        let t = trigger.clone();
+        let a = armed.clone();
+        self.inner.root.on_hovered_out(ctx, move |_| {
+            t.cancel();
+            a.set(false);
+            last.set(None);
+            Ok(())
+        });
+        let t = trigger.clone();
+        self.bindings.watch(&visible, move |show| {
+            if !show {
+                t.cancel();
+                armed.set(false);
+            }
+        });
+        self.bindings.on_retire(move || {
+            trigger.cancel();
+            timer.borrow_mut().take();
+        });
+        Ok(())
+    }
+}
+crate::native_alias::native_alias!([<const UP:bool>] SelectScrollButton<UP> => Surface,build:Self::construct,before:Self::prepare_arrow,hit:Self::hit);

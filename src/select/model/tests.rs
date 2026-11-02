@@ -331,3 +331,48 @@ fn real_option_row_heights_match_the_frozen_official_style_matrix() {
         });
     }
 }
+
+#[test]
+fn closed_home_end_are_inert_and_arrow_up_enters_the_last_item_without_a_selection() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(None::<String>);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        m.navigate_trigger(NamedKey::Home).unwrap();
+        m.navigate_trigger(NamedKey::End).unwrap();
+        assert!(!state.open.get_val());
+        m.navigate_trigger(NamedKey::ArrowUp).unwrap();
+        m.prepare(ctx).unwrap();
+        assert_eq!(m.active().get_val(), Some(nodes[3].id()));
+        state.open.set(false);
+        state
+            .value
+            .set(SelectSelection::Single(Some("banana".into())));
+        m.prepare(ctx).unwrap();
+        m.navigate_trigger(NamedKey::ArrowUp).unwrap();
+        m.prepare(ctx).unwrap();
+        assert_eq!(m.active().get_val(), Some(nodes[2].id()));
+    });
+}
+
+#[test]
+fn an_open_collection_resolves_initial_highlight_when_lazy_items_arrive() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        state.open.set(true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        m.prepare(ctx).unwrap();
+        assert_eq!(m.active().get_val(), None);
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        assert_eq!(m.active().get_val(), Some(nodes[2].id()));
+        m.clear_highlight();
+        m.prepare(ctx).unwrap();
+        assert_eq!(m.active().get_val(), None);
+    });
+}

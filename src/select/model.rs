@@ -1,5 +1,6 @@
 //! One window-owned collection; callbacks run without collection/configuration borrows.
 mod collection;
+mod geometry;
 mod navigation;
 mod node;
 mod selection;
@@ -52,8 +53,12 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub active: StateCell<Option<ElementId>>,
     pub force_mount: StateCell<bool>,
     previous_open: Cell<bool>,
+    opening_last: Cell<bool>,
+    needs_initial: Cell<bool>,
     pub trigger: Cell<Option<ElementId>>,
     anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    value_text: StateCell<Option<crate::anchored::AnchorRect>>,
+    value_owner: Cell<Option<ElementId>>,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
     typing: RefCell<navigation::Typeahead>,
@@ -118,8 +123,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             active: StateCell::new(None),
             force_mount: StateCell::new(false),
             previous_open: Cell::new(false),
+            opening_last: Cell::new(false),
+            needs_initial: Cell::new(false),
             trigger: Cell::new(None),
             anchor: StateCell::new(None),
+            value_text: StateCell::new(None),
+            value_owner: Cell::new(None),
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
             typing: RefCell::default(),

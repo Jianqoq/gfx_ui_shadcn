@@ -12,6 +12,21 @@ try {
       if (name !== "readonly" && name !== "cancel-open") { await page.keyboard.press("ArrowDown"); await page.keyboard.press("Enter"); await page.waitForTimeout(150); operations.push({ name, action: "ArrowDown Enter", result: await record(id) }); } await page.keyboard.press("Escape"); await page.waitForTimeout(150);
     }
     for (const align of ["true", "false"]) { await visit(style, "selected", "light", align); await page.getByTestId("light-selected-trigger").click(); await page.waitForTimeout(180); const result = await record("light-selected"); const geometry = await page.evaluate(() => [...document.querySelectorAll('[data-testid], [data-slot="select-scroll-up-button"], [data-slot="select-scroll-down-button"]')].map(n => { const b = n.getBoundingClientRect(), s = getComputedStyle(n); return { id: n.getAttribute("data-testid") || n.getAttribute("data-slot"), box: { x: b.x, y: b.y, width: b.width, height: b.height }, display: s.display, role: n.getAttribute("role"), color: s.color, background: s.backgroundColor, padding: [s.paddingLeft, s.paddingRight, s.paddingTop, s.paddingBottom], font: s.fontSize, line: s.lineHeight }; })); operations.push({ name: "selected", action: `pointer align=${align}`, result, geometry }); await page.screenshot({ path: path.join(artifacts, `browser-selects-${style}-open-align-${align}.png`) }); }
+    for (const mode of ["light","dark"]) {
+      await visit(style,"selected",mode,"true");
+      const id=`${mode}-selected`;
+      await page.getByTestId(`${id}-trigger`).click();
+      await page.waitForTimeout(160);
+      const geometry=await page.evaluate(()=>[...document.querySelectorAll('[data-testid]')].map(n=>{
+        const b=n.getBoundingClientRect(),s=getComputedStyle(n);
+        return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},background:s.backgroundColor,color:s.color};
+      }));
+      const popup=geometry.find(n=>n.id===`${id}-content`);
+      assert.notEqual(popup.background,"rgba(0, 0, 0, 0)","the real Portal must inherit its source theme variables");
+      const prefix=path.join(artifacts,`browser-select-popup-${style}-${mode}-selected`);
+      await page.screenshot({path:`${prefix}.png`});
+      await fs.writeFile(`${prefix}.json`,JSON.stringify(geometry,null,2)+"\n");
+    }
     evidence.push({ style, boxes, operations });
   }
   assert.deepEqual(errors, []); for (const { style, operations } of evidence) { const op = (name, action) => operations.find(o => o.name === name && o.action === action).result; assert.equal(op("readonly", "ArrowDown").open, "false"); assert.equal(op("cancel-open", "ArrowDown").open, "false"); assert.equal(op("selected", "ArrowDown Enter").value, "Blueberry"); assert.equal(op("controlled", "ArrowDown Enter").value, "Banana"); }

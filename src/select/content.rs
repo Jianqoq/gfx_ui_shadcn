@@ -1,0 +1,332 @@
+//! Retained native popup: the closed collection remains measurable, but paint/input/AX are inert.
+mod layout;
+mod lifecycle;
+use super::{
+    SelectContext, SelectScrollContext, SelectScrollDownButton, SelectScrollUpButton, model::Model,
+    scroll::Scroll,
+};
+use crate::{bindings::Bindings, owner::Owner, theme::Theme};
+use gfx_ui::{
+    Color,
+    animation::VisualTransition,
+    build::{BuildContext, Widget, WidgetTraceNode},
+    elements::{DynChildren, Rect},
+    layout::StyleExt,
+    lib::taffy::Overflow,
+    macros::{WidgetTrace, component},
+    prelude::*,
+    scene::scene_ctx::SceneCtx,
+    semantics::SemanticRole,
+    var::StateCell,
+};
+use std::{rc::Rc, time::Duration};
+#[derive(Clone)]
+pub struct SelectContentProps {
+    pub position: crate::anchored::Position,
+    pub align_item_with_trigger: bool,
+    pub viewport: Option<StateCell<(f32, f32)>>,
+    pub max_height: f32,
+}
+impl Default for SelectContentProps {
+    fn default() -> Self {
+        Self {
+            position: crate::anchored::Position::default(),
+            align_item_with_trigger: true,
+            viewport: None,
+            max_height: f32::INFINITY,
+        }
+    }
+}
+#[component(hierarchy:root {popup {list {scroller {body}} up down}})]
+pub(super) struct Surface<W: Widget + StyleExt + 'static> {
+    #[child]
+    pub root: Rect,
+    #[child]
+    #[portal]
+    #[view_transform]
+    #[opacity]
+    pub popup: Rect,
+    #[child]
+    pub list: Rect,
+    #[child]
+    #[view_transform]
+    pub scroller: Rect,
+    #[child]
+    pub body: W,
+    #[child]
+    #[overlay]
+    pub up: SelectScrollUpButton,
+    #[child]
+    #[overlay]
+    pub down: SelectScrollDownButton,
+}
+#[derive(WidgetTrace)]
+pub struct SelectContent<
+    T: Clone + PartialEq + 'static = String,
+    W: Widget + StyleExt + 'static = DynChildren,
+> {
+    #[widget_trace]
+    inner: Box<Surface<W>>,
+    owner: Owner,
+    bindings: Bindings,
+    model: Option<Model<T>>,
+    layout: layout::Layout,
+    scroll: Scroll,
+    lifecycle: Option<Rc<lifecycle::Lifecycle<T>>>,
+    progress: StateCell<f32>,
+    ready: StateCell<bool>,
+}
+impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
+    SelectContent<T, W>
+{
+    fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
+        let mut inner = Surface::<W>::build(ctx)?;
+        let owner = Owner::new(ctx, inner.root.as_ref(), "Select Content")?;
+        let bindings = Bindings::default();
+        bindings.attach(ctx, inner.id())?;
+        let scroll = Scroll::new(ctx, inner.id())?;
+        let layout = layout::Layout::new(ctx, inner.root.as_mut(), &scroll)?;
+        inner
+            .root
+            .color(Color::TRANSPARENT)
+            .position(absolute())
+            .inset_left(px(0.))
+            .inset_top(px(0.))
+            .width(px(0.))
+            .height(px(0.))
+            .overflow_x(Overflow::Clip)
+            .overflow_y(Overflow::Clip);
+        inner
+            .popup
+            .position(absolute())
+            .inset_left(px(0.))
+            .inset_top(px(0.))
+            .clip_children(true)
+            .translate(&layout.matrix);
+        inner.popup.flex_direction(flex_column());
+        inner
+            .list
+            .width(pct(100.))
+            .height(pct(100.))
+            .clip_children(true)
+            .semantic_role(SemanticRole::ListBox);
+        inner
+            .scroller
+            .width(pct(100.))
+            .flex_shrink(0.)
+            .flex_direction(flex_column())
+            .translate(&scroll.0.matrix);
+        inner
+            .body
+            .width(pct(100.))
+            .flex_shrink(0.)
+            .flex_direction(flex_column())
+            .gap(px(0.));
+        layout.bind(inner.popup.as_mut());
+        Ok(Box::new(Self {
+            inner,
+            owner,
+            bindings,
+            model: None,
+            layout,
+            scroll,
+            lifecycle: None,
+            progress: StateCell::new(0.),
+            ready: StateCell::new(false),
+        }))
+    }
+    pub fn body_mut(&mut self) -> &mut Box<W> {
+        &mut self.inner.body
+    }
+    pub fn popup_mut(&mut self) -> &mut Rect {
+        &mut self.inner.popup
+    }
+    pub fn popup_id(&self) -> gfx_ui::ids::ElementId {
+        self.inner.popup.id()
+    }
+    pub fn list_id(&self) -> gfx_ui::ids::ElementId {
+        self.inner.list.id()
+    }
+    pub fn scroll_context(&self) -> SelectScrollContext {
+        self.scroll.context()
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &SelectContext<T>,
+        props: SelectContentProps,
+    ) -> gfx_ui::errors::Result<()> {
+        self.owner.validate(ctx)?;
+        let model = context.model()?;
+        model.validate(ctx)?;
+        props.position.validate()?;
+        if props.max_height.is_nan() || props.max_height < 0. {
+            return Err(anyhow::anyhow!("Select max height must be nonnegative").into());
+        }
+        self.inner.popup.drop_events(ctx)?;
+        self.bindings.clear();
+        self.layout.configure(props)?;
+        let view = model.view();
+        let (open, ready) = (view.open.clone(), self.ready.clone());
+        let available = self
+            .bindings
+            .cell([open.dependency(), ready.dependency()], move || {
+                open.get_val() && ready.get_val()
+            });
+        let interaction = self.inner.root.interaction_handle();
+        let semantics = self.inner.root.semantics_handle();
+        self.bindings.watch(available.as_state(), move |available| {
+            interaction.set_enabled(available);
+            semantics.set_excluded(!available);
+        });
+        let s = self.scroll.clone();
+        self.bindings.watch(&view.open, move |open| {
+            s.0.open.set_if_changed(open);
+            s.publish(s.0.offset.get_val());
+        });
+        let c = context.clone();
+        self.scroll.0.clear_active.replace(Some(Rc::new(move || {
+            if let Ok(m) = c.model() {
+                m.clear_highlight();
+            }
+        })));
+        self.inner
+            .up
+            .configure(ctx, theme, &self.scroll.context())?;
+        self.inner
+            .down
+            .configure(ctx, theme, &self.scroll.context())?;
+        let s = self.scroll.clone();
+        self.inner.popup.on_scroll_by(ctx, move |e| {
+            let d = e.remaining_delta().1;
+            let moved = s.move_by(-f64::from(d))?;
+            e.consume_delta(0., -moved as f32);
+            Ok(())
+        });
+        let s = self.scroll.clone();
+        self.inner.popup.on_wheel(ctx, move |e| {
+            let d = e.remaining_delta().1;
+            let moved = s.move_by(-f64::from(d) * 40.)?;
+            e.consume_delta(0., -moved as f32 / 40.);
+            Ok(())
+        });
+        let lifecycle = lifecycle::Lifecycle::new(
+            ctx,
+            self.inner.popup.as_mut(),
+            context.clone(),
+            self.ready.clone(),
+        )?;
+        let c = context.clone();
+        let aligned = self.layout.props.align_item_with_trigger;
+        self.inner
+            .root
+            .on_viewport_resize_before_layout(ctx, move |_| {
+                if aligned
+                    && let Ok(m) = c.model()
+                    && m.view().open.get_val()
+                {
+                    m.request_open(false, super::SelectChangeReason::WindowResize, None)?;
+                }
+                Ok(())
+            });
+        let (open, ready) = (view.open.clone(), self.ready.clone());
+        let target = self
+            .bindings
+            .cell([open.dependency(), ready.dependency()], move || {
+                if open.get_val() && ready.get_val() {
+                    1.
+                } else {
+                    0.
+                }
+            });
+        let motion = theme.motion.clone();
+        let policy = self.bindings.cell([motion.dependency()], move || {
+            if aligned || motion.get_val() == VisualTransition::Instant {
+                VisualTransition::Instant
+            } else {
+                VisualTransition::Animated(Duration::from_millis(100))
+            }
+        });
+        self.progress = crate::motion::bind(
+            ctx,
+            self.id(),
+            &self.bindings,
+            target.as_state(),
+            policy.as_state(),
+        );
+        let l = Rc::downgrade(&lifecycle);
+        self.bindings.watch(&self.progress, move |p| {
+            if let Some(l) = l.upgrade() {
+                l.sample(p);
+            }
+        });
+        let p = self.progress.clone();
+        self.inner.popup.opacity(&p);
+        let p = self.progress.clone();
+        self.inner.popup.pixel_snap_scope(
+            &self
+                .bindings
+                .cell([p.dependency()], move || p.get_val() == 1.),
+        );
+        super::skin_popup::apply(ctx, self.inner.popup.as_mut(), &self.bindings, theme)?;
+        self.model = Some(model);
+        self.lifecycle = Some(lifecycle);
+        Ok(())
+    }
+    fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.owner.validate(ctx)?;
+        self.layout.prepare(ctx)?;
+        if let Some(m) = &self.model {
+            m.prepare(ctx)?;
+            if !m.view().open.get_val() {
+                self.layout.closed();
+            }
+        }
+        if let Some(l) = &self.lifecycle {
+            l.sync(ctx, self.progress.get_val())?;
+        }
+        self.inner.before_compute_layout(ctx, visible)
+    }
+    fn measured(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+        let Some(model) = self.model.as_ref() else {
+            return Ok(false);
+        };
+        // Descendant DynChildren can commit during this layout after Root preparation. Refresh
+        // the cached collection before resolving measured item text, never a stale previous map.
+        model.prepare(&ctx.build_context())?;
+        let old = self.layout.matrix.get_val();
+        let ready = self.layout.measure(
+            ctx,
+            &mut self.inner,
+            model,
+            &self.scroll,
+            self.progress.get_val(),
+        )?;
+        self.ready.set_if_changed(ready);
+        if let Some(l) = &self.lifecycle {
+            l.sync(&mut ctx.build_context(), self.progress.get_val())?;
+            l.sample(self.progress.get_val());
+        }
+        Ok(old != self.layout.matrix.get_val())
+    }
+    fn hit(
+        &self,
+        out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        p: (f32, f32),
+        clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+    ) -> gfx_ui::errors::Result<bool> {
+        self.inner.hit_test(out, p, clip)
+    }
+    fn portal_hit(
+        &self,
+        out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        p: (f32, f32),
+    ) -> gfx_ui::errors::Result<bool> {
+        if !self.ready.get_val() || !self.model.as_ref().is_some_and(|m| m.view().open.get_val()) {
+            return Ok(false);
+        }
+        self.inner.hit_test_portals(out, p)
+    }
+}
+crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>] SelectContent<T,W> => Surface<W>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::measured,portal_hit:Self::portal_hit);

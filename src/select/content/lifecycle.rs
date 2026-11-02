@@ -1,0 +1,166 @@
+//! Focus, dismissal and completion belong to logical open state, independently of retained layout.
+use super::SelectContext;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    elements::Rect,
+    ids::ElementId,
+    interaction::component_event::DismissSource,
+    scene::{
+        event_ctx::DismissScopeOptions,
+        focus_scope::{FocusScopeInitialFocus, FocusScopeOptions, FocusScopeReturnFocus},
+    },
+    var::StateCell,
+};
+use std::{cell::Cell, rc::Rc};
+pub(super) struct Lifecycle<T: Clone + PartialEq + 'static> {
+    context: SelectContext<T>,
+    popup: ElementId,
+    ready: StateCell<bool>,
+    scope: Cell<Option<FocusScopeOptions>>,
+    suspended: Cell<bool>,
+    dismiss: Cell<Option<DismissScopeOptions>>,
+    had_open: Cell<bool>,
+    reported: Cell<Option<bool>>,
+    reporter: gfx_ui::errors::FrameErrorReporter,
+}
+impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
+    pub fn new(
+        ctx: &mut BuildContext,
+        popup: &mut Rect,
+        context: SelectContext<T>,
+        ready: StateCell<bool>,
+    ) -> anyhow::Result<Rc<Self>> {
+        popup.interaction_handle().set_focus_target(true);
+        popup.interaction_handle().set_tab_stop(false);
+        let result = Rc::new(Self {
+            context,
+            popup: popup.id(),
+            ready,
+            scope: Cell::new(None),
+            suspended: Cell::new(false),
+            dismiss: Cell::new(None),
+            had_open: Cell::new(false),
+            reported: Cell::new(None),
+            reporter: ctx.error_reporter(),
+        });
+        let l = Rc::downgrade(&result);
+        popup.on_dismiss_requested(ctx, move |e| {
+            let Some(l) = l.upgrade() else { return Ok(()) };
+            let Ok(m) = l.context.model() else {
+                return Ok(());
+            };
+            if !m.view().open.get_val() {
+                return Ok(());
+            }
+            let reason = match e.event.source {
+                DismissSource::Escape => crate::select::SelectChangeReason::EscapeKey,
+                DismissSource::FocusOut { .. } => {
+                    if e.focused_element() == m.trigger_id() {
+                        return Ok(());
+                    }
+                    m.reset_typing();
+                    crate::select::SelectChangeReason::FocusOut
+                }
+                _ => crate::select::SelectChangeReason::OutsidePress,
+            };
+            m.request_open(false, reason, None)?;
+            Ok(())
+        });
+        let l = Rc::downgrade(&result);
+        ctx.on_unmount(popup.id(), move |ctx| {
+            if let Some(l) = l.upgrade() {
+                ctx.deactivate_dismiss_scope(l.popup);
+                ctx.deactivate_focus_scope(l.popup);
+            }
+            Ok(())
+        })?;
+        Ok(result)
+    }
+    pub fn sync(&self, ctx: &mut BuildContext, progress: f32) -> anyhow::Result<()> {
+        let model = self.context.model().ok();
+        let open = model.as_ref().is_some_and(|m| m.view().open.get_val()) && self.ready.get_val();
+        if open {
+            let m = model.unwrap();
+            let trigger = m.trigger_id();
+            let modal = m.view().modal.get_val();
+            let options = FocusScopeOptions {
+                trap_focus: false,
+                restrict_focus_requests: false,
+                block_background_pointer: modal,
+                pointer_passthrough: trigger,
+                isolate_semantics: false,
+                initial_focus: m
+                    .entry_target()
+                    .map(FocusScopeInitialFocus::Target)
+                    .unwrap_or(FocusScopeInitialFocus::FirstFocusable),
+                tab_anchor: trigger,
+                return_focus: trigger
+                    .map(FocusScopeReturnFocus::Target)
+                    .unwrap_or(FocusScopeReturnFocus::Previous),
+                dismiss_on_escape: true,
+                dismiss_on_focus_out: true,
+            };
+            // Initial target is a one-shot policy. Highlight changes never reactivate an existing scope.
+            let changed = self.scope.get().is_none_or(|old| {
+                old.block_background_pointer != modal || old.pointer_passthrough != trigger
+            });
+            if (changed || self.suspended.get())
+                && ctx.activate_focus_scope_with_options(self.popup, options)
+            {
+                self.scope.set(Some(options));
+                self.suspended.set(false);
+            }
+            let dismiss = DismissScopeOptions {
+                consume_outside_pointer: modal,
+                restore_focus: false,
+                ..Default::default()
+            };
+            if self.dismiss.get() != Some(dismiss)
+                && ctx.activate_dismiss_scope(self.popup, dismiss)
+            {
+                ctx.set_dismiss_scope_pointer_targets(self.popup, trigger);
+                self.dismiss.set(Some(dismiss));
+            }
+            self.had_open.set(true);
+        } else {
+            if self.dismiss.take().is_some() {
+                ctx.deactivate_dismiss_scope(self.popup);
+            }
+            if self.scope.get().is_some() && !self.suspended.replace(true) {
+                let trigger = model.as_ref().and_then(|m| m.trigger_id());
+                let focused = ctx.focused_element();
+                let inside = focused.is_some_and(|id| {
+                    ctx.tree
+                        .node(id)
+                        .is_ok_and(|n| n.ancestors().any(|n| n.id() == self.popup))
+                });
+                let target = if focused.is_some() && !inside && focused != trigger {
+                    FocusScopeReturnFocus::None
+                } else {
+                    trigger
+                        .map(FocusScopeReturnFocus::Target)
+                        .unwrap_or(FocusScopeReturnFocus::Previous)
+                };
+                ctx.suspend_focus_scope(self.popup, target);
+            }
+            if progress == 0. && self.scope.take().is_some() {
+                ctx.deactivate_focus_scope(self.popup);
+            }
+        }
+        Ok(())
+    }
+    pub fn sample(&self, progress: f32) {
+        let Ok(model) = self.context.model() else {
+            return;
+        };
+        let open = model.view().open.get_val();
+        let completed = (open && self.ready.get_val() && progress == 1.)
+            || (!open && self.had_open.get() && progress == 0.);
+        if completed
+            && self.reported.replace(Some(open)) != Some(open)
+            && let Err(error) = model.complete(open)
+        {
+            self.reporter.report(error);
+        }
+    }
+}

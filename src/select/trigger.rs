@@ -210,13 +210,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     key
                     @ (NamedKey::ArrowUp | NamedKey::ArrowDown | NamedKey::Home | NamedKey::End),
                 ) => {
-                    if !state.open.get_val() {
-                        m.request_open(
-                            true,
-                            SelectChangeReason::ListNavigation,
-                            Some(ActivationSource::Keyboard),
-                        )?;
-                    } else if let Some(id) = m.target(m.active().get_val(), *key) {
+                    if let Some(id) = m.navigate_trigger(*key)? {
                         e.request_focus(id);
                     }
                 }

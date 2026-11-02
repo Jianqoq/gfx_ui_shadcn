@@ -158,6 +158,16 @@ fn overflow(
     }
     [o[main], o[cross], o[(cross + 2) % 4]]
 }
+struct ResolveInput {
+    anchor: AnchorRect,
+    size: (f64, f64),
+    viewport: (f64, f64),
+    position: Position,
+    direction: Direction,
+    flow: Direction,
+    arrow: ArrowGeometry,
+    dropdown: bool,
+}
 pub(crate) fn resolve_arrow(
     a: AnchorRect,
     s: (f64, f64),
@@ -167,6 +177,51 @@ pub(crate) fn resolve_arrow(
     flow: Direction,
     geometry: ArrowGeometry,
 ) -> Result<ArrowPlacement, GeometryError> {
+    resolve(ResolveInput {
+        anchor: a,
+        size: s,
+        viewport: v,
+        position: p,
+        direction,
+        flow,
+        arrow: geometry,
+        dropdown: false,
+    })
+}
+/// Base dropdowns keep their requested axis and scroll; regular popups may flip to another axis.
+pub(crate) fn resolve_dropdown(
+    a: AnchorRect,
+    s: (f64, f64),
+    v: (f64, f64),
+    p: Position,
+    direction: Direction,
+    flow: Direction,
+) -> Result<ArrowPlacement, GeometryError> {
+    resolve(ResolveInput {
+        anchor: a,
+        size: s,
+        viewport: v,
+        position: p,
+        direction,
+        flow,
+        arrow: ArrowGeometry {
+            size: (0., 0.),
+            client: (s.0.round(), s.1.round()),
+        },
+        dropdown: true,
+    })
+}
+fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
+    let ResolveInput {
+        anchor: a,
+        size: s,
+        viewport: v,
+        position: p,
+        direction,
+        flow,
+        arrow: geometry,
+        dropdown,
+    } = input;
     let inputs = [
         a.x,
         a.y,
@@ -244,14 +299,16 @@ pub(crate) fn resolve_arrow(
     } else {
         [Side::Bottom, Side::Top]
     };
-    for side in fallback {
+    // Select/Menu/Combobox use DROPDOWN_COLLISION_AVOIDANCE, whose fallback axis is none.
+    let fallback = &fallback[..if dropdown { 0 } else { 2 }];
+    for &side in fallback {
         candidates.push(Candidate {
             side,
             align: p.align,
         });
     }
     if p.align != Align::Center {
-        for side in fallback {
+        for &side in fallback {
             candidates.push(Candidate {
                 side,
                 align: p.align.opposite(),
