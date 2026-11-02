@@ -844,3 +844,17 @@ baselines still pass. See [Tooltip](tooltip.md) for the capture and root-cause e
 The registry remains 33 in_progress, 31 pending and zero verified: cursor/touch/render/handle,
 clipping and broader motion/DPR requirements remain, followed by the complete App migration and
 legacy retirement. Part implementation is not a claim of full registry completion.
+
+
+## Native Hover Card
+
+All three source exports now have native implementations, with independent PreviewCard state,
+link/render triggers and source-specific retained panel skin. Core focus provenance and passive
+observations prevent guessed focus delays or accidental focusability. Failed-first native/public
+regressions fix placeholder click forwarding, input promotion, read-time state publication and
+unaccepted-open close timing. Nine real native/browser sequences match 76 complete readings and
+36 layout boxes (maximum delta 0.011719px). See [Hover Card](hover-card.md) for source defaults,
+reproduction and the remaining inline/nested/render/touch/clipping/motion/DPR gates.
+
+The inventory is now 34 in_progress, 30 pending and zero verified. All 64 components, 387 runtime
+exports, the actual App migration and legacy retirement remain the completion target.

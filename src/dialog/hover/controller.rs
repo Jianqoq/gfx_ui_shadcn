@@ -52,7 +52,7 @@ impl<P: Clone + 'static> Model<P> {
     // Tooltip focus-opened content still participates in the source hover-close policy.
     // Its always-passive focus policy is independent of Popover's hover/press takeover.
     pub(in crate::dialog) fn can_hover_close(&self) -> bool {
-        self.effective_open() && (self.0.kind.get() == PopupKind::Tooltip || self.is_hover_open())
+        self.effective_open() && (self.0.kind.get().passive() || self.is_hover_open())
     }
     pub(in crate::dialog) fn patient_hover_click(&self) -> bool {
         self.is_hover_open()
@@ -189,7 +189,7 @@ impl<P: Clone + 'static> Model<P> {
                 }
             }
             TaskKind::Close => {
-                if self.can_hover_close() {
+                if self.0.kind.get().passive() || self.can_hover_close() {
                     self.request(false, DialogChangeReason::TriggerHover, None, None, None)?;
                 }
             }
@@ -253,6 +253,15 @@ impl<P: Clone + 'static> Model<P> {
         if (open && other) || (!open && (reenter || options.delay.is_zero())) {
             self.request(true, DialogChangeReason::TriggerHover, Some(id), None, None)?;
         }
+        if self.0.kind.get() == PopupKind::HoverCard
+            && !open
+            && !options.delay.is_zero()
+            && !reenter
+        {
+            // PreviewCard uses entry delay, not restMs: actual motion inside its link
+            // must not postpone the original opening deadline.
+            self.arm_hover(TaskKind::Open, id, options.delay)?;
+        }
         self.update_hover_listener();
         Ok(())
     }
@@ -277,8 +286,16 @@ impl<P: Clone + 'static> Model<P> {
         // Tooltip's mouseleave belongs to its registered trigger, not the popup's mount.
         // Closing clears active popup ownership but must not suppress the source's repeated
         // close proposal when the pointer later leaves that still-hovered native trigger.
-        if self.0.kind.get() == PopupKind::Tooltip && !self.effective_open() && left {
-            self.request(false, DialogChangeReason::TriggerHover, None, None, None)?;
+        if self.0.kind.get().passive() && !self.effective_open() && left {
+            // The source close delay still applies after an unaccepted controlled/vetoed
+            // open. Notify only at that deadline, and allow a later real press to cancel it.
+            if let Some((_, options)) = self.hover_entry(id) {
+                if options.close_delay.is_zero() {
+                    self.request(false, DialogChangeReason::TriggerHover, None, None, None)?;
+                } else {
+                    self.arm_hover(TaskKind::Close, id, options.close_delay)?;
+                }
+            }
         } else if self.can_hover_close()
             && self.state().trigger.get_val() == Some(id)
             && self.hover_trigger_at(pointer).is_none()
@@ -324,7 +341,7 @@ impl<P: Clone + 'static> Model<P> {
                 && !jitter
                 && (!self.state().open.get_val() || self.state().trigger.get_val() != Some(id));
             drop(h);
-            if rest && !options.delay.is_zero() {
+            if rest && self.0.kind.get() != PopupKind::HoverCard && !options.delay.is_zero() {
                 self.arm_hover(TaskKind::Open, id, options.delay)?;
             }
         } else if self.can_hover_close() {

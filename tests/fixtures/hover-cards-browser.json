@@ -1,0 +1,2259 @@
+[
+  {
+    "style": "nova",
+    "mode": "light",
+    "kind": "default",
+    "nodes": [
+      {
+        "id": "trigger",
+        "box": {
+          "x": 100,
+          "y": 80,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "second",
+        "box": {
+          "x": 700,
+          "y": 520,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "outside",
+        "box": {
+          "x": 24,
+          "y": 300,
+          "width": 50.953125,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "control",
+        "box": {
+          "x": 100,
+          "y": 300,
+          "width": 59.0625,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "content",
+        "box": {
+          "x": 36,
+          "y": 116,
+          "width": 256,
+          "height": 112
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0.1s"
+      },
+      {
+        "id": "body",
+        "box": {
+          "x": 46,
+          "y": 126,
+          "width": 236,
+          "height": 92
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "title",
+        "box": {
+          "x": 46,
+          "y": 126,
+          "width": 236,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "description",
+        "box": {
+          "x": 46,
+          "y": 156,
+          "width": 236,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "action",
+        "box": {
+          "x": 46,
+          "y": 186,
+          "width": 236,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      }
+    ],
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "popup",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "action",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "reference-click",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "switch",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "escape",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "leave",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-reset",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-wait",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-open",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-popup",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "blur",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "kind": "default",
+    "nodes": [
+      {
+        "id": "trigger",
+        "box": {
+          "x": 100,
+          "y": 80,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "second",
+        "box": {
+          "x": 700,
+          "y": 520,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "outside",
+        "box": {
+          "x": 24,
+          "y": 300,
+          "width": 50.953125,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "control",
+        "box": {
+          "x": 100,
+          "y": 300,
+          "width": 59.0625,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "content",
+        "box": {
+          "x": 36,
+          "y": 116,
+          "width": 256,
+          "height": 112
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0.1s"
+      },
+      {
+        "id": "body",
+        "box": {
+          "x": 46,
+          "y": 126,
+          "width": 236,
+          "height": 92
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "title",
+        "box": {
+          "x": 46,
+          "y": 126,
+          "width": 236,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "description",
+        "box": {
+          "x": 46,
+          "y": 156,
+          "width": 236,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "action",
+        "box": {
+          "x": 46,
+          "y": 186,
+          "width": 236,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      }
+    ],
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "popup",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "action",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "reference-click",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "switch",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "escape",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "leave",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-reset",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-wait",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-open",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-popup",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "blur",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "kind": "default",
+    "nodes": [
+      {
+        "id": "trigger",
+        "box": {
+          "x": 100,
+          "y": 80,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "second",
+        "box": {
+          "x": 700,
+          "y": 520,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "outside",
+        "box": {
+          "x": 24,
+          "y": 300,
+          "width": 50.953125,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "control",
+        "box": {
+          "x": 100,
+          "y": 300,
+          "width": 59.0625,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "content",
+        "box": {
+          "x": 36,
+          "y": 116,
+          "width": 256,
+          "height": 128
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0.1s"
+      },
+      {
+        "id": "body",
+        "box": {
+          "x": 52,
+          "y": 132,
+          "width": 224,
+          "height": 96
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "title",
+        "box": {
+          "x": 52,
+          "y": 132,
+          "width": 224,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "description",
+        "box": {
+          "x": 52,
+          "y": 162,
+          "width": 224,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "action",
+        "box": {
+          "x": 52,
+          "y": 192,
+          "width": 224,
+          "height": 36
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      }
+    ],
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "popup",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "action",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "reference-click",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "switch",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "escape",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "leave",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-reset",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-wait",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-open",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-popup",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "blur",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "kind": "default",
+    "nodes": [
+      {
+        "id": "trigger",
+        "box": {
+          "x": 100,
+          "y": 80,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "second",
+        "box": {
+          "x": 700,
+          "y": 520,
+          "width": 120,
+          "height": 32
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "outside",
+        "box": {
+          "x": 24,
+          "y": 300,
+          "width": 50.953125,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "control",
+        "box": {
+          "x": 100,
+          "y": 300,
+          "width": 59.0625,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "content",
+        "box": {
+          "x": 36,
+          "y": 116,
+          "width": 256,
+          "height": 128
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0.1s"
+      },
+      {
+        "id": "body",
+        "box": {
+          "x": 52,
+          "y": 132,
+          "width": 224,
+          "height": 96
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "title",
+        "box": {
+          "x": 52,
+          "y": 132,
+          "width": 224,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "description",
+        "box": {
+          "x": 52,
+          "y": 162,
+          "width": 224,
+          "height": 20
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      },
+      {
+        "id": "action",
+        "box": {
+          "x": 52,
+          "y": 192,
+          "width": 224,
+          "height": 36
+        },
+        "role": null,
+        "expanded": null,
+        "describedBy": null,
+        "duration": "0s"
+      }
+    ],
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "popup",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "action",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "reference-click",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "switch",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "escape",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "leave",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-reset",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-wait",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-open",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "focus-popup",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "blur",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "navigations": 1
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "kind": "controlled",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "external-open",
+        "focused": "control",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "outside",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "escape",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "external-close",
+        "focused": "control",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "kind": "veto",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "leave",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "focus-open",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [],
+        "navigations": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "kind": "placeholder",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "action",
+        "focused": "action",
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "reference-click",
+        "focused": null,
+        "popup": true,
+        "counter": "Count 1",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 1
+      },
+      {
+        "action": "outside",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 1
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "kind": "timed-close",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "hover-open",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "close-wait",
+        "focused": "outside",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "close-done",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "kind": "focus-switch",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "focus-wait",
+        "focused": "trigger",
+        "popup": false,
+        "counter": null,
+        "events": [],
+        "complete": [],
+        "navigations": 0
+      },
+      {
+        "action": "focus-open",
+        "focused": "trigger",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "focus-switch",
+        "focused": "second",
+        "popup": true,
+        "counter": "Count 0",
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true
+        ],
+        "navigations": 0
+      },
+      {
+        "action": "blur-trigger",
+        "focused": "outside",
+        "popup": false,
+        "counter": null,
+        "events": [
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": true,
+            "reason": "trigger-focus"
+          },
+          {
+            "open": false,
+            "reason": "trigger-focus"
+          }
+        ],
+        "complete": [
+          true,
+          false
+        ],
+        "navigations": 0
+      }
+    ]
+  }
+]

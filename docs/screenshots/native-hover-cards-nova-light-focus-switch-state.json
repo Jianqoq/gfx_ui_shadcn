@@ -1,0 +1,81 @@
+[
+  {
+    "action": "initial",
+    "complete": [],
+    "counter": null,
+    "events": [],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": false
+  },
+  {
+    "action": "focus-wait",
+    "complete": [],
+    "counter": null,
+    "events": [],
+    "focused": "trigger",
+    "navigations": 0,
+    "popup": false
+  },
+  {
+    "action": "focus-open",
+    "complete": [
+      true
+    ],
+    "counter": "Count 0",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "trigger",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "focus-switch",
+    "complete": [
+      true
+    ],
+    "counter": "Count 0",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "open": true,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "second",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "blur-trigger",
+    "complete": [
+      true,
+      false
+    ],
+    "counter": null,
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "open": false,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": false
+  }
+]

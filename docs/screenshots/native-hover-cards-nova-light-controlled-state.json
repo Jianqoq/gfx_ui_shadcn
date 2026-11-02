@@ -1,0 +1,130 @@
+[
+  {
+    "action": "initial",
+    "complete": [],
+    "counter": null,
+    "events": [],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": false
+  },
+  {
+    "action": "hover-open",
+    "complete": [],
+    "counter": null,
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": false
+  },
+  {
+    "action": "external-open",
+    "complete": [
+      true
+    ],
+    "counter": "Count 0",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": "control",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "outside",
+    "complete": [
+      true
+    ],
+    "counter": "Count 0",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      }
+    ],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "escape",
+    "complete": [
+      true
+    ],
+    "counter": "Count 0",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "open": false,
+        "reason": "escape-key"
+      }
+    ],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "external-close",
+    "complete": [
+      true,
+      false
+    ],
+    "counter": null,
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      }
+    ],
+    "focused": "control",
+    "navigations": 0,
+    "popup": false
+  }
+]

@@ -1,30 +1,21 @@
 //! One native render-action root with independent tooltip and action availability.
-use super::{AnchorRect, TooltipContext};
+use super::TooltipContext;
 pub use crate::dialog::{
     DialogAction as TooltipAction, DialogActionEvents as TooltipActionEvents,
     DialogButton as TooltipButton, DialogButtonProps as TooltipButtonProps,
 };
 use crate::{
-    bindings::Bindings,
-    button::ButtonEvents,
-    checkable::ChangeDecision,
-    dialog::{DialogAction, DialogActionState, DialogButton, HoverLink, TooltipLink},
+    dialog::{DialogAction, DialogActionState, DialogButton},
     native_alias::native_alias,
-    owner::Owner,
     theme::Theme,
 };
 use gfx_ui::{
-    build::{BuildContext, HandlerScope, Widget},
-    input::MouseButton,
+    build::{BuildContext, Widget},
     macros::WidgetTrace,
     scene::scene_ctx::SceneCtx,
     var::StateCell,
 };
-use std::{
-    cell::RefCell,
-    rc::Rc,
-    time::{Duration, Instant},
-};
+use std::time::{Duration, Instant};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TooltipTriggerOptions {
     pub delay: Option<Duration>,
@@ -71,70 +62,31 @@ impl<A, P> TooltipTriggerProps<'_, A, P> {
         }
     }
 }
-type Link<P> = Rc<RefCell<Option<(TooltipLink<P>, HoverLink<P>)>>>;
 #[derive(WidgetTrace)]
 pub struct TooltipTrigger<W: DialogAction = DialogButton, P: Clone + 'static = ()> {
     #[widget_trace]
     pub inner: Box<W>,
-    owner: Owner,
-    bindings: Bindings,
-    geometry: StateCell<Option<AnchorRect>>,
-    visible: bool,
-    link: Link<P>,
-    enter: HandlerScope,
-    leave: HandlerScope,
-    focus: HandlerScope,
-    blur: HandlerScope,
-    press: HandlerScope,
+    native: crate::passive_trigger::TriggerState<P>,
 }
 fn build<W: DialogAction, P: Clone + 'static>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<TooltipTrigger<W, P>>> {
     let inner = W::build(ctx)?;
-    let owner = Owner::new(ctx, inner.as_ref(), "Tooltip trigger")?;
-    let bindings = Bindings::default();
-    bindings.attach(ctx, inner.id())?;
-    Ok(Box::new(TooltipTrigger {
-        inner,
-        owner,
-        bindings,
-        geometry: StateCell::new(None),
-        visible: true,
-        link: Rc::new(RefCell::new(None)),
-        enter: HandlerScope::default(),
-        leave: HandlerScope::default(),
-        focus: HandlerScope::default(),
-        blur: HandlerScope::default(),
-        press: HandlerScope::default(),
-    }))
+    let native = crate::passive_trigger::TriggerState::new(ctx, inner.as_ref())?;
+    Ok(Box::new(TooltipTrigger { inner, native }))
 }
 fn before<W: DialogAction, P: Clone + 'static>(
     value: &mut TooltipTrigger<W, P>,
     ctx: &mut BuildContext,
     parent_visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
-    value.owner.validate(ctx)?;
-    let visible = value.inner.before_compute_layout(ctx, parent_visible)?;
-    value.ensure_handlers(ctx);
-    value.visible = visible;
-    if !visible {
-        value.geometry.set_if_changed(None);
-    }
-    Ok(visible)
+    value.native.before(ctx, &mut value.inner, parent_visible)
 }
 fn after<W: DialogAction, P: Clone + 'static>(
     value: &mut TooltipTrigger<W, P>,
     _: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    if value.visible {
-        let b = value.inner.get_base().world_bounds();
-        value.geometry.set_if_changed(Some(AnchorRect {
-            x: b.x0,
-            y: b.y0,
-            width: b.width(),
-            height: b.height(),
-        }));
-    }
+    value.native.after(value.inner.as_ref());
     Ok(false)
 }
 fn hit<W: DialogAction, P: Clone + 'static>(
@@ -147,64 +99,6 @@ fn hit<W: DialogAction, P: Clone + 'static>(
 }
 native_alias!([<W:DialogAction,P:Clone+'static>] TooltipTrigger<W,P> => W,build:build,before:before,hit:hit,after:after);
 impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
-    fn ensure_handlers(&mut self, ctx: &mut BuildContext) {
-        if !self.enter.is_alive() {
-            let slot = self.link.clone();
-            self.inner.on_hovered(ctx, move |e| {
-                let link = slot.borrow().clone();
-                if let Some((_, hover)) = link {
-                    hover.enter(e.pointer())?;
-                }
-                Ok(())
-            });
-            self.enter = ctx.hovered_scope(self.id());
-        }
-        if !self.leave.is_alive() {
-            let slot = self.link.clone();
-            self.inner.on_hovered_out(ctx, move |e| {
-                let link = slot.borrow().clone();
-                if let Some((focus, hover)) = link {
-                    focus.leave();
-                    hover.leave(e.pointer())?;
-                }
-                Ok(())
-            });
-            self.leave = ctx.hovered_out_scope(self.id());
-        }
-        if !self.focus.is_alive() {
-            let slot = self.link.clone();
-            self.inner.on_focused(ctx, move |e| {
-                let link = slot.borrow().clone();
-                if let Some((focus, _)) = link {
-                    focus.focus(e.event.focus_visible)?;
-                }
-                Ok(())
-            });
-            self.focus = ctx.focused_scope(self.id());
-        }
-        if !self.blur.is_alive() {
-            let slot = self.link.clone();
-            self.inner.on_blurred(ctx, move |_| {
-                let link = slot.borrow().clone();
-                if let Some((focus, _)) = link {
-                    focus.blur()?;
-                }
-                Ok(())
-            });
-            self.blur = ctx.blurred_scope(self.id());
-        }
-        if !self.press.is_alive() {
-            let slot = self.link.clone();
-            self.inner.on_mouse_down(ctx, MouseButton::Left, move |_| {
-                let link = slot.borrow().clone();
-                if let Some((focus, _)) = link {
-                    focus.press(None)?;
-                }
-                Ok(())
-            });
-            self.press = ctx.mouse_down_scope(self.id());
-        }
-    }
     pub fn configure<'a>(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,
@@ -213,7 +107,7 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
         props: TooltipTriggerProps<'a, W::Props<'a>, P>,
         events: TooltipActionEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.owner.validate(ctx)?;
+        self.native.owner.validate(ctx)?;
         context.base.validate_window(ctx)?;
         let options = props
             .options_source
@@ -222,7 +116,6 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
         options.get_val().validate()?;
         let tooltip_disabled = props.disabled.cloned().unwrap_or(context.disabled()?);
         let action_disabled = W::disabled(&props.action);
-        let slot = self.link.clone();
         self.inner.configure_action(
             ctx,
             theme,
@@ -232,21 +125,10 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
                 expanded: None,
                 has_popup: false,
             },
-            ButtonEvents::new(move |e| {
-                if let Some(callback) = &events.on_activate
-                    && callback(e)? == ChangeDecision::Cancel
-                {
-                    return Ok(());
-                }
-                let link = slot.borrow().clone();
-                if let Some((focus, _)) = link {
-                    focus.press(Some(e.event.source))?;
-                }
-                Ok(())
-            }),
+            self.native.events(events),
         )?;
-        self.bindings.clear();
-        let b = &self.bindings;
+        self.native.bindings.clear();
+        let b = &self.native.bindings;
         let accepted = StateCell::new(options.get_val());
         let output = accepted.clone();
         let reporter = ctx.error_reporter();
@@ -261,17 +143,20 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
         });
         let value = accepted.clone();
         let close = b.cell([value.dependency()], move || value.get_val().close_on_click);
-        let link = context.base.register_tooltip_trigger(
+        let link = context.base.register_passive_trigger(
             ctx,
             self.id(),
             props.payload,
             disabled.as_state().clone(),
-            close.as_state().clone(),
+            crate::dialog::PassiveTriggerOptions {
+                close_on_click: close.as_state().clone(),
+                focus_delay: StateCell::new(Duration::ZERO),
+            },
             b,
         )?;
         context
             .base
-            .register_anchor(ctx, self.id(), &self.geometry, b)?;
+            .register_anchor(ctx, self.id(), &self.native.geometry, b)?;
         let provider = context.delays()?;
         let p = provider.clone();
         let value = accepted.clone();
@@ -294,12 +179,12 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
         let hover = context
             .base
             .register_hover(ctx, self.id(), policy.as_state(), b)?;
-        self.link.replace(Some((link, hover)));
-        let slot = self.link.clone();
+        self.native.link.replace(Some((link, hover)));
+        let slot = self.native.link.clone();
         b.on_retire(move || {
             slot.borrow_mut().take();
         });
-        self.ensure_handlers(ctx);
+        self.native.ensure_handlers(ctx, &mut self.inner)?;
         Ok(())
     }
 }

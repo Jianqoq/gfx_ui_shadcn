@@ -1,0 +1,310 @@
+//! Native HoverCard semantics and ownership, independent of the actual-window input scenarios.
+#[path = "support/frames.rs"]
+mod frames;
+use gfx_ui_shadcn::{
+    gfx_ui::{
+        self,
+        animation::VisualTransition,
+        build::{BuildContext, Widget},
+        elements::{Rect, Text},
+        layout::StyleExt,
+        macros::component,
+        prelude::*,
+        semantics::SemanticRole,
+        testing::with_build_context,
+        var::StateCell,
+    },
+    hover_card::*,
+    theme::{FONT_INTER, Theme},
+};
+use std::{cell::Cell, rc::Rc, time::Duration};
+#[component(hierarchy:root {trigger card})]
+struct Scene {
+    #[child]
+    root: Rect,
+    #[child]
+    trigger: HoverCardTrigger,
+    #[child]
+    card: HoverCard,
+}
+fn configure(
+    scene: &mut Scene,
+    ctx: &mut BuildContext,
+    state: &HoverCardState,
+    calls: Rc<Cell<usize>>,
+) -> gfx_ui::errors::Result<()> {
+    let theme = Theme::default();
+    theme.motion.set(VisualTransition::Instant);
+    scene.root.width(px(960.0)).height(px(720.0));
+    scene.card.configure::<Text, _>(
+        ctx,
+        &theme,
+        state,
+        HoverCardProps::default(),
+        HoverCardEvents::default(),
+        move |content, _, _| {
+            calls.set(calls.get() + 1);
+            content.inner.popup.automation_id("popup");
+            content
+                .body_mut()
+                .text("Preview".to_owned())
+                .automation_id("body");
+            Ok(())
+        },
+    )?;
+    scene.trigger.configure(
+        ctx,
+        &theme,
+        &scene.card.context(),
+        HoverCardTriggerProps::new(HoverCardLinkProps {
+            label: "Preview",
+            href: Some("#preview"),
+            ..Default::default()
+        }),
+        HoverCardActionEvents::default(),
+    )?;
+    scene
+        .trigger
+        .position(absolute())
+        .inset_left(px(100.0))
+        .inset_top(px(80.0))
+        .automation_id("trigger");
+    Ok(())
+}
+#[test]
+fn source_defaults_keep_hover_entry_focus_and_close_delays_and_the_distinct_alignment_offset() {
+    let props = HoverCardProps::default();
+    assert_eq!(props.position.side, Side::Bottom);
+    assert_eq!(props.position.side_offset, 4.0);
+    assert_eq!(props.position.align_offset, 4.0);
+    let options = HoverCardTriggerOptions::default();
+    assert_eq!(options.delay, Duration::from_millis(600));
+    assert_eq!(options.close_delay, Duration::from_millis(300));
+    assert!(
+        HoverCardTriggerOptions {
+            delay: Duration::MAX,
+            ..options
+        }
+        .validate()
+        .is_err()
+    );
+}
+#[test]
+fn native_hover_card_is_a_generic_focus_target_and_its_trigger_retains_link_semantics() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = HoverCardState::new(true);
+        let calls = Rc::new(Cell::new(0));
+        configure(scene.as_mut(), ctx, &state, calls.clone()).unwrap();
+        let snapshot = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let popup = snapshot.unique_node_by_automation_id("popup").unwrap();
+        assert_eq!(popup.role, SemanticRole::Generic);
+        // The dry build fixture does not dispatch native mounted events: its opening paint
+        // remains at 95%. Verify layout here; actual-window cases verify settled world bounds.
+        assert_eq!(
+            ctx.tree
+                .layout(scene.card.context().popup_id().unwrap())
+                .unwrap()
+                .size
+                .width,
+            256.0
+        );
+        assert!(popup.focusable);
+        let trigger = snapshot.unique_node_by_automation_id("trigger").unwrap();
+        assert_eq!(trigger.role, SemanticRole::Link);
+        assert!(trigger.focusable);
+        assert_eq!(trigger.expanded, None);
+        assert!(!snapshot.nodes.iter().any(|n| n.focused));
+        assert_eq!(calls.get(), 1);
+    });
+}
+#[test]
+fn a_retained_open_card_updates_root_geometry_without_recreating_the_authored_body() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = HoverCardState::new(true);
+        let calls = Rc::new(Cell::new(0));
+        configure(scene.as_mut(), ctx, &state, calls.clone()).unwrap();
+        let before = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let body = before.unique_node_by_automation_id("body").unwrap().id;
+        let popup = before.unique_node_by_automation_id("popup").unwrap().bounds;
+        let theme = Theme::default();
+        theme.motion.set(VisualTransition::Instant);
+        scene
+            .card
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                HoverCardProps {
+                    position: Position {
+                        side: Side::Right,
+                        ..Default::default()
+                    },
+                    ..Default::default()
+                },
+                HoverCardEvents::default(),
+                |_, _, _| panic!("retained geometry cannot call a new body factory"),
+            )
+            .unwrap();
+        let after = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let moved = after.unique_node_by_automation_id("popup").unwrap().bounds;
+        assert_ne!((popup.x, popup.y), (moved.x, moved.y));
+        assert_eq!(after.unique_node_by_automation_id("body").unwrap().id, body);
+        assert_eq!(calls.get(), 1);
+    });
+}
+#[test]
+fn only_a_real_open_cycle_mounts_and_remounts_the_lazy_content_factory() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = HoverCardState::default();
+        let calls = Rc::new(Cell::new(0));
+        configure(scene.as_mut(), ctx, &state, calls.clone()).unwrap();
+        frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert_eq!(calls.get(), 0);
+        state.open.set(true);
+        frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert_eq!(calls.get(), 1);
+        state.open.set(false);
+        frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert_eq!(calls.get(), 1);
+        state.open.set(true);
+        frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert_eq!(calls.get(), 2);
+    });
+}
+#[test]
+fn context_state_reads_do_not_republish_surface_policy() {
+    with_build_context(|ctx| {
+        let mut card = HoverCard::<()>::build(ctx).unwrap();
+        card.configure::<Text, _>(
+            ctx,
+            &Theme::default(),
+            &HoverCardState::default(),
+            HoverCardProps::default(),
+            HoverCardEvents::default(),
+            |_, _, _| Ok(()),
+        )
+        .unwrap();
+        let modal = card.root.context().state().unwrap().modal;
+        let revision = modal.revision();
+        card.context().state().unwrap();
+        card.context().state().unwrap();
+        assert_eq!(
+            modal.revision(),
+            revision,
+            "reading a context is not a policy mutation"
+        );
+    });
+}
+#[test]
+fn foreign_retired_and_invalid_trigger_configurations_leave_the_previous_registration_intact() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = HoverCardState::new(true);
+        configure(scene.as_mut(), ctx, &state, Rc::new(Cell::new(0))).unwrap();
+        let context = scene.card.context();
+        let owner = state.trigger.get_val();
+        let mut props = HoverCardTriggerProps::new(HoverCardLinkProps {
+            label: "Invalid",
+            href: Some("#invalid"),
+            ..Default::default()
+        });
+        props.options.delay = Duration::MAX;
+        assert!(
+            scene
+                .trigger
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &context,
+                    props,
+                    HoverCardActionEvents::default()
+                )
+                .is_err()
+        );
+        with_build_context(|foreign| {
+            assert!(
+                scene
+                    .trigger
+                    .configure(
+                        foreign,
+                        &Theme::default(),
+                        &context,
+                        HoverCardTriggerProps::new(HoverCardLinkProps {
+                            label: "Foreign",
+                            ..Default::default()
+                        }),
+                        HoverCardActionEvents::default()
+                    )
+                    .is_err()
+            );
+        });
+        assert_eq!(state.trigger.get_val(), owner);
+        ctx.remove(scene.card.id()).unwrap();
+        assert!(context.state().is_err());
+        assert!(context.open(None).is_err());
+    });
+}
+#[test]
+fn default_controlled_open_retains_application_ownership_and_payload_sources() {
+    with_build_context(|ctx| {
+        let open = StateCell::new(false);
+        let state = HoverCardState::<String>::controlled(open.clone());
+        let mut card = HoverCard::<String>::build(ctx).unwrap();
+        card.configure::<Text, _>(
+            ctx,
+            &Theme::default(),
+            &state,
+            HoverCardProps::default(),
+            HoverCardEvents::default(),
+            |_, _, _| Ok(()),
+        )
+        .unwrap();
+        assert!(
+            card.context()
+                .open_with_payload("payload".to_owned())
+                .unwrap()
+        );
+        assert!(!open.get_val());
+        assert_eq!(&*state.payload.get_ref(), &Some("payload".to_owned()));
+    });
+}
+
+#[test]
+fn a_placeholder_anchor_does_not_become_keyboard_focusable_when_wrappers_observe_focus() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        configure(
+            scene.as_mut(),
+            ctx,
+            &HoverCardState::default(),
+            Rc::new(Cell::new(0)),
+        )
+        .unwrap();
+        scene
+            .trigger
+            .configure(
+                ctx,
+                &Theme::default(),
+                &scene.card.context(),
+                HoverCardTriggerProps::new(HoverCardLinkProps {
+                    label: "Placeholder",
+                    ..Default::default()
+                }),
+                HoverCardActionEvents::default(),
+            )
+            .unwrap();
+        let snapshot = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        assert!(
+            !snapshot
+                .unique_node_by_automation_id("trigger")
+                .unwrap()
+                .focusable,
+            "subscribing to focus must not promote a non-focusable render anchor"
+        );
+    });
+}

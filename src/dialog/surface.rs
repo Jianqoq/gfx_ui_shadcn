@@ -13,6 +13,12 @@ pub(crate) enum PopupKind {
     Dialog,
     Popover,
     Tooltip,
+    HoverCard,
+}
+impl PopupKind {
+    pub(super) fn passive(self) -> bool {
+        matches!(self, Self::Tooltip | Self::HoverCard)
+    }
 }
 #[derive(Clone)]
 pub(crate) struct PassiveSources {

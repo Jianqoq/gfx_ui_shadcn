@@ -1,0 +1,80 @@
+[
+  {
+    "action": "initial",
+    "complete": [],
+    "counter": null,
+    "events": [],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": false
+  },
+  {
+    "action": "hover-open",
+    "complete": [
+      true
+    ],
+    "counter": "Count 0",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": "outside",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "action",
+    "complete": [
+      true
+    ],
+    "counter": "Count 1",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": "action",
+    "navigations": 0,
+    "popup": true
+  },
+  {
+    "action": "reference-click",
+    "complete": [
+      true
+    ],
+    "counter": "Count 1",
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": null,
+    "navigations": 1,
+    "popup": true
+  },
+  {
+    "action": "outside",
+    "complete": [
+      true,
+      false
+    ],
+    "counter": null,
+    "events": [
+      {
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "open": false,
+        "reason": "outside-press"
+      }
+    ],
+    "focused": "outside",
+    "navigations": 1,
+    "popup": false
+  }
+]

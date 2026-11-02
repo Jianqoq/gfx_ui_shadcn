@@ -950,10 +950,24 @@
         "HoverCardContent",
         "HoverCardTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/hover_card.rs",
+      "semantic_tests": [
+        "tests/hover_card.rs",
+        "src/dialog/hover/controller/tests.rs",
+        "src/anchored/tests.rs",
+        "src/anchored_view/inputs.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-hover-cards-nova-light-default.png",
+        "docs/screenshots/browser-hover-cards-nova-light.png",
+        "docs/screenshots/native-hover-cards-nova-dark-default.png",
+        "docs/screenshots/browser-hover-cards-nova-dark.png",
+        "docs/screenshots/native-hover-cards-vega-light-default.png",
+        "docs/screenshots/browser-hover-cards-vega-light.png",
+        "docs/screenshots/native-hover-cards-vega-dark-default.png",
+        "docs/screenshots/browser-hover-cards-vega-dark.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

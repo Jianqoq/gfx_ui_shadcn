@@ -7,7 +7,21 @@ use gfx_ui::{
     interaction::component_event::ActivationSource,
     var::StateCell,
 };
-use std::cell::{Cell, RefCell};
+use std::{
+    cell::{Cell, RefCell},
+    time::Duration,
+};
+#[derive(Clone, Copy)]
+struct FocusTask {
+    id: ElementId,
+    lease: u64,
+    opening: bool,
+}
+#[derive(Clone)]
+pub(crate) struct PassiveTriggerOptions {
+    pub close_on_click: StateCell<bool>,
+    pub focus_delay: StateCell<Duration>,
+}
 pub(super) struct Passive {
     pub disabled: Cell<bool>,
     pub instant: Cell<bool>,
@@ -16,7 +30,7 @@ pub(super) struct Passive {
     pub blocked: Cell<Option<ElementId>>,
     pub reference: Cell<Option<ElementId>>,
     lost_reference: Cell<Option<ElementId>>,
-    pending: Cell<Option<(ElementId, u64)>>,
+    pending: Cell<Option<FocusTask>>,
     ready: Cell<bool>,
     timer: RefCell<Option<FrameCallbackTrigger>>,
 }
@@ -42,10 +56,10 @@ impl<P: Clone + 'static> Model<P> {
             && !(self.0.kind.get() == PopupKind::Tooltip && self.0.passive.disabled.get())
     }
     pub(super) fn is_passive(&self) -> bool {
-        self.0.kind.get() == PopupKind::Tooltip || self.is_hover_open()
+        self.0.kind.get().passive() || self.is_hover_open()
     }
     pub(super) fn sync_availability(&self) -> anyhow::Result<()> {
-        if !self.0.alive.get() || self.0.kind.get() != PopupKind::Tooltip {
+        if !self.0.alive.get() || !self.0.kind.get().passive() {
             return Ok(());
         }
         let state = self.state();
@@ -114,7 +128,7 @@ impl<P: Clone + 'static> Model<P> {
         Ok(())
     }
     pub(super) fn queue_missing_reference(&self, id: ElementId) {
-        if self.0.kind.get() == PopupKind::Tooltip
+        if self.0.kind.get().passive()
             && self.state().open.get_val()
             && self.state().trigger.get_val() == Some(id)
             && !self.0.triggers.borrow().contains_key(&id)
@@ -149,7 +163,7 @@ impl<P: Clone + 'static> Model<P> {
         Ok(())
     }
     pub(super) fn prepare_passive_focus(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        if self.0.kind.get() != PopupKind::Tooltip {
+        if !self.0.kind.get().passive() {
             return Ok(());
         }
         self.close_missing_reference()?;
@@ -170,7 +184,7 @@ impl<P: Clone + 'static> Model<P> {
         if !self.0.passive.ready.replace(false) {
             return Ok(());
         }
-        let Some((id, lease)) = self.0.passive.pending.take() else {
+        let Some(FocusTask { id, lease, opening }) = self.0.passive.pending.take() else {
             return Ok(());
         };
         if self
@@ -183,6 +197,17 @@ impl<P: Clone + 'static> Model<P> {
             return Ok(());
         }
         let focused = ctx.focused_element();
+        if opening {
+            let still_focused = focused.is_some_and(|focused| {
+                ctx.tree
+                    .node(focused)
+                    .is_ok_and(|n| n.ancestors().any(|n| n.id() == id))
+            });
+            if still_focused && self.0.passive.blocked.get() != Some(id) {
+                self.request(true, DialogChangeReason::TriggerFocus, Some(id), None, None)?;
+            }
+            return Ok(());
+        }
         let inside = focused.is_some_and(|focused| {
             ctx.tree.node(focused).is_ok_and(|node| {
                 node.ancestors().any(|n| {
@@ -201,6 +226,30 @@ impl<P: Clone + 'static> Model<P> {
         }
         Ok(())
     }
+    fn queue_passive_focus(
+        &self,
+        id: ElementId,
+        lease: u64,
+        opening: bool,
+        delay: Duration,
+    ) -> anyhow::Result<()> {
+        self.0.passive.pending.set(None);
+        self.0.passive.ready.set(false);
+        anyhow::ensure!(
+            self.0
+                .passive
+                .timer
+                .borrow()
+                .as_ref()
+                .is_some_and(|timer| timer.request_after(delay)),
+            "Passive focus deadline has retired"
+        );
+        self.0
+            .passive
+            .pending
+            .set(Some(FocusTask { id, lease, opening }));
+        Ok(())
+    }
     pub(super) fn retire_passive(&self) {
         self.0.passive.pending.set(None);
         self.0.passive.lost_reference.set(None);
@@ -211,13 +260,14 @@ impl<P: Clone + 'static> Model<P> {
     }
 }
 #[derive(Clone)]
-pub(crate) struct TooltipLink<P: Clone + 'static> {
+pub(crate) struct PassiveLink<P: Clone + 'static> {
     context: DialogContext<P>,
     id: ElementId,
     lease: u64,
     close_on_click: StateCell<bool>,
+    focus_delay: StateCell<Duration>,
 }
-impl<P: Clone + 'static> TooltipLink<P> {
+impl<P: Clone + 'static> PassiveLink<P> {
     fn model(&self) -> Option<Model<P>> {
         let model = self.context.model().ok()?;
         let valid = model
@@ -228,7 +278,22 @@ impl<P: Clone + 'static> TooltipLink<P> {
             .is_some_and(|t| t.lease == self.lease && !t.disabled.get_val());
         valid.then_some(model)
     }
-    pub fn focus(&self, visible: bool) -> anyhow::Result<()> {
+    pub fn is_enabled_trigger_target(
+        &self,
+        related: Option<ElementId>,
+        contains: impl Fn(ElementId, ElementId) -> bool,
+    ) -> bool {
+        let Some(related) = related else { return false };
+        self.model().is_some_and(|model| {
+            model
+                .0
+                .triggers
+                .borrow()
+                .iter()
+                .any(|(id, entry)| !entry.disabled.get_val() && contains(related, *id))
+        })
+    }
+    pub fn focus(&self, visible: bool, from_trigger: bool) -> anyhow::Result<()> {
         if !visible {
             return Ok(());
         }
@@ -239,6 +304,10 @@ impl<P: Clone + 'static> TooltipLink<P> {
             return Ok(());
         }
         model.0.passive.blocked.set(None);
+        let delay = self.focus_delay.get_val();
+        if !delay.is_zero() && !(model.state().open.get_val() && from_trigger) {
+            return model.queue_passive_focus(self.id, self.lease, true, delay);
+        }
         model.request(
             true,
             DialogChangeReason::TriggerFocus,
@@ -253,17 +322,7 @@ impl<P: Clone + 'static> TooltipLink<P> {
             return Ok(());
         };
         model.0.passive.blocked.set(None);
-        model.0.passive.pending.set(Some((self.id, self.lease)));
-        anyhow::ensure!(
-            model
-                .0
-                .passive
-                .timer
-                .borrow()
-                .as_ref()
-                .is_some_and(FrameCallbackTrigger::request),
-            "Tooltip focus deadline has retired"
-        );
+        model.queue_passive_focus(self.id, self.lease, false, Duration::ZERO)?;
         Ok(())
     }
     pub fn leave(&self) {
@@ -299,27 +358,28 @@ impl<P: Clone + 'static> DialogContext<P> {
     ) -> anyhow::Result<bool> {
         self.model()?.request(next, reason, trigger, None, None)
     }
-    pub(crate) fn register_tooltip_trigger(
+    pub(crate) fn register_passive_trigger(
         &self,
         ctx: &BuildContext,
         id: ElementId,
         payload: Option<P>,
         disabled: StateCell<bool>,
-        close_on_click: StateCell<bool>,
+        options: PassiveTriggerOptions,
         bindings: &Bindings,
-    ) -> anyhow::Result<TooltipLink<P>> {
+    ) -> anyhow::Result<PassiveLink<P>> {
         let model = self.validate(ctx)?;
         anyhow::ensure!(
-            model.0.kind.get() == PopupKind::Tooltip,
-            "Tooltip trigger requires a Tooltip root"
+            model.0.kind.get().passive(),
+            "Passive trigger requires a Tooltip or HoverCard root"
         );
         model.register_trigger(ctx, id, payload, disabled, bindings, StateCell::new(false));
         let lease = model.0.triggers.borrow().get(&id).unwrap().lease;
-        Ok(TooltipLink {
+        Ok(PassiveLink {
             context: self.clone(),
             id,
             lease,
-            close_on_click,
+            close_on_click: options.close_on_click,
+            focus_delay: options.focus_delay,
         })
     }
 }
@@ -372,11 +432,12 @@ mod tests {
             out.borrow_mut().push((open, e.reason));
             Ok(())
         }));
-        let link = TooltipLink {
+        let link = PassiveLink {
             context: model.context(),
             id,
             lease: 1,
             close_on_click: StateCell::new(true),
+            focus_delay: StateCell::new(Duration::ZERO),
         };
         model
             .request(true, DialogChangeReason::TriggerHover, Some(id), None, None)
@@ -419,11 +480,12 @@ mod tests {
             out.borrow_mut().push((open, e.reason));
             Ok(())
         }));
-        let link = TooltipLink {
+        let link = PassiveLink {
             context: model.context(),
             id,
             lease: 1,
             close_on_click: StateCell::new(true),
+            focus_delay: StateCell::new(Duration::ZERO),
         };
         model
             .request(true, DialogChangeReason::TriggerHover, Some(id), None, None)

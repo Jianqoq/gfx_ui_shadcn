@@ -41,4 +41,4 @@ pub(crate) use hover::HoverLink;
 pub use hover::PopoverHoverOptions;
 
 mod passive;
-pub(crate) use passive::TooltipLink;
+pub(crate) use passive::{PassiveLink, PassiveTriggerOptions};

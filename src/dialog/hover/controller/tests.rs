@@ -235,3 +235,31 @@ fn disabling_or_hiding_a_live_trigger_cancels_its_pending_open_without_reopening
         assert!(context.open(None).is_err());
     });
 }
+
+#[test]
+fn a_passive_reference_close_deadline_remains_observable_when_opening_was_controlled_or_canceled() {
+    use crate::dialog::DialogEvents;
+    use std::{cell::RefCell, rc::Rc};
+    for kind in [PopupKind::Tooltip, PopupKind::HoverCard] {
+        let (model, id) = model();
+        model.0.kind.set(kind);
+        let events = Rc::new(RefCell::new(Vec::new()));
+        let out = events.clone();
+        model.0.events.replace(DialogEvents::new(move |open, e| {
+            out.borrow_mut().push((open, e.reason));
+            Ok(())
+        }));
+        model.0.hover.borrow_mut().pending = Some(Task {
+            kind: TaskKind::Close,
+            id,
+            lease: 1,
+        });
+        model.fire_hover().unwrap();
+        model.fire_hover().unwrap();
+        assert_eq!(
+            &*events.borrow(),
+            &[(false, DialogChangeReason::TriggerHover)],
+            "the source delay does not require an accepted open"
+        );
+    }
+}

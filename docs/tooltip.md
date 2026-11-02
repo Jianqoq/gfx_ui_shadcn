@@ -179,3 +179,11 @@ The Root/Trigger/Provider implementation passed all 384 Release checks across 40
 cargo fmt --check and strict --all-targets Release Clippy with -D warnings. The source export
 checker and its four own tests still confirm the immutable 64-component/387-runtime-export
 contract. Native presence and these specific captures leave the entry in_progress.
+
+
+Tooltip now shares its direct trigger input owner with native HoverCard. Passive focus observers
+preserve the authored action's input capabilities; immutable focus provenance skips modality-only
+notifications without suppressing the control's own focus cue. An unaccepted open still uses the
+source close delay for its later reference-leave proposal; an expired close can notify while raw
+open remains false. The existing Tooltip window and semantic scenarios regress these shared
+changes. HoverCard-specific entry/focus delay remains independent of Tooltip's provider rest.

@@ -149,3 +149,9 @@ A failed-first public native regression locks down changed placement with identi
 identity and no factory call. Optional viewport and CSS-flow sources can be replaced or removed;
 old watches retire. Shared input tests reject invalid/foreign/retired rebinding before replacing
 working subscriptions. The native owner/window check applies to Root as well as Content.
+
+
+Popover's native surface now selects its own recipe on the shared anchored panel used by
+HoverCard. Existing public props, 288px width, style-dependent gap/radius and Dialog semantics
+remain source-specific. Geometry, native portal and authored-body ownership are common. The
+HoverCard recipe has different defaults rather than overwriting Popover's configuration later.

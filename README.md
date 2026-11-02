@@ -70,3 +70,5 @@ Native Bubble parts and independent source evidence: [Bubble](docs/bubble.md).
 
 
 Native Tooltip Root/Provider/Trigger/Content, shared anchored geometry and remaining fidelity gates: [Tooltip](docs/tooltip.md).
+
+Native link-triggered previews, timed focus/hover and retained content: [Hover Card](docs/hover-card.md).

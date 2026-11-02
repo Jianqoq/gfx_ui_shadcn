@@ -876,3 +876,17 @@ grace uses one owner-scoped timer, and native action-handler lifetime markers pr
 input installation when a caller reconfigures an authored trigger action. Source-default 150ms
 Tooltip motion is separate from the provider's instant phase. Refer to the Tooltip document for
 failed-first lifecycle regressions, source comparisons and remaining full-fidelity requirements.
+
+
+Popover and HoverCard now select two real source recipes over one retained native anchored panel.
+Their public content props retain different defaults, including HoverCard's 4px alignment offset,
+256px width, generic popup role and Vega rounded-lg radius. Native body and geometry ownership
+remain shared; skin selection does not create another layout or hit target.
+
+Tooltip and HoverCard also share trigger world-bound observation and exact handler lifetimes.
+Focus observers must not grant the authored root new focus capability. Core's explicit observation
+interface preserves that rule, while Focused.related_target records immutable transfer provenance
+and distinguishes modality-only notifications. HoverCard entry delay is independent of pointer
+rest, and focus delay is bypassed only for an enabled-trigger transfer while already open. See
+[Hover Card](hover-card.md) for independent source/native timing, placeholder, state and lifecycle
+regressions. No old component implementation is involved.

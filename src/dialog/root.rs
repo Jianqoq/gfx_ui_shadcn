@@ -181,7 +181,7 @@ impl<P: Clone + 'static> Dialog<P> {
         if behavior != super::PopupKind::Dialog {
             self.model.init_hover(ctx, self.id())?;
         }
-        if behavior == super::PopupKind::Tooltip {
+        if behavior.passive() {
             self.model.init_passive_focus(ctx, self.id())?;
         }
         self.model.0.presentation.set_if_changed(presentation);

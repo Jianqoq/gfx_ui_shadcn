@@ -231,7 +231,7 @@ impl<P: Clone + 'static> Model<P> {
         let state = self.state();
         let open = self.effective_open();
         let active = state.trigger.get_val();
-        if self.0.kind.get() == super::PopupKind::Tooltip && open {
+        if self.0.kind.get().passive() && open {
             self.0.passive.reference.set(active);
         }
         let values: Vec<_> = self
@@ -347,7 +347,7 @@ impl<P: Clone + 'static> Model<P> {
         )?;
         if accepted {
             self.0.command.set(command.wrapping_add(1));
-            if self.0.kind.get() == super::PopupKind::Tooltip
+            if self.0.kind.get().passive()
                 && matches!(
                     reason,
                     DialogChangeReason::EscapeKey | DialogChangeReason::TriggerPress

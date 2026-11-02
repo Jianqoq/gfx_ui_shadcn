@@ -273,3 +273,50 @@ impl<W: DialogAction> DialogClose<W> {
         Ok(())
     }
 }
+
+// A render anchor preserves native link keyboard/URL semantics rather than becoming a button.
+impl DialogAction for crate::prose::TextLink {
+    type Props<'a> = crate::prose::TextLinkProps<'a>;
+    fn disabled(_: &Self::Props<'_>) -> StateCell<bool> {
+        StateCell::new(false)
+    }
+    fn configure_action(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: Self::Props<'_>,
+        state: DialogActionState<'_>,
+        events: ButtonEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        let callback = events.on_activate;
+        let placeholder = callback.clone();
+        let navigation = if props.href.is_some() {
+            crate::prose::TextLinkEvents::new(move |_, e| {
+                if let Some(callback) = &callback {
+                    callback(e)?;
+                }
+                Ok(())
+            })
+        } else {
+            crate::prose::TextLinkEvents::default()
+        };
+        self.configure(ctx, theme, None, props, navigation)?;
+        if props.href.is_none() {
+            // An <a> placeholder still receives ordinary clicks, but is neither a link nor a
+            // keyboard focus target. Keep that distinction when adapting semantic activation.
+            self.root.on_activated(ctx, move |e| {
+                if let Some(callback) = &placeholder {
+                    callback(e)?;
+                }
+                Ok(())
+            });
+            self.root.interaction_handle().set_focus_target(false);
+        }
+        if let Some(expanded) = state.expanded {
+            self.root.semantic_expanded(expanded);
+        } else {
+            self.root.semantics_handle().clear_expanded();
+        }
+        Ok(())
+    }
+}

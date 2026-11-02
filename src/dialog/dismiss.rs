@@ -16,7 +16,7 @@ impl<P: Clone + 'static> Model<P> {
         // mousedown. The latter remains observable if controlled/canceled state stays open.
         // A native press has one delivery: preserve both source phases before target activation,
         // while an accepted uncontrolled close or a reentrant replacement stops this sequence.
-        if self.0.kind.get() == PopupKind::Tooltip
+        if self.0.kind.get().passive()
             && reason == super::DialogChangeReason::OutsidePress
             && self.effective_open()
             && self.0.alive.get()
@@ -43,7 +43,7 @@ impl<P: Clone + 'static> Model<P> {
             dismiss_on_outside_pointer: !self.pointer_dismissal_disabled(),
             consume_outside_pointer: false,
             restore_focus: false,
-            outside_pointer_event: if self.0.kind.get() == PopupKind::Tooltip
+            outside_pointer_event: if self.0.kind.get().passive()
                 || self.effective_modal() == super::DialogModal::TrapFocus
             {
                 DismissPointerEvent::Press
