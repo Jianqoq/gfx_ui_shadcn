@@ -1688,10 +1688,23 @@
         "TableHeader",
         "TableRow"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/table.rs",
+      "semantic_tests": [
+        "tests/table.rs",
+        "src/table/layout.rs",
+        "src/table/scroll.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-tables-nova.png",
+        "docs/screenshots/native-tables-nova-hover.png",
+        "docs/screenshots/browser-tables-nova.png",
+        "docs/screenshots/browser-tables-nova-hover.png",
+        "docs/screenshots/native-tables-vega.png",
+        "docs/screenshots/native-tables-vega-hover.png",
+        "docs/screenshots/browser-tables-vega.png",
+        "docs/screenshots/browser-tables-vega-hover.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

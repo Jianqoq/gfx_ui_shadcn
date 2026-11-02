@@ -1,0 +1,159 @@
+[
+  {
+    "id": "default",
+    "width": 440,
+    "caption": "A list of your recent invoices.",
+    "head": [
+      "Invoice",
+      "Status",
+      "Method",
+      "Amount"
+    ],
+    "rows": [
+      [
+        {
+          "text": "INV001"
+        },
+        {
+          "text": "Paid"
+        },
+        {
+          "text": "Credit card"
+        },
+        {
+          "text": "$250.00",
+          "align": "right"
+        }
+      ],
+      [
+        {
+          "text": "INV002"
+        },
+        {
+          "text": "Pending"
+        },
+        {
+          "text": "PayPal"
+        },
+        {
+          "text": "$150.00",
+          "align": "right"
+        }
+      ],
+      [
+        {
+          "text": "INV003"
+        },
+        {
+          "text": "Unpaid"
+        },
+        {
+          "text": "Bank transfer"
+        },
+        {
+          "text": "$350.00",
+          "align": "right"
+        }
+      ]
+    ],
+    "selected": 1,
+    "footer": [
+      {
+        "text": "Total",
+        "span": 3
+      },
+      {
+        "text": "$750.00",
+        "align": "right"
+      }
+    ]
+  },
+  {
+    "id": "narrow",
+    "width": 220,
+    "caption": "Horizontal overflow remains readable.",
+    "head": [
+      "Instrument",
+      "Description",
+      "Price"
+    ],
+    "rows": [
+      [
+        {
+          "text": "BTCUSDT"
+        },
+        {
+          "text": "Bitcoin / Tether market history"
+        },
+        {
+          "text": "$63,420.00"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "spanned",
+    "width": 440,
+    "head": [
+      "Reference",
+      "Description",
+      "Total"
+    ],
+    "rows": [
+      [
+        {
+          "text": "INV004"
+        },
+        {
+          "text": "A retained cell spanning two columns",
+          "span": 2
+        }
+      ],
+      [
+        {
+          "text": "INV005"
+        },
+        {
+          "text": "Wire transfer"
+        },
+        {
+          "text": "$420.00",
+          "align": "right"
+        }
+      ]
+    ],
+    "footer": [
+      {
+        "text": "Combined amount",
+        "span": 2
+      },
+      {
+        "text": "$420.00",
+        "align": "right"
+      }
+    ]
+  },
+  {
+    "id": "empty",
+    "width": 440,
+    "caption": "There are no matching invoices.",
+    "head": [
+      "Invoice",
+      "Status",
+      "Amount"
+    ],
+    "rows": []
+  },
+  {
+    "id": "captions",
+    "width": 440,
+    "captions": [
+      "First caption",
+      "Second caption"
+    ],
+    "head": [
+      "Caption order"
+    ],
+    "rows": []
+  }
+]

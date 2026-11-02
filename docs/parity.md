@@ -858,3 +858,12 @@ reproduction and the remaining inline/nested/render/touch/clipping/motion/DPR ga
 
 The inventory is now 34 in_progress, 30 pending and zero verified. All 64 components, 387 runtime
 exports, the actual App migration and legacy retirement remain the completion target.
+
+
+## Table: native document formatting parts
+
+All eight Table exports now have working native parts, shared intrinsic column/colspan formatting,
+source collapsed-border allocation, bottom captions, retained row color input and horizontal
+content scrolling. Source/body column widths and lifetime/edge behavior are tested independently.
+[Table](table.md) records the remaining gates. Status is now 35 in_progress / 29 pending /
+0 verified; the full 64-component registry and actual App migration/legacy retirement remain required.

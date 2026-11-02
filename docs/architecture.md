@@ -890,3 +890,10 @@ and distinguishes modality-only notifications. HoverCard entry delay is independ
 rest, and focus delay is bypassed only for an enabled-trigger transfer while already open. See
 [Hover Card](hover-card.md) for independent source/native timing, placeholder, state and lifecycle
 regressions. No old component implementation is involved.
+
+
+Table owns one shared formatting family across committed row/cell ancestry. Natural native content
+widths and viewport size drive column constraints; hover colors do not invalidate those inputs.
+Collapsed-border allocation is separate from row rule paint, and bottom captions reserve ordered
+measured boxes outside the row grid. Static document roles stay distinct from interactive Grid
+policies. See [Table](table.md) for actual source/native evidence and remaining fidelity gates.

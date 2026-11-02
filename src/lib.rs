@@ -43,6 +43,7 @@ pub mod skeleton;
 pub mod spinner;
 pub mod style;
 pub mod switch;
+pub mod table;
 pub mod tabs;
 pub mod text_field;
 pub mod textarea;

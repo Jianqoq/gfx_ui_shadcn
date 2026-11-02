@@ -1,0 +1,231 @@
+//! Source-authored table inputs shared by tests and real native-window acceptance.
+use gfx_ui_shadcn::{
+    gfx_ui::{
+        self,
+        build::Widget,
+        elements::{DynChildren, DynChildrenHandle, Text},
+        layout::StyleExt,
+        prelude::*,
+        text::{TextWeight, TextWrap},
+    },
+    style::Style,
+    table::*,
+    theme::{Mode, Theme},
+};
+use serde_json::Value;
+pub fn cases() -> Value {
+    serde_json::from_str(include_str!("../../tests/fixtures/table-cases.json")).unwrap()
+}
+fn text(host: &DynChildrenHandle, value: &str) -> gfx_ui::errors::Result<()> {
+    let value = value.to_owned();
+    host.push_with::<Text, _>(move |text, _| {
+        text.text(value.clone()).wrap(TextWrap::None);
+        Ok(())
+    })
+    .map_err(anyhow::Error::from)?;
+    Ok(())
+}
+fn cells(
+    host: &DynChildrenHandle,
+    cells: &Value,
+    theme: &Theme,
+    prefix: &str,
+    head: bool,
+) -> gfx_ui::errors::Result<()> {
+    for (i, value) in cells.as_array().unwrap().iter().enumerate() {
+        let theme = theme.clone();
+        let id = format!("{prefix}-{i}");
+        let value = value.clone();
+        let label = value
+            .as_str()
+            .or_else(|| value["text"].as_str())
+            .unwrap()
+            .to_owned();
+        let props = TableCellProps {
+            col_span: value["span"].as_u64().unwrap_or(1) as usize,
+            align: match value["align"].as_str() {
+                Some("right") => CellAlign::Right,
+                Some("center") => CellAlign::Center,
+                _ => CellAlign::Left,
+            },
+        };
+        if head {
+            host.push_with::<TableHead, _>(move |cell, ctx| {
+                cell.configure(ctx, &theme, props)?;
+                cell.automation_id(id);
+                text(&cell.handle(), &label)
+            })
+            .map_err(anyhow::Error::from)?;
+        } else {
+            host.push_with::<TableCell, _>(move |cell, ctx| {
+                cell.configure(ctx, &theme, props)?;
+                cell.automation_id(id);
+                text(&cell.handle(), &label)
+            })
+            .map_err(anyhow::Error::from)?;
+        }
+    }
+    Ok(())
+}
+fn table(
+    host: &DynChildrenHandle,
+    node: &Value,
+    theme: &Theme,
+    prefix: &str,
+) -> gfx_ui::errors::Result<()> {
+    let node = node.clone();
+    let theme = theme.clone();
+    let prefix = prefix.to_owned();
+    host.push_with::<Table, _>(move |table, ctx| {
+        table.configure(ctx, &theme)?;
+        table.automation_id(format!("{prefix}-viewport"));
+        table.inner.content.automation_id(format!("{prefix}-table"));
+        let host = table.handle();
+        let captions: Vec<_> = if let Some(values) = node["captions"].as_array() {
+            values
+                .iter()
+                .enumerate()
+                .map(|(i, text)| {
+                    (
+                        format!("{prefix}-caption-{i}"),
+                        text.as_str().unwrap().to_owned(),
+                    )
+                })
+                .collect()
+        } else {
+            node["caption"]
+                .as_str()
+                .map(|text| (format!("{prefix}-caption"), text.to_owned()))
+                .into_iter()
+                .collect()
+        };
+        for (id, caption) in captions {
+            let theme = theme.clone();
+            host.push_with::<TableCaption, _>(move |part, ctx| {
+                part.configure(ctx, &theme)?;
+                part.automation_id(id);
+                text(&part.handle(), &caption)
+            })
+            .map_err(anyhow::Error::from)?;
+        }
+        let (t, p, n) = (theme.clone(), prefix.clone(), node.clone());
+        host.push_with::<TableHeader, _>(move |header, ctx| {
+            header.configure(ctx, &t)?;
+            header.automation_id(format!("{p}-header"));
+            let (t, p) = (t.clone(), p.clone());
+            header
+                .handle()
+                .push_with::<TableRow, _>(move |row, ctx| {
+                    row.configure(ctx, &t, &TableRowState::default())?;
+                    row.automation_id(format!("{p}-head-row"));
+                    cells(&row.handle(), &n["head"], &t, &format!("{p}-head"), true)
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(())
+        })
+        .map_err(anyhow::Error::from)?;
+        let (t, p, n) = (theme.clone(), prefix.clone(), node.clone());
+        host.push_with::<TableBody, _>(move |body, ctx| {
+            body.configure(ctx, &t)?;
+            body.automation_id(format!("{p}-body"));
+            for (i, values) in n["rows"].as_array().unwrap().iter().enumerate() {
+                let values = values.clone();
+                let (t, p) = (t.clone(), p.clone());
+                let selected = n["selected"].as_u64() == Some(i as u64);
+                body.handle()
+                    .push_with::<TableRow, _>(move |row, ctx| {
+                        let state = TableRowState::default();
+                        state.selected.set(selected);
+                        row.configure(ctx, &t, &state)?;
+                        row.automation_id(format!("{p}-row-{i}"));
+                        cells(&row.handle(), &values, &t, &format!("{p}-cell-{i}"), false)
+                    })
+                    .map_err(anyhow::Error::from)?;
+            }
+            Ok(())
+        })
+        .map_err(anyhow::Error::from)?;
+        if let Some(footer) = node.get("footer") {
+            let (t, p, values) = (theme.clone(), prefix.clone(), footer.clone());
+            host.push_with::<TableFooter, _>(move |footer, ctx| {
+                footer.configure(ctx, &t)?;
+                footer.automation_id(format!("{p}-footer"));
+                let (t, p) = (t.clone(), p.clone());
+                footer
+                    .handle()
+                    .push_with::<TableRow, _>(move |row, ctx| {
+                        row.configure(ctx, &t, &TableRowState::default())?;
+                        row.automation_id(format!("{p}-footer-row"));
+                        cells(
+                            &row.handle(),
+                            &values,
+                            &t,
+                            &format!("{p}-footer-cell"),
+                            false,
+                        )
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })
+            .map_err(anyhow::Error::from)?;
+        }
+        Ok(())
+    })
+    .map_err(anyhow::Error::from)?;
+    Ok(())
+}
+pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<()> {
+    root.width(px(1040.0))
+        .min_height(px(1100.0))
+        .flex_direction(flex_row())
+        .align_items(align_stretch());
+    for (mode, prefix) in [(Mode::Light, "light"), (Mode::Dark, "dark")] {
+        let theme = Theme::new(mode, style);
+        root.handle()
+            .push_with::<DynChildren, _>(move |panel, _| {
+                panel
+                    .width(px(520.0))
+                    .min_height(px(1100.0))
+                    .pad(px(24.0))
+                    .flex_direction(flex_column())
+                    .gap(px(24.0))
+                    .align_items(align_start());
+                panel.surface_mut().color(theme.tokens.get_val().background);
+                for node in cases().as_array().unwrap() {
+                    let (node, t, p) = (node.clone(), theme.clone(), prefix.to_owned());
+                    panel
+                        .handle()
+                        .push_with::<DynChildren, _>(move |section, _| {
+                            section
+                                .width(px(node["width"].as_f64().unwrap() as f32))
+                                .flex_direction(flex_column())
+                                .gap(px(8.0))
+                                .flex_shrink(0.0);
+                            let title = node["id"].as_str().unwrap().to_owned();
+                            let color = t.tokens.get_val().foreground;
+                            section
+                                .handle()
+                                .push_with::<Text, _>(move |text, _| {
+                                    text.text(title.clone())
+                                        .font_size(16.0)
+                                        .line_height(24.0)
+                                        .weight(TextWeight::MEDIUM)
+                                        .color(color);
+                                    Ok(())
+                                })
+                                .map_err(anyhow::Error::from)?;
+                            table(
+                                &section.handle(),
+                                &node,
+                                &t,
+                                &format!("{p}-{}", node["id"].as_str().unwrap()),
+                            )
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+                Ok(())
+            })
+            .map_err(anyhow::Error::from)?;
+    }
+    Ok(())
+}

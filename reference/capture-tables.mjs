@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";import path from "node:path";
+import {createServer} from "vite";import {chromium} from "playwright-core";
+const root=import.meta.dirname,artifacts=path.join(root,"../artifacts");
+const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
+try {
+ await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
+ const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
+ for(const style of ["nova","vega"]) {
+  await page.goto(`http://127.0.0.1:4185/?scene=tables&style=${style}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
+  const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},role:n.tagName.toLowerCase(),padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,background:s.backgroundColor,border:[s.borderTopWidth,s.borderBottomWidth],scrollWidth:n.scrollWidth}}));
+  const get=id=>rows.find(r=>r.id===`light-${id}`);
+  assert.equal(get("default-head-0").font,"14px");assert.equal(get("default-head-0").weight,"500");assert.equal(get("default-caption").box.y>get("default-footer").box.y,true);
+  assert.equal(get("default-cell-0-0").box.width,get("default-head-0").box.width);
+  assert.equal(get("narrow-table").box.width>220,true);
+  assert.equal(get("default-footer-cell-0").weight,"500");
+  assert.equal(get("captions-caption-1").box.y-get("captions-caption-0").box.y,36);
+  await page.screenshot({path:path.join(artifacts,`browser-tables-${style}.png`)});
+  await page.locator('[data-testid="light-default-row-0"]').hover();await page.waitForTimeout(200);
+  const hover=await page.locator('[data-testid="light-default-row-0"]').evaluate(n=>getComputedStyle(n).backgroundColor);
+  await page.screenshot({path:path.join(artifacts,`browser-tables-${style}-hover.png`)});
+  await page.locator('[data-testid="light-narrow-table"]').evaluate(n=>n.parentElement.scrollLeft=80);
+  const scrolled=await page.evaluate(()=>[...document.querySelectorAll('[data-testid^="light-narrow-"]')].map(n=>{const b=n.getBoundingClientRect();return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height}}}));
+  all.push({style,rows,hover,scrolled});
+ }
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(root,"../tests/fixtures/tables-browser.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Table: eight parts, intrinsic shared columns, colspan, bottom captions, empty body, selected/hovered rows and horizontal overflow measured");
+}finally{await browser?.close();await server.close()}

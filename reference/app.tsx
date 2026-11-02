@@ -1,3 +1,4 @@
+import {Tables} from "./tables";
 import {HoverCards} from "./hover-cards";
 import {Tooltips} from "./tooltips";
 import {Bubbles} from "./bubbles";
@@ -282,6 +283,7 @@ function ToggleGroupsPanel({mode}){
 }
 function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
 const scenes: Record<string, () => React.ReactNode> = {
+  tables: () => <Tables style={style} theme={theme}/>,
   "hover-cards": () => <HoverCards style={style} theme={theme}/>,
   "tooltips": () => <Tooltips style={style} theme={theme}/>,
   "bubbles": () => <Bubbles style={style} theme={theme}/>,
