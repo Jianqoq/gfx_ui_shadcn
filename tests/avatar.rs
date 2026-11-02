@@ -1,0 +1,522 @@
+use gfx_ui_shadcn::{
+    avatar::*,
+    gfx_ui::{
+        build::Widget, elements::Text, layout::StyleExt, semantics::SemanticRole,
+        testing::with_build_context, utils::brush::ImageBrush, var::StateCell,
+    },
+    theme::Theme,
+};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
+#[path = "support/frames.rs"]
+mod frames;
+fn fallback(avatar: &Avatar, theme: &Theme, count: Rc<Cell<usize>>) {
+    let context = avatar.context();
+    let theme = theme.clone();
+    avatar
+        .handle()
+        .push_with::<AvatarFallback, _>(move |v, ctx| {
+            v.configure(
+                ctx,
+                &context,
+                &theme,
+                AvatarFallbackProps {
+                    automation_id: Some("fallback"),
+                    ..Default::default()
+                },
+                move |body, _| {
+                    count.set(count.get() + 1);
+                    body.handle()
+                        .push_with::<Text, _>(|t, _| {
+                            t.text("AL".to_owned()).automation_id("initials");
+                            Ok(())
+                        })
+                        .map_err(anyhow::Error::from)?;
+                    Ok(())
+                },
+            )
+        })
+        .unwrap();
+}
+fn image(avatar: &Avatar, state: &AvatarImageState) {
+    let context = avatar.context();
+    let state = state.clone();
+    avatar
+        .handle()
+        .push_with::<AvatarImage, _>(move |v, ctx| {
+            v.configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps {
+                    alt: Some("Profile picture"),
+                    automation_id: Some("image"),
+                },
+                AvatarImageEvents::default(),
+            )
+        })
+        .unwrap();
+}
+#[test]
+fn image_and_fallback_retain_source_lifetimes_instead_of_hiding_old_content() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut avatar = Avatar::build(ctx).unwrap();
+        avatar
+            .configure(ctx, &theme, AvatarProps::default())
+            .unwrap();
+        let source = AvatarImageState::default();
+        let context = avatar.context();
+        image(&avatar, &source);
+        let mounts = Rc::new(Cell::new(0));
+        fallback(&avatar, &theme, mounts.clone());
+        let a = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert!(a.unique_node_by_automation_id("initials").is_some());
+        assert_eq!(context.loading_status().unwrap(), ImageLoadingStatus::Error);
+        assert_eq!(mounts.get(), 1);
+        source.source.set(AvatarImageSource::Loading);
+        frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert_eq!(mounts.get(), 1);
+        let brush = ImageBrush::from_rgba8(1, 1, vec![255, 0, 0, 255]).unwrap();
+        source.source.set(AvatarImageSource::Ready(brush.clone()));
+        let b = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert!(b.unique_node_by_automation_id("initials").is_none());
+        let first = b.unique_node_by_automation_id("image").unwrap();
+        assert_eq!(first.role, SemanticRole::Image);
+        assert_eq!(first.name.as_deref(), Some("Profile picture"));
+        let image_id = first.id;
+        avatar
+            .configure(
+                ctx,
+                &theme,
+                AvatarProps {
+                    size: AvatarSize::Lg,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        let c = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert_eq!(
+            c.unique_node_by_automation_id("image").unwrap().id,
+            image_id
+        );
+        assert_eq!(
+            c.unique_node_by_automation_id("image")
+                .unwrap()
+                .bounds
+                .width,
+            40.0
+        );
+        source.source.set(AvatarImageSource::Error);
+        let d = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert!(d.unique_node_by_automation_id("image").is_none());
+        assert_eq!(mounts.get(), 2);
+        source.source.set(AvatarImageSource::Ready(brush));
+        let e = frames::idle(avatar.as_mut(), ctx, (100.0, 100.0)).unwrap();
+        assert_ne!(
+            e.unique_node_by_automation_id("image").unwrap().id,
+            image_id
+        );
+        assert!(e.nodes.iter().all(|n| !n.focusable && !n.invokable));
+    });
+}
+#[test]
+fn a_retained_avatar_provider_retires_when_its_whole_window_drops() {
+    let avatar = with_build_context(|ctx| Avatar::build(ctx).unwrap());
+    assert!(avatar.context().loading_status().is_err());
+}
+#[test]
+fn loading_callback_observes_previous_provider_status_and_rebinding_does_not_replay_unchanged_status()
+ {
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let context = avatar.context();
+        let state = AvatarImageState::default();
+        let mut image = AvatarImage::build(ctx).unwrap();
+        let seen = Rc::new(RefCell::new(Vec::new()));
+        let out = seen.clone();
+        let provider = context.clone();
+        image
+            .configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps::default(),
+                AvatarImageEvents::new(move |s| {
+                    out.borrow_mut().push((s, provider.loading_status()?));
+                    Ok(())
+                }),
+            )
+            .unwrap();
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(
+            *seen.borrow(),
+            vec![(ImageLoadingStatus::Error, ImageLoadingStatus::Idle)]
+        );
+        let next = AvatarImageState::default();
+        image
+            .configure(
+                ctx,
+                &context,
+                &next,
+                AvatarImageProps::default(),
+                AvatarImageEvents::new(|_| panic!("unchanged status must not replay")),
+            )
+            .unwrap();
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        state.source.set(AvatarImageSource::Loading);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(image.loading_status(), ImageLoadingStatus::Error);
+    });
+}
+#[test]
+fn group_count_observes_hidden_small_descendants_and_live_size_replacement() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut group = AvatarGroup::build(ctx).unwrap();
+        group.configure(ctx, &theme).unwrap();
+        let size = StateCell::new(AvatarSize::Sm);
+        let live = size.clone();
+        let t = theme.clone();
+        group
+            .root
+            .handle()
+            .push_with::<Avatar, _>(move |v, ctx| {
+                v.configure(
+                    ctx,
+                    &t,
+                    AvatarProps {
+                        size_source: Some(&live),
+                        ..Default::default()
+                    },
+                )?;
+                v.visible(false);
+                Ok(())
+            })
+            .unwrap();
+        let t = theme.clone();
+        group
+            .root
+            .handle()
+            .push_with::<AvatarGroupCount, _>(move |v, ctx| {
+                v.configure(ctx, &t)?;
+                v.automation_id("count");
+                Ok(())
+            })
+            .unwrap();
+        let a = frames::idle(group.as_mut(), ctx, (200.0, 100.0)).unwrap();
+        assert_eq!(
+            a.unique_node_by_automation_id("count")
+                .unwrap()
+                .bounds
+                .width,
+            24.0
+        );
+        size.set(AvatarSize::Lg);
+        let b = frames::idle(group.as_mut(), ctx, (200.0, 100.0)).unwrap();
+        assert_eq!(
+            b.unique_node_by_automation_id("count")
+                .unwrap()
+                .bounds
+                .width,
+            40.0
+        );
+    });
+}
+#[test]
+fn failed_foreign_provider_configuration_keeps_existing_image_source() {
+    let foreign = with_build_context(|ctx| Avatar::build(ctx).unwrap());
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let state = AvatarImageState::default();
+        let mut image = AvatarImage::build(ctx).unwrap();
+        image
+            .configure(
+                ctx,
+                &avatar.context(),
+                &state,
+                AvatarImageProps::default(),
+                AvatarImageEvents::default(),
+            )
+            .unwrap();
+        assert!(
+            image
+                .configure(
+                    ctx,
+                    &foreign.context(),
+                    &AvatarImageState::default(),
+                    AvatarImageProps::default(),
+                    AvatarImageEvents::default()
+                )
+                .is_err()
+        );
+        state.source.set(AvatarImageSource::Loading);
+        frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(image.loading_status(), ImageLoadingStatus::Loading);
+    });
+}
+
+#[test]
+fn live_alt_and_automation_props_update_without_remounting_a_loaded_image() {
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let context = avatar.context();
+        let state = AvatarImageState::default();
+        state.source.set(AvatarImageSource::Ready(
+            ImageBrush::from_rgba8(1, 1, vec![0, 0, 0, 255]).unwrap(),
+        ));
+        let mut image = AvatarImage::build(ctx).unwrap();
+        image
+            .configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps {
+                    alt: Some("First"),
+                    automation_id: Some("first"),
+                },
+                AvatarImageEvents::default(),
+            )
+            .unwrap();
+        let a = frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let original = a.unique_node_by_automation_id("first").unwrap().id;
+        image
+            .configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps {
+                    alt: Some("Second"),
+                    automation_id: Some("second"),
+                },
+                AvatarImageEvents::default(),
+            )
+            .unwrap();
+        let b = frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let actual = b
+            .unique_node_by_automation_id("second")
+            .expect("live props must reach the actual loaded element");
+        assert_eq!(actual.id, original);
+        assert_eq!(actual.name.as_deref(), Some("Second"));
+        assert!(b.unique_node_by_automation_id("first").is_none());
+        image
+            .configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps {
+                    alt: Some(""),
+                    automation_id: Some("decorative"),
+                },
+                AvatarImageEvents::default(),
+            )
+            .unwrap();
+        let c = frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert!(!c.nodes.iter().any(|n| n.role == SemanticRole::Image));
+        image
+            .configure(
+                ctx,
+                &context,
+                &state,
+                AvatarImageProps {
+                    alt: Some("Restored"),
+                    automation_id: Some("restored"),
+                },
+                AvatarImageEvents::default(),
+            )
+            .unwrap();
+        let d = frames::idle(image.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(
+            d.unique_node_by_automation_id("restored").unwrap().id,
+            original
+        );
+    });
+}
+
+#[test]
+fn fallback_delay_changes_preserve_the_passed_latch_and_live_content() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut avatar = Avatar::build(ctx).unwrap();
+        avatar
+            .configure(ctx, &theme, AvatarProps::default())
+            .unwrap();
+        let context = avatar.context();
+        let delay = StateCell::new(Some(std::time::Duration::from_secs(86400)));
+        let source = delay.clone();
+        let t = theme.clone();
+        avatar
+            .handle()
+            .push_with::<AvatarFallback, _>(move |v, ctx| {
+                v.configure(
+                    ctx,
+                    &context,
+                    &t,
+                    AvatarFallbackProps {
+                        delay_source: Some(&source),
+                        automation_id: Some("delayed"),
+                        ..Default::default()
+                    },
+                    |body, _| {
+                        body.handle()
+                            .push_with::<Text, _>(|text, _| {
+                                text.text("AL".to_owned());
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    },
+                )
+            })
+            .unwrap();
+        let a = frames::idle(avatar.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert!(a.unique_node_by_automation_id("delayed").is_none());
+        delay.set(None);
+        let b = frames::idle(avatar.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        let id = b.unique_node_by_automation_id("delayed").unwrap().id;
+        delay.set(Some(std::time::Duration::from_secs(86400)));
+        let c = frames::idle(avatar.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert_eq!(c.unique_node_by_automation_id("delayed").unwrap().id, id);
+    });
+}
+#[test]
+fn removing_one_image_resets_the_provider_even_if_another_image_remains_loaded() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut avatar = Avatar::build(ctx).unwrap();
+        avatar
+            .configure(ctx, &theme, AvatarProps::default())
+            .unwrap();
+        let context = avatar.context();
+        let state = AvatarImageState::default();
+        state.source.set(AvatarImageSource::Ready(
+            ImageBrush::from_rgba8(1, 1, vec![0, 0, 0, 255]).unwrap(),
+        ));
+        image(&avatar, &state);
+        let provider = context.clone();
+        let next = state.clone();
+        let (removed, _) = avatar
+            .handle()
+            .push_with::<AvatarImage, _>(move |image, ctx| {
+                image.configure(
+                    ctx,
+                    &provider,
+                    &next,
+                    AvatarImageProps::default(),
+                    AvatarImageEvents::default(),
+                )
+            })
+            .unwrap();
+        fallback(&avatar, &theme, Rc::new(Cell::new(0)));
+        frames::idle(avatar.as_mut(), ctx, (64.0, 64.0)).unwrap();
+        assert_eq!(
+            context.loading_status().unwrap(),
+            ImageLoadingStatus::Loaded
+        );
+        avatar.handle().remove(removed).unwrap();
+        let snapshot = frames::idle(avatar.as_mut(), ctx, (64.0, 64.0)).unwrap();
+        assert_eq!(context.loading_status().unwrap(), ImageLoadingStatus::Idle);
+        assert!(snapshot.unique_node_by_automation_id("fallback").is_some());
+    });
+}
+#[test]
+fn unrepresentable_fallback_delay_is_rejected_before_replacing_existing_configuration() {
+    with_build_context(|ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let provider = avatar.context();
+        let mut fallback = AvatarFallback::build(ctx).unwrap();
+        let theme = Theme::default();
+        fallback
+            .configure(
+                ctx,
+                &provider,
+                &theme,
+                AvatarFallbackProps {
+                    automation_id: Some("kept"),
+                    ..Default::default()
+                },
+                |_, _| Ok(()),
+            )
+            .unwrap();
+        frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert!(
+            fallback
+                .configure(
+                    ctx,
+                    &provider,
+                    &theme,
+                    AvatarFallbackProps {
+                        delay: Some(std::time::Duration::MAX),
+                        ..Default::default()
+                    },
+                    |_, _| panic!("rejected configuration must never mount")
+                )
+                .is_err()
+        );
+        let snapshot = frames::idle(fallback.as_mut(), ctx, (32.0, 32.0)).unwrap();
+        assert!(snapshot.unique_node_by_automation_id("kept").is_some());
+    });
+}
+
+#[test]
+fn retained_image_and_fallback_release_application_callbacks_when_the_window_drops() {
+    let image_token = Rc::new(());
+    let image_weak = Rc::downgrade(&image_token);
+    let fallback_token = Rc::new(());
+    let fallback_weak = Rc::downgrade(&fallback_token);
+    let (_image, _fallback) = with_build_context(move |ctx| {
+        let avatar = Avatar::build(ctx).unwrap();
+        let provider = avatar.context();
+        let mut image = AvatarImage::build(ctx).unwrap();
+        image
+            .configure(
+                ctx,
+                &provider,
+                &AvatarImageState::default(),
+                AvatarImageProps::default(),
+                AvatarImageEvents::new(move |_| {
+                    let _ = Rc::strong_count(&image_token);
+                    Ok(())
+                }),
+            )
+            .unwrap();
+        let mut fallback = AvatarFallback::build(ctx).unwrap();
+        fallback
+            .configure(
+                ctx,
+                &provider,
+                &Theme::default(),
+                AvatarFallbackProps::default(),
+                move |_, _| {
+                    let _ = Rc::strong_count(&fallback_token);
+                    Ok(())
+                },
+            )
+            .unwrap();
+        (image, fallback)
+    });
+    assert!(
+        image_weak.upgrade().is_none(),
+        "a retained image kept the retired window's application callback"
+    );
+    assert!(
+        fallback_weak.upgrade().is_none(),
+        "a retained fallback kept its retired factory captures"
+    );
+}
+
+#[test]
+fn standard_svg_geometry_survives_global_window_pixel_alignment() {
+    with_build_context(|ctx| {
+        ctx.set_pixel_align(true);
+        let mut icon = AvatarIcon::build(ctx).unwrap();
+        assert!(icon.root.get_base().pixel_snap_enabled());
+        icon.configure(ctx,r##"<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8M8 4v8"/></svg>"##).unwrap();
+        assert!(
+            !icon.root.get_base().pixel_snap_enabled(),
+            "SVG auto rendering must retain its 2.5px stroke at 20px without affecting global alignment"
+        );
+    });
+}

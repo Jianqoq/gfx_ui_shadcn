@@ -74,3 +74,5 @@ Native Tooltip Root/Provider/Trigger/Content, shared anchored geometry and remai
 Native link-triggered previews, timed focus/hover and retained content: [Hover Card](docs/hover-card.md).
 
 [Native Table formatting and parity](docs/table.md) documents all eight new parts and remaining gates.
+
+Native image/fallback lifetimes, grouped avatars and real blend-border evidence: [Avatar](docs/avatar.md).

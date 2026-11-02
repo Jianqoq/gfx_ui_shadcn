@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "avatar",
+    "id": "default",
+    "size": "default",
+    "fallback": "AL"
+  },
+  {
+    "kind": "avatar",
+    "id": "small",
+    "size": "sm",
+    "fallback": "AL"
+  },
+  {
+    "kind": "avatar",
+    "id": "large",
+    "size": "lg",
+    "fallback": "AL"
+  },
+  {
+    "kind": "avatar",
+    "id": "portrait",
+    "size": "default",
+    "fallback": "AL",
+    "image": "portrait"
+  },
+  {
+    "kind": "avatar",
+    "id": "wide",
+    "size": "default",
+    "fallback": "AL",
+    "image": "wide"
+  },
+  {
+    "kind": "avatar",
+    "id": "missing",
+    "size": "default",
+    "fallback": "AL",
+    "image": "missing"
+  },
+  {
+    "kind": "avatar",
+    "id": "no-src",
+    "size": "default",
+    "fallback": "AL",
+    "image": "none"
+  },
+  {
+    "kind": "avatar",
+    "id": "badge-default",
+    "size": "default",
+    "fallback": "AL",
+    "badge": true,
+    "icon": true
+  },
+  {
+    "kind": "avatar",
+    "id": "badge-small",
+    "size": "sm",
+    "fallback": "AL",
+    "badge": true,
+    "icon": true
+  },
+  {
+    "kind": "avatar",
+    "id": "badge-large",
+    "size": "lg",
+    "fallback": "AL",
+    "badge": true,
+    "icon": true
+  },
+  {
+    "kind": "group",
+    "id": "group-default",
+    "children": [
+      {
+        "kind": "avatar",
+        "id": "group-default-a",
+        "size": "default",
+        "fallback": "AL"
+      },
+      {
+        "kind": "avatar",
+        "id": "group-default-b",
+        "size": "default",
+        "fallback": "AL"
+      },
+      {
+        "kind": "count",
+        "id": "group-default-count",
+        "text": "+3"
+      }
+    ]
+  },
+  {
+    "kind": "group",
+    "id": "group-large",
+    "children": [
+      {
+        "kind": "avatar",
+        "id": "group-large-a",
+        "size": "lg",
+        "fallback": "AL"
+      },
+      {
+        "kind": "avatar",
+        "id": "group-large-b",
+        "size": "lg",
+        "fallback": "AL"
+      },
+      {
+        "kind": "count",
+        "id": "group-large-count",
+        "icon": true
+      }
+    ]
+  },
+  {
+    "kind": "group",
+    "id": "group-mixed",
+    "children": [
+      {
+        "kind": "avatar",
+        "id": "group-mixed-a",
+        "size": "lg",
+        "fallback": "AL"
+      },
+      {
+        "kind": "avatar",
+        "id": "group-mixed-b",
+        "size": "sm",
+        "fallback": "AL"
+      },
+      {
+        "kind": "count",
+        "id": "group-mixed-count",
+        "icon": true
+      }
+    ]
+  },
+  {
+    "kind": "group",
+    "id": "group-hidden",
+    "children": [
+      {
+        "kind": "avatar",
+        "id": "group-hidden-small",
+        "size": "sm",
+        "fallback": "AL",
+        "hidden": true
+      },
+      {
+        "kind": "avatar",
+        "id": "group-hidden-large",
+        "size": "lg",
+        "fallback": "AL"
+      },
+      {
+        "kind": "count",
+        "id": "group-hidden-count",
+        "text": "+2"
+      }
+    ]
+  },
+  {
+    "kind": "count",
+    "id": "standalone-count",
+    "text": "+4"
+  }
+]

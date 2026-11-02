@@ -239,10 +239,20 @@
         "AvatarGroupCount",
         "AvatarImage"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/avatar.rs",
+      "semantic_tests": [
+        "tests/avatar.rs",
+        "src/avatar/children.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-avatars-nova.png",
+        "docs/screenshots/browser-avatars-nova.png",
+        "docs/screenshots/native-avatars-nova.json",
+        "docs/screenshots/native-avatars-vega.png",
+        "docs/screenshots/browser-avatars-vega.png",
+        "docs/screenshots/native-avatars-vega.json"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

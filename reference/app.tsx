@@ -1,3 +1,4 @@
+import {Avatars} from "./avatars";
 import {Tables} from "./tables";
 import {HoverCards} from "./hover-cards";
 import {Tooltips} from "./tooltips";
@@ -283,6 +284,7 @@ function ToggleGroupsPanel({mode}){
 }
 function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
 const scenes: Record<string, () => React.ReactNode> = {
+  avatars: () => <Avatars style={style} theme={theme}/>,
   tables: () => <Tables style={style} theme={theme}/>,
   "hover-cards": () => <HoverCards style={style} theme={theme}/>,
   "tooltips": () => <Tooltips style={style} theme={theme}/>,

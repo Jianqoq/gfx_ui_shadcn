@@ -867,3 +867,13 @@ source collapsed-border allocation, bottom captions, retained row color input an
 content scrolling. Source/body column widths and lifetime/edge behavior are tested independently.
 [Table](table.md) records the remaining gates. Status is now 35 in_progress / 29 pending /
 0 verified; the full 64-component registry and actual App migration/legacy retirement remain required.
+
+
+## Native Avatar parts
+
+All six source Avatar parts now have independent native composition, shared-cache decoded image
+cover, conditional fallback content, weak provider lifetimes and actual mixed border paint.
+Both official styles/themes have real source/native capture evidence: 200 nonempty boxes, 56
+integer-axis image/border/blend pixel samples and 320 SVG stroke transect samples. [Avatar](avatar.md) records ownership semantics,
+regressions and the remaining required timed/resource/nested/DPR/accessibility gates. It remains
+in_progress and is not a claim that the full library or App migration is complete.
