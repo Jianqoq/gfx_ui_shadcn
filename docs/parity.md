@@ -794,11 +794,12 @@ The full target remains 64 components/387 exports, App migration and legacy reti
 
 ## Native Breadcrumb
 
-All seven source exports now have independent native parts. Eight actual native/browser scenes
-cover Nova/Vega, Light/Dark and 640/320px windows, with 120 matching exposed boxes (maximum delta
-0.014648px), settled hover screenshots and matching native Enter/Space/Tab navigation. Current-page
+All seven source exports now have independent native parts. Sixteen actual native/browser scenes
+cover Nova/Vega, Light/Dark, 640/320px windows and inherited default/custom colors, with 240 matching
+exposed boxes (maximum delta 0.014648px) and matching native Enter/Space/Tab navigation. Current-page
 semantics and visible text use one live source; the failed-first missing-name case is fixed at
 that source. Default/custom separators, placeholders, retirement and node identity have focused
-tests. [Breadcrumb](breadcrumb.md) records the remaining inherited-color transition, RTL, arbitrary
-render and complete override gates. The inventory is now 30 in progress, 34 pending and zero fully
+tests. Fifty-six independent browser samples verify the inherited color transition; actual
+custom-color captures verify separator/ellipsis currentColor paint. [Breadcrumb](breadcrumb.md)
+records the remaining RTL, arbitrary render and complete override gates. The inventory is now 30 in progress, 34 pending and zero fully
 verified; the whole registry, App migration and legacy dependency retirement remain open.

@@ -37,10 +37,11 @@ and the ellipsis surface is 20px square.
   fixture only, excluded from the Rust package. The native fixture authors the same explicit
   column and 14px body declarations; relying on primitive defaults initially produced a row,
   caught by a failed-first cross-renderer layout comparison.
-- Eight actual native windows and eight browser scenes cover Nova/Vega, Light/Dark, 640px/320px
-  widths, wrapping, default/custom separators, placeholders, current pages and link hover paint.
+- Sixteen actual native windows and sixteen browser scenes cover Nova/Vega, Light/Dark,
+  640px/320px widths and default/custom parent text colors, wrapping, default/custom separators,
+  placeholders, current pages and link hover paint.
   The same Enter, Space, Tab and pointer transactions pass in each renderer.
-- tools/compare_breadcrumbs.py compares 120 exposed boxes and focus eligibility. Maximum measured
+- tools/compare_breadcrumbs.py compares 240 exposed boxes and focus eligibility. Maximum measured
   difference is 0.014648px. Decorative roots are absent from the native semantic tree as required.
   The separate 16px fixture heading's known optical-size glyph advance is excluded from width
   comparison; its stack position/height and all component boxes remain checked. There is no
@@ -50,15 +51,42 @@ Reproduce with cargo test --release --features dx12 --test breadcrumb, node refe
 node reference/capture-breadcrumbs.mjs, and the breadcrumbs example with SHADCN_CAPTURE=1,
 SHADCN_STYLE=nova/vega, SHADCN_MODE=light/dark, SHADCN_WIDTH=640/320, followed by
 python tools/compare_breadcrumbs.py. Original-size baseline and hovered screenshots are retained
-under docs/screenshots for all eight cases.
-This checkpoint passed all 320 release tests, formatting and strict all-target release Clippy.
+under docs/screenshots for all sixteen cases. Set SHADCN_CUSTOM_COLOR=1 for the custom parent
+color cases; leave it absent for the default palette.
+
+## Inherited color and source transitions
+
+BreadcrumbLink reads its actual native ancestors before applying its own animated declaration.
+Excluding the link itself prevents animated paint from feeding back into the resting color. It
+uses the existing retained 150ms transition: hover, reversal, live palette changes and Instant
+policy retarget paint without rebuilding nodes, shaping text again or walking ancestors each
+frame. Native non-solid text brushes remain inherited at rest; CSS color transitions apply to
+solid colors, with a discrete hover override for that native-only extension.
+
+The separator and ellipsis now opt into Core SVG currentColor inheritance from real native
+ancestors, instead of freezing the theme's muted color during configuration. This fixes the
+source of the custom-parent-color mismatch. Explicit SVG colors retain their separate opt-out.
+Core's published 758769a2 revision owns the reading lifecycle, reparent/source invalidation and
+paint-only SVG update. Its 1,311 release checks include 30 actual GPU captures across three
+DPI scales, immediate/retained recording and inherited/explicit/default/alpha color changes.
+
+reference/capture-breadcrumb-color-transitions.mjs generates eight independent browser ramps
+from the real pinned component's computed endpoints, 150ms duration and standard easing. The
+56 browser color samples are checked by src/motion/tests.rs within one RGBA unit. They exercise
+both styles, both themes and custom inherited red, using the browser's interpolation rather
+than native math to produce the expectations. Existing retarget/reversal/Instant/retirement
+regressions continue to apply to the same transition engine.
+
+tests/breadcrumb.rs also changes a mounted parent's color without reconfiguring links or icons;
+source declarations and node identities stay correct. tools/compare_breadcrumbs.py checks that
+both implementations' hidden separator/ellipsis pixels actually inherit the custom red. This
+covers paint absent from the semantic tree, not just matching boxes or role metadata.
+
+This checkpoint passed all 322 release tests, formatting and strict all-target release Clippy.
 
 ## Remaining completion gates
 
-This entry is in_progress. Source transition-colors timing still needs the inherited resting
-color and retargeting behavior, not just the proven settled hover paint. SVG currentColor under
-arbitrary caller text-color declarations, CSS-inherited RTL flipping, arbitrary non-text Link
-render adapters, complete attribute override precedence and additional wrapped-content/DPR
-cases remain unverified. These are required remaining work, not exceptions that redefine parity.
+This entry is in_progress. CSS-inherited RTL flipping, arbitrary non-text Link render adapters,
+complete attribute override precedence and additional wrapped-content/DPR cases remain unverified. These are required remaining work, not exceptions that redefine parity.
 The full 64-component/387-export registry, App migration and retirement of the old dependency
 remain unfinished.

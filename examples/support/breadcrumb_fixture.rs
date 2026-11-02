@@ -54,6 +54,15 @@ impl Trail {
         self.root.width(pct(100.0)).automation_id("breadcrumb");
         self.list.configure(ctx, theme)?;
         self.list.width(pct(100.0)).automation_id("list");
+        if std::env::var_os("SHADCN_CUSTOM_COLOR").is_some() {
+            ctx.provide_text_style(
+                self.list.id(),
+                gfx_ui::text::TextStyle {
+                    color: Some(gfx_ui::Brush::Solid(gfx_ui::Color::rgb(180, 35, 24))),
+                    ..Default::default()
+                },
+            )?;
+        }
         for (part, id) in [
             (&mut self.first, "first"),
             (&mut self.collapsed, "collapsed"),
@@ -84,12 +93,12 @@ impl Trail {
             part.automation_id(id);
         }
         for part in [&mut self.sep1, &mut self.sep2, &mut self.sep3] {
-            part.configure(theme)?;
+            part.configure(ctx)?;
         }
         self.sep1.automation_id("sep1");
         self.sep2.automation_id("sep2");
         self.sep3.automation_id("sep3");
-        self.more.configure(theme)?;
+        self.more.configure(ctx)?;
         self.more.automation_id("more");
         self.page.configure(
             ctx,

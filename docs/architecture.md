@@ -824,3 +824,12 @@ implicit DOM text node. Current-page state is independent of selection. Decorati
 whole semantic subtree. The List reads the actual viewport for Vega's breakpoint; width changes
 and style/palette updates retain authored parts. See [Breadcrumb](breadcrumb.md) for original
 native/browser evidence, failed-first fixes and remaining inherited-color/RTL/render gates.
+
+
+Native inherited color consumers use Core TextColorReading with an explicit scope. Animated
+text paint reads ancestors only; SVG currentColor includes its owner's declaration. This shares
+actual text-style precedence without self-feedback, per-frame tree scans or font shaping. The
+owner/window retires source watches even if a consumer retains the reading. Consumers prepare
+readings before layout, and SVG rejects a stale recording if the source changes afterward.
+Breadcrumb links use the same retargetable motion engine as the existing controls; decorative
+SVGs inherit native caller colors instead of binding a frozen theme token.

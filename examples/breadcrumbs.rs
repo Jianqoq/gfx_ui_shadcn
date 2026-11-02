@@ -34,7 +34,12 @@ fn main() -> anyhow::Result<()> {
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
         let style = std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".to_owned());
         let mode = std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".to_owned());
-        let prefix = format!("artifacts/native-breadcrumbs-{style}-{mode}-{width}");
+        let variant = if std::env::var_os("SHADCN_CUSTOM_COLOR").is_some() {
+            "-custom"
+        } else {
+            ""
+        };
+        let prefix = format!("artifacts/native-breadcrumbs-{style}-{mode}-{width}{variant}");
         window = window.spawn_automation_test(
             1,
             AutomationScenario::new("native-breadcrumb").step(

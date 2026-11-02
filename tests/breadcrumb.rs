@@ -173,3 +173,55 @@ fn a_retained_page_cannot_be_reconfigured_in_another_window_or_after_removal() {
         );
     });
 }
+
+#[test]
+fn an_inherited_parent_color_can_change_without_reconfiguring_links_or_decorations() {
+    use gfx_ui_shadcn::gfx_ui::{
+        Brush, Color,
+        animation::VisualTransition,
+        text::{TextColorScope, TextStyle},
+        var::State,
+    };
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = fixture::Scene::build(ctx).unwrap();
+        let theme = Theme::default();
+        theme.motion.set(VisualTransition::Instant);
+        scene.configure(ctx, &theme).unwrap();
+        let color = State::new(TextStyle {
+            color: Some(Brush::Solid(Color::rgb(180, 35, 24))),
+            ..Default::default()
+        });
+        ctx.provide_text_style(scene.trail.list.id(), &color)
+            .unwrap();
+        let ids = [
+            scene.trail.home.id(),
+            scene.trail.sep1.content.id(),
+            scene.trail.more.icon.id(),
+        ];
+        let link = ctx
+            .text_color_reader(scene.trail.home.id(), TextColorScope::SelfAndAncestors)
+            .unwrap();
+        frames::idle(scene.as_mut(), ctx, (640.0, 360.0)).unwrap();
+        link.prepare(ctx).unwrap();
+        assert_eq!(
+            *link.source().get_ref(),
+            Some(Brush::Solid(Color::rgb(180, 35, 24)))
+        );
+        color.update(|style| style.color = Some(Brush::Solid(Color::rgb(20, 90, 180))));
+        frames::idle(scene.as_mut(), ctx, (640.0, 360.0)).unwrap();
+        link.prepare(ctx).unwrap();
+        assert_eq!(
+            *link.source().get_ref(),
+            Some(Brush::Solid(Color::rgb(20, 90, 180)))
+        );
+        assert_eq!(
+            ids,
+            [
+                scene.trail.home.id(),
+                scene.trail.sep1.content.id(),
+                scene.trail.more.icon.id()
+            ]
+        );
+    });
+}
