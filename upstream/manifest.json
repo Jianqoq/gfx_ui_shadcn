@@ -1426,7 +1426,9 @@
         "src/select/skin.rs",
         "tests/select.rs",
         "src/select/position.rs",
-        "src/select/scroll.rs"
+        "src/select/scroll.rs",
+        "src/select/content/paint.rs",
+        "src/select/content/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",

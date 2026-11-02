@@ -1,0 +1,104 @@
+//! Drive the real retained popup through close-start, without sleeps or a test-only animation API.
+use super::*;
+use crate::select::{
+    Select, SelectEvents, SelectItem, SelectItemProps, SelectState, SelectTrigger,
+    SelectTriggerProps, SelectValue,
+};
+use crate::test_frames as frames;
+use std::cell::RefCell;
+#[component(hierarchy:root {select trigger})]
+struct Host {
+    #[child]
+    root: DynChildren,
+    #[child]
+    select: Select<String>,
+    #[child]
+    trigger: SelectTrigger<String, SelectValue>,
+}
+#[test]
+fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let mut host = Host::build(ctx).unwrap();
+        host.width(px(760.)).height(px(640.));
+        let theme = Theme::default();
+        theme.motion.set(VisualTransition::Instant);
+        let state = SelectState::new(Some("apple".to_owned()));
+        host.select
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let context = host.select.context();
+        host.trigger
+            .configure(ctx, &theme, &context, SelectTriggerProps::default())
+            .unwrap();
+        host.trigger
+            .width(px(220.))
+            .position(absolute())
+            .inset_left(px(100.))
+            .inset_top(px(200.));
+        host.trigger
+            .content_mut()
+            .configure(ctx, &context, "Choose")
+            .unwrap();
+        let paint = Rc::new(RefCell::new(None));
+        let captured = paint.clone();
+        let palette = theme.clone();
+        host.select
+            .set_content::<DynChildren, _>(
+                ctx,
+                &theme,
+                SelectContentProps {
+                    align_item_with_trigger: false,
+                    ..Default::default()
+                },
+                move |content, _ctx, c| {
+                    captured.replace(Some((
+                        content.layout.matrix.clone(),
+                        content.progress.clone(),
+                    )));
+                    let palette = palette.clone();
+                    let c = c.clone();
+                    content
+                        .body_mut()
+                        .handle()
+                        .push_with::<SelectItem<String>, _>(move |item, ctx| {
+                            item.configure(
+                                ctx,
+                                &palette,
+                                &c,
+                                SelectItemProps::new("apple".into(), "Apple"),
+                            )
+                        })
+                        .map_err(anyhow::Error::from)?;
+                    Ok(())
+                },
+            )
+            .unwrap();
+        state.open.set(true);
+        frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
+        let (matrix, progress) = paint.borrow().clone().unwrap();
+        let opened = matrix.get_val();
+        assert_eq!(progress.get_val(), 1.);
+        assert!(opened.as_coeffs()[4] > 50.);
+        theme
+            .motion
+            .set(VisualTransition::Animated(Duration::from_millis(100)));
+        state.open.set(false);
+        frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
+        assert_eq!(
+            progress.get_val(),
+            1.,
+            "close-start must retain the previous visible sample"
+        );
+        assert_eq!(
+            matrix.get_val(),
+            opened,
+            "exit paint must not jump to the neutral owner's origin"
+        );
+        theme.motion.set(VisualTransition::Instant);
+        frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
+        assert_eq!(progress.get_val(), 0.);
+    });
+}

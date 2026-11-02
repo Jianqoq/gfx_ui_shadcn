@@ -280,7 +280,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | pending |  | 0 | 0 |
 | scroll-area | pending |  | 0 | 0 |
-| select | in_progress |  | 8 | 12 |
+| select | in_progress |  | 10 | 12 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | pending |  | 0 | 0 |

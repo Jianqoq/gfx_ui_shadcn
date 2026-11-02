@@ -56,3 +56,7 @@ pub mod tooltip;
 pub use gfx_ui;
 
 mod scoped;
+
+#[cfg(test)]
+#[path = "../tests/support/frames.rs"]
+mod test_frames;

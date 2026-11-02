@@ -1,6 +1,7 @@
 //! Retained native popup: the closed collection remains measurable, but paint/input/AX are inert.
 mod layout;
 mod lifecycle;
+mod paint;
 use super::{
     SelectContext, SelectScrollContext, SelectScrollDownButton, SelectScrollUpButton, model::Model,
     scroll::Scroll,
@@ -248,12 +249,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 VisualTransition::Animated(Duration::from_millis(100))
             }
         });
-        self.progress = crate::motion::bind(
+        self.progress = crate::motion::bind_with_easing(
             ctx,
             self.id(),
             &self.bindings,
             target.as_state(),
             policy.as_state(),
+            crate::motion::css_ease,
         );
         let l = Rc::downgrade(&lifecycle);
         self.bindings.watch(&self.progress, move |p| {
@@ -330,3 +332,6 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     }
 }
 crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>] SelectContent<T,W> => Surface<W>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::measured,portal_hit:Self::portal_hit);
+
+#[cfg(test)]
+mod tests;

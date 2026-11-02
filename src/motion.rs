@@ -20,6 +20,13 @@ pub(crate) fn standard(time: f32) -> f32 {
 
 /// Cubic timing with horizontal endpoint tangents and the supplied x control points.
 pub(crate) fn ease(time: f32, first: f64, second: f64) -> f32 {
+    cubic_bezier(time, first, 0.0, second, 1.0)
+}
+/// CSS animation's default `ease`, distinct from Tailwind's color-transition curve.
+pub(crate) fn css_ease(time: f32) -> f32 {
+    cubic_bezier(time, 0.25, 0.1, 0.25, 1.0)
+}
+fn cubic_bezier(time: f32, first: f64, first_y: f64, second: f64, second_y: f64) -> f32 {
     if !time.is_finite() {
         return time;
     }
@@ -41,7 +48,7 @@ pub(crate) fn ease(time: f32, first: f64, second: f64) -> f32 {
         }
     }
     let u = (lo + hi) * 0.5;
-    (3.0 * (1.0 - u) * u * u + u * u * u) as f32
+    (3.0 * (1.0 - u).powi(2) * u * first_y + 3.0 * (1.0 - u) * u * u * second_y + u * u * u) as f32
 }
 
 pub(crate) trait Value: Copy + PartialEq + 'static {
@@ -180,6 +187,16 @@ pub(crate) fn bind<T: Value>(
     source: &StateCell<T>,
     transition: &StateCell<VisualTransition>,
 ) -> StateCell<T> {
+    bind_with_easing(ctx, owner, scope, source, transition, standard)
+}
+pub(crate) fn bind_with_easing<T: Value>(
+    ctx: &mut BuildContext,
+    owner: ElementId,
+    scope: &Bindings,
+    source: &StateCell<T>,
+    transition: &StateCell<VisualTransition>,
+    easing: fn(f32) -> f32,
+) -> StateCell<T> {
     let track = Rc::new(Track::new(source.get_val()));
     let frame = track.clone();
     let (id, trigger) = ctx
@@ -211,7 +228,7 @@ pub(crate) fn bind<T: Value>(
     scope.watch(inputs.as_state(), move |(next, policy)| {
         if let Some(duration) = track.retarget(next, policy) {
             watcher.animate(
-                standard,
+                easing,
                 duration,
                 Duration::ZERO,
                 [

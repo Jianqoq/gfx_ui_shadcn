@@ -1,5 +1,5 @@
 //! Initial selected alignment freezes its anchor; ordinary positioning continues tracking it.
-use super::{SelectContentProps, Surface};
+use super::{SelectContentProps, Surface, paint};
 use crate::select::{
     model::Model,
     position::{AlignedInput, aligned},
@@ -147,7 +147,11 @@ impl Layout {
         let max_height = available.min(f64::from(self.props.max_height));
         scroll.0.max_height.set(max_height);
         if !open {
-            self.matrix.set_if_changed(Affine::IDENTITY);
+            // Logical close retires input/AX immediately, but retained exit paint still needs
+            // its accepted placement and CSS transform origin until opacity reaches zero.
+            if let Some(p) = self.placement {
+                self.project(ctx, s.popup.as_ref(), p, progress, false)?;
+            }
             return Ok(false);
         }
         if !self.was_open {
@@ -246,35 +250,36 @@ impl Layout {
             (p.x, p.y, height, p.origin, p.side)
         };
         scroll.metrics(content, height);
-        let parent = s.popup.get_base().get_parent_pos();
-        let local = ctx.tree.layout(s.popup.id())?.location;
-        let scale = f64::from(ctx.scale_factor());
-        let x = (x * scale + 0.5).floor() / scale;
-        let y = (y * scale + 0.5).floor() / scale;
-        let left = f64::from(1. - progress);
-        let (dx, dy) = if self.props.align_item_with_trigger {
-            (0., 0.)
-        } else {
-            match side {
-                Side::Top => (0., 8.),
-                Side::Bottom => (0., -8.),
-                Side::Left | Side::InlineStart => (8., 0.),
-                _ => (-8., 0.),
-            }
+        let placement = Placement {
+            x,
+            y,
+            side,
+            origin,
+            align: self.props.position.align,
+            anchor_hidden: false,
         };
-        let zoom = if self.props.align_item_with_trigger {
-            1.
-        } else {
-            0.95 + 0.05 * f64::from(progress)
-        };
-        self.matrix.set_if_changed(
-            Affine::translate((
-                x - f64::from(parent.0 + local.x) + dx * left,
-                y - f64::from(parent.1 + local.y) + dy * left,
-            )) * Affine::translate(origin)
-                * Affine::scale(zoom)
-                * Affine::translate((-origin.0, -origin.1)),
-        );
+        self.placement = Some(placement);
+        self.project(ctx, s.popup.as_ref(), placement, progress, true)?;
         Ok(true)
+    }
+    fn project(
+        &self,
+        ctx: &SceneCtx,
+        popup: &Rect,
+        placement: Placement,
+        progress: f32,
+        entering: bool,
+    ) -> anyhow::Result<()> {
+        let parent = popup.get_base().get_parent_pos();
+        let local = ctx.tree.layout(popup.id())?.location;
+        self.matrix.set_if_changed(paint::matrix(paint::Paint {
+            placement,
+            owner: (f64::from(parent.0 + local.x), f64::from(parent.1 + local.y)),
+            scale: f64::from(ctx.scale_factor()),
+            progress,
+            align_item: self.props.align_item_with_trigger,
+            entering,
+        }));
+        Ok(())
     }
 }

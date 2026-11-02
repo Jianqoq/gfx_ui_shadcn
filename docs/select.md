@@ -82,6 +82,15 @@ required; the existence of these boundaries is not evidence that every source ed
   actual background/selection/separator/ring samples across both styles/themes. Full glyph
   raster, all animation samples and exhaustive interaction parity remain unverified.
 
+`reference/capture-select-motion.mjs` pauses the actual official CSS animations at 0/25/50/75%
+for both styles and both phases. All 16 sampled opacity/geometry frames match the native paint
+projection. The source uses 100ms CSS `ease`, not the color transition's cubic-bezier(.4,0,.2,1).
+Only entry has the side-dependent 8px slide; exit fades/zooms about its retained transform origin.
+The real retained-widget close-start regression first failed with an identity matrix instead of
+its accepted (100,236) placement. Close now retires input/AX while continuing to project exit paint.
+The generic transition helper accepts an explicit easing; existing controls retain their original
+curve. Interrupted/overlapping animation and full native intermediate-raster review are still gates.
+
 Several regressions failed before their fixes: closed Home/End opening, delayed items losing
 initial highlight, hook-drop teardown leaving retained scrolling live, repeated dimension binding
 preventing quiescence, and measurement using a stale collection before the new native items were
@@ -107,8 +116,9 @@ Popup examples: [Nova light native](screenshots/native-select-popup-nova-light-s
 - Mouse press/drag/release selection and the source's delay/movement guards, touch modality,
   arrow hover timing/growth and wheel interaction in actual windows, not just pure calculations.
 - Full Tab/outside/Escape boundaries, blur/typeahead reset, resize-close and focus removal policies;
-  event completion/reentrancy and retained normal-positioning 100ms entry/exit paint. In particular,
-  closing paint must retain/project placement while fading, rather than resetting its matrix.
+  event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
+  surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
+  close-start retained placement now have source-frame and real-widget regression evidence.
 - Truly empty/force-open/read-only collections, runtime hidden/removed items, custom/rich item
   composition, multiple/nullable values, RTL and transformed/DPR layout/interaction captures.
 - Form/Field integration and complete native accessibility relations, including controls,

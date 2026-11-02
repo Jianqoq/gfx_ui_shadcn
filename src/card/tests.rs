@@ -1,6 +1,5 @@
-#[path = "../../tests/support/frames.rs"]
-mod frames;
 use super::*;
+use crate::test_frames as frames;
 use crate::{style::Style, theme::Theme};
 use gfx_ui::build::Widget;
 use gfx_ui::{
