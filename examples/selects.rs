@@ -3,6 +3,10 @@
 mod capture;
 #[path = "support/select_fixture.rs"]
 mod fixture;
+#[path = "selects/focus.rs"]
+mod focus;
+#[path = "support/select_focus_fixture.rs"]
+mod focus_fixture;
 #[path = "selects/pointer.rs"]
 mod pointer;
 #[path = "selects/popup.rs"]
@@ -27,7 +31,12 @@ struct Scene {
 impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, _: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        fixture::populate(
+        let populate = if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
+            focus_fixture::populate
+        } else {
+            fixture::populate
+        };
+        populate(
             &mut self.root,
             if std::env::var("SHADCN_STYLE").as_deref() == Ok("vega") {
                 Style::Vega
@@ -87,7 +96,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if std::env::var_os("SHADCN_SELECT_POINTER").is_some() {
+            if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
+                focus::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_POINTER").is_some() {
                 pointer::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_POPUP").is_some() {
                 popup::scenario(style)

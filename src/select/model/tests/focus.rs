@@ -1,0 +1,235 @@
+use super::*;
+#[test]
+fn focus_opening_starts_a_new_search_before_space_or_the_next_character() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        let now = Instant::now();
+        m.typeahead_at('b', now).unwrap();
+        assert!(state.selected(&"blueberry".into()));
+        state.open.set(true);
+        m.prepare(ctx).unwrap();
+        assert_eq!(
+            m.character(
+                &gfx_ui::input::Key::Named(NamedKey::Space),
+                gfx_ui::input::ModifiersState::empty()
+            ),
+            None,
+            "opening must reset before deciding whether Space continues typing"
+        );
+        m.typeahead_at('a', now + Duration::from_millis(16))
+            .unwrap();
+        assert_eq!(m.active().get_val(), Some(nodes[0].id()));
+    });
+}
+#[test]
+fn focus_only_the_open_highlighted_item_joins_the_tab_order_including_disabled_navigation() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        state.open.set(true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        assert!(host.c.interaction_handle().is_tab_stop());
+        assert!(!host.a.interaction_handle().is_tab_stop());
+        m.highlight(&nodes[1]);
+        m.prepare(ctx).unwrap();
+        assert!(host.b.interaction_handle().is_tab_stop());
+        assert!(!host.c.interaction_handle().is_tab_stop());
+        state.open.set(false);
+        m.prepare(ctx).unwrap();
+        assert!(!host.b.interaction_handle().is_tab_stop());
+    });
+}
+
+#[test]
+fn focus_closed_retained_content_withdraws_alignment_before_the_next_trigger_press() {
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let bindings = Bindings::default();
+        m.register_popup(host.b.id(), true, &bindings);
+        assert!(
+            !m.popup_aligned(),
+            "a force-mounted closed portal is not actively aligned"
+        );
+        state.open.set(true);
+        m.set_popup_aligned(true);
+        state.open.set(false);
+        assert!(
+            !m.popup_aligned(),
+            "closed retained geometry cannot close a fresh pointer opening on focus"
+        );
+    });
+}
+
+#[test]
+fn focus_origin_drives_reverse_portal_exit_without_changing_scripted_or_modality_only_focus() {
+    use gfx_ui::interaction::component_event::{FocusOrigin, Focused};
+    for (origin, aligned, modality, expected) in [
+        (
+            FocusOrigin::KeyboardNavigation { reverse: true },
+            true,
+            false,
+            vec![SelectChangeReason::FocusOut, SelectChangeReason::None],
+        ),
+        (
+            FocusOrigin::KeyboardNavigation { reverse: true },
+            false,
+            false,
+            vec![SelectChangeReason::FocusOut],
+        ),
+        (
+            FocusOrigin::Programmatic,
+            true,
+            false,
+            vec![SelectChangeReason::None],
+        ),
+        (FocusOrigin::Programmatic, false, false, vec![]),
+        (
+            FocusOrigin::Pointer,
+            true,
+            false,
+            vec![SelectChangeReason::None],
+        ),
+        (FocusOrigin::Programmatic, true, true, vec![]),
+    ] {
+        with_build_context(|ctx| {
+            let host = Host::build(ctx).unwrap();
+            let m = Model::new(ctx, host.root.as_ref()).unwrap();
+            let state = SelectState::new(Some("banana".to_owned()));
+            state.open.set(true);
+            let log = Rc::new(RefCell::new(Vec::new()));
+            let out = log.clone();
+            m.configure(
+                ctx,
+                &state,
+                SelectEvents {
+                    on_open_change: Some(Rc::new(move |_, e| {
+                        out.borrow_mut().push(e.reason);
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            m.0.trigger.set(Some(host.a.id()));
+            m.register_popup(host.c.id(), aligned, &Bindings::default());
+            m.trigger_focused(
+                ctx,
+                Focused {
+                    id: host.a.id(),
+                    related_target: Some(if modality { host.a.id() } else { host.c.id() }),
+                    origin,
+                    focus_visible: true,
+                },
+            )
+            .unwrap();
+            assert_eq!(*log.borrow(), expected);
+        });
+    }
+}
+
+#[test]
+fn focus_reverse_exit_preserves_controlled_open_and_independent_cancellation() {
+    use gfx_ui::interaction::component_event::{FocusOrigin, Focused};
+    for (controlled, cancel_focus_out, cancel_none, open) in [
+        (true, false, false, true),
+        (false, true, false, false),
+        (false, false, true, false),
+        (false, true, true, true),
+    ] {
+        with_build_context(|ctx| {
+            let host = Host::build(ctx).unwrap();
+            let m = Model::new(ctx, host.root.as_ref()).unwrap();
+            let mut state = SelectState::new(Some("banana".to_owned()));
+            state.controlled_open = controlled;
+            state.open.set(true);
+            let log = Rc::new(RefCell::new(Vec::new()));
+            let out = log.clone();
+            m.configure(
+                ctx,
+                &state,
+                SelectEvents {
+                    on_open_change: Some(Rc::new(move |_, e| {
+                        out.borrow_mut().push(e.reason);
+                        if (e.reason == SelectChangeReason::FocusOut && cancel_focus_out)
+                            || (e.reason == SelectChangeReason::None && cancel_none)
+                        {
+                            e.cancel();
+                        }
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            m.0.trigger.set(Some(host.a.id()));
+            m.register_popup(host.c.id(), true, &Bindings::default());
+            m.trigger_focused(
+                ctx,
+                Focused {
+                    id: host.a.id(),
+                    related_target: Some(host.c.id()),
+                    origin: FocusOrigin::KeyboardNavigation { reverse: true },
+                    focus_visible: true,
+                },
+            )
+            .unwrap();
+            assert_eq!(
+                *log.borrow(),
+                vec![SelectChangeReason::FocusOut, SelectChangeReason::None]
+            );
+            assert_eq!(state.open.get_val(), open);
+        });
+    }
+}
+#[test]
+fn focus_retirement_during_a_reverse_exit_suppresses_followup_callbacks_and_mount_requests() {
+    use gfx_ui::interaction::component_event::{FocusOrigin, Focused};
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        state.open.set(true);
+        let context = m.context();
+        let log = Rc::new(RefCell::new(Vec::new()));
+        let out = log.clone();
+        m.configure(
+            ctx,
+            &state,
+            SelectEvents {
+                on_open_change: Some(Rc::new(move |_, e| {
+                    out.borrow_mut().push(e.reason);
+                    context.model()?.retire();
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        m.0.trigger.set(Some(host.a.id()));
+        m.register_popup(host.c.id(), true, &Bindings::default());
+        m.trigger_focused(
+            ctx,
+            Focused {
+                id: host.a.id(),
+                related_target: Some(host.c.id()),
+                origin: FocusOrigin::KeyboardNavigation { reverse: true },
+                focus_visible: true,
+            },
+        )
+        .unwrap();
+        assert_eq!(*log.borrow(), vec![SelectChangeReason::FocusOut]);
+        assert!(!m.0.force_mount.get_val());
+        assert!(m.state().is_err());
+    });
+}

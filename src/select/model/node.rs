@@ -11,7 +11,7 @@ pub(super) struct Entry<T: Clone + PartialEq + 'static> {
     label: RefCell<String>,
     disabled: StateCell<bool>,
     pub selected: StateCell<bool>,
-    pub highlighted: StateCell<bool>,
+    pub focused: StateCell<bool>,
     handle: InteractionHandle,
     semantics: SemanticsHandle,
     bindings: Bindings,
@@ -50,7 +50,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
             label: RefCell::new(label),
             disabled,
             selected: StateCell::new(false),
-            highlighted: StateCell::new(false),
+            focused: StateCell::new(ctx.scene.is_focused(root.id())),
             handle: root.interaction_handle(),
             semantics: root.semantics_handle(),
             bindings: Bindings::default(),
@@ -120,8 +120,8 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     pub fn selected(&self) -> StateCell<bool> {
         self.0.selected.clone()
     }
-    pub fn highlighted(&self) -> StateCell<bool> {
-        self.0.highlighted.clone()
+    pub fn focused(&self) -> StateCell<bool> {
+        self.0.focused.clone()
     }
     pub fn publish(&self, state: &SelectState<T>, active: Option<ElementId>) {
         if !self.alive() {
@@ -129,8 +129,9 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         }
         let selected = self.value().is_some_and(|v| state.selected(&v));
         self.0.selected.set_if_changed(selected);
-        self.0.highlighted.set_if_changed(active == Some(self.id()));
-        self.0.handle.set_tab_stop(false);
+        self.0
+            .handle
+            .set_tab_stop(state.open.get_val() && active == Some(self.id()));
     }
     pub fn retire(&self) {
         if !self.0.alive.replace(false) {
@@ -141,7 +142,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         self.0.label.borrow_mut().clear();
         self.0.handle.set_tab_stop(false);
         self.0.selected.set(false);
-        self.0.highlighted.set(false);
+        self.0.focused.set(false);
         if let Ok(model) = self.model() {
             let key = Rc::downgrade(&self.0);
             let current = model

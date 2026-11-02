@@ -1,5 +1,6 @@
 //! One window-owned collection; callbacks run without collection/configuration borrows.
 mod collection;
+mod focus;
 mod geometry;
 mod navigation;
 mod node;
@@ -7,6 +8,7 @@ mod pointer;
 mod selection;
 #[cfg(test)]
 mod tests;
+mod typing;
 use super::{SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState};
 use crate::bindings::Bindings;
 use gfx_ui::{
@@ -62,10 +64,11 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     value_owner: Cell<Option<ElementId>>,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
-    typing: RefCell<navigation::Typeahead>,
+    typing: RefCell<typing::Typeahead>,
     gesture: RefCell<super::gesture::Gesture>,
     pointer_observer: RefCell<Option<(ElementId, gfx_ui::interaction::PointerObserver)>>,
     popup: Cell<Option<ElementId>>,
+    popup_aligned: Cell<bool>,
 }
 pub(super) struct Model<T: Clone + PartialEq + 'static>(Rc<Inner<T>>);
 impl<T: Clone + PartialEq + 'static> Clone for Model<T> {
@@ -139,6 +142,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             gesture: RefCell::default(),
             pointer_observer: RefCell::default(),
             popup: Cell::new(None),
+            popup_aligned: Cell::new(false),
         }));
         let lease = Lease(model.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -202,7 +206,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.bindings.watch(source, move |v| {
                 target.set_if_changed(v);
                 if let Ok(m) = weak.model() {
-                    m.sync_pointer_open(m.view().open.get_val());
+                    m.sync_open(m.view().open.get_val());
                     if !m.state().is_ok_and(|s| s.available()) {
                         m.cancel_pointer();
                     }
@@ -220,6 +224,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .as_ref()
             .map(|c| c.state.clone())
             .ok_or_else(|| anyhow::anyhow!("Select is not configured"))
+    }
+    pub(super) fn sync_open(&self, open: bool) {
+        self.0
+            .gesture
+            .borrow_mut()
+            .sync_open(open, std::time::Instant::now());
+        if !open {
+            self.observe_pointer(false);
+            self.0.popup_aligned.set(false);
+        }
     }
     pub fn generation(&self) -> u64 {
         self.0.generation.get()

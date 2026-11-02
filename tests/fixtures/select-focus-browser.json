@@ -1,0 +1,5230 @@
+[
+  {
+    "style": "nova",
+    "name": "closed-blur-reset",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "after"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "closed-timeout",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "wait",
+        "ms": 800
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "opening-clears-session",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-long",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "open-blur-reset",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "after"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "tab-forward",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "before"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "focus-before",
+        "tabStops": []
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "focus-out"
+          }
+        ],
+        "display": "Banana",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "tab-backward",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Shift+Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "focus-out"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "aligned-focus-trigger",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "normal-focus-trigger-retains-session",
+    "align": false,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "escape-resets-session",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "escape-key"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "escape-key"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "space-on-fresh-open",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Space"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "item-press"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "item-press"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "aligned-trigger-continues-session",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "banana",
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "retained-trigger-click",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "focus",
+        "target": "after"
+      },
+      {
+        "type": "click",
+        "target": "trigger"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "normal-tab-backward",
+    "align": false,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Shift+Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "focus-out"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "closed-repeated-letter",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "banana",
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "closed-blur-reset",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "after"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "closed-timeout",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "wait",
+        "ms": 800
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "opening-clears-session",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-long",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "open-blur-reset",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "after"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "tab-forward",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "before"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "focus-before",
+        "tabStops": []
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "focus-out"
+          }
+        ],
+        "display": "Banana",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "tab-backward",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Shift+Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "focus-out"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "aligned-focus-trigger",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "normal-focus-trigger-retains-session",
+    "align": false,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "escape-resets-session",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "escape-key"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "long",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "escape-key"
+          },
+          {
+            "kind": "value",
+            "value": "long",
+            "reason": "none"
+          }
+        ],
+        "display": "A very long selection label with details",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "space-on-fresh-open",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Space"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "item-press"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "item-press"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "aligned-trigger-continues-session",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "a"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-blueberry",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "banana",
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "retained-trigger-click",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "focus",
+        "target": "after"
+      },
+      {
+        "type": "click",
+        "target": "trigger"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "focus-after",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "normal-tab-backward",
+    "align": false,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "ArrowDown"
+      },
+      {
+        "type": "key",
+        "key": "Shift+Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": true,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-banana",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": 0
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "open",
+            "value": true,
+            "reason": "list-navigation"
+          },
+          {
+            "kind": "open",
+            "value": false,
+            "reason": "focus-out"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "closed-repeated-letter",
+    "align": true,
+    "actions": [
+      {
+        "type": "focus",
+        "target": "trigger"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      },
+      {
+        "type": "key",
+        "key": "b"
+      }
+    ],
+    "checkpoints": [
+      {
+        "open": false,
+        "value": "banana",
+        "events": [],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          }
+        ],
+        "display": "Blueberry",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      },
+      {
+        "open": false,
+        "value": "banana",
+        "events": [
+          {
+            "kind": "value",
+            "value": "blueberry",
+            "reason": "none"
+          },
+          {
+            "kind": "value",
+            "value": "banana",
+            "reason": "none"
+          }
+        ],
+        "display": "Banana",
+        "focused": "light-selected-trigger",
+        "tabStops": [
+          {
+            "id": "light-selected-apple",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-apricot",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-banana",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-blueberry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-cherry",
+            "tabIndex": -1
+          },
+          {
+            "id": "light-selected-long",
+            "tabIndex": -1
+          }
+        ]
+      }
+    ]
+  }
+]

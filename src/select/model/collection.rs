@@ -47,6 +47,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 self.0.structure.set(Some(key));
             }
             let nodes = self.members();
+            self.sync_typing(&nodes, &state);
             let selected = state.value.get_ref().clone();
             let text = selected
                 .values()

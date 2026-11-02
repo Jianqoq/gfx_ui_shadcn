@@ -4,7 +4,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
     ids::ElementId,
-    interaction::component_event::DismissSource,
+    interaction::component_event::{DismissSource, FocusOrigin},
     scene::{
         event_ctx::DismissScopeOptions,
         focus_scope::{FocusScopeInitialFocus, FocusScopeOptions, FocusScopeReturnFocus},
@@ -54,8 +54,12 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             }
             let reason = match e.event.source {
                 DismissSource::Escape => crate::select::SelectChangeReason::EscapeKey,
-                DismissSource::FocusOut { .. } => {
-                    if e.focused_element() == m.trigger_id() {
+                DismissSource::FocusOut { origin } => {
+                    // The official Portal guards close keyboard exits; an ordinary scripted
+                    // focus move out of the floating subtree only ends its typeahead session.
+                    if !matches!(origin, FocusOrigin::KeyboardNavigation { .. })
+                        || e.focused_element() == m.trigger_id()
+                    {
                         return Ok(());
                     }
                     m.reset_typing();
@@ -64,6 +68,14 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 _ => crate::select::SelectChangeReason::OutsidePress,
             };
             m.request_open(false, reason, None)?;
+            Ok(())
+        });
+        let c = result.context.clone();
+        popup.on_blurred(ctx, move |e| {
+            if let Ok(m) = c.model() {
+                let next = e.focused_element();
+                m.blur_to(&e.build_context()?, next);
+            }
             Ok(())
         });
         let l = Rc::downgrade(&result);

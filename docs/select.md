@@ -84,9 +84,43 @@ preceding domain. Older invalidated presses cannot revive; restrictive modal anc
 anchors still cancel. This fixes pointer ownership rather than forwarding synthetic item events.
 Core `c953f2eb` supplies release modifiers and distinguishes capture cancellation from outside up.
 
+## Focus and search sessions
+
+Search sessions follow the pinned hook's open/selected-index effects. Opening clears a closed
+trigger's search before either a new character or Space is interpreted. Closed single-value
+commits retain the session for prefix matching and repeated-letter cycling. Actual blur outside
+the trigger/popup resets it even while closed; internal focus moves preserve it. Collection
+preparation reuses its existing nodes to synchronize these effects, with no polling timer.
+Keyboard navigation, typing and focus policy now live in separate model modules.
+
+Only the open active item is a sequential Tab stop, including the source's disabled-item keyboard
+navigation. Tab exits forward; reverse Tab first returns to the trigger. The official reverse
+Portal guard proposes `FocusOut`, then the aligned trigger proposes `None`; those remain separately
+cancelable and controlled state stays external. Retirement during the first callback suppresses
+the second proposal and subsequent mounting. Core `5f93b6ee` preserves immutable `Focused::origin`,
+so reverse traversal is distinguishable from a scripted visible-focus request. No global focus
+dispatch ordering or inference from the focus ring is needed.
+
+Ordinary programmatic focus outside the official Portal ends typeahead without forcing close.
+Returning to the trigger closes selected-item alignment, while normal positioning remains open.
+A closed retained popup withdraws active alignment before a fresh pointer press; retained exit
+geometry alone cannot turn that press's focus into an immediate close.
+
+The official item recipe uses actual `:focus` for paint, independently of its active navigation
+index. Native items now keep that real focus reading, including reconfiguration and retirement.
+The pixel regression first failed with white in the browser and accent gray in the native active
+but unfocused row. It now matches without discarding the keyboard cursor or reshaping the list.
+
+The focus reference uses the generated official component's default Portal, with a body theme.
+An extra nested reference Portal changed Tab order and is therefore not used for these scenarios.
+Its controlled clock advances distinct render turns: a single large clock batch left post-render
+focus work pending. Real-clock checks at 100ms and 500ms independently confirmed the stable pointer
+focus result. Earlier closed/palette reference cases retain their themed host.
+
 ## Evidence and root causes
 
-- `src/select/state.rs`, `model/tests.rs`, `model/navigation.rs`, `position.rs`, `scroll.rs` and
+- `src/select/state.rs`, `model/tests.rs`, `model/tests/focus.rs`, `model/navigation.rs`,
+  `model/typing.rs`, `position.rs`, `scroll.rs` and
   `tests/select.rs` cover typed equality, ownership, cancellation, lazy collection timing,
   navigation, matching, retirement, stable-frame reuse, semantic values, groups and source spacing.
 - `reference/capture-select-pointer.mjs` records 30 real official mouse outcomes with a paused
@@ -94,6 +128,13 @@ Core `c953f2eb` supplies release modifiers and distinguishes capture cancellatio
   real windows, comparing value/open state and the complete callback sequence/reasons. Two more
   native cancellation scenarios assert no commit after capture cleanup. The aggregate is
   [native pointer interactions](screenshots/native-select-pointer-interactions.json).
+- `reference/capture-select-focus.mjs` captures 28 complete default-Portal focus/typeahead/Tab
+  sequences across both styles. The native program compares every checkpoint's open state,
+  displayed value, focus owner and callback sequence/reasons. The aggregate is
+  [native focus interactions](screenshots/native-select-focus-interactions.json).
+  `tools/check_select_focus_captures.py` compares 12 actual raster samples for focused versus
+  active-but-unfocused options across both styles. Semantic fixtures cover independent vetoes,
+  controlled open state, modality-only focus, retained alignment and callback retirement.
 - `reference/selects.tsx` renders the immutable generated official Select with Base UI 1.6.0.
   Its real Portal is nested inside a zero-footprint themed portal host. This fixes the reference
   harness's former missing popup color variables without changing the component implementation
@@ -142,11 +183,15 @@ Popup examples: [Nova light native](screenshots/native-select-popup-nova-light-s
 
 ## Remaining required gates
 
+- The new normal-positioning manual comparison still shows a GroupLabel glyph inset difference
+  despite matching logical popup boxes. Inspect native text padding/render origin before changing
+  the recipe; this remains an explicit visual audit item.
 - Touch and simultaneous multi-button pointer modality; arrow hover timing/growth and wheel
   interaction in actual windows, not just pure calculations. Primary mouse delay/drag/release
   selection has separate source-captured and native-input evidence; this does not prove the
   remaining pointer modalities.
-- Full Tab/outside/Escape boundaries, blur/typeahead reset, resize-close and focus removal policies;
+- Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
+  resize-close and focus removal policies;
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
   close-start retained placement now have source-frame and real-widget regression evidence.

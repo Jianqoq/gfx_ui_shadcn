@@ -28,7 +28,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.pointer_observer.replace(Some((id, observer)));
         Ok(())
     }
-    fn observe_pointer(&self, enabled: bool) {
+    pub(super) fn observe_pointer(&self, enabled: bool) {
         if let Some((_, h)) = self.0.pointer_observer.borrow().as_ref() {
             h.set_enabled(enabled);
         }
@@ -37,18 +37,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.gesture.borrow_mut().cancel();
         self.observe_pointer(false);
     }
-    pub(super) fn sync_pointer_open(&self, open: bool) {
-        self.0.gesture.borrow_mut().sync_open(open, Instant::now());
-        if !open {
-            self.observe_pointer(false);
-        }
-    }
     pub fn begin_pointer(&self, owner: ElementId, opening: bool, y: f32) -> anyhow::Result<()> {
         let state = self.state()?;
         if !state.available() || !state.open.get_val() {
             return Ok(());
         }
-        self.sync_pointer_open(true);
+        self.sync_open(true);
         self.0.gesture.borrow_mut().begin(owner, opening, y);
         self.observe_pointer(true);
         Ok(())
@@ -125,17 +119,5 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn take_item_click(&self, id: ElementId) -> bool {
         self.0.gesture.borrow_mut().take_click(id)
-    }
-    pub fn register_popup(&self, id: ElementId, bindings: &Bindings) {
-        self.0.popup.set(Some(id));
-        let c = self.context();
-        bindings.on_retire(move || {
-            if let Ok(m) = c.model()
-                && m.0.popup.get() == Some(id)
-            {
-                m.0.popup.set(None);
-                m.cancel_pointer();
-            }
-        });
     }
 }

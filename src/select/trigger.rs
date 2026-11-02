@@ -151,9 +151,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         }
         model.register_trigger(ctx, self.id(), &self.geometry, &self.bindings)?;
         let c = context.clone();
-        self.inner.root.on_focused(ctx, move |_| {
+        self.inner.root.on_focused(ctx, move |e| {
             if let Ok(m) = c.model() {
-                m.force_mount()
+                let event = e.event;
+                m.trigger_focused(&e.build_context()?, event)?;
+            }
+            Ok(())
+        });
+        let c = context.clone();
+        self.inner.root.on_blurred(ctx, move |e| {
+            if let Ok(m) = c.model() {
+                let next = e.focused_element();
+                m.blur_to(&e.build_context()?, next);
             }
             Ok(())
         });

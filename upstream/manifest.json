@@ -1429,7 +1429,9 @@
         "src/select/scroll.rs",
         "src/select/content/paint.rs",
         "src/select/content/tests.rs",
-        "src/select/gesture/tests.rs"
+        "src/select/gesture/tests.rs",
+        "src/select/model/typing.rs",
+        "src/select/model/tests/focus.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",
@@ -1443,7 +1445,15 @@
         "docs/screenshots/native-select-popup-vega-light-selected.png",
         "docs/screenshots/browser-select-popup-vega-light-selected.png",
         "docs/screenshots/native-select-popup-vega-dark-selected.png",
-        "docs/screenshots/browser-select-popup-vega-dark-selected.png"
+        "docs/screenshots/browser-select-popup-vega-dark-selected.png",
+        "docs/screenshots/browser-select-focus-nova-step-2.png",
+        "docs/screenshots/native-select-focus-nova-step-2.png",
+        "docs/screenshots/browser-select-focus-nova-step-3.png",
+        "docs/screenshots/native-select-focus-nova-step-3.png",
+        "docs/screenshots/browser-select-focus-vega-step-2.png",
+        "docs/screenshots/native-select-focus-vega-step-2.png",
+        "docs/screenshots/browser-select-focus-vega-step-3.png",
+        "docs/screenshots/native-select-focus-vega-step-3.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

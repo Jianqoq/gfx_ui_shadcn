@@ -75,4 +75,24 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         });
         Ok(())
     }
+    pub fn popup_aligned(&self) -> bool {
+        self.0.popup_aligned.get()
+    }
+    pub fn set_popup_aligned(&self, aligned: bool) {
+        self.0.popup_aligned.set(aligned);
+    }
+    pub fn register_popup(&self, id: ElementId, aligned: bool, bindings: &Bindings) {
+        self.0.popup.set(Some(id));
+        self.set_popup_aligned(aligned && self.view().open.get_val());
+        let c = self.context();
+        bindings.on_retire(move || {
+            if let Ok(m) = c.model()
+                && m.0.popup.get() == Some(id)
+            {
+                m.0.popup.set(None);
+                m.set_popup_aligned(false);
+                m.cancel_pointer();
+            }
+        });
+    }
 }

@@ -1,0 +1,182 @@
+[
+  {
+    "box": {
+      "height": 36.0,
+      "width": 66.1806640625,
+      "x": 24.0,
+      "y": 24.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "focus-before",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 80.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-case",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 237.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 144.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 237.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 144.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-group",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 148.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-label",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 176.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-apple",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 208.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-apricot",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 240.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-banana",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 272.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-blueberry",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 304.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-cherry",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 212.0,
+      "x": 28.0,
+      "y": 336.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-long",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 1.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 372.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-separator",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 220.0,
+      "x": 24.0,
+      "y": 104.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-selected-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 178.0,
+      "x": 35.0,
+      "y": 112.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-selected-value",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 54.9560546875,
+      "x": 24.0,
+      "y": 160.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "focus-after",
+    "invokable": true
+  }
+]

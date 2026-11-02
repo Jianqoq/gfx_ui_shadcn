@@ -167,7 +167,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         }
         self.inner.popup.drop_events(ctx)?;
         self.bindings.clear();
-        model.register_popup(self.inner.popup.id(), &self.bindings);
+        model.register_popup(
+            self.inner.popup.id(),
+            props.align_item_with_trigger,
+            &self.bindings,
+        );
         self.layout.configure(props)?;
         let view = model.view();
         let (open, ready) = (view.open.clone(), self.ready.clone());
@@ -307,6 +311,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             self.progress.get_val(),
         )?;
         self.ready.set_if_changed(ready);
+        if ready && model.view().open.get_val() {
+            model.set_popup_aligned(self.scroll.0.aligned.get().is_some());
+        }
         if let Some(l) = &self.lifecycle {
             l.sync(&mut ctx.build_context(), self.progress.get_val())?;
             l.sample(self.progress.get_val());

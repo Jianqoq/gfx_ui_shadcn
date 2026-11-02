@@ -1,0 +1,1656 @@
+[
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "focus-after",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "closed-blur-reset",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "closed-timeout",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-long",
+        "open": true
+      }
+    ],
+    "name": "opening-clears-session",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "focus-after",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "open-blur-reset",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "focus-before",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "focusout",
+            "value": false
+          }
+        ],
+        "focused": "focus-after",
+        "open": false
+      }
+    ],
+    "name": "tab-forward",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "focusout",
+            "value": false
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "tab-backward",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "aligned-focus-trigger",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      }
+    ],
+    "name": "normal-focus-trigger-retains-session",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "escapekey",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "escapekey",
+            "value": false
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "escape-resets-session",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "value",
+            "reason": "itempress",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "itempress",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "space-on-fresh-open",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "banana"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "aligned-trigger-continues-session",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "focus-after",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "triggerpress",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      }
+    ],
+    "name": "retained-trigger-click",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "focusout",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "normal-tab-backward",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "banana"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "closed-repeated-letter",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "focus-after",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "closed-blur-reset",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "closed-timeout",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-long",
+        "open": true
+      }
+    ],
+    "name": "opening-clears-session",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "focus-after",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "open-blur-reset",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "focus-before",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "focusout",
+            "value": false
+          }
+        ],
+        "focused": "focus-after",
+        "open": false
+      }
+    ],
+    "name": "tab-forward",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "focusout",
+            "value": false
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "tab-backward",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "aligned-focus-trigger",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      }
+    ],
+    "name": "normal-focus-trigger-retains-session",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "escapekey",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "A very long selection label with details",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "escapekey",
+            "value": false
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "long"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "escape-resets-session",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "value",
+            "reason": "itempress",
+            "value": "blueberry"
+          },
+          {
+            "kind": "open",
+            "reason": "itempress",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "space-on-fresh-open",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-blueberry",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "none",
+            "value": false
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "banana"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "aligned-trigger-continues-session",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "focus-after",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "triggerpress",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      }
+    ],
+    "name": "retained-trigger-click",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          }
+        ],
+        "focused": "light-selected-banana",
+        "open": true
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "open",
+            "reason": "listnavigation",
+            "value": true
+          },
+          {
+            "kind": "open",
+            "reason": "focusout",
+            "value": false
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "normal-tab-backward",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "capture_step": null,
+    "checkpoints": [
+      {
+        "display": "Banana",
+        "events": [],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Blueberry",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      },
+      {
+        "display": "Banana",
+        "events": [
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "blueberry"
+          },
+          {
+            "kind": "value",
+            "reason": "none",
+            "value": "banana"
+          }
+        ],
+        "focused": "light-selected-trigger",
+        "open": false
+      }
+    ],
+    "name": "closed-repeated-letter",
+    "style": "vega"
+  }
+]

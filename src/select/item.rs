@@ -135,8 +135,18 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
         });
         let n = node.clone();
         self.root.on_focused(ctx, move |_| {
+            n.focused().set_if_changed(true);
             if let Ok(m) = n.model() {
                 m.highlight(&n);
+            }
+            Ok(())
+        });
+        let n = node.clone();
+        self.root.on_blurred(ctx, move |e| {
+            n.focused().set_if_changed(false);
+            if let Ok(m) = n.model() {
+                let next = e.focused_element();
+                m.blur_to(&e.build_context()?, next);
             }
             Ok(())
         });
@@ -195,7 +205,7 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
             theme,
             super::skin::ItemPaint {
                 disabled: &disabled,
-                highlighted: &node.highlighted(),
+                focused: &node.focused(),
             },
         )?;
         self.node = Some(node);

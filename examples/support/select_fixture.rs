@@ -126,7 +126,11 @@ impl Case {
         self.select.set_content::<Menu, _>(
             ctx,
             theme,
-            SelectContentProps::default(),
+            SelectContentProps {
+                align_item_with_trigger: std::env::var("SHADCN_SELECT_ALIGN").as_deref()
+                    != Ok("false"),
+                ..Default::default()
+            },
             move |content, ctx, context| {
                 content
                     .popup_mut()
