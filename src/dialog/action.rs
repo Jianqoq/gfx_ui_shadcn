@@ -233,7 +233,7 @@ impl<W: DialogAction> DialogClose<W> {
         props: W::Props<'_>,
         events: DialogActionEvents,
     ) -> gfx_ui::errors::Result<()> {
-        context.validate(ctx)?;
+        let model = context.validate(ctx)?;
         let disabled = W::disabled(&props);
         let guard = disabled.clone();
         let weak = context.clone();
@@ -269,6 +269,7 @@ impl<W: DialogAction> DialogClose<W> {
             }),
         )?;
         self.bindings.clear();
+        model.register_close(ctx, self.id(), &self.bindings);
         Ok(())
     }
 }

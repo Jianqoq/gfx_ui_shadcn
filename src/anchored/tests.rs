@@ -1,0 +1,133 @@
+use super::*;
+fn side(s: &str) -> Side {
+    match s {
+        "top" => Side::Top,
+        "right" => Side::Right,
+        "bottom" => Side::Bottom,
+        "left" => Side::Left,
+        "inline-start" => Side::InlineStart,
+        "inline-end" => Side::InlineEnd,
+        _ => panic!("invalid fixture side"),
+    }
+}
+fn align(s: &str) -> Align {
+    match s {
+        "start" => Align::Start,
+        "end" => Align::End,
+        "center" => Align::Center,
+        _ => panic!("invalid fixture align"),
+    }
+}
+#[test]
+fn native_positioning_matches_the_pinned_floating_ui_pipeline_including_edges_rtl_and_degenerate_anchors()
+ {
+    let cases: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!("../../tests/fixtures/anchored-cases.json")).unwrap();
+    for (index, c) in cases.iter().enumerate() {
+        let n = |field: &str, i: usize| c[field][i].as_f64().unwrap();
+        let anchor = AnchorRect {
+            x: n("anchor", 0),
+            y: n("anchor", 1),
+            width: n("anchor", 2),
+            height: n("anchor", 3),
+        };
+        let p = Position {
+            side: side(c["side"].as_str().unwrap()),
+            align: align(c["align"].as_str().unwrap()),
+            side_offset: c["sideOffset"].as_f64().unwrap(),
+            align_offset: c["alignOffset"].as_f64().unwrap(),
+        };
+        let result = resolve(
+            anchor,
+            (n("size", 0), n("size", 1)),
+            (n("viewport", 0), n("viewport", 1)),
+            p,
+            if c["direction"] == "rtl" {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            },
+        )
+        .unwrap();
+        let e = &c["expected"];
+        for (label, actual, expected) in [
+            ("x", result.x, e["x"].as_f64().unwrap()),
+            ("y", result.y, e["y"].as_f64().unwrap()),
+            (
+                "origin.x",
+                result.origin.0,
+                e["origin"][0].as_f64().unwrap(),
+            ),
+            (
+                "origin.y",
+                result.origin.1,
+                e["origin"][1].as_f64().unwrap(),
+            ),
+        ] {
+            assert!(
+                (actual - expected).abs() < 1e-8,
+                "case {index} {label}: {actual} != {expected}; {c}"
+            );
+        }
+        assert_eq!(
+            result.side,
+            side(e["side"].as_str().unwrap()),
+            "case {index}: {c}"
+        );
+        assert_eq!(
+            result.align,
+            align(e["align"].as_str().unwrap()),
+            "case {index}: {c}"
+        );
+        assert_eq!(
+            result.anchor_hidden,
+            e["anchor_hidden"].as_bool().unwrap(),
+            "case {index}: {c}"
+        );
+    }
+}
+#[test]
+fn invalid_and_overflowing_geometry_is_rejected_without_fabricating_a_leading_corner() {
+    let a = AnchorRect {
+        x: 20.0,
+        y: 20.0,
+        width: 16.0,
+        height: 16.0,
+    };
+    for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+        assert_eq!(
+            resolve(
+                AnchorRect { x: bad, ..a },
+                (288.0, 150.0),
+                (960.0, 720.0),
+                Position::default(),
+                Direction::Ltr
+            ),
+            Err(GeometryError::InvalidInput)
+        );
+    }
+    assert!(
+        resolve(
+            a,
+            (-1.0, 150.0),
+            (960.0, 720.0),
+            Position::default(),
+            Direction::Ltr
+        )
+        .is_err()
+    );
+    assert_eq!(
+        resolve(
+            AnchorRect {
+                x: f64::MAX,
+                width: f64::MAX,
+                ..a
+            },
+            (288.0, 150.0),
+            (960.0, 720.0),
+            Position::default(),
+            Direction::Ltr
+        ),
+        Err(GeometryError::Overflow)
+    );
+}

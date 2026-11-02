@@ -1,0 +1,367 @@
+//! Floating UI 1.8 default offset/flip/shift/zero-arrow pipeline used by Base UI 1.6.
+use super::*;
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Candidate {
+    side: Side,
+    align: Align,
+}
+fn clamp(min: f64, value: f64, max: f64) -> f64 {
+    min.max(value.min(max))
+}
+fn coordinates(a: AnchorRect, s: (f64, f64), c: Candidate, p: Position, rtl: bool) -> (f64, f64) {
+    let vertical = c.side.vertical();
+    let (mut x, mut y) = match c.side {
+        Side::Top => (a.x + a.width / 2.0 - s.0 / 2.0, a.y - s.1),
+        Side::Bottom => (a.x + a.width / 2.0 - s.0 / 2.0, a.y + a.height),
+        Side::Left => (a.x - s.0, a.y + a.height / 2.0 - s.1 / 2.0),
+        Side::Right => (a.x + a.width, a.y + a.height / 2.0 - s.1 / 2.0),
+        _ => unreachable!(),
+    };
+    let alignment = match c.align {
+        Align::Start => -1.0,
+        Align::End => 1.0,
+        Align::Center => 0.0,
+    };
+    if vertical {
+        x += (a.width - s.0) / 2.0 * alignment * if rtl { -1.0 } else { 1.0 };
+    } else {
+        y += (a.height - s.1) / 2.0 * alignment;
+    }
+    let across = p.align_offset
+        * if c.align == Align::End { -1.0 } else { 1.0 }
+        * if rtl && vertical { -1.0 } else { 1.0 };
+    match c.side {
+        Side::Top => {
+            x += across;
+            y -= p.side_offset;
+        }
+        Side::Bottom => {
+            x += across;
+            y += p.side_offset;
+        }
+        Side::Left => {
+            x -= p.side_offset;
+            y += across;
+        }
+        Side::Right => {
+            x += p.side_offset;
+            y += across;
+        }
+        _ => unreachable!(),
+    }
+    (x, y)
+}
+fn shift(
+    a: AnchorRect,
+    s: (f64, f64),
+    v: (f64, f64),
+    c: Candidate,
+    p: Position,
+    pad: [f64; 4],
+    point: (f64, f64),
+) -> (f64, f64) {
+    let (mut x, mut y) = point;
+    if c.side.vertical() {
+        x = clamp(pad[3], x, v.0 - pad[1] - s.0);
+        x = x.max(a.x - s.0).min(a.x + a.width);
+        let min = a.y - s.1
+            + if c.side == Side::Top {
+                -p.side_offset
+            } else {
+                0.0
+            };
+        let max = a.y
+            + a.height
+            + if c.side == Side::Bottom {
+                p.side_offset
+            } else {
+                0.0
+            };
+        if y < min {
+            y = min;
+        } else if y > max {
+            y = max;
+        }
+    } else {
+        y = clamp(pad[0], y, v.1 - pad[2] - s.1);
+        y = y.max(a.y - s.1).min(a.y + a.height);
+        let min = a.x - s.0
+            + if c.side == Side::Left {
+                -p.side_offset
+            } else {
+                0.0
+            };
+        let max = a.x
+            + a.width
+            + if c.side == Side::Right {
+                p.side_offset
+            } else {
+                0.0
+            };
+        if x < min {
+            x = min;
+        } else if x > max {
+            x = max;
+        }
+    }
+    (x, y)
+}
+fn overflow(
+    a: AnchorRect,
+    s: (f64, f64),
+    v: (f64, f64),
+    c: Candidate,
+    rtl: bool,
+    pad: [f64; 4],
+    point: (f64, f64),
+) -> [f64; 3] {
+    let (x, y) = point;
+    let o = [
+        pad[0] - y,
+        x + s.0 - v.0 + pad[1],
+        y + s.1 - v.1 + pad[2],
+        pad[3] - x,
+    ];
+    let (main, mut cross, flip) = match c.side {
+        Side::Top => (
+            0,
+            if c.align == if rtl { Align::End } else { Align::Start } {
+                1
+            } else {
+                3
+            },
+            a.width > s.0,
+        ),
+        Side::Bottom => (
+            2,
+            if c.align == if rtl { Align::End } else { Align::Start } {
+                1
+            } else {
+                3
+            },
+            a.width > s.0,
+        ),
+        Side::Left => (
+            3,
+            if c.align == Align::Start { 2 } else { 0 },
+            a.height > s.1,
+        ),
+        Side::Right => (
+            1,
+            if c.align == Align::Start { 2 } else { 0 },
+            a.height > s.1,
+        ),
+        _ => unreachable!(),
+    };
+    if flip {
+        cross = (cross + 2) % 4;
+    }
+    [o[main], o[cross], o[(cross + 2) % 4]]
+}
+pub(crate) fn resolve(
+    a: AnchorRect,
+    s: (f64, f64),
+    v: (f64, f64),
+    p: Position,
+    direction: Direction,
+) -> Result<Placement, GeometryError> {
+    let inputs = [
+        a.x,
+        a.y,
+        a.width,
+        a.height,
+        s.0,
+        s.1,
+        v.0,
+        v.1,
+        p.side_offset,
+        p.align_offset,
+    ];
+    if inputs.iter().any(|n| !n.is_finite())
+        || [a.width, a.height, s.0, s.1, v.0, v.1]
+            .iter()
+            .any(|n| *n < 0.0)
+    {
+        return Err(GeometryError::InvalidInput);
+    }
+    if ![a.x + a.width, a.y + a.height]
+        .iter()
+        .all(|n| n.is_finite())
+    {
+        return Err(GeometryError::Overflow);
+    }
+    let rtl = direction == Direction::Rtl;
+    let initial = Candidate {
+        side: p.side.physical(direction),
+        align: p.align,
+    };
+    let mut candidates = Vec::with_capacity(8);
+    candidates.push(initial);
+    if p.align == Align::Center {
+        candidates.push(Candidate {
+            side: initial.side.opposite(),
+            ..initial
+        });
+    } else {
+        candidates.extend([
+            Candidate {
+                align: p.align.opposite(),
+                ..initial
+            },
+            Candidate {
+                side: initial.side.opposite(),
+                ..initial
+            },
+            Candidate {
+                side: initial.side.opposite(),
+                align: p.align.opposite(),
+            },
+        ]);
+    }
+    let fallback = if initial.side.vertical() {
+        if rtl {
+            [Side::Left, Side::Right]
+        } else {
+            [Side::Right, Side::Left]
+        }
+    } else {
+        [Side::Bottom, Side::Top]
+    };
+    for side in fallback {
+        candidates.push(Candidate {
+            side,
+            align: p.align,
+        });
+    }
+    if p.align != Align::Center {
+        for side in fallback {
+            candidates.push(Candidate {
+                side,
+                align: p.align.opposite(),
+            });
+        }
+    }
+    let mut pad = [5.0; 4];
+    match p.side {
+        Side::Bottom => pad[0] += 1.0,
+        Side::Left => pad[1] += 1.0,
+        Side::Top => pad[2] += 1.0,
+        Side::Right => pad[3] += 1.0,
+        _ => {}
+    }
+    let flip_pad = pad.map(|n| n + 1.0);
+    let before = p.align == Align::Center;
+    let mut tested = Vec::with_capacity(8);
+    let mut selected = initial;
+    for (index, &candidate) in candidates.iter().enumerate() {
+        let raw = coordinates(a, s, candidate, p, rtl);
+        let point = if before {
+            shift(a, s, v, candidate, p, pad, raw)
+        } else {
+            raw
+        };
+        let over = overflow(a, s, v, candidate, rtl, flip_pad, point);
+        if !point.0.is_finite() || !point.1.is_finite() || over.iter().any(|n| !n.is_finite()) {
+            return Err(GeometryError::Overflow);
+        }
+        tested.push((candidate, over));
+        if over.iter().all(|n| *n <= 0.0) {
+            selected = candidate;
+            break;
+        }
+        let next = candidates.get(index + 1);
+        let can_advance = next.is_some_and(|next| {
+            next.side.vertical() == initial.side.vertical()
+                || tested
+                    .iter()
+                    .all(|(c, o)| c.side.vertical() != initial.side.vertical() || o[0] > 0.0)
+        });
+        if can_advance {
+            continue;
+        }
+        let fitting = tested
+            .iter()
+            .filter(|(_, o)| o[0] <= 0.0)
+            .min_by(|(_, a), (_, b)| a[1].total_cmp(&b[1]));
+        selected = if let Some((candidate, _)) = fitting {
+            *candidate
+        } else {
+            tested
+                .iter()
+                .filter(|(c, _)| c.side.vertical() == initial.side.vertical() || c.side.vertical())
+                .min_by(|(_, a), (_, b)| {
+                    let sum = |o: &[f64; 3]| o.iter().filter(|n| **n > 0.0).sum::<f64>();
+                    sum(a).total_cmp(&sum(b))
+                })
+                .map_or(initial, |(c, _)| *c)
+        };
+        break;
+    }
+    let (mut x, mut y) = shift(
+        a,
+        s,
+        v,
+        selected,
+        p,
+        pad,
+        coordinates(a, s, selected, p, rtl),
+    );
+    // Base creates a zero-sized arrow even when no visible Arrow part exists. Preserve its
+    // padding/alignment reset; merely pointing the transform origin at the anchor is not equivalent.
+    let length = if selected.side.vertical() { s.0 } else { s.1 };
+    let anchor_length = if selected.side.vertical() {
+        a.width
+    } else {
+        a.height
+    };
+    let min_padding = 5.0_f64.min(length / 2.0 - 1.0);
+    let max = length - min_padding;
+    let center = if selected.side.vertical() {
+        a.x + a.width / 2.0 - x
+    } else {
+        a.y + a.height / 2.0 - y
+    };
+    let arrow = clamp(min_padding, center, max);
+    if selected.align != Align::Center && center != arrow && anchor_length / 2.0 - min_padding < 0.0
+    {
+        let delta = if center < min_padding {
+            center - min_padding
+        } else {
+            center - max
+        };
+        if selected.side.vertical() {
+            x += delta;
+        } else {
+            y += delta;
+        }
+        (x, y) = shift(a, s, v, selected, p, pad, (x, y));
+    }
+    let center = if selected.side.vertical() {
+        a.x + a.width / 2.0 - x
+    } else {
+        a.y + a.height / 2.0 - y
+    };
+    let arrow = clamp(min_padding, center, max);
+    let origin = match selected.side {
+        Side::Top => (arrow, s.1 + p.side_offset),
+        Side::Bottom => (arrow, -p.side_offset),
+        Side::Left => (s.0 + p.side_offset, arrow),
+        Side::Right => (-p.side_offset, arrow),
+        _ => unreachable!(),
+    };
+    if ![x, y, origin.0, origin.1].iter().all(|n| n.is_finite()) {
+        return Err(GeometryError::Overflow);
+    }
+    Ok(Placement {
+        x,
+        y,
+        side: selected.side,
+        align: selected.align,
+        origin,
+        anchor_hidden: a.x + a.width <= 0.0
+            || a.y + a.height <= 0.0
+            || a.x >= v.0
+            || a.y >= v.1
+            || (a.width == 0.0 && a.height == 0.0 && a.x == 0.0 && a.y == 0.0),
+    })
+}

@@ -2,6 +2,7 @@
 pub mod accordion;
 pub mod alert;
 pub mod alert_dialog;
+mod anchored;
 mod animation_cycle;
 pub mod aspect_ratio;
 pub mod badge;
@@ -24,6 +25,7 @@ mod motion;
 mod native_alias;
 pub mod pagination;
 mod part_index;
+pub mod popover;
 mod popup_parts;
 pub mod progress;
 pub mod prose;

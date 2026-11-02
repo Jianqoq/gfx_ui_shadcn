@@ -1,6 +1,6 @@
 //! Root aliases with no extra layout node. Policy overrides are limited to preparation and hits.
 macro_rules! native_alias {
-    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path) => {
+    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)?) => {
         impl $($generics)* gfx_ui::build::Widget for $name {
             const HAS_PORTALS: bool = <$target as gfx_ui::build::Widget>::HAS_PORTALS;
             fn root(&self) -> &impl gfx_ui::build::Widget {
@@ -29,7 +29,9 @@ macro_rules! native_alias {
                 &mut self,
                 ctx: &mut gfx_ui::scene::scene_ctx::SceneCtx,
             ) -> gfx_ui::errors::Result<gfx_ui::build::SceneInfo> {
-                self.inner.after_compute_layout(ctx)
+                let info = self.inner.after_compute_layout(ctx)?;
+                $(if $after(self, ctx)? { return self.inner.after_compute_layout(ctx); })?
+                Ok(info)
             }
             fn render(&mut self, ctx: &mut gfx_ui::build::RenderCtx) -> gfx_ui::build::Recording {
                 self.inner.render(ctx)

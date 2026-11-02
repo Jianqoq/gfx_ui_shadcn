@@ -1,0 +1,77 @@
+//! Shared mount/focus lifecycle with separate centered and anchored surface adapters.
+use super::{DialogContext, DialogProps, Presentation};
+use crate::anchored::AnchorRect;
+use gfx_ui::{
+    build::{BuildContext, Widget, WidgetTraceNode},
+    elements::Rect,
+    layout::StyleExt,
+    var::StateCell,
+};
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) enum PopupKind {
+    #[default]
+    Dialog,
+    Popover,
+}
+pub(crate) struct SurfaceConfiguration<C> {
+    pub props: DialogProps,
+    pub presentation: Presentation,
+    pub behavior: PopupKind,
+    pub host: C,
+}
+pub(crate) struct SurfaceSources<'a> {
+    pub progress: &'a StateCell<f32>,
+    pub overlay_progress: &'a StateCell<f32>,
+    pub show_close: &'a StateCell<bool>,
+    pub presentation: &'a StateCell<Presentation>,
+    pub anchor: &'a StateCell<Option<AnchorRect>>,
+}
+pub(crate) trait PopupSurface<P: Clone + 'static>:
+    Widget + StyleExt + WidgetTraceNode
+{
+    type Config: Clone + 'static;
+    fn configure_surface(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &crate::theme::Theme,
+        context: &DialogContext<P>,
+        sources: SurfaceSources<'_>,
+        config: &Self::Config,
+    ) -> gfx_ui::errors::Result<()>;
+    fn panel(&mut self) -> &mut Rect;
+    fn backdrop(&mut self) -> Option<&mut Rect> {
+        None
+    }
+}
+impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<P>
+    for super::DialogContent<W>
+{
+    type Config = ();
+    fn configure_surface(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &crate::theme::Theme,
+        context: &DialogContext<P>,
+        sources: SurfaceSources<'_>,
+        _: &(),
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_presentation(
+            ctx,
+            theme,
+            super::DialogContentProps {
+                progress: Some(sources.progress),
+                overlay_progress: Some(sources.overlay_progress),
+                show_close_button_source: Some(sources.show_close),
+                ..Default::default()
+            },
+            context.close_events(),
+            sources.presentation,
+        )
+    }
+    fn panel(&mut self) -> &mut Rect {
+        &mut self.root.content.popup
+    }
+    fn backdrop(&mut self) -> Option<&mut Rect> {
+        Some(&mut self.root.content.overlay.root)
+    }
+}

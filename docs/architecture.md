@@ -783,3 +783,25 @@ this seam rather than independent default-false flags. CSS-like visual direction
 separate declaration: provider-only RTL cannot mirror a row. This fixes context ownership and
 behavior/layout conflation at their sources. See [Direction](direction.md) for native/browser
 evidence, reproduction, and the remaining fragment/composition gates.
+
+
+### Anchored transient surfaces
+
+Dialog and Popover share the new library's mount/focus/proposal/exit controller through an internal
+PopupSurface seam. Centered Dialog/Sheet/AlertDialog and anchored Popover provide separate real
+surfaces; no full-window pointer overlay or close-button template is added to Popover. Caller
+parts and control identities survive geometry, direction, trigger, theme and animation updates.
+
+PopoverTrigger observes its own current transformed world bounds after native scene projection.
+PopoverContent measures the actual popup and translates from the current neutral portal origin,
+never from its previously painted position. This avoids feedback drift. Its internal positioner
+gates input and semantic exposure when its anchor is unavailable/hidden while retaining layout
+measurement. Popup attributes remain caller-owned. The shared Close registration counts only
+parts in the actual popup subtree and retires by lease, matching Base's conditional focus manager.
+
+Intentional outside clicks use gfx_ui's real press/release capture, not an invented backdrop or
+forwarded event. Focus-out therefore runs first on focusable external targets; a veto still permits
+the subsequent outside-press proposal and original target activation. Dismiss scopes retire at
+exit-start. Modal Popover blocks background pointers/scroll while keeping only its active trigger
+pointer-accessible; this is independent of focus trapping and accessible isolation. See
+[Popover](popover.md) for source evidence and unclosed parity gates.

@@ -1158,10 +1158,24 @@
         "PopoverTitle",
         "PopoverTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/popover.rs",
+      "semantic_tests": [
+        "tests/popover.rs",
+        "src/anchored/tests.rs",
+        "src/dialog/model.rs",
+        "examples/popovers/scenario.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-popovers-nova-light.png",
+        "docs/screenshots/browser-popovers-nova-light.png",
+        "docs/screenshots/native-popovers-nova-dark.png",
+        "docs/screenshots/browser-popovers-nova-dark.png",
+        "docs/screenshots/native-popovers-vega-light.png",
+        "docs/screenshots/browser-popovers-vega-light.png",
+        "docs/screenshots/native-popovers-vega-dark.png",
+        "docs/screenshots/browser-popovers-vega-dark.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

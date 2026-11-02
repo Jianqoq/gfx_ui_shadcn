@@ -36,6 +36,7 @@ pub(super) struct Lifecycle {
     pub slot: RefCell<Option<DynSlotHandle>>,
     pub popup: Cell<Option<ElementId>>,
     pub scope_pending: Cell<bool>,
+    pub dismiss_options: Cell<Option<gfx_ui::scene::event_ctx::DismissScopeOptions>>,
     pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
     pub serial: Cell<u64>,
     pub progress: gfx_ui::var::StateCell<f32>,
@@ -60,6 +61,7 @@ impl Default for Lifecycle {
             slot: RefCell::default(),
             popup: Cell::new(None),
             scope_pending: Cell::new(false),
+            dismiss_options: Cell::new(None),
             initial_focus: Cell::new(
                 gfx_ui::scene::focus_scope::FocusScopeInitialFocus::FirstTabbable,
             ),
@@ -202,6 +204,7 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         l.popup.set(None);
+        l.dismiss_options.set(None);
         l.scope_options.set(None);
         self.0.popup_semantics.borrow_mut().take();
         l.phase.set(DialogStatus::Closed);

@@ -1,5 +1,7 @@
 //! Native Base Dialog parts and a scoped mount/transaction controller. Full parity is in progress.
 mod content;
+mod surface;
+pub(crate) use surface::{PopupKind, PopupSurface, SurfaceConfiguration, SurfaceSources};
 mod overlay;
 mod parts;
 mod portal;
@@ -29,3 +31,5 @@ pub use action::{
     DialogAction, DialogActionEvents, DialogActionState, DialogButton, DialogButtonProps,
     DialogClose, DialogTrigger,
 };
+
+mod dismiss;

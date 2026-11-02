@@ -25,9 +25,14 @@ pub(super) struct Trigger<P: Clone + 'static> {
     pub payload: Option<P>,
     pub disabled: StateCell<bool>,
     pub expanded: StateCell<bool>,
+    pub geometry: Option<StateCell<Option<crate::anchored::AnchorRect>>>,
 }
 pub(super) struct Inner<P: Clone + 'static> {
     pub alive: Cell<bool>,
+    pub kind: Cell<super::PopupKind>,
+    pub dismiss_dirty: Cell<bool>,
+    pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    pub close_parts: RefCell<HashMap<ElementId, u64>>,
     pub generation: Cell<u64>,
     pub command: Cell<u64>,
     pub scope: RefCell<Option<LayoutTreeScope>>,
@@ -55,6 +60,10 @@ impl<P: Clone + 'static> Default for Model<P> {
     fn default() -> Self {
         Self(Rc::new(Inner {
             alive: Cell::new(true),
+            kind: Cell::new(super::PopupKind::Dialog),
+            dismiss_dirty: Cell::new(true),
+            anchor: StateCell::new(None),
+            close_parts: RefCell::default(),
             generation: Cell::new(0),
             command: Cell::new(0),
             scope: RefCell::default(),
@@ -141,6 +150,39 @@ impl<P: Clone + 'static> DialogContext<P> {
         self.validate(ctx)?.register_label(id, title, bindings);
         Ok(())
     }
+    pub(crate) fn register_anchor(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        source: &StateCell<Option<crate::anchored::AnchorRect>>,
+        bindings: &Bindings,
+    ) -> anyhow::Result<()> {
+        let model = self.validate(ctx)?;
+        let lease = {
+            let mut entries = model.0.triggers.borrow_mut();
+            let entry = entries
+                .get_mut(&id)
+                .ok_or_else(|| anyhow::anyhow!("Popover anchor is not a registered trigger"))?;
+            entry.geometry = Some(source.clone());
+            entry.lease
+        };
+        let context = self.clone();
+        bindings.watch(source, move |_| {
+            if let Ok(model) = context.model()
+                && model
+                    .0
+                    .triggers
+                    .borrow()
+                    .get(&id)
+                    .is_some_and(|t| t.lease == lease)
+                && model.state().trigger.get_val() == Some(id)
+            {
+                model.publish_anchor();
+            }
+        });
+        model.publish_anchor();
+        Ok(())
+    }
     pub fn close_events(&self) -> ButtonEvents {
         let context = self.clone();
         ButtonEvents::new(move |e| {
@@ -179,6 +221,7 @@ impl<P: Clone + 'static> Model<P> {
         }
     }
     pub fn refresh(&self) {
+        self.0.dismiss_dirty.set(true);
         let state = self.state();
         let open = state.open.get_val();
         let active = state.trigger.get_val();
@@ -189,12 +232,59 @@ impl<P: Clone + 'static> Model<P> {
             .iter()
             .map(|(id, t)| (*id, t.expanded.clone()))
             .collect();
+        self.publish_anchor();
         batch(|| {
             for (id, value) in values {
                 value.set_if_changed(open && active == Some(id));
             }
         });
         self.invalidate();
+    }
+    pub fn publish_anchor(&self) {
+        let id = self.state().trigger.get_val();
+        let value = id.and_then(|id| {
+            self.0
+                .triggers
+                .borrow()
+                .get(&id)
+                .and_then(|t| t.geometry.as_ref().and_then(StateCell::get_val))
+        });
+        self.0.anchor.set_if_changed(value);
+    }
+    pub fn dismiss_reason(
+        &self,
+        source: gfx_ui::interaction::component_event::DismissSource,
+        focused: Option<ElementId>,
+    ) -> Option<DialogChangeReason> {
+        use gfx_ui::interaction::component_event::{DismissSource, FocusOrigin};
+        match source {
+            DismissSource::Escape => Some(DialogChangeReason::EscapeKey),
+            DismissSource::Backdrop | DismissSource::OutsidePointer
+                if !self.pointer_dismissal_disabled() =>
+            {
+                Some(DialogChangeReason::OutsidePress)
+            }
+            DismissSource::FocusOut { origin }
+                if !self.pointer_dismissal_disabled()
+                    && self.0.kind.get() == super::PopupKind::Popover =>
+            {
+                if !matches!(origin, FocusOrigin::KeyboardNavigation { .. })
+                    && focused.is_some_and(|id| self.0.triggers.borrow().contains_key(&id))
+                {
+                    None
+                } else {
+                    Some(DialogChangeReason::FocusOut)
+                }
+            }
+            DismissSource::FocusOut {
+                origin: FocusOrigin::KeyboardNavigation { reverse: false },
+            } if self.effective_modal() == super::DialogModal::NonModal
+                && !self.pointer_dismissal_disabled() =>
+            {
+                Some(DialogChangeReason::FocusOut)
+            }
+            _ => None,
+        }
     }
     pub fn request(
         &self,
@@ -293,12 +383,33 @@ impl<P: Clone + 'static> Model<P> {
         self.0.presentation.get_val().is_alert() || self.state().disable_pointer_dismissal.get_val()
     }
     pub fn live_scope_options(&self) -> gfx_ui::scene::focus_scope::FocusScopeOptions {
-        focus::options(
-            &self.state(),
+        let state = self.state();
+        let mode = self.effective_modal();
+        let mut options = focus::options(
+            &state,
             self.0.lifecycle.initial_focus.get(),
-            self.effective_modal(),
+            mode,
             self.pointer_dismissal_disabled(),
-        )
+        );
+        if self.0.kind.get() == super::PopupKind::Popover {
+            options.trap_focus =
+                mode != super::DialogModal::NonModal && !self.0.close_parts.borrow().is_empty();
+            options.isolate_semantics = options.trap_focus;
+            options.block_background_pointer = mode == super::DialogModal::Modal;
+            options.pointer_passthrough = if options.block_background_pointer {
+                state.trigger.get_val()
+            } else {
+                None
+            };
+            options.tab_anchor = if options.trap_focus {
+                None
+            } else {
+                state.trigger.get_val()
+            };
+            options.dismiss_on_focus_out =
+                !options.trap_focus && !self.pointer_dismissal_disabled();
+        }
+        options
     }
     pub fn final_focus_target(
         &self,
@@ -359,6 +470,7 @@ impl<P: Clone + 'static> Model<P> {
                 payload: payload.clone(),
                 disabled,
                 expanded: expanded.clone(),
+                geometry: None,
             },
         );
         let state = self.state();
@@ -475,6 +587,7 @@ mod tests {
                     payload: None,
                     disabled: StateCell::new(false),
                     expanded: StateCell::new(false),
+                    geometry: None,
                 },
             );
             assert!(model.trigger(id, ActivationSource::Programmatic).unwrap());
@@ -521,5 +634,55 @@ mod tests {
         assert!(!context.open(None).unwrap());
         assert!(!model.state().open.get_val());
         assert!(context.open(None).is_err());
+    }
+    #[test]
+    fn popover_focus_trapping_follows_live_close_parts_in_its_actual_popup_subtree() {
+        use crate::{
+            button::{Button, ButtonProps},
+            dialog::{Dialog, DialogActionEvents, DialogClose},
+            theme::Theme,
+        };
+        use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+        with_build_context(|ctx| {
+            let root = Dialog::<()>::build(ctx).unwrap();
+            let context = root.context();
+            let model = context.model().unwrap();
+            model.0.kind.set(super::super::PopupKind::Popover);
+            let popup = Rect::build(ctx).unwrap();
+            model.0.lifecycle.popup.set(Some(popup.id()));
+            let mut close = DialogClose::<Button>::build(ctx).unwrap();
+            assert!(!model.live_scope_options().trap_focus);
+            // A Close outside Popup may close the root but is not a focus-manager close part.
+            close
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &context,
+                    ButtonProps {
+                        label: "Close",
+                        ..Default::default()
+                    },
+                    DialogActionEvents::default(),
+                )
+                .unwrap();
+            assert!(!model.live_scope_options().trap_focus);
+            ctx.tree.set_children(popup.id(), &[close.id()]).unwrap();
+            close
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &context,
+                    ButtonProps {
+                        label: "Close",
+                        ..Default::default()
+                    },
+                    DialogActionEvents::default(),
+                )
+                .unwrap();
+            assert!(model.live_scope_options().trap_focus);
+            assert!(model.live_scope_options().isolate_semantics);
+            close.drop_widget(ctx).unwrap();
+            assert!(!model.live_scope_options().trap_focus);
+        });
     }
 }

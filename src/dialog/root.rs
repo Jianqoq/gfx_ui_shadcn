@@ -1,12 +1,11 @@
 use super::{
-    DialogContent, DialogContentProps, DialogContext, DialogEvents, DialogFocus, DialogState,
-    lifecycle::DialogStatus, model::Model,
+    DialogContent, DialogContext, DialogEvents, DialogFocus, DialogState, lifecycle::DialogStatus,
+    model::Model,
 };
 use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynSlot,
-    interaction::component_event::{DismissSource, FocusOrigin},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -71,6 +70,9 @@ impl<P: Clone + 'static> Dialog<P> {
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let result = self.model.prepare(ctx);
+        if result.is_ok() {
+            self.model.sync_dismiss_scope(ctx);
+        }
         // Source useScrollLock follows logical open/modal, independently of Popup's physical
         // lifetime. Retained exits unlock; force-open remounts keep the same owner and lock.
         let locked = result.is_ok() && self.model.requires_document_scroll_lock();
@@ -131,8 +133,46 @@ impl<P: Clone + 'static> Dialog<P> {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
+        self.configure_surface::<DialogContent<C>, _>(
+            ctx,
+            theme,
+            state,
+            super::SurfaceConfiguration {
+                props: props.0,
+                presentation: props.1,
+                behavior: super::PopupKind::Dialog,
+                host: (),
+            },
+            events,
+            move |content, ctx, context| factory(&mut content.root.content.body, ctx, context),
+        )
+    }
+    pub(crate) fn configure_surface<H, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &DialogState<P>,
+        config: super::SurfaceConfiguration<H::Config>,
+        events: DialogEvents<P>,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        H: super::PopupSurface<P> + 'static,
+        F: for<'a> Fn(
+                &mut Box<H>,
+                &mut BuildContext<'a>,
+                &DialogContext<P>,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
         self.context().validate(ctx)?;
-        let (props, presentation) = props;
+        let super::SurfaceConfiguration {
+            props,
+            presentation,
+            behavior,
+            host,
+        } = config;
+        self.model.0.kind.set(behavior);
         self.model.0.presentation.set_if_changed(presentation);
         self.bindings.clear();
         self.model
@@ -165,37 +205,39 @@ impl<P: Clone + 'static> Dialog<P> {
             .factory
             .replace(Some(Rc::new(move |slot, context, serial| {
                 let body = factory.clone();
+                let host = host.clone();
                 let (_, ticket) = slot
-                    .set_with::<DialogContent<C>, _>(move |content, ctx| {
+                    .set_with::<H, _>(move |content, ctx| {
                         let model = context.model()?;
                         let current = &model.0.lifecycle;
-                        content.configure_presentation(
+                        content.configure_surface(
                             ctx,
                             &model.0.theme,
-                            DialogContentProps {
-                                progress: Some(&current.progress),
-                                overlay_progress: Some(&current.overlay_progress),
-                                show_close_button_source: Some(&current.show_close),
-                                ..Default::default()
+                            &context,
+                            super::SurfaceSources {
+                                progress: &current.progress,
+                                overlay_progress: &current.overlay_progress,
+                                show_close: &current.show_close,
+                                presentation: &model.0.presentation,
+                                anchor: &model.0.anchor,
                             },
-                            context.close_events(),
-                            &model.0.presentation,
+                            &host,
                         )?;
-                        content.root.visible(&current.present);
-                        let popup = content.popup_id();
+                        content.visible(&current.present);
+                        let popup = content.panel().id();
                         current.popup.set(Some(popup));
                         model
                             .0
                             .popup_semantics
-                            .replace(Some(content.root.content.popup.semantics_handle()));
+                            .replace(Some(content.panel().semantics_handle()));
                         model.associate();
                         let mounted = context.clone();
-                        content.root.content.popup.on_mounted(ctx, move |e| {
+                        content.panel().on_mounted(ctx, move |e| {
                             mounted.model()?.mounted(serial, e);
                             Ok(())
                         });
                         let visible = context.clone();
-                        content.root.content.popup.on_visible(ctx, move |e| {
+                        content.panel().on_visible(ctx, move |e| {
                             if e.event.visible {
                                 visible.model()?.mounted(serial, e);
                             }
@@ -227,42 +269,22 @@ impl<P: Clone + 'static> Dialog<P> {
                             Ok(())
                         })?;
                         let dismissed = context.clone();
-                        content
-                            .root
-                            .content
-                            .popup
-                            .on_dismiss_requested(ctx, move |e| {
-                                let model = dismissed.model()?;
-                                let state = model.state();
-                                let reason = match e.event.source {
-                                    DismissSource::Escape => super::DialogChangeReason::EscapeKey,
-                                    DismissSource::Backdrop | DismissSource::OutsidePointer
-                                        if !model.pointer_dismissal_disabled() =>
-                                    {
-                                        super::DialogChangeReason::OutsidePress
-                                    }
-                                    DismissSource::FocusOut {
-                                        origin: FocusOrigin::KeyboardNavigation { reverse: false },
-                                    } if model.effective_modal()
-                                        == super::DialogModal::NonModal
-                                        && !model.pointer_dismissal_disabled() =>
-                                    {
-                                        super::DialogChangeReason::FocusOut
-                                    }
-                                    // The pinned Portal closes on its forward Tab guard. A direct
-                                    // programmatic move or reverse traversal preserves the popup.
-                                    _ => return Ok(()),
-                                };
-                                if state.open.get_val() {
-                                    model.request(false, reason, None, None, None)?;
-                                }
-                                Ok(())
-                            });
+                        content.panel().on_dismiss_requested(ctx, move |e| {
+                            let model = dismissed.model()?;
+                            let state = model.state();
+                            let Some(reason) =
+                                model.dismiss_reason(e.event.source, e.focused_element())
+                            else {
+                                return Ok(());
+                            };
+                            if state.open.get_val() {
+                                model.request(false, reason, None, None, None)?;
+                            }
+                            Ok(())
+                        });
                         let outside = context.clone();
-                        content.root.content.overlay.root.on_clicked(
-                            ctx,
-                            gfx_ui::input::MouseButton::Left,
-                            move |_| {
+                        if let Some(backdrop) = content.backdrop() {
+                            backdrop.on_clicked(ctx, gfx_ui::input::MouseButton::Left, move |_| {
                                 let model = outside.model()?;
                                 let state = model.state();
                                 if state.open.get_val() && !model.pointer_dismissal_disabled() {
@@ -275,8 +297,8 @@ impl<P: Clone + 'static> Dialog<P> {
                                     )?;
                                 }
                                 Ok(())
-                            },
-                        );
+                            });
+                        }
                         let removed = context.clone();
                         ctx.on_unmount(content.id(), move |_| {
                             if let Ok(model) = removed.model() {
@@ -286,7 +308,7 @@ impl<P: Clone + 'static> Dialog<P> {
                         })?;
                         // A close accepted before the queued factory commits must never flash a stale form.
                         if model.state().open.get_val() {
-                            body(&mut content.root.content.body, ctx, &context)?;
+                            body(content, ctx, &context)?;
                         } else {
                             current.present.set(false);
                         }

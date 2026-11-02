@@ -1,0 +1,88 @@
+# Native Base Popover
+
+The pinned shadcn Base source exports Popover, PopoverTrigger, PopoverContent, PopoverHeader,
+PopoverTitle and PopoverDescription. These are independent Rust widgets built directly from
+renderer primitives. No legacy component implementation is read, linked or wrapped. Browser code
+in reference/ is acceptance evidence only and is excluded from the shipped Rust crate.
+
+## Parts and ownership
+
+PopoverState defaults to NonModal. Controlled open/trigger values remain application-owned and
+proposals remain cancellable/fallible. The actual PopoverContent factory receives the retained
+surface and its typed body, allowing caller composition. Trigger accepts the existing native
+render-action interface, without adding another clickable control. Header and both text parts
+allow a caller-supplied root and inherit source typography. Title/Description register real
+accessible relationships. DialogClose can compose into the shared context; focus trapping and
+isolation for modal/trap-focus Popover follow live Close parts inside Popup, as Base 1.6 does.
+
+The shared internal PopupSurface seam reuses mount/proposal/focus/exit ownership for centered
+Dialog/Sheet/AlertDialog and anchored Popover. It does not reuse any retired component crate.
+Separate host adapters provide their actual surfaces. Policy updates and multiple-trigger
+switching keep the popup/body identity. Unmount/reconfiguration retires observers and part leases.
+
+## Position and presentation
+
+Position defaults to Bottom / Center / side_offset=4 / align_offset=0. Physical and logical sides
+follow the retained nearest DirectionProvider. The translated offset/flip/shift/limitShift and
+zero-arrow transform-origin pipeline matches the installed pinned Floating UI Core 1.8.0 oracle
+in 3,888 cases, including RTL, clipped viewport edges, huge/tiny/zero anchors, fractional positions
+and negative offsets. The source fake zero-sized arrow still affects alignment and is preserved.
+The standard fixed-width popup does not consume available-size CSS variables, so oracle geometry
+holds its measured size constant. This oracle does not replace actual browser component testing.
+Floating UI's MIT notice is retained in assets/MIT-Floating-UI.txt.
+
+The trigger publishes its own current world bounds, including ancestor transforms. Content uses
+its current measured popup size and neutral portal layout origin; reading a previously translated
+origin would create feedback drift. One immediate reprojection is used only when measurement
+changes the transform. Stable frames do not reconstruct content or rerun geometry without changed
+inputs. Geometry validation rejects invalid/nonfinite/overflowing inputs through the owner frame
+error channel; a rejected configure does not retire the previous valid bindings.
+
+Nova uses width 288px, 10px padding/gap, 14/20px Inter, radius-lg and source ring/shadow layers.
+Vega uses 16px padding/gap and radius-md. The retained 100ms fade/zoom/side-slide follows the resolved
+physical/logical side and transform origin; settled paint uses shared primitive pixel fitting.
+When the anchor is unpositioned or fully outside the viewport, the internal positioner suppresses
+input and semantic exposure independently of measurement. This fixes invisible interactive
+content at its availability source, and preserves caller-owned Popup attributes and child identity.
+
+## Input and focus
+
+Nonmodal outside mouse dismissal waits for a matching full click, as the pinned source's
+intentional mouse policy does. A focusable outside button first produces focus-out; if vetoed,
+its release also produces outside-press. That same target still activates. No overlay, invented
+click, synthetic forwarding or delayed re-hit-test is used. TrapFocus mode uses press timing.
+Pointer capture cancellation, a release inside, a press inside dragged out, or replacing the
+scope cannot close a new popup with an old transaction. Escape and restoration use native scopes.
+
+Modal Popover locks background scrolling and pointers while allowing its active trigger subtree.
+The pointer cutout does not expose other background controls and cannot escape structural ancestor
+modals. Focus restrictions, Tab trapping and accessible isolation remain independent. Dismissal
+retires at exit-start, so retained exit animation does not intercept new presses. Ordinary Dialog,
+Sheet and AlertDialog preserve their existing backdrop and focus behavior.
+
+## Evidence
+
+- tests/popover.rs covers all six parts, live geometry, retained child identity, rejected
+  configuration, controlled defaults, and hidden/unpositioned measurement/input/semantics.
+- src/anchored/tests.rs consumes the independently generated official geometry oracle and checks
+  invalid/overflow cases. src/dialog/model.rs exercises actual Close registration/removal.
+- reference/popovers.tsx imports the actual pinned installed source. Browser and native scenarios
+  verify matching default, controlled, veto and modal behavior, with complete event sequences.
+- Four native and four browser screenshots cover Nova/Vega and Light/Dark. The two anchor states
+  contain 64 comparable boxes: sizes differ by less than 0.04px, raw translation by at most
+  0.432129px. Browser Floating UI rounds translation to DPR; native semantic geometry retains
+  its precise affine and native paint uses shared pixel fitting. No fixture-specific offset exists.
+- Nineteen actual DX12 windows exercise Popover and regress Dialog, Sheet and AlertDialog.
+
+Reproduce with release tests, node reference/capture-popovers.mjs, the popovers example with
+SHADCN_CAPTURE=1 in all style/mode combinations plus SHADCN_KIND=controlled/veto/modal, and
+python tools/compare_popovers.py. The build links only pinned private Git gfx_ui/macros revisions.
+
+## Remaining completion gates
+
+The entry remains in_progress. Hover opening/delay/closeDelay, hover-to-press conversion and its
+focus policy; clipping-ancestor hide beyond the viewport; offset callbacks; late/unavailable
+anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating
+interaction and complete motion/reduced-motion/DPR coverage are not yet proven. These are
+remaining requirements, not compatibility exceptions or an accepted narrower success criterion.
+The whole 64-component registry and actual App migration/legacy retirement remain unfinished.

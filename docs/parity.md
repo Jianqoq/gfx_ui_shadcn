@@ -232,7 +232,7 @@ The following current inventory mirrors `upstream/manifest.json`; detailed gaps 
 part of the full completion target. Evidence counts include image and metric/interaction files.
 
 | Component | Native status | Native module | Test files | Evidence files |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | accordion | in_progress | src/accordion.rs | 7 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 1 | 8 |
@@ -274,7 +274,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | native-select | pending |  | 0 | 0 |
 | navigation-menu | pending |  | 0 | 0 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
-| popover | pending |  | 0 | 0 |
+| popover | in_progress | src/popover.rs | 4 | 8 |
 | progress | in_progress | src/progress.rs | 4 | 3 |
 | questionnaire | pending |  | 0 | 0 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
@@ -766,5 +766,22 @@ four native windows cover Nova/Vega and Light/Dark, two direction states, 120 ma
 (maximum delta 0.00292969px) and 16 matching keyboard transitions. Eight focused regressions include
 a failed-first reentrant-retirement case and the independent CSS-layout contract.
 [Direction](direction.md) records the single-root interface and remaining composition gates.
-The manifest now has 28 native entries in progress and 36 pending, with zero fully verified.
+The manifest now has 29 native entries in progress and 35 pending, with zero fully verified.
 The full 64-component/387-export target, App migration and legacy retirement remain open.
+
+
+## Anchored Popover
+
+All six pinned Popover exports now have real native parts. The default bottom/center/4px
+positioning uses the pinned Floating UI pipeline translated to Rust; 3,888 source-generated
+geometry cases cover logical/physical sides, alignment, RTL, overflow, flipping, shifting,
+zero/tiny anchors and negative offsets. Invalid geometry returns a frame error.
+
+Four real native and browser windows cover Nova/Vega and Light/Dark, with 64 matching boxes
+(raw translation differs by at most 0.432129px because browser positioning rounds to device pixels
+and native semantic bounds preserve the affine). Seven complete event sequences match, including
+focus-out before intentional outside click, close veto, multiple triggers retaining the popup,
+controlled state, Escape, modal background blocking and the modal active-trigger cutout.
+Nineteen actual windows also recheck Dialog, Sheet and AlertDialog after the shared surface seam.
+[Popover](popover.md) records the implementation and remaining hover/clipping/composition gates.
+The full target remains 64 components/387 exports, App migration and legacy retirement.

@@ -77,6 +77,7 @@ pub(super) fn options<P: Clone + 'static>(
         restrict_focus_requests: false,
         // Content's own full-window backdrop receives the outside press and covers background input.
         block_background_pointer: false,
+        pointer_passthrough: None,
         isolate_semantics: mode != DialogModal::NonModal,
         initial_focus,
         tab_anchor: if mode == DialogModal::NonModal {
