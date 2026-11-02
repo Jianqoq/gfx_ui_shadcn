@@ -13,6 +13,7 @@ pub mod checkable;
 pub mod checkbox;
 pub mod collapsible;
 pub mod dialog;
+pub mod direction;
 pub mod empty;
 pub mod field;
 pub mod input;

@@ -38,3 +38,11 @@ integrity-checked npm tarball recorded in the manifest; no CLI dependency is loa
 Dialog's animation-name/duration and ToggleGroup's actual orientation/caps/borders are executable
 regressions for omissions of these imports. Missing global variants previously produced incorrect
 zero-width separator and horizontal-only visual conclusions; those conclusions are retired.
+
+
+`node capture-directions.mjs` exercises the pinned DirectionProvider/useDirection in four
+Nova/Vega Light/Dark windows, including nested defaults, an actual React portal, sibling scopes,
+provider-only CSS independence and live RadioGroup/ToggleGroup keyboard behavior. Run the matching
+native `directions` example for each SHADCN_STYLE/SHADCN_MODE combination, then
+`python tools/compare_directions.py`. This scenario tests the actual context provider; it does
+not infer direction behavior from an HTML `dir` attribute.

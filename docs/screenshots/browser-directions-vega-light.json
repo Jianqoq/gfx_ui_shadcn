@@ -1,0 +1,282 @@
+{
+  "initial": [
+    {
+      "id": "toggle",
+      "box": {
+        "x": 24,
+        "y": 64,
+        "width": 130.140625,
+        "height": 36
+      }
+    },
+    {
+      "id": "outside",
+      "box": {
+        "x": 24,
+        "y": 116,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "scope",
+      "box": {
+        "x": 24,
+        "y": 152,
+        "width": 592,
+        "height": 196
+      }
+    },
+    {
+      "id": "inherited",
+      "box": {
+        "x": 24,
+        "y": 152,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "nested",
+      "box": {
+        "x": 24,
+        "y": 184,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "toggles",
+      "box": {
+        "x": 24,
+        "y": 216,
+        "width": 108,
+        "height": 36
+      }
+    },
+    {
+      "id": "toggle-a",
+      "box": {
+        "x": 24,
+        "y": 216,
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "toggle-b",
+      "box": {
+        "x": 60,
+        "y": 216,
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "toggle-c",
+      "box": {
+        "x": 96,
+        "y": 216,
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "radios",
+      "box": {
+        "x": 24,
+        "y": 264,
+        "width": 592,
+        "height": 84
+      }
+    },
+    {
+      "id": "radio-a",
+      "box": {
+        "x": 24,
+        "y": 266,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "radio-b",
+      "box": {
+        "x": 24,
+        "y": 298,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "radio-c",
+      "box": {
+        "x": 24,
+        "y": 330,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "sibling",
+      "box": {
+        "x": 24,
+        "y": 364,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "portal",
+      "box": {
+        "x": 24,
+        "y": 552,
+        "width": 592,
+        "height": 20
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "toggle",
+      "box": {
+        "x": 24,
+        "y": 64,
+        "width": 130.140625,
+        "height": 36
+      }
+    },
+    {
+      "id": "outside",
+      "box": {
+        "x": 24,
+        "y": 116,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "scope",
+      "box": {
+        "x": 24,
+        "y": 152,
+        "width": 592,
+        "height": 196
+      }
+    },
+    {
+      "id": "inherited",
+      "box": {
+        "x": 24,
+        "y": 152,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "nested",
+      "box": {
+        "x": 24,
+        "y": 184,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "toggles",
+      "box": {
+        "x": 24,
+        "y": 216,
+        "width": 108,
+        "height": 36
+      }
+    },
+    {
+      "id": "toggle-a",
+      "box": {
+        "x": 24,
+        "y": 216,
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "toggle-b",
+      "box": {
+        "x": 60,
+        "y": 216,
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "toggle-c",
+      "box": {
+        "x": 96,
+        "y": 216,
+        "width": 36,
+        "height": 36
+      }
+    },
+    {
+      "id": "radios",
+      "box": {
+        "x": 24,
+        "y": 264,
+        "width": 592,
+        "height": 84
+      }
+    },
+    {
+      "id": "radio-a",
+      "box": {
+        "x": 24,
+        "y": 266,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "radio-b",
+      "box": {
+        "x": 24,
+        "y": 298,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "radio-c",
+      "box": {
+        "x": 24,
+        "y": 330,
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "id": "sibling",
+      "box": {
+        "x": 24,
+        "y": 364,
+        "width": 592,
+        "height": 20
+      }
+    },
+    {
+      "id": "portal",
+      "box": {
+        "x": 24,
+        "y": 552,
+        "width": 592,
+        "height": 20
+      }
+    }
+  ],
+  "steps": [
+    "rtl:toggle-b->toggle-a",
+    "rtl:radio-b->radio-a",
+    "ltr:toggle-b->toggle-c",
+    "ltr:radio-b->radio-c"
+  ]
+}

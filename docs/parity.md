@@ -228,72 +228,75 @@ part of the full native/browser parity review.
 5. Verify every exported part/variant and real interactions against the pinned official source.
 6. Complete the replacement/retirement review and verify the whole manifest with tools/audit.py --complete.
 
-| Component | Native status | Tests | Visual/interaction evidence |
-|---|---|---|---|
-| accordion | in_progress | tests/accordion.rs |  |
-| alert-dialog | pending |  |  |
-| alert | pending |  |  |
-| aspect-ratio | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
-| attachment | pending |  |  |
-| avatar | pending |  |  |
-| badge | in_progress |  | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
-| breadcrumb | pending |  |  |
-| bubble | pending |  |  |
-| button-group | in_progress (all three parts) | tests/button_group.rs, src/bindings.rs | native/browser-groups.png, focus/vega/reordered captures |
-| button | in_progress | buttons_have_real_named_semantics_and_reactive_disabled_state, all_button_variants_and_sizes_render_without_replacing_their_identity, icon_only_controls_require_a_name_and_retired_models_cannot_disable_new_models, style_switching_changes_native_layout_and_dark_mode_preserves_the_control, small_controls_cap_custom_theme_radius_like_the_official_css | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
-| calendar | pending |  |  |
-| card | in_progress | cards_reject_invalid_spacing_and_retain_all_public_parts, card_ring_does_not_consume_layout_and_footer_border_does | docs/screenshots/native-foundation.png, docs/screenshots/browser-foundation.png |
-| carousel | pending |  |  |
-| chart | pending |  |  |
-| checkbox | in_progress | checkbox_keeps_mixed_checked_and_invalid_states_independent_and_live, checkable_controls_reject_missing_accessible_names, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
-| code-block | pending |  |  |
-| collapsible | pending |  |  |
-| combobox | pending |  |  |
-| command | pending |  |  |
-| context-menu | pending |  |  |
-| dialog | pending |  |  |
-| direction | pending |  |  |
-| drawer | pending |  |  |
-| dropdown-menu | pending |  |  |
-| empty | pending |  |  |
-| field | in_progress (all ten exports) | tests/field.rs, tests/field_layout.rs, tests/typography.rs, src/field/label/tests.rs, src/field/error.rs | native/browser-field-feedback.png, native/browser-fields.png, disabled/narrow/vega Field captures |
-| hover-card | pending |  |  |
-| input-group | pending |  |  |
-| input-otp | pending |  |  |
-| input | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
-| item | pending |  |  |
-| kbd | in_progress | tests/layout_parts.rs | native/browser-layout-parts.png |
-| label | in_progress | tests/labels.rs, src/label/link.rs, examples/labels.rs | native/browser-labels.png, enabled/vega Label captures |
-| marker | pending |  |  |
-| menubar | pending |  |  |
-| message-scroller | pending |  |  |
-| message | pending |  |  |
-| native-select | pending |  |  |
-| navigation-menu | pending |  |  |
-| pagination | pending |  |  |
-| popover | pending |  |  |
-| progress | in_progress | progress_normalizes_domains_clamps_values_and_treats_nonfinite_as_indeterminate, native_progress_publishes_clamped_value_and_clears_numeric_value_when_indeterminate, progress_handles_extreme_finite_domains_and_half_up_percent_formatting, progress_rebinding_retires_old_values_and_style_updates_track_size_in_place | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
-| questionnaire | pending |  |  |
-| radio-group | pending |  |  |
-| resizable | pending |  |  |
-| scroll-area | pending |  |  |
-| select | pending |  |  |
-| separator | in_progress | vertical_separator_stretches_without_changing_centered_siblings |  |
-| sheet | pending |  |  |
-| sidebar | pending |  |  |
-| skeleton | in_progress | tests/loading.rs | native/browser-loading.png |
-| slider | pending |  |  |
-| sonner | pending |  |  |
-| spinner | in_progress | tests/loading.rs | native/browser-loading.png |
-| switch | in_progress | switch_has_real_role_and_both_official_sizes_without_remounting, rebinding_checkable_retires_old_disabled_and_validation_sources, transactions_veto_errors_readonly_and_disabled_never_commit | docs/screenshots/native-controls.png, docs/screenshots/native-controls-interaction.png, docs/screenshots/browser-controls.png |
-| table | pending |  |  |
-| tabs | pending |  |  |
-| textarea | in_progress | tests/inputs.rs, src/text_field/tests.rs | native/browser-inputs.png, native-inputs-editing.png, native-inputs-scroll.png |
-| toast | pending |  |  |
-| toggle-group | in_progress | tests/toggle_group.rs; src/toggle_group/model/tests.rs | native/browser-toggle-groups.png; Nova/Vega, focus and reorder |
-| toggle | in_progress | tests/toggle.rs; src/toggle/state.rs | native/browser-toggles.png; Nova/Vega and keyboard focus |
-| tooltip | pending |  |  |
-| trace | pending |  |  |
+The following current inventory mirrors `upstream/manifest.json`; detailed gaps below remain
+part of the full completion target. Evidence counts include image and metric/interaction files.
+
+| Component | Native status | Native module | Test files | Evidence files |
+|---|---|---|---|---|
+| accordion | in_progress | src/accordion.rs | 7 | 36 |
+| alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
+| alert | in_progress | src/alert.rs | 1 | 8 |
+| aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
+| attachment | pending |  | 0 | 0 |
+| avatar | pending |  | 0 | 0 |
+| badge | in_progress | src/badge.rs | 0 | 2 |
+| breadcrumb | pending |  | 0 | 0 |
+| bubble | pending |  | 0 | 0 |
+| button-group | in_progress | src/button_group.rs | 2 | 7 |
+| button | in_progress | src/button.rs | 8 | 16 |
+| calendar | pending |  | 0 | 0 |
+| card | in_progress | src/card.rs | 10 | 20 |
+| carousel | pending |  | 0 | 0 |
+| chart | pending |  | 0 | 0 |
+| checkbox | in_progress | src/checkbox.rs | 3 | 3 |
+| code-block | pending |  | 0 | 0 |
+| collapsible | in_progress | src/collapsible.rs | 12 | 4 |
+| combobox | pending |  | 0 | 0 |
+| command | pending |  | 0 | 0 |
+| context-menu | pending |  | 0 | 0 |
+| dialog | in_progress | src/dialog.rs | 10 | 21 |
+| direction | in_progress | src/direction.rs | 2 | 24 |
+| drawer | pending |  | 0 | 0 |
+| dropdown-menu | pending |  | 0 | 0 |
+| empty | in_progress | src/empty.rs | 6 | 6 |
+| field | in_progress | src/field.rs | 7 | 12 |
+| hover-card | pending |  | 0 | 0 |
+| input-group | pending |  | 0 | 0 |
+| input-otp | pending |  | 0 | 0 |
+| input | in_progress | src/input.rs | 2 | 4 |
+| item | pending |  | 0 | 0 |
+| kbd | in_progress | src/kbd.rs | 1 | 2 |
+| label | in_progress | src/label.rs | 3 | 6 |
+| marker | pending |  | 0 | 0 |
+| menubar | pending |  | 0 | 0 |
+| message-scroller | pending |  | 0 | 0 |
+| message | pending |  | 0 | 0 |
+| native-select | pending |  | 0 | 0 |
+| navigation-menu | pending |  | 0 | 0 |
+| pagination | in_progress | src/pagination.rs | 1 | 8 |
+| popover | pending |  | 0 | 0 |
+| progress | in_progress | src/progress.rs | 4 | 3 |
+| questionnaire | pending |  | 0 | 0 |
+| radio-group | in_progress | src/radio_group.rs | 5 | 6 |
+| resizable | pending |  | 0 | 0 |
+| scroll-area | pending |  | 0 | 0 |
+| select | pending |  | 0 | 0 |
+| separator | in_progress | src/separator.rs | 1 | 0 |
+| sheet | in_progress | src/sheet.rs | 8 | 97 |
+| sidebar | pending |  | 0 | 0 |
+| skeleton | in_progress | src/skeleton.rs | 1 | 2 |
+| slider | pending |  | 0 | 0 |
+| sonner | pending |  | 0 | 0 |
+| spinner | in_progress | src/spinner.rs | 1 | 2 |
+| switch | in_progress | src/switch.rs | 3 | 3 |
+| table | pending |  | 0 | 0 |
+| tabs | pending |  | 0 | 0 |
+| textarea | in_progress | src/textarea.rs | 2 | 4 |
+| toast | pending |  | 0 | 0 |
+| toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
+| toggle | in_progress | src/toggle.rs | 2 | 10 |
+| tooltip | pending |  | 0 | 0 |
+| trace | pending |  | 0 | 0 |
 
 ## Installed-source browser reference correction
 
@@ -752,3 +755,16 @@ fractional paint and a Windows UI RGB-mask default. Core now provides fitted res
 a consistent declared grayscale policy. Actual primitive/window images and GPU regressions pass;
 [Text clarity](text-clarity.md) preserves the original comparison and reproduction steps. Neither
 this fix nor the current native module count completes the full registry or App migration.
+
+
+## Direction context and native consumers
+
+DirectionProvider and use_direction now have native window-local context ownership, nested/default
+and portal inheritance, alias-aware leases and source replacement. RadioGroup and ToggleGroup
+consume it without conflating behavior direction with visual layout direction. Four source and
+four native windows cover Nova/Vega and Light/Dark, two direction states, 120 matching boxes
+(maximum delta 0.00292969px) and 16 matching keyboard transitions. Eight focused regressions include
+a failed-first reentrant-retirement case and the independent CSS-layout contract.
+[Direction](direction.md) records the single-root interface and remaining composition gates.
+The manifest now has 28 native entries in progress and 36 pending, with zero fully verified.
+The full 64-component/387-export target, App migration and legacy retirement remain open.

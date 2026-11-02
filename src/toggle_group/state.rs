@@ -15,7 +15,10 @@ pub struct ToggleGroupState {
     /// Source styling orientation; this wrapper does not forward it to Base's keyboard controller.
     pub orientation: StateCell<Orientation>,
     pub loop_focus: StateCell<bool>,
-    pub right_to_left: StateCell<bool>,
+    /// Explicit context override; None inherits the nearest DirectionProvider.
+    pub direction: Option<StateCell<crate::direction::Direction>>,
+    /// Native equivalent of the CSS layout `dir` declaration, independent of Base context.
+    pub layout_direction: StateCell<crate::direction::Direction>,
 }
 impl Default for ToggleGroupState {
     fn default() -> Self {
@@ -25,8 +28,16 @@ impl Default for ToggleGroupState {
             multiple: StateCell::default(),
             orientation: StateCell::default(),
             loop_focus: StateCell::new(true),
-            right_to_left: StateCell::default(),
+            direction: None,
+            layout_direction: StateCell::default(),
         }
+    }
+}
+impl ToggleGroupState {
+    pub(super) fn right_to_left(&self) -> bool {
+        self.direction
+            .as_ref()
+            .is_some_and(|d| d.get_val() == crate::direction::Direction::Rtl)
     }
 }
 pub type ToggleGroupHandler =

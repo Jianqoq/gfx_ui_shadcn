@@ -283,8 +283,11 @@ impl Panel {
                 })
                 .unwrap();
         }
-        let rtl = ToggleGroupState::default();
-        rtl.right_to_left.set(true);
+        let rtl = ToggleGroupState {
+            direction: Some(StateCell::new(gfx_ui_shadcn::direction::Direction::Rtl)),
+            layout_direction: StateCell::new(gfx_ui_shadcn::direction::Direction::Rtl),
+            ..Default::default()
+        };
         rtl.value.set(vec!["b".into()]);
         self.rtl.configure(
             theme,

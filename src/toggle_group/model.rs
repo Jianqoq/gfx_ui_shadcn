@@ -177,8 +177,8 @@ impl Model {
         // This matches the installed reference; do not infer keyboard behavior from CSS.
         let step = match key {
             NamedKey::Home | NamedKey::End => None,
-            NamedKey::ArrowLeft => Some(if state.right_to_left.get_val() { 1 } else { -1 }),
-            NamedKey::ArrowRight => Some(if state.right_to_left.get_val() { -1 } else { 1 }),
+            NamedKey::ArrowLeft => Some(if state.right_to_left() { 1 } else { -1 }),
+            NamedKey::ArrowRight => Some(if state.right_to_left() { -1 } else { 1 }),
             _ => return None,
         };
         let items = self

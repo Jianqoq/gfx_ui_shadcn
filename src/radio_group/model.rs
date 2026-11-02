@@ -270,14 +270,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let s = self.state();
         let step = match key {
             NamedKey::ArrowRight => {
-                if s.right_to_left.get_val() {
+                if s.right_to_left() {
                     -1
                 } else {
                     1
                 }
             }
             NamedKey::ArrowLeft => {
-                if s.right_to_left.get_val() {
+                if s.right_to_left() {
                     1
                 } else {
                     -1

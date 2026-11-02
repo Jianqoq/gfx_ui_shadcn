@@ -60,14 +60,18 @@ impl Selection {
             .flex_grow(1.0)
             .flex_basis(px(0.0));
         text(&mut self.title, theme, kind, 14.0, 20.0, TextWeight::MEDIUM);
-        let state = if kind == "controlled" {
+        let mut state = if kind == "controlled" {
             RadioGroupState::controlled(State::new(Some("b".to_owned())))
         } else {
             RadioGroupState::new(Some("b".to_owned()))
         };
         state.disabled.set(kind == "disabled");
         state.read_only.set(kind == "readonly");
-        state.right_to_left.set(kind == "rtl");
+        state.direction = Some(gfx_ui::var::StateCell::new(if kind == "rtl" {
+            gfx_ui_shadcn::direction::Direction::Rtl
+        } else {
+            gfx_ui_shadcn::direction::Direction::Ltr
+        }));
         let log = State::new("0:".to_owned());
         self.title
             .semantic_role(SemanticRole::Label)

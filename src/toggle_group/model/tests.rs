@@ -28,7 +28,10 @@ fn fixture(
     use gfx_ui::build::Widget;
     let theme = Theme::default();
     let mut group = ToggleGroup::build(ctx).unwrap();
-    let state = ToggleGroupState::default();
+    let state = ToggleGroupState {
+        direction: Some(StateCell::new(crate::direction::Direction::Ltr)),
+        ..Default::default()
+    };
     group
         .configure(
             &theme,
@@ -238,7 +241,11 @@ fn native_navigation_preserves_pinned_axis_rtl_loop_and_disabled_skipping() {
         state.orientation.set(Orientation::Vertical);
         assert_eq!(model.target(from, ArrowDown), None);
         assert_eq!(model.target(from, ArrowRight), b.element());
-        state.right_to_left.set(true);
+        state
+            .direction
+            .as_ref()
+            .unwrap()
+            .set(crate::direction::Direction::Rtl);
         assert_eq!(model.target(from, ArrowLeft), b.element());
         own.disabled.set(true);
         assert_eq!(model.target(b.key().unwrap(), Home), b.element());

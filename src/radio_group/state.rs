@@ -14,7 +14,8 @@ pub struct RadioGroupState<T: Clone + PartialEq + 'static = String> {
     pub read_only: StateCell<bool>,
     pub required: StateCell<bool>,
     pub invalid: StateCell<bool>,
-    pub right_to_left: StateCell<bool>,
+    /// Explicit context override; None inherits the nearest DirectionProvider.
+    pub direction: Option<StateCell<crate::direction::Direction>>,
     pub(super) controlled: bool,
 }
 impl<T: Clone + PartialEq + 'static> Default for RadioGroupState<T> {
@@ -25,12 +26,18 @@ impl<T: Clone + PartialEq + 'static> Default for RadioGroupState<T> {
             read_only: StateCell::default(),
             required: StateCell::default(),
             invalid: StateCell::default(),
-            right_to_left: StateCell::default(),
+            direction: None,
             controlled: false,
         }
     }
 }
 impl<T: Clone + PartialEq + 'static> RadioGroupState<T> {
+    pub(super) fn right_to_left(&self) -> bool {
+        self.direction
+            .as_ref()
+            .is_some_and(|d| d.get_val() == crate::direction::Direction::Rtl)
+    }
+
     pub fn new(value: Option<T>) -> Self {
         Self {
             value: State::new(value),

@@ -684,10 +684,38 @@
         "DirectionProvider",
         "useDirection"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/direction.rs",
+      "semantic_tests": [
+        "tests/direction.rs",
+        "src/toggle_group/model/tests.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-directions-nova-light-rtl.png",
+        "docs/screenshots/browser-directions-nova-light-ltr.png",
+        "docs/screenshots/browser-directions-nova-light.json",
+        "docs/screenshots/browser-directions-nova-dark-rtl.png",
+        "docs/screenshots/browser-directions-nova-dark-ltr.png",
+        "docs/screenshots/browser-directions-nova-dark.json",
+        "docs/screenshots/browser-directions-vega-light-rtl.png",
+        "docs/screenshots/browser-directions-vega-light-ltr.png",
+        "docs/screenshots/browser-directions-vega-light.json",
+        "docs/screenshots/browser-directions-vega-dark-rtl.png",
+        "docs/screenshots/browser-directions-vega-dark-ltr.png",
+        "docs/screenshots/browser-directions-vega-dark.json",
+        "docs/screenshots/native-directions-nova-light-rtl.png",
+        "docs/screenshots/native-directions-nova-light-ltr.png",
+        "docs/screenshots/native-directions-nova-light.json",
+        "docs/screenshots/native-directions-nova-dark-rtl.png",
+        "docs/screenshots/native-directions-nova-dark-ltr.png",
+        "docs/screenshots/native-directions-nova-dark.json",
+        "docs/screenshots/native-directions-vega-light-rtl.png",
+        "docs/screenshots/native-directions-vega-light-ltr.png",
+        "docs/screenshots/native-directions-vega-light.json",
+        "docs/screenshots/native-directions-vega-dark-rtl.png",
+        "docs/screenshots/native-directions-vega-dark-ltr.png",
+        "docs/screenshots/native-directions-vega-dark.json"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

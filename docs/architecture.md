@@ -769,3 +769,17 @@ boxes is not a reason to disable paint fitting: hit and semantic geometry remain
 Core's declared grayscale mask policy is shared across stable, resize and capture renderers.
 Presentation scopes allow continuous fractional motion and restore fitting at completion. The
 actual reported text defect and failed-first regressions are recorded in [Text clarity](text-clarity.md).
+
+
+### Direction context
+
+DirectionProvider aliases an existing native composition root and only supplies Base behavior
+context. Its owner-scoped readings follow logical ancestry across portals, with independent
+leases for aliases and multiple consumers. A window-local cache resolves ancestry on topology or
+membership changes; retained source subscriptions deliver ordinary direction updates directly.
+Retired/cross-window owners cannot bind again, and a membership change aborts an older cached
+publication batch before it can resurrect another retired consumer. RadioGroup/ToggleGroup use
+this seam rather than independent default-false flags. CSS-like visual direction remains a
+separate declaration: provider-only RTL cannot mirror a row. This fixes context ownership and
+behavior/layout conflation at their sources. See [Direction](direction.md) for native/browser
+evidence, reproduction, and the remaining fragment/composition gates.

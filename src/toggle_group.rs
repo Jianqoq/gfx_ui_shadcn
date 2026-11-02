@@ -44,7 +44,7 @@ impl Default for ToggleGroupProps<'_> {
         }
     }
 }
-#[component(hierarchy:root {content},initialize:initialize)]
+#[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
 pub struct ToggleGroup {
     #[child]
     pub root: Rect,
@@ -56,10 +56,13 @@ pub struct ToggleGroup {
     bindings: Bindings,
     #[default(Bindings::default())]
     lifetime: Bindings,
+    #[default(None)]
+    direction: Option<crate::direction::DirectionReading>,
 }
 impl ToggleGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.direction = Some(crate::direction::use_direction(ctx, self.root.as_ref())?);
         self.lifetime.attach(ctx, self.id())?;
         self.content.foreground_child(self.model.foreground());
         let model = self.model.clone();
@@ -74,6 +77,9 @@ impl ToggleGroup {
             Ok(())
         })?;
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn handle(&self) -> ToggleGroupHandle {
         ToggleGroupHandle {
@@ -94,6 +100,11 @@ impl ToggleGroup {
             );
         }
         self.bindings.clear();
+        let mut resolved = state.clone();
+        resolved
+            .direction
+            .get_or_insert_with(|| self.direction.as_ref().unwrap().source());
+        let state = &resolved;
         self.model.configure(state, props, events);
         self.root
             .color(Color::TRANSPARENT)
@@ -104,14 +115,16 @@ impl ToggleGroup {
             .flex_grow(1.0)
             .min_width(px(0.0))
             .gap(px(props.spacing * 4.0));
-        let rtl = state.right_to_left.clone();
+        // DirectionProvider controls Base navigation, while CSS dir controls visual order.
+        // Sharing one source here silently mirrored a provider-only LTR row.
+        let direction = state.layout_direction.clone();
         let orientation = state.orientation.clone();
         self.content.flex_direction(&self.bindings.cell(
-            [rtl.dependency(), orientation.dependency()],
+            [direction.dependency(), orientation.dependency()],
             move || {
                 if orientation.get_val() == Orientation::Vertical {
                     flex_column()
-                } else if rtl.get_val() {
+                } else if direction.get_val() == crate::direction::Direction::Rtl {
                     gfx_ui::lib::taffy::FlexDirection::RowReverse
                 } else {
                     flex_row()

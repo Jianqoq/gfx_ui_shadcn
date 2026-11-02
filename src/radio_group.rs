@@ -37,10 +37,13 @@ pub struct RadioGroup<T: Clone + PartialEq + 'static = String> {
     model: Model<T>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    direction: Option<crate::direction::DirectionReading>,
 }
 impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.direction = Some(crate::direction::use_direction(ctx, self.root.as_ref())?);
         self.model.mount(self.id(), ctx);
         let model = self.model.clone();
         ctx.on_unmount(self.id(), move |_| {
@@ -50,6 +53,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
         Ok(())
     }
     fn reconcile(&mut self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.model.prepare(ctx)?;
         Ok(())
     }
@@ -72,6 +76,11 @@ impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
         // Rebinding the group must not retire handlers belonging to already mounted descendants.
         self.root.drop_events(ctx)?;
         self.bindings.clear();
+        let mut resolved = state.clone();
+        resolved
+            .direction
+            .get_or_insert_with(|| self.direction.as_ref().unwrap().source());
+        let state = &resolved;
         self.model.configure(state, props, events);
         self.root
             .color(Color::TRANSPARENT)
