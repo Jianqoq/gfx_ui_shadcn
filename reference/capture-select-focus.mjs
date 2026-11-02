@@ -61,8 +61,14 @@ try{
    }
    const checkpoint=await snapshot(page);
    if(spec.name==='normal-focus-trigger-retains-session' && [2,3].includes(index)){
+    // Playwright's fake JS clock does not own the compositor's CSS animation time.
+    // Finish paint animations before geometry/raster capture; semantic checkpoints above
+    // still exercise the untouched official component and its actual focus behavior.
+    await page.getByTestId('light-selected-content').evaluate(el=>{
+     for(const animation of el.getAnimations({subtree:true}))animation.finish();
+    });
     const prefix=path.join(root,`../artifacts/browser-select-focus-${style}-step-${index}`);
-    const boxes=await page.locator('[role=option]').evaluateAll(items=>items.map(el=>({id:el.getAttribute('data-testid'),box:el.getBoundingClientRect().toJSON()})));
+    const boxes=await page.locator('[role=option], [data-slot=select-group], [data-slot=select-label]').evaluateAll(items=>items.map(el=>({id:el.getAttribute('data-testid'),box:el.getBoundingClientRect().toJSON()})));
     await page.screenshot({path:`${prefix}.png`});
     await fs.writeFile(`${prefix}.json`,JSON.stringify(boxes,null,2)+'\n');
    }

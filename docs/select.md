@@ -181,11 +181,24 @@ Popup examples: [Nova light native](screenshots/native-select-popup-nova-light-s
 [Vega dark native](screenshots/native-select-popup-vega-dark-selected.png),
 [Vega dark browser](screenshots/browser-select-popup-vega-dark-selected.png).
 
+The normal-positioning GroupLabel raster comparison first failed with native glyphs 6px left
+and 4px above the official Nova label, even though the outer boxes matched. gfx_ui commit
+`d3893d86` fixes Text's border/content coordinate mismatch: resolved Taffy padding and layout
+borders define one content box for shaping, glyphs, underlines, clipping and selection. Text
+records content-local paint and fits the resolved content origin, so fractional insets agree
+with independently positioned text without component offsets or Taffy changes. The core's
+regressions cover origin/extent changes plus 48 GPU comparisons across DPI, pixel alignment,
+immediate/retained recording, inset changes, clipping, underlines and selected text.
+
+The refreshed focus captures compare four actual GroupLabel glyph bounds (two styles, focused
+and active-but-unfocused states), in addition to the 12 option paint samples. Browser captures
+finish the official popup's CSS paint animations before reading boxes/pixels: the paused JS clock
+does not own compositor animation time. Semantic focus checkpoints still exercise the untouched
+official component. This proves the GroupLabel inset correction, not complete Select raster or
+animation fidelity.
+
 ## Remaining required gates
 
-- The new normal-positioning manual comparison still shows a GroupLabel glyph inset difference
-  despite matching logical popup boxes. Inspect native text padding/render origin before changing
-  the recipe; this remains an explicit visual audit item.
 - Touch and simultaneous multi-button pointer modality; arrow hover timing/growth and wheel
   interaction in actual windows, not just pure calculations. Primary mouse delay/drag/release
   selection has separate source-captured and native-input evidence; this does not prove the
