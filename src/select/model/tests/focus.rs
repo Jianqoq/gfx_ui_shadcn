@@ -282,3 +282,109 @@ fn keyboard_navigation_reveals_even_when_the_dom_focus_owner_would_not_change() 
         assert_eq!(m.take_reveal(), Some(nodes[0].id()));
     });
 }
+
+#[test]
+fn changing_the_selected_items_registered_index_retargets_open_focus_and_reveal() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        state.open.set(true);
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let nodes = members(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        model.clear_highlight();
+        ctx.tree
+            .set_children(
+                host.root.id(),
+                &[host.c.id(), host.a.id(), host.b.id(), host.d.id()],
+            )
+            .unwrap();
+        model.prepare(ctx).unwrap();
+        assert_eq!(model.active().get_val(), Some(nodes[2].id()));
+        assert_eq!(model.take_reveal(), Some(nodes[2].id()));
+        assert_eq!(model.take_focus(), Some(nodes[2].id()));
+        assert_eq!(model.take_focus(), None);
+    });
+}
+
+#[test]
+fn unrelated_reorders_and_closed_index_changes_do_not_steal_focus() {
+    for open in [false, true] {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let model = Model::new(ctx, host.root.as_ref()).unwrap();
+            let state = SelectState::new(Some("banana".to_owned()));
+            state.open.set(open);
+            model
+                .configure(ctx, &state, SelectEvents::default())
+                .unwrap();
+            let nodes = members(ctx, &mut host, &model);
+            model.prepare(ctx).unwrap();
+            if open {
+                model.highlight(&nodes[0]);
+            }
+            let order = if open {
+                [host.b.id(), host.a.id(), host.c.id(), host.d.id()]
+            } else {
+                [host.c.id(), host.a.id(), host.b.id(), host.d.id()]
+            };
+            ctx.tree.set_children(host.root.id(), &order).unwrap();
+            model.prepare(ctx).unwrap();
+            assert_eq!(model.take_focus(), None);
+            assert_eq!(model.take_reveal(), None);
+            if open {
+                assert_eq!(model.active().get_val(), Some(nodes[0].id()));
+            }
+        });
+    }
+}
+
+#[test]
+fn registered_index_survives_configuration_and_closed_value_changes() {
+    for closed_change in [false, true] {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let model = Model::new(ctx, host.root.as_ref()).unwrap();
+            let state = SelectState::new(Some(
+                if closed_change { "apple" } else { "banana" }.to_owned(),
+            ));
+            state.open.set(!closed_change);
+            model
+                .configure(ctx, &state, SelectEvents::default())
+                .unwrap();
+            let nodes = members(ctx, &mut host, &model);
+            model.prepare(ctx).unwrap();
+            if closed_change {
+                state
+                    .value
+                    .set(SelectSelection::Single(Some("banana".to_owned())));
+                model.prepare(ctx).unwrap();
+                state.open.set(true);
+                model.prepare(ctx).unwrap();
+            } else {
+                model
+                    .configure(ctx, &state, SelectEvents::default())
+                    .unwrap();
+                model.prepare(ctx).unwrap();
+            }
+            model.highlight(&nodes[0]);
+            ctx.tree
+                .set_children(
+                    host.root.id(),
+                    &[host.b.id(), host.a.id(), host.c.id(), host.d.id()],
+                )
+                .unwrap();
+            model.prepare(ctx).unwrap();
+            assert_eq!(
+                model.active().get_val(),
+                Some(nodes[0].id()),
+                "an unchanged selected index must not steal navigation after a lifecycle boundary"
+            );
+            assert_eq!(model.take_focus(), None);
+            assert_eq!(model.take_reveal(), None);
+        });
+    }
+}

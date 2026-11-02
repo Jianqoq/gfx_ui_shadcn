@@ -1434,7 +1434,8 @@
         "src/select/model/tests/focus.rs",
         "src/select/scroll/tests.rs",
         "src/select/arrows/tests.rs",
-        "src/select/content/layout/rows.rs"
+        "src/select/content/layout/rows.rs",
+        "src/select/content/tests/dynamic.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",
@@ -1472,7 +1473,15 @@
         "docs/screenshots/browser-select-scroll-vega-true-0.png",
         "docs/screenshots/native-select-scroll-vega-true-0.png",
         "docs/screenshots/browser-select-scroll-vega-true-30.png",
-        "docs/screenshots/native-select-scroll-vega-true-30.png"
+        "docs/screenshots/native-select-scroll-vega-true-30.png",
+        "docs/screenshots/browser-select-dynamic-nova-false.png",
+        "docs/screenshots/native-select-dynamic-nova-false.png",
+        "docs/screenshots/browser-select-dynamic-nova-true.png",
+        "docs/screenshots/native-select-dynamic-nova-true.png",
+        "docs/screenshots/browser-select-dynamic-vega-false.png",
+        "docs/screenshots/native-select-dynamic-vega-false.png",
+        "docs/screenshots/browser-select-dynamic-vega-true.png",
+        "docs/screenshots/native-select-dynamic-vega-true.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

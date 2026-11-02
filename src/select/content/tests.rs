@@ -102,3 +102,5 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
         assert_eq!(progress.get_val(), 0.);
     });
 }
+
+mod dynamic;

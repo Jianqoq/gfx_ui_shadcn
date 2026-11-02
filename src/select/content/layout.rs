@@ -30,7 +30,8 @@ pub(super) struct Layout {
     was_open: bool,
     placed: bool,
     placement: Option<Placement>,
-    natural: f64,
+    pub(super) rows_dirty: bool,
+    row_width: f32,
 }
 impl Layout {
     pub fn new(ctx: &mut BuildContext, root: &mut Rect, scroll: &Scroll) -> anyhow::Result<Self> {
@@ -64,7 +65,8 @@ impl Layout {
             was_open: false,
             placed: false,
             placement: None,
-            natural: 0.,
+            rows_dirty: true,
+            row_width: 0.,
         })
     }
     pub fn bind(&self, popup: &mut Rect) {
@@ -162,10 +164,10 @@ impl Layout {
             scroll.0.aligned.set(None);
         }
         let body = s.body.get_base().world_bounds();
-        if self.natural != content {
-            self.placed = false;
-        }
-        if !self.placed {
+        let row_width = s.body.get_base().get_size().0;
+        if self.rows_dirty || !self.placed || self.row_width != row_width {
+            // Equal total height does not imply equal row geometry or membership. Capture
+            // Taffy's dirty state before layout, then read intrinsic rows only after layout.
             let members = model.members();
             let mut measured = Vec::with_capacity(members.len());
             for node in members {
@@ -173,10 +175,20 @@ impl Layout {
                     measured.push(row);
                 }
             }
+            let count_changed = self.placed && scroll.0.rows.borrow().len() != measured.len();
             scroll.0.rows.replace(measured);
+            if count_changed && let Some(mut placement) = scroll.0.aligned.get() {
+                // Base Positioner clears inline heights when its registered item count changes.
+                // Preserve its anchored edge; reopening is the boundary for selected-text alignment.
+                placement.release_height(content, max_height)?;
+                scroll.0.auto_height.set(true);
+                scroll.0.aligned.set(Some(placement));
+            }
+            self.rows_dirty = false;
+            self.row_width = row_width;
         }
-        self.natural = content;
         if !self.placed {
+            scroll.0.auto_height.set(false);
             let text = model
                 .alignment_node()
                 .and_then(|n| n.text())

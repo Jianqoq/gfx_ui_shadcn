@@ -1,4 +1,6 @@
 //! The same closed trigger cases as the pinned browser fixture; popup acceptance is separate.
+#[path = "select_dynamic_fixture.rs"]
+mod dynamic;
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, Widget},
@@ -262,6 +264,9 @@ impl Menu {
             .width(pct(100.))
             .flex_direction(flex_column())
             .gap(px(0.));
+        if long && std::env::var_os("SHADCN_SELECT_DYNAMIC").is_some() {
+            return dynamic::configure(ctx, &mut self.root, &self.items, theme, context, id);
+        }
         let values: Vec<String> = if long {
             (0..60).map(|i| format!("option-{i}")).collect()
         } else {

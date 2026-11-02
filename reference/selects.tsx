@@ -6,13 +6,30 @@ import cases from "../tests/fixtures/select-cases.json";
 export const OPTIONS = [{ value: "apple", label: "Apple" }, { value: "apricot", label: "Apricot", disabled: true }, { value: "banana", label: "Banana" }, { value: "blueberry", label: "Blueberry" }, { value: "cherry", label: "Cherry" }, { value: "long", label: "A very long selection label with details" }];
 function Case({ spec, mode, directPortal = false }) {
   const id = `${mode}-${spec.id}`, events = React.useRef([]), [revision, refresh] = React.useState(0), [value, setValue] = React.useState(spec.value ?? (spec.multiple ? [] : null));
-  const items = spec.longList ? Array.from({ length: 60 }, (_, i) => ({ value: `option-${i}`, label: `Option ${i}` })) : OPTIONS;
+  const dynamic = new URLSearchParams(location.search).get("dynamic") === "true";
+  const [items, setItems] = React.useState(() => (spec.longList ? Array.from({ length: 60 }, (_, i) => ({ value: `option-${i}`, label: dynamic && i === 1 ? "Zebra" : `Option ${i}` })) : OPTIONS).map((item, i) => ({ ...item, height: dynamic ? (i === 1 ? 64 : 40) : undefined })));
+  React.useEffect(() => {
+    if (!dynamic) return;
+    const change = (event: Event) => {
+      const op = (event as CustomEvent<string>).detail;
+      setItems(previous => {
+        if (op === "reheight") return previous.map(item => ({ ...item, height: item.value === "option-0" ? 64 : item.value === "option-1" ? 40 : item.height }));
+        if (op === "reorder") return [...previous.slice(1), previous[0]];
+        if (op === "replace") return previous.map(item => item.value === "option-5" ? { ...item, value: "replacement", label: "Replacement" } : item);
+        if (op === "remove") return previous.filter(item => item.value !== "option-10");
+        if (op === "append") return [...previous, ...[60, 61, 62].map(i => ({ value: `option-${i}`, label: `Option ${i}`, height: 40 }))];
+        throw new Error(`Unknown Select fixture mutation: ${op}`);
+      });
+    };
+    window.addEventListener("select-fixture-change", change);
+    return () => window.removeEventListener("select-fixture-change", change);
+  }, [dynamic]);
   const [portal,setPortal]=React.useState<HTMLElement|null>(null);
   const initial = React.useRef(value).current;
   const props = spec.controlled ? { value } : { defaultValue: initial };
   const report = (kind, v, d) => { events.current.push({ kind, value: v, reason: d.reason }); refresh(x => x + 1); if ((kind === "value" && spec.cancelValue) || (kind === "open" && spec.cancelOpen)) d.cancel(); };
   const content = <SelectContent data-testid={`${id}-content`} alignItemWithTrigger={new URLSearchParams(location.search).get("align") === "false" ? false : true}>
-        <SelectGroup data-testid={`${id}-group`}><SelectLabel data-testid={`${id}-label`}>Fruits</SelectLabel>{items.map(item => <SelectItem key={item.value} value={item.value} disabled={item.disabled} data-testid={`${id}-${item.value}`}>{item.label}</SelectItem>)}<SelectSeparator data-testid={`${id}-separator`} /></SelectGroup>
+        <SelectGroup data-testid={`${id}-group`}><SelectLabel data-testid={`${id}-label`}>Fruits</SelectLabel>{items.map(item => <SelectItem key={item.value} value={item.value} disabled={item.disabled} style={item.height === undefined ? undefined : { height: item.height }} data-testid={`${id}-${item.value}`}>{item.label}</SelectItem>)}<SelectSeparator data-testid={`${id}-separator`} /></SelectGroup>
       </SelectContent>;
   return <section data-testid={`${id}-case`} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
     {!directPortal && <div ref={setPortal} style={{position:"absolute",width:0,height:0}} />}

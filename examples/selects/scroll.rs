@@ -23,7 +23,7 @@ fn reading(snapshot: &AutomationSnapshot) -> anyhow::Result<Value> {
         "groupHeight":group.height,"x":popup.x,"width":popup.width,"focused":snapshot.nodes.iter().find(|n|n.focused).and_then(|n|n.automation_id.clone())}),
     )
 }
-fn matches(native: &Value, source: &Value) -> bool {
+pub(super) fn matches(native: &Value, source: &Value) -> bool {
     ["scroll", "height", "popupY", "groupHeight", "x", "width"]
         .iter()
         .all(|key| (native[key].as_f64().unwrap() - source[key].as_f64().unwrap()).abs() < 0.05)
@@ -35,7 +35,7 @@ async fn open(ui: &UiAutomation) -> anyhow::Result<Value> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     reading(&ui.semantics_snapshot().await?)
 }
-async fn hover_to(
+pub(super) async fn hover_to(
     ui: &UiAutomation,
     initial: &Value,
     expected: &Value,

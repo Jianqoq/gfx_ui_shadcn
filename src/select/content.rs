@@ -293,7 +293,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(l) = &self.lifecycle {
             l.sync(ctx, self.progress.get_val())?;
         }
-        self.inner.before_compute_layout(ctx, visible)
+        let changed = self.inner.before_compute_layout(ctx, visible)?;
+        // Descendant preparation commits reactive styles and queued membership changes.
+        // Preserve this invalidation before Taffy clears it; paint-only transforms do not dirty it.
+        self.layout.rows_dirty |= ctx.tree.is_dirty(self.inner.body.id())?;
+        Ok(changed)
     }
     fn measured(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
         let Some(model) = self.model.as_ref() else {
@@ -318,6 +322,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(l) = &self.lifecycle {
             l.sync(&mut ctx.build_context(), self.progress.get_val())?;
             l.sample(self.progress.get_val());
+        }
+        if ready && let Some(id) = model.take_focus() {
+            ctx.request_focus(id, true);
         }
         // Revealing a focused row can change only the descendant scroller transform.
         // Finalize that geometry again before publishing semantic/hit bounds, just as

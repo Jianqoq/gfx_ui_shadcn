@@ -25,6 +25,7 @@ pub(super) struct Inner {
     pub content: Cell<f64>,
     pub matrix: StateCell<Affine>,
     pub aligned: Cell<Option<AlignedPlacement>>,
+    pub auto_height: Cell<bool>,
     pub viewport: Cell<f64>,
     pub max_height: Cell<f64>,
     pub rows: RefCell<Vec<Row>>,
@@ -75,6 +76,7 @@ impl Scroll {
             content: Cell::new(0.),
             matrix: StateCell::new(Affine::IDENTITY),
             aligned: Cell::new(None),
+            auto_height: Cell::new(false),
             viewport: Cell::new(0.),
             max_height: Cell::new(f64::INFINITY),
             rows: RefCell::default(),
@@ -108,7 +110,10 @@ impl Scroll {
             .set_if_changed(Affine::translate((0., -offset)));
         // The stock normal-positioning recipe scrolls Popup, not List; its List arrows
         // therefore have no overflowing viewport. Effective alignment selects List scrolling.
-        let arrows = self.0.alive.get() && self.0.open.get_val() && self.0.aligned.get().is_some();
+        let arrows = self.0.alive.get()
+            && self.0.open.get_val()
+            && self.0.aligned.get().is_some()
+            && !self.0.auto_height.get();
         let edge = edge_offset(offset, maximum);
         self.0.up.set_if_changed(arrows && edge > 0.);
         self.0.down.set_if_changed(arrows && edge < maximum);
@@ -121,12 +126,18 @@ impl Scroll {
         let before = self.0.offset.get_val();
         let next = (before + delta).max(0.).min(self.range());
         if let Some(mut p) = self.0.aligned.get() {
-            p.scroll_to(
-                next,
-                self.0.content.get(),
-                self.0.viewport.get(),
-                self.0.max_height.get(),
-            )?;
+            if self.0.auto_height.get() {
+                // Clearing Popup height leaves List at natural height. Popup then scrolls;
+                // it has no List scroll handler to grow the retained positioner.
+                p.scroll = next;
+            } else {
+                p.scroll_to(
+                    next,
+                    self.0.content.get(),
+                    self.0.viewport.get(),
+                    self.0.max_height.get(),
+                )?;
+            }
             self.0.aligned.set(Some(p));
             self.0
                 .height

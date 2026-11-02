@@ -104,6 +104,21 @@ pub(super) fn aligned(i: AlignedInput) -> anyhow::Result<Option<AlignedPlacement
     }))
 }
 impl AlignedPlacement {
+    /// Match clearing the aligned positioner's and popup's inline heights on map-size change.
+    /// The resulting natural CSS height retains the original top/bottom anchor and growth state.
+    pub fn release_height(&mut self, content: f64, max_height: f64) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            content.is_finite() && content >= 0. && !max_height.is_nan() && max_height >= 0.,
+            "invalid Select auto-height geometry"
+        );
+        let height = content.min(max_height);
+        if self.edge == Edge::Bottom {
+            self.y += self.height - height;
+        }
+        self.height = height;
+        self.scroll = self.scroll.min((content - height).max(0.));
+        Ok(())
+    }
     /// Consume scroll as height growth until the source's viewport/CSS cap is reached.
     pub fn scroll_to(
         &mut self,

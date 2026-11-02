@@ -1,6 +1,8 @@
 //! Native Select trigger/value acceptance. Popup and full Select parity remain in progress.
 #[path = "support/capture.rs"]
 mod capture;
+#[path = "selects/dynamic.rs"]
+mod dynamic;
 #[path = "support/select_fixture.rs"]
 mod fixture;
 #[path = "selects/focus.rs"]
@@ -100,6 +102,8 @@ fn main() -> anyhow::Result<()> {
             1,
             if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
                 focus::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_DYNAMIC").is_some() {
+                dynamic::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_SCROLL").is_some() {
                 scroll::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_POINTER").is_some() {

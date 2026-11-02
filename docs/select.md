@@ -234,22 +234,63 @@ scaled cached world-space item heights, producing an End offset of 1351.6 instea
 by paint transforms. After Home, the logical offset changed but descendant semantic/hit bounds
 still used the old scroll transform. Content now finalizes geometry when either popup placement
 or the descendant scroll matrix changes. This reuses retained item/glyph content and does not
-reshape labels or compensate for Taffy. Runtime row rearrangement and same-total-height relayout
-still require the separate dynamic-composition gates below.
+reshape labels or compensate for Taffy. Dynamic row composition has the separate evidence below;
+this does not establish every remaining composition or input-modality gate.
+
+## Live option changes
+
+The long-list row cache no longer treats total content height as a row revision. Two real retained-
+widget regressions first failed when heights were redistributed without changing their sum, and
+when an existing item moved to the end while retaining its ID. Descendant preparation now latches
+Taffy's existing dirty bit before layout clears it. Once layout is valid, that bit, a changed body
+width or fresh placement refreshes intrinsic row geometry. Ordinary paint/scroll transforms retain
+the rows. The check is constant time on stable frames and needs no Taffy change or layout-tree scan.
+
+The pinned Item publishes its numeric registration index when its place changes; list navigation
+then forces the selected item back into view even if its typed value/native identity is unchanged.
+The native collection now synchronizes this index at structural preparation and queues owned focus/
+reveal work until the popup is ready. Close/configuration replacement clear queued focus. An
+unrelated reorder that leaves the selected index unchanged, or any closed-list reorder, does not
+steal focus. The numeric registration survives callback reconfiguration and synchronizes closed
+value changes before a fresh opening; otherwise an unrelated later reorder falsely looks like a
+selection-index change and steals navigation. This lifecycle edge has its own regression. The old
+implementation left navigation cleared and retained a scroll offset of 28
+where the real official reordered list scrolled to 2181.
+
+Member-count changes have a separate source rule: Positioner clears both inline heights while
+retaining its original anchored edge. List becomes natural-height and Popup owns scrolling, so
+List arrows disappear and its scroll-growth handler no longer applies. This does not realign text
+on every content-height change. The real source first retained 271px at y=79 while the native
+recomputed selected-text alignment and collapsed to 99px at y=10. Native auto-height now follows
+the source's map-size lifecycle, preserving the anchored edge and growth state. A retained-widget
+regression independently checks this height/edge behavior and absence of List arrows.
+
+`reference/capture-select-dynamic.mjs` mutates application-owned React data around the untouched
+generated official Select. `examples/selects/dynamic.rs` performs the same height redistribution,
+stable reorder, equal-size replacement, nonselected removal and append on the existing native
+popup. The four Nova/Vega × normal/aligned sequences cover 24 phases, End/typeahead/Home focus,
+and hover-arrow trajectories wherever the official source still exposes an arrow.
+`tools/check_select_dynamic_captures.py` verifies 104 state readings and 1,444 row identities/
+intrinsic geometries, plus eight final arrow-absence and four focus-paint samples. Full reports:
+[native dynamic interactions](screenshots/native-select-dynamic-interactions.json).
+
+These sequences preserve the selected value; they do not prove selected-item removal/fallback,
+empty/hidden collections, arbitrary rich composition or every pointer/animation interruption.
 
 ## Remaining required gates
 
-- Touch and simultaneous multi-button pointer modality; runtime arrow growth, row reorder/
-  removal and same-total-height relayout, including pointer ownership during those changes.
-  Primary mouse delay/drag/release and static long-list arrow/wheel behavior have separate
-  source-captured and native-input evidence; this does not prove the remaining modalities.
+- Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during
+  live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
+  delay/drag/release, static long-list scrolling and the live idle/hover/keyboard mutation matrix
+  have separate source/native evidence; this does not prove the remaining modalities.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
   close-start retained placement now have source-frame and real-widget regression evidence.
-- Truly empty/force-open/read-only collections, runtime hidden/removed items, custom/rich item
-  composition, multiple/nullable values, RTL and transformed/DPR layout/interaction captures.
+- Truly empty/force-open/read-only collections, runtime hidden items and selected-item removal/
+  replacement with initial-value fallback; custom/rich item composition, multiple/nullable values,
+  RTL and transformed/DPR layout/interaction captures.
 - Form/Field integration and complete native accessibility relations, including controls,
   multiselectable state and nested popup interactions.
 

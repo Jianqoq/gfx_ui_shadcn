@@ -27,7 +27,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             }
             let generation = self.0.generation.get();
             let key = (stamp.0, stamp.1);
-            if self.0.structure.get() != Some(key) {
+            let structure_changed = self.0.structure.get() != Some(key);
+            if structure_changed {
                 let mut order = Vec::new();
                 let mut stack = vec![self.0.owner];
                 while let Some(id) = stack.pop() {
@@ -47,6 +48,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 self.0.structure.set(Some(key));
             }
             let nodes = self.members();
+            if structure_changed || !state.open.get_val() || !self.0.previous_open.get() {
+                // Registration survives callback configuration. Closed value changes and a
+                // fresh opening synchronize its numeric slot before later structural comparisons.
+                self.sync_selected_registration(&nodes, &state);
+            }
             self.sync_typing(&nodes, &state);
             let selected = state.value.get_ref().clone();
             let text = selected

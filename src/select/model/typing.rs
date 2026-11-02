@@ -142,7 +142,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
-    fn selected_index(&self, nodes: &[Node<T>], state: &SelectState<T>) -> Option<usize> {
+    pub(super) fn selected_index(
+        &self,
+        nodes: &[Node<T>],
+        state: &SelectState<T>,
+    ) -> Option<usize> {
         state
             .value
             .get_ref()

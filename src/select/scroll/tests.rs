@@ -269,3 +269,31 @@ fn reveal_uses_stable_item_identity_and_unscrolled_rows_across_successive_scroll
         assert_eq!(scroll.0.offset.get_val(), 28.);
     });
 }
+
+#[test]
+fn natural_height_popup_scrolls_without_list_arrows_or_positioner_growth() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let root = gfx_ui::elements::Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        scroll.0.open.set(true);
+        scroll.0.aligned.set(Some(AlignedPlacement {
+            x: 10.,
+            y: 200.,
+            height: 100.,
+            scroll: 0.,
+            edge: crate::select::position::Edge::Bottom,
+            reached_max: false,
+        }));
+        scroll.0.auto_height.set(true);
+        scroll.0.viewport.set(400.);
+        scroll.metrics(500., 100.);
+        assert_eq!(scroll.move_by(50.).unwrap(), 50.);
+        let placement = scroll.0.aligned.get().unwrap();
+        assert_eq!(
+            (placement.y, placement.height, placement.scroll),
+            (200., 100., 50.)
+        );
+        assert!(!scroll.0.up.get_val() && !scroll.0.down.get_val());
+    });
+}
