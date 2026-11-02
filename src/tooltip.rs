@@ -1,5 +1,25 @@
-//! Native Tooltip is being translated from the immutable Base UI source.
-//! Content owns real native geometry and its internal decorative arrow; interaction parts follow.
+//! Native Tooltip parts translated from the immutable Base UI source.
 mod content;
 pub use crate::anchored::{Align, AnchorRect, Placement, Position, Side};
 pub use content::{TooltipContent, TooltipContentProps};
+
+mod provider;
+pub use provider::{TooltipProvider, TooltipProviderProps};
+
+mod state;
+pub use state::{TooltipProps, TooltipState};
+mod context;
+pub use context::TooltipContext;
+mod participation;
+mod root;
+pub use crate::dialog::{
+    DialogChangeEvent as TooltipChangeEvent, DialogChangeReason as TooltipChangeReason,
+    DialogEvents as TooltipEvents, DialogStatus as TooltipStatus,
+};
+pub use root::Tooltip;
+
+mod trigger;
+pub use trigger::{
+    TooltipAction, TooltipActionEvents, TooltipButton, TooltipButtonProps, TooltipTrigger,
+    TooltipTriggerOptions, TooltipTriggerProps,
+};

@@ -141,7 +141,9 @@ impl<P: Clone + 'static> DialogContext<P> {
     }
     pub(crate) fn hover_popup_enter(&self, id: ElementId) -> anyhow::Result<()> {
         if let Ok(model) = self.model()
-            && model.is_hover_open()
+            && model.can_hover_close()
+            && (model.0.kind.get() != super::super::PopupKind::Tooltip
+                || model.0.passive.hoverable.get())
             && model.0.lifecycle.popup.get() == Some(id)
         {
             let mut h = model.0.hover.borrow_mut();
@@ -159,7 +161,9 @@ impl<P: Clone + 'static> DialogContext<P> {
         pointer: WindowPointer<'_>,
     ) -> anyhow::Result<()> {
         if let Ok(model) = self.model()
-            && model.is_hover_open()
+            && model.can_hover_close()
+            && (model.0.kind.get() != super::super::PopupKind::Tooltip
+                || model.0.passive.hoverable.get())
             && model.0.lifecycle.popup.get() == Some(id)
         {
             model.0.hover.borrow_mut().over_popup = false;

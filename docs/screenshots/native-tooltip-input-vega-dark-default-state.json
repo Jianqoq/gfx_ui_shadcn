@@ -1,0 +1,372 @@
+[
+  {
+    "action": "initial",
+    "events": [],
+    "focused": null,
+    "popups": []
+  },
+  {
+    "action": "hover-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": null,
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "escape",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      }
+    ],
+    "focused": null,
+    "popups": []
+  },
+  {
+    "action": "leave",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": null,
+    "popups": []
+  },
+  {
+    "action": "tab-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "a-trigger",
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "tab-b",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "none"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "b-trigger",
+    "popups": [
+      "b-popup"
+    ]
+  },
+  {
+    "action": "click-b",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "none"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      }
+    ],
+    "focused": "b-trigger",
+    "popups": []
+  },
+  {
+    "action": "outside",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "none"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "outside",
+    "popups": []
+  },
+  {
+    "action": "disable-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "none"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "disable",
+    "popups": []
+  },
+  {
+    "action": "focus-disabled-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "escape-key"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "none"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-press"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-hover"
+      },
+      {
+        "name": "b",
+        "open": false,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "a-trigger",
+    "popups": []
+  }
+]

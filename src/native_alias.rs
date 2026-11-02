@@ -1,6 +1,6 @@
 //! Root aliases with no extra layout node. Policy overrides are limited to preparation and hits.
 macro_rules! native_alias {
-    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)? $(, projected:$projected:path)?) => {
+    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)?) => {
         impl $($generics)* gfx_ui::build::Widget for $name {
             const HAS_PORTALS: bool = <$target as gfx_ui::build::Widget>::HAS_PORTALS;
             fn root(&self) -> &impl gfx_ui::build::Widget {
@@ -67,7 +67,7 @@ macro_rules! native_alias {
                 r: &mut gfx_ui::hit_test::result::BoxHitTestResult,
                 p: (f32, f32),
             ) -> gfx_ui::errors::Result<bool> {
-                self.inner.hit_test_portals(r, p)
+                $crate::native_alias::alias_portal_hit!(self, r, p $(, $portal_hit)?)
             }
             fn contains_point(&self, p: (f32, f32)) -> gfx_ui::errors::Result<bool> {
                 self.inner.contains_point(p)
@@ -96,3 +96,15 @@ macro_rules! native_alias {
     };
 }
 pub(crate) use native_alias;
+
+// Portal hit policy is distinct from ordinary local hits. Pointer-inert floating surfaces must
+// gate both entry paths while keeping their paint and accessibility tree intact.
+macro_rules! alias_portal_hit {
+    ($value:expr,$hits:expr,$point:expr) => {
+        $value.inner.hit_test_portals($hits, $point)
+    };
+    ($value:expr,$hits:expr,$point:expr,$handler:path) => {
+        $handler($value, $hits, $point)
+    };
+}
+pub(crate) use alias_portal_hit;

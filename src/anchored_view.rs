@@ -1,4 +1,7 @@
 //! Retained anchored geometry and paint transform, shared by actual native popup surfaces.
+mod inputs;
+pub(crate) use inputs::AnchoredInputs;
+
 use crate::{
     anchored::{self, AnchorRect, ArrowGeometry, Placement, Position, Side},
     bindings::Bindings,
@@ -123,6 +126,7 @@ impl AnchoredLayout {
         popup: &mut Rect,
         props: AnchoredContentProps<'_>,
         arrow_size: (f64, f64),
+        viewport_override: Option<&StateCell<Option<(f32, f32)>>>,
     ) -> gfx_ui::errors::Result<()> {
         let position = props
             .position_source
@@ -136,6 +140,16 @@ impl AnchoredLayout {
             .viewport
             .cloned()
             .unwrap_or_else(|| self.viewport.clone());
+        let viewport = if let Some(input) = viewport_override {
+            let (input, fallback) = (input.clone(), viewport);
+            b.cell([input.dependency(), fallback.dependency()], move || {
+                input.get_val().unwrap_or_else(|| fallback.get_val())
+            })
+            .as_state()
+            .clone()
+        } else {
+            viewport
+        };
         let progress = props
             .progress
             .cloned()

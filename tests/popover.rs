@@ -328,3 +328,104 @@ fn anchored_content_rejects_foreign_and_retired_owners_before_rebinding_paint() 
         );
     });
 }
+
+#[component(hierarchy:root {trigger popup})]
+struct RetainedScene {
+    #[child]
+    root: Rect,
+    #[child]
+    trigger: PopoverTrigger,
+    #[child]
+    popup: Popover,
+}
+#[test]
+fn retained_popover_reconfiguration_updates_host_geometry_without_replacing_the_authored_body() {
+    use gfx_ui::layout::StyleExt;
+    use gfx_ui::prelude::*;
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = RetainedScene::build(ctx).unwrap();
+        let state = PopoverState::new(true);
+        let theme = Theme::default();
+        theme
+            .motion
+            .set(gfx_ui::animation::VisualTransition::Instant);
+        scene.root.width(px(900.0)).height(px(700.0));
+        scene
+            .popup
+            .configure::<gfx_ui::elements::Text, _>(
+                ctx,
+                &theme,
+                &state,
+                PopoverProps::default(),
+                PopoverEvents::default(),
+                |content, _, _| {
+                    content.inner.popup.automation_id("retained-popup");
+                    content
+                        .body_mut()
+                        .text("Content".to_owned())
+                        .automation_id("retained-body");
+                    Ok(())
+                },
+            )
+            .unwrap();
+        scene
+            .trigger
+            .configure(
+                ctx,
+                &theme,
+                &scene.popup.context(),
+                PopoverTriggerProps::new(gfx_ui_shadcn::dialog::DialogButtonProps {
+                    label: "Trigger",
+                    ..Default::default()
+                }),
+                PopoverActionEvents::default(),
+            )
+            .unwrap();
+        scene
+            .trigger
+            .position(absolute())
+            .inset_left(px(200.0))
+            .inset_top(px(200.0));
+        let before = frames::idle(scene.as_mut(), ctx, (900.0, 700.0)).unwrap();
+        let old = before
+            .unique_node_by_automation_id("retained-popup")
+            .unwrap();
+        let bounds = old.bounds;
+        let id = old.id;
+        let body = before
+            .unique_node_by_automation_id("retained-body")
+            .unwrap()
+            .id;
+        scene
+            .popup
+            .configure::<gfx_ui::elements::Text, _>(
+                ctx,
+                &theme,
+                &state,
+                PopoverProps {
+                    position: Position {
+                        side: Side::Right,
+                        ..Default::default()
+                    },
+                    ..Default::default()
+                },
+                PopoverEvents::default(),
+                |_, _, _| panic!("retained geometry cannot recreate a body"),
+            )
+            .unwrap();
+        let after = frames::idle(scene.as_mut(), ctx, (900.0, 700.0)).unwrap();
+        let moved = after
+            .unique_node_by_automation_id("retained-popup")
+            .unwrap();
+        assert_eq!(moved.id, id);
+        assert_ne!((moved.bounds.x, moved.bounds.y), (bounds.x, bounds.y));
+        assert_eq!(
+            after
+                .unique_node_by_automation_id("retained-body")
+                .unwrap()
+                .id,
+            body
+        );
+    });
+}

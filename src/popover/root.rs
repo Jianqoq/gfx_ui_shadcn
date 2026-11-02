@@ -5,6 +5,7 @@ pub use crate::dialog::{
     DialogStatus as PopoverStatus,
 };
 use crate::{
+    anchored_view::AnchoredInputs,
     dialog::{
         Dialog, DialogModal, DialogProps, DialogState, PopupKind, Presentation,
         SurfaceConfiguration,
@@ -66,12 +67,18 @@ pub struct PopoverProps<'a> {
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
     pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
 }
-#[component(hierarchy:root)]
+#[component(hierarchy:root,initialize:initialize)]
 pub struct Popover<P: Clone + 'static = ()> {
     #[child]
     pub root: Dialog<P>,
+    #[default(None)]
+    inputs: Option<AnchoredInputs>,
 }
 impl<P: Clone + 'static> Popover<P> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.inputs = Some(AnchoredInputs::new(ctx, self.root.as_ref())?);
+        Ok(())
+    }
     pub fn context(&self) -> PopoverContext<P> {
         self.root.context()
     }
@@ -93,11 +100,14 @@ impl<P: Clone + 'static> Popover<P> {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
-        let position = props
-            .position_source
-            .cloned()
-            .unwrap_or_else(|| StateCell::new(props.position));
-        position.get_val().validate()?;
+        let inputs = self.inputs.as_ref().unwrap();
+        inputs.configure(
+            ctx,
+            props.position,
+            props.position_source,
+            props.viewport,
+            props.layout_direction,
+        )?;
         self.root.configure_surface::<PopoverContent<C>, _>(
             ctx,
             theme,
@@ -110,10 +120,11 @@ impl<P: Clone + 'static> Popover<P> {
                 },
                 presentation: Presentation::Dialog,
                 behavior: PopupKind::Popover,
+                passive: None,
                 host: super::content::ContentConfiguration {
-                    position,
-                    viewport: props.viewport.cloned(),
-                    layout_direction: props.layout_direction.cloned(),
+                    position: inputs.position.clone(),
+                    viewport: inputs.viewport.clone(),
+                    layout_direction: inputs.layout_direction.clone(),
                 },
             },
             events,

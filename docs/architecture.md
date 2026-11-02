@@ -863,4 +863,16 @@ scale through Core's read-only context accessors; dimensions are never rounded t
 TooltipContent keeps its own skin and measured decorative arrow, using the source Positioner
 coordinate system even when Popup has authored borders. Authored child fragments inherit the
 source row/gap rules. See [Tooltip](tooltip.md) for failed-first regressions and exact evidence;
-its Root/Trigger/Provider are still required rather than hidden behind a Popover approximation.
+its Root/Trigger/Provider use the shared native transaction and mount controller with independent
+Tooltip policy, state and group participation. Tooltip does not acquire modal focus or scroll lock.
+
+Root geometry inputs are stable across configure calls. Replacing their subscriptions updates
+already mounted Tooltip and Popover content without recreating caller bodies; omitted viewport
+sources return to the current native viewport. Validation precedes retirement of working inputs.
+
+Typed window-local nonvisual scopes serve DirectionProvider and TooltipProvider independently.
+Readings preserve logical ancestry and aliases; scope retirement releases exact sources. Tooltip
+grace uses one owner-scoped timer, and native action-handler lifetime markers prevent duplicate
+input installation when a caller reconfigures an authored trigger action. Source-default 150ms
+Tooltip motion is separate from the provider's instant phase. Refer to the Tooltip document for
+failed-first lifecycle regressions, source comparisons and remaining full-fidelity requirements.

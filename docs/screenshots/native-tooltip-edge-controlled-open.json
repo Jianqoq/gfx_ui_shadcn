@@ -1,0 +1,58 @@
+[
+  {
+    "action": "initial",
+    "events": [],
+    "focused": null,
+    "popups": []
+  },
+  {
+    "action": "control-open",
+    "events": [],
+    "focused": "control",
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "wait-open-a",
+    "events": [],
+    "focused": "control",
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "control-close",
+    "events": [
+      {
+        "name": "a",
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "outside-press"
+      }
+    ],
+    "focused": "control",
+    "popups": []
+  },
+  {
+    "action": "wait-closed-a",
+    "events": [
+      {
+        "name": "a",
+        "open": false,
+        "reason": "outside-press"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "outside-press"
+      }
+    ],
+    "focused": "control",
+    "popups": []
+  }
+]

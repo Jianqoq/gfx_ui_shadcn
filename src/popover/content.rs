@@ -113,12 +113,22 @@ impl<W: Widget + StyleExt + 'static> PopoverContent<W> {
         theme: &Theme,
         props: PopoverContentProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_viewport(ctx, theme, props, None)
+    }
+    fn configure_viewport(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: PopoverContentProps<'_>,
+        viewport_override: Option<&StateCell<Option<(f32, f32)>>>,
+    ) -> gfx_ui::errors::Result<()> {
         self.layout.configure(
             ctx,
             self.inner.root.as_mut(),
             self.inner.popup.as_mut(),
             props,
             (0.0, 0.0),
+            viewport_override,
         )?;
         let b = &self.layout.bindings;
         let (tokens, style) = (theme.tokens.clone(), theme.style.clone());
@@ -215,8 +225,8 @@ impl PopoverContent<DynChildren> {
 #[derive(Clone)]
 pub(crate) struct ContentConfiguration {
     pub position: StateCell<Position>,
-    pub viewport: Option<StateCell<(f32, f32)>>,
-    pub layout_direction: Option<StateCell<crate::direction::Direction>>,
+    pub viewport: StateCell<Option<(f32, f32)>>,
+    pub layout_direction: StateCell<crate::direction::Direction>,
 }
 impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static>
     crate::dialog::PopupSurface<P> for PopoverContent<W>
@@ -230,7 +240,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
         sources: crate::dialog::SurfaceSources<'_>,
         config: &Self::Config,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure(
+        self.configure_viewport(
             ctx,
             theme,
             PopoverContentProps {
@@ -238,9 +248,10 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
                 position: config.position.get_val(),
                 position_source: Some(&config.position),
                 progress: Some(sources.progress),
-                viewport: config.viewport.as_ref(),
-                layout_direction: config.layout_direction.as_ref(),
+                viewport: None,
+                layout_direction: Some(&config.layout_direction),
             },
+            Some(&config.viewport),
         )?;
         context.register_hover_popup(
             ctx,

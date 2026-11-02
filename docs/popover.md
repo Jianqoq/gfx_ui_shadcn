@@ -139,3 +139,13 @@ BuildContext/SceneCtx expose scale as a read-only primitive. Seven actual native
 sequences and 64 boxes passed after this extraction, with maximum difference 0.004883px. The
 source visible-arrow middleware now also has 10,368 independent cases; Popover retains size-zero
 arrow behavior. No controller, focus policy, authored body or component-specific skin is forked.
+
+
+## Live Root geometry replacement
+
+Popover and Tooltip now retain shared root-owned geometry outputs. Reconfiguring an open Root
+updates the existing surface, rather than replacing only the factory used on the next open.
+A failed-first public native regression locks down changed placement with identical popup/body
+identity and no factory call. Optional viewport and CSS-flow sources can be replaced or removed;
+old watches retire. Shared input tests reject invalid/foreign/retired rebinding before replacing
+working subscriptions. The native owner/window check applies to Root as well as Content.

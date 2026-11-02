@@ -823,3 +823,24 @@ world-coordinate and multiple-child-gap regressions cover the bugs found during 
 [Tooltip](tooltip.md) records exact evidence and remaining interaction/composition/raster gates.
 The inventory is 33 in progress, 31 pending and zero verified. The complete registry, App
 migration and legacy retirement remain the target.
+
+
+## Native Tooltip interactions and retained anchored roots
+
+All four Tooltip parts now have real native implementations. Root state, weak handles and provider
+participation have separate owners; Trigger aliases the actual caller action; Provider shares the
+typed logical-scope mechanism with DirectionProvider. The native popup uses source hover/focus,
+press, disabled and instant-group policies without acquiring modal focus or document scroll lock.
+
+Failed-first regressions fix queued-open reference presses, focus-open hover closing, actual
+non-hoverable portal hits, later controlled-open payload forwarding, exact provider grace lifetime,
+closed default trigger retention, missing-reference teardown and mouse compatibility dismissal.
+Stable root-owned inputs now update an already mounted Tooltip or Popover on reconfiguration
+without invoking its body factory; rejected inputs retain working subscriptions.
+
+Fifty-four real DX12 windows passed; Tooltip matches ten browser input sequences with 87 exact
+readings and 28 boxes (maximum delta 0.013672px). Existing Content, Popover and modal-family
+baselines still pass. See [Tooltip](tooltip.md) for the capture and root-cause evidence.
+The registry remains 33 in_progress, 31 pending and zero verified: cursor/touch/render/handle,
+clipping and broader motion/DPR requirements remain, followed by the complete App migration and
+legacy retirement. Part implementation is not a claim of full registry completion.

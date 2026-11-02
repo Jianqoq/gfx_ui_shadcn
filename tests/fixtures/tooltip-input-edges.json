@@ -1,0 +1,217 @@
+[
+  {
+    "name": "focus-hover",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "popups": [],
+        "events": []
+      },
+      {
+        "action": "focus-a",
+        "focused": "a-trigger",
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ]
+      },
+      {
+        "action": "hover-a",
+        "focused": "a-trigger",
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ]
+      },
+      {
+        "action": "wait-open-a",
+        "focused": "a-trigger",
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-focus"
+          }
+        ]
+      },
+      {
+        "action": "leave",
+        "focused": "a-trigger",
+        "popups": [],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-focus"
+          },
+          {
+            "name": "a",
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "no-hover-popup",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "popups": [],
+        "events": []
+      },
+      {
+        "action": "hover-a",
+        "focused": null,
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ]
+      },
+      {
+        "action": "wait-open-a",
+        "focused": null,
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ]
+      },
+      {
+        "action": "popup",
+        "focused": null,
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ]
+      },
+      {
+        "action": "wait-40",
+        "focused": null,
+        "popups": [
+          "a-popup"
+        ],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-hover"
+          }
+        ]
+      },
+      {
+        "action": "wait-260",
+        "focused": null,
+        "popups": [],
+        "events": [
+          {
+            "name": "a",
+            "open": true,
+            "reason": "trigger-hover"
+          },
+          {
+            "name": "a",
+            "open": false,
+            "reason": "trigger-hover"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "controlled-open",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "popups": [],
+        "events": []
+      },
+      {
+        "action": "control-open",
+        "focused": "control",
+        "popups": [
+          "a-popup"
+        ],
+        "events": []
+      },
+      {
+        "action": "wait-open-a",
+        "focused": "control",
+        "popups": [
+          "a-popup"
+        ],
+        "events": []
+      },
+      {
+        "action": "control-close",
+        "focused": "control",
+        "popups": [],
+        "events": [
+          {
+            "name": "a",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "name": "a",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ]
+      },
+      {
+        "action": "wait-closed-a",
+        "focused": "control",
+        "popups": [],
+        "events": [
+          {
+            "name": "a",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "name": "a",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ]
+      }
+    ]
+  }
+]

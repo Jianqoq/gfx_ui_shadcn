@@ -17,6 +17,8 @@ pub enum DialogModal {
 pub enum DialogChangeReason {
     TriggerPress,
     TriggerHover,
+    TriggerFocus,
+    Disabled,
     OutsidePress,
     EscapeKey,
     ClosePress,
@@ -49,6 +51,23 @@ impl<P: Clone + 'static> Default for DialogState<P> {
     }
 }
 impl<P: Clone + 'static> DialogState<P> {
+    pub(crate) fn from_open_sources(
+        open: StateCell<bool>,
+        trigger: StateCell<Option<ElementId>>,
+        payload: State<Option<P>>,
+        controlled: bool,
+        controlled_trigger: bool,
+    ) -> Self {
+        Self {
+            open,
+            trigger,
+            payload,
+            controlled,
+            controlled_trigger,
+            modal: StateCell::new(DialogModal::NonModal),
+            disable_pointer_dismissal: StateCell::new(false),
+        }
+    }
     pub fn new(default_open: bool) -> Self {
         Self {
             open: StateCell::new(default_open),

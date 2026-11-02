@@ -1,0 +1,146 @@
+[
+  {
+    "box": {
+      "height": 32.0,
+      "width": 100.0,
+      "x": 144.0,
+      "y": 144.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "a-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 100.0,
+      "x": 284.0,
+      "y": 144.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "b-trigger",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 50.94140625,
+      "x": 24.0,
+      "y": 296.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "outside",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 62.466796875,
+      "x": 74.94140625,
+      "y": 296.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "disable",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 59.0625,
+      "x": 137.408203125,
+      "y": 296.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "control",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 74.115234375,
+      "x": 157.0,
+      "y": 112.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "a-popup",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 16.0,
+      "width": 50.115234375,
+      "x": 169.0,
+      "y": 118.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "a-text",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 0.0,
+      "width": 0.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "events",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 0.0,
+      "width": 0.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "phase-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 0.0,
+      "width": 0.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "phase-b",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 0.0,
+      "width": 0.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "open-a",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 0.0,
+      "width": 0.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "open-b",
+    "invokable": false
+  }
+]

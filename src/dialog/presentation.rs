@@ -4,6 +4,7 @@ use std::time::Duration;
 pub(crate) enum Presentation {
     #[default]
     Dialog,
+    Tooltip,
     Alert {
         small: bool,
     },
@@ -23,7 +24,13 @@ impl Presentation {
         matches!(self, Self::Left | Self::Right)
     }
     pub fn duration(self) -> Duration {
-        Duration::from_millis(if self.is_sheet() { 200 } else { 100 })
+        Duration::from_millis(if self.is_sheet() {
+            200
+        } else if self == Self::Tooltip {
+            150
+        } else {
+            100
+        })
     }
     pub fn sample(self, value: f32, exiting: bool) -> (f32, f32) {
         if !self.is_sheet() {

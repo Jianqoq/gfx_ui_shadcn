@@ -218,7 +218,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                 Presentation::Bottom => Affine::translate((0.0, 40.0 * remaining)),
                 Presentation::Left => Affine::translate((-40.0 * remaining, 0.0)),
                 Presentation::Right => Affine::translate((40.0 * remaining, 0.0)),
-                Presentation::Dialog | Presentation::Alert { .. } => {
+                Presentation::Dialog | Presentation::Alert { .. } | Presentation::Tooltip => {
                     let scale = 0.95 + 0.05 * paint.get_val();
                     let (w, h) = size.get_val();
                     Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))

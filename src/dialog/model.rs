@@ -33,6 +33,7 @@ pub(super) struct Inner<P: Clone + 'static> {
     pub kind: Cell<super::PopupKind>,
     pub dismiss_dirty: Cell<bool>,
     pub hover: RefCell<super::hover::Hover>,
+    pub passive: super::passive::Passive,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
     pub close_parts: RefCell<HashMap<ElementId, u64>>,
     pub generation: Cell<u64>,
@@ -65,6 +66,7 @@ impl<P: Clone + 'static> Default for Model<P> {
             kind: Cell::new(super::PopupKind::Dialog),
             dismiss_dirty: Cell::new(true),
             hover: RefCell::default(),
+            passive: super::passive::Passive::default(),
             anchor: StateCell::new(None),
             close_parts: RefCell::default(),
             generation: Cell::new(0),
@@ -97,7 +99,7 @@ impl<P: Clone + 'static> DialogContext<P> {
             .ok_or_else(|| anyhow::anyhow!("Dialog context has retired"))
     }
     pub fn is_open(&self) -> bool {
-        self.model().is_ok_and(|m| m.state().open.get_val())
+        self.model().is_ok_and(|m| m.effective_open())
     }
     pub fn state(&self) -> anyhow::Result<DialogState<P>> {
         Ok(self.model()?.state())
@@ -227,8 +229,11 @@ impl<P: Clone + 'static> Model<P> {
         self.sync_hover_open();
         self.0.dismiss_dirty.set(true);
         let state = self.state();
-        let open = state.open.get_val();
+        let open = self.effective_open();
         let active = state.trigger.get_val();
+        if self.0.kind.get() == super::PopupKind::Tooltip && open {
+            self.0.passive.reference.set(active);
+        }
         let values: Vec<_> = self
             .0
             .triggers
@@ -342,6 +347,14 @@ impl<P: Clone + 'static> Model<P> {
         )?;
         if accepted {
             self.0.command.set(command.wrapping_add(1));
+            if self.0.kind.get() == super::PopupKind::Tooltip
+                && matches!(
+                    reason,
+                    DialogChangeReason::EscapeKey | DialogChangeReason::TriggerPress
+                )
+            {
+                self.0.passive.blocked.set(active);
+            }
             self.0.lifecycle.reason.set(reason);
             self.0.lifecycle.source.set(source);
             if next {
@@ -503,6 +516,7 @@ impl<P: Clone + 'static> Model<P> {
                         .is_some_and(|t| t.lease == lease);
                 if matches {
                     m.0.triggers.borrow_mut().remove(&id);
+                    m.queue_missing_reference(id);
                     // Trigger teardown can precede hover-binding teardown. Notify here so the
                     // later stale-lease guard cannot leave a deadline or pointer observer alive.
                     m.hover_entry_changed(id);
@@ -538,6 +552,7 @@ impl<P: Clone + 'static> Model<P> {
     }
     pub fn retire(&self) {
         self.retire_hover();
+        self.retire_passive();
         self.0.alive.set(false);
         self.0
             .generation

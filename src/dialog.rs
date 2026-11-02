@@ -1,7 +1,9 @@
 //! Native Base Dialog parts and a scoped mount/transaction controller. Full parity is in progress.
 mod content;
 mod surface;
-pub(crate) use surface::{PopupKind, PopupSurface, SurfaceConfiguration, SurfaceSources};
+pub(crate) use surface::{
+    PassiveSources, PopupKind, PopupSurface, SurfaceConfiguration, SurfaceSources,
+};
 mod overlay;
 mod parts;
 mod portal;
@@ -37,3 +39,6 @@ mod dismiss;
 mod hover;
 pub(crate) use hover::HoverLink;
 pub use hover::PopoverHoverOptions;
+
+mod passive;
+pub(crate) use passive::TooltipLink;

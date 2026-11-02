@@ -340,6 +340,8 @@ fn reason(reason: DialogChangeReason) -> &'static str {
     match reason {
         DialogChangeReason::TriggerPress => "trigger-press",
         DialogChangeReason::TriggerHover => "trigger-hover",
+        DialogChangeReason::TriggerFocus => "trigger-focus",
+        DialogChangeReason::Disabled => "disabled",
         DialogChangeReason::EscapeKey => "escape-key",
         DialogChangeReason::ClosePress => "close-press",
         DialogChangeReason::OutsidePress => "outside-press",

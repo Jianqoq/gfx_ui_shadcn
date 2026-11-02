@@ -1,9 +1,9 @@
 # Tooltip
 
 Tooltip is an in-progress native translation of the immutable shadcn Base source and Base UI
-1.6.0. This checkpoint implements **TooltipContent only**. Tooltip, TooltipTrigger and
-TooltipProvider interactions are not implemented yet; browser-only transactions are reference
-requirements, not evidence of native behavior. No legacy component or browser runtime is used.
+1.6.0. All four exported parts now have native implementations: Tooltip, TooltipTrigger,
+TooltipProvider and TooltipContent. The entry remains in_progress: the evidence below covers
+specific source contracts, not the complete composition, cursor, touch and rendering surface.
 
 ## Native content and composition
 
@@ -58,16 +58,124 @@ corrects the coordinate conversion rather than adding a border-specific offset o
 Run cargo test --release --features dx12 -- --test-threads=1, build/run the tooltip_contents
 example with SHADCN_CAPTURE=1 for all SHADCN_STYLE=nova/vega, SHADCN_MODE=light/dark,
 SHADCN_RTL=0/1 and SHADCN_FLOW=ltr/rtl combinations, then tools/compare_tooltip_content.py.
-This checkpoint passed all 355 Release checks, formatting and strict all-target Release Clippy.
+The Content-only checkpoint passed 355 Release checks, formatting and strict all-target Release
+Clippy; Root/Trigger/Provider acceptance adds the interaction gates below.
 The independent source fixtures come from node reference/capture-tooltips.mjs and
 node reference/anchored-arrow-cases.mjs, using installed immutable official code.
 
-## Required next work
+## Native Root, Trigger and Provider
 
-Implement Root/Trigger/Provider from the actual source, including hover rest/close delays,
-provider instant-open groups, focus/blur ordering, repeated same-value change proposals,
-Escape/click suppression, disabled tooltip behavior distinct from a disabled trigger action,
-controlled state, payload/handles, retained mounting and teardown. The captured four browser
-transaction sequences are oracles for that work, not passing native acceptance. Broader content,
-clipping, touch, cursor tracking, full motion/reduced-motion/DPR and raster comparisons also remain.
-The full 64-component/387-export port, App migration and legacy retirement are still required.
+Tooltip owns a lazy native popup factory and independent open, trigger, payload and disabled
+sources. Controlled sources remain caller-owned; change proposals retain the shared cancellation,
+revision and reentrant replacement guards. A later controlled open claims its sole registered
+trigger and forwards its payload. A closed default trigger is not a completed unmount and must
+survive until its first open. Foreign or retired contexts cannot replace working inputs.
+
+Trigger aliases the caller's actual action root. It adds no nested button, input box or layout
+node. Tooltip-disabled and action-disabled are distinct: a disabled Tooltip leaves its ordinary
+button available. Native focus-visible, hover/rest, blur, mouse-down and activation paths preserve
+source reasons, including repeated false proposals. A hover-open followed by press in the same
+input can close before the queued portal first mounts. Logical reference ownership therefore
+starts at accepted open, independently of physical popup existence.
+
+Focus-opened Tooltip content can still close when the pointer leaves. Popup pointer eligibility
+is a stable live source: disableHoverablePopup excludes the actual portal hit path while retaining
+paint, text and the generic focus target. Pointer entry into such a popup cannot cancel the close
+delay. Neither normal nor hover-open Tooltip acquires a modal focus trap or document scroll lock.
+
+For mouse outside dismissal, the pinned sloppy policy observes pointerdown and compatibility
+mousedown before target activation. If the first proposal leaves a controlled or canceled Tooltip
+open, the second remains observable. Native dismissal preserves both logical phases; an accepted
+uncontrolled close or reentrant root replacement prevents a stale second proposal. The external
+controlled-open browser/native edge caught the former single Click-stage delivery.
+
+Native focus/blur/mouse-down handler lifetime markers let an alias restore only handlers its
+actual action render retired. Existing live handlers read one current-link slot; preparation does
+not accumulate subscriptions. Core exposes these read-only markers from the existing HandlerScope
+contract, without introducing a component-specific input dispatcher.
+
+Provider is a nonvisual alias of the authored native root. It uses the same typed window-local
+logical-context mechanism as DirectionProvider, including logical portal ancestry, nested scopes,
+same-root aliases and reparenting. Distinct context value types cannot shadow each other. Source
+publications update retained cells without remounting descendants or walking the tree per frame.
+
+The shadcn provider defaults are delay=0ms, closeDelay=0ms and timeout=400ms. Without a provider,
+Trigger uses the Base 600ms hover rest. A provider's initial zero delay and its active instant phase
+follow the source precedence over trigger delay. Opening another member closes the previous one
+with reason=none and skips motion. Ordinary enter/exit uses the source 150ms ease transition.
+
+One owner-scoped native timer manages provider grace. Clearing an already closed trigger must
+not restart that grace; changing only delay/closeDelay must not restart it either. A retired closed
+member keeps grace identity without retaining a callback into its old root. Switching members,
+retiring the provider and replacing pending work cancel their exact owned resources.
+
+Active-trigger unregister defers a reason=none close until native preparation. This allows a
+same-input replacement registration before deciding that the reference is lost. Canceling that
+proposal preserves ownership; a controlled open value remains external; unchanged topology does
+not emit the same missing-reference proposal on every frame. This translates the source deferred
+registration check rather than synchronously closing from a destructor.
+
+## Retained root reconfiguration
+
+Both Tooltip and Popover keep stable root-owned position, optional viewport and CSS-flow cells.
+New configure calls rebind those outputs, so an already mounted body follows the new geometry
+without invoking its factory again. Removing a viewport override restores the current native
+window viewport, including future resize. Invalid, foreign and retired-owner configurations fail
+before clearing working subscriptions. Old input sources retire on replacement or root removal.
+This fixes the former factory-only update, which silently applied settings only on the next open.
+
+Public standalone Content configuration remains independent of the hosted Root interface. The
+shared internal optional-viewport input does not add a second public clipping or direction API.
+
+## Interaction verification
+
+Public tests/tooltip.rs covers laziness and retained bodies, disabled versus action availability,
+controlled opening and payload, owner/delay validation, real portal pointer eligibility, provider
+peer-close behavior, initial presets, retained root geometry and active-reference teardown.
+Internal provider tests exercise exact grace deadlines, source replacement and retired members.
+Shared scoped-context tests cover type/window isolation and retained scope retirement.
+
+reference/capture-tooltips.mjs records seven independent source sequences and four palette layouts.
+reference/capture-tooltip-edges.mjs records focus/hover, non-hoverable popup close delay and external
+controlled-open sequences. examples/tooltips.rs executes real native pointer/keyboard/focus input;
+its barriers wait for actual presentation phases rather than consuming provider grace by waiting
+for every future timer to become idle. tools/compare_tooltips.py compares complete event, focus
+and visibility readings, plus the exposed layout boxes. These are separate from the sixteen
+standalone Content captures and their arrow-paint checks.
+
+Reproduce source captures with the two scripts above. Build examples with --release --features
+dx12. Run tooltips with SHADCN_CAPTURE=1 for nova/vega and light/dark, then nova/light kinds
+veto, controlled and keepOnClick. SHADCN_EDGE=focus-hover/no-hover-popup/controlled-open selects
+the extra edge cases; controlled-open also uses SHADCN_KIND=controlled. Use the comparison tool
+after all actual native captures exist. Reference fixtures always come from pinned official code.
+
+## Remaining completion gates
+
+Native trackCursorAxis, nested-hover/touch policy, richer render/attribute and handle compositions,
+clipping ancestors beyond the viewport, unavailable anchors, complete motion/reduced-motion/DPR
+coverage and broad raster comparisons still need implementation or verification. All four parts
+being present does not prove those contracts. The full 64-component/387-export port, App migration
+and legacy retirement remain required.
+
+
+## Root interaction capture evidence
+
+Fifty-four actual DX12 windows passed for this implementation: seven Tooltip main input scenes,
+three Tooltip edges, sixteen Content layouts, seven Popover baselines, nine Popover hover cases
+and twelve Dialog/Sheet/AlertDialog baseline windows across Nova/Vega and light/dark.
+
+The native/source Tooltip comparison matches all 87 complete readings across the ten input
+sequences. Twenty-eight exposed input-layout boxes differ by at most 0.013672 logical px.
+The sixteen standalone Content scenes still match 864 boxes within 0.007812px and 288 decorative
+arrows; Popover still matches all seven event sequences and 64 boxes within 0.004883px. All nine
+source/native Popover hover records match events, completion, focus and action counts.
+
+Root input images and native state records are retained in docs/screenshots. Re-running
+python tools/compare_tooltips.py docs/screenshots uses those promoted records with independent
+source fixtures. These measured scenes do not close the remaining full-fidelity gates above.
+
+
+The Root/Trigger/Provider implementation passed all 384 Release checks across 40 suites,
+cargo fmt --check and strict --all-targets Release Clippy with -D warnings. The source export
+checker and its four own tests still confirm the immutable 64-component/387-runtime-export
+contract. Native presence and these specific captures leave the entry in_progress.

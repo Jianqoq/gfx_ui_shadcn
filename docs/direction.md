@@ -76,3 +76,10 @@ The entry remains `in_progress`: its current native interface aliases one caller
 composition root; it is not a general multi-root React fragment interface. The existing Accordion
 still needs its source-specific Root `dir`, horizontal focus and descendant layout integration. Other pending component families must consume the same context seam as their
 native implementations are added. This checkpoint does not verify those pending families, the full registry, or the App migration.
+
+
+Direction's logical-context implementation now lives in the internal typed scoped module, also
+used by native TooltipProvider. Each value type has a separate window registry, so group and
+direction scopes cannot shadow one another. Existing direction readings retain the same alias,
+logical-ancestry, revision-caching and retirement behavior; source updates do not rebuild content.
+Shared regressions exercise type isolation, independent windows, replacement and owner teardown.

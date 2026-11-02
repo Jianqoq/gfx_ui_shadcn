@@ -38,8 +38,21 @@ impl<P: Clone + 'static> Model<P> {
     }
     pub(in crate::dialog) fn is_hover_open(&self) -> bool {
         self.0.kind.get() == PopupKind::Popover
-            && self.state().open.get_val()
+            && self.effective_open()
             && self.0.lifecycle.reason.get() == DialogChangeReason::TriggerHover
+    }
+    pub(in crate::dialog) fn cancel_hover_open(&self) {
+        let mut hover = self.0.hover.borrow_mut();
+        hover.cancel_timer();
+        hover.corridor = None;
+        hover.blocked = true;
+        drop(hover);
+        self.update_hover_listener();
+    }
+    // Tooltip focus-opened content still participates in the source hover-close policy.
+    // Its always-passive focus policy is independent of Popover's hover/press takeover.
+    pub(in crate::dialog) fn can_hover_close(&self) -> bool {
+        self.effective_open() && (self.0.kind.get() == PopupKind::Tooltip || self.is_hover_open())
     }
     pub(in crate::dialog) fn patient_hover_click(&self) -> bool {
         self.is_hover_open()
@@ -176,13 +189,13 @@ impl<P: Clone + 'static> Model<P> {
                 }
             }
             TaskKind::Close => {
-                if self.is_hover_open() {
+                if self.can_hover_close() {
                     self.request(false, DialogChangeReason::TriggerHover, None, None, None)?;
                 }
             }
             TaskKind::Corridor => {
                 self.0.hover.borrow_mut().corridor = None;
-                if self.is_hover_open() {
+                if self.can_hover_close() {
                     self.queue_hover_close()?;
                 }
             }
@@ -191,7 +204,7 @@ impl<P: Clone + 'static> Model<P> {
         Ok(())
     }
     pub(super) fn queue_hover_close(&self) -> anyhow::Result<()> {
-        if !self.is_hover_open() {
+        if !self.can_hover_close() {
             return Ok(());
         }
         let Some(id) = self.state().trigger.get_val() else {
@@ -248,9 +261,10 @@ impl<P: Clone + 'static> Model<P> {
         id: ElementId,
         pointer: WindowPointer<'_>,
     ) -> anyhow::Result<()> {
-        {
+        let left = {
             let mut h = self.0.hover.borrow_mut();
-            if h.over_trigger == Some(id) {
+            let left = h.over_trigger == Some(id);
+            if left {
                 h.over_trigger = None;
             }
             if h.pending
@@ -258,12 +272,20 @@ impl<P: Clone + 'static> Model<P> {
             {
                 h.cancel_timer();
             }
-        }
-        if self.is_hover_open()
+            left
+        };
+        // Tooltip's mouseleave belongs to its registered trigger, not the popup's mount.
+        // Closing clears active popup ownership but must not suppress the source's repeated
+        // close proposal when the pointer later leaves that still-hovered native trigger.
+        if self.0.kind.get() == PopupKind::Tooltip && !self.effective_open() && left {
+            self.request(false, DialogChangeReason::TriggerHover, None, None, None)?;
+        } else if self.can_hover_close()
             && self.state().trigger.get_val() == Some(id)
             && self.hover_trigger_at(pointer).is_none()
         {
-            if self
+            if self.0.kind.get() == PopupKind::Tooltip && !self.0.passive.hoverable.get() {
+                self.queue_hover_close()?;
+            } else if self
                 .0
                 .lifecycle
                 .popup
@@ -305,7 +327,7 @@ impl<P: Clone + 'static> Model<P> {
             if rest && !options.delay.is_zero() {
                 self.arm_hover(TaskKind::Open, id, options.delay)?;
             }
-        } else if self.is_hover_open() {
+        } else if self.can_hover_close() {
             let over = self
                 .0
                 .lifecycle

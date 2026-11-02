@@ -69,7 +69,10 @@ impl<P: Clone + 'static> Dialog<P> {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        let result = self.model.prepare(ctx);
+        let result = self
+            .model
+            .prepare_passive_focus(ctx)
+            .and_then(|_| self.model.prepare(ctx));
         if result.is_ok() {
             self.model.sync_dismiss_scope(ctx);
         }
@@ -141,6 +144,7 @@ impl<P: Clone + 'static> Dialog<P> {
                 props: props.0,
                 presentation: props.1,
                 behavior: super::PopupKind::Dialog,
+                passive: None,
                 host: (),
             },
             events,
@@ -170,11 +174,15 @@ impl<P: Clone + 'static> Dialog<P> {
             props,
             presentation,
             behavior,
+            passive,
             host,
         } = config;
         self.model.0.kind.set(behavior);
-        if behavior == super::PopupKind::Popover {
+        if behavior != super::PopupKind::Dialog {
             self.model.init_hover(ctx, self.id())?;
+        }
+        if behavior == super::PopupKind::Tooltip {
+            self.model.init_passive_focus(ctx, self.id())?;
         }
         self.model.0.presentation.set_if_changed(presentation);
         self.bindings.clear();
@@ -190,6 +198,23 @@ impl<P: Clone + 'static> Dialog<P> {
             .show_close
             .set(props.show_close_button);
         self.model.0.props.replace(props);
+        self.model
+            .0
+            .passive
+            .disabled
+            .set(passive.as_ref().is_some_and(|p| p.disabled.get_val()));
+        self.model
+            .0
+            .passive
+            .instant
+            .set(passive.as_ref().is_some_and(|p| p.instant.get_val()));
+        self.model
+            .0
+            .passive
+            .hoverable
+            .set(passive.as_ref().is_none_or(|p| p.hoverable.get_val()));
+        self.model.0.passive.seen.set(None);
+        self.model.0.passive.reference.set(None);
         if self.model.0.lifecycle.phase.get() == DialogStatus::Failed {
             self.model.0.lifecycle.phase.set(DialogStatus::Closed);
         }
@@ -274,16 +299,12 @@ impl<P: Clone + 'static> Dialog<P> {
                         let dismissed = context.clone();
                         content.panel().on_dismiss_requested(ctx, move |e| {
                             let model = dismissed.model()?;
-                            let state = model.state();
                             let Some(reason) =
                                 model.dismiss_reason(e.event.source, e.focused_element())
                             else {
                                 return Ok(());
                             };
-                            if state.open.get_val() {
-                                model.request(false, reason, None, None, None)?;
-                            }
-                            Ok(())
+                            model.request_dismiss(reason)
                         });
                         let outside = context.clone();
                         if let Some(backdrop) = content.backdrop() {
@@ -310,7 +331,7 @@ impl<P: Clone + 'static> Dialog<P> {
                             Ok(())
                         })?;
                         // A close accepted before the queued factory commits must never flash a stale form.
-                        if model.state().open.get_val() {
+                        if model.effective_open() {
                             body(content, ctx, &context)?;
                         } else {
                             current.present.set(false);
@@ -321,7 +342,32 @@ impl<P: Clone + 'static> Dialog<P> {
                 Ok(ticket)
             })));
         let model = self.model.clone();
-        self.bindings.watch(&state.open, move |_| model.refresh());
+        let reporter = ctx.error_reporter();
+        self.bindings.watch(&state.open, move |_| {
+            model.refresh();
+            if let Err(error) = model.sync_availability() {
+                reporter.report(error);
+            }
+        });
+        if let Some(passive) = passive {
+            let model = self.model.clone();
+            let reporter = ctx.error_reporter();
+            self.bindings.watch(&passive.disabled, move |value| {
+                model.0.passive.disabled.set(value);
+                model.refresh();
+                if let Err(error) = model.sync_availability() {
+                    reporter.report(error);
+                }
+            });
+            let model = self.model.clone();
+            self.bindings.watch(&passive.instant, move |value| {
+                model.0.passive.instant.set(value);
+            });
+            let model = self.model.clone();
+            self.bindings.watch(&passive.hoverable, move |value| {
+                model.0.passive.hoverable.set(value);
+            });
+        }
         let model = self.model.clone();
         self.bindings
             .watch(&state.trigger, move |_| model.refresh());

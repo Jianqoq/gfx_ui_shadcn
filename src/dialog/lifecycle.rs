@@ -149,7 +149,11 @@ impl<P: Clone + 'static> Model<P> {
         });
         let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
         self.sample_progress(from);
-        if self.0.theme.motion.get_val() == VisualTransition::Instant {
+        if self.0.theme.motion.get_val() == VisualTransition::Instant
+            || (self.0.kind.get() == super::PopupKind::Tooltip
+                && (self.0.passive.instant.get()
+                    || (!open && l.reason.get() == DialogChangeReason::None)))
+        {
             if let Some(track) = l.animation.borrow().as_ref() {
                 track.cancel();
             }
@@ -182,13 +186,13 @@ impl<P: Clone + 'static> Model<P> {
         let l = &self.0.lifecycle;
         if !self.0.alive.get()
             || l.serial.get() != serial
-            || !self.state().open.get_val()
+            || !self.effective_open()
             || l.phase.get() != DialogStatus::Mounting
         {
             return;
         }
         if let Some(popup) = l.popup.get() {
-            if !self.is_hover_open() {
+            if !self.is_passive() {
                 let options = self.entry_scope_options(popup, e.focused_element());
                 if !e.activate_focus_scope_with_options(popup, options) {
                     return;
@@ -249,11 +253,10 @@ impl<P: Clone + 'static> Model<P> {
         self.remove()
     }
     pub fn requires_document_scroll_lock(&self) -> bool {
-        let state = self.state();
         self.0.alive.get()
-            && state.open.get_val()
+            && self.effective_open()
             && self.effective_modal() == super::DialogModal::Modal
-            && !self.is_hover_open()
+            && !self.is_passive()
             && self.0.lifecycle.phase.get() != DialogStatus::Failed
     }
     pub fn prepare(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -261,8 +264,7 @@ impl<P: Clone + 'static> Model<P> {
             return Ok(());
         }
         let l = &self.0.lifecycle;
-        let state = self.state();
-        let open = state.open.get_val();
+        let open = self.effective_open();
         if !open {
             l.open_completed.set(false);
         } else {
@@ -316,7 +318,7 @@ impl<P: Clone + 'static> Model<P> {
                 self.transition(false);
             }
             DialogStatus::Exiting | DialogStatus::Held if open => {
-                if !self.is_hover_open()
+                if !self.is_passive()
                     && let Some(popup) = l.popup.get()
                 {
                     let options = self.entry_scope_options(popup, ctx.focused_element());
@@ -331,7 +333,7 @@ impl<P: Clone + 'static> Model<P> {
             _ => {}
         }
         if open && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open) {
-            if self.is_hover_open() {
+            if self.is_passive() {
                 if l.scope_pending.replace(false)
                     && let Some(popup) = l.popup.get()
                 {

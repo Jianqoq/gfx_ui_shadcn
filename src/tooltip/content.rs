@@ -68,6 +68,7 @@ pub struct TooltipContent<W: Widget + StyleExt + 'static = DynChildren> {
     pub inner: Box<TooltipSurface<W>>,
     layout: AnchoredLayout,
     arrow_origin: StateCell<(f32, f32)>,
+    pointer_events: StateCell<bool>,
 }
 fn build<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
@@ -103,6 +104,7 @@ fn build<W: Widget + StyleExt + 'static>(
         inner,
         layout,
         arrow_origin: StateCell::new((0.0, 0.0)),
+        pointer_events: StateCell::new(true),
     }))
 }
 fn before<W: Widget + StyleExt + 'static>(
@@ -137,9 +139,24 @@ fn hit<W: Widget + StyleExt + 'static>(
     point: (f32, f32),
     clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
 ) -> gfx_ui::errors::Result<bool> {
-    value.inner.hit_test(out, point, clip)
+    if value.pointer_events.get_val() {
+        value.inner.hit_test(out, point, clip)
+    } else {
+        Ok(false)
+    }
 }
-native_alias!([<W:Widget+StyleExt+'static>] TooltipContent<W> => TooltipSurface<W>,build:build,before:before,hit:hit,after:after,projected:projected);
+fn hit_portals<W: Widget + StyleExt + 'static>(
+    value: &TooltipContent<W>,
+    out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+    point: (f32, f32),
+) -> gfx_ui::errors::Result<bool> {
+    if value.pointer_events.get_val() {
+        value.inner.hit_test_portals(out, point)
+    } else {
+        Ok(false)
+    }
+}
+native_alias!([<W:Widget+StyleExt+'static>] TooltipContent<W> => TooltipSurface<W>,build:build,before:before,hit:hit,after:after,projected:projected,portal_hit:hit_portals);
 impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
     pub fn popup_id(&self) -> ElementId {
         self.inner.popup.id()
@@ -155,6 +172,15 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
         ctx: &mut BuildContext,
         theme: &Theme,
         props: TooltipContentProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_viewport(ctx, theme, props, None)
+    }
+    fn configure_viewport(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: TooltipContentProps<'_>,
+        viewport_override: Option<&StateCell<Option<(f32, f32)>>>,
     ) -> gfx_ui::errors::Result<()> {
         let position = props
             .position_source
@@ -173,7 +199,9 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
                 layout_direction: props.layout_direction,
             },
             (10.0, 10.0),
+            viewport_override,
         )?;
+        self.pointer_events.set_if_changed(true);
         let b = &self.layout.bindings;
         self.inner
             .popup
@@ -264,3 +292,64 @@ impl TooltipContent<DynChildren> {
 
 #[cfg(test)]
 mod tests;
+
+#[derive(Clone)]
+pub(crate) struct ContentConfiguration {
+    pub pointer_events: StateCell<bool>,
+    pub position: StateCell<Position>,
+    pub viewport: StateCell<Option<(f32, f32)>>,
+    pub layout_direction: StateCell<crate::direction::Direction>,
+}
+impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static>
+    crate::dialog::PopupSurface<P> for TooltipContent<W>
+{
+    type Config = ContentConfiguration;
+    fn configure_surface(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &crate::dialog::DialogContext<P>,
+        sources: crate::dialog::SurfaceSources<'_>,
+        config: &Self::Config,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_viewport(
+            ctx,
+            theme,
+            TooltipContentProps {
+                anchor: sources.anchor,
+                position: config.position.get_val(),
+                position_source: Some(&config.position),
+                progress: Some(sources.progress),
+                viewport: None,
+                layout_direction: Some(&config.layout_direction),
+            },
+            Some(&config.viewport),
+        )?;
+        let output = self.pointer_events.clone();
+        self.layout
+            .bindings
+            .watch(&config.pointer_events, move |value| {
+                output.set_if_changed(value)
+            });
+        context.register_hover_popup(
+            ctx,
+            self.popup_id(),
+            &self.layout.bounds,
+            &self.layout.accepted,
+            &self.layout.bindings,
+        )?;
+        let id = self.popup_id();
+        let entered = context.clone();
+        self.inner
+            .popup
+            .on_hovered(ctx, move |_| entered.hover_popup_enter(id));
+        let left = context.clone();
+        self.inner
+            .popup
+            .on_hovered_out(ctx, move |e| left.hover_popup_leave(id, e.pointer()));
+        Ok(())
+    }
+    fn panel(&mut self) -> &mut Rect {
+        &mut self.inner.popup
+    }
+}

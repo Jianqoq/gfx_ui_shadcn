@@ -1,0 +1,67 @@
+[
+  {
+    "action": "initial",
+    "events": [],
+    "focused": null,
+    "popups": []
+  },
+  {
+    "action": "focus-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "a-trigger",
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "hover-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "a-trigger",
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "wait-open-a",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      }
+    ],
+    "focused": "a-trigger",
+    "popups": [
+      "a-popup"
+    ]
+  },
+  {
+    "action": "leave",
+    "events": [
+      {
+        "name": "a",
+        "open": true,
+        "reason": "trigger-focus"
+      },
+      {
+        "name": "a",
+        "open": false,
+        "reason": "trigger-hover"
+      }
+    ],
+    "focused": "a-trigger",
+    "popups": []
+  }
+]

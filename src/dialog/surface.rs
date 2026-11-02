@@ -12,11 +12,19 @@ pub(crate) enum PopupKind {
     #[default]
     Dialog,
     Popover,
+    Tooltip,
+}
+#[derive(Clone)]
+pub(crate) struct PassiveSources {
+    pub disabled: StateCell<bool>,
+    pub instant: StateCell<bool>,
+    pub hoverable: StateCell<bool>,
 }
 pub(crate) struct SurfaceConfiguration<C> {
     pub props: DialogProps,
     pub presentation: Presentation,
     pub behavior: PopupKind,
+    pub passive: Option<PassiveSources>,
     pub host: C,
 }
 pub(crate) struct SurfaceSources<'a> {

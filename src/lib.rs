@@ -48,3 +48,5 @@ pub mod toggle;
 pub mod toggle_group;
 pub mod tooltip;
 pub use gfx_ui;
+
+mod scoped;

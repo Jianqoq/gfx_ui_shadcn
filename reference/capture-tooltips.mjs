@@ -10,9 +10,16 @@ try {
   const nodes=await page.evaluate(()=>[...document.querySelectorAll('[data-testid], [data-slot="tooltip-content"]>div')].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return{id:n.dataset.testid??n.parentElement.dataset.testid+'-arrow',tag:n.tagName,role:n.getAttribute('role'),describedBy:n.getAttribute('aria-describedby'),expanded:n.getAttribute('aria-expanded'),hasPopup:n.getAttribute('aria-haspopup'),tabIndex:n.tabIndex,box:{x:b.x,y:b.y,width:b.width,height:b.height},fontSize:s.fontSize,lineHeight:s.lineHeight,color:s.color,background:s.backgroundColor,padding:s.padding,radius:s.borderTopLeftRadius,side:n.getAttribute('data-side'),transform:s.transform,translate:s.translate,rotate:s.rotate,css:{left:s.left,top:s.top,right:s.right,bottom:s.bottom}};}));
   await page.mouse.move(630,830);await page.screenshot({path:path.join(out,`browser-tooltips-${style}-${mode}-${rtl?'rtl':'ltr'}-${flow}.png`)});scenes.push({style,mode,rtl,flow,nodes});
  }
- for(const kind of ['default','veto','controlled','keepOnClick']) {
-  await page.goto(`http://127.0.0.1:4185/?scene=tooltips&interactive=1&${kind==='default'?'':kind+'=1'}`);await settle(page);const steps=[];const record=async action=>{await settle(page);steps.push({action,...await reading(page)});};
-  await record('initial');await page.mouse.move(190,160);await record('hover-a');await page.keyboard.press('Escape');await record('escape');await page.mouse.move(630,830);await record('leave');await page.keyboard.press('Tab');await record('tab-a');await page.keyboard.press('Tab');await record('tab-b');await page.getByTestId('b-trigger').click();await record('click-b');await page.getByTestId('outside').click();await record('outside');await page.getByTestId('disable').click();await record('disable-a');await page.getByTestId('a-trigger').focus();await record('focus-disabled-a');cases.push({kind,steps});
+ for(const [style,mode,kind] of [['nova','light','default'],['nova','dark','default'],['vega','light','default'],['vega','dark','default'],['nova','light','veto'],['nova','light','controlled'],['nova','light','keepOnClick']]) {
+  await page.goto(`http://127.0.0.1:4185/?scene=tooltips&interactive=1&style=${style}&mode=${mode}&${kind==='default'?'':kind+'=1'}`);await settle(page);const steps=[];const record=async action=>{await settle(page);steps.push({action,...await reading(page)});};
+  await record('initial');await page.mouse.move(190,160);await record('hover-a');
+  let layout;
+  if(kind==='default') {
+   await page.screenshot({path:path.join(out,`browser-tooltip-input-${style}-${mode}.png`)});
+   layout=await page.evaluate(()=>[...document.querySelectorAll('[data-testid]')].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return{id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},duration:s.animationDuration,timing:s.animationTimingFunction};}));
+  }
+  if(kind==='keepOnClick'){await page.getByTestId('a-trigger').click();await record('click-a');}
+  await page.keyboard.press('Escape');await record('escape');await page.mouse.move(630,830);await record('leave');await page.keyboard.press('Tab');await record('tab-a');await page.keyboard.press('Tab');await record('tab-b');await page.getByTestId('b-trigger').click();await record('click-b');await page.getByTestId('outside').click();await record('outside');await page.getByTestId('disable').click();await record('disable-a');await page.getByTestId('a-trigger').focus();await record('focus-disabled-a');cases.push({style,mode,kind,layout,steps});
  }
  const clients=[];
  for(const border of [0,2]) {

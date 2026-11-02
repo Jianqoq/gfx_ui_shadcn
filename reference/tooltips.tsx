@@ -15,10 +15,10 @@ export function Tooltips({style,theme}) {
  React.useEffect(()=>{(window as any).tooltipState={events};},[events]);
  const content=(id:string)=><TooltipContent data-testid={id+'-popup'}><span data-testid={id+'-text'}>{id==='a'?'Tooltip A':id==='b'?'Tooltip B':id}</span></TooltipContent>;
  return <DirectionProvider direction={rtl?'rtl':'ltr'}><section dir={flow} className={`style-${style} ${mode==='dark'?'dark':''}`} style={{...theme(mode),position:'relative',width:640,minHeight:840,padding:24,background:'var(--background)',color:'var(--foreground)',fontSize:14,lineHeight:'20px'}}>
-  {interactive?<TooltipProvider delay={Number(parameters.get('delay')||0)} closeDelay={Number(parameters.get('closeDelay')||0)} timeout={400}>
+  {interactive?<TooltipProvider delay={Number(parameters.get('delay')||0)} closeDelay={Number(parameters.get('closeDelay')||0)} timeout={Number(parameters.get('timeout')||400)}>
    <div style={{display:'flex',gap:40,padding:120}}>
-    <Tooltip disabled={disabled} onOpenChange={record('a')} {...(parameters.has('controlled')?{open:controlled}:{})}><TooltipTrigger data-testid="a-trigger" style={triggerStyle} closeOnClick={!parameters.has('keepOnClick')}>Trigger A</TooltipTrigger>{content('a')}</Tooltip>
-    <Tooltip onOpenChange={record('b')}><TooltipTrigger data-testid="b-trigger" style={triggerStyle}>Trigger B</TooltipTrigger>{content('b')}</Tooltip>
+    <Tooltip disableHoverablePopup={parameters.has('noHover')} disabled={disabled} onOpenChange={record('a')} {...(parameters.has('controlled')?{open:controlled}:{})}><TooltipTrigger data-testid="a-trigger" style={triggerStyle} closeOnClick={!parameters.has('keepOnClick')}>Trigger A</TooltipTrigger>{content('a')}</Tooltip>
+    <Tooltip disableHoverablePopup={parameters.has('noHover')} onOpenChange={record('b')}><TooltipTrigger data-testid="b-trigger" style={triggerStyle}>Trigger B</TooltipTrigger>{content('b')}</Tooltip>
    </div>
    <button data-testid="outside">Outside</button><button data-testid="disable" onClick={()=>setDisabled(v=>!v)}>Disable A</button><button data-testid="control" onClick={()=>setControlled(v=>!v)}>Set open</button>
   </TooltipProvider>:<>{sides.flatMap((side,i)=>['start','center','end'].map((align,j)=>{

@@ -1842,7 +1842,13 @@
         "tests/tooltip_content.rs",
         "src/tooltip/content/tests.rs",
         "src/anchored/tests.rs",
-        "src/anchored_view.rs"
+        "src/anchored_view.rs",
+        "tests/tooltip.rs",
+        "src/tooltip/provider/group/tests.rs",
+        "src/dialog/passive.rs",
+        "src/dialog/dismiss.rs",
+        "src/scoped/tests.rs",
+        "src/anchored_view/inputs.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-tooltips-nova-light-ltr-ltr.png",
@@ -1876,7 +1882,15 @@
         "docs/screenshots/native-tooltips-vega-dark-rtl-ltr.png",
         "docs/screenshots/browser-tooltips-vega-dark-rtl-ltr.png",
         "docs/screenshots/native-tooltips-vega-dark-rtl-rtl.png",
-        "docs/screenshots/browser-tooltips-vega-dark-rtl-rtl.png"
+        "docs/screenshots/browser-tooltips-vega-dark-rtl-rtl.png",
+        "docs/screenshots/native-tooltip-input-nova-light-default.png",
+        "docs/screenshots/browser-tooltip-input-nova-light.png",
+        "docs/screenshots/native-tooltip-input-nova-dark-default.png",
+        "docs/screenshots/browser-tooltip-input-nova-dark.png",
+        "docs/screenshots/native-tooltip-input-vega-light-default.png",
+        "docs/screenshots/browser-tooltip-input-vega-light.png",
+        "docs/screenshots/native-tooltip-input-vega-dark-default.png",
+        "docs/screenshots/browser-tooltip-input-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
