@@ -3,6 +3,7 @@ mod collection;
 mod geometry;
 mod navigation;
 mod node;
+mod pointer;
 mod selection;
 #[cfg(test)]
 mod tests;
@@ -62,6 +63,9 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
     typing: RefCell<navigation::Typeahead>,
+    gesture: RefCell<super::gesture::Gesture>,
+    pointer_observer: RefCell<Option<(ElementId, gfx_ui::interaction::PointerObserver)>>,
+    popup: Cell<Option<ElementId>>,
 }
 pub(super) struct Model<T: Clone + PartialEq + 'static>(Rc<Inner<T>>);
 impl<T: Clone + PartialEq + 'static> Clone for Model<T> {
@@ -132,6 +136,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
             typing: RefCell::default(),
+            gesture: RefCell::default(),
+            pointer_observer: RefCell::default(),
+            popup: Cell::new(None),
         }));
         let lease = Lease(model.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -162,6 +169,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
         self.0.bindings.clear();
+        self.cancel_pointer();
+        self.0.gesture.replace(super::gesture::Gesture::default());
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
@@ -193,6 +202,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.bindings.watch(source, move |v| {
                 target.set_if_changed(v);
                 if let Ok(m) = weak.model() {
+                    m.sync_pointer_open(m.view().open.get_val());
+                    if !m.state().is_ok_and(|s| s.available()) {
+                        m.cancel_pointer();
+                    }
                     m.invalidate()
                 }
             });
@@ -207,6 +220,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .as_ref()
             .map(|c| c.state.clone())
             .ok_or_else(|| anyhow::anyhow!("Select is not configured"))
+    }
+    pub fn generation(&self) -> u64 {
+        self.0.generation.get()
     }
     pub fn view(&self) -> View {
         self.0.view.clone()
@@ -229,6 +245,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return;
         }
         self.0.bindings.clear();
+        self.cancel_pointer();
         // Parts may be retained outside the zero-footprint owner. Retiring the root must
         // withdraw their interaction and visible state as well as releasing callbacks.
         self.0.view.disabled.set(true);

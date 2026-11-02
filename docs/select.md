@@ -60,11 +60,40 @@ selection, Escape, focus restoration, controlled values, cancellation and retain
 exercised in real windows. Full focus/Tab/pointer and normal-motion lifecycle parity are still
 required; the existence of these boundaries is not evidence that every source edge is complete.
 
+## Pointer ownership and selection
+
+A single window-owned move observer runs only during a live primary press. It uses the actual
+frontmost native hit and logical ancestry, not item rectangles or stationary layout-hover events.
+Direct item hits use the collection map without allocating or rebuilding labels. Release ends
+observation before application callbacks; reconfiguration, disabled/read-only changes, close,
+owner removal and native input cancellation retire the transaction. Ordinary item clicks consume
+one matching release permit, so their subsequent native activation cannot duplicate a commit or
+activate a replacement configuration using an older press.
+
+Opening starts the pinned 400ms accidental-release guard. Real signed vertical movement over
+items latches unselected release at 8px; reversing direction does not un-latch it, and that latch
+does not unlock the selected item early. Regular item-origin clicks remain immediate. Trigger
+opening releases outside the trigger and popup close with `CancelOpen`, retaining the source's
+inclusive 2px trigger allowance. Disabled items are pointer-inert. Release-time modifiers belong
+to the resulting proposal; capture loss has an explicit cancellation bit and never chooses.
+
+The actual window regression first failed because opening a modal invalidated even its explicitly
+permitted trigger's held press. On the first move, core canceled the press before the collection
+could observe motion. Core `aaf9718d` preserves only a live cutout press from the immediately
+preceding domain. Older invalidated presses cannot revive; restrictive modal ancestors and disabled
+anchors still cancel. This fixes pointer ownership rather than forwarding synthetic item events.
+Core `c953f2eb` supplies release modifiers and distinguishes capture cancellation from outside up.
+
 ## Evidence and root causes
 
 - `src/select/state.rs`, `model/tests.rs`, `model/navigation.rs`, `position.rs`, `scroll.rs` and
   `tests/select.rs` cover typed equality, ownership, cancellation, lazy collection timing,
   navigation, matching, retirement, stable-frame reuse, semantic values, groups and source spacing.
+- `reference/capture-select-pointer.mjs` records 30 real official mouse outcomes with a paused
+  browser clock and actual frontmost DOM hits. The native acceptance program replays all 30 in
+  real windows, comparing value/open state and the complete callback sequence/reasons. Two more
+  native cancellation scenarios assert no commit after capture cleanup. The aggregate is
+  [native pointer interactions](screenshots/native-select-pointer-interactions.json).
 - `reference/selects.tsx` renders the immutable generated official Select with Base UI 1.6.0.
   Its real Portal is nested inside a zero-footprint themed portal host. This fixes the reference
   harness's former missing popup color variables without changing the component implementation
@@ -113,8 +142,10 @@ Popup examples: [Nova light native](screenshots/native-select-popup-nova-light-s
 
 ## Remaining required gates
 
-- Mouse press/drag/release selection and the source's delay/movement guards, touch modality,
-  arrow hover timing/growth and wheel interaction in actual windows, not just pure calculations.
+- Touch and simultaneous multi-button pointer modality; arrow hover timing/growth and wheel
+  interaction in actual windows, not just pure calculations. Primary mouse delay/drag/release
+  selection has separate source-captured and native-input evidence; this does not prove the
+  remaining pointer modalities.
 - Full Tab/outside/Escape boundaries, blur/typeahead reset, resize-close and focus removal policies;
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and

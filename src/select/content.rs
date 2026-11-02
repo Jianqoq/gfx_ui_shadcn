@@ -167,6 +167,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         }
         self.inner.popup.drop_events(ctx)?;
         self.bindings.clear();
+        model.register_popup(self.inner.popup.id(), &self.bindings);
         self.layout.configure(props)?;
         let view = model.view();
         let (open, ready) = (view.open.clone(), self.ready.clone());

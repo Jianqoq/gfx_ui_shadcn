@@ -1428,7 +1428,8 @@
         "src/select/position.rs",
         "src/select/scroll.rs",
         "src/select/content/paint.rs",
-        "src/select/content/tests.rs"
+        "src/select/content/tests.rs",
+        "src/select/gesture/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",

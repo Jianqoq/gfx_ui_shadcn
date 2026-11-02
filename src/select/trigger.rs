@@ -1,4 +1,4 @@
-//! The source opens on primary mousedown, with no release-driven cursor or activation phase.
+//! Open on primary press; owner-delivered release can select a dragged-to popup item.
 use super::{SelectChangeReason, SelectContext};
 use crate::{bindings::Bindings, interaction::Control, owner::Owner, theme::Theme};
 use gfx_ui::{
@@ -163,6 +163,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .on_mouse_down(ctx, MouseButton::Left, move |e| {
                 if let Ok(m) = c.model() {
                     let open = m.state()?.open.get_val();
+                    let generation = m.generation();
                     m.request_open(
                         !open,
                         SelectChangeReason::TriggerPress,
@@ -173,6 +174,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                             modifiers: e.event.modifiers,
                         }),
                     )?;
+                    if !open && m.generation() == generation {
+                        m.begin_pointer(e.event.id, true, e.event.y)?;
+                    }
+                }
+                Ok(())
+            });
+        let c = context.clone();
+        self.inner
+            .root
+            .on_mouse_up(ctx, MouseButton::Left, move |e| {
+                if let Ok(m) = c.model() {
+                    m.release_pointer(e.pointer(), e.event)?;
                 }
                 Ok(())
             });

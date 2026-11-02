@@ -376,3 +376,54 @@ fn an_open_collection_resolves_initial_highlight_when_lazy_items_arrive() {
         assert_eq!(m.active().get_val(), None);
     });
 }
+
+#[test]
+fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointer_transaction() {
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        state.open.set(true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        m.register_trigger(
+            ctx,
+            host.a.id(),
+            &StateCell::new(None),
+            &Bindings::default(),
+        )
+        .unwrap();
+        let observer = m.0.pointer_observer.borrow().as_ref().unwrap().1.clone();
+        let id = host.a.id();
+        m.begin_pointer(id, false, 0.).unwrap();
+        assert!(observer.is_enabled());
+        state.read_only.set(true);
+        assert!(!observer.is_enabled());
+        assert_eq!(
+            m.0.gesture
+                .borrow_mut()
+                .release(id, Some((id, true)), false, false, Instant::now()),
+            super::super::gesture::Release::None
+        );
+        state.read_only.set(false);
+        m.begin_pointer(id, false, 0.).unwrap();
+        state.open.set(false);
+        assert!(!observer.is_enabled());
+        state.open.set(true);
+        m.begin_pointer(id, false, 0.).unwrap();
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        assert!(!observer.is_enabled());
+        assert!(!m.take_item_click(id));
+        m.begin_pointer(id, false, 0.).unwrap();
+        assert_eq!(
+            m.0.gesture
+                .borrow_mut()
+                .release(id, Some((id, true)), false, false, Instant::now()),
+            super::super::gesture::Release::None
+        );
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        assert!(!m.take_item_click(id));
+        m.begin_pointer(id, false, 0.).unwrap();
+        m.retire();
+        assert!(!observer.is_enabled());
+    });
+}

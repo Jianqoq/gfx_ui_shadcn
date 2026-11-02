@@ -5,6 +5,7 @@ pub use state::{
 };
 
 mod content;
+mod gesture;
 mod item;
 mod model;
 mod position;

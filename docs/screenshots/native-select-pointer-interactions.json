@@ -1,0 +1,588 @@
+[
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "quick-selected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "banana"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "held-selected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "quick-neighbor",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "held-neighbor",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "short-drag",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "threshold-drag",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "drag-unselected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "drag-return-selected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "disabled-release",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "open",
+        "reason": "cancelopen",
+        "value": false
+      }
+    ],
+    "name": "outside-release",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "boundary-release",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "banana"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "regular-selected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "regular-unselected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "item-drag-neighbor",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "banana"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "item-drag-return",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "quick-selected",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "banana"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "held-selected",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "quick-neighbor",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "held-neighbor",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "short-drag",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "threshold-drag",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "drag-unselected",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "drag-return-selected",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "disabled-release",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      },
+      {
+        "kind": "open",
+        "reason": "cancelopen",
+        "value": false
+      }
+    ],
+    "name": "outside-release",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "boundary-release",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "banana"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "regular-selected",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "regular-unselected",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "blueberry"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "item-drag-neighbor",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": false,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "listnavigation",
+        "value": true
+      },
+      {
+        "kind": "value",
+        "reason": "itempress",
+        "value": "banana"
+      },
+      {
+        "kind": "open",
+        "reason": "itempress",
+        "value": false
+      }
+    ],
+    "name": "item-drag-return",
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": true,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "held-selected",
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "cancelled": true,
+    "events": [
+      {
+        "kind": "open",
+        "reason": "triggerpress",
+        "value": true
+      }
+    ],
+    "name": "held-selected",
+    "style": "vega"
+  }
+]

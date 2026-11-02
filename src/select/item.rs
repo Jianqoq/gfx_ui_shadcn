@@ -4,7 +4,7 @@ use crate::{bindings::Bindings, owner::Owner};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Svg, Text},
-    input::{ElementState, Key, NamedKey},
+    input::{ElementState, Key, MouseButton, NamedKey},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -108,8 +108,27 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
             .inset_right(px(8.))
             .visible(&node.selected());
         let n = node.clone();
-        self.root.on_activated(ctx, move |e| {
+        self.root.on_mouse_down(ctx, MouseButton::Left, move |e| {
             if let Ok(m) = n.model() {
+                m.begin_pointer(n.id(), false, e.event.y)?;
+            }
+            Ok(())
+        });
+        let n = node.clone();
+        self.root.on_mouse_up(ctx, MouseButton::Left, move |e| {
+            if let Ok(m) = n.model() {
+                m.release_pointer(e.pointer(), e.event)?;
+            }
+            Ok(())
+        });
+        let n = node.clone();
+        self.root.on_activated(ctx, move |e| {
+            if let Ok(m) = n.model()
+                && (!matches!(
+                    e.event.source,
+                    gfx_ui::interaction::component_event::ActivationSource::Pointer { .. }
+                ) || m.take_item_click(n.id()))
+            {
                 m.choose(&n, SelectChangeReason::ItemPress, Some(e.event.source))?;
             }
             Ok(())

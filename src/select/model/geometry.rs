@@ -3,12 +3,13 @@ use super::*;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn register_trigger(
         &self,
-        ctx: &BuildContext,
+        ctx: &mut BuildContext,
         id: ElementId,
         geometry: &StateCell<Option<crate::anchored::AnchorRect>>,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        self.register_pointer(ctx, id)?;
         self.0.trigger.set(Some(id));
         let weak = self.context();
         bindings.watch(geometry, move |bounds| {
@@ -25,6 +26,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             if let Ok(m) = weak.model()
                 && m.0.trigger.get() == Some(id)
             {
+                m.cancel_pointer();
                 m.0.trigger.set(None);
                 m.0.anchor.set(None);
             }

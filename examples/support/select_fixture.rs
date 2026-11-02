@@ -83,17 +83,35 @@ impl Case {
         state.invalid.set(spec["invalid"] == true);
         let cancel_value = spec["cancelValue"] == true;
         let cancel_open = spec["cancelOpen"] == true;
+        let reports = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+        let output = gfx_ui_shadcn::gfx_ui::var::State::new("[]".to_owned());
+        self.root.semantic_value(&output);
+        let report = std::rc::Rc::new(
+            move |kind: &str, value: serde_json::Value, reason: SelectChangeReason| {
+                reports.borrow_mut().push(
+                    serde_json::json!({"kind":kind,"value":value,"reason":format!("{reason:?}")}),
+                );
+                output.set(serde_json::to_string(&*reports.borrow()).unwrap());
+            },
+        );
+        let value_report = report.clone();
         self.select.configure(
             ctx,
             &state,
             SelectEvents {
-                on_value_change: Some(std::rc::Rc::new(move |_, e| {
+                on_value_change: Some(std::rc::Rc::new(move |value, e| {
+                    let value = match value {
+                        SelectSelection::Single(value) => serde_json::json!(value),
+                        SelectSelection::Multiple(values) => serde_json::json!(values),
+                    };
+                    value_report("value", value, e.reason);
                     if cancel_value {
                         e.cancel();
                     }
                     Ok(())
                 })),
-                on_open_change: Some(std::rc::Rc::new(move |_, e| {
+                on_open_change: Some(std::rc::Rc::new(move |open, e| {
+                    report("open", serde_json::json!(open), e.reason);
                     if cancel_open {
                         e.cancel();
                     }

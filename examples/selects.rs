@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/select_fixture.rs"]
 mod fixture;
+#[path = "selects/pointer.rs"]
+mod pointer;
 #[path = "selects/popup.rs"]
 mod popup;
 use gfx_ui_shadcn::{
@@ -85,7 +87,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if std::env::var_os("SHADCN_SELECT_POPUP").is_some() {
+            if std::env::var_os("SHADCN_SELECT_POINTER").is_some() {
+                pointer::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_POPUP").is_some() {
                 popup::scenario(style)
             } else {
                 scenario

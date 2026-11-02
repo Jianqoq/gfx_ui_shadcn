@@ -1,0 +1,1512 @@
+[
+  {
+    "style": "nova",
+    "name": "quick-selected",
+    "origin": null,
+    "hold": 64,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "nova",
+    "name": "held-selected",
+    "origin": null,
+    "hold": 480,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "banana",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "quick-neighbor",
+    "origin": null,
+    "hold": 64,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 79
+    },
+    "path": [],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "nova",
+    "name": "held-neighbor",
+    "origin": null,
+    "hold": 480,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 79
+    },
+    "path": [],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "short-drag",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 77
+    },
+    "path": [
+      {
+        "x": 134,
+        "y": 79,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "nova",
+    "name": "threshold-drag",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 77
+    },
+    "path": [
+      {
+        "x": 134,
+        "y": 85,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "drag-unselected",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 135,
+        "y": 92,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "drag-return-selected",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 135,
+        "y": 92,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      },
+      {
+        "x": 134,
+        "y": 64,
+        "hit": {
+          "item": "banana",
+          "selected": true,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "nova",
+    "name": "disabled-release",
+    "origin": null,
+    "hold": 480,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 135,
+        "y": 36,
+        "hit": {
+          "item": null,
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": null,
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "nova",
+    "name": "outside-release",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 500,
+        "y": 400,
+        "hit": {
+          "item": null,
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": false
+        }
+      }
+    ],
+    "release": {
+      "item": null,
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": false
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "cancel-open"
+        }
+      ],
+      "revision": 2
+    }
+  },
+  {
+    "style": "nova",
+    "name": "boundary-release",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 134,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 23,
+        "y": 64,
+        "hit": {
+          "item": null,
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": false
+        }
+      }
+    ],
+    "release": {
+      "item": null,
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": false
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "nova",
+    "name": "regular-selected",
+    "origin": "banana",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 135,
+      "y": 64
+    },
+    "path": [],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "banana",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "regular-unselected",
+    "origin": "blueberry",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 135,
+      "y": 92
+    },
+    "path": [],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "item-drag-neighbor",
+    "origin": "banana",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 135,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 135,
+        "y": 92,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "nova",
+    "name": "item-drag-return",
+    "origin": "banana",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 32
+    },
+    "start": {
+      "x": 135,
+      "y": 64
+    },
+    "path": [
+      {
+        "x": 135,
+        "y": 92,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      },
+      {
+        "x": 135,
+        "y": 64,
+        "hit": {
+          "item": "banana",
+          "selected": true,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "banana",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "quick-selected",
+    "origin": null,
+    "hold": 64,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "vega",
+    "name": "held-selected",
+    "origin": null,
+    "hold": 480,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "banana",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "quick-neighbor",
+    "origin": null,
+    "hold": 64,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 83
+    },
+    "path": [],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "vega",
+    "name": "held-neighbor",
+    "origin": null,
+    "hold": 480,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 83
+    },
+    "path": [],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "short-drag",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 81
+    },
+    "path": [
+      {
+        "x": 134,
+        "y": 83,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "vega",
+    "name": "threshold-drag",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 81
+    },
+    "path": [
+      {
+        "x": 134,
+        "y": 89,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "drag-unselected",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 133,
+        "y": 98,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "drag-return-selected",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 133,
+        "y": 98,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      },
+      {
+        "x": 134,
+        "y": 66,
+        "hit": {
+          "item": "banana",
+          "selected": true,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "vega",
+    "name": "disabled-release",
+    "origin": null,
+    "hold": 480,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 133,
+        "y": 34,
+        "hit": {
+          "item": null,
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": null,
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "vega",
+    "name": "outside-release",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 500,
+        "y": 400,
+        "hit": {
+          "item": null,
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": false
+        }
+      }
+    ],
+    "release": {
+      "item": null,
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": false
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "cancel-open"
+        }
+      ],
+      "revision": 2
+    }
+  },
+  {
+    "style": "vega",
+    "name": "boundary-release",
+    "origin": null,
+    "hold": 48,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 134,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 23,
+        "y": 66,
+        "hit": {
+          "item": null,
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": null,
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": true,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "trigger-press"
+        }
+      ],
+      "revision": 1
+    }
+  },
+  {
+    "style": "vega",
+    "name": "regular-selected",
+    "origin": "banana",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 133,
+      "y": 66
+    },
+    "path": [],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "banana",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "regular-unselected",
+    "origin": "blueberry",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 133,
+      "y": 98
+    },
+    "path": [],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "item-drag-neighbor",
+    "origin": "banana",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 133,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 133,
+        "y": 98,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "blueberry",
+      "selected": false,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "blueberry",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "blueberry",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  },
+  {
+    "style": "vega",
+    "name": "item-drag-return",
+    "origin": "banana",
+    "hold": 32,
+    "trigger": {
+      "x": 24,
+      "y": 48,
+      "width": 220,
+      "height": 36
+    },
+    "start": {
+      "x": 133,
+      "y": 66
+    },
+    "path": [
+      {
+        "x": 133,
+        "y": 98,
+        "hit": {
+          "item": "blueberry",
+          "selected": false,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      },
+      {
+        "x": 133,
+        "y": 66,
+        "hit": {
+          "item": "banana",
+          "selected": true,
+          "disabled": false,
+          "inTrigger": false,
+          "inPopup": true
+        }
+      }
+    ],
+    "release": {
+      "item": "banana",
+      "selected": true,
+      "disabled": false,
+      "inTrigger": false,
+      "inPopup": true
+    },
+    "result": {
+      "open": false,
+      "value": "banana",
+      "events": [
+        {
+          "kind": "open",
+          "value": true,
+          "reason": "list-navigation"
+        },
+        {
+          "kind": "value",
+          "value": "banana",
+          "reason": "item-press"
+        },
+        {
+          "kind": "open",
+          "value": false,
+          "reason": "item-press"
+        }
+      ],
+      "revision": 3
+    }
+  }
+]
