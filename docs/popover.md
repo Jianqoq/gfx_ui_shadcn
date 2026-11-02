@@ -60,6 +60,37 @@ modals. Focus restrictions, Tab trapping and accessible isolation remain indepen
 retires at exit-start, so retained exit animation does not intercept new presses. Ordinary Dialog,
 Sheet and AlertDialog preserve their existing backdrop and focus behavior.
 
+## Hover transactions
+
+PopoverTriggerProps owns the render-action props, optional payload and PopoverHoverOptions (or a
+live policy source). Hover defaults off, with a 300ms rest delay and zero close delay. Unrepresentable
+native deadlines are rejected before replacing a working trigger; an invalid live policy reports
+through the owner frame error channel and retains its last accepted value.
+
+Only real mouse movement can arm the rest delay. The pinned squared-distance jitter threshold is
+preserved, and larger movement restarts the same owned deadline. There is no polling animation,
+worker, per-movement popup reconstruction or full-window pointer overlay. One deadline callback
+and one normally disabled pointer observer belong to each Popover root. The observer uses the
+actual hit target's ancestry, so covered controls cannot activate through bounding-box guesses.
+
+The pure safePolygon translation preserves the source's 0.5px corridor buffer, intent/speed
+checks and 40ms timeout, followed by the configured close delay. Entering Popup cancels closing;
+switching triggers retains its existing body. The source's 500ms patient-click policy is retained:
+a quick click on a hover-open trigger takes over as a press-open popup, while a later click closes.
+Hover opening is passive even with modal=true: it does not acquire focus, pointer blocking or
+scroll lock. Press takeover acquires the normal focus scope without remounting the content.
+
+Render actions may replace their own native handlers during configuration. The wrapper installs
+hover handlers afterward and keeps weak event-group lifetime markers, restoring only a retired
+group on preparation. Retained handlers read one current-link slot instead of accumulating old
+callbacks. The original native quick-click acceptance failed before this root-cause fix.
+
+Removing a trigger can retire its registration before its hover bindings. Registration retirement
+therefore cancels its pending deadline and pointer observation immediately. A failed-first native
+widget-removal regression proves this cleanup, alongside live disabled, unavailable geometry,
+hover-policy-off and root teardown cases. Lease guards prevent retired triggers from opening a
+replacement. A failed timer arm never leaves a phantom reservation.
+
 ## Evidence
 
 - tests/popover.rs covers all six parts, live geometry, retained child identity, rejected
@@ -72,17 +103,25 @@ Sheet and AlertDialog preserve their existing backdrop and focus behavior.
   contain 64 comparable boxes: sizes differ by less than 0.04px, raw translation by at most
   0.432129px. Browser Floating UI rounds translation to DPR; native semantic geometry retains
   its precise affine and native paint uses shared pixel fitting. No fixture-specific offset exists.
-- Nineteen actual DX12 windows exercise Popover and regress Dialog, Sheet and AlertDialog.
+- Nineteen baseline DX12 windows exercise Popover and regress Dialog, Sheet and AlertDialog.
+- An independent oracle invokes the actual pinned Base safePolygon for 2,520 cursor paths;
+  the Rust test compares every Keep/Wait/Close decision rather than reimplementing its expectation.
+- Nine additional native and browser cases compare open-change reasons, completion events,
+  focus, activation counts and final visibility: rest/corridor, close delay, quick/patient clicks,
+  trigger switching/Escape, controlled state, close veto, disabled triggers and modal hover.
 
 Reproduce with release tests, node reference/capture-popovers.mjs, the popovers example with
 SHADCN_CAPTURE=1 in all style/mode combinations plus SHADCN_KIND=controlled/veto/modal, and
-python tools/compare_popovers.py. The build links only pinned private Git gfx_ui/macros revisions.
+python tools/compare_popovers.py. Hover evidence uses node reference/capture-popover-hover.mjs,
+SHADCN_KIND=hover/hover-controlled/hover-veto/hover-disabled/hover-modal with SHADCN_HOVER_CASE,
+SHADCN_HOVER_DELAY and SHADCN_HOVER_CLOSE_DELAY, then python tools/compare_popover_hover.py.
+The build links only pinned private Git gfx_ui/macros revisions. This checkpoint passed all 316
+release tests, formatting, strict all-target release Clippy and the 28 real DX12 window scenarios.
 
 ## Remaining completion gates
 
-The entry remains in_progress. Hover opening/delay/closeDelay, hover-to-press conversion and its
-focus policy; clipping-ancestor hide beyond the viewport; offset callbacks; late/unavailable
-anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating
+The entry remains in_progress. Clipping-ancestor hide beyond the viewport; offset callbacks;
+late/unavailable anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating
 interaction and complete motion/reduced-motion/DPR coverage are not yet proven. These are
 remaining requirements, not compatibility exceptions or an accepted narrower success criterion.
 The whole 64-component registry and actual App migration/legacy retirement remain unfinished.

@@ -188,12 +188,14 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         if let Some(popup) = l.popup.get() {
-            let options = self.entry_scope_options(popup, e.focused_element());
-            if !e.activate_focus_scope_with_options(popup, options) {
-                return;
+            if !self.is_hover_open() {
+                let options = self.entry_scope_options(popup, e.focused_element());
+                if !e.activate_focus_scope_with_options(popup, options) {
+                    return;
+                }
+                l.scope_pending.set(true);
+                l.scope_options.set(Some(options));
             }
-            l.scope_pending.set(true);
-            l.scope_options.set(Some(options));
             l.opened.set(true);
             self.transition(true);
         }
@@ -251,6 +253,7 @@ impl<P: Clone + 'static> Model<P> {
         self.0.alive.get()
             && state.open.get_val()
             && self.effective_modal() == super::DialogModal::Modal
+            && !self.is_hover_open()
             && self.0.lifecycle.phase.get() != DialogStatus::Failed
     }
     pub fn prepare(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -313,10 +316,13 @@ impl<P: Clone + 'static> Model<P> {
                 self.transition(false);
             }
             DialogStatus::Exiting | DialogStatus::Held if open => {
-                if let Some(popup) = l.popup.get() {
+                if !self.is_hover_open()
+                    && let Some(popup) = l.popup.get()
+                {
                     let options = self.entry_scope_options(popup, ctx.focused_element());
                     if ctx.activate_focus_scope_with_options(popup, options) {
                         l.scope_options.set(Some(options));
+                        l.scope_pending.set(true);
                     }
                 }
                 self.transition(true);
@@ -325,6 +331,29 @@ impl<P: Clone + 'static> Model<P> {
             _ => {}
         }
         if open && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open) {
+            if self.is_hover_open() {
+                if l.scope_pending.replace(false)
+                    && let Some(popup) = l.popup.get()
+                {
+                    ctx.suspend_focus_scope(
+                        popup,
+                        gfx_ui::scene::focus_scope::FocusScopeReturnFocus::None,
+                    );
+                    ctx.deactivate_focus_scope(popup);
+                    l.scope_options.set(None);
+                }
+                return self.finish_transition();
+            }
+            if !l.scope_pending.get()
+                && self.0.kind.get() == super::PopupKind::Popover
+                && let Some(popup) = l.popup.get()
+            {
+                let options = self.entry_scope_options(popup, ctx.focused_element());
+                if ctx.activate_focus_scope_with_options(popup, options) {
+                    l.scope_pending.set(true);
+                    l.scope_options.set(Some(options));
+                }
+            }
             let options = self.live_scope_options();
             if l.scope_options.get() != Some(options)
                 && let Some(popup) = l.popup.get()
@@ -335,6 +364,10 @@ impl<P: Clone + 'static> Model<P> {
                 l.scope_options.set(Some(options));
             }
         }
+        self.finish_transition()
+    }
+    fn finish_transition(&self) -> gfx_ui::errors::Result<()> {
+        let l = &self.0.lifecycle;
         if let Some(serial) = l.animation_done.take()
             && serial == l.animation_serial.get()
         {

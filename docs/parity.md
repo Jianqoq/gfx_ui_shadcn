@@ -274,7 +274,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | native-select | pending |  | 0 | 0 |
 | navigation-menu | pending |  | 0 | 0 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
-| popover | in_progress | src/popover.rs | 4 | 8 |
+| popover | in_progress | src/popover.rs | 8 | 8 |
 | progress | in_progress | src/progress.rs | 4 | 3 |
 | questionnaire | pending |  | 0 | 0 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
@@ -783,5 +783,10 @@ and native semantic bounds preserve the affine). Seven complete event sequences 
 focus-out before intentional outside click, close veto, multiple triggers retaining the popup,
 controlled state, Escape, modal background blocking and the modal active-trigger cutout.
 Nineteen actual windows also recheck Dialog, Sheet and AlertDialog after the shared surface seam.
-[Popover](popover.md) records the implementation and remaining hover/clipping/composition gates.
+Popover hover now preserves rest/close timing, safePolygon cursor intent and quick-click takeover.
+Nine actual native/browser cases compare complete events, focus and activation. An independent
+2,520-path official oracle verifies corridor geometry and cursor-speed decisions. Live trigger
+retirement, disable, hidden geometry and root teardown have focused regression coverage, including
+a failed-first teardown case. [Popover](popover.md) records the remaining clipping, nested/touch,
+composition and complete presentation gates.
 The full target remains 64 components/387 exports, App migration and legacy retirement.

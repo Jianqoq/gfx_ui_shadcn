@@ -805,3 +805,13 @@ the subsequent outside-press proposal and original target activation. Dismiss sc
 exit-start. Modal Popover blocks background pointers/scroll while keeping only its active trigger
 pointer-accessible; this is independent of focus trapping and accessible isolation. See
 [Popover](popover.md) for source evidence and unclosed parity gates.
+
+
+Popover hover uses an owned deferred frame callback and a gated native pointer observer. Rest and
+close deadlines never use dummy animation tracks or independent timers. Trigger/popup subscription
+ownership, pointer transaction policy and pure safePolygon geometry live in separate internal
+modules. Trigger removal notifies the hover controller before later stale-lease cleanup can skip
+cancellation. Render-action configuration precedes hover-handler installation; weak event-group
+markers avoid erased listeners and duplicate listeners during retained reconfiguration. Passive
+hover does not acquire a focus scope or document lock; a real press can take over the same popup.
+See [Popover](popover.md) for source constants, failed-first regressions and native/browser proof.

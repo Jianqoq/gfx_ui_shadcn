@@ -26,11 +26,13 @@ pub(super) struct Trigger<P: Clone + 'static> {
     pub disabled: StateCell<bool>,
     pub expanded: StateCell<bool>,
     pub geometry: Option<StateCell<Option<crate::anchored::AnchorRect>>>,
+    pub hover: Option<StateCell<super::hover::PopoverHoverOptions>>,
 }
 pub(super) struct Inner<P: Clone + 'static> {
     pub alive: Cell<bool>,
     pub kind: Cell<super::PopupKind>,
     pub dismiss_dirty: Cell<bool>,
+    pub hover: RefCell<super::hover::Hover>,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
     pub close_parts: RefCell<HashMap<ElementId, u64>>,
     pub generation: Cell<u64>,
@@ -62,6 +64,7 @@ impl<P: Clone + 'static> Default for Model<P> {
             alive: Cell::new(true),
             kind: Cell::new(super::PopupKind::Dialog),
             dismiss_dirty: Cell::new(true),
+            hover: RefCell::default(),
             anchor: StateCell::new(None),
             close_parts: RefCell::default(),
             generation: Cell::new(0),
@@ -221,6 +224,7 @@ impl<P: Clone + 'static> Model<P> {
         }
     }
     pub fn refresh(&self) {
+        self.sync_hover_open();
         self.0.dismiss_dirty.set(true);
         let state = self.state();
         let open = state.open.get_val();
@@ -343,6 +347,7 @@ impl<P: Clone + 'static> Model<P> {
             if next {
                 self.0.lifecycle.keep_mounted.set(false);
             }
+            self.hover_accepted(next, reason);
             self.refresh();
         }
         Ok(accepted)
@@ -395,7 +400,8 @@ impl<P: Clone + 'static> Model<P> {
             options.trap_focus =
                 mode != super::DialogModal::NonModal && !self.0.close_parts.borrow().is_empty();
             options.isolate_semantics = options.trap_focus;
-            options.block_background_pointer = mode == super::DialogModal::Modal;
+            options.block_background_pointer =
+                mode == super::DialogModal::Modal && !self.is_hover_open();
             options.pointer_passthrough = if options.block_background_pointer {
                 state.trigger.get_val()
             } else {
@@ -471,6 +477,7 @@ impl<P: Clone + 'static> Model<P> {
                 disabled,
                 expanded: expanded.clone(),
                 geometry: None,
+                hover: None,
             },
         );
         let state = self.state();
@@ -496,6 +503,9 @@ impl<P: Clone + 'static> Model<P> {
                         .is_some_and(|t| t.lease == lease);
                 if matches {
                     m.0.triggers.borrow_mut().remove(&id);
+                    // Trigger teardown can precede hover-binding teardown. Notify here so the
+                    // later stale-lease guard cannot leave a deadline or pointer observer alive.
+                    m.hover_entry_changed(id);
                     m.refresh();
                 }
             }
@@ -515,7 +525,9 @@ impl<P: Clone + 'static> Model<P> {
             return Ok(false);
         }
         let state = self.state();
-        let next = !state.open.get_val() || state.trigger.get_val() != Some(id);
+        let next = !state.open.get_val()
+            || state.trigger.get_val() != Some(id)
+            || self.patient_hover_click();
         self.request(
             next,
             DialogChangeReason::TriggerPress,
@@ -525,6 +537,7 @@ impl<P: Clone + 'static> Model<P> {
         )
     }
     pub fn retire(&self) {
+        self.retire_hover();
         self.0.alive.set(false);
         self.0
             .generation
@@ -588,6 +601,7 @@ mod tests {
                     disabled: StateCell::new(false),
                     expanded: StateCell::new(false),
                     geometry: None,
+                    hover: None,
                 },
             );
             assert!(model.trigger(id, ActivationSource::Programmatic).unwrap());

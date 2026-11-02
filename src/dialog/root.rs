@@ -173,6 +173,9 @@ impl<P: Clone + 'static> Dialog<P> {
             host,
         } = config;
         self.model.0.kind.set(behavior);
+        if behavior == super::PopupKind::Popover {
+            self.model.init_hover(ctx, self.id())?;
+        }
         self.model.0.presentation.set_if_changed(presentation);
         self.bindings.clear();
         self.model

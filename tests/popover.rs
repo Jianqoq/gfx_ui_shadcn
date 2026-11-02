@@ -219,3 +219,78 @@ fn an_unpositioned_or_fully_hidden_anchor_removes_input_and_semantics_without_lo
         assert!(content.inner.root.interaction_handle().is_enabled());
     });
 }
+
+#[test]
+fn native_hover_defaults_and_rejected_configuration_preserve_the_previous_trigger() {
+    use std::time::Duration;
+    let defaults = PopoverHoverOptions::default();
+    assert!(!defaults.enabled);
+    assert_eq!(defaults.delay, Duration::from_millis(300));
+    assert_eq!(defaults.close_delay, Duration::ZERO);
+    assert!(defaults.validate().is_ok());
+    for (delay, close_delay) in [
+        (Duration::MAX, Duration::ZERO),
+        (Duration::ZERO, Duration::MAX),
+    ] {
+        assert!(
+            PopoverHoverOptions {
+                enabled: true,
+                delay,
+                close_delay
+            }
+            .validate()
+            .is_err()
+        );
+    }
+    with_build_context(|ctx| {
+        let root = Popover::<()>::build(ctx).unwrap();
+        let context = root.context();
+        let mut trigger = PopoverTrigger::<Button>::build(ctx).unwrap();
+        trigger
+            .configure(
+                ctx,
+                &Theme::default(),
+                &context,
+                PopoverTriggerProps::new(ButtonProps {
+                    label: "Original",
+                    ..Default::default()
+                }),
+                Default::default(),
+            )
+            .unwrap();
+        assert!(
+            trigger
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &context,
+                    PopoverTriggerProps {
+                        hover: PopoverHoverOptions {
+                            delay: Duration::MAX,
+                            ..Default::default()
+                        },
+                        ..PopoverTriggerProps::new(ButtonProps {
+                            label: "Invalid",
+                            ..Default::default()
+                        })
+                    },
+                    Default::default()
+                )
+                .is_err()
+        );
+        let snapshot = frames::idle(trigger.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        assert!(
+            snapshot
+                .nodes
+                .iter()
+                .any(|n| n.name.as_deref() == Some("Original"))
+        );
+        assert!(
+            !snapshot
+                .nodes
+                .iter()
+                .any(|n| n.name.as_deref() == Some("Invalid"))
+        );
+        assert!(context.open(None).is_ok());
+    });
+}

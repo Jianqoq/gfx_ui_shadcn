@@ -16,6 +16,7 @@ pub enum DialogModal {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum DialogChangeReason {
     TriggerPress,
+    TriggerHover,
     OutsidePress,
     EscapeKey,
     ClosePress,

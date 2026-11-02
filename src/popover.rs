@@ -5,10 +5,11 @@ mod root;
 mod trigger;
 pub use crate::anchored::{Align, AnchorRect, Placement, Position, Side};
 pub use crate::dialog::DialogContext as PopoverContext;
+pub use crate::dialog::PopoverHoverOptions;
 pub use content::{PopoverContent, PopoverContentProps};
 pub use parts::{PopoverDescription, PopoverHeader, PopoverTitle};
 pub use root::{
     Popover, PopoverActionEvents, PopoverChangeReason, PopoverEvents, PopoverFocus, PopoverModal,
     PopoverProps, PopoverState, PopoverStatus,
 };
-pub use trigger::PopoverTrigger;
+pub use trigger::{PopoverTrigger, PopoverTriggerProps};

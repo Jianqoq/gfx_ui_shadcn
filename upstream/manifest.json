@@ -1163,7 +1163,11 @@
         "tests/popover.rs",
         "src/anchored/tests.rs",
         "src/dialog/model.rs",
-        "examples/popovers/scenario.rs"
+        "examples/popovers/scenario.rs",
+        "src/dialog/hover/controller/tests.rs",
+        "src/dialog/hover/corridor.rs",
+        "examples/popovers/hover.rs",
+        "tools/compare_popover_hover.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-popovers-nova-light.png",

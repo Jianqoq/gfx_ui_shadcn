@@ -339,6 +339,7 @@ fn append(log: &State<String>, value: &str) {
 fn reason(reason: DialogChangeReason) -> &'static str {
     match reason {
         DialogChangeReason::TriggerPress => "trigger-press",
+        DialogChangeReason::TriggerHover => "trigger-hover",
         DialogChangeReason::EscapeKey => "escape-key",
         DialogChangeReason::ClosePress => "close-press",
         DialogChangeReason::OutsidePress => "outside-press",

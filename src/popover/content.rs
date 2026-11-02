@@ -67,6 +67,7 @@ pub struct PopoverContent<W: Widget + StyleExt + 'static = DynChildren> {
     viewport: StateCell<(f32, f32)>,
     accepted: StateCell<Option<Placement>>,
     matrix: StateCell<Affine>,
+    bounds: StateCell<Option<AnchorRect>>,
 }
 fn build<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
@@ -85,6 +86,7 @@ fn build<W: Widget + StyleExt + 'static>(
         viewport: viewport.clone(),
         accepted: StateCell::new(None),
         matrix: StateCell::new(Affine::IDENTITY),
+        bounds: StateCell::new(None),
     });
     result
         .inner
@@ -139,6 +141,28 @@ fn after<W: Widget + StyleExt + 'static>(
         .set_if_changed((parent.0 + local.x, parent.1 + local.y));
     Ok(old != value.matrix.get_val())
 }
+fn projected<W: Widget + StyleExt + 'static>(
+    value: &mut PopoverContent<W>,
+    _: &mut SceneCtx,
+) -> gfx_ui::errors::Result<()> {
+    let bounds = if value
+        .accepted
+        .get_val()
+        .is_some_and(|placement| !placement.anchor_hidden)
+    {
+        let bounds = value.inner.popup.get_base().world_bounds();
+        Some(AnchorRect {
+            x: bounds.x0,
+            y: bounds.y0,
+            width: bounds.width(),
+            height: bounds.height(),
+        })
+    } else {
+        None
+    };
+    value.bounds.set_if_changed(bounds);
+    Ok(())
+}
 fn hit<W: Widget + StyleExt + 'static>(
     value: &PopoverContent<W>,
     out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
@@ -147,7 +171,7 @@ fn hit<W: Widget + StyleExt + 'static>(
 ) -> gfx_ui::errors::Result<bool> {
     value.inner.hit_test(out, point, clip)
 }
-native_alias!([<W:Widget+StyleExt+'static>] PopoverContent<W> => PopoverSurface<W>,build:build,before:before,hit:hit,after:after);
+native_alias!([<W:Widget+StyleExt+'static>] PopoverContent<W> => PopoverSurface<W>,build:build,before:before,hit:hit,after:after,projected:projected);
 impl<W: Widget + StyleExt + 'static> PopoverContent<W> {
     pub fn popup_id(&self) -> ElementId {
         self.inner.popup.id()
@@ -383,7 +407,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
         self: &mut Box<Self>,
         ctx: &mut BuildContext,
         theme: &Theme,
-        _: &crate::dialog::DialogContext<P>,
+        context: &crate::dialog::DialogContext<P>,
         sources: crate::dialog::SurfaceSources<'_>,
         config: &Self::Config,
     ) -> gfx_ui::errors::Result<()> {
@@ -397,7 +421,24 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
                 progress: Some(sources.progress),
                 viewport: config.viewport.as_ref(),
             },
-        )
+        )?;
+        context.register_hover_popup(
+            ctx,
+            self.popup_id(),
+            &self.bounds,
+            &self.accepted,
+            &self.bindings,
+        )?;
+        let id = self.popup_id();
+        let weak = context.clone();
+        self.inner
+            .popup
+            .on_hovered(ctx, move |_| weak.hover_popup_enter(id));
+        let weak = context.clone();
+        self.inner
+            .popup
+            .on_hovered_out(ctx, move |e| weak.hover_popup_leave(id, e.pointer()));
+        Ok(())
     }
     fn panel(&mut self) -> &mut Rect {
         &mut self.inner.popup

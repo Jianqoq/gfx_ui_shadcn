@@ -10,7 +10,6 @@ impl<P: Clone + 'static> Model<P> {
         let Some(popup) = l.popup.get() else { return };
         let active = self.0.kind.get() == PopupKind::Popover
             && self.state().open.get_val()
-            && l.scope_pending.get()
             && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open);
         if !active {
             if l.dismiss_options.take().is_some() {

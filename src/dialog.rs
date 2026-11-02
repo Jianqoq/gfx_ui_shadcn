@@ -33,3 +33,7 @@ pub use action::{
 };
 
 mod dismiss;
+
+mod hover;
+pub(crate) use hover::HoverLink;
+pub use hover::PopoverHoverOptions;
