@@ -1,0 +1,266 @@
+//! An actual native portal and measured arrow, with no dialog semantics or focus stealing.
+use super::{AnchorRect, Placement, Position, Side};
+use crate::{
+    anchored_view::{AnchoredContentProps, AnchoredLayout},
+    native_alias::native_alias,
+    theme::Theme,
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect},
+    ids::ElementId,
+    layout::StyleExt,
+    lib::{
+        peniko::kurbo::Affine,
+        taffy::{self, Overflow},
+    },
+    macros::{WidgetTrace, component},
+    prelude::*,
+    props::BorderRadius,
+    scene::scene_ctx::SceneCtx,
+    text::TextStyle,
+    var::StateCell,
+};
+#[derive(Clone, Copy)]
+pub struct TooltipContentProps<'a> {
+    pub anchor: &'a StateCell<Option<AnchorRect>>,
+    pub position: Position,
+    pub position_source: Option<&'a StateCell<Position>>,
+    pub progress: Option<&'a StateCell<f32>>,
+    pub viewport: Option<&'a StateCell<(f32, f32)>>,
+    pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
+}
+impl<'a> TooltipContentProps<'a> {
+    pub fn new(anchor: &'a StateCell<Option<AnchorRect>>) -> Self {
+        Self {
+            anchor,
+            position: Position {
+                side: Side::Top,
+                ..Default::default()
+            },
+            position_source: None,
+            progress: None,
+            viewport: None,
+            layout_direction: None,
+        }
+    }
+}
+#[doc(hidden)]
+#[component(hierarchy:root {popup {body arrow}})]
+pub struct TooltipSurface<W: Widget + StyleExt + 'static> {
+    #[child]
+    pub root: Rect,
+    #[child]
+    #[portal]
+    #[view_transform]
+    #[opacity]
+    pub popup: Rect,
+    #[child]
+    pub body: W,
+    #[child]
+    #[view_transform]
+    pub arrow: Rect,
+}
+#[derive(WidgetTrace)]
+pub struct TooltipContent<W: Widget + StyleExt + 'static = DynChildren> {
+    #[widget_trace]
+    pub inner: Box<TooltipSurface<W>>,
+    layout: AnchoredLayout,
+    arrow_origin: StateCell<(f32, f32)>,
+}
+fn build<W: Widget + StyleExt + 'static>(
+    ctx: &mut BuildContext,
+) -> gfx_ui::errors::Result<Box<TooltipContent<W>>> {
+    let mut inner = TooltipSurface::build(ctx)?;
+    let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
+    inner
+        .root
+        .color(Color::TRANSPARENT)
+        .position(absolute())
+        .inset_left(px(0.0))
+        .inset_top(px(0.0))
+        .width(px(0.0))
+        .height(px(0.0))
+        .overflow_x(Overflow::Clip)
+        .overflow_y(Overflow::Clip);
+    inner
+        .popup
+        .position(absolute())
+        .inset_left(px(0.0))
+        .inset_top(px(0.0))
+        .translate(&layout.matrix());
+    inner
+        .arrow
+        .position(absolute())
+        .inset_left(px(0.0))
+        .inset_top(px(0.0))
+        .width(px(10.0))
+        .height(px(10.0))
+        .border_radius(BorderRadius::all(2.0))
+        .exclude_from_semantics();
+    Ok(Box::new(TooltipContent {
+        inner,
+        layout,
+        arrow_origin: StateCell::new((0.0, 0.0)),
+    }))
+}
+fn before<W: Widget + StyleExt + 'static>(
+    value: &mut TooltipContent<W>,
+    ctx: &mut BuildContext,
+    visible: bool,
+) -> gfx_ui::errors::Result<bool> {
+    value.layout.prepare(ctx)?;
+    value.inner.before_compute_layout(ctx, visible)
+}
+fn after<W: Widget + StyleExt + 'static>(
+    value: &mut TooltipContent<W>,
+    ctx: &mut SceneCtx,
+) -> gfx_ui::errors::Result<bool> {
+    let changed = value.layout.measure(ctx, value.inner.popup.as_ref())?;
+    let origin = ctx.tree.layout(value.inner.arrow.id())?.location;
+    let next = (origin.x, origin.y);
+    let moved = value.arrow_origin.get_val() != next;
+    value.arrow_origin.set_if_changed(next);
+    Ok(changed || moved)
+}
+fn projected<W: Widget + StyleExt + 'static>(
+    value: &mut TooltipContent<W>,
+    _: &mut SceneCtx,
+) -> gfx_ui::errors::Result<()> {
+    value.layout.project(value.inner.popup.as_ref());
+    Ok(())
+}
+fn hit<W: Widget + StyleExt + 'static>(
+    value: &TooltipContent<W>,
+    out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+    point: (f32, f32),
+    clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+) -> gfx_ui::errors::Result<bool> {
+    value.inner.hit_test(out, point, clip)
+}
+native_alias!([<W:Widget+StyleExt+'static>] TooltipContent<W> => TooltipSurface<W>,build:build,before:before,hit:hit,after:after,projected:projected);
+impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
+    pub fn popup_id(&self) -> ElementId {
+        self.inner.popup.id()
+    }
+    pub fn body_mut(&mut self) -> &mut Box<W> {
+        &mut self.inner.body
+    }
+    pub fn placement(&self) -> StateCell<Option<Placement>> {
+        self.layout.accepted.clone()
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: TooltipContentProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        let position = props
+            .position_source
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(props.position));
+        self.layout.configure(
+            ctx,
+            self.inner.root.as_mut(),
+            self.inner.popup.as_mut(),
+            AnchoredContentProps {
+                anchor: props.anchor,
+                position: props.position,
+                position_source: Some(&position),
+                progress: props.progress,
+                viewport: props.viewport,
+                layout_direction: props.layout_direction,
+            },
+            (10.0, 10.0),
+        )?;
+        let b = &self.layout.bindings;
+        self.inner
+            .popup
+            .width(taffy::Dimension::fit_content())
+            .max_width(px(320.0))
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .gap(px(6.0))
+            .pad_2sides(px(6.0), px(12.0));
+        // W represents the caller's child fragment. Preserve Popup's inline-flex gap instead
+        // of losing it inside the native composition root; authored W styles may override it.
+        self.inner
+            .body
+            .flex_direction(flex_row())
+            .align_items(align_center())
+            .gap(px(6.0));
+        self.inner.popup.interaction_handle().set_focus_target(true);
+        self.inner.popup.interaction_handle().set_tab_stop(false);
+        let t = theme.tokens.clone();
+        self.inner.popup.color(b.value([t.dependency()], move || {
+            Brush::Solid(t.get_val().foreground)
+        }));
+        let t = theme.tokens.clone();
+        self.inner
+            .popup
+            .border_radius(&b.cell([t.dependency()], move || {
+                BorderRadius::all(t.get_val().radius * 0.8)
+            }));
+        let t = theme.tokens.clone();
+        self.inner.arrow.color(b.value([t.dependency()], move || {
+            Brush::Solid(t.get_val().foreground)
+        }));
+        let t = theme.tokens.clone();
+        ctx.provide_text_style(
+            self.popup_id(),
+            b.value([t.dependency()], move || TextStyle {
+                font_size: Some(12.0),
+                line_height: Some(16.0),
+                color: Some(Brush::Solid(t.get_val().background)),
+                ..Default::default()
+            }),
+        )?;
+        let local_origin = self.arrow_origin.clone();
+        let accepted = self.layout.accepted.clone();
+        let offset = self.layout.arrow.clone();
+        let size = self.layout.size();
+        let direction = self.layout.direction();
+        self.inner.arrow.translate(&b.cell(
+            [
+                accepted.dependency(),
+                offset.dependency(),
+                size.dependency(),
+                direction.dependency(),
+                position.dependency(),
+                local_origin.dependency(),
+            ],
+            move || {
+                let Some(p) = accepted.get_val() else {
+                    return Affine::IDENTITY;
+                };
+                let (w, h) = size.get_val();
+                let cross = offset.get_val().unwrap_or(0.0);
+                // Preserve the official logical-side selectors, including their physical arrow edge in RTL.
+                let (x, y) = match p.rendered_side(position.get_val().side, direction.get_val()) {
+                    Side::Top => (cross, f64::from(h) - 7.0),
+                    Side::Bottom => (cross, -3.0),
+                    Side::Left | Side::InlineStart => {
+                        (f64::from(w) - 6.0, f64::from(h) / 2.0 - 5.0)
+                    }
+                    Side::Right | Side::InlineEnd => (-4.0, f64::from(h) / 2.0 - 5.0),
+                };
+                // The source arrow is positioned against Positioner, outside Popup's border
+                // coordinate system. Remove the actual native child origin before projecting.
+                let local = local_origin.get_val();
+                Affine::translate((x + 5.0 - f64::from(local.0), y + 5.0 - f64::from(local.1)))
+                    * Affine::rotate(std::f64::consts::FRAC_PI_4)
+                    * Affine::translate((-5.0, -5.0))
+            },
+        ));
+        Ok(())
+    }
+}
+impl TooltipContent<DynChildren> {
+    pub fn body(&self) -> gfx_ui::elements::DynChildrenHandle {
+        self.inner.body.handle()
+    }
+}
+
+#[cfg(test)]
+mod tests;

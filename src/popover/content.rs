@@ -1,8 +1,6 @@
-use super::{AnchorRect, Placement, Position, Side};
+use super::{Placement, Position};
+pub use crate::anchored_view::AnchoredContentProps as PopoverContentProps;
 use crate::{
-    anchored,
-    bindings::Bindings,
-    direction::{DirectionReading, use_direction},
     native_alias::native_alias,
     style::Style,
     theme::{Theme, alpha},
@@ -13,7 +11,7 @@ use gfx_ui::{
     elements::{DynChildren, Rect},
     ids::ElementId,
     layout::StyleExt,
-    lib::{peniko::kurbo::Affine, taffy::Overflow},
+    lib::taffy::Overflow,
     macros::{WidgetTrace, component},
     prelude::*,
     props::{BorderRadius, RectShadow, RectShadowLayer},
@@ -22,25 +20,6 @@ use gfx_ui::{
     text::TextStyle,
     var::StateCell,
 };
-#[derive(Clone, Copy)]
-pub struct PopoverContentProps<'a> {
-    pub anchor: &'a StateCell<Option<AnchorRect>>,
-    pub position: Position,
-    pub position_source: Option<&'a StateCell<Position>>,
-    pub progress: Option<&'a StateCell<f32>>,
-    pub viewport: Option<&'a StateCell<(f32, f32)>>,
-}
-impl<'a> PopoverContentProps<'a> {
-    pub fn new(anchor: &'a StateCell<Option<AnchorRect>>) -> Self {
-        Self {
-            anchor,
-            position: Position::default(),
-            position_source: None,
-            progress: None,
-            viewport: None,
-        }
-    }
-}
 #[doc(hidden)]
 #[component(hierarchy:root {popup {body}})]
 pub struct PopoverSurface<W: Widget + StyleExt + 'static> {
@@ -60,34 +39,14 @@ pub struct PopoverSurface<W: Widget + StyleExt + 'static> {
 pub struct PopoverContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[widget_trace]
     pub inner: Box<PopoverSurface<W>>,
-    bindings: Bindings,
-    direction: DirectionReading,
-    size: StateCell<(f32, f32)>,
-    origin: StateCell<(f32, f32)>,
-    viewport: StateCell<(f32, f32)>,
-    accepted: StateCell<Option<Placement>>,
-    matrix: StateCell<Affine>,
-    bounds: StateCell<Option<AnchorRect>>,
+    layout: crate::anchored_view::AnchoredLayout,
 }
 fn build<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<PopoverContent<W>>> {
-    let inner = PopoverSurface::build(ctx)?;
-    let bindings = Bindings::default();
-    bindings.attach(ctx, inner.id())?;
-    let direction = use_direction(ctx, inner.root.as_ref())?;
-    let viewport = StateCell::new(ctx.viewport_size().unwrap_or((960.0, 720.0)));
-    let mut result = Box::new(PopoverContent {
-        inner,
-        bindings,
-        direction,
-        size: StateCell::new((0.0, 0.0)),
-        origin: StateCell::new((0.0, 0.0)),
-        viewport: viewport.clone(),
-        accepted: StateCell::new(None),
-        matrix: StateCell::new(Affine::IDENTITY),
-        bounds: StateCell::new(None),
-    });
+    let mut inner = PopoverSurface::build(ctx)?;
+    let layout = crate::anchored_view::AnchoredLayout::new(ctx, inner.root.as_mut())?;
+    let mut result = Box::new(PopoverContent { inner, layout });
     result
         .inner
         .root
@@ -105,14 +64,7 @@ fn build<W: Widget + StyleExt + 'static>(
         .position(absolute())
         .inset_left(px(0.0))
         .inset_top(px(0.0))
-        .translate(&result.matrix);
-    result
-        .inner
-        .root
-        .on_viewport_resize_before_layout(ctx, move |e| {
-            viewport.set_if_changed(e.window_size()?);
-            Ok(())
-        });
+        .translate(&result.layout.matrix());
     Ok(result)
 }
 fn before<W: Widget + StyleExt + 'static>(
@@ -120,47 +72,20 @@ fn before<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
-    value.direction.prepare(ctx)?;
-    if let Some(viewport) = ctx.viewport_size() {
-        value.viewport.set_if_changed(viewport);
-    }
+    value.layout.prepare(ctx)?;
     value.inner.before_compute_layout(ctx, visible)
 }
 fn after<W: Widget + StyleExt + 'static>(
     value: &mut PopoverContent<W>,
     ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    let old = value.matrix.get_val();
-    let panel = &value.inner.popup;
-    value.size.set_if_changed(panel.get_base().get_size());
-    // Read the current portal's neutral Taffy origin, not its painted/previously translated origin.
-    let parent = panel.get_base().get_parent_pos();
-    let local = ctx.tree.layout(panel.id())?.location;
-    value
-        .origin
-        .set_if_changed((parent.0 + local.x, parent.1 + local.y));
-    Ok(old != value.matrix.get_val())
+    value.layout.measure(ctx, value.inner.popup.as_ref())
 }
 fn projected<W: Widget + StyleExt + 'static>(
     value: &mut PopoverContent<W>,
     _: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<()> {
-    let bounds = if value
-        .accepted
-        .get_val()
-        .is_some_and(|placement| !placement.anchor_hidden)
-    {
-        let bounds = value.inner.popup.get_base().world_bounds();
-        Some(AnchorRect {
-            x: bounds.x0,
-            y: bounds.y0,
-            width: bounds.width(),
-            height: bounds.height(),
-        })
-    } else {
-        None
-    };
-    value.bounds.set_if_changed(bounds);
+    value.layout.project(value.inner.popup.as_ref());
     Ok(())
 }
 fn hit<W: Widget + StyleExt + 'static>(
@@ -180,7 +105,7 @@ impl<W: Widget + StyleExt + 'static> PopoverContent<W> {
         &mut self.inner.body
     }
     pub fn placement(&self) -> StateCell<Option<Placement>> {
-        self.accepted.clone()
+        self.layout.accepted.clone()
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -188,121 +113,14 @@ impl<W: Widget + StyleExt + 'static> PopoverContent<W> {
         theme: &Theme,
         props: PopoverContentProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        let position = props
-            .position_source
-            .cloned()
-            .unwrap_or_else(|| StateCell::new(props.position));
-        position.get_val().validate()?;
-        self.bindings.clear();
-        let b = &self.bindings;
-        let viewport = props
-            .viewport
-            .cloned()
-            .unwrap_or_else(|| self.viewport.clone());
-        let progress = props
-            .progress
-            .cloned()
-            .unwrap_or_else(|| StateCell::new(1.0));
-        let (a, s, v, p, d) = (
-            props.anchor.clone(),
-            self.size.clone(),
-            viewport,
-            position.clone(),
-            self.direction.source(),
-        );
-        let reading = b.cell(
-            [
-                a.dependency(),
-                s.dependency(),
-                v.dependency(),
-                p.dependency(),
-                d.dependency(),
-            ],
-            move || {
-                a.get_val()
-                    .map(|a| {
-                        let s = s.get_val();
-                        let v = v.get_val();
-                        anchored::resolve(
-                            a,
-                            (s.0.into(), s.1.into()),
-                            (v.0.into(), v.1.into()),
-                            p.get_val(),
-                            d.get_val(),
-                        )
-                    })
-                    .transpose()
-            },
-        );
-        let accepted = self.accepted.clone();
-        let reporter = ctx.error_reporter();
-        b.watch(reading.as_state(), move |value| match value {
-            Ok(value) => accepted.set_if_changed(value),
-            Err(error) => reporter.report(anyhow::Error::from(error)),
-        });
-        // Match CSS visibility without removing measurement: gate the internal positioner, so
-        // caller-owned popup semantics/availability are not overwritten when its anchor moves.
-        let interaction = self.inner.root.interaction_handle();
-        let semantics = self.inner.root.semantics_handle();
-        b.watch(&self.accepted, move |placement| {
-            let visible = placement.is_some_and(|p| !p.anchor_hidden);
-            interaction.set_enabled(visible);
-            semantics.set_excluded(!visible);
-        });
-        let (accepted, origin, paint, p, d) = (
-            self.accepted.clone(),
-            self.origin.clone(),
-            progress.clone(),
-            position,
-            self.direction.source(),
-        );
-        let matrix = self.matrix.clone();
-        let transform = b.cell(
-            [
-                accepted.dependency(),
-                origin.dependency(),
-                paint.dependency(),
-                p.dependency(),
-                d.dependency(),
-            ],
-            move || {
-                let Some(placement) = accepted.get_val() else {
-                    return Affine::IDENTITY;
-                };
-                let origin = origin.get_val();
-                let progress = paint.get_val().clamp(0.0, 1.0);
-                let remaining = f64::from(1.0 - progress);
-                let (sx, sy) = match placement.rendered_side(p.get_val().side, d.get_val()) {
-                    Side::Top => (0.0, 8.0),
-                    Side::Bottom => (0.0, -8.0),
-                    Side::Left | Side::InlineStart => (8.0, 0.0),
-                    Side::Right | Side::InlineEnd => (-8.0, 0.0),
-                };
-                Affine::translate((
-                    placement.x - f64::from(origin.0) + sx * remaining,
-                    placement.y - f64::from(origin.1) + sy * remaining,
-                )) * Affine::translate(placement.origin)
-                    * Affine::scale(0.95 + 0.05 * f64::from(progress))
-                    * Affine::translate((-placement.origin.0, -placement.origin.1))
-            },
-        );
-        b.watch(transform.as_state(), move |value| {
-            matrix.set_if_changed(value)
-        });
-        let (accepted, paint) = (self.accepted.clone(), progress.clone());
-        self.inner.popup.opacity(
-            &b.cell([accepted.dependency(), paint.dependency()], move || {
-                if accepted.get_val().is_some_and(|p| !p.anchor_hidden) {
-                    paint.get_val()
-                } else {
-                    0.0
-                }
-            }),
-        );
-        let paint = progress.clone();
-        self.inner
-            .popup
-            .pixel_snap_scope(&b.cell([paint.dependency()], move || paint.get_val() == 1.0));
+        self.layout.configure(
+            ctx,
+            self.inner.root.as_mut(),
+            self.inner.popup.as_mut(),
+            props,
+            (0.0, 0.0),
+        )?;
+        let b = &self.layout.bindings;
         let (tokens, style) = (theme.tokens.clone(), theme.style.clone());
         self.inner
             .popup
@@ -398,6 +216,7 @@ impl PopoverContent<DynChildren> {
 pub(crate) struct ContentConfiguration {
     pub position: StateCell<Position>,
     pub viewport: Option<StateCell<(f32, f32)>>,
+    pub layout_direction: Option<StateCell<crate::direction::Direction>>,
 }
 impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static>
     crate::dialog::PopupSurface<P> for PopoverContent<W>
@@ -420,14 +239,15 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
                 position_source: Some(&config.position),
                 progress: Some(sources.progress),
                 viewport: config.viewport.as_ref(),
+                layout_direction: config.layout_direction.as_ref(),
             },
         )?;
         context.register_hover_popup(
             ctx,
             self.popup_id(),
-            &self.bounds,
-            &self.accepted,
-            &self.bindings,
+            &self.layout.bounds,
+            &self.layout.accepted,
+            &self.layout.bindings,
         )?;
         let id = self.popup_id();
         let weak = context.clone();

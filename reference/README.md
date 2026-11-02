@@ -46,3 +46,11 @@ provider-only CSS independence and live RadioGroup/ToggleGroup keyboard behavior
 native `directions` example for each SHADCN_STYLE/SHADCN_MODE combination, then
 `python tools/compare_directions.py`. This scenario tests the actual context provider; it does
 not infer direction behavior from an HTML `dir` attribute.
+
+
+Tooltip source evidence uses node capture-tooltips.mjs for 16 layout scenes, four input
+transactions, actual bordered-arrow world boxes and two-child fragment geometry. DirectionProvider
+and CSS flow are separate fixture inputs. node anchored-arrow-cases.mjs invokes the pinned
+Floating UI middleware for 10,368 arrow cases, independently of native implementation math. The
+browser transactions currently specify future native Root/Trigger/Provider work; only native
+TooltipContent has been implemented. See docs/tooltip.md for honest acceptance scope.

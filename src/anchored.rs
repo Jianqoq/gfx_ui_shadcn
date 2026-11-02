@@ -3,7 +3,7 @@ mod placement;
 #[cfg(test)]
 mod tests;
 use crate::direction::Direction;
-pub(crate) use placement::resolve;
+pub(crate) use placement::resolve_arrow;
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct AnchorRect {
     pub x: f64,
@@ -121,3 +121,14 @@ impl std::fmt::Display for GeometryError {
     }
 }
 impl std::error::Error for GeometryError {}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct ArrowGeometry {
+    pub size: (f64, f64),
+    pub client: (f64, f64),
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct ArrowPlacement {
+    pub placement: Placement,
+    pub offset: f64,
+}

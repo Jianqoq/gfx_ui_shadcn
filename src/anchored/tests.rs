@@ -1,4 +1,26 @@
 use super::*;
+fn zero_arrow(
+    a: AnchorRect,
+    s: (f64, f64),
+    v: (f64, f64),
+    p: Position,
+    direction: Direction,
+) -> Result<Placement, GeometryError> {
+    resolve_arrow(
+        a,
+        s,
+        v,
+        p,
+        direction,
+        direction,
+        ArrowGeometry {
+            size: (0.0, 0.0),
+            client: s,
+        },
+    )
+    .map(|a| a.placement)
+}
+
 fn side(s: &str) -> Side {
     match s {
         "top" => Side::Top,
@@ -37,7 +59,7 @@ fn native_positioning_matches_the_pinned_floating_ui_pipeline_including_edges_rt
             side_offset: c["sideOffset"].as_f64().unwrap(),
             align_offset: c["alignOffset"].as_f64().unwrap(),
         };
-        let result = resolve(
+        let result = zero_arrow(
             anchor,
             (n("size", 0), n("size", 1)),
             (n("viewport", 0), n("viewport", 1)),
@@ -96,7 +118,7 @@ fn invalid_and_overflowing_geometry_is_rejected_without_fabricating_a_leading_co
     };
     for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
         assert_eq!(
-            resolve(
+            zero_arrow(
                 AnchorRect { x: bad, ..a },
                 (288.0, 150.0),
                 (960.0, 720.0),
@@ -107,7 +129,7 @@ fn invalid_and_overflowing_geometry_is_rejected_without_fabricating_a_leading_co
         );
     }
     assert!(
-        resolve(
+        zero_arrow(
             a,
             (-1.0, 150.0),
             (960.0, 720.0),
@@ -117,7 +139,7 @@ fn invalid_and_overflowing_geometry_is_rejected_without_fabricating_a_leading_co
         .is_err()
     );
     assert_eq!(
-        resolve(
+        zero_arrow(
             AnchorRect {
                 x: f64::MAX,
                 width: f64::MAX,
@@ -130,4 +152,64 @@ fn invalid_and_overflowing_geometry_is_rejected_without_fabricating_a_leading_co
         ),
         Err(GeometryError::Overflow)
     );
+}
+
+#[test]
+fn visible_arrow_geometry_matches_the_independent_floating_ui_oracle() {
+    let cases: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../tests/fixtures/anchored-arrow-cases.json"
+    ))
+    .unwrap();
+    assert_eq!(cases.len(), 10368);
+    for (index, c) in cases.iter().enumerate() {
+        let n = |name: &str, i: usize| c[name][i].as_f64().unwrap();
+        let output = resolve_arrow(
+            AnchorRect {
+                x: n("anchor", 0),
+                y: n("anchor", 1),
+                width: n("anchor", 2),
+                height: n("anchor", 3),
+            },
+            (n("size", 0), n("size", 1)),
+            (n("viewport", 0), n("viewport", 1)),
+            Position {
+                side: side(c["side"].as_str().unwrap()),
+                align: align(c["align"].as_str().unwrap()),
+                side_offset: c["sideOffset"].as_f64().unwrap(),
+                align_offset: c["alignOffset"].as_f64().unwrap(),
+            },
+            if c["direction"] == "rtl" {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            },
+            if c["flow"] == "rtl" {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            },
+            ArrowGeometry {
+                size: (n("arrowSize", 0), n("arrowSize", 1)),
+                client: (n("client", 0), n("client", 1)),
+            },
+        )
+        .unwrap();
+        let p = output.placement;
+        let e = &c["expected"];
+        for (name, a, b) in [
+            ("x", p.x, e["x"].as_f64().unwrap()),
+            ("y", p.y, e["y"].as_f64().unwrap()),
+            ("origin.x", p.origin.0, e["origin"][0].as_f64().unwrap()),
+            ("origin.y", p.origin.1, e["origin"][1].as_f64().unwrap()),
+            ("arrow", output.offset, e["arrowOffset"].as_f64().unwrap()),
+        ] {
+            assert!(
+                (a - b).abs() < 1e-8,
+                "visible-arrow case {index} {name}: {a} != {b}; {c}"
+            );
+        }
+        assert_eq!(p.side, side(e["side"].as_str().unwrap()));
+        assert_eq!(p.align, align(e["align"].as_str().unwrap()));
+        assert_eq!(p.anchor_hidden, e["anchor_hidden"].as_bool().unwrap());
+    }
 }

@@ -67,3 +67,6 @@ Native typed Tabs and actual official-browser interaction/layout evidence: [Tabs
 
 
 Native Bubble parts and independent source evidence: [Bubble](docs/bubble.md).
+
+
+Native TooltipContent and shared anchored geometry, with interaction work still required: [Tooltip](docs/tooltip.md).

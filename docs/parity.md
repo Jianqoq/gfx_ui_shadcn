@@ -240,8 +240,8 @@ part of the full completion target. Evidence counts include image and metric/int
 | attachment | pending |  | 0 | 0 |
 | avatar | pending |  | 0 | 0 |
 | badge | in_progress | src/badge.rs | 0 | 2 |
-| breadcrumb | in_progress | src/breadcrumb.rs | 4 | 32 |
-| bubble | pending |  | 0 | 0 |
+| breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
+| bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 8 | 16 |
 | calendar | pending |  | 0 | 0 |
@@ -290,12 +290,12 @@ part of the full completion target. Evidence counts include image and metric/int
 | spinner | in_progress | src/spinner.rs | 1 | 2 |
 | switch | in_progress | src/switch.rs | 3 | 3 |
 | table | pending |  | 0 | 0 |
-| tabs | pending |  | 0 | 0 |
+| tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 2 | 4 |
 | toast | pending |  | 0 | 0 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |
-| tooltip | pending |  | 0 | 0 |
+| tooltip | in_progress | src/tooltip.rs | 4 | 32 |
 | trace | pending |  | 0 | 0 |
 
 ## Installed-source browser reference correction
@@ -809,3 +809,17 @@ Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](
 
 
 Native Bubble parts and independent source evidence: [Bubble](bubble.md).
+
+
+## Native Tooltip content and shared anchored placement
+
+TooltipContent now has a real native portal, source-derived skin/arrow and retained arbitrary
+body. Root/Trigger/Provider remain unimplemented. Sixteen actual native/browser scenes compare
+864 boxes (maximum delta 0.007812px) and 288 semantically hidden arrows at their opaque centers.
+The shared Popover positioning still passes its seven event sequences and 64 boxes. Independent
+Floating UI oracles cover 3,888 zero-arrow and 10,368 visible-arrow cases, including distinct
+logical/layout directions and integer client boxes. Failed-first ownership, bordered-arrow
+world-coordinate and multiple-child-gap regressions cover the bugs found during this checkpoint.
+[Tooltip](tooltip.md) records exact evidence and remaining interaction/composition/raster gates.
+The inventory is 33 in progress, 31 pending and zero verified. The complete registry, App
+migration and legacy retirement remain the target.

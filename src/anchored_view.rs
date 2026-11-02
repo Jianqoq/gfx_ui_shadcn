@@ -1,0 +1,287 @@
+//! Retained anchored geometry and paint transform, shared by actual native popup surfaces.
+use crate::{
+    anchored::{self, AnchorRect, ArrowGeometry, Placement, Position, Side},
+    bindings::Bindings,
+    direction::{DirectionReading, use_direction},
+    owner::Owner,
+};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    elements::Rect,
+    lib::peniko::kurbo::Affine,
+    scene::scene_ctx::SceneCtx,
+    var::StateCell,
+};
+#[derive(Clone, Copy)]
+pub struct AnchoredContentProps<'a> {
+    pub anchor: &'a StateCell<Option<AnchorRect>>,
+    pub position: Position,
+    pub position_source: Option<&'a StateCell<Position>>,
+    pub progress: Option<&'a StateCell<f32>>,
+    pub viewport: Option<&'a StateCell<(f32, f32)>>,
+    /// Equivalent to the positioner's inherited CSS direction; independent of DirectionProvider.
+    pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
+}
+impl<'a> AnchoredContentProps<'a> {
+    pub fn new(anchor: &'a StateCell<Option<AnchorRect>>) -> Self {
+        Self {
+            anchor,
+            position: Position::default(),
+            position_source: None,
+            progress: None,
+            viewport: None,
+            layout_direction: None,
+        }
+    }
+}
+
+pub(crate) struct AnchoredLayout {
+    pub bindings: Bindings,
+    owner: Owner,
+    direction: DirectionReading,
+    size: StateCell<(f32, f32)>,
+    origin: StateCell<(f32, f32)>,
+    viewport: StateCell<(f32, f32)>,
+    pub accepted: StateCell<Option<Placement>>,
+    matrix: StateCell<Affine>,
+    scale: StateCell<f32>,
+    pub arrow: StateCell<Option<f64>>,
+    pub bounds: StateCell<Option<AnchorRect>>,
+}
+impl AnchoredLayout {
+    pub fn new(ctx: &mut BuildContext, root: &mut Rect) -> gfx_ui::errors::Result<Self> {
+        let bindings = Bindings::default();
+        bindings.attach(ctx, root.id())?;
+        let owner = Owner::new(ctx, root, "Anchored content")?;
+        let direction = use_direction(ctx, root)?;
+        let viewport = StateCell::new(ctx.viewport_size().unwrap_or((960.0, 720.0)));
+        let measured = viewport.clone();
+        root.on_viewport_resize_before_layout(ctx, move |e| {
+            measured.set_if_changed(e.window_size()?);
+            Ok(())
+        });
+        Ok(Self {
+            bindings,
+            owner,
+            direction,
+            size: StateCell::new((0.0, 0.0)),
+            origin: StateCell::new((0.0, 0.0)),
+            viewport,
+            accepted: StateCell::new(None),
+            matrix: StateCell::new(Affine::IDENTITY),
+            scale: StateCell::new(ctx.scale_factor()),
+            arrow: StateCell::new(None),
+            bounds: StateCell::new(None),
+        })
+    }
+    pub fn size(&self) -> StateCell<(f32, f32)> {
+        self.size.clone()
+    }
+    pub fn direction(&self) -> StateCell<crate::direction::Direction> {
+        self.direction.source()
+    }
+    pub fn matrix(&self) -> StateCell<Affine> {
+        self.matrix.clone()
+    }
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.owner.validate(ctx)?;
+        self.direction.prepare(ctx)?;
+        self.scale.set_if_changed(ctx.scale_factor());
+        if let Some(viewport) = ctx.viewport_size() {
+            self.viewport.set_if_changed(viewport);
+        }
+        Ok(())
+    }
+    pub fn measure(&self, ctx: &SceneCtx, popup: &Rect) -> gfx_ui::errors::Result<bool> {
+        let old = self.matrix.get_val();
+        self.scale.set_if_changed(ctx.scale_factor());
+        self.size.set_if_changed(popup.get_base().get_size());
+        let parent = popup.get_base().get_parent_pos();
+        let local = ctx.tree.layout(popup.id())?.location;
+        self.origin
+            .set_if_changed((parent.0 + local.x, parent.1 + local.y));
+        Ok(old != self.matrix.get_val())
+    }
+    pub fn project(&self, popup: &Rect) {
+        let bounds = if self.accepted.get_val().is_some_and(|p| !p.anchor_hidden) {
+            let b = popup.get_base().world_bounds();
+            Some(AnchorRect {
+                x: b.x0,
+                y: b.y0,
+                width: b.width(),
+                height: b.height(),
+            })
+        } else {
+            None
+        };
+        self.bounds.set_if_changed(bounds);
+    }
+    pub fn configure(
+        &self,
+        ctx: &mut BuildContext,
+        root: &mut Rect,
+        popup: &mut Rect,
+        props: AnchoredContentProps<'_>,
+        arrow_size: (f64, f64),
+    ) -> gfx_ui::errors::Result<()> {
+        let position = props
+            .position_source
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(props.position));
+        position.get_val().validate()?;
+        self.owner.validate(ctx)?;
+        self.bindings.clear();
+        let b = &self.bindings;
+        let viewport = props
+            .viewport
+            .cloned()
+            .unwrap_or_else(|| self.viewport.clone());
+        let progress = props
+            .progress
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(1.0));
+        let (a, s, v, p, d) = (
+            props.anchor.clone(),
+            self.size.clone(),
+            viewport,
+            position.clone(),
+            self.direction.source(),
+        );
+        let flow = props
+            .layout_direction
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(crate::direction::Direction::Ltr));
+        let reading = b.cell(
+            [
+                a.dependency(),
+                s.dependency(),
+                v.dependency(),
+                p.dependency(),
+                d.dependency(),
+                flow.dependency(),
+            ],
+            move || {
+                a.get_val()
+                    .map(|a| {
+                        let s = s.get_val();
+                        let v = v.get_val();
+                        anchored::resolve_arrow(
+                            a,
+                            (s.0.into(), s.1.into()),
+                            (v.0.into(), v.1.into()),
+                            p.get_val(),
+                            d.get_val(),
+                            flow.get_val(),
+                            ArrowGeometry {
+                                size: arrow_size,
+                                client: (f64::from(s.0).round(), f64::from(s.1).round()),
+                            },
+                        )
+                    })
+                    .transpose()
+            },
+        );
+        let accepted = self.accepted.clone();
+        let arrow = self.arrow.clone();
+        let reporter = ctx.error_reporter();
+        b.watch(reading.as_state(), move |value| match value {
+            Ok(value) => gfx_ui::var::batch(|| {
+                arrow.set_if_changed(value.map(|v| v.offset));
+                accepted.set_if_changed(value.map(|v| v.placement));
+            }),
+            Err(error) => reporter.report(anyhow::Error::from(error)),
+        });
+        // Match CSS visibility without removing measurement: gate the internal positioner, so
+        // caller-owned popup semantics/availability are not overwritten when its anchor moves.
+        let interaction = root.interaction_handle();
+        let semantics = root.semantics_handle();
+        b.watch(&self.accepted, move |placement| {
+            let visible = placement.is_some_and(|p| !p.anchor_hidden);
+            interaction.set_enabled(visible);
+            semantics.set_excluded(!visible);
+        });
+        let (accepted, origin, paint, p, d) = (
+            self.accepted.clone(),
+            self.origin.clone(),
+            progress.clone(),
+            position,
+            self.direction.source(),
+        );
+        let matrix = self.matrix.clone();
+        let scale = self.scale.clone();
+        let transform = b.cell(
+            [
+                accepted.dependency(),
+                origin.dependency(),
+                paint.dependency(),
+                p.dependency(),
+                d.dependency(),
+                scale.dependency(),
+            ],
+            move || {
+                let Some(placement) = accepted.get_val() else {
+                    return Affine::IDENTITY;
+                };
+                let origin = origin.get_val();
+                let progress = paint.get_val().clamp(0.0, 1.0);
+                let remaining = f64::from(1.0 - progress);
+                let (sx, sy) = match placement.rendered_side(p.get_val().side, d.get_val()) {
+                    Side::Top => (0.0, 8.0),
+                    Side::Bottom => (0.0, -8.0),
+                    Side::Left | Side::InlineStart => (8.0, 0.0),
+                    Side::Right | Side::InlineEnd => (-8.0, 0.0),
+                };
+                Affine::translate((
+                    device_position(placement.x, scale.get_val()) - f64::from(origin.0)
+                        + sx * remaining,
+                    device_position(placement.y, scale.get_val()) - f64::from(origin.1)
+                        + sy * remaining,
+                )) * Affine::translate(placement.origin)
+                    * Affine::scale(0.95 + 0.05 * f64::from(progress))
+                    * Affine::translate((-placement.origin.0, -placement.origin.1))
+            },
+        );
+        b.watch(transform.as_state(), move |value| {
+            matrix.set_if_changed(value)
+        });
+        let (accepted, paint) = (self.accepted.clone(), progress.clone());
+        popup.opacity(
+            &b.cell([accepted.dependency(), paint.dependency()], move || {
+                if accepted.get_val().is_some_and(|p| !p.anchor_hidden) {
+                    paint.get_val()
+                } else {
+                    0.0
+                }
+            }),
+        );
+        let paint = progress.clone();
+        popup.pixel_snap_scope(&b.cell([paint.dependency()], move || paint.get_val() == 1.0));
+        Ok(())
+    }
+}
+
+// CSS getFloatingStyles fits only the translated position, retaining fractional content width.
+// floor(x + .5) also preserves Math.round's behavior for negative half-pixel coordinates.
+fn device_position(value: f64, scale: f32) -> f64 {
+    let scale = f64::from(scale);
+    (value * scale + 0.5).floor() / scale
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn device_position_keeps_css_negative_ties_and_current_monitor_units() {
+        for (v, scale, expected) in [
+            (-0.5, 1.0, 0.0),
+            (-1.5, 1.0, -1.0),
+            (0.25, 2.0, 0.5),
+            (-0.25, 2.0, 0.0),
+            (2.0, 1.25, 2.4),
+            (1.0, 1.5, 4.0 / 3.0),
+            (62.46875, 1.0, 62.0),
+        ] {
+            assert!((device_position(v, scale) - expected).abs() < 1e-10);
+        }
+    }
+}

@@ -101,8 +101,8 @@ replacement. A failed timer arm never leaves a phantom reservation.
   verify matching default, controlled, veto and modal behavior, with complete event sequences.
 - Four native and four browser screenshots cover Nova/Vega and Light/Dark. The two anchor states
   contain 64 comparable boxes: sizes differ by less than 0.04px, raw translation by at most
-  0.432129px. Browser Floating UI rounds translation to DPR; native semantic geometry retains
-  its precise affine and native paint uses shared pixel fitting. No fixture-specific offset exists.
+  0.004883px after sharing source-matched DPR fitting. Both browser and native translation use
+  current device units; fractional content dimensions remain unchanged. No fixture-specific offset exists.
 - Nineteen baseline DX12 windows exercise Popover and regress Dialog, Sheet and AlertDialog.
 - An independent oracle invokes the actual pinned Base safePolygon for 2,520 cursor paths;
   the Rust test compares every Keep/Wait/Close decision rather than reimplementing its expectation.
@@ -125,3 +125,17 @@ late/unavailable anchor entry behavior; broader arbitrary render/attribute compo
 interaction and complete motion/reduced-motion/DPR coverage are not yet proven. These are
 remaining requirements, not compatibility exceptions or an accepted narrower success criterion.
 The whole 64-component registry and actual App migration/legacy retirement remain unfinished.
+
+
+## Shared native placement
+
+PopoverContent now shares AnchoredLayout with the actual native TooltipContent. Configuration
+validates its owner window/lifetime before retiring existing bindings; a failed-first test uses
+colliding ElementIds in separate windows and a retired owner to lock down that requirement. The
+optional layout_direction source represents inherited CSS flow, separately from DirectionProvider.
+The original default remains logical LTR plus LTR layout flow. Source translations fit the
+current monitor scale (including negative half ties), while dimensions stay fractional. Core's
+BuildContext/SceneCtx expose scale as a read-only primitive. Seven actual native/browser event
+sequences and 64 boxes passed after this extraction, with maximum difference 0.004883px. The
+source visible-arrow middleware now also has 10,368 independent cases; Popover retains size-zero
+arrow behavior. No controller, focus policy, authored body or component-specific skin is forked.

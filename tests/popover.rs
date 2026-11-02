@@ -294,3 +294,37 @@ fn native_hover_defaults_and_rejected_configuration_preserve_the_previous_trigge
         assert!(context.open(None).is_ok());
     });
 }
+
+#[test]
+fn anchored_content_rejects_foreign_and_retired_owners_before_rebinding_paint() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{build::Widget, elements::Rect, testing::with_build_context, var::StateCell},
+        popover::{PopoverContent, PopoverContentProps},
+        theme::Theme,
+    };
+    with_build_context(|first| {
+        let mut content = PopoverContent::<Rect>::build(first).unwrap();
+        let anchor = StateCell::new(None);
+        content
+            .configure(first, &Theme::default(), PopoverContentProps::new(&anchor))
+            .unwrap();
+        with_build_context(|second| {
+            let _collision = PopoverContent::<Rect>::build(second).unwrap();
+            assert!(
+                content
+                    .configure(second, &Theme::default(), PopoverContentProps::new(&anchor))
+                    .is_err(),
+                "an anchored surface cannot mutate another window with colliding IDs"
+            );
+        });
+        content
+            .configure(first, &Theme::default(), PopoverContentProps::new(&anchor))
+            .unwrap();
+        first.remove(content.id()).unwrap();
+        assert!(
+            content
+                .configure(first, &Theme::default(), PopoverContentProps::new(&anchor))
+                .is_err()
+        );
+    });
+}

@@ -1,4 +1,4 @@
-//! Floating UI 1.8 default offset/flip/shift/zero-arrow pipeline used by Base UI 1.6.
+//! Floating UI 1.8 offset/flip/shift/arrow pipeline used by Base UI 1.6.
 use super::*;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Candidate {
@@ -158,13 +158,15 @@ fn overflow(
     }
     [o[main], o[cross], o[(cross + 2) % 4]]
 }
-pub(crate) fn resolve(
+pub(crate) fn resolve_arrow(
     a: AnchorRect,
     s: (f64, f64),
     v: (f64, f64),
     p: Position,
     direction: Direction,
-) -> Result<Placement, GeometryError> {
+    flow: Direction,
+    geometry: ArrowGeometry,
+) -> Result<ArrowPlacement, GeometryError> {
     let inputs = [
         a.x,
         a.y,
@@ -176,11 +178,26 @@ pub(crate) fn resolve(
         v.1,
         p.side_offset,
         p.align_offset,
+        geometry.size.0,
+        geometry.size.1,
+        geometry.client.0,
+        geometry.client.1,
     ];
     if inputs.iter().any(|n| !n.is_finite())
-        || [a.width, a.height, s.0, s.1, v.0, v.1]
-            .iter()
-            .any(|n| *n < 0.0)
+        || [
+            a.width,
+            a.height,
+            s.0,
+            s.1,
+            v.0,
+            v.1,
+            geometry.size.0,
+            geometry.size.1,
+            geometry.client.0,
+            geometry.client.1,
+        ]
+        .iter()
+        .any(|n| *n < 0.0)
     {
         return Err(GeometryError::InvalidInput);
     }
@@ -190,7 +207,7 @@ pub(crate) fn resolve(
     {
         return Err(GeometryError::Overflow);
     }
-    let rtl = direction == Direction::Rtl;
+    let rtl = flow == Direction::Rtl;
     let initial = Candidate {
         side: p.side.physical(direction),
         align: p.align,
@@ -306,62 +323,74 @@ pub(crate) fn resolve(
         pad,
         coordinates(a, s, selected, p, rtl),
     );
-    // Base creates a zero-sized arrow even when no visible Arrow part exists. Preserve its
-    // padding/alignment reset; merely pointing the transform origin at the anchor is not equivalent.
-    let length = if selected.side.vertical() { s.0 } else { s.1 };
-    let anchor_length = if selected.side.vertical() {
-        a.width
+    // Client boxes can be integer CSS pixels while the measured floating rect stays fractional.
+    let vertical = selected.side.vertical();
+    let actual_length = if vertical { s.0 } else { s.1 };
+    let client = if vertical {
+        geometry.client.0
     } else {
-        a.height
+        geometry.client.1
     };
-    let min_padding = 5.0_f64.min(length / 2.0 - 1.0);
-    let max = length - min_padding;
-    let center = if selected.side.vertical() {
-        a.x + a.width / 2.0 - x
+    let length = if client == 0.0 { actual_length } else { client };
+    let arrow_length = if vertical {
+        geometry.size.0
     } else {
-        a.y + a.height / 2.0 - y
+        geometry.size.1
     };
-    let arrow = clamp(min_padding, center, max);
-    if selected.align != Align::Center && center != arrow && anchor_length / 2.0 - min_padding < 0.0
+    let anchor_length = if vertical { a.width } else { a.height };
+    let min_padding = 5.0_f64.min(length / 2.0 - arrow_length / 2.0 - 1.0);
+    let max = length - arrow_length - min_padding;
+    let center_at = |x: f64, y: f64| {
+        let origin = if vertical {
+            a.x + anchor_length / 2.0 - x
+        } else {
+            a.y + anchor_length / 2.0 - y
+        };
+        origin - arrow_length / 2.0 + (length - actual_length) / 2.0
+    };
+    let center = center_at(x, y);
+    let mut arrow = clamp(min_padding, center, max);
+    if selected.align != Align::Center
+        && center != arrow
+        && anchor_length / 2.0 - min_padding - arrow_length / 2.0 < 0.0
     {
         let delta = if center < min_padding {
             center - min_padding
         } else {
             center - max
         };
-        if selected.side.vertical() {
+        if vertical {
             x += delta;
         } else {
             y += delta;
         }
         (x, y) = shift(a, s, v, selected, p, pad, (x, y));
+        arrow = clamp(min_padding, center_at(x, y), max);
     }
-    let center = if selected.side.vertical() {
-        a.x + a.width / 2.0 - x
-    } else {
-        a.y + a.height / 2.0 - y
-    };
-    let arrow = clamp(min_padding, center, max);
+    let arrow_center = arrow + arrow_length / 2.0;
     let origin = match selected.side {
-        Side::Top => (arrow, s.1 + p.side_offset),
-        Side::Bottom => (arrow, -p.side_offset),
-        Side::Left => (s.0 + p.side_offset, arrow),
-        Side::Right => (-p.side_offset, arrow),
+        Side::Top => (arrow_center, s.1 + p.side_offset),
+        Side::Bottom => (arrow_center, -p.side_offset),
+        Side::Left => (s.0 + p.side_offset, arrow_center),
+        Side::Right => (-p.side_offset, arrow_center),
         _ => unreachable!(),
     };
     if ![x, y, origin.0, origin.1].iter().all(|n| n.is_finite()) {
         return Err(GeometryError::Overflow);
     }
-    Ok(Placement {
-        x,
-        y,
-        side: selected.side,
-        align: selected.align,
-        origin,
-        anchor_hidden: a.x + a.width <= 0.0
-            || a.y + a.height <= 0.0
-            || a.x >= v.0
-            || a.y >= v.1
-            || (a.width == 0.0 && a.height == 0.0 && a.x == 0.0 && a.y == 0.0),
+    Ok(ArrowPlacement {
+        offset: arrow,
+        placement: Placement {
+            x,
+            y,
+            side: selected.side,
+            align: selected.align,
+            origin,
+            anchor_hidden: a.x + a.width <= 0.0
+                || a.y + a.height <= 0.0
+                || a.x >= v.0
+                || a.y >= v.1
+                || (a.width == 0.0 && a.height == 0.0 && a.x == 0.0 && a.y == 0.0),
+        },
     })
 }

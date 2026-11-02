@@ -852,3 +852,15 @@ are indexed once per structural/source revision. Native reaction translation rea
 height in an alias post-layout hook, rather than waiting for a platform layout event; all rendering
 and semantic paths therefore use the same measured 75% transform. Content style is one shared
 recipe for real bindings and independent official-browser regressions. See [Bubble](bubble.md).
+
+
+Actual anchored surfaces share one retained AnchoredLayout for owner/window validation, source
+binding lifetime, measurement, geometry and paint projection. Invalid or foreign-owner
+configuration cannot retire a working surface's subscriptions. Logical direction selects inline
+sides; inherited CSS flow separately controls physical alignment. Source integer client boxes
+and fractional measured dimensions remain distinct. Translation alone uses the current monitor
+scale through Core's read-only context accessors; dimensions are never rounded to fit a fixture.
+TooltipContent keeps its own skin and measured decorative arrow, using the source Positioner
+coordinate system even when Popup has authored borders. Authored child fragments inherit the
+source row/gap rules. See [Tooltip](tooltip.md) for failed-first regressions and exact evidence;
+its Root/Trigger/Provider are still required rather than hidden behind a Popover approximation.

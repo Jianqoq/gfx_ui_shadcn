@@ -64,6 +64,7 @@ pub struct PopoverProps<'a> {
     pub initial_focus: PopoverFocus,
     pub final_focus: PopoverFocus,
     pub viewport: Option<&'a StateCell<(f32, f32)>>,
+    pub layout_direction: Option<&'a StateCell<crate::direction::Direction>>,
 }
 #[component(hierarchy:root)]
 pub struct Popover<P: Clone + 'static = ()> {
@@ -112,6 +113,7 @@ impl<P: Clone + 'static> Popover<P> {
                 host: super::content::ContentConfiguration {
                     position,
                     viewport: props.viewport.cloned(),
+                    layout_direction: props.layout_direction.cloned(),
                 },
             },
             events,

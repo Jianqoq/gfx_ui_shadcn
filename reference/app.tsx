@@ -1,3 +1,4 @@
+import {Tooltips} from "./tooltips";
 import {Bubbles} from "./bubbles";
 import {TabsScene} from "./tabs";
 import {Breadcrumbs} from "./breadcrumbs";
@@ -280,6 +281,7 @@ function ToggleGroupsPanel({mode}){
 }
 function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
 const scenes: Record<string, () => React.ReactNode> = {
+  "tooltips": () => <Tooltips style={style} theme={theme}/>,
   "bubbles": () => <Bubbles style={style} theme={theme}/>,
   "tabs": () => <TabsScene style={style} theme={theme}/>,
   "breadcrumbs": () => <Breadcrumbs style={style} theme={theme}/>,
