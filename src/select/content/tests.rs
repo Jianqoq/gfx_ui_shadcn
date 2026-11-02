@@ -104,3 +104,66 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
 }
 
 mod dynamic;
+
+#[test]
+fn a_truly_empty_popup_finishes_layout_and_does_not_reinitialize_on_refill() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let mut host = Host::build(ctx).unwrap();
+        host.width(px(760.)).height(px(360.));
+        let theme = Theme::default();
+        theme.motion.set(VisualTransition::Instant);
+        let state = SelectState::new(None::<String>);
+        host.select
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let context = host.select.context();
+        host.trigger
+            .configure(ctx, &theme, &context, SelectTriggerProps::default())
+            .unwrap();
+        host.trigger.width(px(220.));
+        host.trigger
+            .content_mut()
+            .configure(ctx, &context, "Choose")
+            .unwrap();
+        let captured = Rc::new(RefCell::new(None));
+        let output = captured.clone();
+        host.select
+            .set_content::<DynChildren, _>(
+                ctx,
+                &theme,
+                SelectContentProps::default(),
+                move |content, _, _| {
+                    output.replace(Some((content.ready.clone(), content.body_mut().handle())));
+                    Ok(())
+                },
+            )
+            .unwrap();
+        state.open.set(true);
+        frames::idle(host.as_mut(), ctx, (760., 360.)).unwrap();
+        let (ready, rows) = captured.borrow().clone().unwrap();
+        assert!(
+            ready.get_val(),
+            "an empty popup is a completed zero-height layout, not pending measurement"
+        );
+        let palette = theme.clone();
+        let owner = context.clone();
+        rows.push_with::<SelectItem<String>, _>(move |item, ctx| {
+            item.configure(
+                ctx,
+                &palette,
+                &owner,
+                SelectItemProps::new("apple".into(), "Apple"),
+            )
+        })
+        .unwrap();
+        frames::idle(host.as_mut(), ctx, (760., 360.)).unwrap();
+        assert_eq!(
+            context.model().unwrap().active().get_val(),
+            None,
+            "later population must not replay initial list navigation"
+        );
+    });
+}

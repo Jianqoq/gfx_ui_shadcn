@@ -28,12 +28,18 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn initial_target(&self, last: bool) -> Option<ElementId> {
         let nodes = self.members();
         let state = self.state().ok()?;
-        let value = state.value.get_ref().values().last().cloned();
-        value
-            .as_ref()
-            .and_then(|v| nodes.iter().find(|n| n.matches(v, &state)))
-            .or_else(|| if last { nodes.last() } else { nodes.first() })
-            .map(Node::id)
+        if !state.available() {
+            return None;
+        }
+        if let Some(index) = self.0.selected_index.get() {
+            return nodes.get(index).map(Node::id);
+        }
+        if last {
+            nodes.iter().rev().find(|node| !node.disabled())
+        } else {
+            nodes.iter().find(|node| !node.disabled())
+        }
+        .map(Node::id)
     }
     pub fn target(&self, current: Option<ElementId>, key: NamedKey) -> Option<ElementId> {
         let nodes = self.members();
@@ -59,6 +65,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         Some(target)
     }
     pub(super) fn activate(&self, id: ElementId, reveal: bool) {
+        self.0.active_slot.set(
+            self.0
+                .order
+                .borrow()
+                .iter()
+                .position(|candidate| *candidate == id),
+        );
         let changed =
             self.0.active.get_val() != Some(id) || (reveal && self.0.reveal.get() != Some(id));
         self.0.active.set_if_changed(Some(id));
@@ -73,17 +86,22 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.active.clone()
     }
     pub fn highlight(&self, node: &Node<T>) {
-        if node.alive() && self.0.view.open.get_val() {
+        if node.alive()
+            && self.0.view.open.get_val()
+            && self.state().is_ok_and(|state| state.available())
+        {
             self.activate(node.id(), false)
         }
     }
     pub fn entry_target(&self) -> Option<ElementId> {
-        self.active()
-            .get_val()
-            .or_else(|| self.initial_target(self.0.opening_last.get()))
+        self.state()
+            .ok()?
+            .available()
+            .then(|| self.active().get_val())
+            .flatten()
     }
     pub fn clear_highlight(&self) {
-        if self.0.active.get_val().is_some() {
+        if self.0.active_slot.take().is_some() || self.0.active.get_val().is_some() {
             self.0.active.set(None);
             self.invalidate();
         }

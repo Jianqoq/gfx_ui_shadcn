@@ -3,8 +3,10 @@ mod collection;
 mod focus;
 mod geometry;
 mod navigation;
+mod navigation_state;
 mod node;
 mod pointer;
+mod reconcile;
 mod selection;
 #[cfg(test)]
 mod tests;
@@ -34,6 +36,7 @@ pub(super) struct View {
     pub modal: StateCell<bool>,
     pub text: State<String>,
     pub empty: StateCell<bool>,
+    pub popup_focus_visible: StateCell<bool>,
 }
 struct Configuration<T: Clone + PartialEq + 'static> {
     state: SelectState<T>,
@@ -54,9 +57,15 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     prepared: Cell<Option<(u64, u64, u64)>>,
     pub view: View,
     pub active: StateCell<Option<ElementId>>,
+    active_slot: Cell<Option<usize>>,
+    registrations: RefCell<Vec<Weak<node::Entry<T>>>>,
+    focus_visible: Cell<bool>,
+    index_snapshot: Cell<Option<(u64, u64, bool, bool)>>,
     reveal: Cell<Option<ElementId>>,
     focus_request: Cell<Option<ElementId>>,
     selected_index: Cell<Option<usize>>,
+    initial_value: RefCell<Option<SelectSelection<T>>>,
+    member_count: Cell<usize>,
     pub force_mount: StateCell<bool>,
     previous_open: Cell<bool>,
     opening_last: Cell<bool>,
@@ -131,9 +140,15 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             prepared: Cell::new(None),
             view: View::default(),
             active: StateCell::new(None),
+            active_slot: Cell::new(None),
+            registrations: RefCell::default(),
+            focus_visible: Cell::new(false),
+            index_snapshot: Cell::new(None),
             reveal: Cell::new(None),
             focus_request: Cell::new(None),
             selected_index: Cell::new(None),
+            initial_value: RefCell::new(None),
+            member_count: Cell::new(0),
             force_mount: StateCell::new(false),
             previous_open: Cell::new(false),
             opening_last: Cell::new(false),
@@ -178,6 +193,20 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         events: SelectEvents<T>,
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        let comparison_changed = self
+            .0
+            .configuration
+            .borrow()
+            .as_ref()
+            .is_some_and(|old| !Rc::ptr_eq(&old.state.equal, &state.equal));
+        if comparison_changed {
+            self.invalidate_registration();
+        }
+        if self.0.initial_value.borrow().is_none() {
+            self.0
+                .initial_value
+                .replace(Some(state.value.get_ref().clone()));
+        }
         self.0.bindings.clear();
         self.0.reveal.set(None);
         self.0.focus_request.set(None);
@@ -276,6 +305,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.view.open.set(false);
         self.0.view.text.set(String::new());
         self.0.view.empty.set(true);
+        self.0.view.popup_focus_visible.set(false);
+        self.0.registrations.borrow_mut().clear();
         let nodes = std::mem::take(&mut *self.0.nodes.borrow_mut());
         for weak in nodes.values() {
             if let Some(node) = weak.upgrade() {
@@ -283,7 +314,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             }
         }
         let old = self.0.configuration.take();
+        let initial = self.0.initial_value.take();
         drop(old);
+        drop(initial);
         self.0.order.borrow_mut().clear();
         self.0.trigger.set(None);
     }

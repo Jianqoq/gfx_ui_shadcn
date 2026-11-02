@@ -31,6 +31,11 @@ impl<T> SelectSelection<T> {
         }
     }
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Proposal {
+    Input,
+    Collection,
+}
 pub type SelectText<T> = Rc<dyn Fn(&T) -> String>;
 pub(super) type Equality<T> = Rc<dyn Fn(&T, &T) -> bool>;
 #[derive(Clone)]
@@ -143,14 +148,16 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
     pub(super) fn propose(
         &self,
         next: SelectSelection<T>,
+        cause: Proposal,
         valid: impl Fn() -> bool,
         accept: impl FnOnce(&SelectSelection<T>) -> anyhow::Result<bool>,
     ) -> anyhow::Result<bool> {
-        if !valid() || !self.available() {
+        let permitted = || cause == Proposal::Collection || self.available();
+        if !valid() || !permitted() {
             return Ok(false);
         }
         let revision = self.value.revision();
-        if !accept(&next)? || !valid() || !self.available() {
+        if !accept(&next)? || !valid() || !permitted() {
             return Ok(false);
         }
         if !self.controlled_value && self.value.revision() == revision {
@@ -271,13 +278,19 @@ mod tests {
         let state = SelectState::new(Some(1));
         assert!(
             !state
-                .propose(SelectSelection::Single(Some(2)), || true, |_| Ok(false))
+                .propose(
+                    SelectSelection::Single(Some(2)),
+                    Proposal::Input,
+                    || true,
+                    |_| Ok(false)
+                )
                 .unwrap()
         );
         assert!(
             state
                 .propose(
                     SelectSelection::Single(Some(2)),
+                    Proposal::Input,
                     || true,
                     |_| anyhow::bail!("veto")
                 )
@@ -289,6 +302,7 @@ mod tests {
             !state
                 .propose(
                     SelectSelection::Single(Some(2)),
+                    Proposal::Input,
                     || live.get(),
                     |_| {
                         live.set(false);
@@ -302,6 +316,7 @@ mod tests {
             !state
                 .propose(
                     SelectSelection::Single(Some(2)),
+                    Proposal::Input,
                     || true,
                     |_| panic!("disabled callback")
                 )
@@ -313,6 +328,7 @@ mod tests {
             !state
                 .propose(
                     SelectSelection::Single(Some(2)),
+                    Proposal::Input,
                     || true,
                     |_| panic!("readonly callback")
                 )
@@ -322,7 +338,12 @@ mod tests {
         let controlled = SelectState::controlled(value.clone());
         assert!(
             controlled
-                .propose(SelectSelection::Single(Some(8)), || true, |_| Ok(true))
+                .propose(
+                    SelectSelection::Single(Some(8)),
+                    Proposal::Input,
+                    || true,
+                    |_| Ok(true)
+                )
                 .unwrap()
         );
         assert_eq!(*value.get_ref(), SelectSelection::Single(Some(7)));
@@ -333,6 +354,7 @@ mod tests {
         state
             .propose(
                 SelectSelection::Single(Some(2)),
+                Proposal::Input,
                 || true,
                 |_| {
                     state.value.set(SelectSelection::Single(Some(1)));
@@ -344,6 +366,7 @@ mod tests {
         state
             .propose(
                 SelectSelection::Single(Some(2)),
+                Proposal::Input,
                 || true,
                 |_| {
                     state.value.set(SelectSelection::Single(Some(9)));

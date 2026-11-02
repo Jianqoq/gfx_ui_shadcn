@@ -39,29 +39,25 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         Ok(())
     }
-    pub(super) fn sync_selected_registration(&self, nodes: &[Node<T>], state: &SelectState<T>) {
-        let index = self.selected_index(nodes, state);
-        let previous = self.0.selected_index.replace(index);
-        // Base's selected Item republishes its numeric registration index when reordered.
-        // List navigation then retargets focus and forces nearest-edge reveal, even if the
-        // selected value and currently focused native identity have not changed.
-        if previous != index
-            && self.0.previous_open.get()
-            && state.open.get_val()
-            && state.available()
-            && let Some(node) = index.and_then(|index| nodes.get(index))
-        {
-            self.activate(node.id(), true);
-            self.0.focus_request.set(Some(node.id()));
-        }
-    }
     pub fn take_focus(&self) -> Option<ElementId> {
         self.0.focus_request.take().filter(|id| {
             self.0.alive.get() && self.view().open.get_val() && self.active().get_val() == Some(*id)
         })
     }
+    pub fn focus_visibility(&self) -> bool {
+        self.0.focus_visible.get()
+    }
+    pub fn popup_focused(&self, visible: bool) {
+        self.0.focus_visible.set(visible);
+        self.0.view.popup_focus_visible.set_if_changed(visible);
+    }
     pub fn focus_received(&self, node: &super::Node<T>, reveal: bool) {
-        if self.0.alive.get() && node.alive() && self.view().open.get_val() {
+        self.0.focus_visible.set(reveal);
+        if self.0.alive.get()
+            && node.alive()
+            && self.view().open.get_val()
+            && self.state().is_ok_and(|state| state.available())
+        {
             self.activate(node.id(), reveal);
         }
     }

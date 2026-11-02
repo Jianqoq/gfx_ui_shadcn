@@ -325,6 +325,7 @@ fn unrelated_reorders_and_closed_index_changes_do_not_steal_focus() {
             model.prepare(ctx).unwrap();
             if open {
                 model.highlight(&nodes[0]);
+                nodes[0].focused().set(true);
             }
             let order = if open {
                 [host.b.id(), host.a.id(), host.c.id(), host.d.id()]
@@ -336,7 +337,11 @@ fn unrelated_reorders_and_closed_index_changes_do_not_steal_focus() {
             assert_eq!(model.take_focus(), None);
             assert_eq!(model.take_reveal(), None);
             if open {
-                assert_eq!(model.active().get_val(), Some(nodes[0].id()));
+                assert_eq!(model.active().get_val(), Some(nodes[1].id()));
+                assert!(
+                    nodes[0].focused().get_val(),
+                    "a remapped tab stop must not move actual focus"
+                );
             }
         });
     }
@@ -380,8 +385,8 @@ fn registered_index_survives_configuration_and_closed_value_changes() {
             model.prepare(ctx).unwrap();
             assert_eq!(
                 model.active().get_val(),
-                Some(nodes[0].id()),
-                "an unchanged selected index must not steal navigation after a lifecycle boundary"
+                Some(nodes[1].id()),
+                "the unchanged active numeric slot remaps without a new focus request"
             );
             assert_eq!(model.take_focus(), None);
             assert_eq!(model.take_reveal(), None);

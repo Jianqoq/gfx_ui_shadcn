@@ -17,9 +17,9 @@ use gfx_ui_shadcn::{
 #[component(hierarchy:root {description select trigger})]
 pub struct Case {
     #[child]
-    root: DynChildren,
+    pub(super) root: DynChildren,
     #[child]
-    description: Text,
+    pub(super) description: Text,
     #[child]
     pub select: Select<String>,
     #[child]
@@ -228,7 +228,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
 #[component(hierarchy:root {group {heading items separator}})]
 pub struct Menu {
     #[child]
-    root: DynChildren,
+    pub(super) root: DynChildren,
     #[child]
     group: SelectGroup,
     #[child]

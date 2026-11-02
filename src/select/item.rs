@@ -68,15 +68,6 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
             .disabled
             .cloned()
             .unwrap_or_else(|| StateCell::new(false));
-        let inherited = model.view().disabled;
-        let local = disabled;
-        let disabled = self
-            .bindings
-            .cell([inherited.dependency(), local.dependency()], move || {
-                inherited.get_val() || local.get_val()
-            })
-            .as_state()
-            .clone();
         self.root
             .activation_keys(gfx_ui::interaction::ActivationKeys::None);
         let node = Node::new(
@@ -156,6 +147,7 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
         self.root.on_hovered(ctx, move |e| {
             if !n.disabled()
                 && let Ok(m) = n.model()
+                && m.state()?.available()
                 && m.state()?.highlight_item_on_hover.get_val()
             {
                 m.highlight(&n);

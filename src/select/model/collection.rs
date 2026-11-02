@@ -13,6 +13,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        let mut registered = false;
         for _ in 0..64 {
             let Ok(state) = self.state() else {
                 return Ok(());
@@ -28,6 +29,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             let generation = self.0.generation.get();
             let key = (stamp.0, stamp.1);
             let structure_changed = self.0.structure.get() != Some(key);
+            registered |= structure_changed;
             if structure_changed {
                 let mut order = Vec::new();
                 let mut stack = vec![self.0.owner];
@@ -48,12 +50,15 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 self.0.structure.set(Some(key));
             }
             let nodes = self.members();
-            if structure_changed || !state.open.get_val() || !self.0.previous_open.get() {
-                // Registration survives callback configuration. Closed value changes and a
-                // fresh opening synchronize its numeric slot before later structural comparisons.
-                self.sync_selected_registration(&nodes, &state);
+            self.reconcile_members(&nodes)?;
+            if !self.0.alive.get() {
+                return Ok(());
             }
-            self.sync_typing(&nodes, &state);
+            if self.0.generation.get() != generation || self.0.epoch.get() != stamp.2 {
+                continue;
+            }
+            self.sync_navigation(&nodes, &state, registered);
+            self.sync_typing(&state);
             let selected = state.value.get_ref().clone();
             let text = selected
                 .values()
@@ -89,10 +94,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 if self.0.needs_initial.get()
                     && let Some(id) = self.initial_target(self.0.opening_last.get())
                 {
-                    self.0.active.set_if_changed(Some(id));
+                    self.activate(id, false);
                     self.0.needs_initial.set(false);
                 }
             } else {
+                self.0.active_slot.set(None);
+                self.0.active.set_if_changed(None);
                 self.0.previous_open.set(false);
                 self.0.needs_initial.set(false);
             }

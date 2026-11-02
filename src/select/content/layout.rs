@@ -109,7 +109,8 @@ impl Layout {
         self.width.set_if_changed(Dimension::length(width as f32));
         let content = f64::from(s.body.get_base().get_size().1);
         let actual_width = f64::from(s.popup.get_base().get_size().0);
-        if (actual_width - width).abs() > 0.03 || content <= 0. {
+        // Zero-height content is a valid completed empty Popup, including its focus lifecycle.
+        if (actual_width - width).abs() > 0.03 {
             return Ok(false);
         }
         let open = model.view().open.get_val();
@@ -157,6 +158,7 @@ impl Layout {
             }
             return Ok(false);
         }
+        model.finish_initial_layout();
         let first_open = !self.was_open;
         if first_open {
             self.was_open = true;

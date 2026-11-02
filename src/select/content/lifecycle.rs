@@ -20,6 +20,7 @@ pub(super) struct Lifecycle<T: Clone + PartialEq + 'static> {
     suspended: Cell<bool>,
     dismiss: Cell<Option<DismissScopeOptions>>,
     had_open: Cell<bool>,
+    last_focus: Cell<Option<ElementId>>,
     reported: Cell<Option<bool>>,
     reporter: gfx_ui::errors::FrameErrorReporter,
 }
@@ -40,6 +41,7 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             suspended: Cell::new(false),
             dismiss: Cell::new(None),
             had_open: Cell::new(false),
+            last_focus: Cell::new(None),
             reported: Cell::new(None),
             reporter: ctx.error_reporter(),
         });
@@ -71,8 +73,16 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             Ok(())
         });
         let c = result.context.clone();
+        popup.on_focused(ctx, move |event| {
+            if let Ok(model) = c.model() {
+                model.popup_focused(event.event.focus_visible);
+            }
+            Ok(())
+        });
+        let c = result.context.clone();
         popup.on_blurred(ctx, move |e| {
             if let Ok(m) = c.model() {
+                m.view().popup_focus_visible.set_if_changed(false);
                 let next = e.focused_element();
                 m.blur_to(&e.build_context()?, next);
             }
@@ -104,7 +114,7 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 initial_focus: m
                     .entry_target()
                     .map(FocusScopeInitialFocus::Target)
-                    .unwrap_or(FocusScopeInitialFocus::FirstFocusable),
+                    .unwrap_or(FocusScopeInitialFocus::FirstTabbable),
                 tab_anchor: trigger,
                 return_focus: trigger
                     .map(FocusScopeReturnFocus::Target)
@@ -160,6 +170,30 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             }
         }
         Ok(())
+    }
+    pub fn recover_focus(&self, ctx: &BuildContext) -> Option<(ElementId, bool)> {
+        let model = self.context.model().ok()?;
+        if !model.view().open.get_val() || !self.ready.get_val() {
+            self.last_focus.set(None);
+            return None;
+        }
+        let current = ctx.focused_element();
+        let inside = current.filter(|id| {
+            ctx.tree
+                .node(*id)
+                .is_ok_and(|node| node.ancestors().any(|node| node.id() == self.popup))
+        });
+        let previous = self.last_focus.replace(inside);
+        // FloatingFocusManager restoreFocus=true handles an actually removed focus owner.
+        // Refill/remapping alone never replays initial focus or takes focus from a live outside owner.
+        if current.is_none() && previous.is_some_and(|id| !ctx.tree.has_node(id)) {
+            Some((
+                model.entry_target().unwrap_or(self.popup),
+                model.focus_visibility(),
+            ))
+        } else {
+            None
+        }
     }
     pub fn sample(&self, progress: f32) {
         let Ok(model) = self.context.model() else {

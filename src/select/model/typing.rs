@@ -86,16 +86,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .iter()
             .map(|n| (n.label(), n.disabled()))
             .collect::<Vec<_>>();
-        let selected = self.selected_index(&nodes, &state);
+        self.sync_value_index(&nodes, &state);
+        let selected = self.0.selected_index.get();
         self.0
             .typing
             .borrow_mut()
             .sync(state.open.get_val(), selected);
-        let current = selected.or_else(|| {
-            nodes
-                .iter()
-                .position(|n| Some(n.id()) == self.0.active.get_val())
-        });
+        let current = selected.or(self.0.active_slot.get());
         let found = self.0.typing.borrow_mut().find(&labels, key, current, now);
         if let Some(node) = found.map(|i| nodes[i].clone()) {
             if state.open.get_val() {
@@ -132,7 +129,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         let state = self.state().ok()?;
         let nodes = self.members();
-        self.sync_typing(&nodes, &state);
+        self.sync_value_index(&nodes, &state);
+        self.sync_typing(&state);
         let session = self.0.typing.borrow();
         let typing = !session.buffer.is_empty()
             && session
@@ -142,23 +140,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
-    pub(super) fn selected_index(
-        &self,
-        nodes: &[Node<T>],
-        state: &SelectState<T>,
-    ) -> Option<usize> {
-        state
-            .value
-            .get_ref()
-            .values()
-            .last()
-            .and_then(|v| nodes.iter().position(|n| n.matches(v, state)))
-    }
-    pub(super) fn sync_typing(&self, nodes: &[Node<T>], state: &SelectState<T>) {
+    pub(super) fn sync_typing(&self, state: &SelectState<T>) {
         self.0
             .typing
             .borrow_mut()
-            .sync(state.open.get_val(), self.selected_index(nodes, state));
+            .sync(state.open.get_val(), self.0.selected_index.get());
     }
     pub fn reset_typing(&self) {
         self.0.typing.replace(Typeahead::default());

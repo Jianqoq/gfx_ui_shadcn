@@ -1,4 +1,5 @@
 use super::*;
+use crate::select::state::Proposal;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn request_open(
         &self,
@@ -42,6 +43,27 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.invalidate();
         Ok(true)
     }
+    pub(super) fn propose_value(
+        &self,
+        state: &SelectState<T>,
+        next: SelectSelection<T>,
+        cause: Proposal,
+        event: &mut SelectChangeEvent,
+        valid: impl Fn() -> bool,
+    ) -> anyhow::Result<bool> {
+        let callback = self
+            .0
+            .configuration
+            .borrow()
+            .as_ref()
+            .and_then(|configuration| configuration.events.on_value_change.clone());
+        state.propose(next, cause, valid, |value| {
+            if let Some(callback) = callback {
+                callback(value, event)?;
+            }
+            Ok(!event.is_canceled())
+        })
+    }
     pub fn choose(
         &self,
         node: &Node<T>,
@@ -52,32 +74,26 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(false);
         }
         let state = self.state()?;
+        // A forced-open unavailable Root rejects the whole activation, including single-value close.
+        if !state.available() {
+            return Ok(false);
+        }
         let Some(value) = node.value() else {
             return Ok(false);
         };
-        let next = state.choosing(value);
         let generation = self.0.generation.get();
+        let next = state.choosing(value);
         let multiple = state.value.get_ref().multiple();
-        let callback = self
-            .0
-            .configuration
-            .borrow()
-            .as_ref()
-            .and_then(|c| c.events.on_value_change.clone());
-        let accepted = state.propose(
+        let accepted = self.propose_value(
+            &state,
             next,
+            Proposal::Input,
+            &mut SelectChangeEvent::new(reason, source),
             || {
                 self.0.alive.get()
                     && self.0.generation.get() == generation
                     && node.alive()
                     && !node.disabled()
-            },
-            |value| {
-                let mut event = SelectChangeEvent::new(reason, source);
-                if let Some(f) = callback {
-                    f(value, &mut event)?;
-                }
-                Ok(!event.is_canceled())
             },
         )?;
         // Base closes a single-select after an item press even when its value proposal is vetoed

@@ -38,7 +38,7 @@ impl Default for SelectContentProps {
         }
     }
 }
-#[component(hierarchy:root {popup {list {scroller {body}} up down}})]
+#[component(hierarchy:root {popup {list {scroller {body}} up down focus_outline}})]
 pub(super) struct Surface<W: Widget + StyleExt + 'static> {
     #[child]
     pub root: Rect,
@@ -60,6 +60,9 @@ pub(super) struct Surface<W: Widget + StyleExt + 'static> {
     #[child]
     #[overlay]
     pub down: SelectScrollDownButton,
+    #[child]
+    #[overlay]
+    pub focus_outline: Rect,
 }
 #[derive(WidgetTrace)]
 pub struct SelectContent<
@@ -276,7 +279,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 .bindings
                 .cell([p.dependency()], move || p.get_val() == 1.),
         );
-        super::skin_popup::apply(ctx, self.inner.popup.as_mut(), &self.bindings, theme)?;
+        super::skin_popup::apply(
+            ctx,
+            self.inner.popup.as_mut(),
+            self.inner.focus_outline.as_mut(),
+            &self.bindings,
+            theme,
+            &model.view().popup_focus_visible,
+        )?;
         self.model = Some(model);
         self.lifecycle = Some(lifecycle);
         Ok(())
@@ -322,6 +332,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(l) = &self.lifecycle {
             l.sync(&mut ctx.build_context(), self.progress.get_val())?;
             l.sample(self.progress.get_val());
+            if let Some((id, visible)) = l.recover_focus(&ctx.build_context()) {
+                ctx.request_focus(id, visible);
+            }
         }
         if ready && let Some(id) = model.take_focus() {
             ctx.request_focus(id, true);

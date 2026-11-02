@@ -274,8 +274,71 @@ and hover-arrow trajectories wherever the official source still exposes an arrow
 intrinsic geometries, plus eight final arrow-absence and four focus-paint samples. Full reports:
 [native dynamic interactions](screenshots/native-select-dynamic-interactions.json).
 
-These sequences preserve the selected value; they do not prove selected-item removal/fallback,
-empty/hidden collections, arbitrary rich composition or every pointer/animation interruption.
+The long-list sequences above preserve the selected value. Removal/fallback and truly empty
+collections have the independent acceptance matrix below; hidden/rich content and every pointer/
+animation interruption remain separate gates.
+
+## Value removal, empty lists and independent focus
+
+Positioner's registered-map size lifecycle now drives a distinct maintenance proposal. Once a
+previously populated registry changes size, a missing single value proposes the mounted Root's
+original value when still registered, otherwise null. Multiple values retain their original order
+while missing entries are filtered. Initial population, empty-to-populated registration and equal-
+size replacement do not run this maintenance. The Root owns its initial typed snapshot until
+retirement; callback reconfiguration cannot redefine the fallback. Custom equality compares real
+values, and fallback retains the original object, not the matching option's presentation object.
+
+Maintenance uses reason `None` and remains cancelable/controlled even on disabled or read-only
+Roots. Advancing the observed count before callbacks prevents stable frames from repeating a
+rejected proposal. Explicit callback publications and Root retirement supersede default commits.
+A null/empty maintenance proposal clears selected registration even when canceled or controlled,
+matching Positioner. User activation has a separate availability guard: an unavailable forced-open
+Root must reject the entire activation, including its normal single-select close. Item's own
+`disabled` state remains independent of Root availability, as in the official Item.
+
+The root cause of the navigation discrepancy was representing numeric `activeIndex` only by a
+stable native element ID. The pinned source can retain focus on A while an unchanged active slot
+now makes C the Tab stop after reordering. Numeric selected/active slots now coexist with actual
+native focus. Structural changes remap Tab stops without synthetic focus; a changed selected slot
+requests focus/reveal only when the numeric active slot changes. Out-of-bounds active slots survive
+an empty collection and can map to a new item on refill without moving actual Popup focus.
+Selection metadata synchronizes on closed value/open changes, not on every closed preparation;
+registration effects run for changed indices or registration lifetimes. Weak registration identity
+also catches reconfiguring a retained Item at the same element ID and numeric slot. Changing
+comparison or single/multiple mode invalidates registration effects; callback-only Root
+reconfiguration preserves them. Retirement withdraws Popup focus paint as well as input. Collection
+stabilization retains structural invalidation across callback-driven value updates.
+
+Zero-height content is a completed empty popup, not unfinished measurement. Finishing its first
+valid layout consumes one-shot initial navigation, while genuinely lazy same-frame children still
+register before that boundary. Focus entry uses first-tabbable/root fallback, preserving the source
+Popup policy for empty and unavailable collections. Removing a focused ordinary option restores
+focus to the remaining roving Tab stop or Popup when none remains. Refill alone does not refocus.
+Recovery preserves keyboard focus visibility. Popup's inherited ring/50 auto outline has one outer
+and one inner painted pixel; an absolute overlay supplies the inner pixel without changing the
+box or item layout. Ordinary item focus and pointer focus do not show this Popup outline.
+
+The regressions first failed for missing-value fallback, retained numeric slots, zero-height
+measurement, same-ID Item reconfiguration, forced-open unavailable activation, and the Popup
+outline's actual raster. These changes fix their lifecycle/state/paint causes without changing Taffy.
+
+`reference/capture-select-removals.mjs` drives untouched generated official parts, applies the
+same application theme to their body Portal, and finishes both Trigger color transitions and
+Popup animations before static readings. `examples/selects/removal.rs` drives real native parts
+with the same user inputs and application-owned mutations. Native Tab readings come from public
+part interaction handles; no component test hooks or renderer diagnostics were added. Native AX
+reports an empty value for a painted placeholder, so that observable is normalized explicitly;
+final placeholder/retained-label ink is checked independently from raster captures.
+
+The 40 Nova/Vega × normal/aligned sequences cover 340 states, 408 option selected/disabled/Tab
+states and 196 final focus-paint, outline and visible-label ink comparisons. Every phase compares
+typed values, callback history, open state, actual focus, options and popup rectangles. Cases cover
+single/multiple, controlled/canceled maintenance, disabled/read-only, truly empty and an unrelated
+stable reorder. The native report is [preserved here](screenshots/native-select-removal-interactions.json),
+with all 40 paired browser/native final captures in `docs/screenshots/*-select-removal-*.png`.
+Run the browser capture, native `selects` example with `SHADCN_CAPTURE=1`,
+`SHADCN_SELECT_REMOVAL=<case>`, `SHADCN_STYLE=nova|vega` and
+`SHADCN_SELECT_ALIGN=true|false`, then `python tools/check_select_removal_captures.py`.
 
 ## Remaining required gates
 
@@ -288,9 +351,11 @@ empty/hidden collections, arbitrary rich composition or every pointer/animation 
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
   close-start retained placement now have source-frame and real-widget regression evidence.
-- Truly empty/force-open/read-only collections, runtime hidden items and selected-item removal/
-  replacement with initial-value fallback; custom/rich item composition, multiple/nullable values,
-  RTL and transformed/DPR layout/interaction captures.
+- Runtime hidden items, rich/custom item composition, nullable/object values in actual windows,
+  custom-equality interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
+  single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
+  collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
+  focus removal or every unavailable-item input route.
 - Form/Field integration and complete native accessibility relations, including controls,
   multiselectable state and nested popup interactions.
 

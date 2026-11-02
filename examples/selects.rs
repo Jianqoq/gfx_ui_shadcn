@@ -13,6 +13,10 @@ mod focus_fixture;
 mod pointer;
 #[path = "selects/popup.rs"]
 mod popup;
+#[path = "selects/removal.rs"]
+mod removal;
+#[path = "support/select_removal_fixture.rs"]
+mod removal_fixture;
 #[path = "selects/scroll.rs"]
 mod scroll;
 use gfx_ui_shadcn::{
@@ -35,7 +39,9 @@ struct Scene {
 impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, _: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let populate = if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
+        let populate = if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
+            removal_fixture::populate
+        } else if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
             focus_fixture::populate
         } else {
             fixture::populate
@@ -100,7 +106,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
+            if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
+                removal::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
                 focus::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_DYNAMIC").is_some() {
                 dynamic::scenario(style)
