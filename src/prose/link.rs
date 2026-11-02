@@ -63,6 +63,9 @@ pub struct TextLink {
     prepared: Option<(u64, bool)>,
 }
 impl TextLink {
+    pub(crate) fn interaction_state(&self) -> StateCell<crate::style::Interaction> {
+        self.control.state.clone()
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
         self.initialize_skin();

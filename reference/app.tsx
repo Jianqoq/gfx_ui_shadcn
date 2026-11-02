@@ -1,3 +1,4 @@
+import {Breadcrumbs} from "./breadcrumbs";
 import {Popovers} from "./popovers";
 import {Directions} from "./directions";
 import {AlertDialogs} from "./alert-dialogs";
@@ -276,5 +277,33 @@ function ToggleGroupsPanel({mode}){
   </section>;
 }
 function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
-createRoot(document.getElementById("root")!).render(parameters.get("scene")==="popovers" ? <Popovers style={style} theme={theme}/> : parameters.get("scene")==="directions" ? <Directions style={style} theme={theme}/> : parameters.get("scene")==="alert-dialogs" ? <AlertDialogs style={style} theme={theme}/> : parameters.get("scene")==="sheets" ? <Sheets style={style} theme={theme}/> : parameters.get("scene")==="collapsibles" ? <Collapsibles style={style} theme={theme}/> : parameters.get("scene")==="empties" ? <Empties style={style} theme={theme}/> : parameters.get("scene")==="cards" ? <Cards style={style} theme={theme}/> : parameters.get("scene")==="prose-links" ? <ProseLinks style={style} theme={theme}/> : parameters.get("scene")==="accordions" ? <Accordions style={style} theme={theme}/> : parameters.get("scene")==="dialogs" ? <Dialogs style={style} theme={theme}/> : parameters.get("scene")==="radio-groups" ? <RadioGroups style={style} theme={theme}/> : parameters.get("scene")==="button-shadows" ? <ButtonShadows style={style} theme={theme}/> : parameters.get("scene")==="pagination" ? <PaginationScene style={style} theme={theme}/> : parameters.get("scene")==="toggle-groups" ? <ToggleGroups/> : parameters.get("scene")==="toggles" ? <Toggles/> : parameters.get("scene")==="alerts" ? <Alerts/> : parameters.get("scene")==="groups" ? <Groups/> : parameters.get("scene")==="labels" ? <Labels/> : parameters.get("scene")==="foundation" ? <Foundation/> : parameters.get("scene")==="buttons" ? <Buttons/> : parameters.get("scene")==="layout" ? <LayoutParts/> : parameters.get("scene")==="loading" ? <Loading/> : parameters.get("scene")==="inputs" ? <TextInputs/> : parameters.get("scene")==="field" ? <FieldFeedback/> : parameters.get("scene")==="fields" ? <Fields/> :
-  <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);
+const scenes: Record<string, () => React.ReactNode> = {
+  "breadcrumbs": () => <Breadcrumbs style={style} theme={theme}/>,
+  "popovers": () => <Popovers style={style} theme={theme}/>,
+  "directions": () => <Directions style={style} theme={theme}/>,
+  "alert-dialogs": () => <AlertDialogs style={style} theme={theme}/>,
+  "sheets": () => <Sheets style={style} theme={theme}/>,
+  "collapsibles": () => <Collapsibles style={style} theme={theme}/>,
+  "empties": () => <Empties style={style} theme={theme}/>,
+  "cards": () => <Cards style={style} theme={theme}/>,
+  "prose-links": () => <ProseLinks style={style} theme={theme}/>,
+  "accordions": () => <Accordions style={style} theme={theme}/>,
+  "dialogs": () => <Dialogs style={style} theme={theme}/>,
+  "radio-groups": () => <RadioGroups style={style} theme={theme}/>,
+  "button-shadows": () => <ButtonShadows style={style} theme={theme}/>,
+  "pagination": () => <PaginationScene style={style} theme={theme}/>,
+  "toggle-groups": () => <ToggleGroups/>,
+  "toggles": () => <Toggles/>,
+  "alerts": () => <Alerts/>,
+  "groups": () => <Groups/>,
+  "labels": () => <Labels/>,
+  "foundation": () => <Foundation/>,
+  "buttons": () => <Buttons/>,
+  "layout": () => <LayoutParts/>,
+  "loading": () => <Loading/>,
+  "inputs": () => <TextInputs/>,
+  "field": () => <FieldFeedback/>,
+  "fields": () => <Fields/>,
+};
+const renderScene = scenes[parameters.get("scene") || ""] ?? (() => <div style={{display:"flex",width:920,height:750}}><Panel prefix="light" mode="light"/><Panel prefix="dark" mode="dark"/></div>);
+createRoot(document.getElementById("root")!).render(renderScene());

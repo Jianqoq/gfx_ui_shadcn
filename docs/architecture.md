@@ -815,3 +815,12 @@ cancellation. Render-action configuration precedes hover-handler installation; w
 markers avoid erased listeners and duplicate listeners during retained reconfiguration. Passive
 hover does not acquire a focus scope or document lock; a real press can take over the same popup.
 See [Popover](popover.md) for source constants, failed-first regressions and native/browser proof.
+
+
+Breadcrumb parts keep navigation, list structure, links, current-page labels and decoration as
+separate native roots. Link delegates to the new library's TextLink; Page binds one source to
+visible text and its own accessible name because native Text is a paint primitive, not an
+implicit DOM text node. Current-page state is independent of selection. Decorations exclude their
+whole semantic subtree. The List reads the actual viewport for Vega's breakpoint; width changes
+and style/palette updates retain authored parts. See [Breadcrumb](breadcrumb.md) for original
+native/browser evidence, failed-first fixes and remaining inherited-color/RTL/render gates.

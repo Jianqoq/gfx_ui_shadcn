@@ -240,7 +240,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | attachment | pending |  | 0 | 0 |
 | avatar | pending |  | 0 | 0 |
 | badge | in_progress | src/badge.rs | 0 | 2 |
-| breadcrumb | pending |  | 0 | 0 |
+| breadcrumb | in_progress | src/breadcrumb.rs | 4 | 32 |
 | bubble | pending |  | 0 | 0 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 8 | 16 |
@@ -790,3 +790,15 @@ retirement, disable, hidden geometry and root teardown have focused regression c
 a failed-first teardown case. [Popover](popover.md) records the remaining clipping, nested/touch,
 composition and complete presentation gates.
 The full target remains 64 components/387 exports, App migration and legacy retirement.
+
+
+## Native Breadcrumb
+
+All seven source exports now have independent native parts. Eight actual native/browser scenes
+cover Nova/Vega, Light/Dark and 640/320px windows, with 120 matching exposed boxes (maximum delta
+0.014648px), settled hover screenshots and matching native Enter/Space/Tab navigation. Current-page
+semantics and visible text use one live source; the failed-first missing-name case is fixed at
+that source. Default/custom separators, placeholders, retirement and node identity have focused
+tests. [Breadcrumb](breadcrumb.md) records the remaining inherited-color transition, RTL, arbitrary
+render and complete override gates. The inventory is now 30 in progress, 34 pending and zero fully
+verified; the whole registry, App migration and legacy dependency retirement remain open.
