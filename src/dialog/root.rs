@@ -13,6 +13,15 @@ use gfx_ui::{
 };
 use std::rc::Rc;
 
+// Removing an owner invokes its hook; whole-window/candidate teardown can only drop it.
+// The lease retires the same popup controller in both cases, even with retained widget boxes.
+struct RootLease<P: Clone + 'static>(Model<P>);
+impl<P: Clone + 'static> Drop for RootLease<P> {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
+
 #[derive(Clone)]
 pub struct DialogProps {
     pub initial_focus: DialogFocus,
@@ -61,9 +70,9 @@ impl<P: Clone + 'static> Dialog<P> {
             .slot
             .replace(Some(self.root.handle()));
         self.model.init_timeline(ctx, self.id());
-        let model = self.model.clone();
+        let lease = RootLease(self.model.clone());
         ctx.on_unmount(self.id(), move |_| {
-            model.retire();
+            drop(lease);
             Ok(())
         })?;
         Ok(())

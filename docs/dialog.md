@@ -148,3 +148,13 @@ The private presentation seam leaves Dialog's 100ms centered animation intact wh
 its own 200ms popup / 150ms backdrop and edge geometry. See [Sheet](sheet.md). Recipe-specific
 layout/paint now lives separately from the shared content host; this does not introduce a browser
 runtime or a dependency on the legacy component library.
+
+
+## Window-retirement lease
+
+The shared centered/anchored popup root retires through a scope drop lease. Native node removal
+invokes unmount hooks, while a whole window or canceled candidate can only drop them. Relying on
+invocation alone kept a retained root's context and unopened application factory alive after its
+window was destroyed. `tests/popup_lifetimes.rs` first failed on both behaviors and covers the root
+cause fix for Dialog and its anchored adapters. This is shared lifetime cleanup, not a Select-only
+workaround or an extra renderer/window cache.
