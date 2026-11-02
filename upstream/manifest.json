@@ -1431,7 +1431,10 @@
         "src/select/content/tests.rs",
         "src/select/gesture/tests.rs",
         "src/select/model/typing.rs",
-        "src/select/model/tests/focus.rs"
+        "src/select/model/tests/focus.rs",
+        "src/select/scroll/tests.rs",
+        "src/select/arrows/tests.rs",
+        "src/select/content/layout/rows.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",
@@ -1453,7 +1456,23 @@
         "docs/screenshots/browser-select-focus-vega-step-2.png",
         "docs/screenshots/native-select-focus-vega-step-2.png",
         "docs/screenshots/browser-select-focus-vega-step-3.png",
-        "docs/screenshots/native-select-focus-vega-step-3.png"
+        "docs/screenshots/native-select-focus-vega-step-3.png",
+        "docs/screenshots/browser-select-scroll-nova-false-0.png",
+        "docs/screenshots/native-select-scroll-nova-false-0.png",
+        "docs/screenshots/browser-select-scroll-nova-false-30.png",
+        "docs/screenshots/native-select-scroll-nova-false-30.png",
+        "docs/screenshots/browser-select-scroll-nova-true-0.png",
+        "docs/screenshots/native-select-scroll-nova-true-0.png",
+        "docs/screenshots/browser-select-scroll-nova-true-30.png",
+        "docs/screenshots/native-select-scroll-nova-true-30.png",
+        "docs/screenshots/browser-select-scroll-vega-false-0.png",
+        "docs/screenshots/native-select-scroll-vega-false-0.png",
+        "docs/screenshots/browser-select-scroll-vega-false-30.png",
+        "docs/screenshots/native-select-scroll-vega-false-30.png",
+        "docs/screenshots/browser-select-scroll-vega-true-0.png",
+        "docs/screenshots/native-select-scroll-vega-true-0.png",
+        "docs/screenshots/browser-select-scroll-vega-true-30.png",
+        "docs/screenshots/native-select-scroll-vega-true-30.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

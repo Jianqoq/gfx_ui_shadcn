@@ -3,7 +3,6 @@ use super::*;
 use gfx_ui::{build::InteractionHandle, semantics::SemanticsHandle};
 pub(super) struct Entry<T: Clone + PartialEq + 'static> {
     pub alive: Cell<bool>,
-    pub bounds: Cell<Option<crate::anchored::AnchorRect>>,
     pub text: Cell<Option<crate::anchored::AnchorRect>>,
     context: SelectContext<T>,
     id: ElementId,
@@ -42,7 +41,6 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         model.validate(ctx)?;
         let node = Self(Rc::new(Entry {
             alive: Cell::new(true),
-            bounds: Cell::new(None),
             text: Cell::new(None),
             context: model.context(),
             id: root.id(),
@@ -85,15 +83,11 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     pub fn id(&self) -> ElementId {
         self.0.id
     }
-    pub fn measured(&self, bounds: crate::anchored::AnchorRect, text: crate::anchored::AnchorRect) {
-        self.0.bounds.set(Some(bounds));
+    pub fn text_measured(&self, text: crate::anchored::AnchorRect) {
         self.0.text.set(Some(text));
     }
     pub fn text(&self) -> Option<crate::anchored::AnchorRect> {
         self.0.text.get()
-    }
-    pub fn bounds(&self) -> Option<crate::anchored::AnchorRect> {
-        self.0.bounds.get()
     }
     pub fn alive(&self) -> bool {
         self.0.alive.get()

@@ -8,7 +8,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(None);
         }
         if state.open.get_val() {
-            return Ok(self.target(self.active().get_val(), key));
+            return Ok(self.navigate(self.active().get_val(), key));
         }
         // The reference hook only opens on main-axis arrows. Home/End belong to the open list.
         if !matches!(key, NamedKey::ArrowUp | NamedKey::ArrowDown) {
@@ -50,13 +50,31 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         };
         Some(nodes[i].id())
     }
+    pub fn navigate(&self, current: Option<ElementId>, key: NamedKey) -> Option<ElementId> {
+        if !self.state().ok()?.available() || !self.view().open.get_val() {
+            return None;
+        }
+        let target = self.target(current, key)?;
+        self.activate(target, true);
+        Some(target)
+    }
+    pub(super) fn activate(&self, id: ElementId, reveal: bool) {
+        let changed =
+            self.0.active.get_val() != Some(id) || (reveal && self.0.reveal.get() != Some(id));
+        self.0.active.set_if_changed(Some(id));
+        if reveal {
+            self.0.reveal.set(Some(id));
+        }
+        if changed {
+            self.invalidate();
+        }
+    }
     pub fn active(&self) -> StateCell<Option<ElementId>> {
         self.0.active.clone()
     }
     pub fn highlight(&self, node: &Node<T>) {
         if node.alive() && self.0.view.open.get_val() {
-            self.0.active.set_if_changed(Some(node.id()));
-            self.invalidate()
+            self.activate(node.id(), false)
         }
     }
     pub fn entry_target(&self) -> Option<ElementId> {

@@ -10,6 +10,7 @@ use std::{
 };
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Row {
+    pub id: ElementId,
     pub top: f64,
     pub height: f64,
 }
@@ -99,14 +100,18 @@ impl Scroll {
         self.publish(self.0.offset.get_val().min(self.range()));
     }
     pub fn publish(&self, offset: f64) {
-        let offset = offset.max(0.).min(self.range());
+        let maximum = self.range();
+        let offset = offset.max(0.).min(maximum);
         self.0.offset.set_if_changed(offset);
         self.0
             .matrix
             .set_if_changed(Affine::translate((0., -offset)));
-        let open = self.0.alive.get() && self.0.open.get_val();
-        self.0.up.set_if_changed(open && offset > 0.);
-        self.0.down.set_if_changed(open && offset < self.range());
+        // The stock normal-positioning recipe scrolls Popup, not List; its List arrows
+        // therefore have no overflowing viewport. Effective alignment selects List scrolling.
+        let arrows = self.0.alive.get() && self.0.open.get_val() && self.0.aligned.get().is_some();
+        let edge = edge_offset(offset, maximum);
+        self.0.up.set_if_changed(arrows && edge > 0.);
+        self.0.down.set_if_changed(arrows && edge < maximum);
     }
     pub fn move_by(&self, delta: f64) -> anyhow::Result<f64> {
         anyhow::ensure!(delta.is_finite(), "Select scroll delta must be finite");
@@ -132,24 +137,51 @@ impl Scroll {
         }
         Ok(next - before)
     }
-    pub fn step(&self, up: bool) -> anyhow::Result<bool> {
-        if !self.0.open.get_val() || !self.0.alive.get() {
-            return Ok(false);
-        }
-        let offset = self.0.offset.get_val();
-        if (up && offset == 0.) || (!up && offset == self.range()) {
-            return Ok(false);
-        }
+    pub fn reveal(&self, id: ElementId) -> anyhow::Result<f64> {
+        // Keep identity and unscrolled geometry together. Mixing a cached item's world
+        // bounds with the scroller's newer world origin loses the next keyboard reveal.
+        let row = self
+            .0
+            .rows
+            .borrow()
+            .iter()
+            .find(|row| row.id == id)
+            .copied();
+        let Some(row) = row else {
+            return Ok(0.);
+        };
+        let before = self.0.offset.get_val();
+        self.move_by(nearest_offset(row, before, self.0.height.get_val()) - before)
+    }
+    pub fn clear_active(&self) {
         let callback = self.0.clear_active.borrow().clone();
         if let Some(f) = callback {
             f();
         }
+    }
+    pub fn step(&self, up: bool, arrow_height: f64) -> anyhow::Result<bool> {
+        if !self.0.open.get_val() || !self.0.alive.get() {
+            return Ok(false);
+        }
+        if !(if up {
+            self.0.up.get_val()
+        } else {
+            self.0.down.get_val()
+        }) {
+            return Ok(false);
+        }
+        let before = self.0.offset.get_val();
+        let offset = edge_offset(before, self.range());
+        if offset != before {
+            self.move_by(offset - before)?;
+        }
+        self.clear_active();
         let next = arrow_target(
             &self.0.rows.borrow(),
             up,
             offset,
             self.0.height.get_val(),
-            24.,
+            arrow_height,
             self.range(),
         );
         self.move_by(next - offset)?;
@@ -160,6 +192,42 @@ impl Scroll {
         })
     }
 }
+// CSS scrollIntoView(block: nearest): leave a row spanning both edges in place,
+// otherwise align the nearest edge that can expose the row without unnecessary motion.
+fn nearest_offset(row: Row, offset: f64, height: f64) -> f64 {
+    let bottom = row.top + row.height;
+    if row.top < offset && bottom > offset + height {
+        offset
+    } else if row.top < offset {
+        if row.height <= height {
+            row.top
+        } else {
+            bottom - height
+        }
+    } else if bottom > offset + height {
+        if row.height >= height {
+            row.top
+        } else {
+            bottom - height
+        }
+    } else {
+        offset
+    }
+}
+
+// Match Base UI's visual edge policy without quantizing the retained scroll position.
+fn edge_offset(value: f64, maximum: f64) -> f64 {
+    let value = value.max(0.).min(maximum);
+    let end = maximum - value;
+    if value <= 1. && (end > 1. || value <= end) {
+        0.
+    } else if end <= 1. {
+        maximum
+    } else {
+        value
+    }
+}
+
 fn arrow_target(rows: &[Row], up: bool, offset: f64, height: f64, arrow: f64, maximum: f64) -> f64 {
     let target = if up {
         let first = rows
@@ -183,56 +251,7 @@ fn arrow_target(rows: &[Row], up: bool, offset: f64, height: f64, arrow: f64, ma
             maximum
         }
     };
-    target.max(0.).min(maximum)
+    edge_offset(target, maximum)
 }
 #[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn arrows_advance_one_real_row_including_nonuniform_heights_and_clamp_at_edges() {
-        let rows = [
-            Row {
-                top: 28.,
-                height: 28.,
-            },
-            Row {
-                top: 56.,
-                height: 48.,
-            },
-            Row {
-                top: 104.,
-                height: 28.,
-            },
-            Row {
-                top: 132.,
-                height: 60.,
-            },
-        ];
-        assert_eq!(arrow_target(&rows, false, 0., 100., 24., 200.), 28.);
-        assert_eq!(arrow_target(&rows, true, 80., 100., 24., 200.), 32.);
-        assert_eq!(arrow_target(&rows, true, 0., 100., 24., 200.), 0.);
-        assert_eq!(arrow_target(&[], false, 0., 100., 24., 200.), 200.);
-    }
-    #[test]
-    fn fractional_scroll_consumption_and_retired_context_are_not_rounded_or_retained() {
-        let context = gfx_ui::testing::with_build_context(|ctx| {
-            use gfx_ui::build::Widget;
-            let root = gfx_ui::elements::Rect::build(ctx).unwrap();
-            let s = Scroll::new(ctx, root.id()).unwrap();
-            s.0.open.set(true);
-            s.metrics(250., 100.);
-            assert_eq!(s.move_by(0.125).unwrap(), 0.125);
-            assert_eq!(s.0.offset.get_val(), 0.125);
-            assert_eq!(s.move_by(200.).unwrap(), 149.875);
-            assert!(s.0.up.get_val());
-            assert!(!s.0.down.get_val());
-            assert!(s.move_by(f64::NAN).is_err());
-            s.metrics(20., 100.);
-            assert_eq!(s.0.offset.get_val(), 0.);
-            (s.context(), s)
-        });
-        assert!(!context.1.0.alive.get());
-        assert!(!context.1.0.open.get_val());
-        gfx_ui::testing::with_build_context(|ctx| assert!(context.0.state(ctx).is_err()));
-    }
-}
+mod tests;

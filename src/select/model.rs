@@ -54,6 +54,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     prepared: Cell<Option<(u64, u64, u64)>>,
     pub view: View,
     pub active: StateCell<Option<ElementId>>,
+    reveal: Cell<Option<ElementId>>,
     pub force_mount: StateCell<bool>,
     previous_open: Cell<bool>,
     opening_last: Cell<bool>,
@@ -128,6 +129,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             prepared: Cell::new(None),
             view: View::default(),
             active: StateCell::new(None),
+            reveal: Cell::new(None),
             force_mount: StateCell::new(false),
             previous_open: Cell::new(false),
             opening_last: Cell::new(false),
@@ -173,6 +175,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
         self.0.bindings.clear();
+        self.0.reveal.set(None);
         self.cancel_pointer();
         self.0.gesture.replace(super::gesture::Gesture::default());
         self.0
@@ -231,6 +234,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .borrow_mut()
             .sync_open(open, std::time::Instant::now());
         if !open {
+            self.0.reveal.set(None);
             self.observe_pointer(false);
             self.0.popup_aligned.set(false);
         }

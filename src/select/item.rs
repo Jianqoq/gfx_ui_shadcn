@@ -134,10 +134,12 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
             Ok(())
         });
         let n = node.clone();
-        self.root.on_focused(ctx, move |_| {
+        self.root.on_focused(ctx, move |e| {
             n.focused().set_if_changed(true);
-            if let Ok(m) = n.model() {
-                m.highlight(&n);
+            if let Ok(m) = n.model()
+                && e.event.related_target != Some(e.event.id)
+            {
+                m.focus_received(&n, e.event.focus_visible);
             }
             Ok(())
         });
@@ -180,7 +182,7 @@ impl<T: Clone + PartialEq + 'static> Surface<T> {
                         | NamedKey::Home
                         | NamedKey::End),
                     ) => {
-                        if let Some(id) = m.target(Some(n.id()), *key) {
+                        if let Some(id) = m.navigate(Some(n.id()), *key) {
                             e.request_focus(id);
                         }
                     }
@@ -238,10 +240,7 @@ impl<T: Clone + PartialEq + 'static> SelectItem<T> {
             height: b.height(),
         };
         if let Some(n) = &self.inner.node {
-            n.measured(
-                rect(self.inner.root.get_base().world_bounds()),
-                rect(self.inner.label.get_base().world_bounds()),
-            );
+            n.text_measured(rect(self.inner.label.get_base().world_bounds()));
         }
         Ok(false)
     }

@@ -1,0 +1,271 @@
+use super::*;
+#[test]
+fn arrows_advance_one_real_row_including_nonuniform_heights_and_clamp_at_edges() {
+    let rows = [
+        Row {
+            id: gfx_ui::ids::ElementId::new(1),
+            top: 28.,
+            height: 28.,
+        },
+        Row {
+            id: gfx_ui::ids::ElementId::new(1),
+            top: 56.,
+            height: 48.,
+        },
+        Row {
+            id: gfx_ui::ids::ElementId::new(1),
+            top: 104.,
+            height: 28.,
+        },
+        Row {
+            id: gfx_ui::ids::ElementId::new(1),
+            top: 132.,
+            height: 60.,
+        },
+    ];
+    assert_eq!(arrow_target(&rows, false, 0., 100., 24., 200.), 28.);
+    assert_eq!(arrow_target(&rows, true, 80., 100., 24., 200.), 32.);
+    assert_eq!(arrow_target(&rows, true, 0., 100., 24., 200.), 0.);
+    assert_eq!(arrow_target(&[], false, 0., 100., 24., 200.), 200.);
+}
+#[test]
+fn fractional_scroll_consumption_and_retired_context_are_not_rounded_or_retained() {
+    let context = gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let root = gfx_ui::elements::Rect::build(ctx).unwrap();
+        let s = Scroll::new(ctx, root.id()).unwrap();
+        s.0.open.set(true);
+        s.metrics(250., 100.);
+        assert_eq!(s.move_by(0.125).unwrap(), 0.125);
+        assert_eq!(s.0.offset.get_val(), 0.125);
+        assert_eq!(s.move_by(200.).unwrap(), 149.875);
+        assert!(!s.0.up.get_val());
+        assert!(!s.0.down.get_val());
+        assert!(s.move_by(f64::NAN).is_err());
+        s.metrics(20., 100.);
+        assert_eq!(s.0.offset.get_val(), 0.);
+        (s.context(), s)
+    });
+    assert!(!context.1.0.alive.get());
+    assert!(!context.1.0.open.get_val());
+    gfx_ui::testing::with_build_context(|ctx| assert!(context.0.state(ctx).is_err()));
+}
+
+#[test]
+fn normal_popup_overflow_does_not_expose_the_unscrollable_list_arrows() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let root = gfx_ui::elements::Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        scroll.0.open.set(true);
+        scroll.metrics(250., 100.);
+        assert!(!scroll.0.up.get_val());
+        assert!(
+            !scroll.0.down.get_val(),
+            "official nonaligned Select scrolls the popup, while List itself has no overflow"
+        );
+        scroll.publish(20.);
+        assert!(!scroll.0.up.get_val());
+        assert!(!scroll.0.down.get_val());
+    });
+}
+
+#[test]
+fn arrow_visibility_uses_one_pixel_edge_tolerance_without_rounding_the_offset() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let root = gfx_ui::elements::Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        scroll.0.open.set(true);
+        scroll.0.aligned.set(Some(AlignedPlacement {
+            x: 0.,
+            y: 10.,
+            height: 100.,
+            scroll: 0.,
+            edge: super::super::position::Edge::Top,
+            reached_max: true,
+        }));
+        scroll.metrics(250., 100.);
+        for (offset, up, down) in [
+            (0.125, false, true),
+            (1., false, true),
+            (1.125, true, true),
+            (149., true, false),
+            (148.875, true, true),
+            (150., true, false),
+        ] {
+            scroll.publish(offset);
+            assert_eq!(
+                scroll.0.offset.get_val(),
+                offset,
+                "logical scrolling must stay fractional"
+            );
+            assert_eq!(
+                (scroll.0.up.get_val(), scroll.0.down.get_val()),
+                (up, down),
+                "source edge visibility at offset {offset}"
+            );
+        }
+    });
+}
+
+#[test]
+fn arrow_targets_match_all_captured_official_up_and_down_steps() {
+    let source: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/select-scroll-browser.json"
+    ))
+    .unwrap();
+    let mut count = 0;
+    for spec in source
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["aligned"] == true)
+    {
+        let rows: Vec<Row> = spec["initial"]["rows"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|r| Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: r["top"].as_f64().unwrap(),
+                height: r["height"].as_f64().unwrap(),
+            })
+            .collect();
+        assert_eq!(rows.len(), 60);
+        let mut before = &spec["initial"];
+        for (up, phase) in [(false, "steps"), (true, "upSteps")] {
+            for step in spec[phase].as_array().unwrap() {
+                let height = before["listHeight"].as_f64().unwrap();
+                let actual = arrow_target(
+                    &rows,
+                    up,
+                    before["scroll"].as_f64().unwrap(),
+                    height,
+                    24.,
+                    before["listContent"].as_f64().unwrap() - height,
+                );
+                assert_eq!(
+                    actual,
+                    step["scroll"].as_f64().unwrap(),
+                    "{} selected={} {phase} from {}",
+                    spec["style"],
+                    spec["selection"],
+                    before["scroll"]
+                );
+                before = step;
+                count += 1;
+            }
+        }
+    }
+    assert_eq!(count, 64);
+}
+
+#[test]
+fn nearest_reveal_preserves_visible_and_oversized_spanning_rows() {
+    for (row, offset, height, expected) in [
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 300.,
+                height: 20.,
+            },
+            100.,
+            100.,
+            220.,
+        ),
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 80.,
+                height: 20.,
+            },
+            100.,
+            100.,
+            80.,
+        ),
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 0.,
+                height: 200.,
+            },
+            50.,
+            100.,
+            50.,
+        ),
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 0.,
+                height: 200.,
+            },
+            250.,
+            100.,
+            100.,
+        ),
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 300.,
+                height: 200.,
+            },
+            100.,
+            100.,
+            300.,
+        ),
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 100.,
+                height: 20.,
+            },
+            100.,
+            100.,
+            100.,
+        ),
+        (
+            Row {
+                id: gfx_ui::ids::ElementId::new(1),
+                top: 300.,
+                height: 20.,
+            },
+            0.,
+            0.,
+            300.,
+        ),
+    ] {
+        assert_eq!(nearest_offset(row, offset, height), expected);
+    }
+}
+
+#[test]
+fn reveal_uses_stable_item_identity_and_unscrolled_rows_across_successive_scrolls() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let root = gfx_ui::elements::Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        scroll.0.open.set(true);
+        scroll.metrics(1000., 100.);
+        let first = ElementId::new(101);
+        let last = ElementId::new(102);
+        scroll.0.rows.replace(vec![
+            Row {
+                id: first,
+                top: 28.,
+                height: 28.,
+            },
+            Row {
+                id: last,
+                top: 868.,
+                height: 28.,
+            },
+        ]);
+        assert_eq!(scroll.reveal(last).unwrap(), 796.);
+        assert_eq!(scroll.0.offset.get_val(), 796.);
+        assert_eq!(scroll.reveal(first).unwrap(), -768.);
+        assert_eq!(scroll.0.offset.get_val(), 28.);
+        assert_eq!(scroll.reveal(ElementId::new(999)).unwrap(), 0.);
+        assert_eq!(scroll.0.offset.get_val(), 28.);
+    });
+}

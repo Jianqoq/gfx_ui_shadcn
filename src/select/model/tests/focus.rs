@@ -233,3 +233,52 @@ fn focus_retirement_during_a_reverse_exit_suppresses_followup_callbacks_and_moun
         assert!(m.state().is_err());
     });
 }
+
+#[test]
+fn reveal_requests_are_one_shot_and_retire_with_focus_close_and_configuration() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        state.open.set(true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        m.highlight(&nodes[2]);
+        m.focus_received(&nodes[2], true);
+        assert_eq!(m.take_reveal(), Some(nodes[2].id()));
+        assert_eq!(m.take_reveal(), None);
+        m.focus_received(&nodes[2], true);
+        m.clear_highlight();
+        assert_eq!(m.take_reveal(), None);
+        m.highlight(&nodes[2]);
+        m.focus_received(&nodes[2], true);
+        state.open.set(false);
+        assert_eq!(m.take_reveal(), None);
+        state.open.set(true);
+        m.highlight(&nodes[2]);
+        m.focus_received(&nodes[2], true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        assert_eq!(m.take_reveal(), None);
+    });
+}
+
+#[test]
+fn keyboard_navigation_reveals_even_when_the_dom_focus_owner_would_not_change() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("apple".to_owned()));
+        state.open.set(true);
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let nodes = members(ctx, &mut host, &m);
+        m.prepare(ctx).unwrap();
+        m.clear_highlight();
+        assert_eq!(
+            m.navigate(Some(nodes[0].id()), NamedKey::Home),
+            Some(nodes[0].id())
+        );
+        assert_eq!(m.active().get_val(), Some(nodes[0].id()));
+        assert_eq!(m.take_reveal(), Some(nodes[0].id()));
+    });
+}

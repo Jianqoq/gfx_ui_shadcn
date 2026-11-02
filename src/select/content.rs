@@ -303,6 +303,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         // the cached collection before resolving measured item text, never a stale previous map.
         model.prepare(&ctx.build_context())?;
         let old = self.layout.matrix.get_val();
+        let old_scroll = self.scroll.0.matrix.get_val();
         let ready = self.layout.measure(
             ctx,
             &mut self.inner,
@@ -318,7 +319,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             l.sync(&mut ctx.build_context(), self.progress.get_val())?;
             l.sample(self.progress.get_val());
         }
-        Ok(old != self.layout.matrix.get_val())
+        // Revealing a focused row can change only the descendant scroller transform.
+        // Finalize that geometry again before publishing semantic/hit bounds, just as
+        // when popup placement itself changes; the item/glyph caches remain retained.
+        Ok(old != self.layout.matrix.get_val() || old_scroll != self.scroll.0.matrix.get_val())
     }
     fn hit(
         &self,

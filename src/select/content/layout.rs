@@ -1,9 +1,10 @@
 //! Initial selected alignment freezes its anchor; ordinary positioning continues tracking it.
 use super::{SelectContentProps, Surface, paint};
+mod rows;
 use crate::select::{
     model::Model,
     position::{AlignedInput, aligned},
-    scroll::{Row, Scroll},
+    scroll::Scroll,
 };
 use crate::{
     anchored::{self, AnchorRect, Placement, Side},
@@ -154,7 +155,8 @@ impl Layout {
             }
             return Ok(false);
         }
-        if !self.was_open {
+        let first_open = !self.was_open;
+        if first_open {
             self.was_open = true;
             self.placed = false;
             scroll.0.aligned.set(None);
@@ -164,16 +166,14 @@ impl Layout {
             self.placed = false;
         }
         if !self.placed {
-            let rows = model
-                .members()
-                .iter()
-                .filter_map(|n| n.bounds())
-                .map(|b| Row {
-                    top: b.y - body.y0,
-                    height: b.height,
-                })
-                .collect();
-            scroll.0.rows.replace(rows);
+            let members = model.members();
+            let mut measured = Vec::with_capacity(members.len());
+            for node in members {
+                if let Some(row) = rows::measure(ctx.tree, s.body.id(), node.id())? {
+                    measured.push(row);
+                }
+            }
+            scroll.0.rows.replace(measured);
         }
         self.natural = content;
         if !self.placed {
@@ -250,6 +250,19 @@ impl Layout {
             (p.x, p.y, height, p.origin, p.side)
         };
         scroll.metrics(content, height);
+        // Native focus does not run the browser's implicit scrollIntoView. Initial
+        // selection and keyboard-visible focus request it explicitly; pointer hover
+        // and an unchanged focus during wheel/arrow scrolling must not pull it back.
+        let reveal = model.take_reveal().or_else(|| {
+            if first_open {
+                model.entry_target()
+            } else {
+                None
+            }
+        });
+        if let Some(id) = reveal {
+            scroll.reveal(id)?;
+        }
         let placement = Placement {
             x,
             y,

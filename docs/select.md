@@ -197,12 +197,52 @@ does not own compositor animation time. Semantic focus checkpoints still exercis
 official component. This proves the GroupLabel inset correction, not complete Select raster or
 animation fidelity.
 
+## Long-list scroll and keyboard reveal
+
+`reference/capture-select-scroll.mjs` records eight real official sequences: Nova/Vega, normal/
+selected-item alignment and first/middle selection. Its paused clock checks no initial arrow step
+at 39ms, the first step at 40ms, eight steps in each direction, cancellation on leave, real wheel
+boundaries, completed close/reopen and End/Home. The native acceptance replays those operations
+in real windows. All eight completed sequences match 72 geometry readings. Native hover samples
+must belong to the actual source trajectory; the 64 individual source arrow targets also have a
+focused calculation regression. Native wall-clock sampling is not a proof of exact timer latency.
+
+The pinned normal recipe scrolls Popup while its List retains natural height, so stock normal
+positioning has no List scroll arrows. Selected-item alignment scrolls List and exposes the arrows.
+A 1px tolerance controls their edge visibility without rounding the actual fractional offset.
+Arrow targets use the native arrow's resolved height, including caller overrides, rather than a
+hard-coded recipe size. The final captures compare 16 arrow presence/glyph bounds and eight popup/
+option paint samples. Evidence: [completed native sequences](screenshots/native-select-scroll-interactions.json).
+
+The first native hover regression failed because Hovered was delivered before MouseMove: storing
+its position made the first real move appear unchanged and never armed the timer. Core `5040b6e1`
+retains immutable logical movement across hover entry, capture and bubbling; layout-only hover
+refreshes do not consume it. Select starts one 40ms timer on actual motion and cancels on leave,
+hide or retirement. It does not use a polling timer or fabricate item pointer events.
+
+Keyboard navigation and typeahead own one pending reveal by item identity. Native focus does not
+implicitly scroll an item as the browser does, and a navigation key can target an already focused
+item after arrow hover cleared the navigation index. The controller therefore publishes reveal
+independently of focus-change delivery. Pointer hover and modality-only focus notifications do not
+pull the viewport back. Close/reconfiguration clear pending requests; stale active targets cannot
+consume them. The source's force-mounted closed collection can retain normal-positioning scroll;
+reopening exposes selection with nearest-edge scrolling rather than always resetting to zero.
+
+Two actual native failures exposed separate coordinate/lifecycle causes. Entry zoom at 0.95 had
+scaled cached world-space item heights, producing an End offset of 1351.6 instead of the official
+1437. Rows now retain stable item IDs and intrinsic official Taffy layout offsets/heights, unaffected
+by paint transforms. After Home, the logical offset changed but descendant semantic/hit bounds
+still used the old scroll transform. Content now finalizes geometry when either popup placement
+or the descendant scroll matrix changes. This reuses retained item/glyph content and does not
+reshape labels or compensate for Taffy. Runtime row rearrangement and same-total-height relayout
+still require the separate dynamic-composition gates below.
+
 ## Remaining required gates
 
-- Touch and simultaneous multi-button pointer modality; arrow hover timing/growth and wheel
-  interaction in actual windows, not just pure calculations. Primary mouse delay/drag/release
-  selection has separate source-captured and native-input evidence; this does not prove the
-  remaining pointer modalities.
+- Touch and simultaneous multi-button pointer modality; runtime arrow growth, row reorder/
+  removal and same-total-height relayout, including pointer ownership during those changes.
+  Primary mouse delay/drag/release and static long-list arrow/wheel behavior have separate
+  source-captured and native-input evidence; this does not prove the remaining modalities.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested

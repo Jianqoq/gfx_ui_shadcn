@@ -204,7 +204,10 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                     if std::env::var("SHADCN_SELECT_CASE").is_ok_and(|name| spec["id"] != name) {
                         continue;
                     }
-                    let spec = spec.clone();
+                    let mut spec = spec.clone();
+                    if let Ok(value) = std::env::var("SHADCN_SELECT_VALUE") {
+                        spec["value"] = serde_json::Value::String(value);
+                    }
                     let theme = theme.clone();
                     column
                         .handle()

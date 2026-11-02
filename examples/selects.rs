@@ -11,6 +11,8 @@ mod focus_fixture;
 mod pointer;
 #[path = "selects/popup.rs"]
 mod popup;
+#[path = "selects/scroll.rs"]
+mod scroll;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -98,6 +100,8 @@ fn main() -> anyhow::Result<()> {
             1,
             if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
                 focus::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_SCROLL").is_some() {
+                scroll::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_POINTER").is_some() {
                 pointer::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_POPUP").is_some() {

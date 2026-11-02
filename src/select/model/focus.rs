@@ -39,4 +39,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         Ok(())
     }
+    pub fn focus_received(&self, node: &super::Node<T>, reveal: bool) {
+        if self.0.alive.get() && node.alive() && self.view().open.get_val() {
+            self.activate(node.id(), reveal);
+        }
+    }
+    pub fn take_reveal(&self) -> Option<gfx_ui::ids::ElementId> {
+        self.0.reveal.take().filter(|id| {
+            self.0.alive.get() && self.view().open.get_val() && self.active().get_val() == Some(*id)
+        })
+    }
 }

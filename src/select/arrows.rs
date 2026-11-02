@@ -27,6 +27,7 @@ pub struct SelectScrollButton<const UP: bool> {
     inner: Box<Surface>,
     owner: Owner,
     bindings: Bindings,
+    measured_height: Rc<Cell<f64>>,
 }
 pub type SelectScrollUpButton = SelectScrollButton<true>;
 pub type SelectScrollDownButton = SelectScrollButton<false>;
@@ -40,10 +41,19 @@ impl<const UP: bool> SelectScrollButton<UP> {
             inner,
             owner,
             bindings,
+            measured_height: Rc::new(Cell::new(0.)),
         }))
     }
     fn prepare_arrow(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
         self.inner.before_compute_layout(ctx, v)
+    }
+    fn measured(
+        &mut self,
+        _: &mut gfx_ui::scene::scene_ctx::SceneCtx<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.measured_height
+            .set(f64::from(self.inner.root.get_base().get_size().1));
+        Ok(())
     }
     fn hit(
         &self,
@@ -104,9 +114,10 @@ impl<const UP: bool> SelectScrollButton<UP> {
         let timer = Rc::new(RefCell::new(None::<FrameCallbackTrigger>));
         let weak = Rc::downgrade(&timer);
         let s = Rc::downgrade(&scroll.0);
+        let height = self.measured_height.clone();
         let trigger = ctx.frame_callback(self.id(), move || {
             if let (Some(s), Some(t)) = (s.upgrade(), weak.upgrade())
-                && super::scroll::Scroll(s).step(UP)?
+                && super::scroll::Scroll(s).step(UP, height.get())?
                 && let Some(t) = t.borrow().as_ref()
             {
                 t.request_after(Duration::from_millis(40));
@@ -114,20 +125,15 @@ impl<const UP: bool> SelectScrollButton<UP> {
             Ok(())
         })?;
         *timer.borrow_mut() = Some(trigger.clone());
-        let last = Rc::new(Cell::new(None));
-        let entered = last.clone();
-        self.inner.root.on_hovered(ctx, move |e| {
-            entered.set(Some((e.event.x, e.event.y)));
-            Ok(())
-        });
         let t = trigger.clone();
-        let previous = last.clone();
+        let movement_scroll = scroll.clone();
         let armed = Rc::new(Cell::new(false));
         let a = armed.clone();
         self.inner.root.on_mouse_move(ctx, move |e| {
-            if previous.replace(Some((e.event.x, e.event.y))) != Some((e.event.x, e.event.y))
-                && !a.replace(true)
-            {
+            if (e.event.movement_x != 0. || e.event.movement_y != 0.) && !a.replace(true) {
+                // Hovered is delivered before the first move. Use immutable real movement
+                // rather than a position cache that would discard that entry event.
+                movement_scroll.clear_active();
                 t.request_after(Duration::from_millis(40));
             }
             Ok(())
@@ -137,7 +143,6 @@ impl<const UP: bool> SelectScrollButton<UP> {
         self.inner.root.on_hovered_out(ctx, move |_| {
             t.cancel();
             a.set(false);
-            last.set(None);
             Ok(())
         });
         let t = trigger.clone();
@@ -154,4 +159,7 @@ impl<const UP: bool> SelectScrollButton<UP> {
         Ok(())
     }
 }
-crate::native_alias::native_alias!([<const UP:bool>] SelectScrollButton<UP> => Surface,build:Self::construct,before:Self::prepare_arrow,hit:Self::hit);
+crate::native_alias::native_alias!([<const UP:bool>] SelectScrollButton<UP> => Surface,build:Self::construct,before:Self::prepare_arrow,hit:Self::hit,projected:Self::measured);
+
+#[cfg(test)]
+mod tests;

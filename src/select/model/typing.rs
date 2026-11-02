@@ -99,7 +99,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let found = self.0.typing.borrow_mut().find(&labels, key, current, now);
         if let Some(node) = found.map(|i| nodes[i].clone()) {
             if state.open.get_val() {
-                self.highlight(&node);
+                self.activate(node.id(), true);
                 Ok(Some(node.id()))
             } else {
                 self.choose(&node, SelectChangeReason::None, None)?;
