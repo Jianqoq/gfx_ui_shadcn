@@ -1,13 +1,8 @@
 //! Layout and paint recipes for the same Base popup host; no behavior or extra layout root.
 use super::DialogSurface;
-use crate::{
-    bindings::Bindings,
-    dialog::Presentation,
-    style::Style,
-    theme::{Theme, alpha},
-};
+use crate::{bindings::Bindings, dialog::Presentation, style::Style, theme::Theme};
 use gfx_ui::{
-    Brush, Color,
+    Brush,
     build::{BuildContext, Widget},
     layout::StyleExt,
     lib::{
@@ -15,7 +10,7 @@ use gfx_ui::{
         taffy::{Dimension, LengthPercentage, LengthPercentageAuto},
     },
     prelude::*,
-    props::{BorderRadius, RectShadow},
+    props::BorderRadius,
     semantics::SemanticRole,
     text::TextStyle,
     var::StateCell,
@@ -177,26 +172,14 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface
         .popup
         .border_color(scope.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
-    let p = presentation.clone();
-    surface.popup.shadow(
-        &scope.cell([p.dependency()], move || {
-            if p.get_val().is_sheet() {
-                RectShadow::new(0.0, 10.0, 7.5).outer().spread(-3.0)
-            } else {
-                RectShadow::new(0.0, 0.0, 0.0).outer().spread(1.0)
-            }
-        }),
-        {
-            let (p, t) = (presentation.clone(), theme.tokens.clone());
-            scope.value([p.dependency(), t.dependency()], move || {
-                Brush::Solid(if p.get_val().is_sheet() {
-                    Color::rgba(0, 0, 0, 0.1)
-                } else {
-                    alpha(t.get_val().foreground, 0.1)
-                })
-            })
-        },
-    );
+    let (p, t) = (presentation.clone(), theme.tokens.clone());
+    // Shadow recipes depend on palette/side, not animation progress or viewport. Their list
+    // is retained; opening, dragging and fading never allocate shadow data each frame.
+    surface
+        .popup
+        .shadows(scope.value([p.dependency(), t.dependency()], move || {
+            super::shadows::layers(p.get_val(), &t.get_val())
+        }));
     let (paint, size, p) = (progress.clone(), size.clone(), presentation.clone());
     surface.popup.translate(&scope.cell(
         [paint.dependency(), size.dependency(), p.dependency()],

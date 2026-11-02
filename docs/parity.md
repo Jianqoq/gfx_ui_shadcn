@@ -730,3 +730,10 @@ controlled/veto/source replacement and theme/side behavior have focused evidence
 [Sheet](sheet.md) records shadow, rich-content and broader behavior/raster gates; the entry remains
 in_progress. Current inventory is 26 native entries and 38 pending; zero fully verified. This
 checkpoint is not App migration or retirement of the old component library.
+
+
+Sheet's shadow-lg now contains both installed CSS layers through Core's native shadow stack.
+The new profile regression failed first with the old one-layer capture; 224 actual shadow-edge
+samples now match within 2 RGB units, without changing the 352 matching layout boxes. Dialog's
+existing eight-window/72-box regression remains intact. This closes the primitive's one-layer
+limitation; broader component motion/composition/raster gates remain in_progress.

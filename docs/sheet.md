@@ -71,7 +71,7 @@ The standalone semantic tests also cover 639/640px, live sides/themes, source re
 controlled/canceled proposals, cross-window rejection, lifetime and paint-only motion.
 
 The saved native/browser evidence compares **352 actual boxes with maximum difference 0px**,
-64 backdrop/popup samples within 2 RGB units, and 128 actual text/close-icon ink checks. These
+64 backdrop/popup samples and 224 shadow-profile samples within 2 RGB units, and 128 actual text/close-icon ink checks. These
 checks do not assert identical text antialiasing. The browser reference explicitly applies its
 custom properties to the portal's actual document ancestor; main-only theme declarations would
 leave portaled popup colors unset and produce invalid comparison evidence.
@@ -80,14 +80,31 @@ leave portaled popup colors unset and produce invalid comparison evidence.
 
 ![Pinned official Sheet](screenshots/browser-sheets-nova-light-right.png)
 
-Release verification passes all **280 tests**, formatting and strict all-target release Clippy.
+Release verification passes all **282 tests**, formatting and strict all-target release Clippy.
 The shared-host refactor was additionally exercised through eight existing real Dialog windows;
 all 72 Dialog boxes still match their pinned browser reference within 0.019 logical pixels.
 
+## Complete popup shadow recipe
+
+The popup supplies both CSS layers in front-to-back order: (0 10px 15px -3px) and
+(0 4px 6px -4px), each black/10. CSS blur radii map to Gaussian sigma 7.5px and 3px.
+Core paints them back-to-front with independent geometry/color and an outer knockout. The
+single-layer limitation is fixed at the primitive, without a second layout or hit-test surface.
+Palette/side changes publish a retained list; viewport and animation progress are not dependencies
+of that list, so a fade/resize does not allocate a new shadow Vec each frame. Dialog retains its
+single foreground/10 hard ring through the same primitive.
+
+The added actual-image regression first failed 7 RGB units below the Top popup with the old
+single-layer native capture. Its seven distances now pass for every edge, style, mode and width:
+224 shadow-profile samples in total, with unchanged popup/part geometry. Core separately tests
+colored layer order, transparent interiors and disjoint opacity extents, including actual GPU
+captures at 1x/1.25x/2x DPI. A failed-first Core regression also fixes clear_shadow not requesting a
+frame; clearing/replacing/removing a source now retires all scalar/list observers correctly.
+
 ## Remaining parity
 
-The popup currently paints the dominant official shadow layer. Core's one-shadow Rect cannot
-yet represent the second CSS layer (0 4px 6px -4px); broader shadow/raster matching remains open.
+Both official shadow layers now paint through Core's generic retained shadow stack. Broad
+raster review remains open; the profile checks below are evidence for these actual cases.
 Rapid mid-transition reversal/retargeting and side changes, more nested/nonmodal/focus-policy/trigger relationships,
 pre-root handles, arbitrary render/standard attributes and unrestricted rich inline composition
 still need the full parity matrices. Shared Dialog's documented remaining cases also apply.

@@ -739,3 +739,11 @@ content. Its 200ms popup and 150ms backdrop are independent samples of one nativ
 actual popup completion owns removal. Header/Footer are authored containers with auto free-space
 placement, without a fixed-height workaround. Source geometry, native evidence and remaining
 parity gates are recorded in [Sheet](sheet.md).
+
+
+Popup shadow lists are authored in CSS front-to-back order and held as one native primitive
+property. Sheet supplies both shadow-lg layers; Dialog supplies its one foreground/10 layer.
+The recipe depends on side/palette, not viewport or animation progress. Core records borrowed
+layer data without per-frame Vec/brush copies, reuses one layout/hit/retained identity and unions
+all active layer extents for subtree opacity. This replaces the missing-layer primitive limitation;
+actual profiles and remaining full-component gates are tracked in [Sheet](sheet.md).

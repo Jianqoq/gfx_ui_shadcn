@@ -1,3 +1,4 @@
+mod shadows;
 mod skin;
 use super::{DialogOverlay, DialogPortal};
 use crate::{

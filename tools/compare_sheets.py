@@ -1,4 +1,5 @@
 """Compare actual official and native Sheet boxes and paint across edges, themes and breakpoints."""
+import math
 import json
 import sys
 from pathlib import Path
@@ -6,7 +7,7 @@ from png_pixels import read_png
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"artifacts"
 scenes=json.loads((root/"browser-sheets.json").read_text(encoding="utf-8"))
 ids={"content","header","title","description","fields","name-label","name","footer","save","cancel","sheet-close"}
-count=0;maximum=0.0;surfaces=0;ink_checks=0
+count=0;maximum=0.0;surfaces=0;ink_checks=0;shadow_samples=0
 assert len(scenes)==16
 for scene in scenes:
     style,mode,side=(scene[k] for k in ("style","mode","side"))
@@ -29,6 +30,13 @@ for scene in scenes:
         inside=(int(popup["x"])+8,int(popup["y"])+8)
         for x,y in (outside,inside):
             assert max(abs(a-b) for a,b in zip(reference(x,y),paint(x,y)))<=2,(name,"surface",x,y,reference(x,y),paint(x,y));surfaces+=1
+        for distance in (1,2,4,6,8,12,20):
+            if side=="top":x,y=width//2,math.ceil(popup["y"]+popup["height"])+distance
+            elif side=="bottom":x,y=width//2,math.floor(popup["y"])-distance-1
+            elif side=="right":x,y=math.floor(popup["x"])-distance-1,360
+            else:x,y=math.ceil(popup["x"]+popup["width"])+distance,360
+            assert max(abs(a-b) for a,b in zip(reference(x,y),paint(x,y)))<=2,(name,"shadow profile",distance,reference(x,y),paint(x,y))
+            shadow_samples+=1
         # These are actual glyph/icon contrast checks, not a claim of identical edge rasterization.
         background=paint(*inside)
         for id in ("title","description","name-label","sheet-close"):
@@ -37,4 +45,4 @@ for scene in scenes:
                 for x in range(max(0,int(b["x"])),min(width,int(b["x"]+b["width"]))):
                     if max(abs(a-bg) for a,bg in zip(paint(x,y),background))>20:ink+=1
             assert ink>3,(name,id,"missing actual text/icon ink");ink_checks+=1
-print(f"{count} Sheet boxes across 32 native windows match the official browser (max {maximum:.6f}px); {surfaces} surface and {ink_checks} glyph/icon checks passed")
+print(f"{count} Sheet boxes across 32 native windows match the official browser (max {maximum:.6f}px); {surfaces} surface and {ink_checks} glyph/icon and {shadow_samples} shadow-profile checks passed")

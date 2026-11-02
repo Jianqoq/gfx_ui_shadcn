@@ -1234,7 +1234,8 @@
         "examples/sheets.rs",
         "examples/sheets/scenario.rs",
         "reference/capture-sheets.mjs",
-        "tools/compare_sheets.py"
+        "tools/compare_sheets.py",
+        "src/dialog/content/shadows.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-sheets-nova-dark-bottom-narrow.png",
