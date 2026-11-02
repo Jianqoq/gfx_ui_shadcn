@@ -13,6 +13,18 @@ Port in progress. All 64 upstream component files are inventoried. An entry is c
 native implementation, semantic/edge tests and real rendered/interaction review. An upstream source
 copy is reference material, not a native implementation. See [parity](docs/parity.md).
 
+## Install component source
+
+```shell
+cargo install --git https://github.com/Jianqoq/gfx_ui_shadcn.git --locked cargo-gfx-ui-shadcn
+cargo gfx-ui-shadcn add button card dialog
+```
+
+This copies native component source, assets and necessary dependencies into your own Rust
+project. `init`, `list`, custom namespaces, workspace selection and safe source-conflict handling
+are described in [Source installer](docs/source-installer.md). Only existing native implementations
+are installable; their remaining parity status stays explicit.
+
 ## Local development
 
 gfx_ui is pinned to a Git commit, so no sibling checkout is required. Enable the platform backend (`--features dx12` on Windows,

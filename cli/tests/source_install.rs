@@ -1,0 +1,148 @@
+//! Compile and execute the sources in an independent Cargo workspace, not this library.
+use cargo_gfx_ui_shadcn::registry::Registry;
+use std::{
+    env, fs,
+    path::{Path, PathBuf},
+    process::{Command, Output},
+};
+
+fn cargo() -> std::ffi::OsString {
+    env::var_os("CARGO").unwrap_or_else(|| "cargo".into())
+}
+fn installed(root: &Path, arguments: &[&str]) -> Output {
+    let binary = Path::new(env!("CARGO_BIN_EXE_cargo-gfx-ui-shadcn"));
+    let mut paths = vec![binary.parent().unwrap().to_owned()];
+    paths.extend(env::split_paths(&env::var_os("PATH").unwrap_or_default()));
+    Command::new(cargo())
+        .arg("gfx-ui-shadcn")
+        .args(arguments)
+        .env("PATH", env::join_paths(paths).unwrap())
+        .current_dir(root)
+        .output()
+        .unwrap()
+}
+fn success(output: Output) -> String {
+    assert!(
+        output.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8(output.stdout).unwrap()
+}
+#[test]
+fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles_and_runs() {
+    let temp = tempfile::tempdir().unwrap();
+    let root = temp.path();
+    fs::write(
+        root.join("Cargo.toml"),
+        "[workspace]\nmembers=[\"app\",\"untouched\"]\nresolver=\"3\"\n",
+    )
+    .unwrap();
+    for name in ["app", "untouched"] {
+        let dir = root.join(name);
+        fs::create_dir_all(dir.join("src")).unwrap();
+        fs::write(
+            dir.join("Cargo.toml"),
+            format!("[package]\nname=\"{name}\"\nversion=\"0.1.0\"\nedition=\"2024\"\n"),
+        )
+        .unwrap();
+        fs::write(dir.join("src/main.rs"), "fn main() {}\n").unwrap();
+    }
+    let app = root.join("app");
+    let original = fs::read(app.join("Cargo.toml")).unwrap();
+    let untouched = fs::read(root.join("untouched/Cargo.toml")).unwrap();
+    success(installed(
+        root,
+        &["init", "-p", "app", "--module", "widgets", "--dry-run"],
+    ));
+    assert!(!app.join("src/widgets").exists());
+    assert_eq!(fs::read(app.join("Cargo.toml")).unwrap(), original);
+    success(installed(
+        root,
+        &["init", "-p", "app", "--module", "widgets"],
+    ));
+    success(installed(
+        root,
+        &["add", "-p", "app", "button", "card", "dialog"],
+    ));
+    // Incrementally adding every available component also exercises macro-based aliases,
+    // anchored popups and shared helper paths under the non-default namespace.
+    let registry = Registry::load().unwrap();
+    let mut arguments = vec!["add", "-p", "app"];
+    arguments.extend(
+        registry
+            .components()
+            .iter()
+            .filter(|c| c.native_module.is_some())
+            .map(|c| c.name.as_str()),
+    );
+    success(installed(root, &arguments));
+    let repeated = success(installed(root, &arguments));
+    assert!(!repeated.lines().any(|line| line.starts_with("write ")));
+    assert_eq!(
+        fs::read(root.join("untouched/Cargo.toml")).unwrap(),
+        untouched
+    );
+    assert!(!root.join("untouched/src/widgets").exists());
+    let manifest = fs::read_to_string(app.join("Cargo.toml")).unwrap();
+    assert!(!manifest.contains("gfx_ui_shadcn"));
+    fs::write(app.join("src/main.rs"), r#"
+pub mod widgets;
+use widgets::{button::{Button, ButtonProps, ButtonEvents}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
+use gfx_ui::{build::Widget, testing::with_build_context};
+fn main() {
+    let popup = with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut button = Button::build(ctx).unwrap();
+        button.configure(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default()).unwrap();
+        let mut card = Card::build(ctx).unwrap();
+        card.configure(ctx, &theme, CardProps::default()).unwrap();
+        Dialog::<()>::build(ctx).unwrap()
+    });
+    assert!(popup.context().state().is_err(), "a retained widget cannot retain a destroyed consumer window");
+}
+"#).unwrap();
+    // A different target directory avoids recursively waiting on the parent Cargo test lock.
+    let target = env::var_os("CARGO_TARGET_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../target"))
+        .join("source-consumer-tests");
+    success(
+        Command::new(cargo())
+            .args([
+                "rustc",
+                "--release",
+                "--offline",
+                "-p",
+                "app",
+                "--",
+                "-D",
+                "warnings",
+            ])
+            .env("CARGO_TARGET_DIR", &target)
+            .current_dir(root)
+            .output()
+            .unwrap(),
+    );
+    success(
+        Command::new(
+            target
+                .join("release")
+                .join(format!("app{}", env::consts::EXE_SUFFIX)),
+        )
+        .output()
+        .unwrap(),
+    );
+    let path = app.join("src/widgets/button.rs");
+    fs::write(&path, "// owned and changed by the application\n").unwrap();
+    let before = fs::read(app.join("Cargo.toml")).unwrap();
+    let output = installed(root, &["add", "-p", "app", "dialog"]);
+    assert!(!output.status.success());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("locally modified"));
+    assert_eq!(fs::read(app.join("Cargo.toml")).unwrap(), before);
+    assert_eq!(
+        fs::read_to_string(path).unwrap(),
+        "// owned and changed by the application\n"
+    );
+}
