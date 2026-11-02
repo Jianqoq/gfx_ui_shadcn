@@ -1678,10 +1678,32 @@
         "TabsTrigger",
         "tabsListVariants"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/tabs.rs",
+      "semantic_tests": [
+        "tests/tabs.rs",
+        "src/tabs/model/tests.rs",
+        "src/tabs/list/tests.rs",
+        "src/tabs/trigger/skin/shadow.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-tabs-nova-light-horizontal.png",
+        "docs/screenshots/native-tabs-nova-light-horizontal.png",
+        "docs/screenshots/browser-tabs-nova-light-vertical.png",
+        "docs/screenshots/native-tabs-nova-light-vertical.png",
+        "docs/screenshots/browser-tabs-nova-dark-horizontal.png",
+        "docs/screenshots/native-tabs-nova-dark-horizontal.png",
+        "docs/screenshots/browser-tabs-nova-dark-vertical.png",
+        "docs/screenshots/native-tabs-nova-dark-vertical.png",
+        "docs/screenshots/browser-tabs-vega-light-horizontal.png",
+        "docs/screenshots/native-tabs-vega-light-horizontal.png",
+        "docs/screenshots/browser-tabs-vega-light-vertical.png",
+        "docs/screenshots/native-tabs-vega-light-vertical.png",
+        "docs/screenshots/browser-tabs-vega-dark-horizontal.png",
+        "docs/screenshots/native-tabs-vega-dark-horizontal.png",
+        "docs/screenshots/browser-tabs-vega-dark-vertical.png",
+        "docs/screenshots/native-tabs-vega-dark-vertical.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": [
         "tabsListVariants"
       ]
