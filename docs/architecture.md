@@ -833,3 +833,14 @@ owner/window retires source watches even if a consumer retains the reading. Cons
 readings before layout, and SVG rejects a stale recording if the source changes afterward.
 Breadcrumb links use the same retargetable motion engine as the existing controls; decorative
 SVGs inherit native caller colors instead of binding a frozen theme token.
+
+
+Tabs keeps value ownership, remembered keyboard position and panel lifetime separate. Its
+uncontrolled fallback commits before automatic notifications; user proposals may be canceled.
+Numeric roving position survives blur and removal, including disabled focusable tabs. Active panel
+factories are lazy; a pending factory is weakly captured and logical Root retirement cancels work
+and releases user captures before physical widget boxes necessarily drop. All parts validate both
+window scope and owner lifetime before configuration. List input replacement retains the same
+outputs for live descendants; a new Root retires the previous context. Tabs Root inherits body
+text rather than resetting it to theme defaults. Source-derived padding belongs to List, not its
+triggers. See [Tabs](tabs.md) for browser-derived regressions and remaining full-fidelity gates.

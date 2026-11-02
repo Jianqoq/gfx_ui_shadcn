@@ -803,3 +803,6 @@ tests. Fifty-six independent browser samples verify the inherited color transiti
 custom-color captures verify separator/ellipsis currentColor paint. [Breadcrumb](breadcrumb.md)
 records the remaining RTL, arbitrary render and complete override gates. The inventory is now 30 in progress, 34 pending and zero fully
 verified; the whole registry, App migration and legacy dependency retirement remain open.
+
+
+Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).

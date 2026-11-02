@@ -1,0 +1,3424 @@
+[
+  {
+    "kind": "manual",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "manual",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "auto",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [
+          "default-password",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [
+          "default-password",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "auto",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [
+          "default-password",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [
+          "default-password",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "controlled",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "controlled",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "veto",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "veto",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "implicit",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "implicit",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-account"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-password"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-billing"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "account",
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "explicit-disabled",
+    "rtl": false,
+    "entry": "default-locked",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "explicit-disabled",
+    "rtl": true,
+    "entry": "default-locked",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [
+          "default-locked",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-locked",
+          "line-panel-locked"
+        ],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-account",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-password",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing",
+          "line-locked"
+        ],
+        "panels": [
+          "default-panel-billing",
+          "line-panel-locked"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "null",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing"
+        ],
+        "panels": [
+          "default-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing"
+        ],
+        "panels": [
+          "default-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account"
+        ],
+        "panels": [
+          "default-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password"
+        ],
+        "panels": [
+          "default-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing"
+        ],
+        "panels": [
+          "default-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "left"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "null",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [],
+        "panels": [],
+        "events": []
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [
+          "default-billing"
+        ],
+        "panels": [
+          "default-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [
+          "default-billing"
+        ],
+        "panels": [
+          "default-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [
+          "default-account"
+        ],
+        "panels": [
+          "default-panel-account"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [
+          "default-password"
+        ],
+        "panels": [
+          "default-panel-password"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [
+          "default-billing"
+        ],
+        "panels": [
+          "default-panel-billing"
+        ],
+        "events": [
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "none",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "account",
+            "reason": "none",
+            "direction": "right"
+          },
+          {
+            "name": "default",
+            "value": "password",
+            "reason": "disabled",
+            "direction": "none"
+          },
+          {
+            "name": "default",
+            "value": "billing",
+            "reason": "missing",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "all-disabled",
+    "rtl": false,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-password",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowRight",
+        "focused": "default-locked",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "all-disabled",
+    "rtl": true,
+    "entry": "default-account",
+    "steps": [
+      {
+        "action": "initial",
+        "focused": null,
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-password",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "ArrowLeft",
+        "focused": "default-locked",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "End",
+        "focused": "default-billing",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Enter",
+        "focused": "default-billing",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Home",
+        "focused": "default-account",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "Space",
+        "focused": "default-account",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "disable",
+        "focused": "disable",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      },
+      {
+        "action": "remove",
+        "focused": "remove",
+        "selected": [],
+        "panels": [],
+        "events": [
+          {
+            "name": "default",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          },
+          {
+            "name": "line",
+            "value": null,
+            "reason": "initial",
+            "direction": "none"
+          }
+        ]
+      }
+    ]
+  }
+]

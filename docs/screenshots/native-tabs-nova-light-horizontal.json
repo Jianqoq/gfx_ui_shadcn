@@ -1,0 +1,230 @@
+[
+  {
+    "box": {
+      "height": 520.0,
+      "width": 640.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "events",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 100.0,
+      "width": 520.0,
+      "x": 24.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "default-root",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 282.2060546875,
+      "x": 24.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "default-list",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 70.041015625,
+      "x": 27.0,
+      "y": 75.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 79.583984375,
+      "x": 97.041015625,
+      "y": 75.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-password",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 72.1806640625,
+      "x": 176.625,
+      "y": 75.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-locked",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 54.400390625,
+      "x": 248.8056640625,
+      "y": 75.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-billing",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 520.0,
+      "x": 24.0,
+      "y": 112.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-panel-account",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 82.5048828125,
+      "x": 24.0,
+      "y": 140.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-action-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 100.0,
+      "width": 520.0,
+      "x": 24.0,
+      "y": 196.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "line-root",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 294.2060546875,
+      "x": 24.0,
+      "y": 196.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "line-list",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 70.041015625,
+      "x": 27.0,
+      "y": 199.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 79.583984375,
+      "x": 101.041015625,
+      "y": 199.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-password",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 72.1806640625,
+      "x": 184.625,
+      "y": 199.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-locked",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 25.0,
+      "width": 54.400390625,
+      "x": 260.8056640625,
+      "y": 199.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-billing",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 520.0,
+      "x": 24.0,
+      "y": 236.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-panel-account",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 82.5048828125,
+      "x": 24.0,
+      "y": 264.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-action-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 142.3193359375,
+      "x": 24.0,
+      "y": 320.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "disable",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 145.046875,
+      "x": 174.3193359375,
+      "y": 320.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "remove",
+    "invokable": true
+  }
+]

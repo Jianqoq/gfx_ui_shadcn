@@ -61,3 +61,6 @@ Native Sheet and shared modal behavior, including actual edge/breakpoint evidenc
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).
+
+
+Native typed Tabs and actual official-browser interaction/layout evidence: [Tabs](docs/tabs.md).

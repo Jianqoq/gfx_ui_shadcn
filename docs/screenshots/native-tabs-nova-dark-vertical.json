@@ -1,0 +1,230 @@
+[
+  {
+    "box": {
+      "height": 520.0,
+      "width": 640.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "events",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 110.0,
+      "width": 520.0,
+      "x": 24.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "default-root",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 110.0,
+      "width": 85.583984375,
+      "x": 24.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "default-list",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 75.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 101.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-password",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 127.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-locked",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 153.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-billing",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 110.0,
+      "width": 426.416015625,
+      "x": 117.583984375,
+      "y": 72.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-panel-account",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 82.5048828125,
+      "x": 117.583984375,
+      "y": 100.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "default-action-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 122.0,
+      "width": 520.0,
+      "x": 24.0,
+      "y": 206.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "line-root",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 122.0,
+      "width": 85.583984375,
+      "x": 24.0,
+      "y": 206.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "line-list",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 209.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 239.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-password",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 269.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-locked",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 26.0,
+      "width": 79.583984375,
+      "x": 27.0,
+      "y": 299.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-billing",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 122.0,
+      "width": 426.416015625,
+      "x": 117.583984375,
+      "y": 206.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-panel-account",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 82.5048828125,
+      "x": 117.583984375,
+      "y": 234.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "line-action-account",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 142.3193359375,
+      "x": 24.0,
+      "y": 352.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "disable",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 145.046875,
+      "x": 174.3193359375,
+      "y": 352.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "remove",
+    "invokable": true
+  }
+]
