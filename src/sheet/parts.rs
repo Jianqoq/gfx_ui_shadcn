@@ -34,7 +34,7 @@ impl SheetTitle {
     ) -> anyhow::Result<()> {
         context.validate_window(ctx)?;
         self.configure(theme, text);
-        context.register_title(ctx, self.id(), &self.bindings)
+        context.register_text(ctx, self.id(), true, &self.bindings)
     }
     pub fn configure(&mut self, theme: &Theme, text: &str) {
         self.bindings.clear();

@@ -1,0 +1,98 @@
+[
+  {
+    "box": {
+      "height": 20.0,
+      "width": 46.470703125,
+      "x": 24.0,
+      "y": 24.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-cancel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 24.0,
+      "y": 64.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 200.5732421875,
+      "x": 24.0,
+      "y": 104.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 46.470703125,
+      "x": 24.5,
+      "y": 144.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-fractional",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 46.470703125,
+      "x": 344.0,
+      "y": 24.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-cancel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 344.0,
+      "y": 64.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 200.5732421875,
+      "x": 344.0,
+      "y": 104.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 46.470703125,
+      "x": 344.5,
+      "y": 144.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-fractional",
+    "invokable": false
+  }
+]

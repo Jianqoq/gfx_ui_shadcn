@@ -1,0 +1,197 @@
+//! Window-local structural selectors shared by native component families, never layout offsets.
+use crate::bindings::Bindings;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    layout::LayoutTreeScope,
+    var::StateCell,
+};
+use std::{
+    cell::{Cell, RefCell},
+    collections::HashMap,
+    rc::{Rc, Weak},
+};
+pub(crate) trait Family: Sized + 'static {
+    const NAME: &'static str;
+    type Kind: Copy + 'static;
+    type Scope: Copy + PartialEq + 'static;
+    type Facts: Copy + Default + PartialEq + 'static;
+    fn compute(
+        ctx: &BuildContext,
+        live: &Entries<Self>,
+    ) -> gfx_ui::errors::Result<HashMap<ElementId, Self::Facts>>;
+}
+pub(crate) type Entries<F> = HashMap<ElementId, Rc<Entry<F>>>;
+pub(crate) struct Entry<F: Family> {
+    pub id: ElementId,
+    pub kind: F::Kind,
+    pub scope: Cell<Option<F::Scope>>,
+    alive: Cell<bool>,
+    facts: StateCell<F::Facts>,
+}
+struct Index<F: Family> {
+    entries: RefCell<HashMap<ElementId, Weak<Entry<F>>>>,
+    revision: Cell<u64>,
+    prepared: Cell<Option<(u64, u64)>>,
+    redraw: Weak<Cell<bool>>,
+}
+impl<F: Family> Index<F> {
+    fn new(redraw: Weak<Cell<bool>>) -> Self {
+        Self {
+            entries: RefCell::default(),
+            revision: Cell::new(0),
+            prepared: Cell::new(None),
+            redraw,
+        }
+    }
+    fn changed(&self) {
+        self.revision.set(self.revision.get().wrapping_add(1));
+        if let Some(signal) = self.redraw.upgrade() {
+            signal.set(true);
+        }
+    }
+    fn refresh(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        let key = (ctx.tree.structure_generation(), self.revision.get());
+        if self.prepared.get() == Some(key) {
+            return Ok(());
+        }
+        let live: Entries<F> = self
+            .entries
+            .borrow()
+            .iter()
+            .filter_map(|(&id, weak)| {
+                weak.upgrade()
+                    .filter(|e| e.alive.get() && ctx.tree.has_node(id))
+                    .map(|e| (id, e))
+            })
+            .collect();
+        let facts = F::compute(ctx, &live)?;
+        self.prepared.set(Some(key));
+        // Clients compute private style facts. Publishing never holds membership borrows or
+        // performs layout; actual Taffy geometry and explicit caller declarations stay authoritative.
+        for (id, facts) in facts {
+            if let Some(entry) = live.get(&id) {
+                entry.facts.set_if_changed(facts);
+            }
+        }
+        Ok(())
+    }
+}
+fn retire<F: Family>(index: &Weak<Index<F>>, entry: &Weak<Entry<F>>) {
+    if let Some(entry) = entry.upgrade()
+        && entry.alive.replace(false)
+        && let Some(index) = index.upgrade()
+    {
+        // A stale alias/teardown lease cannot erase a newer registration reusing the same root.
+        if index
+            .entries
+            .borrow()
+            .get(&entry.id)
+            .is_some_and(|current| current.ptr_eq(&Rc::downgrade(&entry)))
+        {
+            index.entries.borrow_mut().remove(&entry.id);
+            index.changed();
+        }
+    }
+}
+struct Retirement<F: Family> {
+    index: Weak<Index<F>>,
+    entry: Weak<Entry<F>>,
+}
+impl<F: Family> Drop for Retirement<F> {
+    fn drop(&mut self) {
+        retire(&self.index, &self.entry)
+    }
+}
+pub(crate) struct Part<F: Family> {
+    index: Weak<Index<F>>,
+    entry: Rc<Entry<F>>,
+    window: LayoutTreeScope,
+    pub bindings: Bindings,
+}
+impl<F: Family> Drop for Part<F> {
+    fn drop(&mut self) {
+        retire(&self.index, &Rc::downgrade(&self.entry))
+    }
+}
+impl<F: Family> Part<F> {
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        kind: F::Kind,
+    ) -> gfx_ui::errors::Result<Self> {
+        let id = root.id();
+        let redraw = Rc::downgrade(&root.get_base().get_redraw_signal());
+        let index = ctx.window_shared(|| Index::<F>::new(redraw));
+        let entry = Rc::new(Entry {
+            id,
+            kind,
+            scope: Cell::new(None),
+            alive: Cell::new(true),
+            facts: StateCell::new(F::Facts::default()),
+        });
+        let shared = index.upgrade().expect("window owns structural index");
+        shared
+            .entries
+            .borrow_mut()
+            .insert(id, Rc::downgrade(&entry));
+        shared.changed();
+        let part = Self {
+            index,
+            entry,
+            window: ctx.tree.scope().clone(),
+            bindings: Bindings::default(),
+        };
+        let retirement = Retirement {
+            index: part.index.clone(),
+            entry: Rc::downgrade(&part.entry),
+        };
+        ctx.on_unmount(id, move |_| {
+            drop(retirement);
+            Ok(())
+        })?;
+        part.bindings.attach(ctx, id)?;
+        Ok(part)
+    }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.window == *ctx.tree.scope(),
+            "{} part belongs to another window",
+            F::NAME
+        );
+        anyhow::ensure!(
+            self.entry.alive.get() && ctx.tree.has_node(self.entry.id),
+            "{} part has retired",
+            F::NAME
+        );
+        Ok(())
+    }
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.validate(ctx)?;
+        self.index
+            .upgrade()
+            .ok_or_else(|| anyhow::anyhow!("{} window has retired", F::NAME))?
+            .refresh(ctx)
+    }
+    pub fn kind(&self) -> F::Kind {
+        self.entry.kind
+    }
+    pub fn facts(&self) -> StateCell<F::Facts> {
+        self.entry.facts.clone()
+    }
+    pub fn bind_scope_source(&self, source: &StateCell<F::Scope>) {
+        let entry = Rc::downgrade(&self.entry);
+        let index = self.index.clone();
+        self.bindings.watch(source, move |scope| {
+            if let Some(entry) = entry.upgrade().filter(|e| e.alive.get())
+                && entry.scope.replace(Some(scope)) != Some(scope)
+                && let Some(index) = index.upgrade()
+            {
+                index.changed();
+            }
+        });
+    }
+}
+
+#[cfg(test)]
+mod tests;

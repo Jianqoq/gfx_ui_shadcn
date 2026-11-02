@@ -62,7 +62,7 @@ pub struct DialogSurface<W: Widget + StyleExt + 'static = DynChildren> {
     pub close: Button,
 }
 
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct DialogContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: DialogPortal<DialogSurface<W>>,
@@ -70,10 +70,17 @@ pub struct DialogContent<W: Widget + StyleExt + 'static = DynChildren> {
     bindings: Bindings,
     #[default(StateCell::new((0.0,0.0)))]
     popup_size: StateCell<(f32, f32)>,
+    #[default(None)]
+    structural: Option<crate::popup_parts::Part>,
 }
 impl<W: Widget + StyleExt + 'static> DialogContent<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.structural = Some(crate::popup_parts::Part::new(
+            ctx,
+            self.root.content.popup.as_ref(),
+            crate::popup_parts::Kind::Content,
+        )?);
         let measured = self.popup_size.clone();
         let popup = self.popup_id();
         self.root.content.popup.on_layout_update(ctx, move |e| {
@@ -81,6 +88,9 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
             Ok(())
         });
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.structural.as_ref().unwrap().prepare(ctx)
     }
     pub fn popup_id(&self) -> ElementId {
         self.root.content.popup.id()
@@ -118,6 +128,9 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
             .cloned()
             .unwrap_or_else(|| self.root.viewport_source());
         self.root.configure_viewport(props.viewport);
+        let structural = self.structural.as_ref().unwrap();
+        structural.bindings.clear();
+        crate::popup_parts::bind_content(structural, presentation, &viewport);
         let surface = &mut self.root.content;
         ctx.set_scroll_parent(
             surface.root.id(),

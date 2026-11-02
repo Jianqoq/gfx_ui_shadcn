@@ -1,0 +1,122 @@
+[
+  {
+    "box": {
+      "height": 187.0,
+      "width": 384.0,
+      "x": 288.0,
+      "y": 266.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 155.0,
+      "width": 352.0,
+      "x": 304.0,
+      "y": 282.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "phase",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 90.0,
+      "width": 352.0,
+      "x": 304.0,
+      "y": 282.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 40.0,
+      "width": 40.0,
+      "x": 304.0,
+      "y": 282.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "media",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 24.0,
+      "x": 312.0,
+      "y": 290.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "icon",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 360.0,
+      "y": 282.5
+    },
+    "focusable": false,
+    "heading": 2,
+    "id": "title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 360.0,
+      "y": 312.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 65.0,
+      "width": 384.0,
+      "x": 288.0,
+      "y": 388.5
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 68.470703125,
+      "x": 497.0244140625,
+      "y": 405.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "cancel",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 82.5048828125,
+      "x": 573.4951171875,
+      "y": 405.5
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "action",
+    "invokable": true
+  }
+]

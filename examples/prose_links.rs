@@ -305,7 +305,6 @@ fn main() -> anyhow::Result<()> {
         title: "shadcn/ui - Native prose links".into(),
         width: 920,
         height: 640,
-        pixel_align: false,
         default_font: Some(FONT_FAMILY),
         base_color: gfx_ui::Color::WHITE,
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,

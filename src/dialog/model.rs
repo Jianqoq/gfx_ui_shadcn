@@ -131,13 +131,14 @@ impl<P: Clone + 'static> DialogContext<P> {
     pub(crate) fn validate_window(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx).map(|_| ())
     }
-    pub(crate) fn register_title(
+    pub(crate) fn register_text(
         &self,
         ctx: &BuildContext,
         id: ElementId,
+        title: bool,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
-        self.validate(ctx)?.register_label(id, true, bindings);
+        self.validate(ctx)?.register_label(id, title, bindings);
         Ok(())
     }
     pub fn close_events(&self) -> ButtonEvents {
@@ -281,8 +282,23 @@ impl<P: Clone + 'static> Model<P> {
         self.0.lifecycle.initial_focus.set(initial);
         self.live_scope_options()
     }
+    pub fn effective_modal(&self) -> super::DialogModal {
+        if self.0.presentation.get_val().is_alert() {
+            super::DialogModal::Modal
+        } else {
+            self.state().modal.get_val()
+        }
+    }
+    pub fn pointer_dismissal_disabled(&self) -> bool {
+        self.0.presentation.get_val().is_alert() || self.state().disable_pointer_dismissal.get_val()
+    }
     pub fn live_scope_options(&self) -> gfx_ui::scene::focus_scope::FocusScopeOptions {
-        focus::options(&self.state(), self.0.lifecycle.initial_focus.get())
+        focus::options(
+            &self.state(),
+            self.0.lifecycle.initial_focus.get(),
+            self.effective_modal(),
+            self.pointer_dismissal_disabled(),
+        )
     }
     pub fn final_focus_target(
         &self,
@@ -418,6 +434,32 @@ impl<P: Clone + 'static> Model<P> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn alert_policy_forces_modal_and_no_pointer_dismissal_without_mutating_application_state() {
+        let model = super::Model::<()>::default();
+        let state = model.state();
+        state.open.set(true);
+        state.modal.set(super::super::DialogModal::NonModal);
+        state.disable_pointer_dismissal.set(false);
+        model
+            .0
+            .presentation
+            .set(super::super::Presentation::Alert { small: false });
+        let options = model.live_scope_options();
+        assert!(options.trap_focus);
+        assert!(options.isolate_semantics);
+        assert!(!options.dismiss_on_focus_out);
+        assert!(options.dismiss_on_escape);
+        assert!(model.requires_document_scroll_lock());
+        assert!(model.pointer_dismissal_disabled());
+        assert_eq!(state.modal.get_val(), super::super::DialogModal::NonModal);
+        assert!(!state.disable_pointer_dismissal.get_val());
+        model.0.presentation.set(super::super::Presentation::Dialog);
+        assert!(!model.live_scope_options().trap_focus);
+        assert!(!model.requires_document_scroll_lock());
+        assert!(!model.pointer_dismissal_disabled());
+    }
+
     use super::*;
     use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
     #[test]

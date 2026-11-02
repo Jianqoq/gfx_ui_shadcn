@@ -1,0 +1,5 @@
+{
+  "events": "true:trigger-press;",
+  "kind": "controlled",
+  "open": false
+}

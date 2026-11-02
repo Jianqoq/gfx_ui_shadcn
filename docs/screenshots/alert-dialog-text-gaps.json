@@ -1,0 +1,1090 @@
+[
+  {
+    "case": "alert-dialogs-nova-light-default-plain",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 304.0,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 304,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-plain",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 345.0712890625,
+      "x": 304.0,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 304,
+      "y": 312.5,
+      "width": 352,
+      "height": 60
+    },
+    "max_delta": 6.9287109375
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 262.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 262.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 292.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 292.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-media",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 360.0,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 360,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 360.0,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 360,
+      "y": 312.5,
+      "width": 296,
+      "height": 60
+    },
+    "max_delta": 37.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 289.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 289.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-default-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 319.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 319.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-plain",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 385.7421875,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 386.53125,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-plain",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 336,
+      "y": 312.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 312.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-media",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 385.7421875,
+      "y": 309.5
+    },
+    "browser": {
+      "x": 386.53125,
+      "y": 309.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 339.5
+    },
+    "browser": {
+      "x": 336,
+      "y": 339.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 309.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 309.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-light-sm-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 339.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 339.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-plain",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 304.0,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 304,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-plain",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 345.0712890625,
+      "x": 304.0,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 304,
+      "y": 312.5,
+      "width": 352,
+      "height": 60
+    },
+    "max_delta": 6.9287109375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 262.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 262.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 292.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 292.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-media",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 360.0,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 360,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 360.0,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 360,
+      "y": 312.5,
+      "width": 296,
+      "height": 60
+    },
+    "max_delta": 37.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 289.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 289.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-default-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 319.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 319.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-plain",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 385.7421875,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 386.53125,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-plain",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 336,
+      "y": 312.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 282.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 282.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 312.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 312.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-media",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 385.7421875,
+      "y": 309.5
+    },
+    "browser": {
+      "x": 386.53125,
+      "y": 309.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 339.5
+    },
+    "browser": {
+      "x": 336,
+      "y": 339.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 24.0,
+      "width": 188.515625,
+      "x": 145.7421875,
+      "y": 309.5
+    },
+    "browser": {
+      "x": 146.53125,
+      "y": 309.5,
+      "width": 186.9375,
+      "height": 24
+    },
+    "max_delta": 1.578125
+  },
+  {
+    "case": "alert-dialogs-nova-dark-sm-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 339.5
+    },
+    "browser": {
+      "x": 96,
+      "y": 339.5,
+      "width": 288,
+      "height": 60
+    },
+    "max_delta": 29.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-plain",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 248.0,
+      "y": 293.0
+    },
+    "browser": {
+      "x": 248,
+      "y": 293,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-plain",
+    "part": "description",
+    "native": {
+      "height": 40.0,
+      "width": 423.376953125,
+      "x": 248.0,
+      "y": 327.0
+    },
+    "browser": {
+      "x": 248,
+      "y": 327,
+      "width": 464,
+      "height": 40
+    },
+    "max_delta": 40.623046875
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 261.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 261,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 295.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 295,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-media",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 336.0,
+      "y": 283.0
+    },
+    "browser": {
+      "x": 336,
+      "y": 283,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 345.0712890625,
+      "x": 336.0,
+      "y": 317.0
+    },
+    "browser": {
+      "x": 336,
+      "y": 317,
+      "width": 376,
+      "height": 60
+    },
+    "max_delta": 30.9287109375
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 300.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 300,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-default-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 334.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 334,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-plain",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 373.9599609375,
+      "y": 283.0
+    },
+    "browser": {
+      "x": 375.71875,
+      "y": 283,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-plain",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 317.0
+    },
+    "browser": {
+      "x": 344,
+      "y": 317,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 283.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 283,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 317.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 317,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-media",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 373.9599609375,
+      "y": 322.0
+    },
+    "browser": {
+      "x": 375.71875,
+      "y": 322,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 356.0
+    },
+    "browser": {
+      "x": 344,
+      "y": 356,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 322.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 322,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-light-sm-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 356.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 356,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-plain",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 248.0,
+      "y": 293.0
+    },
+    "browser": {
+      "x": 248,
+      "y": 293,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-plain",
+    "part": "description",
+    "native": {
+      "height": 40.0,
+      "width": 423.376953125,
+      "x": 248.0,
+      "y": 327.0
+    },
+    "browser": {
+      "x": 248,
+      "y": 327,
+      "width": 464,
+      "height": 40
+    },
+    "max_delta": 40.623046875
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 261.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 261,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 295.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 295,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-media",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 336.0,
+      "y": 283.0
+    },
+    "browser": {
+      "x": 336,
+      "y": 283,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 345.0712890625,
+      "x": 336.0,
+      "y": 317.0
+    },
+    "browser": {
+      "x": 336,
+      "y": 317,
+      "width": 376,
+      "height": 60
+    },
+    "max_delta": 30.9287109375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 300.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 300,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-default-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 334.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 334,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-plain",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 373.9599609375,
+      "y": 283.0
+    },
+    "browser": {
+      "x": 375.71875,
+      "y": 283,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-plain",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 317.0
+    },
+    "browser": {
+      "x": 344,
+      "y": 317,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-plain-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 283.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 283,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-plain-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 317.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 317,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-media",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 373.9599609375,
+      "y": 322.0
+    },
+    "browser": {
+      "x": 375.71875,
+      "y": 322,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-media",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 350.91357421875,
+      "y": 356.0
+    },
+    "browser": {
+      "x": 344,
+      "y": 356,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-media-narrow",
+    "part": "title",
+    "native": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 322.0
+    },
+    "browser": {
+      "x": 135.71875,
+      "y": 322,
+      "width": 208.5625,
+      "height": 28
+    },
+    "max_delta": 3.517578125
+  },
+  {
+    "case": "alert-dialogs-vega-dark-sm-media-narrow",
+    "part": "description",
+    "native": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 356.0
+    },
+    "browser": {
+      "x": 104,
+      "y": 356,
+      "width": 272,
+      "height": 60
+    },
+    "max_delta": 13.8271484375
+  }
+]

@@ -54,7 +54,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface
         .root
         .align_items(&scope.cell([p.dependency()], move || match p.get_val() {
-            Presentation::Dialog => align_center(),
+            Presentation::Dialog | Presentation::Alert { .. } => align_center(),
             Presentation::Right => align_end(),
             _ => align_start(),
         }));
@@ -62,7 +62,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface
         .root
         .justify_content(&scope.cell([p.dependency()], move || match p.get_val() {
-            Presentation::Dialog => justify_center(),
+            Presentation::Dialog | Presentation::Alert { .. } => justify_center(),
             Presentation::Bottom => gfx_ui::lib::taffy::JustifyContent::FLEX_END,
             _ => gfx_ui::lib::taffy::JustifyContent::FLEX_START,
         }));
@@ -77,10 +77,17 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                 tokens.get_val().radius * 1.4
             })
         }));
+    let semantics = surface.popup.semantics_handle();
+    scope.watch(presentation, move |p| {
+        semantics.set_role(if p.is_alert() {
+            SemanticRole::AlertDialog
+        } else {
+            SemanticRole::Dialog
+        })
+    });
     let tokens = theme.tokens.clone();
     surface
         .popup
-        .semantic_role(SemanticRole::Dialog)
         .flex_direction(flex_column())
         .opacity(progress)
         .color(scope.value([tokens.dependency()], move || {
@@ -106,7 +113,15 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         move || {
             let w = v.get_val().0;
             let p = p.get_val();
-            if p == Presentation::Dialog {
+            if let Presentation::Alert { small } = p {
+                LengthPercentageAuto::length(if small || w < 640.0 {
+                    320.0
+                } else if style.get_val() == Style::Nova {
+                    384.0
+                } else {
+                    512.0
+                })
+            } else if p == Presentation::Dialog {
                 LengthPercentageAuto::length(if w < 640.0 {
                     (w - 32.0).max(0.0)
                 } else if style.get_val() == Style::Nova {
@@ -133,6 +148,14 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                 24.0
             })
         }));
+    let p = presentation.clone();
+    surface.body.display(&scope.cell([p.dependency()], move || {
+        if p.get_val().is_alert() {
+            gfx_ui::lib::taffy::Display::Grid
+        } else {
+            gfx_ui::lib::taffy::Display::Flex
+        }
+    }));
     let (p, style) = (presentation.clone(), theme.style.clone());
     surface
         .body
@@ -180,6 +203,11 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         .shadows(scope.value([p.dependency(), t.dependency()], move || {
             super::shadows::layers(p.get_val(), &t.get_val())
         }));
+    // Fit resting UI ink, but preserve continuous fractional motion throughout the transition.
+    let paint = progress.clone();
+    surface
+        .popup
+        .pixel_snap_scope(&scope.cell([paint.dependency()], move || paint.get_val() == 1.0));
     let (paint, size, p) = (progress.clone(), size.clone(), presentation.clone());
     surface.popup.translate(&scope.cell(
         [paint.dependency(), size.dependency(), p.dependency()],
@@ -190,7 +218,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                 Presentation::Bottom => Affine::translate((0.0, 40.0 * remaining)),
                 Presentation::Left => Affine::translate((-40.0 * remaining, 0.0)),
                 Presentation::Right => Affine::translate((40.0 * remaining, 0.0)),
-                Presentation::Dialog => {
+                Presentation::Dialog | Presentation::Alert { .. } => {
                     let scale = 0.95 + 0.05 * paint.get_val();
                     let (w, h) = size.get_val();
                     Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))

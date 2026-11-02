@@ -747,3 +747,25 @@ The recipe depends on side/palette, not viewport or animation progress. Core rec
 layer data without per-frame Vec/brush copies, reuses one layout/hit/retained identity and unions
 all active layer extents for subtree opacity. This replaces the missing-layer primitive limitation;
 actual profiles and remaining full-component gates are tracked in [Sheet](sheet.md).
+
+
+### Window-local structural selectors and Alert Dialog
+
+Card and popup families share the private part_index ownership/cache engine. It stores weak native
+root registrations in the window, publishes family-specific facts only when topology or semantic
+scope changes, and never invents a layout root. Fixed frames and same-breakpoint pixel resizes
+reuse the facts. Replaced bindings retire; stale teardown leases cannot erase a newer registration
+of the same element. Whole-window/node removal retires parts even when callers retain their wrappers.
+Popup grouping stops at each actual Content portal, so logical nesting does not leak outer selectors.
+Family rules remain separate from common membership/cache ownership and from skin declarations.
+
+AlertDialog uses Dialog's actual controller, timeline and host. Presentation forces its effective
+modal/no-pointer-dismiss policy without rewriting application state; Action stays an ordinary
+Button and Cancel uses Close. The distinct native role reaches accessibility. Independent parts,
+real native/browser cases and remaining gates are tracked in [Alert Dialog](alert-dialog.md).
+
+Native acceptance windows use the normal fitted UI paint policy. Comparing exact browser layout
+boxes is not a reason to disable paint fitting: hit and semantic geometry remain exact. Windows
+Core's declared grayscale mask policy is shared across stable, resize and capture renderers.
+Presentation scopes allow continuous fractional motion and restore fitting at completion. The
+actual reported text defect and failed-first regressions are recorded in [Text clarity](text-clarity.md).

@@ -237,14 +237,15 @@ impl<P: Clone + 'static> Dialog<P> {
                                 let reason = match e.event.source {
                                     DismissSource::Escape => super::DialogChangeReason::EscapeKey,
                                     DismissSource::Backdrop | DismissSource::OutsidePointer
-                                        if !state.disable_pointer_dismissal.get_val() =>
+                                        if !model.pointer_dismissal_disabled() =>
                                     {
                                         super::DialogChangeReason::OutsidePress
                                     }
                                     DismissSource::FocusOut {
                                         origin: FocusOrigin::KeyboardNavigation { reverse: false },
-                                    } if state.modal.get_val() == super::DialogModal::NonModal
-                                        && !state.disable_pointer_dismissal.get_val() =>
+                                    } if model.effective_modal()
+                                        == super::DialogModal::NonModal
+                                        && !model.pointer_dismissal_disabled() =>
                                     {
                                         super::DialogChangeReason::FocusOut
                                     }
@@ -264,9 +265,7 @@ impl<P: Clone + 'static> Dialog<P> {
                             move |_| {
                                 let model = outside.model()?;
                                 let state = model.state();
-                                if state.open.get_val()
-                                    && !state.disable_pointer_dismissal.get_val()
-                                {
+                                if state.open.get_val() && !model.pointer_dismissal_disabled() {
                                     model.request(
                                         false,
                                         super::DialogChangeReason::OutsidePress,

@@ -737,3 +737,18 @@ The new profile regression failed first with the old one-layer capture; 224 actu
 samples now match within 2 RGB units, without changing the 352 matching layout boxes. Dialog's
 existing eight-window/72-box regression remains intact. This closes the primitive's one-layer
 limitation; broader component motion/composition/raster gates remain in_progress.
+
+
+## Alert Dialog and native clarity
+
+All twelve AlertDialog exports now have native parts using the shared modal controller and a
+window-local structural selector cache. Thirty-two actual windows exercise the source size/media,
+breakpoint, theme and interaction matrix. This entry remains in_progress: measured text-box,
+automatic SVG defaults and broader arbitrary-content/state cases remain open. See
+[Alert Dialog](alert-dialog.md) for precise evidence and gaps.
+
+The reported native text softness had two independently reproduced configuration causes: unfitted
+fractional paint and a Windows UI RGB-mask default. Core now provides fitted resting UI paint and
+a consistent declared grayscale policy. Actual primitive/window images and GPU regressions pass;
+[Text clarity](text-clarity.md) preserves the original comparison and reproduction steps. Neither
+this fix nor the current native module count completes the full registry or App migration.

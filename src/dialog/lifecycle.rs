@@ -247,7 +247,7 @@ impl<P: Clone + 'static> Model<P> {
         let state = self.state();
         self.0.alive.get()
             && state.open.get_val()
-            && state.modal.get_val() == super::DialogModal::Modal
+            && self.effective_modal() == super::DialogModal::Modal
             && self.0.lifecycle.phase.get() != DialogStatus::Failed
     }
     pub fn prepare(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "light-cancel",
+    "box": {
+      "x": 24,
+      "y": 24,
+      "width": 46.484375,
+      "height": 20
+    }
+  },
+  {
+    "id": "light-title",
+    "box": {
+      "x": 24,
+      "y": 64,
+      "width": 186.9375,
+      "height": 24
+    }
+  },
+  {
+    "id": "light-description",
+    "box": {
+      "x": 24,
+      "y": 104,
+      "width": 200.578125,
+      "height": 20
+    }
+  },
+  {
+    "id": "light-fractional",
+    "box": {
+      "x": 24.5,
+      "y": 144.5,
+      "width": 46.484375,
+      "height": 20
+    }
+  },
+  {
+    "id": "dark-cancel",
+    "box": {
+      "x": 344,
+      "y": 24,
+      "width": 46.484375,
+      "height": 20
+    }
+  },
+  {
+    "id": "dark-title",
+    "box": {
+      "x": 344,
+      "y": 64,
+      "width": 186.9375,
+      "height": 24
+    }
+  },
+  {
+    "id": "dark-description",
+    "box": {
+      "x": 344,
+      "y": 104,
+      "width": 200.578125,
+      "height": 20
+    }
+  },
+  {
+    "id": "dark-fractional",
+    "box": {
+      "x": 344.5,
+      "y": 144.5,
+      "width": 46.484375,
+      "height": 20
+    }
+  }
+]

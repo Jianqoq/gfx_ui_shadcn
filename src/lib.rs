@@ -1,6 +1,7 @@
 //! Native shadcn/ui Base components, translated from the pinned official registry.
 pub mod accordion;
 pub mod alert;
+pub mod alert_dialog;
 mod animation_cycle;
 pub mod aspect_ratio;
 pub mod badge;
@@ -21,6 +22,8 @@ pub mod label;
 mod motion;
 mod native_alias;
 pub mod pagination;
+mod part_index;
+mod popup_parts;
 pub mod progress;
 pub mod prose;
 pub mod radio_group;

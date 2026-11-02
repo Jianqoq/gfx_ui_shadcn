@@ -1,17 +1,11 @@
-//! Window-local CSS-like structural facts. Geometry is always left to the official Taffy engine.
+//! Card-specific selector rules; common membership, caching and retirement live in part_index.
 use super::{CardProps, CardSize};
-use crate::{bindings::Bindings, theme::Theme};
-use gfx_ui::{
-    build::{BuildContext, Widget},
-    ids::ElementId,
-    layout::LayoutTreeScope,
-    var::StateCell,
+use crate::{
+    part_index::{Entries, Family as PartFamily},
+    theme::Theme,
 };
-use std::{
-    cell::{Cell, RefCell},
-    collections::HashMap,
-    rc::{Rc, Weak},
-};
+use gfx_ui::{build::BuildContext, ids::ElementId, var::StateCell};
+use std::collections::HashMap;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Kind {
     Card,
@@ -35,56 +29,24 @@ pub(super) struct Structure {
     pub image_last: bool,
 }
 #[derive(Clone, Copy, PartialEq)]
-struct Scope {
+pub(super) struct Scope {
     spacing: f32,
     small: bool,
 }
-struct Entry {
-    id: ElementId,
-    kind: Kind,
-    alive: Cell<bool>,
-    scope: Cell<Option<Scope>>,
-    facts: StateCell<Structure>,
-}
-struct Registry {
-    entries: RefCell<HashMap<ElementId, Weak<Entry>>>,
-    revision: Cell<u64>,
-    prepared: Cell<Option<(u64, u64)>>,
-    redraw: Weak<Cell<bool>>,
-}
-impl Registry {
-    fn new(redraw: Weak<Cell<bool>>) -> Self {
-        Self {
-            entries: RefCell::default(),
-            revision: Cell::new(0),
-            prepared: Cell::new(None),
-            redraw,
-        }
-    }
-    fn changed(&self) {
-        self.revision.set(self.revision.get().wrapping_add(1));
-        if let Some(redraw) = self.redraw.upgrade() {
-            redraw.set(true);
-        }
-    }
-    fn refresh(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        let key = (ctx.tree.structure_generation(), self.revision.get());
-        if self.prepared.get() == Some(key) {
-            return Ok(());
-        }
-        let live: HashMap<_, _> = self
-            .entries
-            .borrow()
-            .iter()
-            .filter_map(|(&id, e)| {
-                e.upgrade()
-                    .filter(|e| e.alive.get() && ctx.tree.has_node(id))
-                    .map(|e| (id, e))
-            })
-            .collect();
+pub(super) struct Family;
+pub(super) type Part = crate::part_index::Part<Family>;
+impl PartFamily for Family {
+    const NAME: &'static str = "Card";
+    type Kind = Kind;
+    type Scope = Scope;
+    type Facts = Structure;
+    fn compute(
+        ctx: &BuildContext,
+        live: &Entries<Self>,
+    ) -> gfx_ui::errors::Result<HashMap<ElementId, Structure>> {
         let mut facts: HashMap<_, Structure> =
             live.keys().map(|&id| (id, Structure::default())).collect();
-        for (&id, entry) in &live {
+        for (&id, entry) in live {
             let mut nearest = None;
             let mut small = false;
             for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
@@ -128,107 +90,10 @@ impl Registry {
                 }
             }
         }
-        self.prepared.set(Some(key));
-        // Publish outside the membership borrow. Private layout sources can invalidate the scene,
-        // but no component/model callback is retained in this window index.
-        for (id, fact) in facts {
-            live[&id].facts.set_if_changed(fact);
-        }
-        Ok(())
-    }
-}
-fn retire(registry: &Weak<Registry>, entry: &Weak<Entry>) {
-    if let Some(entry) = entry.upgrade()
-        && entry.alive.replace(false)
-        && let Some(registry) = registry.upgrade()
-    {
-        registry.entries.borrow_mut().remove(&entry.id);
-        registry.changed();
-    }
-}
-struct Retirement {
-    registry: Weak<Registry>,
-    entry: Weak<Entry>,
-}
-impl Drop for Retirement {
-    fn drop(&mut self) {
-        retire(&self.registry, &self.entry)
-    }
-}
-pub(super) struct Part {
-    registry: Weak<Registry>,
-    entry: Rc<Entry>,
-    window: LayoutTreeScope,
-    pub bindings: Bindings,
-}
-impl Drop for Part {
-    fn drop(&mut self) {
-        retire(&self.registry, &Rc::downgrade(&self.entry));
+        Ok(facts)
     }
 }
 impl Part {
-    pub fn new(
-        ctx: &mut BuildContext,
-        root: &impl Widget,
-        kind: Kind,
-    ) -> gfx_ui::errors::Result<Self> {
-        let id = root.id();
-        let redraw = Rc::downgrade(&root.get_base().get_redraw_signal());
-        let registry = ctx.window_shared(|| Registry::new(redraw));
-        let entry = Rc::new(Entry {
-            id,
-            kind,
-            alive: Cell::new(true),
-            scope: Cell::new(None),
-            facts: StateCell::new(Structure::default()),
-        });
-        let shared = registry.upgrade().expect("window owns structural index");
-        shared
-            .entries
-            .borrow_mut()
-            .insert(id, Rc::downgrade(&entry));
-        shared.changed();
-        let part = Self {
-            registry,
-            entry,
-            window: ctx.tree.scope().clone(),
-            bindings: Bindings::default(),
-        };
-        let retirement = Retirement {
-            registry: part.registry.clone(),
-            entry: Rc::downgrade(&part.entry),
-        };
-        ctx.on_unmount(id, move |_| {
-            drop(retirement);
-            Ok(())
-        })?;
-        part.bindings.attach(ctx, id)?;
-        Ok(part)
-    }
-    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
-        anyhow::ensure!(
-            self.window == *ctx.tree.scope(),
-            "Card part belongs to another window"
-        );
-        anyhow::ensure!(
-            self.entry.alive.get() && ctx.tree.has_node(self.entry.id),
-            "Card part has retired"
-        );
-        Ok(())
-    }
-    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        self.validate(ctx)?;
-        self.registry
-            .upgrade()
-            .ok_or_else(|| anyhow::anyhow!("Card window has retired"))?
-            .refresh(ctx)
-    }
-    pub fn kind(&self) -> Kind {
-        self.entry.kind
-    }
-    pub fn facts(&self) -> StateCell<Structure> {
-        self.entry.facts.clone()
-    }
     pub fn bind_scope(&self, theme: &Theme, props: CardProps<'_>) {
         let size = props
             .size_source
@@ -245,15 +110,6 @@ impl Part {
                     small,
                 }
             });
-        let entry = Rc::downgrade(&self.entry);
-        let registry = self.registry.clone();
-        self.bindings.watch(scope.as_state(), move |scope| {
-            if let Some(entry) = entry.upgrade().filter(|e| e.alive.get())
-                && entry.scope.replace(Some(scope)) != Some(scope)
-                && let Some(registry) = registry.upgrade()
-            {
-                registry.changed();
-            }
-        });
+        self.bind_scope_source(scope.as_state());
     }
 }

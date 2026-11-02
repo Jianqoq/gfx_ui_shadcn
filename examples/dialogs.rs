@@ -626,7 +626,6 @@ fn main() -> anyhow::Result<()> {
         title: "shadcn/ui - Native Dialog".into(),
         width,
         height: 720,
-        pixel_align: false,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

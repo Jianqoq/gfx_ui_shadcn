@@ -1,0 +1,5 @@
+{
+  "events": "true:trigger-press;false:escape-key;true:trigger-press;false:close-press;",
+  "kind": "false-policy",
+  "open": false
+}

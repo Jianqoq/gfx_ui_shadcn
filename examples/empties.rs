@@ -43,7 +43,6 @@ fn main() -> anyhow::Result<()> {
         title: "shadcn/ui - Native Empty parts".into(),
         width: 1040,
         height: 1000,
-        pixel_align: false,
         default_font: Some(FONT_FAMILY),
         base_color: gfx_ui::Color::WHITE,
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,

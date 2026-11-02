@@ -4,6 +4,9 @@ use std::time::Duration;
 pub(crate) enum Presentation {
     #[default]
     Dialog,
+    Alert {
+        small: bool,
+    },
     Top,
     Right,
     Bottom,
@@ -11,7 +14,10 @@ pub(crate) enum Presentation {
 }
 impl Presentation {
     pub fn is_sheet(self) -> bool {
-        self != Self::Dialog
+        matches!(self, Self::Top | Self::Right | Self::Bottom | Self::Left)
+    }
+    pub fn is_alert(self) -> bool {
+        matches!(self, Self::Alert { .. })
     }
     pub fn vertical(self) -> bool {
         matches!(self, Self::Left | Self::Right)

@@ -69,8 +69,9 @@ impl DialogFocus {
 pub(super) fn options<P: Clone + 'static>(
     state: &super::DialogState<P>,
     initial_focus: FocusScopeInitialFocus,
+    mode: DialogModal,
+    disable_pointer_dismissal: bool,
 ) -> FocusScopeOptions {
-    let mode = state.modal.get_val();
     FocusScopeOptions {
         trap_focus: mode != DialogModal::NonModal,
         restrict_focus_requests: false,
@@ -85,7 +86,6 @@ pub(super) fn options<P: Clone + 'static>(
         },
         return_focus: FocusScopeReturnFocus::Previous,
         dismiss_on_escape: true,
-        dismiss_on_focus_out: mode == DialogModal::NonModal
-            && !state.disable_pointer_dismissal.get_val(),
+        dismiss_on_focus_out: mode == DialogModal::NonModal && !disable_pointer_dismissal,
     }
 }

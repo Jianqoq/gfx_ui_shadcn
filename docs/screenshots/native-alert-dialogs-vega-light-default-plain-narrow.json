@@ -1,0 +1,98 @@
+[
+  {
+    "box": {
+      "height": 246.0,
+      "width": 320.0,
+      "x": 80.0,
+      "y": 237.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 198.0,
+      "width": 272.0,
+      "x": 104.0,
+      "y": 261.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "phase",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 94.0,
+      "width": 272.0,
+      "x": 104.0,
+      "y": 261.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 212.080078125,
+      "x": 133.9599609375,
+      "y": 261.0
+    },
+    "focusable": false,
+    "heading": 2,
+    "id": "title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 60.0,
+      "width": 258.1728515625,
+      "x": 110.91357421875,
+      "y": 295.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 80.0,
+      "width": 272.0,
+      "x": 104.0,
+      "y": 379.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 272.0,
+      "x": 104.0,
+      "y": 423.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "cancel",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 36.0,
+      "width": 272.0,
+      "x": 104.0,
+      "y": 379.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "action",
+    "invokable": true
+  }
+]

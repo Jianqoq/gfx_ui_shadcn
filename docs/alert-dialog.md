@@ -1,0 +1,80 @@
+# Alert Dialog
+
+All twelve pinned exports have native parts. AlertDialog remains **in_progress**; the open parity
+items below are part of the full port, not exceptions to it. The implementation is native Rust
+and shares Dialog's controller rather than introducing a browser or another animation engine.
+
+## Composition and confirmation policies
+
+Root exposes the shared weak, window-local context/state/event/focus APIs and a typed body factory.
+Trigger, Portal and Overlay reuse the exact shared primitives, matching Base UI's shared exports.
+Content, Header, Footer, Media, Title and Description are independently composable native parts.
+Title registers an h2 label; Description registers the described-by relation. Root never creates a
+close icon. Cancel defaults to an Outline Button rendered through the existing Close activation
+boundary, and supports ordinary Button overrides.
+
+Action is an ordinary styled Button, as in the pinned shadcn source. **Action does not implicitly
+close the popup**. An application may close after its action succeeds. This differs from Cancel,
+which proposes close with close-press. Default focus is first-tabbable, not a hardcoded Cancel
+policy; the typical Cancel-then-Action authored order makes Cancel first.
+
+Alert presentation forces modal focus/document policy and disables outside-pointer dismissal,
+even if the raw shared state says NonModal or allows pointer dismissal. It does not mutate those
+application-owned cells. Escape still proposes close. Managed/controlled ownership, cancellation,
+focus return, physical unmount and fresh body lifetime follow the existing Dialog controller.
+Core exposes a distinct AlertDialog accessibility role; it is not a live Alert role. The pinned
+Base Popup does not author aria-modal; real focus/isolation/scroll policy is tested separately.
+
+## Authored geometry and motion
+
+Default/Sm size is live without remounting. Narrow/default and all small popups have max-width
+320px. At 640px and above, default uses 384px Nova / 512px Vega. Padding/gap are 16px / 24px;
+rounded-xl uses the source radius multiplier and the popup keeps Dialog's foreground/10 hard ring.
+One existing gfx_ui timeline drives the source 100ms ease fade/scale. Fractional motion disables
+pixel fitting in its presentation scope; completion restores the normal crisp resting paint.
+Changing progress does not change Taffy dimensions or rebuild the authored body.
+
+Header grid/media rules follow actual native descendants through arbitrary wrappers. Hidden Media
+still matches the structural selector. Each Content is a physical-portal boundary, including a
+nested ordinary Dialog, so outer Alert groups cannot style an inner popup. Default wide content
+with Media uses left/start placement and a two-row Media span. Other headers remain centered.
+Media is 40px Nova / 64px Vega, with the source muted surface, rounding and bottom margin.
+Title is 16px/24px Nova or 18px/28px Vega, weight 500; Description is 14px/20px muted text.
+
+Small Footer is always two equal grid columns; its zero minimum is repeat(2,minmax(0,1fr)). A
+failed-first regression caught the incorrect auto minimum letting a long action widen one column.
+The fix corrects the translated track definition; it does not modify Taffy. Default Footer is
+column-reverse below 640px and row/end above it. Nova supplies its muted/50 full-bleed footer,
+border and 16px padding; Vega has no extra footer decoration.
+
+## Actual evidence
+
+The official harness installs the hash-pinned source and Base UI 1.6.0. Nova/Vega, Light/Dark,
+Default/Sm, Media/Plain and wide/narrow give **32 actual native windows and 32 browser captures**.
+Native input checks first-tabbable focus, Tab wrapping, no outside close, non-closing Action,
+Escape/Cancel focus restoration, actual body removal and proposal order. Additional controlled,
+veto and false-policy native cases exercise the shared transaction and forced-policy semantics.
+Tests wait on the actual open-completion callback before capturing or clicking a moving target.
+
+The recorded comparison covers **192 structure boxes** within 0.025 logical pixels, **96 surface
+samples**, **80 neutral text/icon ink checks** and all 32 native event sequences. This does not
+claim that the 64 title/description boxes match: their measured gaps are saved separately as
+alert-dialog-text-gaps.json. Existing Dialog's 72 measured boxes still pass within 0.019px.
+
+Run cargo test --release --features dx12 -- --test-threads=1, the alert_dialogs native example,
+node reference/capture-alert-dialogs.mjs and python tools/compare_alert_dialogs.py docs/screenshots.
+Set SHADCN_CAPTURE=1; optional SHADCN_STYLE=nova/vega, SHADCN_MODE=light/dark,
+SHADCN_SIZE=default/sm, SHADCN_MEDIA=1 and SHADCN_NARROW=1 select the matrix.
+SHADCN_KIND=controlled/veto/false-policy selects the extra interaction cases.
+
+## Remaining parity
+
+The source variable-font optical axis changes Title width by up to 3.518px. Native wrapped
+Description boxes currently shrink to the longest shaped line, while browser paragraph boxes
+occupy the available column; the largest measured width gap is 40.623px. Native Word wrapping
+also does not yet implement the source balance/pretty behavior. These remain explicit gaps.
+Automatic Media descendant SVG sizing/color defaults, richer inline/links/render/standard
+attributes, broader nested/focus/payload relationships and transition reversal matrices still
+need complete native parity. The fixture's explicitly authored SVG dimensions do not prove the
+automatic descendant rule. Full registry verification, App migration and legacy retirement remain
+unfinished. Text clarity's separate root-cause fix is documented in [Text clarity](text-clarity.md).
