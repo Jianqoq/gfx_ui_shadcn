@@ -55,3 +55,5 @@ acceptance scene. Card and the full port remain in progress; the new scene is no
 Empty's six independent native parts and honest default-font/layout evidence: [Empty](docs/empty.md).
 
 The unstyled Collapsible primitive and its native/browser interaction evidence: [Collapsible](docs/collapsible.md).
+
+Native Sheet and shared modal behavior, including actual edge/breakpoint evidence: [Sheet](docs/sheet.md).

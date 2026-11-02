@@ -5,7 +5,7 @@ import postcss from "postcss";
 import { Project } from "ts-morph";
 const root = path.resolve(import.meta.dirname, "..");
 const generated = path.join(import.meta.dirname,"generated");
-const names = ["collapsible", "empty", "accordion", "dialog", "radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
+const names = ["sheet", "collapsible", "empty", "accordion", "dialog", "radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
 await fs.mkdir(generated,{recursive:true});
 // Use the pinned official install transform. Scoped cn-* CSS has a different cascade from the
 // published utility classes and incorrectly overrides group borders and consumer className.

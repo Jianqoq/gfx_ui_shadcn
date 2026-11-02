@@ -1,7 +1,11 @@
 //! One native timeline and one real dynamic slot per Root; exit never leaves a hidden form cache.
 use super::{DialogChangeReason, DialogContext, model::Model};
 use gfx_ui::{
-    animation::{PropertyAnimationTrigger, VisualTransition, easing::ease, property::Keyframe},
+    animation::{
+        PropertyAnimationTrigger, VisualTransition,
+        easing::{ease, linear},
+        property::Keyframe,
+    },
     build::BuildContext,
     elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
     ids::ElementId,
@@ -35,6 +39,7 @@ pub(super) struct Lifecycle {
     pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
     pub serial: Cell<u64>,
     pub progress: gfx_ui::var::StateCell<f32>,
+    pub overlay_progress: gfx_ui::var::StateCell<f32>,
     pub show_close: gfx_ui::var::StateCell<bool>,
     pub present: gfx_ui::var::StateCell<bool>,
     pub animation: RefCell<Option<PropertyAnimationTrigger>>,
@@ -60,6 +65,7 @@ impl Default for Lifecycle {
             ),
             serial: Cell::new(0),
             progress: gfx_ui::var::StateCell::new(0.0),
+            overlay_progress: gfx_ui::var::StateCell::new(0.0),
             show_close: gfx_ui::var::StateCell::new(true),
             present: gfx_ui::var::StateCell::new(false),
             animation: RefCell::default(),
@@ -101,7 +107,7 @@ impl<P: Clone + 'static> Model<P> {
                 ],
                 move |value| {
                     if let Ok(m) = weak.model() {
-                        m.0.lifecycle.progress.set_if_changed(value);
+                        m.sample_progress(value);
                     }
                 },
             )
@@ -117,6 +123,18 @@ impl<P: Clone + 'static> Model<P> {
         ctx.animation_manager.pause_animation(id);
         self.0.lifecycle.animation.replace(Some(trigger));
     }
+    fn sample_progress(&self, value: f32) {
+        let l = &self.0.lifecycle;
+        let (popup, overlay) = self
+            .0
+            .presentation
+            .get_val()
+            .sample(value, l.phase.get() == DialogStatus::Exiting);
+        gfx_ui::var::batch(|| {
+            l.progress.set_if_changed(popup);
+            l.overlay_progress.set_if_changed(overlay);
+        });
+    }
     fn transition(&self, open: bool) {
         let l = &self.0.lifecycle;
         l.animation_serial
@@ -128,17 +146,21 @@ impl<P: Clone + 'static> Model<P> {
             DialogStatus::Exiting
         });
         let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
-        l.progress.set(from);
+        self.sample_progress(from);
         if self.0.theme.motion.get_val() == VisualTransition::Instant {
             if let Some(track) = l.animation.borrow().as_ref() {
                 track.cancel();
             }
-            l.progress.set(to);
+            self.sample_progress(to);
             l.animation_done.set(Some(l.animation_serial.get()));
         } else if let Some(track) = l.animation.borrow().as_ref() {
             track.animate(
-                ease,
-                Duration::from_millis(100),
+                if self.0.presentation.get_val().is_sheet() {
+                    linear
+                } else {
+                    ease
+                },
+                self.0.presentation.get_val().duration(),
                 Duration::ZERO,
                 [
                     Keyframe {

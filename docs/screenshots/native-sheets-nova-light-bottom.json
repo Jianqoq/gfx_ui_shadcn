@@ -1,0 +1,143 @@
+[
+  {
+    "box": {
+      "height": 307.0,
+      "width": 960.0,
+      "x": 0.0,
+      "y": 413.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 306.0,
+      "width": 960.0,
+      "x": 0.0,
+      "y": 414.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "completion",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 78.0,
+      "width": 960.0,
+      "x": 0.0,
+      "y": 414.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 928.0,
+      "x": 16.0,
+      "y": 430.0
+    },
+    "focusable": false,
+    "heading": 2,
+    "id": "title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 928.0,
+      "x": 16.0,
+      "y": 456.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 92.0,
+      "width": 960.0,
+      "x": 0.0,
+      "y": 508.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "fields",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 928.0,
+      "x": 16.0,
+      "y": 524.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "name-label",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 928.0,
+      "x": 16.0,
+      "y": 552.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "name",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 104.0,
+      "width": 960.0,
+      "x": 0.0,
+      "y": 616.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 928.0,
+      "x": 16.0,
+      "y": 632.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "save",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 928.0,
+      "x": 16.0,
+      "y": 672.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "cancel",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 28.0,
+      "x": 920.0,
+      "y": 426.0
+    },
+    "id": "sheet-close"
+  }
+]

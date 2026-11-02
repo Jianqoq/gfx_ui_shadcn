@@ -719,3 +719,14 @@ regressions include a failing-first same-frame factory-close flash test. The ent
 `in_progress`: unrestricted render/attribute/name composition, source transition/dimension state,
 authored motion, additional nested/portal/RTL/form cases and broad raster/focus checks remain.
 See [Collapsible](collapsible.md).
+
+
+## Native Sheet edge presentation
+
+Sheet's eight runtime exports now use the native Base Dialog controller with independent edge
+recipes. Actual 32-window acceptance covers four sides, Nova/Vega, Light/Dark and two viewport
+widths. 352 popup/part boxes match the official browser exactly; pointer/keyboard, fresh state,
+controlled/veto/source replacement and theme/side behavior have focused evidence.
+[Sheet](sheet.md) records shadow, rich-content and broader behavior/raster gates; the entry remains
+in_progress. Current inventory is 26 native entries and 38 pending; zero fully verified. This
+checkpoint is not App migration or retirement of the old component library.

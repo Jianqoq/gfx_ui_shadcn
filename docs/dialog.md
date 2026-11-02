@@ -141,3 +141,10 @@ complete nativeButton/render/empty-content and inherited rich-content behavior, 
 haspopup/controls accessibility relationships, touch interaction policy and broader raster review.
 All remain within the original full-registry objective; the current scenes do not mark Dialog
 or the full port verified.
+
+
+Sheet reuses this native controller rather than duplicating its focus, proposal or mount state.
+The private presentation seam leaves Dialog's 100ms centered animation intact while Sheet samples
+its own 200ms popup / 150ms backdrop and edge geometry. See [Sheet](sheet.md). Recipe-specific
+layout/paint now lives separately from the shared content host; this does not introduce a browser
+runtime or a dependency on the legacy component library.

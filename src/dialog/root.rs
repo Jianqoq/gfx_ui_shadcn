@@ -101,7 +101,39 @@ impl<P: Clone + 'static> Dialog<P> {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
+        self.configure_presentation(
+            ctx,
+            theme,
+            state,
+            (props, super::Presentation::Dialog),
+            events,
+            factory,
+        )
+    }
+    pub(crate) fn presentation_source(&self) -> gfx_ui::var::StateCell<super::Presentation> {
+        self.model.0.presentation.clone()
+    }
+    pub(crate) fn configure_presentation<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &DialogState<P>,
+        props: (DialogProps, super::Presentation),
+        events: DialogEvents<P>,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
+        F: for<'a> Fn(
+                &mut Box<C>,
+                &mut BuildContext<'a>,
+                &DialogContext<P>,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
         self.context().validate(ctx)?;
+        let (props, presentation) = props;
+        self.model.0.presentation.set_if_changed(presentation);
         self.bindings.clear();
         self.model
             .0
@@ -137,15 +169,17 @@ impl<P: Clone + 'static> Dialog<P> {
                     .set_with::<DialogContent<C>, _>(move |content, ctx| {
                         let model = context.model()?;
                         let current = &model.0.lifecycle;
-                        content.configure(
+                        content.configure_presentation(
                             ctx,
                             &model.0.theme,
                             DialogContentProps {
                                 progress: Some(&current.progress),
+                                overlay_progress: Some(&current.overlay_progress),
                                 show_close_button_source: Some(&current.show_close),
                                 ..Default::default()
                             },
                             context.close_events(),
+                            &model.0.presentation,
                         )?;
                         content.root.visible(&current.present);
                         let popup = content.popup_id();

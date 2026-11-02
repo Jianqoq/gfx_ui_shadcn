@@ -730,3 +730,12 @@ Until-found hides body layout/paint/input while retaining the Panel's own paddin
 The body visibility alias adds no layout node and never replaces the caller's own visibility.
 Visibility publishes immediately when a factory closes its owner; queued safe-phase removal
 cannot paint obsolete content for one frame. Source evidence and remaining gates: [Collapsible](collapsible.md).
+
+
+Sheet and Dialog share one native Base modal controller and retained content host. Their private
+presentation seam owns recipe-specific geometry and timeline sampling; it does not fork focus,
+scroll lock, dismiss, transaction or mount behavior. Sheet's side is reactive and does not remount
+content. Its 200ms popup and 150ms backdrop are independent samples of one native gfx_ui timeline;
+actual popup completion owns removal. Header/Footer are authored containers with auto free-space
+placement, without a fixed-height workaround. Source geometry, native evidence and remaining
+parity gates are recorded in [Sheet](sheet.md).

@@ -36,6 +36,7 @@ pub(super) struct Inner<P: Clone + 'static> {
     pub events: RefCell<DialogEvents<P>>,
     pub theme: Theme,
     pub lifecycle: Lifecycle,
+    pub presentation: StateCell<super::Presentation>,
     pub factory: RefCell<Option<Factory<P>>>,
     pub triggers: RefCell<HashMap<ElementId, Trigger<P>>>,
     pub next_lease: Cell<u64>,
@@ -62,6 +63,7 @@ impl<P: Clone + 'static> Default for Model<P> {
             events: RefCell::new(DialogEvents::default()),
             theme: Theme::default(),
             lifecycle: Lifecycle::default(),
+            presentation: StateCell::default(),
             factory: RefCell::default(),
             triggers: RefCell::default(),
             next_lease: Cell::new(0),
@@ -125,6 +127,18 @@ impl<P: Clone + 'static> DialogContext<P> {
     }
     pub fn unmount(&self) -> anyhow::Result<()> {
         self.model()?.force_unmount()
+    }
+    pub(crate) fn validate_window(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.validate(ctx).map(|_| ())
+    }
+    pub(crate) fn register_title(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        bindings: &Bindings,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?.register_label(id, true, bindings);
+        Ok(())
     }
     pub fn close_events(&self) -> ButtonEvents {
         let context = self.clone();

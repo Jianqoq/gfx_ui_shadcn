@@ -1,0 +1,96 @@
+# Sheet
+
+All eight pinned runtime exports have native implementations. Sheet remains **in_progress**;
+these results do not satisfy the full-registry or App-retirement gates.
+
+## Native interface and ownership
+
+`Sheet<P>` is a root alias over the existing native Base Dialog controller, matching the official
+Sheet import of `@base-ui/react/dialog`. There is no legacy component dependency or second focus,
+proposal, modal-scroll-lock, dismiss or mount controller. `SheetState`, `SheetContext`, Trigger,
+Close and Description reuse those exact native primitive contracts. Trigger and Close accept
+unstyled native buttons or the same one-root native render adapter as Dialog.
+
+Configure Root with theme, state, `SheetProps`, cancelable events and a typed body factory.
+Side defaults to Right; `side_source` supports live Top/Right/Bottom/Left replacement without
+rebuilding content. Changing/replacing that source retires old observers. Reconfiguration updates
+chrome and the next mount factory while preserving the current body. Closing actually removes
+its subtree; reopening creates fresh uncontrolled form state. Managed/controlled proposals,
+errors, cancellation, weak same-window contexts and native focus policies follow Dialog.
+Title validates its context before changing existing text or registrations.
+
+`SheetContent<Body>` also supports independently authored content and explicit viewport/progress
+sources for embedded hosts. Header and Footer are independent generic native containers, not
+prepopulated templates. Title uses a native h2 association; Description registers its association
+through the shared context. No heading, field or footer action is invented by the library.
+
+## Geometry and motion invariants
+
+The popup recipe is separate from the centered Dialog recipe. Left/Right use 75% viewport width,
+full height and an inner edge border; at the actual 640px window breakpoint the maximum width is
+384px in both styles. Top/Bottom use the full width, natural authored content height and their
+inner edge border. Sheet has no Dialog padding, corner radius or centered scale. Header has
+16px padding and a 2px Nova / 6px Vega gap; Footer has 16px padding, 8px gap and margin-top:auto.
+Title is 16/24px in Nova and 14/20px in Vega, with weight 500. Close offsets are 12px / 16px.
+The existing retained body host receives the available height, so auto Footer placement follows
+actual remaining space rather than a fixed offset or a placeholder spacer.
+
+The component library declares animation rules and lifetime, while **gfx_ui still owns native
+animation scheduling, interpolation and repainting**. Sheet uses one retained native timeline:
+200ms popup opacity/40px edge translation and 150ms backdrop opacity. Both use the pinned
+Tailwind cubic-bezier(.4,0,.2,1), independently sampled from elapsed time. The popup's longer
+track owns exit completion/unmount. Instant motion still honors actual subtree removal. No
+animation frame reconstructs the form or changes its layout size.
+The curve regression failed first with CSS keyword ease-in-out (.42,0,.58,1); the fix uses the
+actual installed Tailwind curve, addressing the translation error rather than a timing offset.
+
+## Actual acceptance evidence
+
+`examples/sheets.rs` and its scenario run real native windows, not browser content. The pinned
+browser scene installs the official source through the existing immutable style transform.
+Nova/Vega x Light/Dark x four edges x wide/narrow gives **32 native windows**. Actual input
+checks initial focus, a four-control Tab cycle, text editing, Escape/Close restoration, physical
+unmount, fresh input identity/default value, and proposal order. Automation waits on the real
+open-completion callback before clicking a moving target; it does not wait for a blinking
+editor caret to become globally idle. Browser Tab observations wait for the primitive's focus
+guard to complete its native browser focus handoff.
+
+Run:
+
+```text
+cargo test --release --features dx12 -- --test-threads=1
+cargo build --release --features dx12 --example sheets
+node reference/generate.mjs
+node reference/capture-sheets.mjs
+python tools/compare_sheets.py docs/screenshots
+```
+
+Set SHADCN_CAPTURE=1, SHADCN_STYLE=nova/vega, SHADCN_MODE=light/dark, SHADCN_SIDE=top/right/bottom/left,
+and optionally SHADCN_NARROW=1 for each native capture. Default is 960x720; narrow is 480x720.
+The standalone semantic tests also cover 639/640px, live sides/themes, source replacement,
+controlled/canceled proposals, cross-window rejection, lifetime and paint-only motion.
+
+The saved native/browser evidence compares **352 actual boxes with maximum difference 0px**,
+64 backdrop/popup samples within 2 RGB units, and 128 actual text/close-icon ink checks. These
+checks do not assert identical text antialiasing. The browser reference explicitly applies its
+custom properties to the portal's actual document ancestor; main-only theme declarations would
+leave portaled popup colors unset and produce invalid comparison evidence.
+
+![Native Sheet](screenshots/native-sheets-nova-light-right.png)
+
+![Pinned official Sheet](screenshots/browser-sheets-nova-light-right.png)
+
+Release verification passes all **280 tests**, formatting and strict all-target release Clippy.
+The shared-host refactor was additionally exercised through eight existing real Dialog windows;
+all 72 Dialog boxes still match their pinned browser reference within 0.019 logical pixels.
+
+## Remaining parity
+
+The popup currently paints the dominant official shadow layer. Core's one-shadow Rect cannot
+yet represent the second CSS layer (0 4px 6px -4px); broader shadow/raster matching remains open.
+Rapid mid-transition reversal/retargeting and side changes, more nested/nonmodal/focus-policy/trigger relationships,
+pre-root handles, arbitrary render/standard attributes and unrestricted rich inline composition
+still need the full parity matrices. Shared Dialog's documented remaining cases also apply.
+Native variable-font optical sizing and broad text/platform raster review remain independent
+foundation work. No remaining gap is an exception to the requested full port. App migration and
+legacy retirement have not happened yet.
