@@ -1,0 +1,68 @@
+# Native Bubble parts
+
+BubbleGroup, Bubble, BubbleContent and BubbleReactions are four independently authored native
+parts. Their actual root containers preserve arbitrary caller content; no part creates another
+public part. Nova/Vega currently use identical official Bubble rules. The seven variants are
+Default, Secondary, Muted, Tinted, Outline, Ghost and Destructive, with Start/End alignment.
+The default parts are passive containers and install no activation or focus semantics.
+
+## Structure and live styling
+
+Variant paint applies only to Content that is a direct child of Bubble. End alignment follows
+all matching Bubble group ancestors, including across ordinary wrappers and nested Bubbles.
+A window-local part index computes these actual tree facts, caches stable structures and drops
+registrations with owner lifetime. Variant/alignment, palette and radius sources are reactive.
+Reconfiguration retires old inputs without changing child IDs or application-owned state.
+Foreign-window and retired configuration fails before replacing live bindings.
+
+Content uses the source's fit-content/max-width/min-width rules, 14px text, relaxed 22.75px line
+height, padding, transparent border and rounded clip. Ghost removes padding/radius while preserving
+the Content border. Root width is capped at 80%, except Ghost's full-width cap. Tinted paint derives
+OKLab lightness and chroma from the current primary token, preserving hue. Unspecified foreground
+continues to inherit native parent text color rather than resetting it to a palette default.
+
+Reactions has its own actual native alias root and external ring. Top/Bottom and Start/End are
+live sources. Its 75% vertical translation uses the settled measured height through the normal
+layout/paint lifecycle. A failed-first public regression showed that relying on a platform layout
+event left the semantic/offscreen path at an untranslated position. Reading native layout in the
+alias's post-layout hook fixes the root cause and also updates when caller content changes height;
+there is no fixture offset, second layout node or data-dependent height constant.
+
+An independent source-recipe regression caught an incorrect rounded-xl multiplier (1.2 instead
+of the official 1.4 radius token). The same recipe now drives real paint and the browser-derived
+radius, padding and color checks. Low-alpha color comparisons use premultiplied coverage because
+Canvas unpremultiplication loses precision; this does not change product blending rules.
+
+## Evidence
+
+- tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
+  source replacement, retained content, foreign-window/removal guards and four combinations of
+  reaction position with changing actual content height.
+- The structural regression covers direct-child paint, ordinary wrappers, nested groups and live
+  ancestor alignment. The source recipe regression checks all 56 independent browser Content
+  readings, including light/dark tint/destructive colors, padding and radius.
+- reference/bubbles.tsx imports actual immutable source-generated components, not a hand-built
+  approximation. capture-bubbles.mjs captures Nova/Vega and light/dark through pinned Chrome.
+- examples/bubbles.rs opens four actual native windows with the same shared fixture as semantic
+  tests. tools/compare_bubbles.py checks all 132 boxes (maximum 0.014648px difference) and 48 raw
+  background-pixel samples against the real browser captures, without image resizing or filtering.
+  Original-size native/browser light screenshots were also visually reviewed.
+
+Reproduce with node reference/generate.mjs, node reference/capture-bubbles.mjs,
+cargo test --release --features dx12 and cargo run --release --features dx12 --example bubbles.
+Set SHADCN_CAPTURE=1, SHADCN_STYLE=nova/vega and SHADCN_MODE=light/dark for window acceptance,
+then run python tools/compare_bubbles.py (Pillow is only a verifier dependency).
+
+![Native Bubble parts](screenshots/native-bubbles-nova-light.png)
+
+![Official browser Bubble parts](screenshots/browser-bubbles-nova-light.png)
+
+This checkpoint passed all 347 release checks, formatting and strict all-target release Clippy.
+
+## Remaining completion gates
+
+The entry remains in_progress. Button/link render adapters and their focus/hover styles,
+Reactions' descendant-button padding selector, Message ancestor alignment, full arbitrary
+attribute/render precedence, long-word wrapping and additional DPR/RTL cases remain required.
+These are remaining fidelity work, not exemptions from the full port. App migration and legacy
+retirement are still separate required completion gates.

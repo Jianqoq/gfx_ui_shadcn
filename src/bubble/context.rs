@@ -1,0 +1,139 @@
+//! CSS direct-child variants and group alignment follow actual native ancestry.
+use super::{BubbleAlign, BubbleVariant};
+use crate::part_index::{Entries, Family as PartFamily};
+use gfx_ui::{build::BuildContext, ids::ElementId};
+use std::collections::HashMap;
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Kind {
+    Group,
+    Bubble,
+    Content,
+    Reactions,
+}
+#[derive(Clone, Copy, PartialEq)]
+pub(super) struct Scope {
+    pub variant: BubbleVariant,
+    pub align: BubbleAlign,
+}
+#[derive(Clone, Copy, Default, PartialEq)]
+pub(super) struct Facts {
+    pub variant: Option<BubbleVariant>,
+    pub end: bool,
+}
+pub(super) struct Family;
+pub(super) type Part = crate::part_index::Part<Family>;
+impl PartFamily for Family {
+    const NAME: &'static str = "Bubble";
+    type Kind = Kind;
+    type Scope = Scope;
+    type Facts = Facts;
+    fn compute(
+        ctx: &BuildContext,
+        live: &Entries<Self>,
+    ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
+        let mut facts = HashMap::new();
+        for (&id, entry) in live {
+            let mut f = Facts::default();
+            if entry.kind == Kind::Content {
+                let node = ctx.tree.node(id)?;
+                if let Some(parent) = node.parent().and_then(|p| live.get(&p.id()))
+                    && parent.kind == Kind::Bubble
+                {
+                    f.variant = parent.scope.get().map(|s| s.variant);
+                }
+                f.end = node.ancestors().skip(1).any(|n| {
+                    live.get(&n.id()).is_some_and(|e| {
+                        e.kind == Kind::Bubble
+                            && e.scope.get().is_some_and(|s| s.align == BubbleAlign::End)
+                    })
+                });
+            }
+            facts.insert(id, f);
+        }
+        Ok(facts)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{bubble::*, theme::Theme};
+    use gfx_ui::{
+        build::Widget,
+        elements::Rect,
+        macros::component,
+        testing::{settled_semantic_snapshot, with_build_context},
+        var::StateCell,
+    };
+    #[component(hierarchy:root {direct wrapper {wrapped} inner {inside}})]
+    struct Host {
+        #[child]
+        root: Bubble,
+        #[child]
+        direct: BubbleContent,
+        #[child]
+        wrapper: Rect,
+        #[child]
+        wrapped: BubbleContent,
+        #[child]
+        inner: Bubble,
+        #[child]
+        inside: BubbleContent,
+    }
+    #[test]
+    fn variants_are_direct_child_rules_while_group_alignment_matches_all_bubble_ancestors() {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let theme = Theme::default();
+            let align = StateCell::new(BubbleAlign::End);
+            host.root
+                .configure(
+                    ctx,
+                    BubbleProps {
+                        variant: BubbleVariant::Destructive,
+                        align_source: Some(&align),
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            host.inner
+                .configure(
+                    ctx,
+                    BubbleProps {
+                        variant: BubbleVariant::Muted,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            for part in [&mut host.direct, &mut host.wrapped, &mut host.inside] {
+                part.configure(ctx, &theme).unwrap();
+            }
+            settled_semantic_snapshot(host.as_mut(), ctx, (400.0, 300.0)).unwrap();
+            assert_eq!(
+                host.direct.part.as_ref().unwrap().facts().get_val().variant,
+                Some(BubbleVariant::Destructive)
+            );
+            assert_eq!(
+                host.wrapped
+                    .part
+                    .as_ref()
+                    .unwrap()
+                    .facts()
+                    .get_val()
+                    .variant,
+                None
+            );
+            assert_eq!(
+                host.inside.part.as_ref().unwrap().facts().get_val().variant,
+                Some(BubbleVariant::Muted)
+            );
+            for part in [&host.direct, &host.wrapped, &host.inside] {
+                assert!(part.part.as_ref().unwrap().facts().get_val().end);
+            }
+            align.set(BubbleAlign::Start);
+            settled_semantic_snapshot(host.as_mut(), ctx, (400.0, 300.0)).unwrap();
+            for part in [&host.direct, &host.wrapped, &host.inside] {
+                assert!(!part.part.as_ref().unwrap().facts().get_val().end);
+            }
+        });
+    }
+}

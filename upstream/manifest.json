@@ -366,10 +366,23 @@
         "BubbleGroup",
         "BubbleReactions"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/bubble.rs",
+      "semantic_tests": [
+        "tests/bubble.rs",
+        "src/bubble/context.rs",
+        "src/bubble/skin.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-bubbles-nova-light.png",
+        "docs/screenshots/browser-bubbles-nova-light.png",
+        "docs/screenshots/native-bubbles-nova-dark.png",
+        "docs/screenshots/browser-bubbles-nova-dark.png",
+        "docs/screenshots/native-bubbles-vega-light.png",
+        "docs/screenshots/browser-bubbles-vega-light.png",
+        "docs/screenshots/native-bubbles-vega-dark.png",
+        "docs/screenshots/browser-bubbles-vega-dark.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

@@ -8,6 +8,7 @@ pub mod aspect_ratio;
 pub mod badge;
 mod bindings;
 pub mod breadcrumb;
+pub mod bubble;
 pub mod button;
 pub mod button_group;
 pub mod card;

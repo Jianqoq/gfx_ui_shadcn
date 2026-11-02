@@ -806,3 +806,6 @@ verified; the whole registry, App migration and legacy dependency retirement rem
 
 
 Native typed Tabs, source interaction oracle and real window acceptance: [Tabs](tabs.md).
+
+
+Native Bubble parts and independent source evidence: [Bubble](bubble.md).

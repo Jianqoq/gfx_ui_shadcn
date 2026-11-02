@@ -844,3 +844,11 @@ window scope and owner lifetime before configuration. List input replacement ret
 outputs for live descendants; a new Root retires the previous context. Tabs Root inherits body
 text rather than resetting it to theme defaults. Source-derived padding belongs to List, not its
 triggers. See [Tabs](tabs.md) for browser-derived regressions and remaining full-fidelity gates.
+
+
+Bubble variants use direct native parentage while group alignment checks all matching ancestors;
+ordinary wrappers must not accidentally inherit direct-child background paint. Stable tree facts
+are indexed once per structural/source revision. Native reaction translation reads settled layout
+height in an alias post-layout hook, rather than waiting for a platform layout event; all rendering
+and semantic paths therefore use the same measured 75% transform. Content style is one shared
+recipe for real bindings and independent official-browser regressions. See [Bubble](bubble.md).
