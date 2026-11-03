@@ -37,6 +37,7 @@ impl Model {
                 group_measurement.push(g.label.borrow().clone());
             }
             if let Some(node) = live.get(&id) {
+                node.group_id.set(group.as_ref().map(|g| g.id));
                 let mut data = node.data.borrow().clone();
                 data.grouped = group.is_some();
                 data.group_disabled = group.as_ref().is_some_and(|g| g.disabled.get_val());
@@ -106,6 +107,7 @@ impl Model {
             .view
             .grouped_measure
             .set_if_changed(grouped_measurement.join("\n"));
+        self.0.availability_dirty.set(true);
         self.publish(self.0.initialized.get());
         self.0.prepared.set(Some(stamp));
         Ok(())

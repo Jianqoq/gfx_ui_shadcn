@@ -1,4 +1,7 @@
 //! One retained select owns weak window-local option/group registrations and HTML selectedness.
+mod availability;
+#[cfg(test)]
+mod availability_tests;
 mod collection;
 mod group;
 mod navigation;
@@ -51,6 +54,7 @@ struct Inner {
     scope: LayoutTreeScope,
     generation: Cell<u64>,
     epoch: Cell<u64>,
+    availability_dirty: Cell<bool>,
     configuration: RefCell<Option<Configuration>>,
     selection: RefCell<Selection<ElementId>>,
     nodes: RefCell<HashMap<ElementId, Weak<node::Entry>>>,
@@ -121,6 +125,7 @@ impl Model {
             scope: ctx.tree.scope().clone(),
             generation: Cell::new(0),
             epoch: Cell::new(0),
+            availability_dirty: Cell::new(true),
             configuration: RefCell::default(),
             selection: RefCell::new(Selection::new(false)),
             nodes: RefCell::default(),
@@ -215,6 +220,7 @@ impl Model {
         Ok(())
     }
     fn flags_changed(&self) {
+        self.refresh_availability();
         if let Ok(c) = self.configuration() {
             let s = c.state;
             self.0
@@ -239,6 +245,7 @@ impl Model {
         }
     }
     fn apply_property(&self) {
+        self.refresh_availability();
         let Ok(c) = self.configuration() else { return };
         let values = c.state.value.get_ref().values().to_vec();
         self.0.selection.borrow_mut().apply_property(&values, false);
@@ -258,6 +265,7 @@ impl Model {
         }
     }
     pub fn form_snapshot(&self, name: Option<&str>) -> anyhow::Result<NativeSelectFormSnapshot> {
+        self.refresh_availability();
         let state = self.configuration()?.state;
         let s = self.0.selection.borrow();
         let missing = s.value_missing(state.required.get_val());
@@ -269,6 +277,7 @@ impl Model {
         })
     }
     pub fn edit(&self, change: impl FnOnce(&mut Selection<ElementId>)) {
+        self.refresh_availability();
         self.0.initialized.set(true);
         change(&mut self.0.selection.borrow_mut());
         self.publish(true);

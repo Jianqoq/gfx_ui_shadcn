@@ -1,0 +1,2542 @@
+{
+  "browser": "156.0.8078.80",
+  "source_sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+  "host_sha256": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+  "capture_sha256": "67cb1b011e28b099484575563c596caa82e87b3b9f337b31e4f938a98c786cc3",
+  "reports": [
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "b",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "b",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": false,
+      "next": true,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "b",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "b",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "b",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "b"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "b",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "b"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "disabled",
+      "initial": true,
+      "next": false,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "b",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "b",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": false,
+      "next": true,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "b",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "b",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "b",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "b"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "b",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "b"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "hidden",
+      "initial": true,
+      "next": false,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "b",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "b",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": false,
+      "next": true,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "ArrowDown",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "b",
+      "multiple": false,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "b",
+      "multiple": false,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "b",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "b"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "Shift+End",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a",
+          "b",
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ],
+          [
+            "fruit",
+            "b"
+          ],
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": false,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attribute": "group",
+      "initial": true,
+      "next": false,
+      "key": "b-multiple",
+      "multiple": true,
+      "settled": true,
+      "before": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      },
+      "after": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": [
+          {
+            "kind": "input",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          },
+          {
+            "kind": "change",
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

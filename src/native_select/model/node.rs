@@ -10,6 +10,7 @@ pub(super) struct Entry {
     pub data: RefCell<OptionData<ElementId>>,
     pub disabled: StateCell<bool>,
     pub hidden: StateCell<bool>,
+    pub group_id: Cell<Option<ElementId>>,
     pub selected: StateCell<bool>,
     pub effective_disabled: StateCell<bool>,
     context: NativeSelectContext,
@@ -59,6 +60,7 @@ impl Node {
             }),
             disabled,
             hidden,
+            group_id: Cell::new(None),
             selected: StateCell::new(false),
             effective_disabled: StateCell::new(false),
             context: model.context(),
@@ -75,7 +77,7 @@ impl Node {
             .borrow_mut()
             .insert(root.id(), Rc::downgrade(&node.0));
         node.bind_sources(props);
-        model.invalidate();
+        model.availability_changed();
         Ok(node)
     }
     pub fn reconfigure(
@@ -122,7 +124,7 @@ impl Node {
                 self.set_selected(selected)?;
             }
         }
-        model.invalidate();
+        model.availability_changed();
         Ok(true)
     }
     fn bind_sources(&self, props: NativeSelectOptionProps<'_>) {
@@ -138,7 +140,7 @@ impl Node {
                     if let Some(entry) = weak.upgrade().filter(|e| e.alive.get()) {
                         target.set_if_changed(value);
                         if let Ok(model) = entry.context.model() {
-                            model.invalidate();
+                            model.availability_changed();
                         }
                     }
                 });
@@ -230,7 +232,7 @@ impl Node {
                     .is_some_and(|w| w.ptr_eq(&Rc::downgrade(&self.0)))
                 {
                     m.0.nodes.borrow_mut().remove(&id);
-                    m.invalidate();
+                    m.availability_changed();
                 }
             }
         }

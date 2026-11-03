@@ -9,6 +9,7 @@ pub(super) struct Typeahead {
 }
 impl Model {
     pub fn key(&self, key: &Key, modifiers: ModifiersState) -> anyhow::Result<()> {
+        self.refresh_availability();
         if self.0.view.disabled.get_val() {
             return Ok(());
         }
@@ -97,8 +98,9 @@ impl Model {
                     (0..s.options.len())
                         .map(|n| (start + n) % s.options.len())
                         .find(|&i| {
+                            // Native typeahead considers hidden options; arrows and physical
+                            // activation still require visible options. Both reject disabled ones.
                             !s.options[i].disabled()
-                                && !s.options[i].hidden
                                 && s.options[i]
                                     .display()
                                     .to_lowercase()
@@ -126,7 +128,12 @@ impl Model {
                 self.0.cursor.set(Some(id));
                 self.invalidate();
             } else {
-                self.choose(id, false, modifiers.shift_key())?;
+                self.commit(
+                    id,
+                    false,
+                    modifiers.shift_key(),
+                    matches!(key, Key::Character(_)),
+                )?;
             }
         }
         Ok(())

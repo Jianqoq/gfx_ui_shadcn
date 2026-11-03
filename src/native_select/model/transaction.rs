@@ -5,6 +5,7 @@ impl Model {
         if !self.0.alive.get() {
             return;
         }
+        self.refresh_availability();
         let (parts, text, value, snapshot) = {
             let s = self.0.selection.borrow();
             let nodes = self.0.nodes.borrow();
@@ -78,6 +79,16 @@ impl Model {
         self.0.redraw.set(true);
     }
     pub fn choose(&self, id: ElementId, toggle: bool, extend: bool) -> anyhow::Result<()> {
+        self.commit(id, toggle, extend, false)
+    }
+    pub(super) fn commit(
+        &self,
+        id: ElementId,
+        toggle: bool,
+        extend: bool,
+        allow_hidden: bool,
+    ) -> anyhow::Result<()> {
+        self.refresh_availability();
         // A copied input callback can arrive before the next collection/layout preparation.
         // Current live registration, not stale selectedness in that cache, authorizes a commit.
         if !self
@@ -109,7 +120,7 @@ impl Model {
             let Some(i) = s
                 .options
                 .iter()
-                .position(|o| o.key == id && !o.disabled() && !o.hidden)
+                .position(|o| o.key == id && !o.disabled() && (allow_hidden || !o.hidden))
             else {
                 return Ok(());
             };

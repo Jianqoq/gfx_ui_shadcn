@@ -6,7 +6,7 @@ pub(super) struct Entry {
     pub label: RefCell<String>,
     pub disabled: StateCell<bool>,
     context: NativeSelectContext,
-    id: ElementId,
+    pub id: ElementId,
     bindings: Bindings,
 }
 pub(in crate::native_select) struct Group(Rc<Entry>);
@@ -49,10 +49,10 @@ impl Group {
             if let Some(g) = weak.upgrade()
                 && let Ok(m) = g.context.model()
             {
-                m.invalidate();
+                m.availability_changed();
             }
         });
-        model.invalidate();
+        model.availability_changed();
         Ok(g)
     }
     pub fn disabled(&self) -> StateCell<bool> {
@@ -69,7 +69,7 @@ impl Group {
                         .is_some_and(|w| w.ptr_eq(&Rc::downgrade(&self.0)));
                 if current {
                     m.0.groups.borrow_mut().remove(&self.0.id);
-                    m.invalidate();
+                    m.availability_changed();
                 }
             }
         }

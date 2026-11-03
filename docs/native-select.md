@@ -61,6 +61,16 @@ restore stale flags over new selected/default properties. Input sources are expl
 a revision rejects activations copied before reconfiguration. Moving to a different context still
 retires the old registration. Option and optgroup leases live in separate focused modules.
 
+Availability may change between two input events, before the next collection/layout pass. Inputs,
+native property edits and form snapshots refresh only the cached boolean availability flags when
+sources have invalidated them; stable input paths do not scan the registry again. Committed group
+identity is retained separately so an optgroup's current disabled source is honored immediately.
+This fixes stale user commits, arrow navigation and Shift ranges that previously used the last
+layout's flags. It does not rebuild option nodes, measure labels or reshape text on the input path.
+Native text lookup considers hidden options in both modes; arrows, range selection and physical
+activation exclude them. All paths reject currently disabled options and disabled groups. A
+retired registration cannot authorize a copied activation or a successful form entry.
+
 ## Retained paint and intrinsic sizing
 
 The same List composite owns option content in both modes. Multiple paints it inline; single
@@ -87,6 +97,10 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
   duplicate identity and structural-placeholder edges.
 - `model/tests.rs`: callback failure, controlled restoration/modifiers, window lifetime and retired
   option input sources/activation revisions.
+- `model/availability_tests.rs`: four failed-first input regressions against 48 real browser
+  actions / 96 states, before and after layout, with live disabled/hidden/group changes. These
+  distinguish arrow navigation, single/multiple typeahead, Shift ranges and blocked pointer commits.
+  Browser capture, source and host hashes guard the evidence.
 - `tests/native_select_dynamic.rs`: five failed-first regressions against 17 real browser states:
   content/value/label reconfiguration, clean/dirty default attributes, construction versus live
   equal setters before first layout, controlled equal attributes and fallback selectedness. The
@@ -115,6 +129,7 @@ full-library completion is claimed. No local Taffy modification or geometry comp
 ```shell
 node reference/capture-native-selects.mjs
 node reference/capture-native-select-dynamic.mjs
+node reference/capture-native-select-availability.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,

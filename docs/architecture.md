@@ -915,3 +915,9 @@ updates native properties directly, and retires superseded input subscriptions a
 revisions. Constructor selected properties, live equality, unchanged default attributes and final
 selectedness after automatic fallback have distinct browser-backed dirty-flag semantics. A cached
 collection must not restore stale selected/default flags over a reconfiguration.
+
+Native Select input never trusts layout-aged option availability. A source-invalidated boolean
+cache refreshes before navigation, commits, native property edits and form projection, preserving
+committed parent-group identity for inherited disabled state. Text lookup and visible navigation
+have distinct native hidden-option rules. Selection/layout/label caches remain separate; no input
+refresh constructs options or shapes their labels.
