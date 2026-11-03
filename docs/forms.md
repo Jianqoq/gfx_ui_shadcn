@@ -1,0 +1,124 @@
+# Native form host
+
+The native form host is shared by Input, Textarea, Select and RadioGroup. It closes the former
+control-only gap: callers no longer have to independently collect values, find invalid controls,
+reset text inputs or special-case Enter in each form. It uses gfx_ui primitives; no browser or
+old component library participates in the implementation.
+
+## Interface and invariants
+
+Build a Form and explicitly associate controls using its weak FormContext. The layout location
+and the form owner are independent, as with an explicit HTML form association. Binding metadata
+owns the successful entry name; an unnamed field can still fail validation. The same physical
+native control has one live form owner. RadioGroup's separate typed submission packet remains a
+standalone control readout, not an implicit second Form association.
+
+    let owner = form.context();
+    owner.bind(ctx, input.as_ref(), FieldProps { name: Some("note") })?;
+    owner.bind(ctx, select.as_ref(), FieldProps { name: Some("fruit") })?;
+    owner.bind(ctx, radio_group.as_ref(), FieldProps { name: Some("account") })?;
+
+FormContext::data returns successful entries in actual native document order, retaining duplicate
+names and their order. Binding order does not determine submission order. Disabled fields are
+excluded; read-only text/Select fields are submitted but do not fail required validation. Radio
+read-only does not bar its required constraint. The radio adapter emits an entry only when a
+registered item is actually checked, and omits a disabled checked item. Root disabling suppresses
+its constraints. Custom controls implement FormControl or provide a Control reader with
+bind_control; they can return a ValidationError without a focus target.
+
+FormContext::submit checks constraints and focuses the first invalid control, using the Select
+Trigger or the first applicable radio. It suppresses the submit handler even if that invalid field
+has no focus target. no_validate bypasses submission validation; check_validity still reports the
+actual constraints. FormEvents::on_submit receives an ordered FormData and a cancellable FormEvent.
+This native API reports acceptance; application navigation/network actions are host-owned.
+
+The default_submitter is an explicit native element ID. Its Button handler calls owner.submit(event).
+Single-line Input Enter activates that existing button, preserving its own disabled/activation
+rules; a disabled default button must not fall through to a direct submit. With no default button,
+more than one blocking text input suppresses implicit submission. A Select's shared text input
+also counts, including multiple mode; radio and textarea do not. A standalone Input keeps its
+existing on_submit behavior. Explicit FormContext::submit is equivalent to requestSubmit without
+a supplied submitter and can still run when the default button is disabled.
+
+FormContext::reset dispatches the reset handler before changing controls. Cancellation preserves
+all values. Input/textarea restore their current TextFieldState::default_value, with ordinary
+single-line/multiline sanitization; this includes disabled/read-only text controls. The binding
+follows the latest retained Editor after Input reconfiguration, so it does not reset an obsolete
+model. App-controlled Select and RadioGroup values are not speculatively replaced by a saved
+initial value. The browser evidence below proves reset only for those controlled selections;
+other ownership/reset modes remain a separate fidelity gate.
+
+The erased Control callbacks and their cleanup leases live in the library, not in each caller.
+The form stores only weak ordering caches and the context is weak. Candidate cleanup must be
+successfully authorized before replacing a committed binding. Form configuration separately calls
+BuildContext::validate_owner before replacing callbacks: the regression first failed when a rejected
+factory reconfigured a committed Form and destroyed its old handlers. gfx_ui now exposes its existing
+candidate-owner check to external retained models without requiring dummy resource registration.
+A rejected dynamic candidate cannot steal an existing control, replace committed handlers or leave
+its new reader registered. Rebinding releases the old reader immediately; stale cleanup cannot remove the new lease. Form retirement releases all readers,
+resetters and handlers even when a widget/context is retained. Reads against a retired or foreign
+window fail explicitly. Text configuration rejects a foreign window before changing bindings or
+retiring the retained Editor; the regression first failed because foreign configuration could
+replace the editor behind an otherwise valid form binding. This fixes ownership at the shared
+Input/Textarea root rather than filtering stale values later. Topology and binding revisions
+invalidate document ordering; no traversal or collection is added to the per-frame update path.
+Concrete FormControl adapters stay with their Input/Textarea wrapper. Shared text support depends on Form but never imports the two wrappers:
+a regression first failed when installing Input unnecessarily copied Textarea. The dependency
+direction is now acyclic and the source installer verifies this boundary.
+
+User serializers run without internal borrows. Select restarts on value/configuration/constraint
+changes. RadioGroup rereads checkedness and flags after its serializer, restarting on value or
+configuration replacement. The regression which first failed proves the root cause: computing
+entries before a serializer disabled its group returned stale successful data. The final reader
+uses current participation and therefore omits that entry.
+
+## Evidence
+
+reference/forms.tsx composes untouched pinned generated Input/Button/Select/RadioGroup wrappers
+inside an ordinary HTML form. It has controlled Select and RadioGroup values and an uncontrolled
+required Input. reference/capture-forms.mjs captures five independently verified variants in
+Nova/Vega: normal, cancelled reset, noValidate, disabled default submit button and no default
+submit button. The capture asserts the actual form/button properties, preventing a missing query
+parameter from silently testing the normal variant under several names.
+
+The native forms example independently composes the actual components and Form host. Its driver
+edits the real Input, sends actual platform Enter events and executes requestSubmit/reset-equivalent
+commands. It compares 10 complete sequences / 90 states, including entry order, required validity,
+actual focus, checked radios, controlled values and submit/reset events. All 540 control rectangles
+also match their source positions and dimensions within 0.01 logical px. Both initial and valid
+screenshots are reviewed for Nova/Vega; their native canvases must be fully opaque.
+
+    node reference/capture-forms.mjs
+    cargo build --release --features dx12 --example forms
+    # Run forms with SHADCN_CAPTURE=1, SHADCN_STYLE=nova|vega and
+    # SHADCN_FORM=basic|cancel-reset|no-validate|disabled-default|no-default.
+    python tools/check_form_captures.py
+
+The permanent report is [native mixed forms](screenshots/native-forms.json). Screenshot pairs:
+[native Nova](screenshots/native-forms-nova-basic-7.png),
+[browser Nova](screenshots/browser-forms-nova-basic-7.png),
+[native Vega](screenshots/native-forms-vega-basic-7.png),
+[browser Vega](screenshots/browser-forms-vega-basic-7.png).
+The source-installer consumer also constructs, binds and reads an actual copied Form/Input pair
+in its independent Cargo workspace without depending on gfx_ui_shadcn.
+Release public-interface tests cover ordering/repeated names, changing form owners, reconfigured
+text models, nameless required fields, disabled/read-only behavior, window isolation, candidate
+rollback, immediate callback release, retirement and radio serializer reentrancy.
+
+The final checkpoint passes 539 workspace Release checks (including the independent copied-source
+consumer), formatting and strict all-target Clippy. gfx_ui's new owner-validation entry point passes
+1323 Release checks, formatting and strict all-target Clippy. The final pinned native binary repeats
+all 10 mixed-form sequences and the pre-existing standalone Input/Textarea editing/IME/undo acceptance.
+This evidence is specific to the behavior above and does not promote any entire component to verified.
+
+## Remaining required gates
+
+This is an explicit native host, not complete HTML/browser form emulation. Automatic nearest-form
+and default-submit-button discovery, named submitter values/formNoValidate overrides, named Form
+landmark accessibility, full Field/Fieldset validation/message/reset integration, controlled text
+reset modes, unconstrained selection reset modes, portals/nested owners, files/type-specific
+constraints, browser autofill and screen-reader verification remain required where the pinned
+components expose those capabilities. Textarea shares the adapter but does not yet have the same
+mixed-control native/browser reset matrix as Input. Single-field implicit submission and dynamic
+submitter mutation also need additional real-window source comparisons. The Select installation
+and whole-port verified gates remain unchanged; the App has not migrated.

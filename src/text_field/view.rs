@@ -85,12 +85,17 @@ pub struct TextControl {
     bindings: Bindings,
     #[default(None)]
     group: Option<ButtonGroupItem>,
+    #[default(None)]
+    pub(super) window: Option<gfx_ui::layout::LayoutTreeScope>,
+    #[default(Rc::new(std::cell::RefCell::new(std::rc::Weak::new())))]
+    pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
 impl TextControl {
     pub(crate) fn set_group_item(&mut self, item: ButtonGroupItem) {
         self.group = Some(item);
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.window = Some(ctx.tree.scope().clone());
         self.bindings.attach(ctx, self.id())
     }
     pub(crate) fn configure(
@@ -102,6 +107,11 @@ impl TextControl {
         events: TextFieldEvents,
         mode: Mode,
     ) -> gfx_ui::errors::Result<()> {
+        // Root cause fix: reject a foreign window before retiring the existing editor/events.
+        // Numeric element IDs alone cannot establish native control ownership.
+        if self.window.as_ref() != Some(ctx.tree.scope()) {
+            return Err(anyhow::anyhow!("Text field belongs to another window").into());
+        }
         if props.accessible_name.trim().is_empty() {
             return Err(anyhow::anyhow!("Input requires an accessible name").into());
         }
@@ -217,6 +227,8 @@ impl TextControl {
             mode,
             events,
         );
+        self.current.replace(Rc::downgrade(&model));
+        self.root.semantic_required(&state.required);
         model.focused.set(ctx.scene.is_focused(self.root.id()));
         model
             .handle

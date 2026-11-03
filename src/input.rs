@@ -3,6 +3,7 @@ pub use crate::text_field::{
     TextFieldEvents as InputEvents, TextFieldProps as InputProps, TextFieldState as InputState,
 };
 use crate::{
+    form::{Control, FormControl},
     text_field::{Mode, TextControl},
     theme::Theme,
 };
@@ -32,5 +33,12 @@ impl crate::button_group::ButtonGroupMember for Input {
     }
     fn manages_group_focus() -> bool {
         true
+    }
+}
+
+// Keep concrete adapters with their wrapper, so shared text support does not import siblings.
+impl FormControl for Input {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<Control> {
+        self.root.form_control(ctx)
     }
 }

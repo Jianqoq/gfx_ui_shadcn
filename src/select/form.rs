@@ -80,3 +80,25 @@ impl<T: Clone + PartialEq + 'static> SelectContext<T> {
         anyhow::bail!("Select form serialization did not stabilize")
     }
 }
+
+impl<T: Clone + PartialEq + 'static> crate::form::FormControl for super::Select<T> {
+    fn form_control(
+        &self,
+        ctx: &gfx_ui::build::BuildContext,
+    ) -> anyhow::Result<crate::form::Control> {
+        let owner = self.context();
+        owner.model()?.validate(ctx)?;
+        Ok(crate::form::Control::new(ctx, move |name| {
+            let snapshot = owner.form_snapshot(name)?;
+            let target = owner.model()?.trigger_id();
+            Ok(crate::form::FieldSnapshot {
+                entries: snapshot.entries,
+                error: snapshot
+                    .value_missing
+                    .then_some(crate::form::ValidationError::ValueMissing),
+                focus_target: target,
+            })
+        })
+        .blocks_implicit_submission(true))
+    }
+}

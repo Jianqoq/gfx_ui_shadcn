@@ -536,8 +536,13 @@ The 76 matched root/group bounds differ by at most 0.01044 logical pixels in eac
 Fractionally positioned circle antialiasing still differs (maximum RGBA-channel delta 87);
 these pixels need further renderer/reference review before visual parity is claimed.
 
-RadioGroup remains `in_progress`. Complete Field/form integration and validation/reset behavior,
-full custom render/HTML-attribute equivalents, dynamic default-tab edge cases and surrounding
+The [shared native form host](forms.md) now provides explicit owner association, ordered entries,
+required-validation focus and cancellable submission/reset with controlled RadioGroup values.
+The real mixed-control Nova/Vega matrix matches 90 official states and 540 control rectangles;
+public-interface regressions additionally cover disabled checked items and serializer reentrancy.
+
+RadioGroup remains `in_progress`. Further Field/form/Fieldset and ownership/reset gates listed in
+forms.md, full custom render/HTML-attribute equivalents, dynamic default-tab edge cases and surrounding
 inherited styling still need review. No component is promoted solely for a close baseline capture.
 
 ![Native RadioGroup](screenshots/native-radio-groups-nova.png)

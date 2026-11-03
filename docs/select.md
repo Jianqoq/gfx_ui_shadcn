@@ -433,11 +433,13 @@ The [native form projection report](screenshots/native-select-form-projections.j
 compared state. The library public-interface tests also cover retirement, unnamed required input,
 reentrant value publication and nonconverging formatters.
 
-This is control-level entry/required-validity support. Native form-owner discovery/association,
-mixed-control entry ordering, real submit/reset dispatch and focus/validation integration, complete
-Fieldset/portal behavior, custom Field validation and autofill remain required. RadioGroup's
-existing typed submission packet and the Input editing state must be integrated at the same native
-form host; independent caller-side collection is not a finished Form implementation.
+The [shared native form host](forms.md) now explicitly associates Input/Select/RadioGroup, collects
+mixed-control entries in native document order, dispatches cancellable submit/reset and routes
+required validation focus. Its separate official/native matrix covers 90 real states and 540
+control rectangles. Automatic owner/default-button discovery, named submitters, complete
+Field/Fieldset/portal validation/reset, autofill and the additional gates in that document remain
+required. The independent control-level reader and its earlier checkpoint below remain separate
+from the host evidence.
 This form-readout checkpoint passes 525 workspace Release checks, formatting and strict all-target
 Clippy, plus 160 complete real native interaction sequences and four focused raster captures.
 
@@ -460,8 +462,8 @@ The HTML entry-list and constraint rules are specified in the
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.
-- The shared native form host, owner association and mixed-control submission/reset/focus/validation,
-  autofill, full Fieldset/portal integration, screen-reader verification,
+- Additional shared native form gates listed in forms.md: automatic owner/submitter discovery,
+  autofill, full Field/Fieldset/portal integration, screen-reader verification,
   hidden relationship text and nested popup accessibility. The explicit Label/description/error,
   controls, Group naming, multi-selection and live Field-state matrix above now has separate evidence.
 

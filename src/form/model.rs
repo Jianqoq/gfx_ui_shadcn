@@ -1,0 +1,277 @@
+//! One live binding per physical native control, including explicit external form owners.
+use super::*;
+use gfx_ui::layout::LayoutTreeScope;
+use std::{
+    cell::{Cell, RefCell},
+    collections::HashMap,
+    rc::Weak,
+};
+#[derive(Default)]
+struct Registry {
+    controls: RefCell<HashMap<ElementId, Weak<Entry>>>,
+}
+struct Entry {
+    alive: Cell<bool>,
+    id: ElementId,
+    name: Option<String>,
+    form: Weak<Model>,
+    registry: Weak<Registry>,
+    control: RefCell<Option<Control>>,
+}
+impl Entry {
+    fn retire(&self) {
+        if !self.alive.replace(false) {
+            return;
+        }
+        self.control.borrow_mut().take();
+        if let Some(form) = self.form.upgrade() {
+            let same = form
+                .fields
+                .borrow()
+                .get(&self.id)
+                .is_some_and(|e| std::ptr::eq(e.as_ref(), self));
+            if same {
+                form.fields.borrow_mut().remove(&self.id);
+                form.changed();
+            }
+        }
+        if let Some(registry) = self.registry.upgrade() {
+            let same = registry
+                .controls
+                .borrow()
+                .get(&self.id)
+                .and_then(Weak::upgrade)
+                .is_some_and(|e| std::ptr::eq(e.as_ref(), self));
+            if same {
+                registry.controls.borrow_mut().remove(&self.id);
+            }
+        }
+    }
+}
+struct Lease(Rc<Entry>);
+impl Drop for Lease {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
+pub(super) enum Implicit {
+    Activate(ElementId),
+    Submit,
+    None,
+}
+type Order = Vec<Weak<Entry>>;
+pub(super) struct Model {
+    alive: Cell<bool>,
+    owner: ElementId,
+    scope: LayoutTreeScope,
+    registry: Weak<Registry>,
+    fields: RefCell<HashMap<ElementId, Rc<Entry>>>,
+    revision: Cell<u64>,
+    order: RefCell<Order>,
+    prepared: Cell<Option<(u64, u64)>>,
+    configuration: RefCell<(FormProps, FormEvents)>,
+}
+impl Model {
+    pub fn new(ctx: &mut BuildContext, owner: ElementId) -> Rc<Self> {
+        Rc::new(Self {
+            alive: Cell::new(true),
+            owner,
+            scope: ctx.tree.scope().clone(),
+            registry: ctx.window_shared(Registry::default),
+            fields: RefCell::default(),
+            revision: Cell::new(0),
+            order: RefCell::default(),
+            prepared: Cell::new(None),
+            configuration: RefCell::new((FormProps::default(), FormEvents::default())),
+        })
+    }
+    pub fn alive(&self) -> bool {
+        self.alive.get()
+    }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.alive() && ctx.tree.has_node(self.owner),
+            "Form has retired"
+        );
+        anyhow::ensure!(
+            &self.scope == ctx.tree.scope(),
+            "Form belongs to another window"
+        );
+        Ok(())
+    }
+    fn changed(&self) {
+        self.revision.set(self.revision.get().wrapping_add(1));
+        self.prepared.set(None);
+    }
+    pub fn configure(&self, props: FormProps, events: FormEvents) {
+        self.configuration.replace((props, events));
+    }
+    pub fn configuration(&self) -> (FormProps, FormEvents) {
+        self.configuration.borrow().clone()
+    }
+    pub fn bind(
+        self: &Rc<Self>,
+        ctx: &mut BuildContext,
+        id: ElementId,
+        props: FieldProps<'_>,
+        control: Control,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        anyhow::ensure!(
+            &control.scope == ctx.tree.scope(),
+            "Form control belongs to another window"
+        );
+        let entry = Rc::new(Entry {
+            alive: Cell::new(true),
+            id,
+            name: props.name.map(str::to_owned),
+            form: Rc::downgrade(self),
+            registry: self.registry.clone(),
+            control: RefCell::new(Some(control)),
+        });
+        // Authorize candidate ownership before changing any committed binding. A failed candidate
+        // cannot attach cleanup to, or steal a binding from, a committed control.
+        let lease = Lease(entry.clone());
+        ctx.on_unmount(id, move |_| {
+            drop(lease);
+            Ok(())
+        })?;
+        let registry = self
+            .registry
+            .upgrade()
+            .ok_or_else(|| anyhow::anyhow!("Form window has retired"))?;
+        let previous = registry.controls.borrow().get(&id).and_then(Weak::upgrade);
+        if let Some(previous) = previous {
+            previous.retire();
+        }
+        registry
+            .controls
+            .borrow_mut()
+            .insert(id, Rc::downgrade(&entry));
+        self.fields.borrow_mut().insert(id, entry);
+        self.changed();
+        Ok(())
+    }
+    fn ordered(&self, ctx: &BuildContext) -> anyhow::Result<Vec<Rc<Entry>>> {
+        self.validate(ctx)?;
+        let key = (ctx.tree.structure_generation(), self.revision.get());
+        if self.prepared.get() != Some(key) {
+            let root = ctx.tree.node(self.owner)?.ancestors().last().unwrap().id();
+            let fields = self.fields.borrow();
+            let mut stack = vec![root];
+            let mut order = Vec::new();
+            while let Some(id) = stack.pop() {
+                if let Some(entry) = fields.get(&id)
+                    && entry.alive.get()
+                {
+                    order.push(Rc::downgrade(entry));
+                }
+                stack.extend(ctx.tree.children(id)?.into_iter().rev());
+            }
+            drop(fields);
+            self.order.replace(order);
+            self.prepared.set(Some(key));
+        }
+        Ok(self
+            .order
+            .borrow()
+            .iter()
+            .filter_map(Weak::upgrade)
+            .filter(|e| e.alive.get())
+            .collect())
+    }
+    pub fn collect(
+        &self,
+        ctx: &BuildContext,
+    ) -> anyhow::Result<(FormData, Option<Option<ElementId>>)> {
+        for _ in 0..64 {
+            let order = self.ordered(ctx)?;
+            let revision = self.revision.get();
+            let mut entries = Vec::new();
+            let mut invalid = None;
+            for field in order {
+                if !field.alive.get() {
+                    continue;
+                }
+                let control = field.control.borrow().clone();
+                let Some(control) = control else {
+                    continue;
+                };
+                let snapshot = (control.read)(field.name.as_deref())?;
+                if !self.alive() {
+                    anyhow::bail!("Form retired while reading controls");
+                }
+                if revision != self.revision.get() {
+                    break;
+                }
+                if snapshot.error.is_some() && invalid.is_none() {
+                    invalid = Some(snapshot.focus_target);
+                }
+                entries.extend(snapshot.entries);
+            }
+            if revision == self.revision.get() {
+                return Ok((FormData { entries }, invalid));
+            }
+        }
+        anyhow::bail!("Form controls did not stabilize")
+    }
+    pub fn implicit_action(&self, ctx: &BuildContext) -> anyhow::Result<Implicit> {
+        let configuration = self.configuration();
+        if let Some(id) = configuration.0.default_submitter
+            && ctx.tree.has_node(id)
+        {
+            // A disabled default button suppresses implicit submission; do not fall through.
+            return Ok(Implicit::Activate(id));
+        }
+        let blocking = self
+            .ordered(ctx)?
+            .into_iter()
+            .filter(|entry| {
+                entry
+                    .control
+                    .borrow()
+                    .as_ref()
+                    .is_some_and(|control| control.blocker)
+            })
+            .count();
+        Ok(if blocking > 1 {
+            Implicit::None
+        } else {
+            Implicit::Submit
+        })
+    }
+    pub fn reset(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        for field in self.ordered(ctx)? {
+            if !field.alive.get() {
+                continue;
+            }
+            let control = field.control.borrow().clone();
+            if let Some(reset) = control.and_then(|c| c.reset) {
+                reset()?;
+            }
+            anyhow::ensure!(self.alive(), "Form retired while resetting controls");
+        }
+        Ok(())
+    }
+    pub fn retire(&self) {
+        if !self.alive.replace(false) {
+            return;
+        }
+        let fields = self.fields.borrow().values().cloned().collect::<Vec<_>>();
+        for field in fields {
+            field.retire();
+        }
+        self.order.borrow_mut().clear();
+        self.configuration
+            .replace((FormProps::default(), FormEvents::default()));
+    }
+}
+pub(super) fn registered_owner(ctx: &mut BuildContext, id: ElementId) -> Option<FormContext> {
+    let registry = ctx.window_shared(Registry::default).upgrade()?;
+    let field = registry
+        .controls
+        .borrow()
+        .get(&id)
+        .and_then(Weak::upgrade)?;
+    field.alive.get().then(|| FormContext(field.form.clone()))
+}

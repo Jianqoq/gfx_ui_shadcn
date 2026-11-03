@@ -170,7 +170,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .filter(|m| m.belongs_to(self))
             .collect()
     }
-    fn ordered(&self) -> Vec<Member<T>> {
+    pub(super) fn ordered(&self) -> Vec<Member<T>> {
         let items = self.0.items.borrow();
         self.0
             .order

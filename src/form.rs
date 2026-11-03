@@ -1,0 +1,217 @@
+//! Native form ownership, successful-entry ordering, constraint focus and cancellable actions.
+mod model;
+use crate::bindings::Bindings;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    elements::DynChildren,
+    ids::ElementId,
+    macros::component,
+    scene::event_ctx::EventCtx,
+};
+use std::rc::Rc;
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct FormData {
+    pub entries: Vec<(String, String)>,
+}
+impl FormData {
+    pub fn get(&self, name: &str) -> Option<&str> {
+        self.entries
+            .iter()
+            .find(|(key, _)| key == name)
+            .map(|(_, value)| value.as_str())
+    }
+    pub fn get_all<'a>(&'a self, name: &'a str) -> impl Iterator<Item = &'a str> + 'a {
+        self.entries
+            .iter()
+            .filter(move |(key, _)| key == name)
+            .map(|(_, value)| value.as_str())
+    }
+}
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ValidationError {
+    ValueMissing,
+    Custom(String),
+}
+#[derive(Clone, Debug, Default)]
+pub struct FieldSnapshot {
+    pub entries: Vec<(String, String)>,
+    pub error: Option<ValidationError>,
+    pub focus_target: Option<ElementId>,
+}
+type Read = Rc<dyn Fn(Option<&str>) -> anyhow::Result<FieldSnapshot>>;
+#[derive(Clone)]
+pub struct Control {
+    scope: gfx_ui::layout::LayoutTreeScope,
+    blocker: bool,
+    read: Read,
+    reset: Option<Rc<dyn Fn() -> anyhow::Result<()>>>,
+}
+impl Control {
+    pub fn new(
+        ctx: &BuildContext,
+        read: impl Fn(Option<&str>) -> anyhow::Result<FieldSnapshot> + 'static,
+    ) -> Self {
+        Self {
+            scope: ctx.tree.scope().clone(),
+            blocker: false,
+            read: Rc::new(read),
+            reset: None,
+        }
+    }
+    pub fn blocks_implicit_submission(mut self, blocks: bool) -> Self {
+        self.blocker = blocks;
+        self
+    }
+    /// Native value owners opt into reset; app-controlled models keep their published value.
+    pub fn with_reset(mut self, reset: impl Fn() -> anyhow::Result<()> + 'static) -> Self {
+        self.reset = Some(Rc::new(reset));
+        self
+    }
+}
+pub trait FormControl: Widget {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<Control>;
+}
+#[derive(Clone, Copy, Default)]
+pub struct FieldProps<'a> {
+    pub name: Option<&'a str>,
+}
+#[derive(Clone, Copy, Default)]
+pub struct FormProps {
+    pub no_validate: bool,
+    pub default_submitter: Option<ElementId>,
+}
+#[derive(Default)]
+pub struct FormEvent {
+    canceled: bool,
+}
+impl FormEvent {
+    pub fn cancel(&mut self) {
+        self.canceled = true;
+    }
+}
+pub type SubmitHandler = Rc<dyn Fn(&FormData, &mut FormEvent) -> anyhow::Result<()>>;
+pub type ResetHandler = Rc<dyn Fn(&mut FormEvent) -> anyhow::Result<()>>;
+#[derive(Clone, Default)]
+pub struct FormEvents {
+    pub on_submit: Option<SubmitHandler>,
+    pub on_reset: Option<ResetHandler>,
+}
+#[derive(Clone)]
+pub struct FormContext(std::rc::Weak<model::Model>);
+impl FormContext {
+    fn model(&self) -> anyhow::Result<Rc<model::Model>> {
+        self.0
+            .upgrade()
+            .filter(|m| m.alive())
+            .ok_or_else(|| anyhow::anyhow!("Form has retired"))
+    }
+    pub fn bind<W: FormControl>(
+        &self,
+        ctx: &mut BuildContext,
+        widget: &W,
+        props: FieldProps<'_>,
+    ) -> anyhow::Result<()> {
+        self.bind_control(ctx, widget, props, widget.form_control(ctx)?)
+    }
+    pub fn bind_control(
+        &self,
+        ctx: &mut BuildContext,
+        widget: &impl Widget,
+        props: FieldProps<'_>,
+        control: Control,
+    ) -> anyhow::Result<()> {
+        self.model()?.bind(ctx, widget.id(), props, control)
+    }
+    pub fn data(&self, ctx: &BuildContext) -> anyhow::Result<FormData> {
+        Ok(self.model()?.collect(ctx)?.0)
+    }
+    pub fn check_validity(&self, ctx: &BuildContext) -> anyhow::Result<bool> {
+        Ok(self.model()?.collect(ctx)?.1.is_none())
+    }
+    pub fn submit<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
+        let model = self.model()?;
+        let (data, invalid) = model.collect(&event.build_context()?)?;
+        let configuration = model.configuration();
+        if !configuration.0.no_validate
+            && let Some(target) = invalid
+        {
+            if let Some(target) = target {
+                event.request_focus_with_visibility(target, true);
+            }
+            return Ok(false);
+        }
+        let mut details = FormEvent::default();
+        if let Some(handler) = configuration.1.on_submit {
+            handler(&data, &mut details)?;
+        }
+        self.model()?;
+        Ok(!details.canceled)
+    }
+    pub fn reset<E>(&self, event: &mut EventCtx<E>) -> anyhow::Result<bool> {
+        let model = self.model()?;
+        let mut details = FormEvent::default();
+        if let Some(handler) = model.configuration().1.on_reset {
+            handler(&mut details)?;
+        }
+        if details.canceled {
+            return Ok(false);
+        }
+        self.model()?.reset(&event.build_context()?)?;
+        Ok(true)
+    }
+}
+#[component(hierarchy:root,initialize:initialize)]
+pub struct Form {
+    #[child]
+    pub root: DynChildren,
+    #[default(None)]
+    model: Option<Rc<model::Model>>,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl Form {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())?;
+        let model = model::Model::new(ctx, self.id());
+        let owner = model.clone();
+        self.bindings.on_retire(move || owner.retire());
+        self.model = Some(model);
+        Ok(())
+    }
+    pub fn context(&self) -> FormContext {
+        FormContext(Rc::downgrade(self.model.as_ref().unwrap()))
+    }
+    pub fn configure(
+        &self,
+        ctx: &BuildContext,
+        props: FormProps,
+        events: FormEvents,
+    ) -> anyhow::Result<()> {
+        let model = self.model.as_ref().unwrap();
+        model.validate(ctx)?;
+        // Root cause fix: a rejected candidate must not retire a committed form's callbacks.
+        ctx.validate_owner(self.id())?;
+        model.configure(props, events);
+        Ok(())
+    }
+}
+pub(crate) fn submit_from_control<E>(event: &mut EventCtx<E>, id: ElementId) -> anyhow::Result<()> {
+    let owner = {
+        let mut ctx = event.build_context()?;
+        model::registered_owner(&mut ctx, id)
+    };
+    if let Some(owner) = owner {
+        let model = owner.model()?;
+        let action = model.implicit_action(&event.build_context()?)?;
+        match action {
+            model::Implicit::Activate(id) => {
+                event.request_activation(id);
+            }
+            model::Implicit::Submit => {
+                owner.submit(event)?;
+            }
+            model::Implicit::None => {}
+        }
+    }
+    Ok(())
+}

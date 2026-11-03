@@ -90,7 +90,14 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
-use gfx_ui::{build::Widget, testing::with_build_context};
+use gfx_ui::{build::Widget, testing::with_build_context, macros::component, elements::Rect};
+use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents}};
+#[component(hierarchy:root {form {input}})]
+struct NativeForm {
+    #[child] root:Rect,
+    #[child] form:Form,
+    #[child] input:Input,
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
@@ -98,6 +105,11 @@ fn main() {
         button.configure(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default()).unwrap();
         let mut card = Card::build(ctx).unwrap();
         card.configure(ctx, &theme, CardProps::default()).unwrap();
+        let mut form=NativeForm::build(ctx).unwrap();
+        form.input.configure(ctx,&theme,&InputState::new("owned value"),InputProps{accessible_name:"Note",..Default::default()},InputEvents::default()).unwrap();
+        let owner=form.form.context();
+        owner.bind(ctx,form.input.as_ref(),FieldProps{name:Some("note")}).unwrap();
+        assert_eq!(owner.data(ctx).unwrap().get("note"),Some("owned value"));
         Dialog::<()>::build(ctx).unwrap()
     });
     assert!(popup.context().state().is_err(), "a retained widget cannot retain a destroyed consumer window");

@@ -4,6 +4,7 @@ pub use crate::text_field::{
     TextFieldState as TextareaState,
 };
 use crate::{
+    form::{Control, FormControl},
     text_field::{Mode, TextControl},
     theme::Theme,
 };
@@ -33,5 +34,12 @@ impl crate::button_group::ButtonGroupMember for Textarea {
     }
     fn manages_group_focus() -> bool {
         true
+    }
+}
+
+// Keep concrete adapters with their wrapper, so shared text support does not import siblings.
+impl FormControl for Textarea {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<Control> {
+        self.root.form_control(ctx)
     }
 }

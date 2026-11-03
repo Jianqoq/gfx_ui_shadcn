@@ -62,6 +62,7 @@ pub(super) fn install(
     });
     let edit = model.clone();
     let g = geometry.clone();
+    let control_id = root.id();
     root.on_keyboard_input(ctx, move |e, modifiers| {
         if e.event.state != ElementState::Pressed
             || !edit.active.get_val()
@@ -135,6 +136,7 @@ pub(super) fn install(
                     edit.insert("\n", TextChangeReason::Input)?;
                 } else {
                     edit.submit()?;
+                    crate::form::submit_from_control(e, control_id)?;
                 }
             }
             _ => {

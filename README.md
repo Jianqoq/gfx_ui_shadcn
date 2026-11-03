@@ -90,3 +90,5 @@ Native link-triggered previews, timed focus/hover and retained content: [Hover C
 Native image/fallback lifetimes, grouped avatars and real blend-border evidence: [Avatar](docs/avatar.md).
 
 Select typed controllers, seven current native parts and explicit popup gates: [Select](docs/select.md).
+
+Shared explicit native form ownership, mixed-control submission/reset and official browser evidence: [Forms](docs/forms.md).

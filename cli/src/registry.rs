@@ -256,4 +256,20 @@ mod tests {
             assert!(r.closure(&[component.name.clone()].into()).is_err());
         }
     }
+    #[test]
+    fn text_form_installation_keeps_shared_support_without_copying_the_other_wrapper() {
+        let registry = Registry::load().unwrap();
+        for (component, unrelated) in [("input", "textarea"), ("textarea", "input")] {
+            let closure = registry.closure(&[component.to_owned()].into()).unwrap();
+            for support in [component, "text_field", "form"] {
+                assert!(closure.contains(support), "{component} lost {support}");
+            }
+            for unrelated in [unrelated, "select", "radio_group"] {
+                assert!(
+                    !closure.contains(unrelated),
+                    "{component} unnecessarily installs {unrelated}"
+                );
+            }
+        }
+    }
 }

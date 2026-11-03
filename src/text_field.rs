@@ -4,14 +4,19 @@ use std::rc::Rc;
 #[derive(Clone, Default)]
 pub struct TextFieldState {
     pub value: State<String>,
+    /// Current native reset target; new(value) seeds it with the initial value.
+    pub default_value: State<String>,
+    pub required: StateCell<bool>,
     pub disabled: StateCell<bool>,
     pub read_only: StateCell<bool>,
     pub invalid: StateCell<bool>,
 }
 impl TextFieldState {
     pub fn new(value: impl Into<String>) -> Self {
+        let value = value.into();
         Self {
-            value: State::new(value.into()),
+            value: State::new(value.clone()),
+            default_value: State::new(value),
             ..Default::default()
         }
     }
@@ -76,6 +81,7 @@ impl Mode {
     }
 }
 
+mod form;
 mod model;
 pub(crate) use model::Editor;
 mod events;

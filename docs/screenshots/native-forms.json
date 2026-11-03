@@ -1,0 +1,7362 @@
+[
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "nova",
+    "variant": "basic"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      }
+    ],
+    "style": "nova",
+    "variant": "cancel-reset"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "nova",
+    "variant": "no-validate"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "nova",
+    "variant": "disabled-default"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 120.0
+            },
+            "mixed-fruit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 72.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 144.0
+            },
+            "mixed-note": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 224.0
+            },
+            "mixed-submit": {
+              "height": 32.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 176.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "nova",
+    "variant": "no-default"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "vega",
+    "variant": "basic"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-fruit",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      }
+    ],
+    "style": "vega",
+    "variant": "cancel-reset"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    ""
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    ""
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "vega",
+    "variant": "no-validate"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "vega",
+    "variant": "disabled-default"
+  },
+  {
+    "all_assertions_completed": true,
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": null,
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "note",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "enter",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": null
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "fruit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-note",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": false,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": null,
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      },
+      {
+        "op": "values",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "submit",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              "edited"
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": true
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "bounds": {
+            "mixed-cash": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "mixed-fruit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 76.0
+            },
+            "mixed-margin": {
+              "height": 16.0,
+              "width": 16.0,
+              "x": 24.0,
+              "y": 156.0
+            },
+            "mixed-note": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "mixed-reset": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 240.0
+            },
+            "mixed-submit": {
+              "height": 36.0,
+              "width": 280.0,
+              "x": 24.0,
+              "y": 188.0
+            }
+          },
+          "checked": [
+            {
+              "checked": true,
+              "value": "cash"
+            },
+            {
+              "checked": false,
+              "value": "margin"
+            }
+          ],
+          "entries": [
+            [
+              "note",
+              ""
+            ],
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "account",
+              "cash"
+            ]
+          ],
+          "focus": "mixed-cash",
+          "meta": {
+            "account": "cash",
+            "events": [
+              {
+                "entries": [
+                  [
+                    "note",
+                    "edited"
+                  ],
+                  [
+                    "fruit",
+                    "banana"
+                  ],
+                  [
+                    "account",
+                    "cash"
+                  ]
+                ],
+                "kind": "submit"
+              },
+              {
+                "kind": "reset"
+              }
+            ],
+            "fruit": "banana"
+          },
+          "valid": false
+        }
+      }
+    ],
+    "style": "vega",
+    "variant": "no-default"
+  }
+]
