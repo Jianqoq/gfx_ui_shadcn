@@ -15,10 +15,10 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
-    text::{TextAlign, TextStyle, TextWeight, TextWrap},
+    text::{TextAlign, TextEllipsize, TextStyle, TextWeight, TextWrap},
     var::StateCell,
 };
-use std::{cell::Cell, rc::Rc, time::Duration};
+use std::{cell::Cell, num::NonZeroUsize, rc::Rc, time::Duration};
 fn pxlen(v: f32) -> taffy::LengthPercentage {
     taffy::LengthPercentage::length(v)
 }
@@ -91,6 +91,7 @@ pub(super) fn plain(
             )?;
         }
         Kind::Description => {
+            root.semantic_role(SemanticRole::Paragraph);
             root.display(taffy::Display::Block)
                 .overflow_x(taffy::Overflow::Hidden)
                 .overflow_y(taffy::Overflow::Hidden)
@@ -110,6 +111,8 @@ pub(super) fn plain(
                         weight: Some(TextWeight::NORMAL),
                         align: Some(TextAlign::Left),
                         wrap: Some(TextWrap::Word),
+                        // Shape the source's real marker; clipping alone silently hid the tail.
+                        ellipsize: Some(TextEllipsize::End(NonZeroUsize::new(2).unwrap())),
                         color: Some(Brush::Solid(t.get_val().muted_foreground)),
                         ..Default::default()
                     }

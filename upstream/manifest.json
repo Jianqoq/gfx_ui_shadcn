@@ -1061,7 +1061,8 @@
         "src/data/tests.rs",
         "src/part_index/tests.rs",
         "examples/support/item_acceptance.rs",
-        "tools/compare_items.py"
+        "tools/compare_items.py",
+        "tests/item_description.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",
@@ -1075,7 +1076,8 @@
         "docs/screenshots/native-items-long-title.png",
         "docs/screenshots/browser-items-long-title.png",
         "docs/screenshots/native-items-long-description.png",
-        "docs/screenshots/browser-items-long-description.png"
+        "docs/screenshots/browser-items-long-description.png",
+        "docs/screenshots/items-description-comparison.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

@@ -894,7 +894,10 @@ matrix with 296 native states. Ready-image frames cover natural/cover sizing, ro
 dynamic variants. Shared metadata handles explicit attributes, aliases and structural caching.
 Resource retirement has focused regression coverage.
 
-The entry remains in progress: true two-line ellipsis, direct inline anchor rules and unrestricted
-host/slot composition remain incomplete; intermediate motion/a11y/raster cases need review.
+A single-paragraph description now uses real shaped two-line ellipsis while preserving source
+and copy. The shared upstream shaping pin also fixes a discarded wrap-space shifting its last line.
+The entry remains in progress: a container-wide budget across multiple paragraphs/children,
+direct inline anchor rules and unrestricted host/slot composition remain incomplete;
+intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See
 [Item](item.md) for evidence, executable gates and root causes.
