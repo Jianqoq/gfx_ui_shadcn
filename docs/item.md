@@ -162,8 +162,11 @@ Matching other rectangles must not be described as full visual parity.
 
 - Independently authored Text children still require one shared inline formatting context;
   the current retained-source global budget does not merge arbitrary native child widgets.
-- Description's direct anchor underline/offset/hover rules and mixed inline content need native
-  flow/context integration and actual interaction coverage.
+- Description's explicit InlineText composition now shares one glyph source and its direct-child
+  underline/4px-offset/primary-hover recipe. Sixty-four real native paragraph captures match the
+  browser part boxes and verify Enter/Space activation. Font-fragment hit/accessibility metrics,
+  hidden-link focus scrolling and complete multi-fragment focus outlines still differ or remain
+  unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
 - Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
   every descendant/sibling style effect. Current explicit Item parts and metadata cases are covered.
 - Intermediate motion, all focus/ring/contrast states, broader accessibility/render composition

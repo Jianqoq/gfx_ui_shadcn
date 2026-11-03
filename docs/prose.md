@@ -67,6 +67,80 @@ boxes, 16 underline bars, hover colors and the source auto-focus bands across li
 The default-name regression failed first: raw native Text does not imply browser name-from-content.
 The component now publishes its name explicitly; the scene's output also declares its native Status.
 
-This helper covers text-labelled anchors. Rich inline anchor-child composition and complete
-four-part/polymorphic Accordion acceptance remain unverified. Neither this helper nor the
-paragraph checkpoint alone completes the registry or permits retiring the App's old library.
+`TextLink` remains a standalone text-labelled anchor. The shared formatter below handles mixed
+inline content without allocating a second word layout. Complete four-part/polymorphic Accordion
+acceptance remains unverified; these checkpoints do not permit retiring the App's old library.
+
+
+## Shared inline text and native anchors
+
+`InlineText` compiles `InlineContent` from text leaves, explicit typography, structural groups,
+links and hard breaks into one retained glyph source. Normal HTML whitespace collapses across
+leaf/link boundaries; nonbreaking spaces and Unicode are preserved. Empty paragraphs have no
+strut, while an explicit Break keeps a line. A terminal Break does not add a second final strut.
+Leaf metrics are validated even when all their whitespace collapses away. Native span metadata
+belongs to this formatter; the public leaf API accepts only text and typography.
+
+Link keys must be nonempty and unique within the paragraph; nested anchors are rejected. Each
+link owns a native semantic/input node and a complete source cursor range. It can wrap through
+multiple lines without capturing the gaps between fragments. Source ranges retain their complete
+affine; hover/focus paint and presentation motion reuse original glyph allocations. Anchor bounds
+are owner-projected leaves with empty Taffy footprints, not separately measured words. Shared
+selection and Copy/Select All commands use the same source buffer. Placeholders retain text
+selection/cursor behavior but are excluded from Tab and semantic activation. A failed-first
+regression caught focus registration accidentally restoring a placeholder's focus capability;
+final policy is now applied after all input handlers. Another caught the overlay losing its text
+cursor. Pointer selection on a placeholder routes to the text owner for native copy commands.
+
+`configure` is an explicit structural paragraph replacement, submitted as one native DynSlot
+candidate; its receipt reports commit/rejection. Construction failure leaves the previous glyph
+source and anchor callbacks intact. Source changes replace inner native nodes; the outer formatter
+owner remains stable. Hover/focus/theme changes do not call configure or recreate those nodes.
+Application navigation is supplied once through TextLinkEvents; the library never opens URLs.
+
+The descendant recipe remains weak and window-local. Accordion content decorates descendant
+anchors at a 3px underline offset and foreground hover. `ItemDescription::prose_context()` supplies
+the pinned direct-child recipe: 4px offset and primary hover. Nested groups are explicitly retained
+in the content tree, so their anchors do not accidentally acquire a direct-child rule. Actual
+native ancestry still gates the formatting host; unrelated/retired/foreign contexts cannot style
+or replace a committed paragraph. Standalone TextLink uses the same recipe selection. A scope
+retires at either Rust-provider drop or native-node/window retirement. The failed-first lifetime
+test caught a node cleanup lease keeping a dropped ItemDescription provider's context alive;
+retiring at both ownership boundaries fixes the cause without relying on later node cleanup.
+
+```rust
+use gfx_ui_shadcn::prose::{InlineContent, InlineLink, InlineNode, TextLinkEvents};
+
+let content = InlineContent::new([
+    InlineNode::text("Read "),
+    InlineNode::Link(InlineLink {
+        id: "notes".to_owned(),
+        href: Some("#notes".to_owned()),
+        accessible_name: None,
+        children: vec![InlineNode::text("the release notes")],
+    }),
+])?;
+let receipt = inline.configure(
+    ctx, &theme, Some(&description.prose_context()), content,
+    TextLinkEvents::new(|destination, event| navigate(destination, event)),
+)?;
+```
+
+### Evidence and remaining fidelity
+
+`examples/item_inline_links.rs` exercises all 16 retained browser cases in Nova/Vega and
+light/dark: **64 actual native captures**. Every paragraph box matches the pinned browser record
+within 0.03px, including mixed fonts, whitespace, hard breaks, explicit heights and empty content.
+Every case containing links also verifies Space does not navigate and Enter invokes the host.
+The permanent semantic tests cover fragment hit gaps, rotation, presentation motion applied once,
+immutable source/glyph allocations, context selection, atomic validation and empty/placeholder
+behavior. `tools/compare_item_inline.py` checks source hashes and input completion and produces
+[the native/browser contact sheet](screenshots/item-inline-links-comparison.png).
+
+This is not complete browser inline parity. Current hit/accessibility fragments use selection
+line metrics: the 14px reference link is 21px high natively versus a 17px font fragment in the
+browser, with a 2px top difference. This must be corrected through actual font-fragment metrics,
+not a fixed per-component offset. The [CSS inline height rules](https://www.w3.org/TR/CSS22/visudet.html#inline-non-replaced)
+separate font content bounds from line-box height. Hidden-link focus scrolling, full multi-fragment auto outlines,
+selection across arbitrary native widget hosts and full text raster parity remain unverified.
+The report preserves those anchor deltas and explicitly does not declare component parity.

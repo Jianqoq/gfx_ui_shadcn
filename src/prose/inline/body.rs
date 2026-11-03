@@ -1,0 +1,263 @@
+//! The paragraph shapes once; native link leaves project those same prepared fragments.
+use super::{anchor::AnchorSurface, content::InlineContent};
+use crate::{
+    bindings::Bindings,
+    prose::{ProseContext, TextLinkEvents, context::LinkRecipe},
+    theme::Theme,
+};
+use gfx_ui::{
+    Color,
+    build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
+    elements::{Rect, Text},
+    errors::{Result, TeardownErrors},
+    hit_test::result::{BoxHitTestResult, HitTestEntry},
+    interaction::spatial_index::ClipRegion,
+    layout::{Style, StyleExt},
+    lib::{peniko::kurbo::Affine, taffy::Display},
+    macros::WidgetTrace,
+    prelude::*,
+    scene::scene_ctx::SceneCtx,
+    semantics::SemanticRole,
+    text::{TextSpanPaint, TextSpanPaints, TextUnderline},
+    var::StateCell,
+};
+#[derive(WidgetTrace)]
+pub(super) struct InlineBody {
+    #[widget_trace]
+    root: Box<Rect>,
+    #[widget_trace]
+    text: Box<Text>,
+    #[widget_trace]
+    anchors: Vec<AnchorSurface>,
+    bindings: Bindings,
+    context: Option<ProseContext>,
+    recipe: StateCell<Option<LinkRecipe>>,
+    formatter: Option<gfx_ui::ids::ElementId>,
+    prepared: Option<(u64, bool)>,
+}
+impl InlineBody {
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: Option<ProseContext>,
+        content: InlineContent,
+        events: TextLinkEvents,
+        formatter: gfx_ui::ids::ElementId,
+    ) -> Result<()> {
+        ctx.validate_owner(self.id())?;
+        self.context = context;
+        self.formatter = Some(formatter);
+        self.text
+            .rich_text(content.source().clone())
+            .visible(!content.is_empty())
+            .semantic_role(SemanticRole::Label)
+            .accessible_name(content.text().to_owned());
+        self.text.selectable(ctx)?;
+        self.text.interaction_handle().set_tab_stop(false);
+        if let Some(commands) = self.text.selection_commands() {
+            self.root.register_command(ctx, &commands.copy)?;
+            self.root.register_command(ctx, &commands.select_all)?;
+        }
+        let selection = self.text.selection_handle();
+        for spec in content.anchors {
+            let mut anchor = AnchorSurface::build(ctx)?;
+            anchor.configure(
+                ctx,
+                theme,
+                spec,
+                events.clone(),
+                selection.clone(),
+                self.text.id(),
+            )?;
+            ctx.add_child(self.id(), anchor.id())?;
+            self.anchors.push(*anchor);
+        }
+        let tokens = theme.tokens.clone();
+        let recipe = self.recipe.clone();
+        let states: Vec<_> = self
+            .anchors
+            .iter()
+            .map(|anchor| {
+                (
+                    anchor.spec.as_ref().unwrap().metadata,
+                    anchor.control.state.clone(),
+                    anchor.spec.as_ref().unwrap().direct,
+                )
+            })
+            .collect();
+        let mut inputs = vec![recipe.dependency(), tokens.dependency()];
+        inputs.extend(states.iter().map(|(_, state, _)| state.dependency()));
+        self.text.span_paints(self.bindings.value(inputs, move || {
+            TextSpanPaints::new(states.iter().map(|(metadata, state, direct)| {
+                let recipe = recipe.get_val().filter(|recipe| recipe.accepts(*direct));
+                TextSpanPaint {
+                    metadata: *metadata,
+                    color: recipe.filter(|_| state.get_val().hovered).map(|recipe| {
+                        if recipe == LinkRecipe::Direct {
+                            tokens.get_val().primary
+                        } else {
+                            tokens.get_val().foreground
+                        }
+                    }),
+                    underline: recipe.map(|recipe| {
+                        TextUnderline::new(recipe.offset(), 1.).expect("source offsets are finite")
+                    }),
+                }
+            }))
+            .expect("compiled anchor metadata is unique")
+        }));
+        Ok(())
+    }
+}
+impl StyleExt for InlineBody {
+    fn style(&self) -> &Style {
+        self.root.style()
+    }
+    fn style_mut(&mut self) -> &mut Style {
+        self.root.style_mut()
+    }
+}
+impl Widget for InlineBody {
+    fn root(&self) -> &impl Widget {
+        self.root.as_ref()
+    }
+    fn root_mut(&mut self) -> &mut impl Widget {
+        self.root.as_mut()
+    }
+    fn build(ctx: &mut BuildContext) -> Result<Box<Self>> {
+        ctx.construct(|ctx| {
+            let mut root = Rect::build(ctx)?;
+            root.display(Display::Block)
+                .width(pct(100.))
+                .min_width(px(0.))
+                .color(Color::TRANSPARENT);
+            let mut text = Text::build(ctx)?;
+            text.width(pct(100.)).min_width(px(0.));
+            ctx.add_child(root.id(), text.id())?;
+            let bindings = Bindings::default();
+            bindings.attach(ctx, root.id())?;
+            Ok(Box::new(Self {
+                root,
+                text,
+                anchors: Vec::new(),
+                bindings,
+                context: None,
+                recipe: StateCell::new(None),
+                formatter: None,
+                prepared: None,
+            }))
+        })
+    }
+    fn bind_interaction_transform(&mut self, t: &StateCell<Affine>) {
+        self.root.bind_interaction_transform(t);
+        self.text.bind_interaction_transform(t);
+    }
+    fn before_compute_layout(&mut self, ctx: &mut BuildContext, v: bool) -> Result<bool> {
+        let alive = self.context.as_ref().is_some_and(ProseContext::is_alive);
+        let key = (ctx.tree.structure_generation(), alive);
+        if self.prepared != Some(key) {
+            let recipe = self
+                .context
+                .as_ref()
+                .map(|context| context.link_recipe(ctx, self.formatter.unwrap_or(self.id())))
+                .transpose()?
+                .flatten();
+            self.recipe.set_if_changed(recipe);
+            self.prepared = Some(key);
+        }
+        let visible = self.root.before_compute_layout(ctx, v)?;
+        self.text.before_compute_layout(ctx, visible)?;
+        for anchor in &mut self.anchors {
+            anchor.before_compute_layout(ctx, visible)?;
+        }
+        Ok(visible)
+    }
+    fn after_compute_layout(&mut self, ctx: &mut SceneCtx) -> Result<SceneInfo> {
+        let info = self.root.after_compute_layout(ctx)?;
+        let mut child = ctx.transformed_child_ctx(
+            (info.x, info.y),
+            self.root.get_base().child_view_transform(),
+        );
+        self.text.after_compute_layout(&mut child)?;
+        for anchor in &mut self.anchors {
+            anchor.geometry = self
+                .text
+                .range_geometry(anchor.spec.as_ref().unwrap().range);
+            anchor.after_compute_layout(&mut child)?;
+        }
+        Ok(info)
+    }
+    fn contains_point(&self, p: (f32, f32)) -> Result<bool> {
+        self.root.contains_point(p)
+    }
+    fn hit_test(
+        &self,
+        r: &mut BoxHitTestResult,
+        p: (f32, f32),
+        c: Option<&ClipRegion>,
+    ) -> Result<bool> {
+        if r.ignores_subtree(self.id())
+            || !self.is_visible()
+            || !self.interaction_handle().is_enabled()
+        {
+            return Ok(false);
+        }
+        if c.is_none_or(|c| c.region.contains_point(p.0, p.1)) {
+            let mut hit = false;
+            for anchor in self.anchors.iter().rev() {
+                if anchor.hit_test(r, p, c)? {
+                    hit = true;
+                    break;
+                }
+            }
+            if hit || self.text.hit_test(r, p, c)? {
+                r.add(HitTestEntry {
+                    target: self.id(),
+                    position: p,
+                    cursor: self.get_base().get_cursor(),
+                });
+                return Ok(true);
+            }
+        }
+        self.root.hit_test(r, p, c)
+    }
+    fn render(&mut self, ctx: &mut RenderCtx) -> Recording {
+        self.root.render(ctx)?;
+        ctx.render_widget(self.text.as_mut())?;
+        for anchor in &mut self.anchors {
+            ctx.render_widget(anchor)?;
+        }
+        Recording::Continue(())
+    }
+    fn drop_widget(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        let mut errors = TeardownErrors::default();
+        for anchor in &mut self.anchors {
+            errors.record(anchor.drop_widget(ctx));
+        }
+        errors.record(self.text.drop_widget(ctx));
+        errors.record(self.root.drop_widget(ctx));
+        errors.finish()
+    }
+    fn drop_events(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        let mut errors = TeardownErrors::default();
+        for anchor in &mut self.anchors {
+            errors.record(anchor.drop_events(ctx));
+        }
+        errors.record(self.text.drop_events(ctx));
+        errors.record(self.root.drop_events(ctx));
+        errors.finish()
+    }
+    fn drop_animations(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        let mut errors = TeardownErrors::default();
+        for anchor in &mut self.anchors {
+            errors.record(anchor.drop_animations(ctx));
+        }
+        errors.record(self.text.drop_animations(ctx));
+        errors.record(self.root.drop_animations(ctx));
+        errors.finish()
+    }
+}
+
+#[cfg(test)]
+mod tests;

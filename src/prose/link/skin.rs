@@ -36,22 +36,40 @@ impl TextLink {
         theme: &Theme,
         actionable: bool,
     ) -> gfx_ui::errors::Result<()> {
-        let underline = TextUnderline::new(3.0, 1.0).map_err(anyhow::Error::new)?;
         let scoped = self.scoped.clone();
-        self.label
-            .underline(&self.bindings.cell([scoped.dependency()], move || {
-                scoped.get_val().then_some(underline)
-            }));
+        let recipe = self.recipe.clone();
+        self.label.underline(&self.bindings.cell(
+            [scoped.dependency(), recipe.dependency()],
+            move || {
+                scoped.get_val().then(|| {
+                    TextUnderline::new(recipe.get_val().offset(), 1.)
+                        .expect("source offsets are finite")
+                })
+            },
+        ));
         let scoped = self.scoped.clone();
         let state = self.control.state.clone();
         let tokens = theme.tokens.clone();
+        let recipe = self.recipe.clone();
         ctx.provide_text_style(
             self.id(),
             self.bindings.value(
-                [scoped.dependency(), state.dependency(), tokens.dependency()],
+                [
+                    scoped.dependency(),
+                    state.dependency(),
+                    tokens.dependency(),
+                    recipe.dependency(),
+                ],
                 move || TextStyle {
-                    color: (scoped.get_val() && state.get_val().hovered)
-                        .then(|| Brush::Solid(tokens.get_val().foreground)),
+                    color: (scoped.get_val() && state.get_val().hovered).then(|| {
+                        Brush::Solid(
+                            if recipe.get_val() == crate::prose::context::LinkRecipe::Direct {
+                                tokens.get_val().primary
+                            } else {
+                                tokens.get_val().foreground
+                            },
+                        )
+                    }),
                     ..Default::default()
                 },
             ),

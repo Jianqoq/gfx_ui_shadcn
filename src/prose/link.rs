@@ -1,6 +1,6 @@
 //! Text anchors use native activation; navigation belongs to the host application.
 mod skin;
-use super::ProseContext;
+use super::{ProseContext, context::LinkRecipe};
 use crate::{bindings::Bindings, interaction::Control, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -59,6 +59,8 @@ pub struct TextLink {
     context: Option<ProseContext>,
     #[default(StateCell::new(false))]
     scoped: StateCell<bool>,
+    #[default(StateCell::new(LinkRecipe::default()))]
+    recipe: StateCell<LinkRecipe>,
     #[default(None)]
     prepared: Option<(u64, bool)>,
 }
@@ -153,13 +155,14 @@ impl TextLink {
         if self.prepared == Some(key) {
             return Ok(());
         }
-        let active = self
+        let recipe = self
             .context
             .as_ref()
-            .map(|context| context.applies(ctx, self.id()))
+            .map(|context| context.link_recipe(ctx, self.id()))
             .transpose()?
-            .unwrap_or(false);
-        self.scoped.set_if_changed(active);
+            .flatten();
+        self.scoped.set_if_changed(recipe.is_some());
+        self.recipe.set_if_changed(recipe.unwrap_or_default());
         self.prepared = Some(key);
         Ok(())
     }

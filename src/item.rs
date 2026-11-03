@@ -6,6 +6,7 @@ use crate::{
     data::{Attributes, Provider},
     interaction::Control,
     owner::Owner,
+    prose::{ProseContext, ProseScope},
     separator::{Orientation, Separator},
     theme::Theme,
 };
@@ -98,7 +99,7 @@ pub struct ItemEvents {
     pub on_navigate: Option<ItemNavigateHandler>,
 }
 macro_rules! part {
-    ($name:ident,$kind:ident) => {
+    ($name:ident,$kind:ident $(,$prose:ident)?) => {
         #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
         pub struct $name {
             #[child]
@@ -108,11 +109,18 @@ macro_rules! part {
             part: Option<Part>,
             #[default(None)]
             data: Option<Provider>,
+            $(
+                #[default(None)]
+                $prose: Option<ProseScope>,
+            )?
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
                 self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+                $(
+                    self.$prose = Some(ProseScope::direct_links(ctx, self.id())?);
+                )?
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -139,7 +147,13 @@ macro_rules! part {
 part!(ItemGroup, Group);
 part!(ItemContent, Content);
 part!(ItemTitle, Title);
-part!(ItemDescription, Description);
+part!(ItemDescription, Description, prose);
+impl ItemDescription {
+    /// Source direct-child anchor rules for a shared native inline formatter or direct TextLink.
+    pub fn prose_context(&self) -> ProseContext {
+        self.prose.as_ref().unwrap().context()
+    }
+}
 part!(ItemActions, Actions);
 part!(ItemHeader, Header);
 part!(ItemFooter, Footer);
