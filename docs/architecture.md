@@ -961,8 +961,8 @@ list, including group headings, and never reuses a retired widget. Fresh user in
 current disabled/hidden options; cached native popup acceptance is a distinct authorization route. Popup 4px block
 padding / 24px minimum targets and 1px border are separate from inline listbox font-relative row
 minima and control padding; mode changes retain the same option/text nodes. Native/browser traces,
-retained glyph/layout regressions and strict accessibility differences are documented in
-native-select.md. Popup work-area placement, hidden-option semantic relations, complete paint,
+retained glyph/layout regressions and exact popup active-descendant checks are documented in
+native-select.md. Popup work-area placement, native accessibility actions, complete paint,
 motion and physical DPI remain acceptance gates; Native Select stays in_progress.
 
 Native Select owner and native popup typeahead buffers have independent lifetimes. Opening and
@@ -970,3 +970,14 @@ closing a popup reset only its own session; blur resets the owner prefix. Active
 input continues that prefix rather than opening a popup, and an expired prefix restores ordinary
 Space opening. The actual window trace and a non-sleeping expired-clock regression cover this
 boundary. Shifted text, Shift+Space and Shift+F4 must not be dropped by a blanket modifier guard.
+
+
+Native Select's logical accessibility tree is independent of row paint. Single select owns a
+persistent MenuListPopup including hidden options; multiple select owns the visible inline
+options/groups directly. Core weak real-widget semantic references preserve identity without
+retaining retired widgets or creating layout/paint nodes. Per-parent collection order is indexed
+only during committed collection reconciliation; semantic reads filter live option/group leases
+and current inline hidden flags. Closing withdraws physical geometry/actions, not logical names
+or selectedness; ordinary hidden branches retain their exclusion contract. The actual browser
+structure/mode/removal oracle and real-window popup protocol cover independent axes. Native
+accessibility focus/selection actions and full source property mapping remain acceptance work.

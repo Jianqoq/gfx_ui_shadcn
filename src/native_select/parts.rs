@@ -97,10 +97,10 @@ impl NativeSelectOption {
                 old
             } else {
                 old.retire();
-                Node::new(ctx, self.root.as_ref(), &model, props)?
+                Node::new(ctx, self.root.as_mut(), &model, props)?
             }
         } else {
-            Node::new(ctx, self.root.as_ref(), &model, props)?
+            Node::new(ctx, self.root.as_mut(), &model, props)?
         };
         let text = super::selection::normalize(
             props
@@ -114,11 +114,19 @@ impl NativeSelectOption {
             .flex_shrink(0.)
             .pad_left(px(2.))
             .pad_right(px(2.))
-            .semantic_role(SemanticRole::ListBoxOption)
             .accessible_name(text.clone())
             .activation_keys(gfx_ui::interaction::ActivationKeys::None);
         // The browser popup is a separate native list with accessible target padding, not
         // the owner's compact inline listbox. Switching modes keeps the same option parts.
+        let role = self.root.semantics_handle();
+        self.bindings
+            .watch(&model.view().multiple, move |multiple| {
+                role.set_role(if multiple {
+                    SemanticRole::ListBoxOption
+                } else {
+                    SemanticRole::MenuListOption
+                });
+            });
         let multiple = model.view().multiple;
         let block = self.bindings.cell([multiple.dependency()], {
             let multiple = multiple.clone();
@@ -319,7 +327,7 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
         if let Some(group) = self.group.take() {
             group.retire();
         }
-        let group = Group::new(ctx, self.root.as_ref(), &model, props)?;
+        let group = Group::new(ctx, self.root.as_mut(), &model, props)?;
         let label = super::selection::normalize(props.label);
         self.root
             .width(pct(100.))
@@ -327,8 +335,10 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
             .flex_direction(flex_column())
             .color(Color::WHITE)
             .semantic_role(SemanticRole::Group)
-            .accessible_name(label.clone())
-            .semantic_disabled(&group.disabled());
+            .accessible_name(label.clone());
+        self.root
+            .semantics_handle()
+            .set_logical_children(model.logical_children(Some(self.id())));
         self.heading.visible(!label.is_empty());
         self.heading
             .text(label)

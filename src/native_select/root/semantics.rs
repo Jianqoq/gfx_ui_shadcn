@@ -1,0 +1,63 @@
+//! Keep native select ownership/roles separate from popup painting and input routing.
+use super::*;
+use gfx_ui::semantics::SemanticRole;
+impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
+    pub(super) fn install_semantics(&mut self, props: NativeSelectProps<'_>) {
+        let view = self.model.view();
+        let b = &self.bindings;
+        self.inner
+            .root
+            .semantic_disabled(&view.disabled)
+            .semantic_required(&view.required)
+            .semantic_invalid(&view.invalid)
+            .semantic_value(&view.text);
+        let semantics = self.inner.root.semantics_handle();
+        self.inner
+            .list
+            .root
+            .semantics_handle()
+            .set_role(SemanticRole::MenuListPopup);
+        self.inner
+            .list
+            .root
+            .semantics_handle()
+            .set_logical_children(self.model.logical_children(None));
+        let popup = self.inner.list.root.semantic_node_ref();
+        let children = self.model.logical_children(None);
+        let open = view.open.clone();
+        // Single select owns a persistent logical popup. Multiple select owns the inline
+        // options directly; hidden inline rows are absent, unlike hidden native popup options.
+        b.watch(&view.multiple, move |multiple| {
+            semantics.set_role(if multiple {
+                SemanticRole::ListBox
+            } else {
+                SemanticRole::ComboBox
+            });
+            if multiple {
+                semantics.set_multiselectable(true);
+                semantics.clear_has_popup();
+                semantics.clear_expanded();
+                semantics.set_orientation(gfx_ui::semantics::SemanticOrientation::Vertical);
+                semantics.set_logical_children(children.clone());
+            } else {
+                semantics.clear_multiselectable();
+                semantics.set_has_popup(gfx_ui::semantics::SemanticPopup::Menu);
+                semantics.set_expanded(&open);
+                semantics.clear_orientation();
+                semantics.set_logical_children([popup.clone()]);
+            }
+        });
+        if let Some(name) = props.accessible_name {
+            self.inner.root.accessible_name(name.to_owned());
+        }
+        let active = self.model.popup_active();
+        let semantics = self.inner.list.root.semantics_handle();
+        b.watch(&active, move |active| {
+            if let Some(id) = active {
+                semantics.set_active_descendant(id);
+            } else {
+                semantics.clear_active_descendant();
+            }
+        });
+    }
+}

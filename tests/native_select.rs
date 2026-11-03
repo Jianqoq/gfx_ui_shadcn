@@ -53,7 +53,7 @@ fn actual_native_parts_match_every_initial_browser_value_identity_and_form_proje
                     .filter(|n| n.role == gfx_ui_shadcn::gfx_ui::semantics::SemanticRole::ListBox)
                     .count(),
                 usize::from(spec["multiple"] == true),
-                "{} must expose a single inline listbox and no closed popup listbox",
+                "{} must use the ListBox role only for the inline multiple-select owner",
                 spec["name"]
             );
             let width = result

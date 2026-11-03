@@ -6,6 +6,7 @@ use super::super::{
 use super::*;
 pub(super) struct Entry {
     pub alive: Cell<bool>,
+    pub semantic: gfx_ui::semantics::SemanticNodeRef,
     version: Cell<u64>,
     pub data: RefCell<OptionData<ElementId>>,
     pub disabled: StateCell<bool>,
@@ -30,7 +31,7 @@ impl Drop for OptionLease {
 impl Node {
     pub fn new(
         ctx: &mut BuildContext,
-        root: &impl Widget,
+        root: &mut impl Widget,
         model: &Model,
         props: NativeSelectOptionProps<'_>,
     ) -> anyhow::Result<Self> {
@@ -41,6 +42,7 @@ impl Node {
         let hidden = StateCell::new(props.hidden.is_some_and(StateCell::get_val));
         let node = Self(Rc::new(Entry {
             alive: Cell::new(true),
+            semantic: root.semantic_node_ref(),
             version: Cell::new(0),
             data: RefCell::new(OptionData {
                 key: root.id(),

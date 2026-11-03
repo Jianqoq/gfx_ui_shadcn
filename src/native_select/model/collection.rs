@@ -32,16 +32,21 @@ impl Model {
         let mut next = Vec::new();
         let mut list_indices = HashMap::new();
         let mut list_order = Vec::new();
+        let mut logical_order: HashMap<Option<ElementId>, Vec<ElementId>> = HashMap::new();
         let mut stack = vec![(self.0.owner, None)];
         let mut measurement = Vec::new();
         let mut group_measurement = Vec::new();
         let mut grouped_measurement = Vec::new();
         while let Some((id, parent_group)) = stack.pop() {
-            let group = groups.get(&id).cloned().or(parent_group);
             if groups.contains_key(&id) || live.contains_key(&id) {
+                logical_order
+                    .entry(parent_group.as_ref().map(|g: &Rc<group::Entry>| g.id))
+                    .or_default()
+                    .push(id);
                 list_indices.insert(id, list_indices.len());
                 list_order.push(id);
             }
+            let group = groups.get(&id).cloned().or(parent_group);
             if self.0.view.multiple.get_val()
                 && let Some(g) = groups.get(&id)
             {
@@ -106,6 +111,7 @@ impl Model {
         }
         self.0.list_indices.replace(list_indices);
         self.0.list_order.replace(list_order);
+        self.0.logical_order.replace(logical_order);
         self.refresh_popup_candidate();
         self.0.view.has_groups.set_if_changed(!groups.is_empty());
         self.0

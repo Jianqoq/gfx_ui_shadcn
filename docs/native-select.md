@@ -206,15 +206,42 @@ fresh pointer/keyboard requests still use current live availability. This distin
 is in the pinned [owner commit](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/html_select_element.cc). The real-window capture repeats the
 trace through actual native input/focus routing rather than invoking the model directly.
 
-The real-window checker keeps hidden-option active-descendant differences explicit. Core omits a
-hidden option's semantic node, whereas this browser still publishes its owner-option relation.
-The model identity check remains exact; window input/selection checks do not turn that accessibility
-gap into a fabricated node or a verification claim. `--strict` rejects any remaining relation gap.
-This is only an open active-descendant projection gate, not full accessibility parity. An actual
-AX-tree probe also confirms that the browser keeps its logical popup/options (including hidden
-options) exported while collapsed. Native paint visibility currently removes that subtree. The
-next semantic layer must represent owned logical options independently of painted row visibility;
-weakening Core's general hidden-branch rule would be the wrong implementation.
+The real-window checker now exact-gates every recorded popup field, including hidden-option
+active-descendant targets. The former hidden-option exception and its optional strict mode are
+removed: a mismatch now fails ordinary acceptance. This remains a popup protocol gate, not complete
+accessibility acceptance.
+
+## Logical accessibility ownership
+
+The untouched official browser keeps `MenuListPopup` and its options in the single-select AX tree
+even while collapsed, including options with `hidden`. An inline multiple select instead owns its
+options/groups directly and excludes hidden inline options. The former native projection inherited
+paint visibility, so a collapsed select lost its entire option tree and a hidden candidate lost its
+active-descendant relation. The failed-first real-part test reproduced an empty native combobox
+against the browser's complete Apple/Banana/Cherry popup tree.
+
+Core's opt-in weak `SemanticNodeRef` and explicit logical children fix that ownership boundary.
+The control owns its persistent popup; the popup and optgroups project the same real option parts.
+Multiple mode changes only the logical projection and native option roles. Ordinary hidden UI stays
+excluded. No extra widget, row, text, Taffy allocation or alternate data model is introduced.
+A prepared per-parent order index refreshes only with actual collection changes; semantic reads
+follow weak live leases and current hidden flags. Retired options disappear immediately even if
+collection layout has not caught up. A closed/hidden row publishes empty bounds and no stale pointer,
+invoke or writable-value capability. Reopening uses its retained physical geometry and callbacks.
+`MenuListPopup`/`MenuListOption` and `ListBox`/`ListBoxOption` map distinctly through Core's native
+accessibility adapter.
+
+`capture-native-select-accessibility.mjs` records 34 actual Chrome scenes / 129 states: original
+single/multiple, hidden and disabled options/groups, empty groups, duplicate values, label/text,
+controlled values, mode switches in both directions and real option removal. Source, host, case
+and capture hashes guard the fixture. `tests/native_select_accessibility.rs` compares the complete
+role/name/identity/parent-child structure after every state, checks retained native node identity
+and mode-specific native roles, and rejects stale closed-row bounds/actions. Browser per-option
+focusability, native accessibility focus/selection actions, full state/property mapping and popup
+screen geometry remain separate unfinished gates; captured fields beyond structure are evidence,
+not a claim that the untested axes match. General Core ownership/visibility/action isolation tests
+are required as well.
+
 Browser physical popup hover/acceptance, complete per-option/group paint and all previously listed
 fidelity gates remain unfinished.
 
@@ -274,7 +301,8 @@ node reference/capture-native-select-availability.mjs
 node reference/capture-native-select-metrics.mjs
 node reference/capture-native-select-scroll.mjs
 node reference/capture-native-select-popup.mjs
-cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics
+node reference/capture-native-select-accessibility.mjs
+cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics --test native_select_accessibility
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
 # SHADCN_MODE=light|dark; SHADCN_NATIVE_KEYS=1 captures the keyboard sequence.
@@ -283,7 +311,6 @@ cargo build --release --locked --features dx12 --example native_selects
 python tools/check_native_select_captures.py
 # SHADCN_NATIVE_POPUP=<popup-oracle-scene> captures actual window popup traces.
 python tools/check_native_select_popup_captures.py
-# --strict also rejects the recorded hidden-option accessibility gaps.
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
 ```
 

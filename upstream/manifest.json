@@ -1241,7 +1241,11 @@
         "tests/native_select_dynamic.rs",
         "tests/native_select_metrics.rs",
         "src/native_select/root/scroll_tests.rs",
-        "src/native_select/root/scroll_tests/retention.rs"
+        "src/native_select/root/scroll_tests/retention.rs",
+        "src/native_select/model/popup_tests.rs",
+        "src/native_select/model/navigation/tests.rs",
+        "src/native_select/root/popup_tests.rs",
+        "tests/native_select_accessibility.rs"
       ],
       "visual_captures": [
         "artifacts/browser-native-select-nova-light-single-default-initial.png",

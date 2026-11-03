@@ -83,13 +83,13 @@ pub(super) fn add_option(
     parent: ElementId,
     spec: &Value,
 ) -> (Box<Rect>, Node, String) {
-    let row = Rect::build(ctx).unwrap();
+    let mut row = Rect::build(ctx).unwrap();
     ctx.add_child(parent, row.id()).unwrap();
     let disabled = StateCell::new(spec["disabled"] == true);
     let hidden = StateCell::new(spec["hidden"] == true);
     let node = Node::new(
         ctx,
-        row.as_ref(),
+        row.as_mut(),
         model,
         NativeSelectOptionProps {
             text: spec["text"].as_str().unwrap_or(""),
@@ -171,12 +171,12 @@ fn popup_preview_and_commit_follow_actual_official_browser_transactions() {
             let mut groups = Vec::new();
             for item in spec["nodes"].as_array().unwrap() {
                 if let Some(options) = item["options"].as_array() {
-                    let group_root = Rect::build(ctx).unwrap();
+                    let mut group_root = Rect::build(ctx).unwrap();
                     ctx.add_child(root.id(), group_root.id()).unwrap();
                     let disabled = StateCell::new(item["disabled"] == true);
                     let group = Group::new(
                         ctx,
-                        group_root.as_ref(),
+                        group_root.as_mut(),
                         &model,
                         NativeSelectOptGroupProps {
                             label: item["label"].as_str().unwrap_or(""),

@@ -1,0 +1,5444 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/156.0.8078.80",
+    "revision": "@fb096c0011f9d50f0a264a9376420cdea9c421e3",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "jsVersion": "15.6.75.27"
+  },
+  "case_sha256": "14a9f80b2155a62c2dda89e5a417d9ad876a0a983b7681d8925213e465d3e4cb",
+  "source_sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+  "host_sha256": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+  "capture_sha256": "b2eaed2c17d0a519d31d46cd85a2a985674a40c914ef03c9031c7ce2b642c20d",
+  "reports": [
+    {
+      "name": "single-default",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "single-sm",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "placeholder-required",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Choose a fruit",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "empty",
+                "name": "Choose a fruit",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "empty",
+                "name": "Choose a fruit",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Choose a fruit",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-nonplaceholder",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Empty value",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "empty",
+                "name": "Empty value",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Empty value",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "disabled-placeholder",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Choose a fruit",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "empty",
+                "name": "Choose a fruit",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "empty",
+                "name": "Choose a fruit",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Choose a fruit",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "disabled-group",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Unavailable",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "b",
+                        "name": "Banana",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Unavailable",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Unavailable",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "b",
+                        "name": "Banana",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "optgroup-empty-value",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Choices",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "empty",
+                        "name": "Empty in group",
+                        "disabled": false,
+                        "selected": true,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Choices",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Empty in group",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Choices",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "empty",
+                    "name": "Empty in group",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Choices",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "empty",
+                        "name": "Empty in group",
+                        "disabled": false,
+                        "selected": true,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "selected-disabled",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hidden-first",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "duplicate-values",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "First X",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Second X",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Y",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Second X",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "First X",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Y",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "label-and-text",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Visible alpha",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Beta item",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Visible alpha",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Beta item",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Visible alpha",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Visible alpha",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "selected-attributes",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": []
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-group",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "A very long empty group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "A very long empty group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "A very long empty group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple-required",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple-duplicates",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Second X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Second X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "First X",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Y",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple-disabled",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Disabled group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "controlled",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "controlled-frozen",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "controlled-unknown",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Disabled group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Disabled group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "disabled",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": true,
+                "selected": null,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": true,
+                "selected": null,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": true,
+                "selected": null,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": true,
+                "selected": null,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": true,
+                "selected": null,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "invalid",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "long-intrinsic",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "A much longer unselected option",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "A much longer unselected option",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "disabled-required",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": []
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": true,
+            "selected": null,
+            "focusable": false,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "all-disabled",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": true,
+                "selected": null,
+                "focusable": false,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hidden-long",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "hidden",
+                    "name": "A very long hidden selectable option",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "hidden",
+                    "name": "A very long hidden selectable option",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-label",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "A long source text",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "A long source text",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "A long source text",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "A long source text",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "long-group",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "A very long group heading",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": false,
+                        "selected": true,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "b",
+                        "name": "Banana",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "c",
+                        "name": "Cherry",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "A very long group heading",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "A very long group heading",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": false,
+                        "selected": true,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "b",
+                        "name": "Banana",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "c",
+                        "name": "Cherry",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "long-group-multiple",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "A very long group heading",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "A very long group heading",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "A very long group heading",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": false,
+                        "selected": true,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "b",
+                        "name": "Banana",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      },
+                      {
+                        "role": "option",
+                        "key": "c",
+                        "name": "Cherry",
+                        "disabled": false,
+                        "selected": false,
+                        "focusable": true,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple-selected-properties",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "Apple",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "controlled-duplicate",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "First X",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Second X",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Y",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Second X",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "option",
+                "key": "a",
+                "name": "First X",
+                "disabled": false,
+                "selected": true,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Y",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "First X",
+                    "disabled": false,
+                    "selected": true,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Y",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "default-unknown",
+      "phases": [
+        {
+          "op": "initial",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Disabled group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "b",
+                    "name": "Banana",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "multiple-owner",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "b",
+                "name": "Banana",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "remove-b",
+          "tree": {
+            "role": "listbox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "group",
+                "key": "g",
+                "name": "Disabled group",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "option",
+                    "key": "a",
+                    "name": "Apple",
+                    "disabled": true,
+                    "selected": null,
+                    "focusable": false,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "role": "option",
+                "key": "c",
+                "name": "Cherry",
+                "disabled": false,
+                "selected": false,
+                "focusable": true,
+                "children": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "single-owner",
+          "tree": {
+            "role": "combobox",
+            "key": "select",
+            "name": "Fruit",
+            "disabled": false,
+            "selected": null,
+            "focusable": true,
+            "children": [
+              {
+                "role": "MenuListPopup",
+                "key": null,
+                "name": "",
+                "disabled": false,
+                "selected": null,
+                "focusable": false,
+                "children": [
+                  {
+                    "role": "group",
+                    "key": "g",
+                    "name": "Disabled group",
+                    "disabled": false,
+                    "selected": null,
+                    "focusable": false,
+                    "children": [
+                      {
+                        "role": "option",
+                        "key": "a",
+                        "name": "Apple",
+                        "disabled": true,
+                        "selected": null,
+                        "focusable": false,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "role": "option",
+                    "key": "c",
+                    "name": "Cherry",
+                    "disabled": false,
+                    "selected": false,
+                    "focusable": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

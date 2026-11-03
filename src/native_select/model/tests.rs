@@ -7,8 +7,8 @@ fn html_notifications_cannot_leave_controlled_or_uncontrolled_state_half_publish
         with_build_context(|ctx| {
             let root = Rect::build(ctx).unwrap();
             let model = Model::new(ctx, root.as_ref()).unwrap();
-            let a = Rect::build(ctx).unwrap();
-            let b = Rect::build(ctx).unwrap();
+            let mut a = Rect::build(ctx).unwrap();
+            let mut b = Rect::build(ctx).unwrap();
             ctx.add_child(root.id(), a.id()).unwrap();
             ctx.add_child(root.id(), b.id()).unwrap();
             let state = if controlled {
@@ -30,14 +30,14 @@ fn html_notifications_cannot_leave_controlled_or_uncontrolled_state_half_publish
                 .unwrap();
             let _a = Node::new(
                 ctx,
-                a.as_ref(),
+                a.as_mut(),
                 &model,
                 NativeSelectOptionProps::new("a", "Apple"),
             )
             .unwrap();
             let _b = Node::new(
                 ctx,
-                b.as_ref(),
+                b.as_mut(),
                 &model,
                 NativeSelectOptionProps::new("b", "Banana"),
             )
@@ -98,11 +98,11 @@ fn native_keyboard_navigation_uses_selectedness_for_single_and_cursor_for_multip
                 .unwrap();
             let mut options = Vec::new();
             for (value, label) in [("a", "Apple"), ("b", "Banana"), ("c", "Cherry")] {
-                let widget = Rect::build(ctx).unwrap();
+                let mut widget = Rect::build(ctx).unwrap();
                 ctx.add_child(root.id(), widget.id()).unwrap();
                 let node = Node::new(
                     ctx,
-                    widget.as_ref(),
+                    widget.as_mut(),
                     &model,
                     NativeSelectOptionProps::new(value, label),
                 )
@@ -146,20 +146,20 @@ fn retired_option_cannot_commit_from_an_input_callback_copied_before_removal() {
         model
             .configure(ctx, &state, NativeSelectEvents::default())
             .unwrap();
-        let a = Rect::build(ctx).unwrap();
-        let b = Rect::build(ctx).unwrap();
+        let mut a = Rect::build(ctx).unwrap();
+        let mut b = Rect::build(ctx).unwrap();
         ctx.add_child(root.id(), a.id()).unwrap();
         ctx.add_child(root.id(), b.id()).unwrap();
         let _a = Node::new(
             ctx,
-            a.as_ref(),
+            a.as_mut(),
             &model,
             NativeSelectOptionProps::new("a", "Apple"),
         )
         .unwrap();
         let old = Node::new(
             ctx,
-            b.as_ref(),
+            b.as_mut(),
             &model,
             NativeSelectOptionProps::new("b", "Banana"),
         )
@@ -175,7 +175,7 @@ fn retired_option_cannot_commit_from_an_input_callback_copied_before_removal() {
 fn option_reconfiguration_preserves_identity_but_retires_old_inputs_and_activations() {
     with_build_context(|ctx| {
         let root = Rect::build(ctx).unwrap();
-        let row = Rect::build(ctx).unwrap();
+        let mut row = Rect::build(ctx).unwrap();
         ctx.add_child(root.id(), row.id()).unwrap();
         let model = Model::new(ctx, root.as_ref()).unwrap();
         model
@@ -188,7 +188,7 @@ fn option_reconfiguration_preserves_identity_but_retires_old_inputs_and_activati
         let old = StateCell::new(false);
         let node = Node::new(
             ctx,
-            row.as_ref(),
+            row.as_mut(),
             &model,
             NativeSelectOptionProps {
                 disabled: Some(&old),

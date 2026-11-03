@@ -1,6 +1,7 @@
 //! One retained option tree paints inline for multiple select and in the popup pass for single.
 mod layout;
 mod scroll_events;
+mod semantics;
 mod skin;
 use super::{NativeSelectContext, NativeSelectEvents, NativeSelectState, model::Model};
 use crate::{bindings::Bindings, interaction::Control, native_alias::native_alias, theme::Theme};
@@ -17,7 +18,6 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     scene::{event_ctx::DismissScopeOptions, scene_ctx::SceneCtx},
-    semantics::SemanticRole,
     text::{TextStyle, TextWrap},
     var::StateCell,
 };
@@ -126,38 +126,14 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         self.inner.root.drop_events(ctx)?;
         self.inner.surface.drop_events(ctx)?;
         self.inner.list.root.drop_events(ctx)?;
-        let b = &self.bindings;
         let view = self.model.view();
         self.inner
             .root
             .width(Dimension::fit_content())
             .min_width(px(0.))
-            .color(Color::TRANSPARENT)
-            .semantic_role(SemanticRole::ComboBox)
-            .semantic_disabled(&view.disabled)
-            .semantic_required(&view.required)
-            .semantic_invalid(&view.invalid)
-            .semantic_expanded(&view.open)
-            .semantic_value(&view.text);
-        let semantics = self.inner.root.semantics_handle();
-        let list_semantics = self.inner.list.root.semantics_handle();
-        // Native HTML multiple select is a listbox; it is not a combobox with a popup.
-        b.watch(&view.multiple, move |multiple| {
-            semantics.set_role(if multiple {
-                SemanticRole::ListBox
-            } else {
-                SemanticRole::ComboBox
-            });
-            semantics.set_multiselectable(multiple);
-            list_semantics.set_role(if multiple {
-                SemanticRole::Generic
-            } else {
-                SemanticRole::ListBox
-            });
-        });
-        if let Some(name) = props.accessible_name {
-            self.inner.root.accessible_name(name.to_owned());
-        }
+            .color(Color::TRANSPARENT);
+        self.install_semantics(props);
+        let b = &self.bindings;
         self.inner.root.interaction_handle().set_tab_stop(true);
         self.inner
             .root
@@ -196,15 +172,6 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             .on_dismiss_requested(ctx, move |_| weak.model()?.dismiss_popup());
         let handle = self.inner.root.interaction_handle();
         b.watch(&view.open, move |open| handle.set_tab_capture(open));
-        let active = self.model.popup_active();
-        let semantics = self.inner.list.root.semantics_handle();
-        b.watch(&active, move |active| {
-            if let Some(id) = active {
-                semantics.set_active_descendant(id);
-            } else {
-                semantics.clear_active_descendant();
-            }
-        });
         self.install_scroll_events(ctx);
         skin::apply(self, ctx, theme, props)
     }

@@ -42,12 +42,12 @@ fn reading(model: &Model, events: &RefCell<Vec<Value>>) -> Value {
 fn run(spec: &Value, pointer: bool) {
     with_build_context(|ctx| {
         let root = Rect::build(ctx).unwrap();
-        let rows = [
+        let mut rows = [
             Rect::build(ctx).unwrap(),
             Rect::build(ctx).unwrap(),
             Rect::build(ctx).unwrap(),
         ];
-        let group_root = Rect::build(ctx).unwrap();
+        let mut group_root = Rect::build(ctx).unwrap();
         ctx.add_child(root.id(), rows[0].id()).unwrap();
         ctx.add_child(root.id(), group_root.id()).unwrap();
         ctx.add_child(group_root.id(), rows[1].id()).unwrap();
@@ -80,7 +80,7 @@ fn run(spec: &Value, pointer: bool) {
         let attribute = spec["attribute"].as_str().unwrap();
         let _group = Group::new(
             ctx,
-            group_root.as_ref(),
+            group_root.as_mut(),
             &model,
             NativeSelectOptGroupProps {
                 label: "Berries",
@@ -89,12 +89,12 @@ fn run(spec: &Value, pointer: bool) {
         )
         .unwrap();
         let _nodes: Vec<_> = rows
-            .iter()
+            .iter_mut()
             .zip([("a", "Apple"), ("b", "Banana"), ("c", "Cherry")])
             .map(|(row, (value, text))| {
                 Node::new(
                     ctx,
-                    row.as_ref(),
+                    row.as_mut(),
                     &model,
                     NativeSelectOptionProps {
                         disabled: (value == "b" && attribute == "disabled").then_some(&live),

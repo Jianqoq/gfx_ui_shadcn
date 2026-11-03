@@ -23,7 +23,7 @@ fn active(snapshot: &AutomationSnapshot) -> Option<&str> {
     snapshot
         .nodes
         .iter()
-        .find(|n| n.role == SemanticRole::ListBox)
+        .find(|n| n.role == SemanticRole::MenuListPopup)
         .and_then(|n| n.active_descendant)
         .and_then(|id| snapshot.nodes.iter().find(|n| n.id == id))
         .and_then(|n| n.automation_id.as_deref())
@@ -37,7 +37,6 @@ pub async fn capture(ui: &UiAutomation, scene: &Value) -> anyhow::Result<()> {
     }
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let mut phases = Vec::new();
-    let mut differences = Vec::new();
     for (index, phase) in scene["phases"].as_array().unwrap().iter().enumerate() {
         let op = phase["op"].as_str().unwrap();
         match op {
@@ -71,26 +70,12 @@ pub async fn capture(ui: &UiAutomation, scene: &Value) -> anyhow::Result<()> {
             _ => String::new(),
         };
         let state = json!({"value":actual["value"],"index":actual["index"],"values":actual["values"],"events":actual["popup_events"],"open":actual["open"],"focused":actual["focused"],"caption":caption,"active":active(&snapshot)});
-        // Keep the missing hidden-option accessibility relation explicit. Its selection and
-        // caption are still exact-gated; a separate difference is not component acceptance.
-        let wanted = &phase["state"];
-        for (field, expected) in wanted.as_object().unwrap() {
-            if state[field] != *expected {
-                let hidden_active = field == "active"
-                    && expected.as_str().is_some_and(|id| {
-                        scene["spec"]["nodes"]
-                            .as_array()
-                            .unwrap()
-                            .iter()
-                            .any(|n| n["id"] == id && n["hidden"] == true)
-                    });
-                anyhow::ensure!(
-                    hidden_active,
-                    "native popup {name}/{op}/{field}: actual {}, browser {expected}",
-                    state[field]
-                );
-                differences.push(json!({"op":op,"field":field,"actual":state[field],"browser":expected,"reason":"hidden option has no native exported semantic node"}));
-            }
+        for (field, expected) in phase["state"].as_object().unwrap() {
+            anyhow::ensure!(
+                state[field] == *expected,
+                "native popup {name}/{op}/{field}: actual {}, browser {expected}",
+                state[field]
+            );
         }
         phases.push(json!({"op":op,"state":state}));
         if matches!(name, "single-default" | "close-Tab" | "close-Enter") {
@@ -102,7 +87,7 @@ pub async fn capture(ui: &UiAutomation, scene: &Value) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-select-popup-{name}.json"),
         serde_json::to_string_pretty(&json!({
-            "name":name,"phases":phases,"differences":differences,"all_assertions_completed":true,
+            "name":name,"phases":phases,"all_assertions_completed":true,
             "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../../tests/fixtures/native-select-popup-browser.json"))),
             "full_component_parity":false
         }))?,

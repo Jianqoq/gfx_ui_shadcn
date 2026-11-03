@@ -10,6 +10,7 @@ mod popup;
 #[cfg(test)]
 mod popup_tests;
 mod scrolling;
+mod semantics;
 #[cfg(test)]
 mod tests;
 mod transaction;
@@ -76,6 +77,7 @@ struct Inner {
     scroll: super::scroll::Scroll,
     list_indices: RefCell<HashMap<ElementId, usize>>,
     list_order: RefCell<Vec<ElementId>>,
+    logical_order: RefCell<HashMap<Option<ElementId>, Vec<ElementId>>>,
 }
 #[derive(Clone)]
 pub(super) struct Model(Rc<Inner>);
@@ -154,6 +156,7 @@ impl Model {
             scroll: super::scroll::Scroll::default(),
             list_indices: RefCell::default(),
             list_order: RefCell::default(),
+            logical_order: RefCell::default(),
         }));
         let lease = Lease(model.clone());
         ctx.on_unmount(root.id(), move |_| {

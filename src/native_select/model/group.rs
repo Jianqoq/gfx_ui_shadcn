@@ -3,6 +3,7 @@ use super::*;
 use crate::native_select::NativeSelectOptGroupProps;
 pub(super) struct Entry {
     pub alive: Cell<bool>,
+    pub semantic: gfx_ui::semantics::SemanticNodeRef,
     pub label: RefCell<String>,
     pub disabled: StateCell<bool>,
     context: NativeSelectContext,
@@ -21,13 +22,14 @@ impl Drop for GroupLease {
 impl Group {
     pub fn new(
         ctx: &mut BuildContext,
-        root: &impl Widget,
+        root: &mut impl Widget,
         model: &Model,
         props: NativeSelectOptGroupProps<'_>,
     ) -> anyhow::Result<Self> {
         model.validate(ctx)?;
         let g = Self(Rc::new(Entry {
             alive: Cell::new(true),
+            semantic: root.semantic_node_ref(),
             label: RefCell::new(crate::native_select::selection::normalize(props.label)),
             disabled: props.disabled.cloned().unwrap_or_default(),
             context: model.context(),
