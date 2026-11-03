@@ -33,6 +33,11 @@ uses tabular figures. The same state renders a 4px Nova track and 6px Vega track
 Browser references generate installed components from immutable official source/style files using
 the hash-verified upstream style-map creation and AST transformation functions, and pin Base UI.
 Fixture layout, local imports, TypeScript loading, style selection and icon selection are adapters.
+The base CSS layer must come from the pinned registry BASE_STYLE, not the documentation website.
+Copying site base rules had added a mobile .6 pressed opacity absent from installed Button. The
+AST-based registry reset and a failed-first generated-CSS test fix that reference root cause.
+Font selection/shaping remains explicit fixture environment. Earlier site-base captures require
+fresh paint evidence before claiming installed-component fidelity. See [Input Group](input-group.md).
 Every reference scene loads the same Inter asset as its native counterpart. Reference generated
 CSS, node_modules and build outputs are ignored; the entire harness is excluded from the Cargo
 package. Runtime components continue to depend only on Rust/gfx_ui, with no legacy component use.

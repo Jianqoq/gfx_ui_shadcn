@@ -1,3 +1,5 @@
+import {InputGroupParts} from "./input-group-parts";
+import {InputGroups} from "./input-groups";
 import {NativeSelects} from "./native-selects";
 import {InlineDescriptions} from "./inline-descriptions";
 import {Items} from "./items";
@@ -288,6 +290,8 @@ function ToggleGroupsPanel({mode}){
 }
 function ToggleGroups(){return <div style={{display:"flex",width:1040,height:900}}><ToggleGroupsPanel mode="light"/><ToggleGroupsPanel mode="dark"/></div>}
 const scenes: Record<string, () => React.ReactNode> = {
+  "input-group-parts": () => <InputGroupParts style={style} theme={theme}/>,
+  "input-groups": () => <InputGroups style={style} theme={theme}/>,
   "native-selects": () => <NativeSelects style={style} theme={theme}/>,
   "inline-descriptions": () => <InlineDescriptions style={style} theme={theme}/>,
   items: () => <Items style={style} theme={theme}/>,

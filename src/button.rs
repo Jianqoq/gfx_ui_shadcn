@@ -69,7 +69,7 @@ pub struct Button {
     pub trailing: Svg,
     #[child]
     #[overlay]
-    ring: Rect,
+    pub(crate) ring: Rect,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(Control::default())]

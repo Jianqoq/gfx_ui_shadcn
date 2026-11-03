@@ -3,9 +3,10 @@ import path from "node:path";
 import { stripTypeScriptTypes } from "node:module";
 import postcss from "postcss";
 import { Project } from "ts-morph";
+import {registryBaseCss} from "./registry-base.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const generated = path.join(import.meta.dirname,"generated");
-const names = ["native-select", "item", "select", "avatar", "table", "hover-card", "tooltip", "bubble", "tabs", "breadcrumb", "popover", "alert-dialog", "sheet", "collapsible", "empty", "accordion", "dialog", "radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
+const names = ["input-group", "native-select", "item", "select", "avatar", "table", "hover-card", "tooltip", "bubble", "tabs", "breadcrumb", "popover", "alert-dialog", "sheet", "collapsible", "empty", "accordion", "dialog", "radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
 await fs.mkdir(generated,{recursive:true});
 // Use the pinned official install transform. Scoped cn-* CSS has a different cascade from the
 // published utility classes and incorrectly overrides group borders and consumer className.
@@ -43,8 +44,9 @@ for (const name of names) {
   await fs.writeFile(path.join(generated,"components",`${name}.tsx`),lines.join("\n")+"\n");
 }
 const globals = postcss.parse(await fs.readFile(path.join(root, "upstream/reference-globals.css"), "utf8"));
-const base = globals.nodes.filter(n => n.type === "atrule" && n.name === "layer" && n.params === "base").map(n => n.toString()).join("\n");
+// Installed defaults come from BASE_STYLE, never the documentation website's base layer.
+const base = registryBaseCss(await fs.readFile(path.join(root,"upstream/build/base-registry.ts"),"utf8"));
 const theme = globals.nodes.filter(n => n.type === "atrule" && n.name === "theme").map(n => n.toString()).join("\n");
 let css = '@import "tailwindcss";\n@import "tw-animate-css";\n@import "../../upstream/build/shadcn-tailwind-4.23.0.css";\n@source "./";\n@source "../app.tsx";\n@custom-variant dark (&:is(.dark *));\n' + theme + '\n' + base;
-css += `\n@font-face {font-family:Inter;src:url("../../assets/Inter.ttf");font-weight:100 900;font-display:block;}\n:root{--radius:0.625rem;--radius-sm:calc(var(--radius)*0.6);--radius-md:calc(var(--radius)*0.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--font-heading:Inter;--font-sans:Inter;}\nbody{margin:0;font-family:Inter,sans-serif;font-size:14px;line-height:20px;}\n`;
+css += `\n@font-face {font-family:Inter;src:url("../../assets/Inter.ttf");font-weight:100 900;font-display:block;}\n:root{--radius:0.625rem;--radius-sm:calc(var(--radius)*0.6);--radius-md:calc(var(--radius)*0.8);--radius-lg:var(--radius);--radius-xl:calc(var(--radius)*1.4);--font-heading:Inter;--font-sans:Inter;}\nbody{margin:0;font-family:Inter,sans-serif;font-size:14px;line-height:20px;font-synthesis-weight:none;text-rendering:optimizeLegibility;}\n`;
 await fs.writeFile(path.join(generated,"reference.css"),css);

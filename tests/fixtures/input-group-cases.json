@@ -1,0 +1,412 @@
+[
+  {
+    "name": "plain",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      }
+    ]
+  },
+  {
+    "name": "prefix",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "https://"
+      }
+    ]
+  },
+  {
+    "name": "suffix",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "USD"
+      }
+    ]
+  },
+  {
+    "name": "both",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      },
+      {
+        "type": "addon",
+        "id": "suffix",
+        "align": "inline-end",
+        "text": "USD"
+      }
+    ]
+  },
+  {
+    "name": "button-xs",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "",
+        "button": true,
+        "size": "xs"
+      }
+    ]
+  },
+  {
+    "name": "button-sm",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "",
+        "button": true,
+        "size": "sm"
+      }
+    ]
+  },
+  {
+    "name": "button-icon-xs",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "",
+        "button": true,
+        "size": "icon-xs"
+      }
+    ]
+  },
+  {
+    "name": "button-icon-sm",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "",
+        "button": true,
+        "size": "icon-sm"
+      }
+    ]
+  },
+  {
+    "name": "block-start",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "block-start",
+        "text": "Title"
+      }
+    ]
+  },
+  {
+    "name": "block-end",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "block-end",
+        "text": "Optional"
+      }
+    ]
+  },
+  {
+    "name": "blocks",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "block-start",
+        "text": "Title"
+      },
+      {
+        "type": "addon",
+        "id": "suffix",
+        "align": "block-end",
+        "text": "Optional"
+      }
+    ]
+  },
+  {
+    "name": "textarea",
+    "width": 320,
+    "children": [
+      {
+        "type": "textarea",
+        "id": "control"
+      }
+    ]
+  },
+  {
+    "name": "textarea-prefix",
+    "width": 320,
+    "children": [
+      {
+        "type": "textarea",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "Text"
+      }
+    ]
+  },
+  {
+    "name": "textarea-blocks",
+    "width": 320,
+    "children": [
+      {
+        "type": "textarea",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "block-start",
+        "text": "Message"
+      },
+      {
+        "type": "addon",
+        "id": "suffix",
+        "align": "block-end",
+        "text": "0 / 100"
+      }
+    ]
+  },
+  {
+    "name": "disabled",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control",
+        "disabled": true
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      }
+    ]
+  },
+  {
+    "name": "read-only",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control",
+        "readOnly": true
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      }
+    ]
+  },
+  {
+    "name": "invalid",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control",
+        "invalid": true
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      }
+    ]
+  },
+  {
+    "name": "disabled-invalid",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control",
+        "disabled": true,
+        "invalid": true
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      }
+    ]
+  },
+  {
+    "name": "disabled-button",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "",
+        "button": true,
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "name": "nested-button",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-end",
+        "text": "",
+        "button": true,
+        "nested": true
+      }
+    ]
+  },
+  {
+    "name": "override-click",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$",
+        "override": true
+      }
+    ]
+  },
+  {
+    "name": "plain-input",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control",
+        "raw": true
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      }
+    ]
+  },
+  {
+    "name": "two-inputs",
+    "width": 320,
+    "children": [
+      {
+        "type": "input",
+        "id": "control"
+      },
+      {
+        "type": "input",
+        "id": "second",
+        "value": "Second"
+      },
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "$"
+      }
+    ]
+  },
+  {
+    "name": "no-control",
+    "width": 320,
+    "children": [
+      {
+        "type": "addon",
+        "id": "addon",
+        "align": "inline-start",
+        "text": "No input"
+      }
+    ]
+  }
+]

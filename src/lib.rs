@@ -27,6 +27,7 @@ mod focus_outline;
 pub mod form;
 pub mod hover_card;
 pub mod input;
+pub mod input_group;
 mod interaction;
 pub mod item;
 pub mod kbd;
