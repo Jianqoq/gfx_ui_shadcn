@@ -119,7 +119,7 @@ macro_rules! part {
                 self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
                 self.data = Some(Provider::new(ctx, self.root.as_ref())?);
                 $(
-                    self.$prose = Some(ProseScope::direct_links(ctx, self.id())?);
+                    self.$prose = Some(ProseScope::direct_links(ctx, self.root.as_mut())?);
                 )?
                 Ok(())
             }

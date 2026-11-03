@@ -1065,7 +1065,8 @@
         "tests/item_description.rs",
         "tests/text_inline_fonts.rs",
         "src/prose/inline/tests.rs",
-        "src/prose/inline/body/tests.rs"
+        "src/prose/inline/body/tests.rs",
+        "src/prose/inline/body/scroll_tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",

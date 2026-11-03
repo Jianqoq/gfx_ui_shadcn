@@ -68,6 +68,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         anchors.push(serde_json::json!({"name":node.name,"href":node.url,"box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height}}));
     }
     let mut activated = false;
+    let mut focus_phases = Vec::new();
     if let Some(link) = links.first() {
         let bounds = link.snapshot().await?.bounds;
         ui.move_mouse((
@@ -79,7 +80,14 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         ui.screenshot_full()
             .await?
             .save(format!("{file}-hover.png"))?;
-        link.focus().await?;
+        ui.move_mouse((740., 520.)).await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        ui.press_key(gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Tab))
+            .await?;
+        anyhow::ensure!(
+            link.is_focused().await?,
+            "First Tab must skip source text and focus the first anchor"
+        );
         ui.press_key(gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Space))
             .await?;
         anyhow::ensure!(
@@ -109,12 +117,34 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             .await?
             .save(format!("{file}-focused.png"))?;
     }
+    for (index, target) in links.iter().enumerate() {
+        if index > 0 {
+            ui.press_key(gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Tab))
+                .await?;
+        }
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        anyhow::ensure!(
+            target.is_focused().await?,
+            "Tab must focus the next native anchor"
+        );
+        let mut phase_anchors = Vec::new();
+        for link in &links {
+            let node = link.snapshot().await?;
+            phase_anchors.push(serde_json::json!({"name":node.name,"href":node.url,"box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height}}));
+        }
+        let scroll = anchors[0]["box"]["y"].as_f64().unwrap()
+            - phase_anchors[0]["box"]["y"].as_f64().unwrap();
+        focus_phases.push(serde_json::json!({"op":format!("tab{index}"),"scroll":scroll,"focused_href":target.snapshot().await?.url,"anchors":phase_anchors}));
+        ui.screenshot_full()
+            .await?
+            .save(format!("{file}-tab{index}.png"))?;
+    }
     std::fs::write(
         format!("{file}.json"),
         serde_json::to_string_pretty(&serde_json::json!({
-            "style":style,"mode":mode,"case":name,"coverage":"native inline initial/hover bounds and keyboard activation; hidden-link focus scrolling remains unverified",
+            "style":style,"mode":mode,"case":name,"coverage":"native initial/hover boxes, Enter/Space activation and actual focus scrolling through all anchors",
             "box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height},
-            "anchors":anchors,"keyboard_activation":activated,
+            "anchors":anchors,"keyboard_activation":activated,"focus_phases":focus_phases,
             "reference_sha256":format!("{:x}",Sha256::digest(reference)),"all_assertions_completed":true,
         }))?,
     )?;

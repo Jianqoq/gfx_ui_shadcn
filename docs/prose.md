@@ -151,6 +151,36 @@ requires every horizontal bound and currently fails the RTL Hebrew link: native 
 Hebrew glyphs and Inter for one space. The shared native fallback/cascade contract still needs
 verification; changing fragment height must not hide a glyph-width difference. The ordinary
 comparison retains those deltas while gating all paragraph boxes and anchor verticals.
-Hidden-link focus scrolling, full multi-fragment auto outlines, selection across arbitrary
-native widget hosts and full text raster parity also remain unverified. Component status stays
-in_progress.
+Full multi-fragment auto outlines, selection across arbitrary native widget hosts and full text
+raster parity remain unverified. Component status stays in_progress.
+
+### Revealing clipped native links
+
+An ItemDescription prose context carries a weak geometry reader of its actual native root.
+An explicit InlineText paragraph uses that root's padding viewport, rather than assuming that
+the shaped two-line intrinsic height is the visible area. Native Tab and keyboard-visible
+programmatic focus reveal a newly focused clipped link in that viewport; fully visible links
+retain the current scroll. Pointer focus retains the existing scroll. Oversized wrapped links expose the
+near edge, smaller targets are centered when needed, and scroll is limited by the original full
+source bounds and trailing padding. A larger explicit viewport clears a now-invalid old offset.
+
+The scroll changes only a local affine on the retained Text. Native link fragments, pointer hits,
+selection and focus paint project that same source. No text is replaced, no font/layout metrics
+are changed, and the shaped glyph allocations and line-clamp resources are reused. Scrolling
+follows the clipping owner's axis even when content is independently rotated. A sub-micro-unit
+numerical guard prevents cancellation noise at a stationary affine endpoint from requesting
+endless frames. The scope/reader retires with its actual provider; an unrelated or retired
+context cannot move this paragraph.
+
+The failed-first semantic regression recorded native 0px versus actual browser 42/2/21/35px
+in four clipped cases. All source focus positions now match. Independent browser capture covers
+48 scenes / 78 states at 1x, 1.25x and 2x device scales; native Release checks cover prepared-run
+reuse, explicit-height resize and transformed content. The real-window matrix checks **64 native
+scenes and 40 actual Tab focus states**, including first-Tab source-text skipping and Enter-only
+navigation in light/dark Nova/Vega. The ordinary comparison gates every focus scroll offset and
+anchor vertical box. [Actual focus comparison](screenshots/item-inline-focus-comparison.png).
+This covers the explicit paragraph/context composition. A remaining modality gap is programmatic
+focus that suppresses the keyboard affordance: the browser still reveals the link, while this
+adapter currently tracks the visible-focus state. Native FocusOrigin must distinguish that case
+from pointer focus independently of ring paint. General native ancestor scroll chains, arbitrary
+host/child merging and full multi-fragment outline conformance also remain open.

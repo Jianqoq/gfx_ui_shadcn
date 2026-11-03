@@ -899,8 +899,10 @@ and copy. The shared upstream shaping pin also fixes a discarded wrap-space shif
 Explicit InlineText paragraphs share a global visual-line budget, native anchor owners and
 direct-child link styling. All 64 initial paragraph boxes and anchor font-content verticals
 match the browser; 24 additional measured font cases cover size/weight/nested-font boundaries.
-The entry remains in progress: arbitrary separate children do not merge into that inline flow;
-RTL link width, hidden-link focus scrolling, complete multi-fragment outlines and unrestricted
-host/slot composition remain open. Intermediate motion/a11y/raster cases need review.
+Arbitrary separate children do not yet merge into that inline flow.
+Focus scrolling in the explicit description/paragraph composition matches 40 real native Tab
+states and retains shaped runs through zoom/rotation and viewport resize. RTL link width,
+general ancestor scroll chains, complete multi-fragment outlines and unrestricted host/slot
+composition remain open, so Item stays in progress. Intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See
 [Item](item.md) for evidence, executable gates and root causes.

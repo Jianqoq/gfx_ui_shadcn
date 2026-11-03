@@ -34,6 +34,7 @@ pub(super) struct InlineBody {
     recipe: StateCell<Option<LinkRecipe>>,
     formatter: Option<gfx_ui::ids::ElementId>,
     prepared: Option<(u64, bool)>,
+    scroll: super::scroll::InlineScroll,
 }
 impl InlineBody {
     pub fn configure(
@@ -133,6 +134,8 @@ impl Widget for InlineBody {
                 .min_width(px(0.))
                 .color(Color::TRANSPARENT);
             let mut text = Text::build(ctx)?;
+            let scroll = super::scroll::InlineScroll::default();
+            text.translate(&scroll.transform);
             text.width(pct(100.)).min_width(px(0.));
             ctx.add_child(root.id(), text.id())?;
             let bindings = Bindings::default();
@@ -146,6 +149,7 @@ impl Widget for InlineBody {
                 recipe: StateCell::new(None),
                 formatter: None,
                 prepared: None,
+                scroll,
             }))
         })
     }
@@ -180,6 +184,31 @@ impl Widget for InlineBody {
             self.root.get_base().child_view_transform(),
         );
         self.text.after_compute_layout(&mut child)?;
+        let focused = self
+            .anchors
+            .iter()
+            .find(|anchor| anchor.control.state.get_val().focused)
+            .map(|anchor| {
+                let spec = anchor.spec.as_ref().unwrap();
+                (spec.metadata, spec.range)
+            });
+        let viewport = self
+            .context
+            .as_ref()
+            .map(|context| {
+                context.viewport(&child.build_context(), self.formatter.unwrap_or(self.id()))
+            })
+            .transpose()?
+            .flatten();
+        if self.scroll.update(
+            &self.text,
+            focused,
+            viewport,
+            child.build_context().font_system,
+        ) {
+            // Position-only scene refresh: source text, shaped runs and line-clamp resources stay.
+            self.text.after_compute_layout(&mut child)?;
+        }
         for anchor in &mut self.anchors {
             anchor.geometry = self.text.inline_range_geometry(
                 anchor.spec.as_ref().unwrap().range,
@@ -262,3 +291,6 @@ impl Widget for InlineBody {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod scroll_tests;

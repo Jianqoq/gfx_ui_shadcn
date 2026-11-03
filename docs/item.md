@@ -103,8 +103,8 @@ predates this projection and still needs fidelity review.
 
 **Remaining:** independently authored Text children still do not form one shared inline paragraph.
 Explicit InlineText compositions now provide direct/nested anchor owners, underline/hover
-styling and Enter-only native navigation in that shared flow. Focus-driven scrolling remains
-unimplemented; arbitrary separately authored child widgets are not automatically merged.
+styling, Enter-only native navigation and focus-driven scrolling through their actual description
+viewport. Arbitrary separately authored child widgets are not automatically merged.
 
 ## Metadata, lifetime and caching
 
@@ -166,8 +166,11 @@ Matching other rectangles must not be described as full visual parity.
 - Description's explicit InlineText composition now shares one glyph source and its direct-child
   underline/4px-offset/primary-hover recipe. Sixty-four real native paragraph captures match the
   browser part boxes and verify Enter/Space activation. Actual font-fragment verticals now
-  match in every case, with a separate 24-measurement font regression. RTL link width, hidden-link
-  focus scrolling and complete multi-fragment focus outlines still differ or remain unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
+  match in every case, with a separate 24-measurement font regression. Forty actual native Tab
+  states also match browser focus scrolling, with shaped runs preserved.
+  RTL link width, programmatic focus without a keyboard affordance, general ancestor scroll
+  chains and complete multi-fragment focus outlines
+  still differ or remain unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
 - Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
   every descendant/sibling style effect. Current explicit Item parts and metadata cases are covered.
 - Intermediate motion, all focus/ring/contrast states, broader accessibility/render composition
