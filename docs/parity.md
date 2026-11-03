@@ -905,6 +905,8 @@ states and retains shaped runs through zoom/rotation and viewport resize. RTL li
 general ancestor scroll chains and unrestricted host/slot composition remain open. Explicit inline
 focus paint now follows the rounded union of expanded fragments, with 252 actual outline-only
 native/browser scenes / 612 states; inherited clipping stays authoritative. Small pixel-fitting,
-fractional clip-edge, RTL and full raster/monitor-DPI differences remain documented, so Item stays in progress. Intermediate motion/a11y/raster cases need review.
+fractional clip-edge, RTL and full raster/monitor-DPI differences remain documented. A further
+148 actual native/browser input cases separate focus ownership, reveal and ring presence across
+hidden/visible programmatic focus, Tab and physical pointer actions. Item stays in progress. Intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See
 [Item](item.md) for evidence, executable gates and root causes.

@@ -159,8 +159,8 @@ Component status stays in_progress.
 
 An ItemDescription prose context carries a weak geometry reader of its actual native root.
 An explicit InlineText paragraph uses that root's padding viewport, rather than assuming that
-the shaped two-line intrinsic height is the visible area. Native Tab and keyboard-visible
-programmatic focus reveal a newly focused clipped link in that viewport; fully visible links
+the shaped two-line intrinsic height is the visible area. Native Tab and programmatic focus,
+with either keyboard-affordance setting, reveal a newly focused clipped link; fully visible links
 retain the current scroll. Pointer focus retains the existing scroll. Oversized wrapped links expose the
 near edge, smaller targets are centered when needed, and scroll is limited by the original full
 source bounds and trailing padding. A larger explicit viewport clears a now-invalid old offset.
@@ -180,11 +180,56 @@ reuse, explicit-height resize and transformed content. The real-window matrix ch
 scenes and 40 actual Tab focus states**, including first-Tab source-text skipping and Enter-only
 navigation in light/dark Nova/Vega. The ordinary comparison gates every focus scroll offset and
 anchor vertical box. [Actual focus comparison](screenshots/item-inline-focus-comparison.png).
-This covers the explicit paragraph/context composition. A remaining modality gap is programmatic
-focus that suppresses the keyboard affordance: the browser still reveals the link, while this
-adapter currently tracks the visible-focus state. Native FocusOrigin must distinguish that case
-from pointer focus independently of ring paint. General native ancestor scroll chains, arbitrary
-host/child merging, full outline raster conformance and monitor-DPI transitions remain open.
+This covers the explicit paragraph/context composition. General native ancestor scroll chains,
+arbitrary host/child merging, full outline raster conformance and monitor-DPI transitions remain
+open. The ownership/affordance correction below extends this composition's input coverage.
+
+### Focus ownership is independent of the painted ring
+
+The former reveal lookup scanned `Control.state.focused`, a palette flag derived from
+`Focused.focus_visible`. Real native programmatic focus with a hidden affordance therefore owned
+the link but left the paragraph at 0px; the actual browser revealed the wrapped link at 2px.
+The failed-first `item_inline_links` native automation scenario reproduced precisely that state:
+`focused=true`, `scroll=0`, and a failed 2px expectation. This is a root state-model correction.
+
+One private InlineOwner now shares the Text selection owner and a single paragraph reveal target
+between native anchor leaves. Focused/Blurred events update that target using immutable
+FocusOrigin. Pointer focus retains scroll; programmatic focus reveals independently of ring paint.
+Keyboard navigation does likewise. A late blur only clears its own reveal target, and hidden-focus
+changes explicitly request a redraw even when palette state stays identical. Rings still read
+Control's visible-affordance state. Existing palette consumers retain that meaning; reveal no
+longer interprets it as native ownership. No per-anchor reactive focus allocation is added.
+Prepared glyph addresses and redraw flags remain unchanged in the browser-bound semantic test.
+
+The published gfx_ui primitive adds `AutomationElement::focus_with_visibility(bool)` while
+`focus()` keeps its visible default. Both use Programmatic origin through the ordinary deferred
+focus transaction. The recordable action retains that flag through frame deferral, and target
+validation, typing and accessibility defaults remain unchanged. Its Release regression checks
+actual atomic requests. Cargo.toml and Cargo.lock use the published Core main revision.
+
+`capture-inline-modality.mjs` records **148 actual browser scenes / 296 states**: all ten anchors
+in seven retained link cases, both official styles/themes, 40 hidden-programmatic, 40 visible-
+programmatic, 40 actual Tab and 28 physical pointer cases. Twelve hidden target/style combinations
+have no initially visible pointer hit area; they remain covered by both programmatic and Tab
+paths. Pointer actions use measured visible fragment coordinates, never locator auto-scroll.
+The real native matrix repeats every recorded case. The comparison independently gates actual
+native ownership, scroll, anchor verticals and focus-ring ink presence. It checks initial glyph
+isolation, source/reference hashes and 760x540 physical captures; this modality matrix is at device
+scale 1. The separate outline/scaling and 64-scene normal-text matrices are also rerun.
+
+```shell
+node reference/capture-inline-modality.mjs
+cargo build --release --locked --features dx12 --example item_inline_links
+# SHADCN_CAPTURE=1, SHADCN_OUTLINE=source, SHADCN_INLINE=<case>
+# SHADCN_STYLE=nova|vega, SHADCN_MODE=light|dark, SHADCN_FOCUS_INDEX=<anchor-index>
+# SHADCN_FOCUS_ACTION=programmatic-hidden|programmatic-visible|keyboard|pointer
+python tools/compare_inline_modality.py
+```
+
+ScopeEntry/Restoration follow the retained non-pointer reveal policy in the semantic model test.
+Full modal restoration/prevent-scroll policies and general ancestor scroll chains remain separate
+unverified contracts. This checkpoint does not establish whole-Item or full browser equivalence.
+
 
 
 ### Fragment auto outlines and clipping

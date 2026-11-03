@@ -1,6 +1,8 @@
 //! Actual native inline links, pointer hover and keyboard activation in ItemDescription.
 #[path = "support/item_inline_fixture.rs"]
 mod fixture;
+#[path = "support/item_inline_focus.rs"]
+mod modality;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -48,6 +50,9 @@ fn case_name() -> String {
     std::env::var("SHADCN_INLINE").unwrap_or_else(|_| "links".to_owned())
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_FOCUS_ACTION").is_some() {
+        return modality::capture(ui).await;
+    }
     let (style, mode) = selection();
     let style = if style == Style::Vega { "vega" } else { "nova" };
     let mode = if mode == Mode::Dark { "dark" } else { "light" };

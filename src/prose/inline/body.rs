@@ -1,5 +1,5 @@
 //! The paragraph shapes once; native link leaves project those same prepared fragments.
-use super::{anchor::AnchorSurface, content::InlineContent};
+use super::{anchor::AnchorSurface, content::InlineContent, owner::InlineOwner};
 use crate::{
     bindings::Bindings,
     prose::{ProseContext, TextLinkEvents, context::LinkRecipe},
@@ -35,6 +35,7 @@ pub(super) struct InlineBody {
     formatter: Option<gfx_ui::ids::ElementId>,
     prepared: Option<(u64, bool)>,
     scroll: super::scroll::InlineScroll,
+    owner: Option<InlineOwner>,
 }
 impl InlineBody {
     pub fn configure(
@@ -60,20 +61,14 @@ impl InlineBody {
             self.root.register_command(ctx, &commands.copy)?;
             self.root.register_command(ctx, &commands.select_all)?;
         }
-        let selection = self.text.selection_handle();
+        let owner = InlineOwner::new(self.text.selection_handle(), self.text.id());
         for spec in content.anchors {
             let mut anchor = AnchorSurface::build(ctx)?;
-            anchor.configure(
-                ctx,
-                theme,
-                spec,
-                events.clone(),
-                selection.clone(),
-                self.text.id(),
-            )?;
+            anchor.configure(ctx, theme, spec, events.clone(), owner.clone())?;
             ctx.add_child(self.id(), anchor.id())?;
             self.anchors.push(*anchor);
         }
+        self.owner = Some(owner);
         let tokens = theme.tokens.clone();
         let recipe = self.recipe.clone();
         let states: Vec<_> = self
@@ -150,6 +145,7 @@ impl Widget for InlineBody {
                 formatter: None,
                 prepared: None,
                 scroll,
+                owner: None,
             }))
         })
     }
@@ -185,12 +181,17 @@ impl Widget for InlineBody {
         );
         self.text.after_compute_layout(&mut child)?;
         let focused = self
-            .anchors
-            .iter()
-            .find(|anchor| anchor.control.state.get_val().focused)
-            .map(|anchor| {
-                let spec = anchor.spec.as_ref().unwrap();
-                (spec.metadata, spec.range)
+            .owner
+            .as_ref()
+            .and_then(InlineOwner::reveal_target)
+            .and_then(|metadata| {
+                self.anchors
+                    .iter()
+                    .find(|anchor| anchor.spec.as_ref().unwrap().metadata == metadata)
+                    .map(|anchor| {
+                        let spec = anchor.spec.as_ref().unwrap();
+                        (spec.metadata, spec.range)
+                    })
             });
         let viewport = self
             .context

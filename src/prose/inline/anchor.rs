@@ -1,10 +1,10 @@
 //! A source-projected anchor owns native semantics and events, without measuring another word.
-use super::content::Anchor;
+use super::{content::Anchor, owner::InlineOwner};
 use crate::{bindings::Bindings, interaction::Control, prose::TextLinkEvents, theme::Theme};
 use gfx_ui::{
     Color,
     build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
-    elements::{Icon, Rect, TextRangeGeometry, TextSelectionHandle},
+    elements::{Icon, Rect, TextRangeGeometry},
     errors::{Result, TeardownErrors},
     hit_test::result::BoxHitTestResult,
     input::{CursorIcon, MouseButton},
@@ -39,10 +39,11 @@ impl AnchorSurface {
         theme: &Theme,
         spec: Anchor,
         events: TextLinkEvents,
-        selection: TextSelectionHandle,
-        selection_owner: gfx_ui::ids::ElementId,
+        owner: InlineOwner,
     ) -> Result<()> {
         let actionable = spec.href.is_some();
+        let selection = owner.selection.clone();
+        let selection_owner = owner.element;
         self.control.install_with_keys(
             self.root.as_mut(),
             ctx,
@@ -94,8 +95,19 @@ impl AnchorSurface {
             dragging.extend_to(e.event.x, e.event.y);
             Ok(())
         });
-        self.root.on_focused(ctx, move |_| {
+        let metadata = spec.metadata;
+        let focus = owner.clone();
+        self.root.on_focused(ctx, move |e| {
             selection.set_visible(true);
+            if actionable && focus.focused(metadata, e.event.origin) {
+                e.request_redraw();
+            }
+            Ok(())
+        });
+        self.root.on_blurred(ctx, move |e| {
+            if owner.blurred(metadata) {
+                e.request_redraw();
+            }
             Ok(())
         });
         let state = self.control.state.clone();

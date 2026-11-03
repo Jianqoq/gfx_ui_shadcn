@@ -938,7 +938,7 @@ dependencies = [
 [[package]]
 name = "gfx_ui"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=167107874fd16b3a40be49c80167bcb0b679cfc0#167107874fd16b3a40be49c80167bcb0b679cfc0"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=2174d340faa58a27ab84d9b9086afeea27d17528#2174d340faa58a27ab84d9b9086afeea27d17528"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -1282,7 +1282,7 @@ dependencies = [
 [[package]]
 name = "macros"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=167107874fd16b3a40be49c80167bcb0b679cfc0#167107874fd16b3a40be49c80167bcb0b679cfc0"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=2174d340faa58a27ab84d9b9086afeea27d17528#2174d340faa58a27ab84d9b9086afeea27d17528"
 dependencies = [
  "proc-macro2",
  "quote",

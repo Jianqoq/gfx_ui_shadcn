@@ -2,6 +2,7 @@
 mod anchor;
 mod body;
 mod content;
+mod owner;
 mod scroll;
 use super::{ProseContext, TextLinkEvents};
 use crate::{owner::Owner, theme::Theme};

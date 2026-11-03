@@ -8,6 +8,8 @@ use gfx_ui::{
 
 #[derive(Clone, Default)]
 pub(crate) struct Control {
+    // Palette state only: focused is the visible keyboard affordance. Native focus ownership
+    // and transition provenance come from Focused/Blurred, independently of this paint state.
     pub state: StateCell<Interaction>,
     focus_visible: StateCell<bool>,
     pointer_pressed: StateCell<bool>,

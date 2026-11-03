@@ -140,11 +140,7 @@ fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
                 .skip(1)
                 .enumerate()
             {
-                for (n, anchor) in page.body.anchors.iter().enumerate() {
-                    let mut state = anchor.control.state.get_val();
-                    state.focused = n == index;
-                    anchor.control.state.set(state);
-                }
+                focus(&page, index);
                 settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
                 let actual = page.description.get_base().world_transform().as_coeffs()[5]
                     - page.body.text.get_base().world_transform().as_coeffs()[5];
@@ -172,6 +168,10 @@ fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
 }
 
 fn focus(page: &Page, index: usize) {
+    page.body.owner.as_ref().unwrap().focused(
+        page.body.anchors[index].spec.as_ref().unwrap().metadata,
+        gfx_ui::interaction::component_event::FocusOrigin::KeyboardNavigation { reverse: false },
+    );
     for (n, anchor) in page.body.anchors.iter().enumerate() {
         let mut state = anchor.control.state.get_val();
         state.focused = n == index;
@@ -246,5 +246,111 @@ fn reveal_follows_the_viewport_axis_through_rotated_content_and_settles_without_
             settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
             assert_eq!(page.body.scroll.transform.get_val(), transform);
         }
+    });
+}
+
+#[test]
+fn programmatic_focus_without_a_keyboard_affordance_reveals_the_same_prepared_source() {
+    let cases: Value = serde_json::from_str(include_str!(
+        "../../../../tests/fixtures/inline-description-cases.json"
+    ))
+    .unwrap();
+    let oracle: Value = serde_json::from_str(include_str!(
+        "../../../../tests/fixtures/inline-modality-browser.json"
+    ))
+    .unwrap();
+    assert_eq!(
+        oracle["case_sha256"].as_str().unwrap(),
+        format!(
+            "{:x}",
+            Sha256::digest(include_bytes!(
+                "../../../../tests/fixtures/inline-description-cases.json"
+            ))
+        )
+    );
+    for observation in oracle["reports"].as_array().unwrap().iter().filter(|r| {
+        r["style"] == "nova" && r["mode"] == "light" && r["action"] == "programmatic-hidden"
+    }) {
+        with_build_context(|ctx| {
+            let mut page = Page::build(ctx).unwrap();
+            let spec = cases
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|c| c["name"] == observation["name"])
+                .unwrap();
+            configure(&mut page, ctx, spec);
+            settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
+            let pointers: Vec<_> = page
+                .body
+                .text
+                .get_buffer()
+                .layout_runs()
+                .map(|r| r.glyphs.as_ptr())
+                .collect();
+            page.body.text.get_buffer_mut().set_redraw(false);
+            let index = observation["index"].as_u64().unwrap() as usize;
+            let metadata = page.body.anchors[index].spec.as_ref().unwrap().metadata;
+            page.body.owner.as_ref().unwrap().focused(
+                metadata,
+                gfx_ui::interaction::component_event::FocusOrigin::Programmatic,
+            );
+            settled_semantic_snapshot(page.as_mut(), ctx, (760., 540.)).unwrap();
+            let scroll = page.description.get_base().world_transform().as_coeffs()[5]
+                - page.body.text.get_base().world_transform().as_coeffs()[5];
+            assert!(
+                (scroll
+                    - observation["phases"][1]["state"]["scroll"]
+                        .as_f64()
+                        .unwrap())
+                .abs()
+                    < 0.03,
+                "{}",
+                observation["name"]
+            );
+            assert!(
+                page.body
+                    .anchors
+                    .iter()
+                    .all(|a| !a.control.state.get_val().focused)
+            );
+            assert_eq!(
+                pointers,
+                page.body
+                    .text
+                    .get_buffer()
+                    .layout_runs()
+                    .map(|r| r.glyphs.as_ptr())
+                    .collect::<Vec<_>>()
+            );
+            assert!(!page.body.text.get_buffer().redraw());
+        });
+    }
+}
+#[test]
+fn focus_reveal_tracks_native_origin_and_does_not_let_a_stale_blur_clear_the_new_owner() {
+    use gfx_ui::interaction::component_event::FocusOrigin;
+    with_build_context(|ctx| {
+        let mut page = Page::build(ctx).unwrap();
+        configure(&mut page, ctx, &links_case());
+        let owner = page.body.owner.as_ref().unwrap();
+        let clone = owner.clone();
+        for origin in [
+            FocusOrigin::Programmatic,
+            FocusOrigin::ScopeEntry,
+            FocusOrigin::Restoration,
+            FocusOrigin::KeyboardNavigation { reverse: true },
+        ] {
+            owner.focused(1, origin);
+            assert_eq!(clone.reveal_target(), Some(1));
+            clone.focused(2, origin);
+            assert!(!owner.blurred(1));
+            assert_eq!(owner.reveal_target(), Some(2));
+            assert!(owner.blurred(2));
+            assert_eq!(clone.reveal_target(), None);
+        }
+        owner.focused(1, FocusOrigin::Programmatic);
+        assert!(clone.focused(2, FocusOrigin::Pointer));
+        assert_eq!(owner.reveal_target(), None);
     });
 }

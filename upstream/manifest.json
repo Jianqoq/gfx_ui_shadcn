@@ -1068,7 +1068,9 @@
         "src/prose/inline/body/tests.rs",
         "src/prose/inline/body/scroll_tests.rs",
         "src/focus_outline/tests.rs",
-        "tools/compare_inline_outlines.py"
+        "tools/compare_inline_outlines.py",
+        "examples/support/item_inline_focus.rs",
+        "tools/compare_inline_modality.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",

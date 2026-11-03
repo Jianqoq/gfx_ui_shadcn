@@ -171,8 +171,10 @@ Matching other rectangles must not be described as full visual parity.
   The bounding-box focus cue is now replaced by the expanded fragment-region contour, including
   its outer white stroke, with 252 outline-only native/browser scenes and 612 states. Source
   clipping stays in force; original and expanded viewports are compared separately.
-  RTL link width, programmatic focus without a keyboard affordance, general ancestor scroll
-  chains and full outline raster/monitor-DPI conformance
+  A separate 148-case actual input matrix now checks hidden/visible programmatic focus, Tab and
+  physical pointer focus: ownership, reveal and ring presence are independent. Glyph allocations
+  remain retained. RTL link width, general ancestor scroll chains, broader restoration/prevent-scroll
+  policies and full outline raster/monitor-DPI conformance
   still differ or remain unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
 - Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
   every descendant/sibling style effect. Current explicit Item parts and metadata cases are covered.
