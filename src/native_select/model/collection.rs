@@ -1,0 +1,113 @@
+//! Reconcile committed real tree order only when membership, structure or attributes change.
+use super::*;
+impl Model {
+    pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        if self.0.configuration.borrow().is_none() {
+            return Ok(());
+        }
+        let stamp = (ctx.tree.structure_generation(), self.0.epoch.get());
+        if self.0.prepared.get() == Some(stamp) && self.0.initialized.get() {
+            return Ok(());
+        }
+        let live: HashMap<_, _> = self
+            .0
+            .nodes
+            .borrow()
+            .iter()
+            .filter_map(|(id, w)| w.upgrade().filter(|n| n.alive.get()).map(|n| (*id, n)))
+            .collect();
+        let groups: HashMap<_, _> = self
+            .0
+            .groups
+            .borrow()
+            .iter()
+            .filter_map(|(id, w)| w.upgrade().filter(|g| g.alive.get()).map(|g| (*id, g)))
+            .collect();
+        let mut next = Vec::new();
+        let mut stack = vec![(self.0.owner, None)];
+        let mut measurement = Vec::new();
+        let mut group_measurement = Vec::new();
+        let mut grouped_measurement = Vec::new();
+        while let Some((id, parent_group)) = stack.pop() {
+            let group = groups.get(&id).cloned().or(parent_group);
+            if self.0.view.multiple.get_val()
+                && let Some(g) = groups.get(&id)
+            {
+                group_measurement.push(g.label.borrow().clone());
+            }
+            if let Some(node) = live.get(&id) {
+                let mut data = node.data.borrow().clone();
+                data.grouped = group.is_some();
+                data.group_disabled = group.as_ref().is_some_and(|g| g.disabled.get_val());
+                data.disabled = node.disabled.get_val();
+                data.hidden = node.hidden.get_val();
+                next.push(data);
+            }
+            stack.extend(
+                ctx.tree
+                    .children(id)?
+                    .into_iter()
+                    .rev()
+                    .map(|id| (id, group.clone())),
+            );
+        }
+        {
+            let mut selection = self.0.selection.borrow_mut();
+            // Structural changes retain every surviving option's dirty/default/selected flags.
+            // A stable value publication never re-enters this membership reconciliation.
+            for i in (0..selection.options.len()).rev() {
+                if !next.iter().any(|n| n.key == selection.options[i].key) {
+                    selection.remove(i);
+                }
+            }
+            for (i, mut data) in next.into_iter().enumerate() {
+                if let Some(position) = selection.options.iter().position(|o| o.key == data.key) {
+                    let old = selection.options.remove(position);
+                    data.selected = old.selected;
+                    data.default_selected = old.default_selected;
+                    data.dirty = old.dirty;
+                    selection.options.insert(i, data);
+                } else {
+                    selection.insert(i, data);
+                }
+            }
+            if !self.0.initialized.get() && !ctx.has_pending_widget_mutations() {
+                selection.initialize();
+                let c = self.configuration()?;
+                if let Some(initial) = &c.state.initial {
+                    selection.apply_property(initial.values(), !c.state.controlled);
+                }
+                self.0.initialized.set(true);
+            }
+            for option in &selection.options {
+                if option.grouped && selection.multiple {
+                    grouped_measurement.push(option.display());
+                } else {
+                    measurement.push(format!(
+                        "{}{}",
+                        if option.grouped { "    " } else { "" },
+                        option.display()
+                    ));
+                }
+            }
+        }
+        self.0.view.has_groups.set_if_changed(!groups.is_empty());
+        self.0
+            .view
+            .has_grouped
+            .set_if_changed(!grouped_measurement.is_empty());
+        self.0.view.measure.set_if_changed(measurement.join("\n"));
+        self.0
+            .view
+            .group_measure
+            .set_if_changed(group_measurement.join("\n"));
+        self.0
+            .view
+            .grouped_measure
+            .set_if_changed(grouped_measurement.join("\n"));
+        self.publish(self.0.initialized.get());
+        self.0.prepared.set(Some(stamp));
+        Ok(())
+    }
+}

@@ -897,3 +897,15 @@ widths and viewport size drive column constraints; hover colors do not invalidat
 Collapsed-border allocation is separate from row rule paint, and bottom captions reserve ordered
 measured boxes outside the row grid. Static document roles stay distinct from interactive Grid
 policies. See [Table](table.md) for actual source/native evidence and remaining fidelity gates.
+
+Native HTML Select owns identity-based option selectedness independently of Base UI Select. Equal
+wire values never merge two native options; repeated form entries preserve actual tree order.
+Required validity and successful-entry eligibility are separate: a selected disabled option still
+satisfies the required constraint while contributing no form entry. A disabled required empty
+control keeps valueMissing=true but its owning form skips validation through willValidate=false.
+Input/change notify after commit, without internal collection borrows. Errors cannot roll back an
+uncontrolled selection or bypass controlled restoration. Selection publications copy flags and
+perform indexed weak-node lookups; stable frames reuse collection and intrinsic measurement.
+Initial defaults wait for native pending child transactions, including optgroup descendants.
+A real composite owns the retained list render subtree; painting its Rect leaf alone silently
+omitted option content during inline/portal routing. See native-select.md for root causes and gates.

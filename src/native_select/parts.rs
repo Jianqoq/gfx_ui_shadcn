@@ -1,0 +1,266 @@
+//! The option and optgroup are real retained native parts, with native system Canvas colors.
+use super::{
+    NativeSelectContext,
+    model::{Group, Node},
+};
+use crate::{bindings::Bindings, owner::Owner};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect, Text},
+    layout::StyleExt,
+    macros::component,
+    prelude::*,
+    semantics::SemanticRole,
+    text::{TextStyle, TextWeight, TextWrap},
+    var::StateCell,
+};
+#[derive(Clone, Copy, Default)]
+pub struct NativeSelectOptionProps<'a> {
+    pub text: &'a str,
+    pub value: Option<&'a str>,
+    pub label: Option<&'a str>,
+    pub disabled: Option<&'a StateCell<bool>>,
+    pub hidden: Option<&'a StateCell<bool>>,
+    pub selected: Option<bool>,
+    pub default_selected: Option<bool>,
+}
+impl<'a> NativeSelectOptionProps<'a> {
+    pub fn new(value: &'a str, text: &'a str) -> Self {
+        Self {
+            text,
+            value: Some(value),
+            ..Default::default()
+        }
+    }
+}
+#[derive(Clone, Copy, Default)]
+pub struct NativeSelectOptGroupProps<'a> {
+    pub label: &'a str,
+    pub disabled: Option<&'a StateCell<bool>>,
+}
+#[component(hierarchy:root {text},initialize:initialize)]
+pub struct NativeSelectOption {
+    #[child]
+    pub root: Rect,
+    #[child]
+    pub text: Text,
+    #[default(None)]
+    owner: Option<Owner>,
+    #[default(None)]
+    node: Option<Node>,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl NativeSelectOption {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Native Select Option")?);
+        self.bindings.attach(ctx, self.id())?;
+        Ok(())
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        context: &NativeSelectContext,
+        props: NativeSelectOptionProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.owner.as_ref().unwrap().validate(ctx)?;
+        let model = context.model()?;
+        model.validate(ctx)?;
+        self.root.drop_events(ctx)?;
+        self.bindings.clear();
+        if let Some(old) = self.node.take() {
+            old.retire();
+        }
+        let node = Node::new(ctx, self.root.as_ref(), &model, props)?;
+        let text = super::selection::normalize(
+            props
+                .label
+                .filter(|s| !super::selection::normalize(s).is_empty())
+                .unwrap_or(props.text),
+        );
+        self.root
+            .width(pct(100.))
+            .min_width(px(0.))
+            .flex_shrink(0.)
+            .pad_left(px(2.))
+            .pad_right(px(2.))
+            .semantic_role(SemanticRole::ListBoxOption)
+            .accessible_name(text.clone())
+            .activation_keys(gfx_ui::interaction::ActivationKeys::None);
+        self.text.text(text).wrap(TextWrap::None);
+        self.text.min_width(px(0.));
+        let selected = node.selected();
+        self.root.semantic_selected(&selected);
+        let disabled = node.disabled();
+        self.root.semantic_disabled(&disabled);
+        let selected = node.selected();
+        let focused = model.view().focused;
+        self.root.color(self.bindings.value(
+            [selected.dependency(), focused.dependency()],
+            move || {
+                Brush::Solid(if selected.get_val() {
+                    if focused.get_val() {
+                        Color::rgb(25, 103, 210)
+                    } else {
+                        Color::rgb(206, 206, 206)
+                    }
+                } else {
+                    Color::WHITE
+                })
+            },
+        ));
+        let selected = node.selected();
+        let disabled = node.disabled();
+        let focused = model.view().focused;
+        ctx.provide_text_style(
+            self.id(),
+            self.bindings.value(
+                [
+                    selected.dependency(),
+                    disabled.dependency(),
+                    focused.dependency(),
+                ],
+                move || TextStyle {
+                    color: Some(Brush::Solid(if disabled.get_val() {
+                        Color::rgb(128, 128, 128)
+                    } else if selected.get_val() && focused.get_val() {
+                        Color::WHITE
+                    } else {
+                        Color::BLACK
+                    })),
+                    ..Default::default()
+                },
+            ),
+        )?;
+        self.root
+            .visible(&self.bindings.cell([node.hidden().dependency()], {
+                let hidden = node.hidden();
+                move || !hidden.get_val()
+            }));
+        let n = node.clone();
+        self.root.on_activated_preserving_focus(ctx, move |e| {
+            let Ok(m) = n.model() else { return Ok(()) };
+            e.request_focus_with_visibility(m.owner(), false);
+            let modifiers = match e.event.source {
+                gfx_ui::interaction::component_event::ActivationSource::Pointer {
+                    modifiers,
+                    ..
+                } => modifiers,
+                _ => gfx_ui::input::ModifiersState::empty(),
+            };
+            m.choose(n.id(), modifiers.control_key(), modifiers.shift_key())
+        });
+        self.node = Some(node);
+        Ok(())
+    }
+    pub fn set_selected(&self, value: bool) -> anyhow::Result<()> {
+        self.node
+            .as_ref()
+            .ok_or_else(|| anyhow::anyhow!("Native option is not configured"))?
+            .set_selected(value)
+    }
+    pub fn set_default_selected(&self, value: bool) -> anyhow::Result<()> {
+        self.node
+            .as_ref()
+            .ok_or_else(|| anyhow::anyhow!("Native option is not configured"))?
+            .set_default(value)
+    }
+}
+impl Drop for NativeSelectOption {
+    fn drop(&mut self) {
+        self.bindings.clear();
+        if let Some(node) = &self.node {
+            node.retire();
+        }
+    }
+}
+#[component(hierarchy:root {heading body},initialize:initialize)]
+pub struct NativeSelectOptGroup<W: Widget + StyleExt + 'static = DynChildren> {
+    #[child]
+    pub root: Rect,
+    #[child]
+    pub heading: Text,
+    #[child]
+    pub body: W,
+    #[default(None)]
+    owner: Option<Owner>,
+    #[default(None)]
+    group: Option<Group>,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.owner = Some(Owner::new(
+            ctx,
+            self.root.as_ref(),
+            "Native Select OptGroup",
+        )?);
+        self.bindings.attach(ctx, self.id())?;
+        Ok(())
+    }
+    pub fn body_mut(&mut self) -> &mut Box<W> {
+        &mut self.body
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        context: &NativeSelectContext,
+        props: NativeSelectOptGroupProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.owner.as_ref().unwrap().validate(ctx)?;
+        let model = context.model()?;
+        model.validate(ctx)?;
+        self.bindings.clear();
+        if let Some(group) = self.group.take() {
+            group.retire();
+        }
+        let group = Group::new(ctx, self.root.as_ref(), &model, props)?;
+        self.root
+            .width(pct(100.))
+            .flex_shrink(0.)
+            .flex_direction(flex_column())
+            .color(Color::WHITE)
+            .semantic_role(SemanticRole::Group)
+            .accessible_name(props.label.to_owned())
+            .semantic_disabled(&group.disabled());
+        self.heading
+            .text(props.label.to_owned())
+            .weight(TextWeight::BOLD)
+            .wrap(TextWrap::None);
+        self.heading
+            .pad_left(px(2.))
+            .pad_right(px(2.))
+            .pad_bottom(px(1.));
+        self.body
+            .width(pct(100.))
+            .flex_direction(flex_column())
+            .gap(px(0.))
+            .pad_left(px(16.));
+        ctx.provide_text_style(
+            self.id(),
+            self.bindings.value([group.disabled().dependency()], {
+                let disabled = group.disabled();
+                move || TextStyle {
+                    color: Some(Brush::Solid(if disabled.get_val() {
+                        Color::rgb(128, 128, 128)
+                    } else {
+                        Color::BLACK
+                    })),
+                    ..Default::default()
+                }
+            }),
+        )?;
+        self.group = Some(group);
+        Ok(())
+    }
+}
+impl<W: Widget + StyleExt + 'static> Drop for NativeSelectOptGroup<W> {
+    fn drop(&mut self) {
+        self.bindings.clear();
+        if let Some(group) = &self.group {
+            group.retire();
+        }
+    }
+}

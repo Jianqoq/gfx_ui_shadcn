@@ -238,7 +238,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | alert | in_progress | src/alert.rs | 1 | 8 |
 | aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
 | attachment | pending |  | 0 | 0 |
-| avatar | pending |  | 0 | 0 |
+| avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 0 | 2 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
@@ -260,18 +260,18 @@ part of the full completion target. Evidence counts include image and metric/int
 | dropdown-menu | pending |  | 0 | 0 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
 | field | in_progress | src/field.rs | 7 | 12 |
-| hover-card | pending |  | 0 | 0 |
+| hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | pending |  | 0 | 0 |
 | input-otp | pending |  | 0 | 0 |
 | input | in_progress | src/input.rs | 2 | 4 |
-| item | pending |  | 0 | 0 |
+| item | in_progress | src/item.rs | 18 | 15 |
 | kbd | in_progress | src/kbd.rs | 1 | 2 |
 | label | in_progress | src/label.rs | 3 | 6 |
 | marker | pending |  | 0 | 0 |
 | menubar | pending |  | 0 | 0 |
 | message-scroller | pending |  | 0 | 0 |
 | message | pending |  | 0 | 0 |
-| native-select | pending |  | 0 | 0 |
+| native-select | in_progress |  | 3 | 32 |
 | navigation-menu | pending |  | 0 | 0 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
@@ -280,7 +280,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | pending |  | 0 | 0 |
 | scroll-area | pending |  | 0 | 0 |
-| select | in_progress |  | 10 | 12 |
+| select | in_progress |  | 22 | 188 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | pending |  | 0 | 0 |
@@ -289,13 +289,13 @@ part of the full completion target. Evidence counts include image and metric/int
 | sonner | pending |  | 0 | 0 |
 | spinner | in_progress | src/spinner.rs | 1 | 2 |
 | switch | in_progress | src/switch.rs | 3 | 3 |
-| table | pending |  | 0 | 0 |
+| table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 2 | 4 |
 | toast | pending |  | 0 | 0 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |
-| tooltip | in_progress | src/tooltip.rs | 4 | 32 |
+| tooltip | in_progress | src/tooltip.rs | 10 | 40 |
 | trace | pending |  | 0 | 0 |
 
 ## Installed-source browser reference correction
@@ -910,3 +910,14 @@ fractional clip-edge, RTL and full raster/monitor-DPI differences remain documen
 hidden/visible programmatic focus, Tab and physical pointer actions. Item stays in progress. Intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See
 [Item](item.md) for evidence, executable gates and root causes.
+
+## Native HTML Select checkpoint
+
+NativeSelect, NativeSelectOption and NativeSelectOptGroup now have independently authored retained
+Rust parts. The browser oracle uses the untouched installed source. The pure selectedness engine
+checks 510 actual HTML API/form states; actual native parts check all 34 initial identities, form
+readings and intrinsic widths, plus callback-failure, lifetime and owning-Form edge cases. The real
+window harness compares both official styles and modes, physical hover/Tab and keyboard sequences.
+These are limited acceptance scopes, not full Native Select or registry verification. Source
+installation remains gated while normal listbox line metrics, inline wrapper baseline, complete
+popup/scroll/pointer, motion and platform/system-color acceptance remain. See [Native Select](native-select.md).

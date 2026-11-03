@@ -1,0 +1,110 @@
+# Native Select — three native parts in progress
+
+The pinned exports NativeSelect, NativeSelectOption and NativeSelectOptGroup have real Rust
+implementations in src/native_select. They use gfx_ui primitives directly, with no Base UI Select
+wrapper, legacy component dependency or browser runtime. They remain in_progress and unavailable
+for direct source installation until the remaining fidelity gates below pass.
+
+## State and actual selectedness
+
+NativeSelectState::default() supplies ordinary native automatic selection. `single(value)` and
+`multiple(values)` supply explicit initial defaults; `controlled(state)` keeps the requested value
+application-owned. The independent NativeSelectValue contains a single optional String or a list
+of Strings. Multiple is a separate live property so changing native display mode preserves HTML's
+first-selected behavior rather than coercing values by accident.
+
+`context().actual_selection()` and `snapshot()` expose actual value, selected index and selected
+values. Selection belongs to stable native option IDs. Choosing the second of two equal values
+therefore changes its index and emits input/change. The native value setter selects the first
+match even in multiple mode; an unknown DOM setter clears selection. React's initial/control
+property fallback is a separate algorithm and does not masquerade as the DOM setter.
+
+Option text collapses only HTML's five ASCII whitespace characters. Explicit value attributes,
+empty labels and normalized text fallback remain separate. Programmatic selectedness permits
+disabled/hidden options. Successful form entries omit disabled controls and effectively disabled
+options, including optgroups, while preserving duplicate values and tree order. A required
+single-select placeholder is specifically the first direct option with empty value; an empty
+option inside a group or later in the list is valid. Disabled controls retain intrinsic validity
+but are barred from owning-Form validation. Form binding delegates reset to native default flags.
+
+DefaultSelected and dirty selectedness are independent. Reset restores defaults, choosing the
+last default in single mode or the first effectively enabled option when needed. Equal selected
+property writes remain no-ops as observed in the pinned browser. The root waits for the existing
+native child transaction queue to drain before applying initial state; nested optgroup factories
+otherwise made an outside fallback falsely become the initial selection. The integration first
+failed for an empty-valued grouped option and now covers the final committed collection.
+
+## Notifications, input and lifetime
+
+Input/change are noncancelable notifications after the native selection commits. Callbacks run
+outside registry/collection borrows, see actual option identity and may publish new requested
+values. Controlled restoration occurs after notifications, including error paths; uncontrolled
+values are published before handlers. Reconfiguration/retirement prevents an older transaction
+from publishing to a replacement. Failed-first regressions cover handler failure and wrong
+single-select modifier/cursor behavior. Single-select navigation uses actual restored selectedness;
+multiple mode retains a separate cursor, range anchor and Ctrl toggle behavior.
+
+Weak window-local leases retire on native removal or Rust drop. A foreign or retired context
+cannot configure a part or mutate a later window. Group and option membership follows the actual
+committed tree. Stable selection/palette updates reuse those nodes and their prepared labels.
+Selection publication copies cheap flags and looks up weak nodes by ID rather than cloning every
+option text or performing a quadratic scan. Membership/attribute reconciliation is separately cached.
+
+## Retained paint and intrinsic sizing
+
+The same List composite owns option content in both modes. Multiple paints it inline; single
+paints it through the portal pass. The first pixel regression caught painting only its Rect leaf,
+which produced correct semantics with an empty visible list. The composite correction paints its
+actual retained children without duplicating or remounting the tree. Option activation preserves
+the select's native focus owner.
+
+Retained hidden text measures option labels with the same font inheritance as the real control.
+Native single-select width applies its integer text-extent rule; multiple keeps fractional width.
+Grouped options account for the native option indent. A separate bold label node has the actual
+anonymous optgroup label's 2px inline padding. Missing bold metrics and that shadow label box
+caused the grouped multiple intrinsic-width regression. This is a native formatting correction,
+not a Taffy patch or fixture-specific fixed width. The browser's anonymous label contract is in
+[Chromium](https://chromium.googlesource.com/chromium/src/+/0aee4434a4dba42a42abaea9bfbc0cd196a63bc1/third_party/blink/renderer/core/html/forms/html_opt_group_element.cc).
+
+The native system option palette is distinct from themed Base UI popup colors. The pinned source
+keeps color-scheme normal even under dark Neutral tokens. Source CSS gives options Canvas and
+CanvasText; platform listbox selection/disabled paint still needs complete fidelity review.
+
+## Evidence and remaining work
+
+- `selection/tests.rs`: 34 real browser cases / 510 HTML API and form states, plus whitespace,
+  duplicate identity and structural-placeholder edges.
+- `model/tests.rs`: callback failure, controlled restoration/modifiers and window lifetime.
+- `tests/native_select.rs`: all 34 actual native initial value/index/form projections and intrinsic
+  widths, correct single/listbox roles without duplicate listboxes, owning-Form validation
+  eligibility and retired contexts.
+- `examples/native_selects.rs`: actual window hover, Tab, keyboard and physical pointer capture.
+  Clicking an option retains select focus and reopening preserves its native node ID.
+- `reference/capture-native-selects.mjs`: 136 untouched official-source appearance scenes and 34
+  real HTML API + keyboard traces, with browser version and source hashes. CSS captures use the
+  real document animation timeline and await transition completion: the JS virtual clock had left
+  native CSS transitions at their first frame, falsely hiding Vega's final ring. The capture hash
+  and timeline policy are checked to prevent stale reference evidence.
+- `tools/check_native_select_captures.py`: actual value/index, ordered form entries, validation,
+  input/change history, focus, nonempty option-content paint and Vega's initial shadow pixels.
+  Wrapper deltas stay explicit.
+
+The current browser multiple wrapper has a 2px inline-baseline gap that the native block wrapper
+does not yet reproduce. Its options also use normal font line metrics, while the current native
+list retains the control's 20px line height. Full popup placement/scroll/hover/click, dynamic
+reconfiguration/composition, native system-color changes, disabled group compositing,
+motion, accessibility and monitor-DPI/raster parity remain required. No component verification or
+full-library completion is claimed. No local Taffy modification or geometry compensation is used.
+
+```shell
+node reference/capture-native-selects.mjs
+cargo test --release --locked --features dx12 --test native_select
+cargo build --release --locked --features dx12 --example native_selects
+# SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
+# SHADCN_MODE=light|dark; SHADCN_NATIVE_KEYS=1 captures the keyboard sequence.
+# SHADCN_NATIVE_POINTER=1 additionally checks open / choose / reopen / Escape on single-default.
+python tools/check_native_select_captures.py
+# --geometry additionally rejects the recorded remaining wrapper baseline difference.
+```
+
+![Actual native and official browser focus captures; multiple row metrics remain pending](screenshots/native-select-comparison.png)

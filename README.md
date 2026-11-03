@@ -89,9 +89,12 @@ Native link-triggered previews, timed focus/hover and retained content: [Hover C
 
 Native image/fallback lifetimes, grouped avatars and real blend-border evidence: [Avatar](docs/avatar.md).
 
-Select typed controllers, seven current native parts and explicit popup gates: [Select](docs/select.md).
+Select typed controllers, all ten current native parts and explicit popup gates: [Select](docs/select.md).
 
 Shared explicit native form ownership, mixed-control submission/reset and official browser evidence: [Forms](docs/forms.md).
 
 Independent native Item parts, metadata selectors, ready images and their actual comparison gates:
 [Item](docs/item.md) and [data attributes](docs/data-attributes.md).
+
+Native HTML select selectedness, native parts and explicit remaining fidelity gates:
+[Native Select](docs/native-select.md). This is separate from the Base UI composite Select.

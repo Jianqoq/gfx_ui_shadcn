@@ -1,0 +1,288 @@
+//! One retained select owns weak window-local option/group registrations and HTML selectedness.
+mod collection;
+mod navigation;
+mod node;
+#[cfg(test)]
+mod tests;
+mod transaction;
+use super::{
+    NativeSelectEvent, NativeSelectEvents, NativeSelectFormSnapshot, NativeSelectState,
+    NativeSelectValue, selection::Selection,
+};
+use crate::bindings::Bindings;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    layout::LayoutTreeScope,
+    var::{State, StateCell},
+};
+pub(super) use node::{Group, Node};
+use std::{
+    cell::{Cell, RefCell},
+    collections::HashMap,
+    rc::{Rc, Weak},
+};
+#[derive(Clone, Default)]
+pub(super) struct View {
+    pub selection: State<NativeSelectEvent>,
+    pub text: State<String>,
+    pub measure: State<String>,
+    pub group_measure: State<String>,
+    pub grouped_measure: State<String>,
+    pub has_groups: StateCell<bool>,
+    pub has_grouped: StateCell<bool>,
+    pub open: StateCell<bool>,
+    pub multiple: StateCell<bool>,
+    pub disabled: StateCell<bool>,
+    pub required: StateCell<bool>,
+    pub invalid: StateCell<bool>,
+    pub focused: StateCell<bool>,
+}
+#[derive(Clone)]
+struct Configuration {
+    state: NativeSelectState,
+    events: NativeSelectEvents,
+}
+struct Inner {
+    alive: Cell<bool>,
+    owner: ElementId,
+    scope: LayoutTreeScope,
+    generation: Cell<u64>,
+    epoch: Cell<u64>,
+    configuration: RefCell<Option<Configuration>>,
+    selection: RefCell<Selection<ElementId>>,
+    nodes: RefCell<HashMap<ElementId, Weak<node::Entry>>>,
+    groups: RefCell<HashMap<ElementId, Weak<node::GroupEntry>>>,
+    prepared: Cell<Option<(u64, u64)>>,
+    initialized: Cell<bool>,
+    published: Cell<u64>,
+    view: View,
+    bindings: Bindings,
+    redraw: Rc<Cell<bool>>,
+    cursor: Cell<Option<ElementId>>,
+    anchor: Cell<Option<ElementId>>,
+    typing: RefCell<navigation::Typeahead>,
+}
+#[derive(Clone)]
+pub(super) struct Model(Rc<Inner>);
+#[derive(Clone)]
+pub struct NativeSelectContext(Weak<Inner>);
+struct Lease(Model);
+impl Drop for Lease {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
+impl NativeSelectContext {
+    pub(super) fn model(&self) -> anyhow::Result<Model> {
+        self.0
+            .upgrade()
+            .filter(|m| m.alive.get())
+            .map(Model)
+            .ok_or_else(|| anyhow::anyhow!("Native Select has retired"))
+    }
+    pub fn state(&self) -> anyhow::Result<NativeSelectState> {
+        Ok(self.model()?.configuration()?.state)
+    }
+    pub fn actual_selection(&self) -> anyhow::Result<State<NativeSelectEvent>> {
+        Ok(self.model()?.0.view.selection.clone())
+    }
+    pub fn snapshot(&self) -> anyhow::Result<NativeSelectEvent> {
+        Ok(self.model()?.snapshot())
+    }
+    pub fn form_snapshot(&self, name: Option<&str>) -> anyhow::Result<NativeSelectFormSnapshot> {
+        self.model()?.form_snapshot(name)
+    }
+    /// Native DOM setter: an unknown value clears selection and does not emit input/change.
+    pub fn set_value(&self, value: &str) -> anyhow::Result<()> {
+        self.model()?.edit(|s| s.set_value(value));
+        Ok(())
+    }
+    pub fn set_selected_index(&self, index: Option<usize>) -> anyhow::Result<()> {
+        self.model()?.edit(|s| s.set_index(index));
+        Ok(())
+    }
+    pub fn reset(&self) -> anyhow::Result<()> {
+        self.model()?.edit(Selection::reset);
+        Ok(())
+    }
+    pub fn close(&self) -> anyhow::Result<()> {
+        self.model()?.0.view.open.set_if_changed(false);
+        Ok(())
+    }
+}
+impl Model {
+    pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        let model = Self(Rc::new(Inner {
+            alive: Cell::new(true),
+            owner: root.id(),
+            scope: ctx.tree.scope().clone(),
+            generation: Cell::new(0),
+            epoch: Cell::new(0),
+            configuration: RefCell::default(),
+            selection: RefCell::new(Selection::new(false)),
+            nodes: RefCell::default(),
+            groups: RefCell::default(),
+            prepared: Cell::new(None),
+            initialized: Cell::new(false),
+            published: Cell::new(0),
+            view: View::default(),
+            bindings: Bindings::default(),
+            redraw: root.get_base().get_redraw_signal(),
+            cursor: Cell::new(None),
+            anchor: Cell::new(None),
+            typing: RefCell::default(),
+        }));
+        let lease = Lease(model.clone());
+        ctx.on_unmount(root.id(), move |_| {
+            drop(lease);
+            Ok(())
+        })?;
+        Ok(model)
+    }
+    pub fn owner(&self) -> ElementId {
+        self.0.owner
+    }
+    pub fn context(&self) -> NativeSelectContext {
+        NativeSelectContext(Rc::downgrade(&self.0))
+    }
+    pub fn view(&self) -> View {
+        self.0.view.clone()
+    }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        // Scope is independent of numeric node IDs; reject a foreign window before looking
+        // for an owner ID in its unrelated tree, just as other native Owner validations do.
+        anyhow::ensure!(
+            self.0.scope == *ctx.tree.scope(),
+            "Native Select belongs to another window"
+        );
+        anyhow::ensure!(
+            self.0.alive.get() && ctx.tree.has_node(self.0.owner),
+            "Native Select has retired"
+        );
+        Ok(())
+    }
+    fn configuration(&self) -> anyhow::Result<Configuration> {
+        self.0
+            .configuration
+            .borrow()
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("Native Select is not configured"))
+    }
+    pub fn configure(
+        &self,
+        ctx: &BuildContext,
+        state: &NativeSelectState,
+        events: NativeSelectEvents,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        self.0.bindings.clear();
+        self.0
+            .generation
+            .set(self.0.generation.get().wrapping_add(1));
+        self.0.configuration.replace(Some(Configuration {
+            state: state.clone(),
+            events,
+        }));
+        self.0.published.set(state.value.revision());
+        let weak = self.context();
+        let value = state.value.clone();
+        let watch = value.watch(move || {
+            if let Ok(m) = weak.model() {
+                m.property_changed();
+            }
+        });
+        self.0.bindings.on_retire(move || drop(watch));
+        for source in [
+            &state.multiple,
+            &state.disabled,
+            &state.required,
+            &state.invalid,
+        ] {
+            let weak = self.context();
+            self.0.bindings.watch(source, move |_| {
+                if let Ok(m) = weak.model() {
+                    m.flags_changed();
+                }
+            });
+        }
+        if self.0.initialized.get() {
+            self.apply_property();
+        }
+        self.invalidate();
+        Ok(())
+    }
+    fn flags_changed(&self) {
+        if let Ok(c) = self.configuration() {
+            let s = c.state;
+            self.0
+                .selection
+                .borrow_mut()
+                .set_multiple(s.multiple.get_val());
+            self.0.view.multiple.set_if_changed(s.multiple.get_val());
+            self.0.view.disabled.set_if_changed(s.disabled.get_val());
+            self.0.view.required.set_if_changed(s.required.get_val());
+            self.0.view.invalid.set_if_changed(s.invalid.get_val());
+            if s.disabled.get_val() || s.multiple.get_val() {
+                self.0.view.open.set_if_changed(false);
+            }
+            self.invalidate();
+            self.publish(false);
+        }
+    }
+    fn property_changed(&self) {
+        let Ok(c) = self.configuration() else { return };
+        if self.0.published.get() != c.state.value.revision() && self.0.initialized.get() {
+            self.apply_property();
+        }
+    }
+    fn apply_property(&self) {
+        let Ok(c) = self.configuration() else { return };
+        let values = c.state.value.get_ref().values().to_vec();
+        self.0.selection.borrow_mut().apply_property(&values, false);
+        self.0.published.set(c.state.value.revision());
+        self.publish(false);
+    }
+    pub fn invalidate(&self) {
+        self.0.epoch.set(self.0.epoch.get().wrapping_add(1));
+        self.0.redraw.set(true);
+    }
+    pub fn snapshot(&self) -> NativeSelectEvent {
+        let s = self.0.selection.borrow();
+        NativeSelectEvent {
+            value: s.value().to_owned(),
+            selected_index: s.index(),
+            selected_values: s.values(),
+        }
+    }
+    pub fn form_snapshot(&self, name: Option<&str>) -> anyhow::Result<NativeSelectFormSnapshot> {
+        let state = self.configuration()?.state;
+        let s = self.0.selection.borrow();
+        let missing = s.value_missing(state.required.get_val());
+        Ok(NativeSelectFormSnapshot {
+            entries: s.entries(name, state.disabled.get_val()),
+            will_validate: !state.disabled.get_val(),
+            value_missing: missing,
+            valid: !missing,
+        })
+    }
+    pub fn edit(&self, change: impl FnOnce(&mut Selection<ElementId>)) {
+        self.0.initialized.set(true);
+        change(&mut self.0.selection.borrow_mut());
+        self.publish(true);
+    }
+    pub fn toggle_open(&self) {
+        if !self.0.view.disabled.get_val() && !self.0.view.multiple.get_val() {
+            self.0.view.open.set_if_changed(!self.0.view.open.get_val());
+        }
+    }
+    pub fn retire(&self) {
+        if self.0.alive.replace(false) {
+            self.0.bindings.clear();
+            self.0.configuration.take();
+            self.0.nodes.borrow_mut().clear();
+            self.0.groups.borrow_mut().clear();
+            self.0.view.open.set_if_changed(false);
+        }
+    }
+}

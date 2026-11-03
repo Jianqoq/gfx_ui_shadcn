@@ -1,6 +1,6 @@
 //! Root aliases with no extra layout node; explicit preparation, hit and scoped paint policies.
 macro_rules! native_alias {
-    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)? $(, render:$render:path)?) => {
+    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)? $(, render:$render:path)? $(, portal_render:$portal_render:path)?) => {
         impl $($generics)* gfx_ui::build::Widget for $name {
             const HAS_PORTALS: bool = <$target as gfx_ui::build::Widget>::HAS_PORTALS;
             fn root(&self) -> &impl gfx_ui::build::Widget {
@@ -38,7 +38,7 @@ macro_rules! native_alias {
                 $crate::native_alias::alias_render!(self, ctx $(, $render)?)
             }
             fn render_portals(&mut self, ctx: &mut gfx_ui::build::RenderCtx) -> gfx_ui::build::Recording {
-                self.inner.render_portals(ctx)
+                $crate::native_alias::alias_portal_render!(self, ctx $(, $portal_render)?)
             }
             fn render_drag_preview(
                 &mut self,
@@ -118,3 +118,13 @@ macro_rules! alias_render {
     };
 }
 pub(crate) use alias_render;
+
+macro_rules! alias_portal_render {
+    ($value:expr,$ctx:expr) => {
+        $value.inner.render_portals($ctx)
+    };
+    ($value:expr,$ctx:expr,$handler:path) => {
+        $handler($value, $ctx)
+    };
+}
+pub(crate) use alias_portal_render;

@@ -33,6 +33,7 @@ pub mod kbd;
 pub mod label;
 mod motion;
 mod native_alias;
+pub mod native_select;
 mod owner;
 pub mod pagination;
 mod part_index;

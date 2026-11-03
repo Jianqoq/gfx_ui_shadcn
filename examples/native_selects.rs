@@ -1,0 +1,231 @@
+//! Actual native HTML-select recipe paint and keyboard actions, driven by official-source cases.
+#[path = "support/native_select_fixture.rs"]
+mod fixture;
+use gfx_ui_shadcn::{
+    gfx_ui::{
+        self,
+        app::{AppRunner, Window, WindowConfig, WindowFlags},
+        automation::{AutomationScenario, UiAutomation},
+        build::{BuildContext, WidgetInit},
+        input::{Key, ModifiersState, NamedKey},
+        macros::{app, component},
+        semantics::AutomationValue,
+    },
+    style::Style,
+    theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
+};
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::time::Duration;
+fn selection() -> (String, String, String) {
+    (
+        std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
+        std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
+        std::env::var("SHADCN_NATIVE_SELECT").unwrap_or_else(|_| "single-default".into()),
+    )
+}
+#[component(hierarchy:root)]
+struct Scene {
+    #[child]
+    root: fixture::Case,
+}
+impl WidgetInit for Scene {
+    type Args<'a> = ();
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+        let (style, mode, name) = selection();
+        let cases: Value =
+            serde_json::from_str(include_str!("../tests/fixtures/native-select-cases.json"))?;
+        let spec = cases
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["name"] == name)
+            .ok_or_else(|| anyhow::anyhow!("Unknown native select case {name}"))?;
+        let theme = Theme::new(
+            if mode == "dark" {
+                Mode::Dark
+            } else {
+                Mode::Light
+            },
+            if style == "vega" {
+                Style::Vega
+            } else {
+                Style::Nova
+            },
+        );
+        self.root
+            .root
+            .surface_mut()
+            .color(theme.tokens.get_val().background);
+        self.root.configure(ctx, &theme, spec)?;
+        Ok(())
+    }
+}
+#[app(hierarchy:window,args:())]
+struct Demo {
+    window: Window<Scene>,
+}
+async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
+    let node = ui.find_by_id("case").await?.snapshot().await?;
+    let Some(AutomationValue::Text(value)) = node.value else {
+        anyhow::bail!("Missing native select state")
+    };
+    let mut value: Value = serde_json::from_str(&value)?;
+    let control = ui.find_by_id("select").await?.snapshot().await?;
+    value["focused"] = json!(control.focused);
+    value["open"] = json!(control.expanded.unwrap_or(false));
+    value["wrapper"] = json!({"box":{"x":control.bounds.x,"y":control.bounds.y,"width":control.bounds.width,"height":control.bounds.height}});
+    Ok(value)
+}
+fn parse_key(key: &str) -> (Key, ModifiersState) {
+    let mut parts = key.rsplit('+');
+    let key = parts.next().unwrap();
+    let modifiers = match parts.next() {
+        Some("Control") => ModifiersState::CONTROL,
+        Some("Shift") => ModifiersState::SHIFT,
+        _ => ModifiersState::empty(),
+    };
+    let named = match key {
+        "Tab" => Some(NamedKey::Tab),
+        "ArrowDown" => Some(NamedKey::ArrowDown),
+        "ArrowUp" => Some(NamedKey::ArrowUp),
+        "Home" => Some(NamedKey::Home),
+        "End" => Some(NamedKey::End),
+        "PageUp" => Some(NamedKey::PageUp),
+        "PageDown" => Some(NamedKey::PageDown),
+        "Space" => Some(NamedKey::Space),
+        _ => None,
+    };
+    (
+        named.map_or_else(|| Key::Character(key.into()), Key::Named),
+        modifiers,
+    )
+}
+async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
+    let (style, mode, name) = selection();
+    let prefix = format!("artifacts/native-html-select-{style}-{mode}-{name}");
+    ui.wait_for_id("select").visible().await?;
+    ui.move_mouse((740., 520.)).await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let mut phases = Vec::new();
+    for op in ["initial", "hover", "focus"] {
+        if op == "hover" {
+            let b = ui.find_by_id("select").await?.snapshot().await?.bounds;
+            ui.move_mouse((b.x + b.width / 2., b.y + b.height / 2.))
+                .await?;
+        }
+        if op == "focus" {
+            ui.move_mouse((740., 520.)).await?;
+            ui.press_key(Key::Named(NamedKey::Tab)).await?;
+        }
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let frame = format!("{prefix}-{op}.png");
+        ui.screenshot_full().await?.save(&frame)?;
+        phases.push(json!({"op":op,"frame":frame,"state":read(&ui).await?}));
+    }
+    let mut keyboard = vec![json!({"op":"initial-after-tab","state":read(&ui).await?})];
+    if std::env::var_os("SHADCN_NATIVE_KEYS").is_some() {
+        for op in [
+            "ArrowDown",
+            "ArrowUp",
+            "Home",
+            "End",
+            "PageUp",
+            "PageDown",
+            "b",
+            "b",
+            "a",
+            "Shift+ArrowDown",
+            "Control+ArrowDown",
+            "Control+Space",
+            "ArrowUp",
+        ] {
+            let (key, modifiers) = parse_key(op);
+            ui.set_modifiers(modifiers).await?;
+            ui.press_key(key).await?;
+            ui.set_modifiers(ModifiersState::empty()).await?;
+            ui.wait_until_idle(Duration::from_secs(3)).await?;
+            keyboard.push(json!({"op":op,"state":read(&ui).await?}));
+        }
+        ui.screenshot_full()
+            .await?
+            .save(format!("{prefix}-keyboard.png"))?;
+    }
+    let mut pointer = Vec::new();
+    if std::env::var_os("SHADCN_NATIVE_POINTER").is_some() {
+        let control = ui.find_by_id("select").await?;
+        let b = control.snapshot().await?.bounds;
+        ui.click(
+            (b.x + b.width / 2., b.y + b.height / 2.),
+            gfx_ui::input::MouseButton::Left,
+        )
+        .await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        ui.wait_for_id("b").visible().await?;
+        let b = ui.find_by_id("b").await?.snapshot().await?;
+        let id = b.id;
+        ui.screenshot_full()
+            .await?
+            .save(format!("{prefix}-open.png"))?;
+        pointer.push(json!({"op":"open","state":read(&ui).await?}));
+        ui.click(
+            (
+                b.bounds.x + b.bounds.width / 2.,
+                b.bounds.y + b.bounds.height / 2.,
+            ),
+            gfx_ui::input::MouseButton::Left,
+        )
+        .await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let chosen = read(&ui).await?;
+        anyhow::ensure!(
+            chosen["value"] == "b" && chosen["open"] == false && chosen["focused"] == true,
+            "Native option pointer commit must choose b, close, and retain select focus"
+        );
+        pointer.push(json!({"op":"choose-b","state":chosen}));
+        let b = control.snapshot().await?.bounds;
+        ui.click(
+            (b.x + b.width / 2., b.y + b.height / 2.),
+            gfx_ui::input::MouseButton::Left,
+        )
+        .await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        anyhow::ensure!(
+            ui.find_by_id("b").await?.snapshot().await?.id == id,
+            "Opening must retain the original option node"
+        );
+        ui.press_key(Key::Named(NamedKey::Escape)).await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        pointer
+            .push(json!({"op":"reopen-escape","same_option_node":true,"state":read(&ui).await?}));
+    }
+    std::fs::write(
+        format!("{prefix}.json"),
+        serde_json::to_string_pretty(
+            &json!({"style":style,"mode":mode,"name":name,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/native-select-cases.json"))),"phases":phases,"keyboard":keyboard,"pointer":pointer,"all_assertions_completed":true,"full_component_parity":false}),
+        )?,
+    )?;
+    Ok(())
+}
+fn main() -> anyhow::Result<()> {
+    let mut window = Window::new(WindowConfig {
+        title: "shadcn/ui - Native HTML Select".into(),
+        width: 760,
+        height: 540,
+        default_font: Some(FONT_FAMILY),
+        pixel_align: true,
+        base_color: gfx_ui::Color::WHITE,
+        flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
+        ..Default::default()
+    })
+    .load_fonts(&[FONT_INTER]);
+    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+        std::fs::create_dir_all("artifacts")?;
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-html-select")
+                .step("actual native HTML select paint and keys", capture),
+        );
+    }
+    AppRunner::new(Demo { window }).run(())
+}

@@ -1,0 +1,741 @@
+[
+  {
+    "name": "single-default",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ]
+  },
+  {
+    "name": "single-sm",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "size": "sm",
+    "defaultValue": "b"
+  },
+  {
+    "name": "placeholder-required",
+    "nodes": [
+      {
+        "id": "empty",
+        "text": "Choose a fruit",
+        "value": ""
+      },
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "required": true
+  },
+  {
+    "name": "empty-nonplaceholder",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "empty",
+        "text": "Empty value",
+        "value": ""
+      }
+    ],
+    "required": true,
+    "defaultValue": ""
+  },
+  {
+    "name": "disabled-placeholder",
+    "nodes": [
+      {
+        "id": "empty",
+        "text": "Choose a fruit",
+        "value": "",
+        "disabled": true
+      },
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "required": true,
+    "defaultValue": ""
+  },
+  {
+    "name": "disabled-group",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "Unavailable",
+        "disabled": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ]
+  },
+  {
+    "name": "optgroup-empty-value",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "Choices",
+        "options": [
+          {
+            "id": "empty",
+            "text": "Empty in group",
+            "value": ""
+          },
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      }
+    ],
+    "required": true
+  },
+  {
+    "name": "selected-disabled",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b",
+        "disabled": true
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "defaultValue": "b",
+    "required": true
+  },
+  {
+    "name": "hidden-first",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a",
+        "hidden": true
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ]
+  },
+  {
+    "name": "duplicate-values",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "First X",
+        "value": "x"
+      },
+      {
+        "id": "b",
+        "text": "Second X",
+        "value": "x"
+      },
+      {
+        "id": "c",
+        "text": "Y",
+        "value": "y"
+      }
+    ]
+  },
+  {
+    "name": "label-and-text",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "  Alpha \n  details  ",
+        "label": "Visible alpha"
+      },
+      {
+        "id": "b",
+        "text": "  Beta\t item  "
+      }
+    ]
+  },
+  {
+    "name": "selected-attributes",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a",
+        "selected": true
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c",
+        "selected": true
+      }
+    ]
+  },
+  {
+    "name": "empty",
+    "nodes": []
+  },
+  {
+    "name": "empty-group",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "A very long empty group",
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "multiple",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "multiple": true,
+    "defaultValue": [
+      "a",
+      "c"
+    ]
+  },
+  {
+    "name": "multiple-required",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "multiple": true,
+    "required": true,
+    "defaultValue": []
+  },
+  {
+    "name": "multiple-duplicates",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "First X",
+        "value": "x"
+      },
+      {
+        "id": "b",
+        "text": "Second X",
+        "value": "x"
+      },
+      {
+        "id": "c",
+        "text": "Y",
+        "value": "y"
+      }
+    ],
+    "multiple": true,
+    "defaultValue": [
+      "x"
+    ]
+  },
+  {
+    "name": "multiple-disabled",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "Disabled group",
+        "disabled": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b",
+        "disabled": true
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "multiple": true,
+    "required": true,
+    "defaultValue": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "name": "controlled",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "controlled": "managed",
+    "value": "b"
+  },
+  {
+    "name": "controlled-frozen",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "controlled": "frozen",
+    "value": "b"
+  },
+  {
+    "name": "controlled-unknown",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "Disabled group",
+        "disabled": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "controlled": "managed",
+    "value": "missing"
+  },
+  {
+    "name": "disabled",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "disabled": true,
+    "defaultValue": "b"
+  },
+  {
+    "name": "invalid",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "invalid": true,
+    "defaultValue": "b"
+  },
+  {
+    "name": "rtl",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ],
+    "dir": "rtl",
+    "defaultValue": "b"
+  },
+  {
+    "name": "long-intrinsic",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "A much longer unselected option",
+        "value": "b"
+      }
+    ]
+  },
+  {
+    "name": "disabled-required",
+    "disabled": true,
+    "required": true,
+    "nodes": []
+  },
+  {
+    "name": "all-disabled",
+    "required": true,
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a",
+        "disabled": true
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b",
+        "disabled": true
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c",
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "name": "hidden-long",
+    "nodes": [
+      {
+        "id": "hidden",
+        "text": "A very long hidden selectable option",
+        "value": "hidden",
+        "hidden": true
+      },
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ]
+  },
+  {
+    "name": "empty-label",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "A long source text",
+        "label": "",
+        "value": "a"
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      }
+    ]
+  },
+  {
+    "name": "long-group",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "A very long group heading",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "long-group-multiple",
+    "multiple": true,
+    "nodes": [
+      {
+        "id": "g",
+        "label": "A very long group heading",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "multiple-selected-properties",
+    "multiple": true,
+    "nodes": [
+      {
+        "id": "a",
+        "text": "Apple",
+        "value": "a",
+        "selected": true
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c",
+        "selected": true
+      }
+    ]
+  },
+  {
+    "name": "controlled-duplicate",
+    "controlled": "frozen",
+    "value": "x",
+    "nodes": [
+      {
+        "id": "a",
+        "text": "First X",
+        "value": "x"
+      },
+      {
+        "id": "b",
+        "text": "Second X",
+        "value": "x"
+      },
+      {
+        "id": "c",
+        "text": "Y",
+        "value": "y"
+      }
+    ]
+  },
+  {
+    "name": "default-unknown",
+    "defaultValue": "missing",
+    "nodes": [
+      {
+        "id": "g",
+        "label": "Disabled group",
+        "disabled": true,
+        "options": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "text": "Banana",
+        "value": "b"
+      },
+      {
+        "id": "c",
+        "text": "Cherry",
+        "value": "c"
+      }
+    ]
+  }
+]
