@@ -6,6 +6,7 @@ mod collection;
 mod group;
 mod navigation;
 mod node;
+mod scrolling;
 #[cfg(test)]
 mod tests;
 mod transaction;
@@ -68,6 +69,8 @@ struct Inner {
     cursor: Cell<Option<ElementId>>,
     anchor: Cell<Option<ElementId>>,
     typing: RefCell<navigation::Typeahead>,
+    scroll: super::scroll::Scroll,
+    list_indices: RefCell<HashMap<ElementId, usize>>,
 }
 #[derive(Clone)]
 pub(super) struct Model(Rc<Inner>);
@@ -101,11 +104,15 @@ impl NativeSelectContext {
     }
     /// Native DOM setter: an unknown value clears selection and does not emit input/change.
     pub fn set_value(&self, value: &str) -> anyhow::Result<()> {
-        self.model()?.edit(|s| s.set_value(value));
+        let model = self.model()?;
+        model.edit(|s| s.set_value(value));
+        model.reveal_selection();
         Ok(())
     }
     pub fn set_selected_index(&self, index: Option<usize>) -> anyhow::Result<()> {
-        self.model()?.edit(|s| s.set_index(index));
+        let model = self.model()?;
+        model.edit(|s| s.set_index(index));
+        model.reveal_selection();
         Ok(())
     }
     pub fn reset(&self) -> anyhow::Result<()> {
@@ -139,6 +146,8 @@ impl Model {
             cursor: Cell::new(None),
             anchor: Cell::new(None),
             typing: RefCell::default(),
+            scroll: super::scroll::Scroll::default(),
+            list_indices: RefCell::default(),
         }));
         let lease = Lease(model.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -284,7 +293,11 @@ impl Model {
     }
     pub fn toggle_open(&self) {
         if !self.0.view.disabled.get_val() && !self.0.view.multiple.get_val() {
-            self.0.view.open.set_if_changed(!self.0.view.open.get_val());
+            let open = !self.0.view.open.get_val();
+            self.0.view.open.set_if_changed(open);
+            if open {
+                self.reveal_selection();
+            }
         }
     }
     pub fn retire(&self) {
@@ -293,6 +306,8 @@ impl Model {
             self.0.configuration.take();
             self.0.nodes.borrow_mut().clear();
             self.0.groups.borrow_mut().clear();
+            self.0.list_indices.borrow_mut().clear();
+            self.0.scroll.retire();
             self.0.view.open.set_if_changed(false);
         }
     }

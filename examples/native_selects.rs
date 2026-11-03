@@ -199,13 +199,87 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         pointer
             .push(json!({"op":"reopen-escape","same_option_node":true,"state":read(&ui).await?}));
     }
+    let scroll = if std::env::var_os("SHADCN_NATIVE_SCROLL").is_some() {
+        capture_scroll(&ui).await?
+    } else {
+        Vec::new()
+    };
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"name":name,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/native-select-cases.json"))),"phases":phases,"keyboard":keyboard,"pointer":pointer,"all_assertions_completed":true,"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"name":name,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/native-select-cases.json"))),"phases":phases,"keyboard":keyboard,"pointer":pointer,"scroll":scroll,"all_assertions_completed":true,"full_component_parity":false}),
         )?,
     )?;
     Ok(())
+}
+// A real window drives element-targeted and routed pointer wheel input over retained rows.
+async fn capture_scroll(ui: &UiAutomation) -> anyhow::Result<Vec<Value>> {
+    anyhow::ensure!(
+        selection() == ("nova".into(), "light".into(), "multiple".into()),
+        "scroll capture uses the corresponding three-option reference"
+    );
+    let oracle: Value = serde_json::from_str(include_str!(
+        "../tests/fixtures/native-select-scroll-browser.json"
+    ))?;
+    let phases = oracle["reports"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["spec"]["name"] == "short")
+        .unwrap()["phases"]
+        .as_array()
+        .unwrap();
+    let mut reports = Vec::new();
+    let id = ui.find_by_id("a").await?.snapshot().await?.id;
+    ui.press_key(Key::Named(NamedKey::End)).await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let selection_before = read(ui).await?;
+    for (op, reference) in [
+        ("end", "End"),
+        ("element-wheel-up", "scroll-0"),
+        ("element-wheel-step", "scroll-12"),
+        ("element-wheel-end", "scroll-10000"),
+        ("wheel-up", "scroll-0"),
+        ("wheel-down", "scroll-10000"),
+    ] {
+        let control = ui.find_by_id("select").await?;
+        match op {
+            "element-wheel-up" => control.scroll(0., 100.).await?,
+            "element-wheel-step" => control.scroll(0., -0.3).await?,
+            "element-wheel-end" => control.scroll(0., -10000.).await?,
+            "wheel-up" | "wheel-down" => {
+                let b = control.snapshot().await?.bounds;
+                // The icon/right-padding area must route scrolling through the control too.
+                ui.move_mouse((b.x + b.width - 5., b.y + b.height * 0.5))
+                    .await?;
+                ui.scroll(0., if op == "wheel-up" { 1. } else { -1. })
+                    .await?;
+            }
+            _ => {}
+        }
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let expected = &phases.iter().find(|p| p["op"] == reference).unwrap()["state"];
+        let node = ui.find_by_id("a").await?.snapshot().await?;
+        let bounds = control.snapshot().await?.bounds;
+        let top = node.bounds.y - bounds.y;
+        let expected_top = expected["rows"][0]["top"].as_f64().unwrap();
+        anyhow::ensure!(
+            (f64::from(top) - expected_top).abs() < 0.03,
+            "{op} row position: {top}, browser {expected_top}"
+        );
+        anyhow::ensure!(node.id == id, "scrolling remounted an option");
+        let state = read(ui).await?;
+        anyhow::ensure!(
+            state["value"] == selection_before["value"]
+                && state["events"] == selection_before["events"],
+            "scrolling changed selection or emitted input/change"
+        );
+        reports.push(json!({"op":op,"top":top,"browser_top":expected_top,"same_option_node":true,"state":state}));
+        ui.screenshot_full()
+            .await?
+            .save(format!("artifacts/native-select-scroll-{op}.png"))?;
+    }
+    Ok(reports)
 }
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {

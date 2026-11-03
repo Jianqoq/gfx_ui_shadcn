@@ -1,4 +1,6 @@
 //! One retained option tree paints inline for multiple select and in the popup pass for single.
+mod layout;
+mod scroll_events;
 mod skin;
 use super::{NativeSelectContext, NativeSelectEvents, NativeSelectState, model::Model};
 use crate::{bindings::Bindings, interaction::Control, native_alias::native_alias, theme::Theme};
@@ -30,12 +32,15 @@ pub struct NativeSelectProps<'a> {
     pub size: NativeSelectSize,
     pub accessible_name: Option<&'a str>,
 }
-#[component(hierarchy:root {body})]
+#[component(hierarchy:root {content {body}})]
 struct List<W: Widget + StyleExt + 'static> {
     #[child]
     #[view_transform]
     #[opacity]
     pub root: Rect,
+    #[child]
+    #[view_transform]
+    pub content: Rect,
     #[child]
     pub body: W,
 }
@@ -81,6 +86,7 @@ pub struct NativeSelect<W: Widget + StyleExt + 'static = DynChildren> {
     list_height: StateCell<Dimension>,
     matrix: StateCell<Affine>,
     scope_open: bool,
+    rows_dirty: bool,
 }
 impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
@@ -98,6 +104,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             list_height: StateCell::new(Dimension::length(0.)),
             matrix: StateCell::new(Affine::IDENTITY),
             scope_open: false,
+            rows_dirty: true,
         }))
     }
     pub fn body_mut(&mut self) -> &mut Box<W> {
@@ -118,6 +125,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         self.bindings.clear();
         self.inner.root.drop_events(ctx)?;
         self.inner.surface.drop_events(ctx)?;
+        self.inner.list.root.drop_events(ctx)?;
         let b = &self.bindings;
         let view = self.model.view();
         self.inner
@@ -190,6 +198,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             open.set_if_changed(false);
             Ok(())
         });
+        self.install_scroll_events(ctx);
         skin::apply(self, ctx, theme, props)
     }
     fn prepare(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
@@ -197,6 +206,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         // default before that commit falsely selected an outside fallback and lost the default.
         let visible = self.inner.before_compute_layout(ctx, visible)?;
         self.model.prepare(ctx)?;
+        self.rows_dirty |= ctx.tree.is_dirty(self.inner.list.content.id())?;
         let open = self.model.view().open.get_val();
         if open != self.scope_open {
             self.scope_open = open;
@@ -215,50 +225,6 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             }
         }
         Ok(visible)
-    }
-    fn measure(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
-        let maximum = self
-            .inner
-            .measurement
-            .get_buffer()
-            .layout_runs()
-            .map(|r| r.line_w)
-            .fold(0., f32::max);
-        let multiple = self.model.view().multiple.get_val();
-        let maximum = maximum
-            .max(if multiple && self.model.view().has_groups.get_val() {
-                self.inner.group_measurement.get_base().get_size().0
-            } else {
-                0.
-            })
-            .max(if multiple && self.model.view().has_grouped.get_val() {
-                self.inner.grouped_measurement.get_base().get_size().0
-            } else {
-                0.
-            });
-        let width = if multiple { maximum } else { maximum.ceil() };
-        self.intrinsic.set_if_changed(Dimension::length(width));
-        let (w, h) = self.inner.surface.get_base().get_size();
-        self.list_width
-            .set_if_changed(Dimension::length(if multiple {
-                (w - 44.).max(0.)
-            } else {
-                w
-            }));
-        self.list_height
-            .set_if_changed(Dimension::length(if multiple {
-                (h - 10.).max(0.)
-            } else {
-                self.inner.list.body.get_base().get_size().1.min(300.)
-            }));
-        let matrix = if multiple {
-            Affine::translate((11., 5.))
-        } else {
-            Affine::translate((0., f64::from(h)))
-        };
-        let changed = self.matrix.get_val() != matrix;
-        self.matrix.set_if_changed(matrix);
-        Ok(changed)
     }
 }
 impl<W: Widget + StyleExt + 'static> Drop for NativeSelect<W> {
@@ -342,3 +308,6 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> crate::form::FormControl
         .with_reset(move || reset.reset()))
     }
 }
+
+#[cfg(test)]
+mod scroll_tests;

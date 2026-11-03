@@ -1239,7 +1239,9 @@
         "src/native_select/model/availability_tests.rs",
         "tests/native_select.rs",
         "tests/native_select_dynamic.rs",
-        "tests/native_select_metrics.rs"
+        "tests/native_select_metrics.rs",
+        "src/native_select/root/scroll_tests.rs",
+        "src/native_select/root/scroll_tests/retention.rs"
       ],
       "visual_captures": [
         "artifacts/browser-native-select-nova-light-single-default-initial.png",
@@ -1273,7 +1275,9 @@
         "artifacts/native-html-select-vega-dark-single-default-initial.png",
         "artifacts/native-html-select-vega-dark-single-default-focus.png",
         "artifacts/native-html-select-vega-dark-multiple-initial.png",
-        "artifacts/native-html-select-vega-dark-multiple-focus.png"
+        "artifacts/native-html-select-vega-dark-multiple-focus.png",
+        "artifacts/native-select-scroll-element-wheel-step.png",
+        "artifacts/native-select-scroll-wheel-down.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

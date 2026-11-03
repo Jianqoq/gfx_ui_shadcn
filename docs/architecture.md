@@ -932,3 +932,14 @@ The native optgroup anonymous label box is independent of its glyph Text. Empty 
 labels retain box minimum/padding while contributing no text line. Native option text follows the
 same empty-line rule; group display and intrinsic labels normalize HTML ASCII whitespace. This
 avoids sizing the native anonymous box as an editable empty Text line.
+
+
+Native Select's retained list viewport includes control padding inside the border. Its content
+transform owns scrolling without changing authored insets, label sources or font measurement.
+Committed row identity/unscrolled geometry refreshes only on actual layout dirtiness. Latest-ID
+reveals wait for viewport sizing and remain independent of selectedness. Hidden selected options
+have empty scroll bounds; retired/reparented options have no target. Native page keys count group
+and option list positions; boundary arrows continue default scrolling without selection events.
+Wheel, deterministic scroll and the public clamped setter share one state; invalid values and
+retired ownership cannot mutate it. Font, box model, input and reference-timing regressions are
+separate gates in native-select.md.

@@ -5,6 +5,8 @@ pub use state::{
     NativeSelectEvent, NativeSelectEvents, NativeSelectFormSnapshot, NativeSelectHandler,
     NativeSelectState, NativeSelectValue,
 };
+mod scroll;
+pub use scroll::NativeSelectScrollSnapshot;
 mod model;
 pub use model::NativeSelectContext;
 mod parts;

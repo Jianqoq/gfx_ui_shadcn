@@ -42,13 +42,12 @@ impl Model {
         }
         let target = {
             let s = self.0.selection.borrow();
-            let available: Vec<_> = s
+            let available = s
                 .options
                 .iter()
                 .enumerate()
                 .filter(|(_, o)| !o.disabled() && !o.hidden)
-                .map(|(i, _)| i)
-                .collect();
+                .map(|(i, _)| i);
             let current = if s.multiple {
                 self.0
                     .cursor
@@ -59,19 +58,22 @@ impl Model {
                 s.index()
             };
             let next = match key {
+                Key::Named(NamedKey::ArrowLeft | NamedKey::ArrowRight) if s.multiple => None,
                 Key::Named(NamedKey::ArrowDown | NamedKey::ArrowRight) => available
-                    .iter()
-                    .copied()
+                    .clone()
                     .find(|i| current.is_none_or(|c| *i > c))
-                    .or_else(|| available.last().copied()),
+                    .or_else(|| available.clone().next_back()),
                 Key::Named(NamedKey::ArrowUp | NamedKey::ArrowLeft) => available
-                    .iter()
-                    .copied()
+                    .clone()
                     .rev()
                     .find(|i| current.is_none_or(|c| *i < c))
-                    .or_else(|| available.first().copied()),
-                Key::Named(NamedKey::Home | NamedKey::PageUp) => available.first().copied(),
-                Key::Named(NamedKey::End | NamedKey::PageDown) => available.last().copied(),
+                    .or_else(|| available.clone().next()),
+                Key::Named(NamedKey::Home) => available.clone().next(),
+                Key::Named(NamedKey::End) => available.clone().next_back(),
+                Key::Named(NamedKey::PageDown | NamedKey::PageUp) => {
+                    let forward = matches!(key, Key::Named(NamedKey::PageDown));
+                    self.page_target(&s, current, forward)
+                }
                 Key::Character(text)
                     if !modifiers.control_key()
                         && !modifiers.alt_key()
@@ -124,9 +126,10 @@ impl Model {
             .map(|i| s.options[i].key)
         };
         if let Some(id) = target {
+            self.request_reveal(Some(id));
             if self.0.view.multiple.get_val() && modifiers.control_key() && !modifiers.shift_key() {
                 self.0.cursor.set(Some(id));
-                self.invalidate();
+                self.0.redraw.set(true);
             } else {
                 self.commit(
                     id,
@@ -135,7 +138,62 @@ impl Model {
                     matches!(key, Key::Character(_)),
                 )?;
             }
+        } else if self.0.view.multiple.get_val() && modifiers.is_empty() {
+            // At a listbox boundary HTML leaves arrows to the default scroll handler. This
+            // moves the existing viewport (including padding), without reselecting any option.
+            let delta = match key {
+                Key::Named(NamedKey::ArrowDown) => super::super::scroll::LINE_STEP,
+                Key::Named(NamedKey::ArrowUp) => -super::super::scroll::LINE_STEP,
+                _ => 0.,
+            };
+            self.scroll().move_by(delta)?;
         }
         Ok(())
+    }
+    fn page_target(
+        &self,
+        selection: &Selection<ElementId>,
+        current: Option<usize>,
+        forward: bool,
+    ) -> Option<usize> {
+        let indices = self.0.list_indices.borrow();
+        let start = current
+            .and_then(|i| indices.get(&selection.options[i].key))
+            .map(|i| *i as i64)
+            .unwrap_or(if forward { -1 } else { indices.len() as i64 });
+        // No HTML size is forwarded by the source: listboxes use four rows, retaining one for context.
+        let target = start + if forward { 3 } else { -3 };
+        let edge = if selection.multiple {
+            if forward { 0 } else { indices.len() as i64 - 1 }
+        } else {
+            start
+        };
+        let candidates = selection
+            .options
+            .iter()
+            .enumerate()
+            .filter(|(_, o)| !o.disabled() && !o.hidden)
+            .map(|(i, o)| (i, indices[&o.key] as i64));
+        if forward {
+            let mut candidates = candidates.filter(|(_, at)| *at > edge);
+            let mut last = None;
+            for (i, at) in candidates.by_ref() {
+                last = Some(i);
+                if at >= target {
+                    break;
+                }
+            }
+            last
+        } else {
+            let mut candidates = candidates.rev().filter(|(_, at)| *at < edge);
+            let mut last = None;
+            for (i, at) in candidates.by_ref() {
+                last = Some(i);
+                if at <= target {
+                    break;
+                }
+            }
+            last
+        }
     }
 }

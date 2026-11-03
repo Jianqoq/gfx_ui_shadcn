@@ -97,12 +97,52 @@ when empty. Group display/intrinsic labels use the same HTML ASCII whitespace no
 the browser. Previously an empty Text forced a full font line, and raw group whitespace inflated
 intrinsic width. These are formatting root-cause corrections, with failed-first browser cases.
 There is no fixed 17px row or family-specific branch. This corrects row and group density while
-retaining the same option nodes and prepared labels. Multiple-list viewport sizing and keyboard
-reveal remain separate fidelity gates; correct row metrics do not establish complete list paint.
+retaining the same option nodes and prepared labels. Viewport and scroll behavior are measured
+separately from those font metrics; neither alone establishes complete list paint.
 
 The native system option palette is distinct from themed Base UI popup colors. The pinned source
 keeps color-scheme normal even under dark Neutral tokens. Source CSS gives options Canvas and
 CanvasText; platform listbox selection/disabled paint still needs complete fidelity review.
+
+## Native viewport and scroll ownership
+
+Multiple mode clips at the control padding box inside its 1px border, not at the text content box.
+A separate retained content Rect owns recipe padding: Nova small uses 2px vertically; the other
+pinned Nova/Vega sizes use 4px. The earlier content-height viewport omitted scrollable padding and
+cropped the second row too early. Padding follows live style changes. This corrects the native box
+model without per-case offsets or Taffy compensation.
+
+One scroll state owns committed content/viewport extents and a position-only child transform.
+Intrinsic unscrolled row coordinates refresh only when Taffy marks content dirty; scroll-only
+frames reuse rows and prepared text. Post-layout reveal consumes the latest stable option ID only
+after viewport dimensions settle. Wheel and semantic ScrollBy share the offset, consume only their
+used delta, and reject user motion while disabled or logically closed, before a new layout. The
+icon/padding area and popup viewport route
+to that same state. `context().scroll_snapshot()` reads committed metrics without layout;
+`set_scroll_top()` clamps finite requests without changing selection or emitting input/change.
+Non-finite values fail before mutation; retired contexts reject reads and writes.
+
+Keyboard cursor reveal remains independent of selectedness, including Ctrl navigation. Property
+value/index setters request the actual selected option. Hidden typeahead targets have empty scroll
+bounds and reveal the origin; removed/reparented targets have no row and are ignored. Scroll does
+not feed back into row layout. Tests retain glyph allocation pointers, text redraw state, option
+IDs and tree generation through scroll-only frames, and cover content shrink and coalesced reveals. A same-turn listbox selection clear preserves
+the previous valid queued target; a later valid target supersedes it. Clearing selectedness is not
+a scroll-task cancellation.
+
+Home/End and Page Up/Down are distinct native operations. Pages count list items, including group
+headings and hidden/disabled positions, while landing only on enabled visible options. The source
+forwards no HTML size: listboxes use the native four-row default, retaining one row for context.
+Unmodified vertical arrows at a boundary continue through the default 40px scroll step without
+reselecting an option. Horizontal arrows do not change a vertical listbox's selection. The
+[Chromium selection/reveal contract](https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/html/forms/select_type.cc)
+and [default line-scroll distance](https://chromium.googlesource.com/chromium/src/+/caa5e0d1c9d58de7bbcf686857034253d0a26ac8/third_party/blink/renderer/core/scroll/scrollable_area.cc)
+are checked against the actual browser. Native default-scroll easing remains a motion-fidelity gate.
+
+The scroll oracle waits for real CSS animations and native `scrollend`, with a quiescent-frame
+window for no-scroll input. Integer scrollTop can stay unchanged through several easing frames on
+a 1-2px motion: the former five-frame check captured a false resting position. This corrects
+reference timing instead of adding runtime pixel adjustments.
 
 ## Evidence and remaining work
 
@@ -124,11 +164,19 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
   face and Windows reference faces are loaded explicitly;
   script/source/host hashes guard the fixture. Invalid sizes fail preparation without panicking,
   and the same widget recovers when its font size is corrected.
+- `root/scroll_tests.rs`: failed-first actual retained-part comparisons against 11 real browser
+  scenes / 344 states: selected identity, scroll extents/offsets and every visible row's logical
+  position. Cases cover both recipe sizes/styles, empty/short lists, multiple groups, disabled and
+  hidden options, oversized font rows, property setters and browser device scales 1/1.25/2. These
+  browser scales do not claim native monitor-DPI coverage. Source/host/capture hashes guard the
+  oracle. Glyph retention, invalid-input, shrinking-content and retired-owner checks are separate.
 - `tests/native_select.rs`: all 34 actual native initial value/index/form projections and intrinsic
   widths, correct single/listbox roles without duplicate listboxes, owning-Form validation
   eligibility and retired contexts.
 - `examples/native_selects.rs`: actual window hover, Tab, keyboard and physical pointer capture.
-  Clicking an option retains select focus and reopening preserves its native node ID.
+  Clicking an option retains select focus and reopening preserves its native node ID. The optional
+  scroll capture checks six actual window states across element-targeted and icon-edge wheel input,
+  comparing row positions with the browser oracle and retaining node identity, selection and events.
 - `reference/capture-native-selects.mjs`: 136 untouched official-source appearance scenes and 34
   real HTML API + keyboard traces, with browser version and source hashes. CSS captures use the
   real document animation timeline and await transition completion: the JS virtual clock had left
@@ -139,7 +187,7 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
   Wrapper deltas stay explicit.
 
 The current browser multiple wrapper has a 2px inline-baseline gap that the native block wrapper
-does not yet reproduce. Multiple-list viewport sizing, full popup placement/scroll/hover/click,
+does not yet reproduce. Full popup placement and interaction,
 per-option font intrinsic widths, font fallback/raster review, broader dynamic composition/reparenting,
 native system-color changes, disabled group compositing, motion, accessibility and monitor-DPI/raster
 parity remain required. No component verification or
@@ -150,11 +198,13 @@ node reference/capture-native-selects.mjs
 node reference/capture-native-select-dynamic.mjs
 node reference/capture-native-select-availability.mjs
 node reference/capture-native-select-metrics.mjs
+node reference/capture-native-select-scroll.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
 # SHADCN_MODE=light|dark; SHADCN_NATIVE_KEYS=1 captures the keyboard sequence.
 # SHADCN_NATIVE_POINTER=1 additionally checks open / choose / reopen / Escape on single-default.
+# SHADCN_NATIVE_SCROLL=1 checks element/edge-area wheel routing on nova/light/multiple.
 python tools/check_native_select_captures.py
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
 ```

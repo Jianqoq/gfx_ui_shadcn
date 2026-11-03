@@ -25,12 +25,16 @@ impl Model {
             .filter_map(|(id, w)| w.upgrade().filter(|g| g.alive.get()).map(|g| (*id, g)))
             .collect();
         let mut next = Vec::new();
+        let mut list_indices = HashMap::new();
         let mut stack = vec![(self.0.owner, None)];
         let mut measurement = Vec::new();
         let mut group_measurement = Vec::new();
         let mut grouped_measurement = Vec::new();
         while let Some((id, parent_group)) = stack.pop() {
             let group = groups.get(&id).cloned().or(parent_group);
+            if groups.contains_key(&id) || live.contains_key(&id) {
+                list_indices.insert(id, list_indices.len());
+            }
             if self.0.view.multiple.get_val()
                 && let Some(g) = groups.get(&id)
             {
@@ -93,6 +97,7 @@ impl Model {
                 }
             }
         }
+        self.0.list_indices.replace(list_indices);
         self.0.view.has_groups.set_if_changed(!groups.is_empty());
         self.0
             .view

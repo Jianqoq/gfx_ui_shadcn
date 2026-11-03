@@ -10,6 +10,17 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     let view = s.model.view();
     let style = theme.style.clone();
     let size = props.size;
+    let padding_style = theme.style.clone();
+    let padding = b.cell([padding_style.dependency()], move || {
+        gfx_ui::lib::taffy::LengthPercentage::length(
+            if padding_style.get_val() == crate::style::Style::Nova && size == NativeSelectSize::Sm
+            {
+                2.
+            } else {
+                4.
+            },
+        )
+    });
     s.inner
         .surface
         .width(pct(100.))
@@ -25,8 +36,8 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .border_widths(BorderWidths::all(1.))
         .pad_left(px(10.))
         .pad_right(px(32.))
-        .pad_top(px(4.))
-        .pad_bottom(px(4.));
+        .pad_top(&padding)
+        .pad_bottom(&padding);
     s.inner
         .measure_host
         .width(&s.intrinsic)
@@ -208,6 +219,26 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
             move || v.multiple.get_val() || v.open.get_val()
         }),
     );
+    let style = theme.style.clone();
+    let multiple = view.multiple.clone();
+    let padding = b.cell([style.dependency(), multiple.dependency()], move || {
+        gfx_ui::lib::taffy::LengthPercentage::length(if !multiple.get_val() {
+            0.
+        } else if style.get_val() == crate::style::Style::Nova && size == NativeSelectSize::Sm {
+            2.
+        } else {
+            4.
+        })
+    });
+    s.inner
+        .list
+        .content
+        .width(pct(100.))
+        .flex_shrink(0.)
+        .flex_direction(flex_column())
+        .pad_top(&padding)
+        .pad_bottom(&padding)
+        .translate(&s.model.scroll().matrix);
     s.inner
         .list
         .body
