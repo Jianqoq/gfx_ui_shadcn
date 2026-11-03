@@ -14,6 +14,7 @@ pub(super) struct Surface {
     #[child]
     pub root: Text,
 }
+type PublishGeometry = Box<dyn FnOnce(&BuildContext) -> anyhow::Result<()>>;
 #[derive(WidgetTrace)]
 pub struct SelectValue {
     #[widget_trace]
@@ -21,6 +22,7 @@ pub struct SelectValue {
     owner: Owner,
     bindings: Bindings,
     geometry: StateCell<Option<crate::anchored::AnchorRect>>,
+    publish_geometry: Option<PublishGeometry>,
     visible: bool,
 }
 impl SelectValue {
@@ -34,6 +36,7 @@ impl SelectValue {
             owner,
             bindings,
             geometry: StateCell::new(None),
+            publish_geometry: None,
             visible: true,
         }))
     }
@@ -47,8 +50,12 @@ impl SelectValue {
         let model = context.model()?;
         model.validate(ctx)?;
         self.bindings.clear();
-        model.register_value(ctx, self.id(), &self.geometry, &self.bindings)?;
         let view = model.view();
+        let (id, geometry, bindings) = (self.id(), self.geometry.clone(), self.bindings.clone());
+        // Value erases T, but still publishes its typed owner's geometry only on committed traversal.
+        self.publish_geometry = Some(Box::new(move |ctx| {
+            model.register_value(ctx, id, &geometry, &bindings)
+        }));
         let placeholder = placeholder.to_owned();
         let text = self.bindings.value(
             [view.text.dependency(), view.empty.dependency()],
@@ -65,6 +72,9 @@ impl SelectValue {
         Ok(())
     }
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        if let Some(publish) = self.publish_geometry.take() {
+            publish(ctx)?;
+        }
         self.visible = self.inner.before_compute_layout(ctx, visible)?;
         if !self.visible {
             self.geometry.set_if_changed(None);

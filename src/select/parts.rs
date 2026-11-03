@@ -74,6 +74,7 @@ impl SelectLabel {
         self.root
             .semantic_role(SemanticRole::Label)
             .text(label.to_owned())
+            .accessible_name(label)
             .family(FONT_FAMILY)
             .font_size(12.)
             .line_height(16.)

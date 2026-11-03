@@ -56,7 +56,7 @@ fn focus_closed_retained_content_withdraws_alignment_before_the_next_trigger_pre
         let state = SelectState::new(Some("banana".to_owned()));
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         let bindings = Bindings::default();
-        m.register_popup(host.b.id(), true, &bindings);
+        m.register_popup(host.b.id(), host.b.id(), true, &bindings);
         assert!(
             !m.popup_aligned(),
             "a force-mounted closed portal is not actively aligned"
@@ -122,7 +122,7 @@ fn focus_origin_drives_reverse_portal_exit_without_changing_scripted_or_modality
             )
             .unwrap();
             m.0.trigger.set(Some(host.a.id()));
-            m.register_popup(host.c.id(), aligned, &Bindings::default());
+            m.register_popup(host.c.id(), host.c.id(), aligned, &Bindings::default());
             m.trigger_focused(
                 ctx,
                 Focused {
@@ -173,7 +173,7 @@ fn focus_reverse_exit_preserves_controlled_open_and_independent_cancellation() {
             )
             .unwrap();
             m.0.trigger.set(Some(host.a.id()));
-            m.register_popup(host.c.id(), true, &Bindings::default());
+            m.register_popup(host.c.id(), host.c.id(), true, &Bindings::default());
             m.trigger_focused(
                 ctx,
                 Focused {
@@ -217,7 +217,7 @@ fn focus_retirement_during_a_reverse_exit_suppresses_followup_callbacks_and_moun
         )
         .unwrap();
         m.0.trigger.set(Some(host.a.id()));
-        m.register_popup(host.c.id(), true, &Bindings::default());
+        m.register_popup(host.c.id(), host.c.id(), true, &Bindings::default());
         m.trigger_focused(
             ctx,
             Focused {

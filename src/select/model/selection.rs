@@ -1,6 +1,19 @@
 use super::*;
 use crate::select::state::Proposal;
 impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn toggle_trigger(&self, source: Option<ActivationSource>) -> anyhow::Result<bool> {
+        let state = self.state()?;
+        // Disabled/read-only blocks Trigger input in both directions. Dismiss/Escape and an
+        // application-owned open publication still have their independent close policies.
+        if !state.available() {
+            return Ok(false);
+        }
+        self.request_open(
+            !state.open.get_val(),
+            SelectChangeReason::TriggerPress,
+            source,
+        )
+    }
     pub fn request_open(
         &self,
         next: bool,

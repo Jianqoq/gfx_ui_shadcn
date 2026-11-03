@@ -1,0 +1,45 @@
+[
+  {
+    "name": "single",
+    "value": "banana"
+  },
+  {
+    "name": "multiple",
+    "multiple": true,
+    "value": [
+      "apple",
+      "cherry"
+    ]
+  },
+  {
+    "name": "required-empty",
+    "required": true,
+    "value": null
+  },
+  {
+    "name": "readonly",
+    "readOnly": true,
+    "value": "banana"
+  },
+  {
+    "name": "disabled",
+    "disabled": true,
+    "value": "banana"
+  },
+  {
+    "name": "invalid",
+    "invalid": true,
+    "value": "banana"
+  },
+  {
+    "name": "field-bound",
+    "field": true,
+    "value": "apple"
+  },
+  {
+    "name": "required-multiple-empty",
+    "multiple": true,
+    "required": true,
+    "value": []
+  }
+]

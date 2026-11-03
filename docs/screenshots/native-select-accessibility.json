@@ -1,0 +1,4142 @@
+[
+  {
+    "all_assertions_completed": true,
+    "name": "single",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "multiple",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": true
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "readonly",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "disabled",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "invalid",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "field-bound",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "field-update",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-multiple-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "single",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "multiple",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": true
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "apple",
+            "cherry"
+          ]
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": null
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "readonly",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": true,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "disabled",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "invalid",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [
+              "ax-error"
+            ],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "field-bound",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": "apple"
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      },
+      {
+        "op": "field-update",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": true,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": true,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": false
+          },
+          "value": [
+            "banana"
+          ]
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-multiple-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": true,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "activate",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "close",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": []
+        }
+      },
+      {
+        "op": "mode",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "open",
+        "state": {
+          "list": {
+            "groupName": "Fruits",
+            "multiple": false,
+            "options": [
+              {
+                "disabled": false,
+                "id": "ax-apple",
+                "selected": false
+              },
+              {
+                "disabled": false,
+                "id": "ax-banana",
+                "selected": true
+              },
+              {
+                "disabled": false,
+                "id": "ax-cherry",
+                "selected": false
+              }
+            ]
+          },
+          "open": true,
+          "trigger": {
+            "controls": [
+              "listbox"
+            ],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": true,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "escape",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [
+              "ax-description"
+            ],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      },
+      {
+        "op": "detach",
+        "state": {
+          "list": null,
+          "open": false,
+          "trigger": {
+            "controls": [],
+            "descriptions": [],
+            "disabled": false,
+            "errors": [],
+            "expanded": false,
+            "hasPopup": "listbox",
+            "invalid": false,
+            "labels": [
+              "ax-label"
+            ],
+            "readOnly": false,
+            "required": true
+          },
+          "value": "banana"
+        }
+      }
+    ],
+    "style": "vega"
+  }
+]

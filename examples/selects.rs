@@ -1,4 +1,8 @@
 //! Native Select trigger/value acceptance. Popup and full Select parity remain in progress.
+#[path = "selects/accessibility.rs"]
+mod accessibility;
+#[path = "support/select_accessibility_fixture.rs"]
+mod accessibility_fixture;
 #[path = "support/capture.rs"]
 mod capture;
 #[path = "selects/dynamic.rs"]
@@ -39,7 +43,9 @@ struct Scene {
 impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, _: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let populate = if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
+        let populate = if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
+            accessibility_fixture::populate
+        } else if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
             removal_fixture::populate
         } else if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
             focus_fixture::populate
@@ -106,7 +112,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
+            if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
+                accessibility::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
                 removal::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
                 focus::scenario(style)

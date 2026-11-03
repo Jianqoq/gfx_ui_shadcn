@@ -340,6 +340,56 @@ Run the browser capture, native `selects` example with `SHADCN_CAPTURE=1`,
 `SHADCN_SELECT_REMOVAL=<case>`, `SHADCN_STYLE=nova|vega` and
 `SHADCN_SELECT_ALIGN=true|false`, then `python tools/check_select_removal_captures.py`.
 
+## Native accessibility, Field wiring and committed part ownership
+
+Trigger now declares a ListBox popup kind and exposes the current List as its controlled target
+only while logically open. Closing removes that relationship immediately, independently of retained
+exit paint; reopening reuses the actual List, and successful Content replacement publishes the new
+List. The List exposes multi-selection only for a multiple selection, and returns to absent metadata
+when the value changes back to single. GroupLabel supplies real accessible text to its Group's
+labelled-by relationship. External Label, description and error targets use the native relationship
+APIs, and callers can remove those relationships without reconstructing Select.
+
+Trigger's platform expansion action follows disabled/read-only availability. Read-only still permits
+focus; a forced-open unavailable Trigger cannot toggle the popup closed through pointer, keyboard
+or programmatic activation. Escape/outside/application dismissal has its separate policy. This fixes
+the root cause: the lower-level close transaction permits dismissal, so Trigger must reject unavailable
+input before that transaction rather than disabling all closing routes.
+
+SelectState::with_field shares a FieldContext's disabled/invalid cells and preserves the Select's
+typed value, comparison, required and read-only policies. Live integration is tested on actual Trigger
+semantics. This is application wiring, not a new native Form host: named submission/reset/autofill,
+complete Fieldset/portal composition and nested popup accessibility remain required gates.
+
+Popup/List, Trigger/anchor/move observer and Value/text geometry publish ownership at their first
+committed-tree preparation, not inside a dynamic candidate initializer. Rejected candidates never
+acquire or clear the committed owner's leases. Successful replacements acquire their own lease, and
+retirement only releases the matching owner. The previous eager registration could leave the visible
+old popup uncontrolled, erase its anchor, cancel the pointer observer or discard measured Value text
+after a factory failed. Real rejected DynChildren/DynSlot regressions prove all three failures before
+the fix; additional tests verify successful replacement, close/reopen, live single/multiple changes
+and Field availability/validation.
+
+The browser capture driver uses the unchanged generated official Select, Label and Base UI 1.6.0.
+The native accessibility scenario runs the same operations in real native windows:
+single/multiple, both required-empty forms, read-only, disabled, invalid and Field-owned flags, in
+Nova and Vega. The 16 complete sequences compare 130 states and 108 option states, including actual current target
+resolution, option selection, group naming, forced opening, programmatic Trigger activation, mode
+changes, Escape and description/error removal. The capture driver also asserts native expansion
+action availability. Open/final browser/native rasters are retained independently of those semantic
+assertions. The [complete native report](screenshots/native-select-accessibility.json) and all 64
+paired open/final images are preserved in docs/screenshots/*-select-accessibility-*.png. This evidence
+does not establish Windows screen-reader speech, arbitrary rich items,
+hidden relationship text, named form serialization, nested portals or all unavailable-state transitions.
+
+Run reference/capture-select-accessibility.mjs, build the native selects example, and run it with
+SHADCN_CAPTURE=1, SHADCN_SELECT_ACCESSIBILITY=<case> and SHADCN_STYLE=nova|vega; then run
+tools/check_select_accessibility_captures.py.
+
+This checkpoint passes 518 workspace Release tests, formatting and strict all-target Clippy,
+including the independent consumer's source-install/compile test. The renderer dependency and
+Cargo lock point to the published native popup-kind/multiple-selection semantic support.
+
 ## Remaining required gates
 
 - Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during
@@ -356,7 +406,8 @@ Run the browser capture, native `selects` example with `SHADCN_CAPTURE=1`,
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.
-- Form/Field integration and complete native accessibility relations, including controls,
-  multiselectable state and nested popup interactions.
+- Native Form submission/reset/autofill, full Fieldset/portal integration, screen-reader verification,
+  hidden relationship text and nested popup accessibility. The explicit Label/description/error,
+  controls, Group naming, multi-selection and live Field-state matrix above now has separate evidence.
 
 The full 64-component port and actual App migration/retirement remain required.

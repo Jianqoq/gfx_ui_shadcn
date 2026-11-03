@@ -1,4 +1,5 @@
 //! One window-owned collection; callbacks run without collection/configuration borrows.
+mod accessibility;
 mod collection;
 mod focus;
 mod geometry;
@@ -34,6 +35,7 @@ pub(super) struct View {
     pub invalid: StateCell<bool>,
     pub required: StateCell<bool>,
     pub modal: StateCell<bool>,
+    pub multiple: StateCell<bool>,
     pub text: State<String>,
     pub empty: StateCell<bool>,
     pub popup_focus_visible: StateCell<bool>,
@@ -80,6 +82,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     gesture: RefCell<super::gesture::Gesture>,
     pointer_observer: RefCell<Option<(ElementId, gfx_ui::interaction::PointerObserver)>>,
     popup: Cell<Option<ElementId>>,
+    list: Cell<Option<ElementId>>,
     popup_aligned: Cell<bool>,
 }
 pub(super) struct Model<T: Clone + PartialEq + 'static>(Rc<Inner<T>>);
@@ -163,6 +166,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             gesture: RefCell::default(),
             pointer_observer: RefCell::default(),
             popup: Cell::new(None),
+            list: Cell::new(None),
             popup_aligned: Cell::new(false),
         }));
         let lease = Lease(model.clone());
@@ -306,6 +310,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.view.text.set(String::new());
         self.0.view.empty.set(true);
         self.0.view.popup_focus_visible.set(false);
+        self.0.view.multiple.set(false);
+        self.0.list.set(None);
         self.0.registrations.borrow_mut().clear();
         let nodes = std::mem::take(&mut *self.0.nodes.borrow_mut());
         for weak in nodes.values() {

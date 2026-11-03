@@ -1,5 +1,5 @@
 //! Open on primary press; owner-delivered release can select a dragged-to popup item.
-use super::{SelectChangeReason, SelectContext};
+use super::SelectContext;
 use crate::{bindings::Bindings, interaction::Control, owner::Owner, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -10,7 +10,7 @@ use gfx_ui::{
     macros::{WidgetTrace, component},
     prelude::*,
     scene::scene_ctx::SceneCtx,
-    semantics::SemanticRole,
+    semantics::{SemanticPopup, SemanticRole},
     var::StateCell,
 };
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -50,6 +50,7 @@ pub struct SelectTrigger<
     bindings: Bindings,
     control: Control,
     context: Option<SelectContext<T>>,
+    published: bool,
     geometry: StateCell<Option<crate::anchored::AnchorRect>>,
     visible: bool,
 }
@@ -67,6 +68,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             bindings,
             control: Control::default(),
             context: None,
+            published: false,
             geometry: StateCell::new(None),
             visible: true,
         }))
@@ -76,6 +78,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         ctx: &mut BuildContext,
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
+        if !self.published
+            && let Some(context) = &self.context
+        {
+            // A rejected dynamic Trigger must not replace the committed anchor or move observer.
+            context
+                .model()?
+                .register_trigger(ctx, self.id(), &self.geometry, &self.bindings)?;
+            self.published = true;
+        }
         let visible = self.inner.before_compute_layout(ctx, visible)?;
         self.visible = visible;
         if !visible {
@@ -139,17 +150,23 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner
             .root
             .semantic_role(SemanticRole::ComboBox)
-            .semantic_expanded(&view.open)
+            .semantic_expandable(&view.open)
+            .semantic_has_popup(SemanticPopup::ListBox)
+            .semantic_controls(model.controlled_list())
             .semantic_value(&view.text)
             .semantic_invalid(&view.invalid)
             .semantic_required(&view.required)
             .semantic_read_only(&view.read_only);
+        let semantics = self.inner.root.semantics_handle();
+        self.bindings.watch(&view.read_only, move |read_only| {
+            semantics.set_expansion_action(!read_only)
+        });
         if let Some(name) = props.accessible_name {
             self.inner.root.accessible_name(name);
         } else {
             self.inner.root.semantics_handle().clear_name();
         }
-        model.register_trigger(ctx, self.id(), &self.geometry, &self.bindings)?;
+        self.published = false;
         let c = context.clone();
         self.inner.root.on_focused(ctx, move |e| {
             if let Ok(m) = c.model() {
@@ -173,17 +190,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 if let Ok(m) = c.model() {
                     let open = m.state()?.open.get_val();
                     let generation = m.generation();
-                    m.request_open(
-                        !open,
-                        SelectChangeReason::TriggerPress,
-                        Some(ActivationSource::Pointer {
-                            x: e.event.x,
-                            y: e.event.y,
-                            button: MouseButton::Left,
-                            modifiers: e.event.modifiers,
-                        }),
-                    )?;
-                    if !open && m.generation() == generation {
+                    let accepted = m.toggle_trigger(Some(ActivationSource::Pointer {
+                        x: e.event.x,
+                        y: e.event.y,
+                        button: MouseButton::Left,
+                        modifiers: e.event.modifiers,
+                    }))?;
+                    if accepted && !open && m.generation() == generation {
                         m.begin_pointer(e.event.id, true, e.event.y)?;
                     }
                 }
@@ -203,11 +216,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             if !matches!(e.event.source, ActivationSource::Pointer { .. })
                 && let Ok(m) = c.model()
             {
-                m.request_open(
-                    !m.state()?.open.get_val(),
-                    SelectChangeReason::TriggerPress,
-                    Some(e.event.source),
-                )?;
+                m.toggle_trigger(Some(e.event.source))?;
             }
             Ok(())
         });
@@ -237,11 +246,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     }
                 }
                 Key::Named(NamedKey::Enter | NamedKey::Space) => {
-                    m.request_open(
-                        !state.open.get_val(),
-                        SelectChangeReason::TriggerPress,
-                        Some(ActivationSource::Keyboard),
-                    )?;
+                    m.toggle_trigger(Some(ActivationSource::Keyboard))?;
                 }
 
                 _ => {}

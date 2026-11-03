@@ -81,8 +81,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn set_popup_aligned(&self, aligned: bool) {
         self.0.popup_aligned.set(aligned);
     }
-    pub fn register_popup(&self, id: ElementId, aligned: bool, bindings: &Bindings) {
+    pub fn register_popup(
+        &self,
+        id: ElementId,
+        list: ElementId,
+        aligned: bool,
+        bindings: &Bindings,
+    ) {
         self.0.popup.set(Some(id));
+        self.0.list.set(Some(list));
+        self.0.redraw.set(true);
         self.set_popup_aligned(aligned && self.view().open.get_val());
         let c = self.context();
         bindings.on_retire(move || {
@@ -90,6 +98,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 && m.0.popup.get() == Some(id)
             {
                 m.0.popup.set(None);
+                m.0.list.set(None);
+                m.0.redraw.set(true);
                 m.set_popup_aligned(false);
                 m.cancel_pointer();
             }

@@ -275,3 +275,6 @@ fn actual_native_long_lists_and_viewport_collisions_match_the_browser_matrix() {
         });
     }
 }
+
+#[path = "select/semantics.rs"]
+mod semantics;

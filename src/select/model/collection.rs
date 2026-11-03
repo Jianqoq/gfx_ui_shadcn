@@ -60,6 +60,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.sync_navigation(&nodes, &state, registered);
             self.sync_typing(&state);
             let selected = state.value.get_ref().clone();
+            self.0.view.multiple.set_if_changed(selected.multiple());
             let text = selected
                 .values()
                 .iter()

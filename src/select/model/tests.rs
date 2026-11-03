@@ -431,3 +431,5 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
 mod focus;
 
 mod reconcile;
+
+mod geometry;

@@ -459,3 +459,34 @@ fn replacing_comparison_or_selection_mode_reruns_the_item_registration_effects()
         });
     }
 }
+
+#[test]
+fn unavailable_trigger_input_cannot_close_a_forced_open_root_but_dismissal_still_can() {
+    for read_only in [false, true] {
+        with_build_context(|ctx| {
+            let state = SelectState::new(Some("apple".to_owned()));
+            state.open.set(true);
+            let (_host, model, _nodes) = setup(ctx, &state, SelectEvents::default());
+            state.disabled.set(!read_only);
+            state.read_only.set(read_only);
+            assert!(
+                !model
+                    .toggle_trigger(Some(ActivationSource::Keyboard))
+                    .unwrap()
+            );
+            assert!(
+                state.open.get_val(),
+                "Root unavailable guards a trigger toggle in both directions"
+            );
+            assert!(
+                model
+                    .request_open(false, SelectChangeReason::OutsidePress, None)
+                    .unwrap()
+            );
+            assert!(
+                !state.open.get_val(),
+                "Escape/outside/application close remains a separate policy"
+            );
+        });
+    }
+}

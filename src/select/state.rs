@@ -98,6 +98,12 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
     ) -> Self {
         Self::make(value, true, Rc::new(label))
     }
+    /// Share Field availability/validation; typed values, required and read-only remain Select-owned.
+    pub fn with_field(mut self, field: &crate::field::FieldContext) -> Self {
+        self.disabled = field.disabled.clone();
+        self.invalid = field.invalid.clone();
+        self
+    }
     pub fn with_controlled_open(mut self, open: StateCell<bool>) -> Self {
         self.open = open;
         self.controlled_open = true;

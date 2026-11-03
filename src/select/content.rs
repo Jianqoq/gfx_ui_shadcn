@@ -74,6 +74,7 @@ pub struct SelectContent<
     owner: Owner,
     bindings: Bindings,
     model: Option<Model<T>>,
+    published: bool,
     layout: layout::Layout,
     scroll: Scroll,
     lifecycle: Option<Rc<lifecycle::Lifecycle<T>>>,
@@ -132,6 +133,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             owner,
             bindings,
             model: None,
+            published: false,
             layout,
             scroll,
             lifecycle: None,
@@ -170,13 +172,17 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         }
         self.inner.popup.drop_events(ctx)?;
         self.bindings.clear();
-        model.register_popup(
-            self.inner.popup.id(),
-            props.align_item_with_trigger,
-            &self.bindings,
-        );
+        self.published = false;
         self.layout.configure(props)?;
         let view = model.view();
+        let list_semantics = self.inner.list.semantics_handle();
+        self.bindings.watch(&view.multiple, move |multiple| {
+            if multiple {
+                list_semantics.set_multiselectable(true);
+            } else {
+                list_semantics.clear_multiselectable();
+            }
+        });
         let (open, ready) = (view.open.clone(), self.ready.clone());
         let available = self
             .bindings
@@ -295,6 +301,17 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.owner.validate(ctx)?;
         self.layout.prepare(ctx)?;
         if let Some(m) = &self.model {
+            if !self.published {
+                // Dynamic hosts prepare only committed children. Failed factory candidates
+                // never publish Popup/List ownership or cancel the committed pointer session.
+                m.register_popup(
+                    self.popup_id(),
+                    self.list_id(),
+                    self.layout.props.align_item_with_trigger,
+                    &self.bindings,
+                );
+                self.published = true;
+            }
             m.prepare(ctx)?;
             if !m.view().open.get_val() {
                 self.layout.closed();
