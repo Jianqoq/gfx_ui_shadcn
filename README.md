@@ -92,3 +92,6 @@ Native image/fallback lifetimes, grouped avatars and real blend-border evidence:
 Select typed controllers, seven current native parts and explicit popup gates: [Select](docs/select.md).
 
 Shared explicit native form ownership, mixed-control submission/reset and official browser evidence: [Forms](docs/forms.md).
+
+Independent native Item parts, metadata selectors, ready images and their actual comparison gates:
+[Item](docs/item.md) and [data attributes](docs/data-attributes.md).

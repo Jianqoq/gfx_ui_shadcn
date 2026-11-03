@@ -37,7 +37,9 @@ impl Separator {
             );
         match orientation {
             Orientation::Horizontal => {
+                // Vertical configuration owns stretch; retire it when returning to horizontal.
                 self.root
+                    .align_self(None)
                     .height(px(1.0))
                     .width(pct(100.0))
                     .semantic_orientation(SemanticOrientation::Horizontal);

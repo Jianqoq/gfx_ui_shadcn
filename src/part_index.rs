@@ -13,12 +13,14 @@ use std::{
 };
 pub(crate) trait Family: Sized + 'static {
     const NAME: &'static str;
+    const ATTRIBUTE_SELECTORS: bool = false;
     type Kind: Copy + 'static;
     type Scope: Copy + PartialEq + 'static;
     type Facts: Copy + Default + PartialEq + 'static;
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
+        data: &crate::data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Self::Facts>>;
 }
 pub(crate) type Entries<F> = HashMap<ElementId, Rc<Entry<F>>>;
@@ -32,15 +34,17 @@ pub(crate) struct Entry<F: Family> {
 struct Index<F: Family> {
     entries: RefCell<HashMap<ElementId, Weak<Entry<F>>>>,
     revision: Cell<u64>,
-    prepared: Cell<Option<(u64, u64)>>,
+    prepared: Cell<Option<(u64, u64, u64)>>,
+    data: crate::data::Reading,
     redraw: Weak<Cell<bool>>,
 }
 impl<F: Family> Index<F> {
-    fn new(redraw: Weak<Cell<bool>>) -> Self {
+    fn new(redraw: Weak<Cell<bool>>, data: crate::data::Reading) -> Self {
         Self {
             entries: RefCell::default(),
             revision: Cell::new(0),
             prepared: Cell::new(None),
+            data,
             redraw,
         }
     }
@@ -51,7 +55,15 @@ impl<F: Family> Index<F> {
         }
     }
     fn refresh(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
-        let key = (ctx.tree.structure_generation(), self.revision.get());
+        let key = (
+            ctx.tree.structure_generation(),
+            self.revision.get(),
+            if F::ATTRIBUTE_SELECTORS {
+                self.data.revision()
+            } else {
+                0
+            },
+        );
         if self.prepared.get() == Some(key) {
             return Ok(());
         }
@@ -65,7 +77,7 @@ impl<F: Family> Index<F> {
                     .map(|e| (id, e))
             })
             .collect();
-        let facts = F::compute(ctx, &live)?;
+        let facts = F::compute(ctx, &live, &self.data)?;
         self.prepared.set(Some(key));
         // Clients compute private style facts. Publishing never holds membership borrows or
         // performs layout; actual Taffy geometry and explicit caller declarations stay authoritative.
@@ -111,7 +123,10 @@ pub(crate) struct Part<F: Family> {
 }
 impl<F: Family> Drop for Part<F> {
     fn drop(&mut self) {
-        retire(&self.index, &Rc::downgrade(&self.entry))
+        retire(&self.index, &Rc::downgrade(&self.entry));
+        // The native node lease can outlive the Rust part. Retire its computations now,
+        // rather than retaining subscriptions/resources until that separate node is removed.
+        self.bindings.clear();
     }
 }
 impl<F: Family> Part<F> {
@@ -122,7 +137,8 @@ impl<F: Family> Part<F> {
     ) -> gfx_ui::errors::Result<Self> {
         let id = root.id();
         let redraw = Rc::downgrade(&root.get_base().get_redraw_signal());
-        let index = ctx.window_shared(|| Index::<F>::new(redraw));
+        let data = crate::data::Reading::new(ctx, redraw.clone());
+        let index = ctx.window_shared(|| Index::<F>::new(redraw, data));
         let entry = Rc::new(Entry {
             id,
             kind,

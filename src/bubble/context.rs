@@ -30,6 +30,7 @@ impl PartFamily for Family {
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
+        _data: &crate::data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut facts = HashMap::new();
         for (&id, entry) in live {

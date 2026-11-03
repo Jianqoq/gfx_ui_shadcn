@@ -886,3 +886,15 @@ in_progress and is not a claim that the full library or App migration is complet
 Select now has all ten native parts, retained popup/scroller ownership, both collision policies, 18 actual native/browser viewport cases and real input/capture evidence. It remains in_progress and unavailable to installation while its interaction/composition/motion/form gates are incomplete. See [Select](select.md).
 
 Global-theme radius review remains required for earlier recipes: the generated CSS uses multiplicative radius families; offset formulas only coincide with them at the default neutral radius. Select now compares actual global-radius browser readings.
+
+## Item and explicit metadata
+
+Item has ten independent native parts, SVG/image helpers and a 132-case Nova/Vega light/dark
+matrix with 296 native states. Ready-image frames cover natural/cover sizing, rounded clipping and
+dynamic variants. Shared metadata handles explicit attributes, aliases and structural caching.
+Resource retirement has focused regression coverage.
+
+The entry remains in progress: true two-line ellipsis, direct inline anchor rules and unrestricted
+host/slot composition remain incomplete; intermediate motion/a11y/raster cases need review.
+The accepted official Taffy fit-content difference is visible in long-title text. See
+[Item](item.md) for evidence, executable gates and root causes.

@@ -75,10 +75,13 @@ pub struct Button {
     #[default(Control::default())]
     control: Control,
     #[default(None)]
+    data: Option<crate::data::Provider>,
+    #[default(None)]
     group: Option<ButtonGroupItem>,
 }
 impl Button {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(
@@ -126,6 +129,12 @@ impl Button {
             .map(|s| SvgDocument::parse(s, initial.foreground))
             .transpose()?;
         let underline = TextUnderline::new(4.0, 1.0).map_err(anyhow::Error::new)?;
+        ctx.validate_owner(self.id())?;
+        // Source Button emits data-slot only; its size variant is a class, not data-size.
+        self.data.as_ref().unwrap().bind(
+            ctx,
+            &gfx_ui::var::State::new(crate::data::Attributes::default().with("slot", "button")),
+        )?;
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;

@@ -1,0 +1,91 @@
+use super::*;
+use gfx_ui::{
+    build::Widget,
+    elements::{DynChildren, Rect},
+    testing::{semantic_snapshot, with_build_context},
+};
+#[test]
+fn alias_priority_absence_empty_values_and_live_sources_follow_retained_ownership() {
+    with_build_context(|ctx| {
+        let node = DataAttributes::<DataAttributes<Rect>>::build(ctx).unwrap();
+        assert_eq!(node.id(), node.root.id());
+        assert_eq!(node.id(), node.root.root.id());
+        let reading = Reading::new(ctx, Rc::downgrade(&node.get_base().get_redraw_signal()));
+        let inner = State::new(Attributes::default().with("size", "sm"));
+        let outer = State::new(Attributes::default().with("size", "xs"));
+        node.root.configure(ctx, &inner).unwrap();
+        node.configure(ctx, &outer).unwrap();
+        assert!(reading.matches(node.id(), "size", "xs"));
+        inner.set(Attributes::default().with("size", "default"));
+        assert!(reading.matches(node.id(), "size", "xs"));
+        outer.set(Attributes::default());
+        assert!(reading.matches(node.id(), "size", "default"));
+        outer.set(Attributes::default().with("size", ""));
+        assert!(reading.matches(node.id(), "size", ""));
+        assert!(!reading.matches(node.id(), "size", "default"));
+        ctx.remove(node.id()).unwrap();
+        assert!(!reading.matches(node.id(), "size", ""));
+        assert!(node.configure(ctx, &inner).is_err());
+    });
+}
+#[test]
+fn foreign_and_rejected_candidate_configuration_cannot_replace_committed_attributes() {
+    with_build_context(|ctx| {
+        let node = Rc::new(DataAttributes::<Rect>::build(ctx).unwrap());
+        let source = State::new(Attributes::default().with("size", "sm"));
+        node.configure(ctx, &source).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&node.get_base().get_redraw_signal()));
+        with_build_context(|foreign| {
+            assert!(
+                node.configure(foreign, &State::new(Attributes::default()))
+                    .is_err()
+            )
+        });
+        let committed = node.clone();
+        let mut candidate = DynChildren::build(ctx).unwrap();
+        candidate
+            .handle()
+            .push_with::<Rect, _>(move |_, ctx| {
+                committed.configure(ctx, &State::new(Attributes::default().with("size", "xs")))?;
+                Ok(())
+            })
+            .unwrap();
+        assert!(semantic_snapshot(candidate.as_mut(), ctx, (100., 100.)).is_err());
+        source.set(Attributes::default().with("size", "xs"));
+        assert!(reading.matches(node.id(), "size", "xs"));
+    });
+}
+#[test]
+fn copied_notifications_from_a_replaced_source_cannot_overwrite_the_new_attributes() {
+    with_build_context(|ctx| {
+        let node = DataAttributes::<Rect>::build(ctx).unwrap();
+        let source = State::new(Attributes::default());
+        let next = State::new(Attributes::default().with("size", "xs"));
+        let entry = Rc::downgrade(&node.provider.as_ref().unwrap().0);
+        let replaced = next.clone();
+        let _first = source.watch(move || {
+            let entry = entry.upgrade().unwrap();
+            entry.bind_source(&replaced);
+        });
+        node.configure(ctx, &source).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&node.get_base().get_redraw_signal()));
+        source.set(Attributes::default().with("size", "sm"));
+        assert!(reading.matches(node.id(), "size", "xs"));
+    });
+}
+
+#[test]
+fn dropping_a_provider_releases_attributes_while_its_native_node_is_still_alive() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
+        let provider = Provider::new(ctx, root.as_ref()).unwrap();
+        provider
+            .bind(ctx, &State::new(Attributes::default().with("size", "sm")))
+            .unwrap();
+        assert!(reading.matches(root.id(), "size", "sm"));
+        drop(provider);
+        assert!(ctx.tree.has_node(root.id()));
+        assert!(!reading.matches(root.id(), "size", "sm"));
+    });
+}

@@ -1,0 +1,18 @@
+{
+  "engine": "official Taffy",
+  "version": "0.15.1",
+  "uses_gfx_ui": false,
+  "tree": "row > column(flex:1) > title(width:fit-content,overflow:hidden) > measured text",
+  "root_width": 280,
+  "root_horizontal_padding": 13,
+  "column_gap": 10,
+  "action_width": 80,
+  "text_min_content_width": 40,
+  "text_max_content_width": 400,
+  "line_height": 19.25,
+  "actual_content_width": 164,
+  "actual_title_width": 400,
+  "actual_height": 57.75,
+  "expected_css_title_width": 164,
+  "status": "accepted upstream layout difference; no Taffy fork or component compensation"
+}

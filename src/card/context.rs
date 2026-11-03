@@ -43,6 +43,7 @@ impl PartFamily for Family {
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
+        _data: &crate::data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Structure>> {
         let mut facts: HashMap<_, Structure> =
             live.keys().map(|&id| (id, Structure::default())).collect();

@@ -1,0 +1,116 @@
+# Native Item parts
+
+All ten pinned runtime parts now have independent native implementations: Item, ItemGroup,
+ItemSeparator, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemHeader and
+ItemFooter. They accept retained native children. ItemIcon and ItemImage are additional native
+helpers for the source's descendant SVG/replaced-image rules. This entry remains **in_progress**;
+this checkpoint does not retire the old library or migrate the App.
+
+## Contracts and root causes
+
+Configure each authored part with its context and Theme. Provide application font/foreground
+with `theme.provide_text_style`. The acceptance page uses the browser's Inter 14px/20px body context.
+
+- Item has default/outline/muted variants, default/sm/xs sizes, separate Nova/Vega recipes,
+  wrapping rows, arbitrary content, 100ms color transitions and focus-visible border/ring.
+- Group is a native List. Gap follows actual descendant data-size: 16px normally, 10px for sm,
+  8px for xs. The official Button size property does not emit data-size. Explicit attributes
+  on any retained descendant count.
+- Description-dependent Media alignment and 2px translation follow actual descendants.
+  Hidden Description still matches; clearing its DynSlot removes it.
+- Media variant classes own descendant icon/image styling. Overridden data-variant does not
+  change those classes. Item data-size inheritance is separate from its padding variant.
+- Content is flex:1 with xs gap changes. Direct adjacent ItemContent parts follow flex:none.
+  Header/Footer each occupy a whole row, distributing independently authored children.
+- Title preserves source display:flex, fit-content and overflow:hidden in layout and paint.
+  The browser's display:flex overrides its line-clamp-1 display, so a long title still wraps.
+- Separator keeps 8px block margins. Horizontal reconfiguration now clears the former vertical
+  stretch alignment. A regression first reproduced y=8 instead of y=49.5 in a centered 100px row.
+
+An anchor destination pairs with host-owned navigation, publishes Link role/address and accepts
+Enter. Space retains ordinary scrolling. A placeholder anchor has hover without default focus
+or navigation. Invalid pairing, foreign windows and candidate mutation of a committed owner are
+rejected before clearing its working bindings.
+
+ItemIcon aliases SVG without an extra layout wrapper. It inherits currentColor, ignores pointer
+hits and respects explicit sizes. Invalid SVG/size candidates retain the former live binding.
+The example preserves Lucide Plus's two separate paths. The SDK retains authored SVG stroke
+geometry while fitting viewport placement.
+
+ItemImage accepts a ready ImageBrush; the host owns resource/decode/error policy. It shares ready
+pixels and does no decoding on resize. Outside image Media it retains natural size/aspect ratio;
+inside, size-full owns both axes and centered object-cover crops into the 40/32/24px media box.
+The initial always-fill path collapsed a natural image to 0x0. Dynamic regression also caught
+natural aspect ratio forcing a square image to 40x20. Scoped intrinsic sizing fixes both causes.
+Failed image reconfiguration retains the previous image and alternative text.
+
+## Metadata, lifetime and caching
+
+[Data attributes](data-attributes.md) provide the explicit native adapter. Structural facts are
+window-scoped; topology, scope and consumed metadata epochs invalidate them. Geometry-only changes
+reuse prepared facts, and unrelated families ignore metadata epochs.
+
+Alias replacement, delayed notifications and node/window retirement cannot publish stale values.
+Dropping a Rust part now immediately cancels its bindings/resources even while its native node
+remains alive. The previous node-only lease retained them; a focused resource-lifetime regression
+failed before this shared ownership fix.
+
+## Actual evidence
+
+The unmodified pinned official component is compiled in `reference/`. The 33 compositions run in
+Nova/Vega and light/dark: **132 real browser/native cases, 296 native states and 2,668 compared
+part rectangles**. Native interaction covers pointer, Tab, Space, Enter, dynamic size/description
+and image-variant changes. Reports carry the compiled browser-reference SHA-256.
+
+Only the eight long-title width observations below differ beyond 0.03px. The pixel check compares
+48 actual image frames, including rounded corners; worst mean RGB difference was 0.00926/255.
+Image parity does not establish whole-scene text/raster parity.
+
+```shell
+node reference/capture-items.mjs
+cargo test --release --features dx12
+cargo build --release --features dx12 --example items
+```
+
+Run the native executable with SHADCN_CAPTURE=1, SHADCN_ITEM=<case>, SHADCN_STYLE=nova|vega,
+SHADCN_MODE=light|dark for the complete matrix, then `python tools/compare_items.py --pixels`.
+Pillow is needed only for image comparison. `--strict` additionally fails the known Taffy
+difference. Release tests separately replay all 132 initial installed-source layouts.
+
+[Native outline](screenshots/native-items-nova-light-outline.png) ·
+[Official outline](screenshots/browser-items-nova-light-outline.png) ·
+[Native dark](screenshots/native-items-nova-dark-outline.png) ·
+[Official dark](screenshots/browser-items-nova-dark-outline.png)
+
+## Accepted official Taffy difference
+
+A reduced tree using only official Taffy 0.15.1, without gfx_ui measurement, reproduces this:
+a 280px row with 13px horizontal padding, 10px gap, 80px action and flex:1 column has a 164px
+content track but a 400px fit-content title for a 400px max-content measurement. CSS expects 164px.
+See `tests/fixtures/item-taffy-fit-content.json`. The executable browser-conformance regression is
+explicitly ignored for this accepted upstream limitation. No Taffy fork or local max-width
+compensation is maintained.
+
+This is **visible**: native long-title text stays on one wide line while the browser wraps.
+Matching other rectangles must not be described as full visual parity.
+
+[Native long title](screenshots/native-items-long-title.png) ·
+[Official long title](screenshots/browser-items-long-title.png)
+
+## Required remaining fidelity work
+
+- Description clips layout/painting to two lines but does not add the real second-line ellipsis.
+  Shared native text/inline flow must support it; clipping is not an equivalent implementation.
+- Description's direct anchor underline/offset/hover rules and mixed inline content need native
+  flow/context integration and actual interaction coverage.
+- Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
+  every descendant/sibling style effect. Current explicit Item parts and metadata cases are covered.
+- Intermediate motion, all focus/ring/contrast states, broader accessibility/render composition
+  and platform motion preferences remain unverified. Current comparison settles motion.
+- The accepted Taffy title difference remains visible.
+
+[Native description](screenshots/native-items-long-description.png) ·
+[Official ellipsis](screenshots/browser-items-long-description.png)
+
+The full target remains all 64 components and pinned parts/variants/behavior. These open contracts
+remain required work.

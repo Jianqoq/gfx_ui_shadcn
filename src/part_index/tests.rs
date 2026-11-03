@@ -10,6 +10,7 @@ impl Family for TestFamily {
     fn compute(
         _: &BuildContext,
         live: &Entries<Self>,
+        _data: &crate::data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, u32>> {
         COMPUTES.set(COMPUTES.get() + 1);
         Ok(live
@@ -103,5 +104,76 @@ fn membership_is_window_local_and_retired_parts_stop_publishing_even_when_retain
         scope.set(11);
         assert_eq!(index.revision.get(), revision);
         assert!(part.prepare(ctx).is_err());
+    });
+}
+
+thread_local! { static ATTRIBUTE_COMPUTES: Cell<u32> = const { Cell::new(0) }; }
+struct AttributeFamily;
+impl Family for AttributeFamily {
+    const NAME: &'static str = "Attributes";
+    const ATTRIBUTE_SELECTORS: bool = true;
+    type Kind = ();
+    type Scope = ();
+    type Facts = bool;
+    fn compute(
+        _: &BuildContext,
+        live: &Entries<Self>,
+        data: &crate::data::Reading,
+    ) -> gfx_ui::errors::Result<HashMap<ElementId, bool>> {
+        ATTRIBUTE_COMPUTES.set(ATTRIBUTE_COMPUTES.get() + 1);
+        Ok(live
+            .keys()
+            .map(|&id| (id, data.matches(id, "size", "xs")))
+            .collect())
+    }
+}
+#[test]
+fn attribute_changes_invalidate_only_families_that_read_attributes() {
+    use crate::data::{Attributes, Provider};
+    use gfx_ui::var::State;
+    COMPUTES.set(0);
+    ATTRIBUTE_COMPUTES.set(0);
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let data = Provider::new(ctx, root.as_ref()).unwrap();
+        let values = State::new(Attributes::default());
+        data.bind(ctx, &values).unwrap();
+        let ordinary = Part::<TestFamily>::new(ctx, root.as_ref(), ()).unwrap();
+        let attributes = Part::<AttributeFamily>::new(ctx, root.as_ref(), ()).unwrap();
+        ordinary.prepare(ctx).unwrap();
+        attributes.prepare(ctx).unwrap();
+        assert!(!attributes.facts().get_val());
+        values.set(Attributes::default().with("size", "xs"));
+        ordinary.prepare(ctx).unwrap();
+        attributes.prepare(ctx).unwrap();
+        assert_eq!(COMPUTES.get(), 1);
+        assert_eq!(ATTRIBUTE_COMPUTES.get(), 2);
+        assert!(attributes.facts().get_val());
+        values.set(Attributes::default().with("size", "xs"));
+        ordinary.prepare(ctx).unwrap();
+        attributes.prepare(ctx).unwrap();
+        assert_eq!(COMPUTES.get(), 1);
+        assert_eq!(
+            ATTRIBUTE_COMPUTES.get(),
+            2,
+            "equal metadata retains prepared selectors"
+        );
+    });
+}
+
+#[test]
+fn dropping_a_part_releases_owned_resources_even_while_its_primitive_is_alive() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let part = Part::<TestFamily>::new(ctx, root.as_ref(), ()).unwrap();
+        let resource = Rc::new(());
+        let weak = Rc::downgrade(&resource);
+        part.bindings.on_retire(move || drop(resource));
+        drop(part);
+        assert!(ctx.tree.has_node(root.id()));
+        assert!(
+            weak.upgrade().is_none(),
+            "dropping a part must not retain its resources until native-node removal"
+        );
     });
 }

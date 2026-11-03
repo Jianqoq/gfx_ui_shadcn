@@ -1,0 +1,159 @@
+[
+  {
+    "name": "default-default",
+    "size": "default",
+    "variant": "default"
+  },
+  {
+    "name": "default-outline",
+    "size": "default",
+    "variant": "outline"
+  },
+  {
+    "name": "default-muted",
+    "size": "default",
+    "variant": "muted"
+  },
+  {
+    "name": "sm-default",
+    "size": "sm",
+    "variant": "default"
+  },
+  {
+    "name": "sm-outline",
+    "size": "sm",
+    "variant": "outline"
+  },
+  {
+    "name": "sm-muted",
+    "size": "sm",
+    "variant": "muted"
+  },
+  {
+    "name": "xs-default",
+    "size": "xs",
+    "variant": "default"
+  },
+  {
+    "name": "xs-outline",
+    "size": "xs",
+    "variant": "outline"
+  },
+  {
+    "name": "xs-muted",
+    "size": "xs",
+    "variant": "muted"
+  },
+  {
+    "name": "image-default",
+    "media": "image",
+    "size": "default"
+  },
+  {
+    "name": "image-sm",
+    "media": "image",
+    "size": "sm"
+  },
+  {
+    "name": "image-xs",
+    "media": "image",
+    "size": "xs"
+  },
+  {
+    "name": "plain-media",
+    "media": "default"
+  },
+  {
+    "name": "title-only",
+    "description": false
+  },
+  {
+    "name": "sections",
+    "header": true,
+    "footer": true
+  },
+  {
+    "name": "adjacent-content",
+    "secondContent": true
+  },
+  {
+    "name": "link",
+    "element": "link",
+    "actions": false
+  },
+  {
+    "name": "anchor",
+    "element": "anchor",
+    "actions": false
+  },
+  {
+    "name": "long-description",
+    "longDescription": true,
+    "width": 280
+  },
+  {
+    "name": "long-title",
+    "longTitle": true,
+    "width": 280
+  },
+  {
+    "name": "group-small",
+    "groupSize": "sm"
+  },
+  {
+    "name": "group-xs",
+    "groupSize": "xs"
+  },
+  {
+    "name": "dynamic",
+    "dynamic": true
+  },
+  {
+    "name": "standalone",
+    "standalone": true
+  },
+  {
+    "name": "group-button-small",
+    "groupSize": "default"
+  },
+  {
+    "name": "dropdown-xs",
+    "size": "xs",
+    "dropdown": true
+  },
+  {
+    "name": "hidden-description",
+    "hiddenDescription": true
+  },
+  {
+    "name": "plain-image",
+    "media": "default",
+    "imageChild": true
+  },
+  {
+    "name": "image-dynamic",
+    "media": "image",
+    "imageChild": true,
+    "dynamicMedia": true
+  },
+  {
+    "name": "overridden-media-attribute",
+    "media": "icon",
+    "mediaAttribute": "image"
+  },
+  {
+    "name": "explicit-button-size",
+    "groupSize": "default",
+    "buttonSizeAttribute": "xs"
+  },
+  {
+    "name": "explicit-icon-size",
+    "iconSize": 20
+  },
+  {
+    "name": "long-description-xs",
+    "size": "xs",
+    "longDescription": true,
+    "width": 280
+  }
+]

@@ -42,6 +42,7 @@ impl IndexFamily for Family {
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
+        _data: &crate::data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Facts::default())).collect();
         for (&id, entry) in live {

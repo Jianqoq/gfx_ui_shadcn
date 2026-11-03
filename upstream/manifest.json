@@ -1051,10 +1051,33 @@
         "ItemSeparator",
         "ItemTitle"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/item.rs",
+      "semantic_tests": [
+        "tests/items.rs",
+        "tests/support/items/structure.rs",
+        "tests/support/items/media.rs",
+        "tests/support/items/ownership.rs",
+        "tests/item_layout.rs",
+        "src/data/tests.rs",
+        "src/part_index/tests.rs",
+        "examples/support/item_acceptance.rs",
+        "tools/compare_items.py"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-items-nova-light-outline.png",
+        "docs/screenshots/browser-items-nova-light-outline.png",
+        "docs/screenshots/native-items-nova-dark-outline.png",
+        "docs/screenshots/browser-items-nova-dark-outline.png",
+        "docs/screenshots/native-items-vega-light-outline.png",
+        "docs/screenshots/browser-items-vega-light-outline.png",
+        "docs/screenshots/native-items-vega-dark-outline.png",
+        "docs/screenshots/browser-items-vega-dark-outline.png",
+        "docs/screenshots/native-items-long-title.png",
+        "docs/screenshots/browser-items-long-title.png",
+        "docs/screenshots/native-items-long-description.png",
+        "docs/screenshots/browser-items-long-description.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
