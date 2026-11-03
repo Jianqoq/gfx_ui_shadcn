@@ -282,7 +282,7 @@ fn closing_or_disabling_a_list_rejects_scroll_before_another_layout() {
         let before = context.scroll_snapshot().unwrap();
         assert_eq!(scene.select.model.user_scroll(10., false).unwrap(), 0.);
         assert_eq!(context.scroll_snapshot().unwrap(), before);
-        scene.select.model.toggle_open();
+        scene.select.model.toggle_open().unwrap();
         assert_eq!(scene.select.model.user_scroll(10., true).unwrap(), 0.);
         assert_eq!(scene.select.model.user_scroll(10., false).unwrap(), 10.);
         context.close().unwrap();

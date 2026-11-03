@@ -2,6 +2,13 @@
 use super::*;
 impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
     pub(super) fn measure(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+        // Native HTML select blurs when disabled. General gfx_ui controls may retain focus;
+        // request the ordinary deferred transition here instead of clearing only palette state.
+        if self.model.view().disabled.get_val()
+            && ctx.build_context().focused_element() == Some(self.id())
+        {
+            ctx.request_clear_focus();
+        }
         let maximum = self
             .inner
             .measurement
@@ -34,7 +41,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         let expected = if multiple {
             (h - 2.).max(0.)
         } else {
-            content.min(300.)
+            (content + 2.).clamp(8., 300.)
         };
         self.list_height.set_if_changed(Dimension::length(expected));
         let matrix = if multiple {
@@ -51,7 +58,11 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
                 ctx.tree,
                 self.inner.list.content.id(),
                 f64::from(content),
-                f64::from(viewport),
+                f64::from(if multiple {
+                    viewport
+                } else {
+                    (viewport - 2.).max(0.)
+                }),
                 self.rows_dirty,
             )?;
             self.rows_dirty = false;

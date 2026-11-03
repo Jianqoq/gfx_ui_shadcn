@@ -88,7 +88,7 @@ not a Taffy patch or fixture-specific fixed width. The browser's anonymous label
 [Chromium](https://chromium.googlesource.com/chromium/src/+/0aee4434a4dba42a42abaea9bfbc0cd196a63bc1/third_party/blink/renderer/core/html/forms/html_opt_group_element.cc).
 
 Options and anonymous group labels use the font's normal line height, not the control's 20px
-line height. The native 1.2em minimum is a font-relative box constraint; the group label adds its
+line height. The inline listbox's native 1.2em minimum is a font-relative box constraint; the group label adds its
 1px anonymous bottom padding. Part preparation resolves inherited font declarations before
 publishing these minima, then ordinary Text preparation supplies the shared default-font metrics.
 The anonymous label has a separate retained Rect: an empty or HTML-whitespace-only label keeps
@@ -143,6 +143,80 @@ The scroll oracle waits for real CSS animations and native `scrollend`, with a q
 window for no-scroll input. Integer scrollTop can stay unchanged through several easing frames on
 a 1-2px motion: the former five-frame check captured a false resting position. This corrects
 reference timing instead of adding runtime pixel adjustments.
+
+## Single-select popup transactions
+
+The browser popup has its own candidate and provisional keyboard value. Native option identity,
+actual selectedness, requested state and form entries remain unchanged while arrows or typeahead
+preview another option. The caption and active-descendant presentation follow that preview.
+Enter/Tab accept the candidate; Tab closes while retaining control focus. Escape, Alt+Up/Down,
+outside dismissal and blur apply the last keyboard preview. They do not implement a speculative
+"restore the original value" policy. Pointer highlight remains separate: it neither changes the
+caption nor becomes the value on dismissal. The source distinction is explicit in the pinned
+[Chromium picker](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/resources/list_picker.js).
+
+Enter, Space, F4 and Alt+Up/Down open a closed control. Shift+Space and shifted character search
+and Shift+F4 remain available; Ctrl+Space does not open it. Open-popup horizontal arrows do not navigate the
+vertical list. Its Page Up/Down step retains one row of the picker's twenty-row page; the owner's
+compact multiple listbox retains its independent four-row page contract. Hidden options remain
+eligible for native typeahead, while arrows and pointer activation skip them. Space/F4 do not
+close an already open popup. The owner and popup keep separate typeahead sessions: opening
+and closing preserve the owner prefix until its normal timeout, while blur clears it. Space
+continues an active owner search instead of opening the popup. Resetting the shared buffer on
+every open/close had lost that prefix and selected the wrong next option. A focused native-input
+expiry regression advances the session clock without sleeping or exposing a production clock API.
+
+Presentation is cleared before actual selection notifications. Handlers see a closed popup and
+committed identity; controlled restoration is guaranteed after handler failure. `context().close()`
+uses this same dismissal transaction and returns notification failures; `is_open()` is a read of
+live state. Root blur, outside/Escape dismissal and pointer acceptance have no independent direct
+boolean-close path. Switching to multiple mode and retiring the owner discard presentation without user notifications.
+Disabling an open owner applies the existing preview at the normal fallible preparation/blur
+barrier, matching the actual browser; the source watcher itself does not swallow handler errors. This fixes the former root cause: arrows immediately
+committed an option, and every path closed the popup without a distinct provisional state.
+
+Only the old and new candidate receive highlight-flag updates. Hover does not republish every
+option, clone labels, reshape glyphs, change actual selection or invalidate Taffy content layout.
+Option removal clears the retired part's paint and withdraws actual membership immediately. The
+popup payload remains its serialized native list index, which can now resolve to the next live
+option. Its provisional caption is an independent captured string until close. The failed-first
+removal regression retains the Rust part and rejects its late activation while checking that the
+cached index commits the browser's current option, rather than selecting the retired widget.
+The real retained-part regression checks unchanged glyph addresses, text redraw state and topology,
+and changing back to multiple mode restores its compact row geometry without remounting.
+
+The default popup now has a square 1px native border. Popup options add 4px block padding and a
+24px minimum accessible target, instead of reusing the inline listbox's compact rows. This is a
+separate browser formatting contract, not a theme-specific height shim: the pinned
+[native popup construction](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/internal_popup_menu.cc)
+adds those target constraints. Inter 14px yields 25px rows; three options produce a 77px popup
+including its borders. Small/default source styles keep their separate owner-control heights.
+Full group formatting, popup work-area placement, physical DPI and system-palette acceptance are
+still independent gates.
+
+`capture-native-select-popup.mjs` records 60 actual browser scenes / 541 states, including duplicate
+values, controlled restoration, selected-disabled/hidden options, empty lists, all open/close keys,
+blur/outside dismissal, long-list pages and six mutations while open (owner/option disable,
+multiple mode, option removal and property value writes), plus shifted F4, active-space search,
+independent/preserved owner and popup search, and reset on actual blur. Browser revision plus official source, host, case and
+capture hashes guard the fixture. The model checks every recorded actual value, index, selected
+values, caption, candidate identity and event-time open flag. The native popup commit route
+allows an already authorized preview even if that option or its owner was subsequently disabled;
+fresh pointer/keyboard requests still use current live availability. This distinct source contract
+is in the pinned [owner commit](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/html_select_element.cc). The real-window capture repeats the
+trace through actual native input/focus routing rather than invoking the model directly.
+
+The real-window checker keeps hidden-option active-descendant differences explicit. Core omits a
+hidden option's semantic node, whereas this browser still publishes its owner-option relation.
+The model identity check remains exact; window input/selection checks do not turn that accessibility
+gap into a fabricated node or a verification claim. `--strict` rejects any remaining relation gap.
+This is only an open active-descendant projection gate, not full accessibility parity. An actual
+AX-tree probe also confirms that the browser keeps its logical popup/options (including hidden
+options) exported while collapsed. Native paint visibility currently removes that subtree. The
+next semantic layer must represent owned logical options independently of painted row visibility;
+weakening Core's general hidden-branch rule would be the wrong implementation.
+Browser physical popup hover/acceptance, complete per-option/group paint and all previously listed
+fidelity gates remain unfinished.
 
 ## Evidence and remaining work
 
@@ -199,6 +273,7 @@ node reference/capture-native-select-dynamic.mjs
 node reference/capture-native-select-availability.mjs
 node reference/capture-native-select-metrics.mjs
 node reference/capture-native-select-scroll.mjs
+node reference/capture-native-select-popup.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
@@ -206,7 +281,12 @@ cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_NATIVE_POINTER=1 additionally checks open / choose / reopen / Escape on single-default.
 # SHADCN_NATIVE_SCROLL=1 checks element/edge-area wheel routing on nova/light/multiple.
 python tools/check_native_select_captures.py
+# SHADCN_NATIVE_POPUP=<popup-oracle-scene> captures actual window popup traces.
+python tools/check_native_select_popup_captures.py
+# --strict also rejects the recorded hidden-option accessibility gaps.
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
 ```
 
 ![Actual native and official browser focus captures](screenshots/native-select-comparison.png)
+
+![Actual popup opening, preview and dismissal](screenshots/native-select-popup-comparison.png)

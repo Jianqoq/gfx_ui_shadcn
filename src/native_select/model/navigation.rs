@@ -7,38 +7,81 @@ pub(super) struct Typeahead {
     text: String,
     last: Option<Instant>,
 }
+impl Typeahead {
+    fn active(&self) -> bool {
+        !self.text.is_empty()
+            && self
+                .last
+                .is_some_and(|last| last.elapsed() <= Duration::from_secs(1))
+    }
+    pub fn clear(&mut self) {
+        self.text.clear();
+        self.last = None;
+    }
+}
 impl Model {
+    pub fn blur(&self) -> anyhow::Result<()> {
+        self.0.view.focused.set_if_changed(false);
+        self.0.typing.borrow_mut().clear();
+        self.dismiss_popup()
+    }
     pub fn key(&self, key: &Key, modifiers: ModifiersState) -> anyhow::Result<()> {
         self.refresh_availability();
         if self.0.view.disabled.get_val() {
             return Ok(());
         }
-        if let Key::Named(NamedKey::Escape | NamedKey::Tab) = key {
-            self.0.view.open.set_if_changed(false);
-            return Ok(());
-        }
-        // Native single-select keyboard behavior ignores selection modifiers. Multiple mode
-        // alone has a distinct keyboard cursor and range/toggle selection semantics.
-        if !self.0.view.multiple.get_val()
-            && (modifiers.control_key() || modifiers.shift_key() || modifiers.super_key())
-        {
-            return Ok(());
-        }
-        if let Key::Named(NamedKey::Enter | NamedKey::Space) = key {
-            if self.0.view.multiple.get_val() {
-                if let Some(id) = self.0.cursor.get().or_else(|| {
-                    self.0
-                        .selection
-                        .borrow()
-                        .index()
-                        .map(|i| self.0.selection.borrow().options[i].key)
-                }) {
+        let multiple = self.0.view.multiple.get_val();
+        let open = self.0.view.open.get_val();
+        let search_space = !open
+            && !multiple
+            && matches!(key, Key::Named(NamedKey::Space))
+            && self.0.typing.borrow().active();
+        let typing_text = match key {
+            Key::Character(text) => Some(text.as_str()),
+            Key::Named(NamedKey::Space) if search_space => Some(" "),
+            _ => None,
+        };
+        if open {
+            match key {
+                Key::Named(NamedKey::Escape) => return self.dismiss_popup(),
+                Key::Named(NamedKey::Tab | NamedKey::Enter) => return self.accept_popup(),
+                Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown) if modifiers.alt_key() => {
+                    return self.dismiss_popup();
+                }
+                Key::Named(NamedKey::Space | NamedKey::F4) => return Ok(()),
+                _ => {}
+            }
+        } else {
+            if matches!(key, Key::Named(NamedKey::Escape | NamedKey::Tab)) {
+                return Ok(());
+            }
+            if !multiple {
+                if modifiers.control_key() || modifiers.super_key() {
+                    return Ok(());
+                }
+                let opening = matches!(key, Key::Named(NamedKey::Enter | NamedKey::Space))
+                    && !modifiers.alt_key()
+                    && !search_space
+                    || matches!(key, Key::Named(NamedKey::F4)) && !modifiers.alt_key()
+                    || matches!(key, Key::Named(NamedKey::ArrowUp | NamedKey::ArrowDown))
+                        && modifiers.alt_key();
+                if opening {
+                    return self.toggle_open();
+                }
+                if modifiers.shift_key() && matches!(key, Key::Named(_)) && !search_space {
+                    return Ok(());
+                }
+            }
+            if multiple && matches!(key, Key::Named(NamedKey::Enter | NamedKey::Space)) {
+                let id = self.0.cursor.get().or_else(|| {
+                    let s = self.0.selection.borrow();
+                    s.index().map(|i| s.options[i].key)
+                });
+                if let Some(id) = id {
                     self.choose(id, modifiers.control_key(), modifiers.shift_key())?;
                 }
-            } else {
-                self.toggle_open();
+                return Ok(());
             }
-            return Ok(());
         }
         let target = {
             let s = self.0.selection.borrow();
@@ -48,7 +91,13 @@ impl Model {
                 .enumerate()
                 .filter(|(_, o)| !o.disabled() && !o.hidden)
                 .map(|(i, _)| i);
-            let current = if s.multiple {
+            let current = if open {
+                self.0
+                    .popup
+                    .active
+                    .get_val()
+                    .and_then(|id| s.options.iter().position(|o| o.key == id))
+            } else if s.multiple {
                 self.0
                     .cursor
                     .get()
@@ -58,7 +107,9 @@ impl Model {
                 s.index()
             };
             let next = match key {
-                Key::Named(NamedKey::ArrowLeft | NamedKey::ArrowRight) if s.multiple => None,
+                Key::Named(NamedKey::ArrowLeft | NamedKey::ArrowRight) if s.multiple || open => {
+                    None
+                }
                 Key::Named(NamedKey::ArrowDown | NamedKey::ArrowRight) => available
                     .clone()
                     .find(|i| current.is_none_or(|c| *i > c))
@@ -72,15 +123,22 @@ impl Model {
                 Key::Named(NamedKey::End) => available.clone().next_back(),
                 Key::Named(NamedKey::PageDown | NamedKey::PageUp) => {
                     let forward = matches!(key, Key::Named(NamedKey::PageDown));
-                    self.page_target(&s, current, forward)
+                    self.page_target(&s, current, forward, if open { 19 } else { 3 })
                 }
-                Key::Character(text)
-                    if !modifiers.control_key()
-                        && !modifiers.alt_key()
-                        && !modifiers.super_key() =>
+                _ if typing_text.is_some()
+                    && !modifiers.control_key()
+                    && !modifiers.alt_key()
+                    && !modifiers.super_key() =>
                 {
                     let now = Instant::now();
-                    let mut typing = self.0.typing.borrow_mut();
+                    // The owner and the native popup are separate search sessions. Opening or
+                    // closing the popup must not reset a still-active owner prefix.
+                    let mut typing = if open {
+                        self.0.popup.typing.borrow_mut()
+                    } else {
+                        self.0.typing.borrow_mut()
+                    };
+                    let text = typing_text.unwrap();
                     if typing
                         .last
                         .is_some_and(|last| now.duration_since(last) > Duration::from_secs(1))
@@ -127,15 +185,24 @@ impl Model {
         };
         if let Some(id) = target {
             self.request_reveal(Some(id));
-            if self.0.view.multiple.get_val() && modifiers.control_key() && !modifiers.shift_key() {
+            if open {
+                self.preview_option(id);
+            } else if self.0.view.multiple.get_val()
+                && modifiers.control_key()
+                && !modifiers.shift_key()
+            {
                 self.0.cursor.set(Some(id));
                 self.0.redraw.set(true);
             } else {
                 self.commit(
-                    id,
+                    Some(id),
                     false,
                     modifiers.shift_key(),
-                    matches!(key, Key::Character(_)),
+                    if matches!(key, Key::Character(_)) {
+                        super::transaction::CommitSource::Typeahead
+                    } else {
+                        super::transaction::CommitSource::User
+                    },
                 )?;
             }
         } else if self.0.view.multiple.get_val() && modifiers.is_empty() {
@@ -155,14 +222,15 @@ impl Model {
         selection: &Selection<ElementId>,
         current: Option<usize>,
         forward: bool,
+        step: i64,
     ) -> Option<usize> {
         let indices = self.0.list_indices.borrow();
         let start = current
             .and_then(|i| indices.get(&selection.options[i].key))
             .map(|i| *i as i64)
             .unwrap_or(if forward { -1 } else { indices.len() as i64 });
-        // No HTML size is forwarded by the source: listboxes use four rows, retaining one for context.
-        let target = start + if forward { 3 } else { -3 };
+        // Native owner listboxes have four rows; Chromium's separate popup has twenty.
+        let target = start + if forward { step } else { -step };
         let edge = if selection.multiple {
             if forward { 0 } else { indices.len() as i64 - 1 }
         } else {
@@ -197,3 +265,6 @@ impl Model {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

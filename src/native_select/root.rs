@@ -170,10 +170,9 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             gfx_ui::interaction::ActivationKeys::None,
         );
         let weak = self.model.context();
-        self.inner.root.on_activated(ctx, move |_| {
-            weak.model()?.toggle_open();
-            Ok(())
-        });
+        self.inner
+            .root
+            .on_activated(ctx, move |_| weak.model()?.toggle_open());
         let weak = self.model.context();
         self.inner.root.on_keyboard_input(ctx, move |e, modifiers| {
             if e.event.state == gfx_ui::input::ElementState::Pressed {
@@ -186,17 +185,25 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             focus.set_if_changed(true);
             Ok(())
         });
-        let focus = view.focused.clone();
-        let open = view.open.clone();
-        self.inner.root.on_blurred(ctx, move |_| {
-            focus.set_if_changed(false);
-            open.set_if_changed(false);
-            Ok(())
-        });
-        let open = view.open.clone();
-        self.inner.list.root.on_dismiss_requested(ctx, move |_| {
-            open.set_if_changed(false);
-            Ok(())
+        let weak = self.model.context();
+        self.inner
+            .root
+            .on_blurred(ctx, move |_| weak.model()?.blur());
+        let weak = self.model.context();
+        self.inner
+            .list
+            .root
+            .on_dismiss_requested(ctx, move |_| weak.model()?.dismiss_popup());
+        let handle = self.inner.root.interaction_handle();
+        b.watch(&view.open, move |open| handle.set_tab_capture(open));
+        let active = self.model.popup_active();
+        let semantics = self.inner.list.root.semantics_handle();
+        b.watch(&active, move |active| {
+            if let Some(id) = active {
+                semantics.set_active_descendant(id);
+            } else {
+                semantics.clear_active_descendant();
+            }
         });
         self.install_scroll_events(ctx);
         skin::apply(self, ctx, theme, props)
@@ -311,3 +318,8 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> crate::form::FormControl
 
 #[cfg(test)]
 mod scroll_tests;
+
+#[cfg(test)]
+mod popup_tests;
+#[cfg(test)]
+mod test_scene;

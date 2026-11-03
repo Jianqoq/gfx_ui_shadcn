@@ -1,12 +1,18 @@
 //! Commit native selectedness before input/change and guarantee controlled restoration.
 use super::*;
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum CommitSource {
+    User,
+    Typeahead,
+    Popup,
+}
 impl Model {
     pub(super) fn publish(&self, publish_value: bool) {
         if !self.0.alive.get() {
             return;
         }
         self.refresh_availability();
-        let (parts, text, value, snapshot) = {
+        let (parts, value, snapshot) = {
             let s = self.0.selection.borrow();
             let nodes = self.0.nodes.borrow();
             // Only cheap flags are copied before notifying clients. Registry lookups are O(1),
@@ -39,15 +45,9 @@ impl Model {
             } else {
                 NativeSelectValue::Single(s.index().map(|i| s.options[i].value.clone()))
             };
-            (
-                parts,
-                s.index()
-                    .map_or_else(String::new, |i| s.options[i].display()),
-                value,
-                snapshot,
-            )
+            (parts, value, snapshot)
         };
-        self.0.view.text.set_if_changed(text);
+        self.publish_caption();
         for (node, selected, default_selected, dirty, grouped, group_disabled, disabled) in parts {
             {
                 let mut data = node.data.borrow_mut();
@@ -79,30 +79,32 @@ impl Model {
         self.0.redraw.set(true);
     }
     pub fn choose(&self, id: ElementId, toggle: bool, extend: bool) -> anyhow::Result<()> {
-        self.commit(id, toggle, extend, false)
+        self.commit(Some(id), toggle, extend, CommitSource::User)
     }
     pub(super) fn commit(
         &self,
-        id: ElementId,
+        id: Option<ElementId>,
         toggle: bool,
         extend: bool,
-        allow_hidden: bool,
+        source: CommitSource,
     ) -> anyhow::Result<()> {
         self.refresh_availability();
         // A copied input callback can arrive before the next collection/layout preparation.
         // Current live registration, not stale selectedness in that cache, authorizes a commit.
-        if !self
-            .0
-            .nodes
-            .borrow()
-            .get(&id)
-            .and_then(Weak::upgrade)
-            .is_some_and(|n| n.alive.get())
+        if id.is_some_and(|id| {
+            !self
+                .0
+                .nodes
+                .borrow()
+                .get(&id)
+                .and_then(Weak::upgrade)
+                .is_some_and(|n| n.alive.get())
+        }) || id.is_none() && source != CommitSource::Popup
         {
             return Ok(());
         }
         self.0.initialized.set(true);
-        if self.0.view.disabled.get_val() {
+        if self.0.view.disabled.get_val() && source != CommitSource::Popup {
             return Ok(());
         }
         let c = self.configuration()?;
@@ -115,38 +117,53 @@ impl Model {
                 .map(|o| o.key)
                 .collect::<Vec<_>>()
         };
+        let index = self.0.selection.borrow().options.iter().position(|o| {
+            Some(o.key) == id
+                && (source == CommitSource::Popup || !o.disabled())
+                && (source != CommitSource::User || !o.hidden)
+        });
+        if id.is_some() && index.is_none() {
+            return Ok(());
+        }
+        let closing_popup = !self.0.view.multiple.get_val() && self.0.view.open.get_val();
+        if closing_popup {
+            self.discard_popup();
+        }
+        if (source == CommitSource::Popup || closing_popup)
+            && self.0.selection.borrow().index() == index
+        {
+            return Ok(());
+        }
         {
             let mut s = self.0.selection.borrow_mut();
-            let Some(i) = s
-                .options
-                .iter()
-                .position(|o| o.key == id && !o.disabled() && (allow_hidden || !o.hidden))
-            else {
-                return Ok(());
-            };
-            if s.multiple && extend {
-                let anchor = self
-                    .0
-                    .anchor
-                    .get()
-                    .and_then(|id| s.options.iter().position(|o| o.key == id))
-                    .unwrap_or(i);
-                for (n, o) in s.options.iter_mut().enumerate() {
-                    if !o.disabled() && !o.hidden {
-                        o.selected = (anchor.min(i)..=anchor.max(i)).contains(&n);
-                        o.dirty = true;
+            if let Some(i) = index {
+                if s.multiple && extend {
+                    let anchor = self
+                        .0
+                        .anchor
+                        .get()
+                        .and_then(|id| s.options.iter().position(|o| o.key == id))
+                        .unwrap_or(i);
+                    for (n, o) in s.options.iter_mut().enumerate() {
+                        if !o.disabled() && !o.hidden {
+                            o.selected = (anchor.min(i)..=anchor.max(i)).contains(&n);
+                            o.dirty = true;
+                        }
                     }
+                } else if s.multiple && toggle {
+                    let selected = s.options[i].selected;
+                    s.set_selected(i, !selected);
+                    self.0.anchor.set(id);
+                } else {
+                    s.set_index(Some(i));
+                    self.0.anchor.set(id);
                 }
-            } else if s.multiple && toggle {
-                let selected = s.options[i].selected;
-                s.set_selected(i, !selected);
-                self.0.anchor.set(Some(id));
             } else {
-                s.set_index(Some(i));
-                self.0.anchor.set(Some(id));
+                s.set_index(None);
+                self.0.anchor.set(None);
             }
         }
-        self.0.cursor.set(Some(id));
+        self.0.cursor.set(id);
         let after = {
             let s = self.0.selection.borrow();
             s.options
@@ -172,13 +189,8 @@ impl Model {
             }
             Ok(())
         })();
-        if current() {
-            if c.state.controlled {
-                self.apply_property();
-            }
-            if !self.0.view.multiple.get_val() {
-                self.0.view.open.set_if_changed(false);
-            }
+        if current() && c.state.controlled {
+            self.apply_property();
         }
         result
     }

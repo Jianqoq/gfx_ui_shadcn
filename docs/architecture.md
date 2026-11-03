@@ -922,8 +922,8 @@ committed parent-group identity for inherited disabled state. Text lookup and vi
 have distinct native hidden-option rules. Selection/layout/label caches remain separate; no input
 refresh constructs options or shapes their labels.
 
-Native Select row formatting uses Core Text's default-font normal line height and a separate
-font-relative minimum of 1.2em. Group-label padding belongs to its anonymous box, not font leading.
+Native Select inline listbox row formatting uses Core Text's default-font normal line height and a
+separate font-relative minimum of 1.2em. Group-label padding belongs to its anonymous box, not font leading.
 Resolving inherited declarations in part preparation makes these constraints current before
 ordinary child layout, without probing or reshaping labels. The control's own pixel line height
 continues to format the collapsed value and does not leak into native option rows.
@@ -943,3 +943,30 @@ and option list positions; boundary arrows continue default scrolling without se
 Wheel, deterministic scroll and the public clamped setter share one state; invalid values and
 retired ownership cannot mutate it. Font, box model, input and reference-timing regressions are
 separate gates in native-select.md.
+
+Native Select single popup owns separate active-candidate and keyboard-provisional identities.
+They must never overwrite actual option selectedness while open. Owner caption/active-descendant
+presentation can preview a value that its form projection has not committed. Dismissal applies the
+last keyboard provisional value; Enter/Tab/pointer acceptance applies the candidate. Clearing the
+popup precedes noncancelable input/change and controlled restoration, including error paths. Root
+blur and dismiss scopes share that transaction; Tab capture is enabled only while open. Switching to multiple mode and
+retiring the owner discard presentation. Disabling an open owner applies its cached preview at the
+fallible prepare/blur barrier; State watchers do not swallow host notification errors.
+
+Candidate paint updates only the previous/new retained option flags, independently of semantic
+selectedness. Pointer hover neither clones labels nor invalidates collection/layout. Retiring an
+option immediately withdraws its actual membership and paint. The independent serialized popup
+list index and caption snapshot survive: closing resolves that index against the current live
+list, including group headings, and never reuses a retired widget. Fresh user input still rejects
+current disabled/hidden options; cached native popup acceptance is a distinct authorization route. Popup 4px block
+padding / 24px minimum targets and 1px border are separate from inline listbox font-relative row
+minima and control padding; mode changes retain the same option/text nodes. Native/browser traces,
+retained glyph/layout regressions and strict accessibility differences are documented in
+native-select.md. Popup work-area placement, hidden-option semantic relations, complete paint,
+motion and physical DPI remain acceptance gates; Native Select stays in_progress.
+
+Native Select owner and native popup typeahead buffers have independent lifetimes. Opening and
+closing a popup reset only its own session; blur resets the owner prefix. Active owner-space
+input continues that prefix rather than opening a popup, and an expired prefix restores ordinary
+Space opening. The actual window trace and a non-sleeping expired-clock regression cover this
+boundary. Shifted text, Shift+Space and Shift+F4 must not be dropped by a blanket modifier guard.

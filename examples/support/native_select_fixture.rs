@@ -12,7 +12,9 @@ use gfx_ui_shadcn::{
     theme::Theme,
 };
 use serde_json::{Value, json};
-use std::{any::Any, cell::RefCell, rc::Rc};
+use std::{any::Any, cell::RefCell, collections::HashMap, rc::Rc};
+type Mutation = Rc<dyn Fn() -> anyhow::Result<()>>;
+type Mutations = Rc<RefCell<HashMap<String, Mutation>>>;
 #[component(hierarchy:root {select})]
 pub struct Case {
     #[child]
@@ -21,15 +23,26 @@ pub struct Case {
     pub select: NativeSelect,
     #[default(Vec::new())]
     subscriptions: Vec<Box<dyn Any>>,
+    #[default(Default::default())]
+    pub popup_mutations: Mutations,
 }
 fn option(
     ctx: &mut BuildContext,
     option: &mut NativeSelectOption,
     context: &NativeSelectContext,
     spec: &Value,
+    mutations: &Mutations,
 ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
     let disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(spec["disabled"] == true);
     let hidden = gfx_ui_shadcn::gfx_ui::var::StateCell::new(spec["hidden"] == true);
+    let disable = disabled.clone();
+    mutations.borrow_mut().insert(
+        format!("disable-{}", spec["id"].as_str().unwrap()),
+        Rc::new(move || {
+            disable.set(true);
+            Ok(())
+        }),
+    );
     option.configure(
         ctx,
         context,
@@ -94,18 +107,39 @@ impl Case {
         state.required.set(spec["required"] == true);
         state.invalid.set(spec["invalid"] == true);
         let context = self.select.context();
+        for (name, source) in [
+            ("disable-owner", state.disabled.clone()),
+            ("multiple-owner", state.multiple.clone()),
+        ] {
+            self.popup_mutations.borrow_mut().insert(
+                name.into(),
+                Rc::new(move || {
+                    source.set(true);
+                    Ok(())
+                }),
+            );
+        }
+        for value in ["a", "c"] {
+            let owner = context.clone();
+            self.popup_mutations.borrow_mut().insert(
+                format!("value-{value}"),
+                Rc::new(move || owner.set_value(value)),
+            );
+        }
         let actual = context.actual_selection()?;
         let output = State::new(String::new());
         self.root.semantic_value(&output);
         let reports = Rc::new(RefCell::new(Vec::<Value>::new()));
+        let popup_events = Rc::new(RefCell::new(Vec::<Value>::new()));
         let publish: Rc<dyn Fn() -> anyhow::Result<()>> = Rc::new({
             let output = output.clone();
             let context = context.clone();
             let reports = reports.clone();
+            let popup_events = popup_events.clone();
             move || {
                 let s = context.snapshot()?;
                 let f = context.form_snapshot(Some("fruit"))?;
-                output.set_if_changed(json!({"value":s.value,"index":s.selected_index.map_or(-1,|i|i as i64),"values":s.selected_values,"entries":f.entries,"valueMissing":f.value_missing,"valid":f.valid,"willValidate":f.will_validate,"events":reports.borrow().clone()}).to_string());
+                output.set_if_changed(json!({"value":s.value,"index":s.selected_index.map_or(-1,|i|i as i64),"values":s.selected_values,"entries":f.entries,"valueMissing":f.value_missing,"valid":f.valid,"willValidate":f.will_validate,"events":reports.borrow().clone(),"popup_events":popup_events.borrow().clone()}).to_string());
                 Ok(())
             }
         });
@@ -119,7 +153,10 @@ impl Case {
         let report: Report = Rc::new({
             let reports = reports.clone();
             let publish = publish.clone();
+            let popup_events = popup_events.clone();
+            let context = context.clone();
             move |kind, e| {
+                popup_events.borrow_mut().push(json!({"kind":kind,"value":e.value,"index":e.selected_index.map_or(-1,|i|i as i64),"values":e.selected_values,"open":context.is_open()?}));
                 reports.borrow_mut().push(json!({"kind":kind,"value":e.value,"index":e.selected_index.map_or(-1,|i|i as i64),"values":e.selected_values}));
                 publish()
             }
@@ -162,6 +199,7 @@ impl Case {
         for node in spec["nodes"].as_array().unwrap() {
             let context = context.clone();
             let node = node.clone();
+            let mutations = self.popup_mutations.clone();
             if node.get("options").is_some() {
                 self.select
                     .body_mut()
@@ -181,11 +219,12 @@ impl Case {
                         for row in node["options"].as_array().unwrap() {
                             let row = row.clone();
                             let context = context.clone();
+                            let mutations = mutations.clone();
                             group
                                 .body_mut()
                                 .handle()
                                 .push_with::<NativeSelectOption, _>(move |o, ctx| {
-                                    option(ctx, o, &context, &row)
+                                    option(ctx, o, &context, &row, &mutations)
                                 })
                                 .map_err(anyhow::Error::from)?;
                         }
@@ -193,13 +232,17 @@ impl Case {
                     })
                     .map_err(anyhow::Error::from)?;
             } else {
-                self.select
-                    .body_mut()
-                    .handle()
+                let id = node["id"].as_str().unwrap().to_owned();
+                let host = self.select.body_mut().handle();
+                let (child, _) = host
                     .push_with::<NativeSelectOption, _>(move |o, ctx| {
-                        option(ctx, o, &context, &node)
+                        option(ctx, o, &context, &node, &mutations)
                     })
                     .map_err(anyhow::Error::from)?;
+                self.popup_mutations.borrow_mut().insert(
+                    format!("remove-{id}"),
+                    Rc::new(move || host.remove(child).map(|_| ()).map_err(anyhow::Error::from)),
+                );
             }
         }
         publish()?;

@@ -1,6 +1,8 @@
 //! Actual native HTML-select recipe paint and keyboard actions, driven by official-source cases.
 #[path = "support/native_select_fixture.rs"]
 mod fixture;
+#[path = "support/native_select_popup.rs"]
+mod popup;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -35,11 +37,11 @@ impl WidgetInit for Scene {
         let (style, mode, name) = selection();
         let cases: Value =
             serde_json::from_str(include_str!("../tests/fixtures/native-select-cases.json"))?;
-        let spec = cases
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|c| c["name"] == name)
+        let popup = popup::scene()?;
+        let spec = popup
+            .as_ref()
+            .map(|r| &r["spec"])
+            .or_else(|| cases.as_array().unwrap().iter().find(|c| c["name"] == name))
             .ok_or_else(|| anyhow::anyhow!("Unknown native select case {name}"))?;
         let theme = Theme::new(
             if mode == "dark" {
@@ -58,6 +60,41 @@ impl WidgetInit for Scene {
             .surface_mut()
             .color(theme.tokens.get_val().background);
         self.root.configure(ctx, &theme, spec)?;
+        if popup.is_some() {
+            let changes = self.root.popup_mutations.clone();
+            self.root
+                .root
+                .surface_mut()
+                .on_set_value_requested(ctx, move |event| {
+                    let AutomationValue::Text(op) = &event.event.value else {
+                        anyhow::bail!("Expected fixture mutation name");
+                    };
+                    let change = changes
+                        .borrow()
+                        .get(op)
+                        .cloned()
+                        .ok_or_else(|| anyhow::anyhow!("Unknown fixture mutation {op}"))?;
+                    change()
+                });
+            use gfx_ui::build::Widget;
+            use gfx_ui::layout::StyleExt;
+            use gfx_ui::prelude::*;
+            self.root
+                .root
+                .handle()
+                .push_with::<gfx_ui::elements::Rect, _>(|sink, _| {
+                    // Programmatic focus transfer exercises real Blurred delivery without adding ink.
+                    sink.position(absolute())
+                        .inset_left(px(700.))
+                        .inset_top(px(400.))
+                        .width(px(1.))
+                        .height(px(1.))
+                        .automation_id("focus-sink");
+                    sink.interaction_handle().set_focus_target(true);
+                    sink.interaction_handle().set_tab_stop(false);
+                    Ok(())
+                })?;
+        }
         Ok(())
     }
 }
@@ -77,22 +114,31 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
     value["wrapper"] = json!({"box":{"x":control.bounds.x,"y":control.bounds.y,"width":control.bounds.width,"height":control.bounds.height}});
     Ok(value)
 }
-fn parse_key(key: &str) -> (Key, ModifiersState) {
-    let mut parts = key.rsplit('+');
+fn parse_key(chord: &str) -> (Key, ModifiersState) {
+    let mut parts = chord.rsplit('+');
     let key = parts.next().unwrap();
-    let modifiers = match parts.next() {
-        Some("Control") => ModifiersState::CONTROL,
-        Some("Shift") => ModifiersState::SHIFT,
-        _ => ModifiersState::empty(),
-    };
+    let mut modifiers = ModifiersState::empty();
+    for modifier in parts {
+        modifiers |= match modifier {
+            "Control" => ModifiersState::CONTROL,
+            "Shift" => ModifiersState::SHIFT,
+            "Alt" => ModifiersState::ALT,
+            _ => ModifiersState::empty(),
+        };
+    }
     let named = match key {
         "Tab" => Some(NamedKey::Tab),
         "ArrowDown" => Some(NamedKey::ArrowDown),
         "ArrowUp" => Some(NamedKey::ArrowUp),
+        "ArrowLeft" => Some(NamedKey::ArrowLeft),
+        "ArrowRight" => Some(NamedKey::ArrowRight),
         "Home" => Some(NamedKey::Home),
         "End" => Some(NamedKey::End),
         "PageUp" => Some(NamedKey::PageUp),
         "PageDown" => Some(NamedKey::PageDown),
+        "Enter" => Some(NamedKey::Enter),
+        "Escape" => Some(NamedKey::Escape),
+        "F4" => Some(NamedKey::F4),
         "Space" => Some(NamedKey::Space),
         _ => None,
     };
@@ -102,6 +148,9 @@ fn parse_key(key: &str) -> (Key, ModifiersState) {
     )
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
+    if let Some(scene) = popup::scene()? {
+        return popup::capture(&ui, &scene).await;
+    }
     let (style, mode, name) = selection();
     let prefix = format!("artifacts/native-html-select-{style}-{mode}-{name}");
     ui.wait_for_id("select").visible().await?;

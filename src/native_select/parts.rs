@@ -64,10 +64,20 @@ impl NativeSelectOption {
     }
     fn prepare_font_minimum(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.text.resolve_inherited_style(ctx)?;
-        // Native option min-block-size is 1.2em; font normal line height can be larger.
+        // Inline options use 1.2em; the separate popup overrides it with a 24px target.
         self.font_minimum
             .set_if_changed(LengthPercentageAuto::length(
-                self.text.get_font_size() * 1.2,
+                if self
+                    .node
+                    .as_ref()
+                    .map(|n| n.model().map(|m| m.view().multiple.get_val()))
+                    .transpose()?
+                    .unwrap_or(true)
+                {
+                    self.text.get_font_size() * 1.2
+                } else {
+                    24.
+                },
             ));
         Ok(())
     }
@@ -107,6 +117,28 @@ impl NativeSelectOption {
             .semantic_role(SemanticRole::ListBoxOption)
             .accessible_name(text.clone())
             .activation_keys(gfx_ui::interaction::ActivationKeys::None);
+        // The browser popup is a separate native list with accessible target padding, not
+        // the owner's compact inline listbox. Switching modes keeps the same option parts.
+        let multiple = model.view().multiple;
+        let block = self.bindings.cell([multiple.dependency()], {
+            let multiple = multiple.clone();
+            move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if multiple.get_val() {
+                    0.
+                } else {
+                    4.
+                })
+            }
+        });
+        self.root.pad_top(&block).pad_bottom(&block);
+        self.root
+            .pad_left(&self.bindings.cell([multiple.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if multiple.get_val() {
+                    2.
+                } else {
+                    10.
+                })
+            }));
         self.text.visible(!text.is_empty());
         self.text
             .text(text)
@@ -118,6 +150,23 @@ impl NativeSelectOption {
         let disabled = node.disabled();
         self.root.semantic_disabled(&disabled);
         let selected = node.selected();
+        let highlighted = node.highlighted();
+        let multiple = model.view().multiple;
+        let selected = self.bindings.cell(
+            [
+                selected.dependency(),
+                highlighted.dependency(),
+                multiple.dependency(),
+            ],
+            move || {
+                if multiple.get_val() {
+                    selected.get_val()
+                } else {
+                    highlighted.get_val()
+                }
+            },
+        );
+        let paint_selected = selected.clone();
         let focused = model.view().focused;
         self.root.color(self.bindings.value(
             [selected.dependency(), focused.dependency()],
@@ -133,7 +182,7 @@ impl NativeSelectOption {
                 })
             },
         ));
-        let selected = node.selected();
+        let selected = paint_selected;
         let disabled = node.disabled();
         let focused = model.view().focused;
         ctx.provide_text_style(
@@ -163,6 +212,20 @@ impl NativeSelectOption {
             }));
         let n = node.clone();
         let version = node.version();
+        self.root.on_hovered(ctx, move |_| {
+            if let Some(model) = n.activation_model(version) {
+                model.hover_option(n.id());
+            }
+            Ok(())
+        });
+        let n = node.clone();
+        self.root.on_mouse_move(ctx, move |_| {
+            if let Some(model) = n.activation_model(version) {
+                model.hover_option(n.id());
+            }
+            Ok(())
+        });
+        let n = node.clone();
         self.root.on_activated_preserving_focus(ctx, move |e| {
             let Some(m) = n.activation_model(version) else {
                 return Ok(());

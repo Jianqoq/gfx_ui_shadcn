@@ -6,6 +6,9 @@ mod collection;
 mod group;
 mod navigation;
 mod node;
+mod popup;
+#[cfg(test)]
+mod popup_tests;
 mod scrolling;
 #[cfg(test)]
 mod tests;
@@ -69,8 +72,10 @@ struct Inner {
     cursor: Cell<Option<ElementId>>,
     anchor: Cell<Option<ElementId>>,
     typing: RefCell<navigation::Typeahead>,
+    popup: popup::Popup,
     scroll: super::scroll::Scroll,
     list_indices: RefCell<HashMap<ElementId, usize>>,
+    list_order: RefCell<Vec<ElementId>>,
 }
 #[derive(Clone)]
 pub(super) struct Model(Rc<Inner>);
@@ -120,8 +125,7 @@ impl NativeSelectContext {
         Ok(())
     }
     pub fn close(&self) -> anyhow::Result<()> {
-        self.model()?.0.view.open.set_if_changed(false);
-        Ok(())
+        self.model()?.dismiss_popup()
     }
 }
 impl Model {
@@ -146,8 +150,10 @@ impl Model {
             cursor: Cell::new(None),
             anchor: Cell::new(None),
             typing: RefCell::default(),
+            popup: popup::Popup::default(),
             scroll: super::scroll::Scroll::default(),
             list_indices: RefCell::default(),
+            list_order: RefCell::default(),
         }));
         let lease = Lease(model.clone());
         ctx.on_unmount(root.id(), move |_| {
@@ -240,8 +246,8 @@ impl Model {
             self.0.view.disabled.set_if_changed(s.disabled.get_val());
             self.0.view.required.set_if_changed(s.required.get_val());
             self.0.view.invalid.set_if_changed(s.invalid.get_val());
-            if s.disabled.get_val() || s.multiple.get_val() {
-                self.0.view.open.set_if_changed(false);
+            if s.multiple.get_val() {
+                self.discard_popup();
             }
             self.invalidate();
             self.publish(false);
@@ -291,24 +297,16 @@ impl Model {
         change(&mut self.0.selection.borrow_mut());
         self.publish(true);
     }
-    pub fn toggle_open(&self) {
-        if !self.0.view.disabled.get_val() && !self.0.view.multiple.get_val() {
-            let open = !self.0.view.open.get_val();
-            self.0.view.open.set_if_changed(open);
-            if open {
-                self.reveal_selection();
-            }
-        }
-    }
     pub fn retire(&self) {
         if self.0.alive.replace(false) {
+            self.discard_popup();
             self.0.bindings.clear();
             self.0.configuration.take();
             self.0.nodes.borrow_mut().clear();
             self.0.groups.borrow_mut().clear();
             self.0.list_indices.borrow_mut().clear();
+            self.0.list_order.borrow_mut().clear();
             self.0.scroll.retire();
-            self.0.view.open.set_if_changed(false);
         }
     }
 }

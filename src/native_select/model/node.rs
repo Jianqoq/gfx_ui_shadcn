@@ -12,6 +12,7 @@ pub(super) struct Entry {
     pub hidden: StateCell<bool>,
     pub group_id: Cell<Option<ElementId>>,
     pub selected: StateCell<bool>,
+    pub highlighted: StateCell<bool>,
     pub effective_disabled: StateCell<bool>,
     context: NativeSelectContext,
     bindings: Bindings,
@@ -62,6 +63,7 @@ impl Node {
             hidden,
             group_id: Cell::new(None),
             selected: StateCell::new(false),
+            highlighted: StateCell::new(false),
             effective_disabled: StateCell::new(false),
             context: model.context(),
             bindings: Bindings::default(),
@@ -158,6 +160,9 @@ impl Node {
     pub fn id(&self) -> ElementId {
         self.0.data.borrow().key
     }
+    pub fn highlighted(&self) -> StateCell<bool> {
+        self.0.highlighted.clone()
+    }
     pub fn selected(&self) -> StateCell<bool> {
         self.0.selected.clone()
     }
@@ -222,6 +227,7 @@ impl Node {
     }
     pub fn retire(&self) {
         if self.0.alive.replace(false) {
+            self.0.highlighted.set_if_changed(false);
             self.0.bindings.clear();
             if let Ok(m) = self.0.context.model() {
                 let id = self.id();
@@ -231,8 +237,9 @@ impl Node {
                     .get(&id)
                     .is_some_and(|w| w.ptr_eq(&Rc::downgrade(&self.0)))
                 {
-                    m.0.nodes.borrow_mut().remove(&id);
-                    m.availability_changed();
+                    // Withdraw actual identity immediately; the popup's separately serialized
+                    // list index may now resolve to the following live option.
+                    m.withdraw_option(id);
                 }
             }
         }

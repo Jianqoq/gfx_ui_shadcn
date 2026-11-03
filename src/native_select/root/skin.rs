@@ -211,6 +211,11 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .inset_top(px(0.))
         .translate(&s.matrix)
         .color(Color::WHITE)
+        .border_color(Color::rgb(118, 118, 118))
+        .border_widths(&b.cell([view.multiple.dependency()], {
+            let multiple = view.multiple.clone();
+            move || BorderWidths::all(if multiple.get_val() { 0. } else { 1. })
+        }))
         .clip_children(true)
         .flex_direction(flex_column());
     s.inner.list.visible(

@@ -6,6 +6,11 @@ impl Model {
         if self.0.configuration.borrow().is_none() {
             return Ok(());
         }
+        // Disabling a native open select triggers blur/cancel and applies its cached preview.
+        // Run the fallible notification at the normal prepare barrier, never inside a State watcher.
+        if self.0.view.disabled.get_val() && self.0.view.open.get_val() {
+            self.dismiss_popup()?;
+        }
         let stamp = (ctx.tree.structure_generation(), self.0.epoch.get());
         if self.0.prepared.get() == Some(stamp) && self.0.initialized.get() {
             return Ok(());
@@ -26,6 +31,7 @@ impl Model {
             .collect();
         let mut next = Vec::new();
         let mut list_indices = HashMap::new();
+        let mut list_order = Vec::new();
         let mut stack = vec![(self.0.owner, None)];
         let mut measurement = Vec::new();
         let mut group_measurement = Vec::new();
@@ -34,6 +40,7 @@ impl Model {
             let group = groups.get(&id).cloned().or(parent_group);
             if groups.contains_key(&id) || live.contains_key(&id) {
                 list_indices.insert(id, list_indices.len());
+                list_order.push(id);
             }
             if self.0.view.multiple.get_val()
                 && let Some(g) = groups.get(&id)
@@ -98,6 +105,8 @@ impl Model {
             }
         }
         self.0.list_indices.replace(list_indices);
+        self.0.list_order.replace(list_order);
+        self.refresh_popup_candidate();
         self.0.view.has_groups.set_if_changed(!groups.is_empty());
         self.0
             .view
@@ -116,5 +125,24 @@ impl Model {
         self.publish(self.0.initialized.get());
         self.0.prepared.set(Some(stamp));
         Ok(())
+    }
+}
+
+impl Model {
+    pub(super) fn withdraw_option(&self, id: ElementId) {
+        self.0.nodes.borrow_mut().remove(&id);
+        let index = self
+            .0
+            .selection
+            .borrow()
+            .options
+            .iter()
+            .position(|o| o.key == id);
+        if let Some(index) = index {
+            self.0.selection.borrow_mut().remove(index);
+        }
+        self.availability_changed();
+        self.refresh_popup_candidate();
+        self.publish(self.0.initialized.get());
     }
 }

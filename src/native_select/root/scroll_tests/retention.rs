@@ -1,62 +1,11 @@
 //! Scroll-only frames preserve shaping and native identity.
 use super::*;
-#[component(hierarchy:root {a b c})]
-struct RetainedRows {
-    #[child]
-    root: Rect,
-    #[child]
-    a: crate::native_select::NativeSelectOption,
-    #[child]
-    b: crate::native_select::NativeSelectOption,
-    #[child]
-    c: crate::native_select::NativeSelectOption,
-}
-#[component(hierarchy:root {select})]
-struct RetainedScene {
-    #[child]
-    root: Rect,
-    #[child]
-    select: NativeSelect<RetainedRows>,
-}
 #[test]
 fn scrolling_preserves_prepared_glyphs_and_rejects_invalid_or_retired_updates() {
     let context = with_build_context(|ctx| {
-        ctx.font_system
-            .db_mut()
-            .load_font_data(crate::theme::FONT_INTER.to_vec());
-        let mut scene = RetainedScene::build(ctx).unwrap();
-        scene
-            .root
-            .width(pct(100.))
-            .height(pct(100.))
-            .align_items(align_start());
-        let theme = Theme::default();
-        theme.provide_text_style(ctx, scene.id()).unwrap();
-        let state = NativeSelectState::multiple(vec!["a".into()]);
-        scene
-            .select
-            .configure(
-                ctx,
-                &theme,
-                &state,
-                NativeSelectProps::default(),
-                NativeSelectEvents::default(),
-            )
-            .unwrap();
+        let mut scene =
+            super::super::test_scene::setup(ctx, &NativeSelectState::multiple(vec!["a".into()]));
         let context = scene.select.context();
-        let rows = scene.select.body_mut();
-        for (part, value, text) in [
-            (&mut rows.a, "a", "Apple"),
-            (&mut rows.b, "b", "Banana"),
-            (&mut rows.c, "c", "Cherry"),
-        ] {
-            part.configure(
-                ctx,
-                &context,
-                crate::native_select::NativeSelectOptionProps::new(value, text),
-            )
-            .unwrap();
-        }
         frames::idle(scene.as_mut(), ctx, (760., 540.)).unwrap();
         let topology = ctx.tree.structure_generation();
         let text_id = scene.select.body_mut().a.text.id();
