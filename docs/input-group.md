@@ -140,8 +140,9 @@ puts an addon before an input even when it follows the input in the authored tre
 Taffy/native layout retains authored order. Reparenting children or inventing part-specific Tab
 handlers would violate the source's independent keyboard order. General visual ordering must be
 implemented at the native layout boundary without maintaining a Taffy fork. Block/intrinsic sizing,
-opacity overflow, broader custom-control participation, SVG inheritance, transitions, nested
-combobox border inheritance and provider/full-raster acceptance remain explicit review axes.
+general descendant opacity overflow, broader custom-control participation, SVG inheritance,
+transitions, nested combobox border inheritance and provider/full-raster acceptance remain explicit
+review axes.
 The source-install and full-parity gates stay closed while these requirements are outstanding.
 
 
@@ -166,19 +167,24 @@ Explicit caller-supplied parent border inheritance remains a separate compositio
 
 ## Current complete composition run
 
-The current real-window run covers all 96 official scenes / 396 states. It records 672 strict
-differences: 520 geometry fields, 36 focus outcomes and 116 paint samples. Activation counts,
+The current real-window run covers all 96 official scenes / 396 states. It records 556 strict
+differences: 520 geometry fields, 12 focus outcomes and 24 paint samples. Activation counts,
 input values, read-only/disabled/invalid state have no recorded differences in this scope.
 This is a failing composition gate, not full component acceptance.
 
+Before the general core root-alias hit and opacity-ring fixes, the same unchanged browser oracle
+recorded 672 differences (520 geometry / 36 focus / 116 paint). The fresh native matrix removes all
+24 protruding-addon click focus differences and 92 paint differences, including the disabled outer
+error ring samples. No source expectations or component coordinates were changed. The independent
+48-scene / 240-state Button/Text parts matrix was also recaptured and still has zero differences
+in its behavior, geometry and paint-sample gate; it does not establish full component parity.
+
 Most geometry differences come from missing general order-first/order-last projection and
-single-line block-layout intrinsic floors. Twenty-four focus differences occur when clicking
-addon padding that protrudes outside the parent group; overflow hit routing needs investigation.
-The other twelve focus differences are browser chrome traversal versus native window Tab wrapping
-when no earlier control is eligible. That window-level distinction must not be disguised with
-component-specific key handlers. Paint samples include dependent layout/focus differences and
-clipped outer error rings inside Nova disabled opacity scopes. These are concrete next actions;
-the verifier does not filter them or compensate their expected bounds.
+single-line block-layout intrinsic floors. The remaining twelve focus differences are browser
+chrome traversal versus native window Tab wrapping when no earlier control is eligible. That
+window-level distinction must not be disguised with component-specific key handlers. Remaining
+paint samples cover block-layout bounds and ordinary Input focus-ring composition. The verifier
+does not filter them or compensate their expected bounds.
 
 The contact sheet preserves actual source/native pixels at original scale and deliberately shows
 remaining gaps. `InputGroup` stays in_progress and unavailable to the source installer.
@@ -197,11 +203,21 @@ whose data-disabled is false. The source capture additionally verifies .5 addon 
 such nested scenes. The initial nearest-group shortcut failed a focused native regression and is
 replaced by ancestor aggregation; the condition applies once, not once per matching ancestor.
 
-The protruding-addon click discrepancy is now localized: the generated component hit-test
-wrapper delegates its root widget only after a root-rectangle hit. A direct DynChildren already
-supports overflow-visible hits, but an alias around it prevents that runtime subtree from being
-queried outside the root rectangle. The next fix belongs to general macro delegation and its
-alias/clip regression coverage, not to Input Group coordinate compensation.
+The protruding-addon click discrepancy was a core generated hit-test delegation bug: a root alias
+queried its wrapped widget only after a root-rectangle hit, while the direct DynChildren already
+supported overflow-visible private descendants. The general macro now delegates outside the root
+box with the inherited clip, leaving the wrapped widget to enforce its own private child boundary.
+Four regressions, including the failed-first overflow case, cover multiple aliases and mixed
+authored/runtime descendants,
+declared/inherited clips, an explicit ancestor clip and hidden/disabled roots. No component-local
+hit targets, layout padding or focus shortcuts are added.
+
+Nova's disabled outer error ring was also painted correctly before being cut off by its own core
+opacity mask. The native surface now unions its live ring and shadow outsets, including antialias
+fringes, rather than masking an outside ring with the root-only rounded rectangle. Focused
+regressions cover live width, zero/cleared rings and simultaneous shadow/ring removal. This fixes
+that surface's own ring; arbitrary descendant overflow and backdrop sampling retain their separate
+review axes. Both core fixes are pinned through the ordinary Git dependency and version lock.
 
 
 ## Reproducible byte-pinned inputs
