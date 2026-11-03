@@ -1,5 +1,5 @@
 //! Foreground textarea resize affordance; preserves focus and owns its drag transaction.
-use super::{Mode, TextFieldState};
+use super::TextFieldState;
 use crate::{
     bindings::Bindings,
     theme::{Theme, alpha},
@@ -20,10 +20,10 @@ pub(super) fn install(
     scope: &Bindings,
     theme: &Theme,
     state: &TextFieldState,
-    mode: Mode,
+    resizable: bool,
 ) -> gfx_ui::errors::Result<()> {
     let user_height = StateCell::new(None::<f32>);
-    if mode == Mode::Multiline {
+    if resizable {
         let h = user_height.clone();
         root.height(&scope.cell([h.dependency()], move || {
             h.get_val().map_or(
@@ -33,7 +33,7 @@ pub(super) fn install(
         }));
     }
     resize
-        .visible(mode == Mode::Multiline)
+        .visible(resizable)
         .width(px(8.0))
         .height(px(8.0))
         .position(absolute())
@@ -56,7 +56,7 @@ pub(super) fn install(
     scope.watch(&state.disabled, move |disabled| {
         enabled.set_enabled(!disabled)
     });
-    if mode == Mode::Multiline {
+    if resizable {
         let drag = Rc::new(std::cell::Cell::new((0.0_f32, 64.0_f32, None::<f32>)));
         resize.on_mouse_down(ctx, MouseButton::Left, |_| Ok(()));
         let start = drag.clone();

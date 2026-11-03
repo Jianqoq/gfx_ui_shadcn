@@ -264,7 +264,7 @@ mod tests {
             for support in [component, "text_field", "form"] {
                 assert!(closure.contains(support), "{component} lost {support}");
             }
-            for unrelated in [unrelated, "select", "radio_group"] {
+            for unrelated in [unrelated, "input_group", "select", "radio_group"] {
                 assert!(
                     !closure.contains(unrelated),
                     "{component} unnecessarily installs {unrelated}"

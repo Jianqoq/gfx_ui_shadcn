@@ -1,9 +1,9 @@
 # Input Group port
 
-The fixed official Base export surface contains six parts. Native `InputGroupButton` and
-`InputGroupText` are implemented. `InputGroup`, `InputGroupAddon`, `InputGroupInput` and
-`InputGroupTextarea` are still required. The component remains in_progress, has no source-install
-module and is not verified. This milestone does not replace the full six-part contract.
+All six fixed official Base parts now have native implementations: `InputGroup`, `InputGroupAddon`,
+`InputGroupButton`, `InputGroupText`, `InputGroupInput` and `InputGroupTextarea`. The component remains
+in_progress, has no source-install module and is not verified. The composition acceptance gate
+records remaining visual ordering/layout differences; six exported parts do not establish parity.
 
 ## Installed defaults versus documentation-site styling
 
@@ -64,8 +64,10 @@ axis, independent of the sample's authored 16px SVG.
   activation counts, pressed translation, dimensions, fill/ring/shadow pixels and separately recorded
   text/vector raster deltas. This is Button/Text evidence, not a complete Input Group rendering.
 
-Next implement the remaining four native parts with the existing shared editor, not a second
-buffer/history/IME implementation. Root state must aggregate actual descendant state: Nova has
+The grouped input wrappers use the existing Input/Textarea editor, history, IME, selection and
+form adapter. They alias the same native element; the source wrapper skin removes its own border,
+radius, fill and ring. Grouped textarea retains multiline/content sizing while disabling its
+resize affordance. Root state aggregates registered descendant Input/Textarea/Button state: Nova has
 its own disabled background and group opacity; Vega does not use that Nova-only rule. Group focus
 rings respond to input-group-control focus-visible, and any slotted invalid descendant supplies
 invalid paint. A disabled button can affect group paint without disabling an enabled input.
@@ -106,3 +108,97 @@ geometry or paint-sample differences. Glyph/vector raster differences are record
 and do not establish full raster parity or full component completion.
 
 ![Actual native and browser parts at original pixel scale](screenshots/input-group-parts-comparison.png)
+
+## Composition architecture and remaining acceptance
+
+`input_group_context` is shared structural support. It has no dependency on public Input Group
+wrappers. The first implementation put that support under `input_group::context`; an actual CLI
+regression then found that installing bare Input also installed Textarea through the composition
+module. Splitting the support module fixes the dependency direction. The existing failed-first
+source-install test now additionally rejects unintended Input Group installation for either bare
+input wrapper. This is an isolation root-cause fix, not a relaxed installer check.
+
+Family preparation recomputes on committed hierarchy, registered state or data-attribute changes;
+geometry-only frames reuse facts. Invalid paint requires a present data-slot, including an empty
+one. Focus paint requires the exact grouped-control slot. Disabled state aggregates through nested
+groups, while direct addon alignment and direct input padding selectors remain immediate-child
+rules. Authored data-disabled on a group is separate from a disabled descendant.
+
+Addon clicking queries the live immediate parent's first single-line input. Its query reader has
+weak leases and validates window ownership; it does not retain a widget or a last-layout target.
+The query keeps depth-first authored order and does not filter disabled inputs. Accepted native
+focus requests retain the editor's normal availability checks. A caller click handler replaces
+this default, and the addon does not acquire a keyboard Tab stop.
+
+`examples/input_groups.rs` creates actual native windows for the official composition cases.
+`tools/check_input_groups.py` checks actual focus/activation, values, availability, bounds and
+root paint samples. It reports differences instead of adjusting the source order or expected
+geometry. Reports remain separate from recording completion and full component verification.
+
+The prefix capture confirms an outstanding general visual-order gap: source CSS order-first
+puts an addon before an input even when it follows the input in the authored tree. Current
+Taffy/native layout retains authored order. Reparenting children or inventing part-specific Tab
+handlers would violate the source's independent keyboard order. General visual ordering must be
+implemented at the native layout boundary without maintaining a Taffy fork. Block/intrinsic sizing,
+opacity overflow, broader custom-control participation, SVG inheritance, transitions, nested
+combobox border inheritance and provider/full-raster acceptance remain explicit review axes.
+The source-install and full-parity gates stay closed while these requirements are outstanding.
+
+
+## Actual installed selector priority
+
+`capture-input-group-focus.mjs` records eight official-source combobox-ancestor scenes / 28
+resting, input-focus, button-focus and outside-focus states. The installed :has(slotted-invalid)
+and :has(grouped-control:focus-visible) selectors have higher specificity than the ancestor's
+focus-within rule. Their error/input focus rings therefore remain visible inside this ancestor.
+Only the lower-priority default border inherits the parent's border while another child owns
+focus. In the default theme this is visibly different in dark mode: the parent border is white
+at 10% alpha while input border is white at 15% alpha.
+
+An initial native unconditional ancestor suppression failed a focused regression. Native state
+now distinguishes an exact grouped input's focus from any descendant's actual focus, including
+pointer-focused buttons, and preserves the installed selector priority. The source-backed palette
+regression validates all 28 states. Canvas source bytes are unpremultiplied; comparisons use
+premultiplied color plus alpha so a one-bit coverage rounding at 10% alpha is not mistaken for a
+ten-level RGB color error. This does not establish full native provider/raster acceptance.
+Explicit caller-supplied parent border inheritance remains a separate composition review axis.
+
+
+## Current complete composition run
+
+The current real-window run covers all 96 official scenes / 396 states. It records 672 strict
+differences: 520 geometry fields, 36 focus outcomes and 116 paint samples. Activation counts,
+input values, read-only/disabled/invalid state have no recorded differences in this scope.
+This is a failing composition gate, not full component acceptance.
+
+Most geometry differences come from missing general order-first/order-last projection and
+single-line block-layout intrinsic floors. Twenty-four focus differences occur when clicking
+addon padding that protrudes outside the parent group; overflow hit routing needs investigation.
+The other twelve focus differences are browser chrome traversal versus native window Tab wrapping
+when no earlier control is eligible. That window-level distinction must not be disguised with
+component-specific key handlers. Paint samples include dependent layout/focus differences and
+clipped outer error rings inside Nova disabled opacity scopes. These are concrete next actions;
+the verifier does not filter them or compensate their expected bounds.
+
+The contact sheet preserves actual source/native pixels at original scale and deliberately shows
+remaining gaps. `InputGroup` stays in_progress and unavailable to the source installer.
+
+![Current actual native and official composition gaps](screenshots/input-group-composition-comparison.png)
+
+
+Addon reconfiguration clears only that part's root handlers. Calling DynChildren::drop_events
+would also remove the caller's retained runtime button callbacks; a failed-first handler-ownership
+regression exposed this. Semantic invokable metadata alone did not detect the loss, so the
+regression checks real registered pointer callbacks and stable native/child identity as well.
+The fix changes the ownership boundary rather than rebuilding the caller's children.
+
+Named group-data selectors match any matching ancestor, including through a nearer named group
+whose data-disabled is false. The source capture additionally verifies .5 addon opacity in eight
+such nested scenes. The initial nearest-group shortcut failed a focused native regression and is
+replaced by ancestor aggregation; the condition applies once, not once per matching ancestor.
+
+The protruding-addon click discrepancy is now localized: the generated component hit-test
+wrapper delegates its root widget only after a root-rectangle hit. A direct DynChildren already
+supports overflow-visible hits, but an alias around it prevents that runtime subtree from being
+queried outside the root rectangle. The next fix belongs to general macro delegation and its
+alias/clip regression coverage, not to Input Group coordinate compensation.

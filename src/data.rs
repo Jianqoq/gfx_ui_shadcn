@@ -183,6 +183,18 @@ impl Reading {
     pub fn revision(&self) -> u64 {
         self.0.upgrade().map_or(0, |index| index.revision.get())
     }
+    pub fn contains(&self, id: ElementId, key: &str) -> bool {
+        let Some(index) = self.0.upgrade() else {
+            return false;
+        };
+        index.entries.borrow().get(&id).is_some_and(|owners| {
+            owners
+                .values()
+                .rev()
+                .filter_map(Weak::upgrade)
+                .any(|entry| entry.alive.get() && entry.values.borrow().get(key).is_some())
+        })
+    }
     pub fn matches(&self, id: ElementId, key: &str, value: &str) -> bool {
         let Some(index) = self.0.upgrade() else {
             return false;

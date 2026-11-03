@@ -177,3 +177,59 @@ fn dropping_a_part_releases_owned_resources_even_while_its_primitive_is_alive() 
         );
     });
 }
+
+#[test]
+fn event_time_queries_preserve_depth_first_order_and_see_reparenting_before_prepare() {
+    with_build_context(|ctx| {
+        let owner = Rect::build(ctx).unwrap();
+        let parent = Rect::build(ctx).unwrap();
+        let wrapper = Rect::build(ctx).unwrap();
+        let first = Rect::build(ctx).unwrap();
+        let second = Rect::build(ctx).unwrap();
+        let elsewhere = Rect::build(ctx).unwrap();
+        let origin = Part::<TestFamily>::new(ctx, owner.as_ref(), ()).unwrap();
+        let a = Part::<TestFamily>::new(ctx, first.as_ref(), ()).unwrap();
+        let b = Part::<TestFamily>::new(ctx, second.as_ref(), ()).unwrap();
+        a.bind_scope_source(&StateCell::new(1));
+        b.bind_scope_source(&StateCell::new(1));
+        ctx.tree
+            .set_children(parent.id(), &[wrapper.id(), second.id(), owner.id()])
+            .unwrap();
+        ctx.tree.set_children(wrapper.id(), &[first.id()]).unwrap();
+        let reading = origin.reading();
+        let input = |entry: &Entry<TestFamily>| entry.scope.get() == Some(1);
+        assert_eq!(
+            reading.first_descendant(ctx, parent.id(), input).unwrap(),
+            Some(first.id())
+        );
+        // A deferred-event selector cannot use the previous frame's prepared ancestry.
+        ctx.tree.set_children(wrapper.id(), &[]).unwrap();
+        ctx.tree
+            .set_children(elsewhere.id(), &[first.id()])
+            .unwrap();
+        assert_eq!(
+            reading.first_descendant(ctx, parent.id(), input).unwrap(),
+            Some(second.id())
+        );
+        ctx.remove(second.id()).unwrap();
+        assert_eq!(
+            reading.first_descendant(ctx, parent.id(), input).unwrap(),
+            None
+        );
+        with_build_context(|foreign| {
+            let other = Rect::build(foreign).unwrap();
+            assert!(
+                reading
+                    .first_descendant(foreign, other.id(), input)
+                    .is_err()
+            );
+        });
+        drop(origin);
+        assert_eq!(
+            reading
+                .first_descendant(ctx, elsewhere.id(), input)
+                .unwrap(),
+            None
+        );
+    });
+}

@@ -1013,3 +1013,17 @@ option/group insertion/removal invalidate it. Valid history is updated before in
 when host callbacks or controlled restoration later change actual values. Empty/invalid history
 produces change only; a programmatic setter restoring the last-notified baseline produces neither
 event. The mixed native-key/UIA, setter, blur and removal browser oracle verifies this root policy.
+
+
+## Live structural event queries
+
+Part families share window-local weak membership, revision-keyed preparation and node-retirement
+cleanup. An event-time query uses the current validated BuildContext hierarchy in authored
+depth-first order. It must not consult cached layout facts or retain a previously configured
+control as its permanent target. Query readers validate the originating window and become inert
+when their owning part retires. Traversal uses one reusable stack, without a child-vector
+allocation for every visited node. Input Group addon focusing is the first consumer.
+
+Support consumed by a bare native control must not import a larger public composition module.
+Input Group selector support lives independently so Input and Textarea can each still be copied
+by the source installer without copying the other wrapper or the entire Input Group composition.

@@ -189,6 +189,13 @@ impl<F: Family> Part<F> {
             .ok_or_else(|| anyhow::anyhow!("{} window has retired", F::NAME))?
             .refresh(ctx)
     }
+    pub fn reading(&self) -> Reading<F> {
+        Reading {
+            index: self.index.clone(),
+            owner: Rc::downgrade(&self.entry),
+            window: self.window.clone(),
+        }
+    }
     pub fn kind(&self) -> F::Kind {
         self.entry.kind
     }
@@ -206,6 +213,47 @@ impl<F: Family> Part<F> {
                 index.changed();
             }
         });
+    }
+}
+
+pub(crate) struct Reading<F: Family> {
+    index: Weak<Index<F>>,
+    owner: Weak<Entry<F>>,
+    window: LayoutTreeScope,
+}
+impl<F: Family> Reading<F> {
+    pub fn first_descendant(
+        &self,
+        ctx: &BuildContext,
+        parent: ElementId,
+        matches: impl Fn(&Entry<F>) -> bool,
+    ) -> anyhow::Result<Option<ElementId>> {
+        anyhow::ensure!(
+            self.window == *ctx.tree.scope(),
+            "{} selector belongs to another window",
+            F::NAME
+        );
+        if self.owner.upgrade().is_none_or(|e| !e.alive.get()) {
+            return Ok(None);
+        }
+        let Some(index) = self.index.upgrade() else {
+            return Ok(None);
+        };
+        let entries = index.entries.borrow();
+        let mut pending: Vec<_> = ctx.tree.node(parent)?.child_ids().collect();
+        pending.reverse();
+        while let Some(id) = pending.pop() {
+            if let Some(entry) = entries.get(&id).and_then(Weak::upgrade)
+                && entry.alive.get()
+                && matches(&entry)
+            {
+                return Ok(Some(id));
+            }
+            let start = pending.len();
+            pending.extend(ctx.tree.node(id)?.child_ids());
+            pending[start..].reverse();
+        }
+        Ok(None)
     }
 }
 

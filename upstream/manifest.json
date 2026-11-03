@@ -995,10 +995,15 @@
       "native_module": null,
       "semantic_tests": [
         "tests/input_group_button.rs",
-        "src/input_group/tests.rs"
+        "src/input_group/tests.rs",
+        "tests/input_group.rs",
+        "src/input_group_context/tests.rs",
+        "src/input_group/group.rs",
+        "src/part_index/tests.rs"
       ],
       "visual_captures": [
-        "docs/screenshots/input-group-parts-comparison.png"
+        "docs/screenshots/input-group-parts-comparison.png",
+        "docs/screenshots/input-group-composition-comparison.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

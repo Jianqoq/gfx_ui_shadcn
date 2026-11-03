@@ -1,0 +1,585 @@
+{
+  "browser": "156.0.8078.80",
+  "sources": {
+    "upstream/base/input-group.tsx": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/input-groups.tsx": "0a1bb0816daddb4ed34431796ed03986347d49cee7c10a6127d47d73c6a9b41a",
+    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
+    "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
+    "reference/capture-input-group-focus.mjs": "e1ed6f10689aabdab86565b73f8ec774ebb7dc21ddf43332cae34f534cadf448"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "name": "invalid",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(0.577 0.245 27.325)",
+            "borderRgba": [
+              231,
+              0,
+              11,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.577 0.217662 0.112464 / 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.577 0.245 27.325)",
+            "borderRgba": [
+              231,
+              0,
+              11,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.577 0.217662 0.112464 / 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(0.577 0.245 27.325)",
+            "borderRgba": [
+              231,
+              0,
+              11,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.577 0.217662 0.112464 / 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "name": "button-xs",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(0.922 0 0)",
+            "borderRgba": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "none"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.708 0 0)",
+            "borderRgba": [
+              161,
+              161,
+              161,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "button",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": false,
+            "focused": "action",
+            "border": "oklch(0.922 0 0)",
+            "borderRgba": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.145 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(0.922 0 0)",
+            "borderRgba": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "none"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "name": "invalid",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(0.704 0.191 22.216)",
+            "borderRgba": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217 / 0.4) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.704 0.191 22.216)",
+            "borderRgba": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217 / 0.4) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(0.704 0.191 22.216)",
+            "borderRgba": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217 / 0.4) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "name": "button-xs",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(1 0 0 / 0.15)",
+            "borderRgba": [
+              255,
+              255,
+              255,
+              38
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "none"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.556 0 0)",
+            "borderRgba": [
+              115,
+              115,
+              115,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "button",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": false,
+            "focused": "action",
+            "border": "oklch(1 0 0 / 0.1)",
+            "borderRgba": [
+              245,
+              255,
+              255,
+              26
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.985 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(1 0 0 / 0.15)",
+            "borderRgba": [
+              255,
+              255,
+              255,
+              38
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "none"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "name": "invalid",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(0.577 0.245 27.325)",
+            "borderRgba": [
+              231,
+              0,
+              11,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.577 0.217662 0.112464 / 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.577 0.245 27.325)",
+            "borderRgba": [
+              231,
+              0,
+              11,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.577 0.217662 0.112464 / 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(0.577 0.245 27.325)",
+            "borderRgba": [
+              231,
+              0,
+              11,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.577 0.217662 0.112464 / 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "name": "button-xs",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(0.922 0 0)",
+            "borderRgba": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.708 0 0)",
+            "borderRgba": [
+              161,
+              161,
+              161,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.708 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "button",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": false,
+            "focused": "action",
+            "border": "oklch(0.922 0 0)",
+            "borderRgba": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.145 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(0.922 0 0)",
+            "borderRgba": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(0.922 0 0)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "name": "invalid",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(0.704 0.191 22.216)",
+            "borderRgba": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217 / 0.4) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.704 0.191 22.216)",
+            "borderRgba": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217 / 0.4) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(0.704 0.191 22.216)",
+            "borderRgba": [
+              255,
+              100,
+              103,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217 / 0.4) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "name": "button-xs",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": null,
+            "border": "oklch(1 0 0 / 0.15)",
+            "borderRgba": [
+              255,
+              255,
+              255,
+              38
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "input",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": true,
+            "focused": "control",
+            "border": "oklch(0.556 0 0)",
+            "borderRgba": [
+              115,
+              115,
+              115,
+              255
+            ],
+            "hasRing": true,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.556 0 0 / 0.5) 0px 0px 0px 3px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "button",
+          "state": {
+            "focusWithin": true,
+            "controlFocus": false,
+            "focused": "action",
+            "border": "oklch(1 0 0 / 0.1)",
+            "borderRgba": [
+              245,
+              255,
+              255,
+              26
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.985 0 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        },
+        {
+          "op": "outside",
+          "state": {
+            "focusWithin": false,
+            "controlFocus": false,
+            "focused": "outside",
+            "border": "oklch(1 0 0 / 0.15)",
+            "borderRgba": [
+              255,
+              255,
+              255,
+              38
+            ],
+            "hasRing": false,
+            "parentBorder": "oklch(1 0 0 / 0.1)",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px"
+          }
+        }
+      ],
+      "nestedAddonOpacity": "0.5"
+    }
+  ]
+}

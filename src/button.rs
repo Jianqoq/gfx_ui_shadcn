@@ -53,7 +53,7 @@ impl ButtonEvents {
         }
     }
 }
-#[component(hierarchy:root {surface {leading label trailing} ring},initialize:initialize)]
+#[component(hierarchy:root {surface {leading label trailing} ring},initialize:initialize,prepare:prepare)]
 pub struct Button {
     #[child]
     pub root: Rect,
@@ -78,11 +78,21 @@ pub struct Button {
     data: Option<crate::data::Provider>,
     #[default(None)]
     group: Option<ButtonGroupItem>,
+    #[default(None)]
+    input_group: Option<crate::input_group_context::Part>,
 }
 impl Button {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
+        self.input_group = Some(crate::input_group_context::Part::new(
+            ctx,
+            self.root.as_ref(),
+            crate::input_group_context::Kind::Button,
+        )?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.input_group.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -135,6 +145,22 @@ impl Button {
             ctx,
             &gfx_ui::var::State::new(crate::data::Attributes::default().with("slot", "button")),
         )?;
+        let part = self.input_group.as_ref().unwrap();
+        part.bindings.clear();
+        let d = disabled.clone();
+        let i = invalid.clone();
+        let actual_focus = StateCell::new(ctx.scene.is_focused(self.id()));
+        let f = actual_focus.clone();
+        let scope = part.bindings.cell(
+            [d.dependency(), i.dependency(), f.dependency()],
+            move || crate::input_group_context::Scope {
+                disabled: d.get_val(),
+                invalid: i.get_val(),
+                focused: f.get_val() && !d.get_val(),
+                ..Default::default()
+            },
+        );
+        part.bind_scope_source(scope.as_state());
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
@@ -145,6 +171,15 @@ impl Button {
             &disabled,
             props.activation_keys,
         );
+        let focus = actual_focus.clone();
+        self.root.on_focused(ctx, move |_| {
+            focus.set_if_changed(true);
+            Ok(())
+        });
+        self.root.on_blurred(ctx, move |_| {
+            actual_focus.set_if_changed(false);
+            Ok(())
+        });
         let tokens = theme.tokens.clone();
         let state = self.control.state.clone();
         let variant = variant_source.clone();

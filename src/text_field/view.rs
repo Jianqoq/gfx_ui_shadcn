@@ -55,7 +55,7 @@ fn palette(t: Tokens, style: Style, focused: bool, disabled: bool, invalid: bool
         },
     }
 }
-#[component(hierarchy:root {surface {viewport {content {text placeholder} caret}} ring resize},initialize:initialize)]
+#[component(hierarchy:root {surface {viewport {content {text placeholder} caret}} ring resize},initialize:initialize,prepare:prepare)]
 pub struct TextControl {
     #[child]
     pub root: Rect,
@@ -87,6 +87,12 @@ pub struct TextControl {
     group: Option<ButtonGroupItem>,
     #[default(None)]
     pub(super) window: Option<gfx_ui::layout::LayoutTreeScope>,
+    #[default(false)]
+    pub(crate) input_group: bool,
+    #[default(None)]
+    part: Option<crate::input_group_context::Part>,
+    #[default(None)]
+    data: Option<crate::data::Provider>,
     #[default(Rc::new(std::cell::RefCell::new(std::rc::Weak::new())))]
     pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
@@ -96,7 +102,16 @@ impl TextControl {
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
+        self.part = Some(crate::input_group_context::Part::new(
+            ctx,
+            self.root.as_ref(),
+            crate::input_group_context::Kind::Control,
+        )?);
+        self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.part.as_ref().unwrap().prepare(ctx)
     }
     pub(crate) fn configure(
         self: &mut Box<Self>,
@@ -115,6 +130,20 @@ impl TextControl {
         if props.accessible_name.trim().is_empty() {
             return Err(anyhow::anyhow!("Input requires an accessible name").into());
         }
+        self.data.as_ref().unwrap().bind(
+            ctx,
+            &gfx_ui::var::State::new(crate::data::Attributes::default().with(
+                "slot",
+                if self.input_group {
+                    "input-group-control"
+                } else if mode == Mode::SingleLine {
+                    "input"
+                } else {
+                    "textarea"
+                },
+            )),
+        )?;
+        self.part.as_ref().unwrap().bindings.clear();
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
@@ -149,7 +178,9 @@ impl TextControl {
         if mode == Mode::SingleLine {
             self.root.height(&height);
         } else {
-            self.root.min_height(px(64.0));
+            self.root
+                .height(gfx_ui::lib::taffy::Dimension::auto())
+                .min_height(px(64.0));
         }
         super::resize::install(
             ctx,
@@ -158,7 +189,7 @@ impl TextControl {
             &self.bindings,
             theme,
             state,
-            mode,
+            mode == Mode::Multiline && !self.input_group,
         )?;
         self.surface
             .width(pct(100.0))
@@ -175,7 +206,48 @@ impl TextControl {
             .pad_right(px(10.0))
             .pad_top(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
             .pad_bottom(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
-            .border_widths(BorderWidths::all(1.0));
+            .border_widths(BorderWidths::all(if self.input_group { 0.0 } else { 1.0 }));
+        let facts = self.part.as_ref().unwrap().facts();
+        let f = facts.clone();
+        self.surface
+            .pad_left(&self.bindings.cell([f.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().inline_start {
+                    6.0
+                } else {
+                    10.0
+                })
+            }));
+        let f = facts.clone();
+        self.surface
+            .pad_right(&self.bindings.cell([f.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().inline_end {
+                    6.0
+                } else {
+                    10.0
+                })
+            }));
+        let f = facts.clone();
+        self.surface
+            .pad_top(&self.bindings.cell([f.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_end {
+                    12.0
+                } else if mode == Mode::SingleLine {
+                    4.0
+                } else {
+                    8.0
+                })
+            }));
+        let f = facts.clone();
+        self.surface
+            .pad_bottom(&self.bindings.cell([f.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_start {
+                    12.0
+                } else if mode == Mode::SingleLine {
+                    4.0
+                } else {
+                    8.0
+                })
+            }));
         self.viewport
             .color(Color::TRANSPARENT)
             .width(pct(100.0))
@@ -230,6 +302,24 @@ impl TextControl {
         self.current.replace(Rc::downgrade(&model));
         self.root.semantic_required(&state.required);
         model.focused.set(ctx.scene.is_focused(self.root.id()));
+        let disabled = state.disabled.clone();
+        let invalid = state.invalid.clone();
+        let focused = model.focused.clone();
+        let part = self.part.as_ref().unwrap();
+        let scope = part.bindings.cell(
+            [
+                disabled.dependency(),
+                invalid.dependency(),
+                focused.dependency(),
+            ],
+            move || crate::input_group_context::Scope {
+                disabled: disabled.get_val(),
+                invalid: invalid.get_val(),
+                focused: focused.get_val() && !disabled.get_val(),
+                multiline: mode == Mode::Multiline,
+            },
+        );
+        part.bind_scope_source(scope.as_state());
         model
             .handle
             .selection()
@@ -250,6 +340,7 @@ impl TextControl {
         let disabled = state.disabled.clone();
         let invalid = state.invalid.clone();
         let focus = model.focused.clone();
+        let grouped = self.input_group;
         let target = self.bindings.cell(
             [
                 tokens.dependency(),
@@ -259,13 +350,19 @@ impl TextControl {
                 focus.dependency(),
             ],
             move || {
-                palette(
+                let mut colors = palette(
                     tokens.get_val(),
                     style.get_val(),
                     focus.get_val(),
                     disabled.get_val(),
                     invalid.get_val(),
-                )
+                );
+                if grouped {
+                    colors.background = Color::TRANSPARENT;
+                    colors.border = Color::TRANSPARENT;
+                    colors.ring = Color::TRANSPARENT;
+                }
+                colors
             },
         );
         let input = target.clone();
@@ -296,11 +393,13 @@ impl TextControl {
         let radius = self
             .bindings
             .cell([t.dependency(), s.dependency()], move || {
-                BorderRadius::all(
-                    t.get_val().radius * if s.get_val() == Style::Nova { 1.0 } else { 0.8 },
-                )
+                BorderRadius::all(if grouped {
+                    0.0
+                } else {
+                    t.get_val().radius * if s.get_val() == Style::Nova { 1.0 } else { 0.8 }
+                })
             });
-        let radius = if let Some(group) = &self.group {
+        let radius = if let Some(group) = self.group.as_ref().filter(|_| !grouped) {
             let borders = group.border_widths(&self.bindings, 1.0);
             self.surface.border_widths(&borders);
             // CSS border-box sizing never shrinks below padding+border. The outer native opacity
@@ -321,7 +420,13 @@ impl TextControl {
             }
             group.radius(&self.bindings, &radius, false)
         } else {
-            self.root.min_width(px(22.0));
+            self.root.min_width(px(if grouped { 20.0 } else { 22.0 }));
+            if grouped {
+                self.root
+                    .flex_grow(1.0)
+                    .flex_shrink(1.0)
+                    .flex_basis(px(0.0));
+            }
             radius
         };
         self.surface.border_radius(&radius);
