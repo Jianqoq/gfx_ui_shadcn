@@ -137,10 +137,20 @@ immutable source/glyph allocations, context selection, atomic validation and emp
 behavior. `tools/compare_item_inline.py` checks source hashes and input completion and produces
 [the native/browser contact sheet](screenshots/item-inline-links-comparison.png).
 
-This is not complete browser inline parity. Current hit/accessibility fragments use selection
-line metrics: the 14px reference link is 21px high natively versus a 17px font fragment in the
-browser, with a 2px top difference. This must be corrected through actual font-fragment metrics,
-not a fixed per-component offset. The [CSS inline height rules](https://www.w3.org/TR/CSS22/visudet.html#inline-non-replaced)
-separate font content bounds from line-box height. Hidden-link focus scrolling, full multi-fragment auto outlines,
-selection across arbitrary native widget hosts and full text raster parity remain unverified.
-The report preserves those anchor deltas and explicitly does not declare component parity.
+`Text::inline_range_geometry` now supplies actual owner-font content fragments instead of
+selection leading. All native link top/height observations in the 64 captures match within
+0.03px. The independent `text_inline_fonts` regression also matches 24 actual Chrome
+measurements: six sizes, normal/semibold weights and larger styled children. The query retains
+original glyph allocations and does not reshape or alter selection. The
+[CSS inline height rules](https://www.w3.org/TR/CSS22/visudet.html#inline-non-replaced) distinguish
+font content from line-box height; no fixed 2px offset or 4px height reduction is encoded.
+
+This is not complete browser inline parity. `compare_item_inline.py --strict-anchors` additionally
+requires every horizontal bound and currently fails the RTL Hebrew link: native width
+85.1416015625px versus browser 75.578125px. Chrome's platform-font query reports Arial for nine
+Hebrew glyphs and Inter for one space. The shared native fallback/cascade contract still needs
+verification; changing fragment height must not hide a glyph-width difference. The ordinary
+comparison retains those deltas while gating all paragraph boxes and anchor verticals.
+Hidden-link focus scrolling, full multi-fragment auto outlines, selection across arbitrary
+native widget hosts and full text raster parity also remain unverified. Component status stays
+in_progress.

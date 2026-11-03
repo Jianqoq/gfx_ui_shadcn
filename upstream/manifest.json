@@ -1062,7 +1062,10 @@
         "src/part_index/tests.rs",
         "examples/support/item_acceptance.rs",
         "tools/compare_items.py",
-        "tests/item_description.rs"
+        "tests/item_description.rs",
+        "tests/text_inline_fonts.rs",
+        "src/prose/inline/tests.rs",
+        "src/prose/inline/body/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",

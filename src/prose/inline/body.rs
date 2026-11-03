@@ -181,9 +181,10 @@ impl Widget for InlineBody {
         );
         self.text.after_compute_layout(&mut child)?;
         for anchor in &mut self.anchors {
-            anchor.geometry = self
-                .text
-                .range_geometry(anchor.spec.as_ref().unwrap().range);
+            anchor.geometry = self.text.inline_range_geometry(
+                anchor.spec.as_ref().unwrap().range,
+                child.build_context().font_system,
+            );
             anchor.after_compute_layout(&mut child)?;
         }
         Ok(info)

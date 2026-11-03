@@ -896,8 +896,11 @@ Resource retirement has focused regression coverage.
 
 A single-paragraph description now uses real shaped two-line ellipsis while preserving source
 and copy. The shared upstream shaping pin also fixes a discarded wrap-space shifting its last line.
-The entry remains in progress: a container-wide budget across multiple paragraphs/children,
-direct inline anchor rules and unrestricted host/slot composition remain incomplete;
-intermediate motion/a11y/raster cases need review.
+Explicit InlineText paragraphs share a global visual-line budget, native anchor owners and
+direct-child link styling. All 64 initial paragraph boxes and anchor font-content verticals
+match the browser; 24 additional measured font cases cover size/weight/nested-font boundaries.
+The entry remains in progress: arbitrary separate children do not merge into that inline flow;
+RTL link width, hidden-link focus scrolling, complete multi-fragment outlines and unrestricted
+host/slot composition remain open. Intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See
 [Item](item.md) for evidence, executable gates and root causes.

@@ -1,0 +1,581 @@
+{
+  "family": "Inter, sans-serif",
+  "rows": [
+    {
+      "size": 10,
+      "weight": 400,
+      "nestedSize": null,
+      "font": "10px Inter, sans-serif",
+      "line": 15,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 15
+      },
+      "anchor": {
+        "x": 24,
+        "y": 25,
+        "width": 24.921875,
+        "height": 12
+      },
+      "baseline": 35,
+      "fontAscent": 10,
+      "fontDescent": 2,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 10,
+      "weight": 400,
+      "nestedSize": 14,
+      "font": "10px Inter, sans-serif",
+      "line": 15,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 17
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 34.890625,
+        "height": 12
+      },
+      "baseline": 37,
+      "fontAscent": 10,
+      "fontDescent": 2,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 10,
+      "weight": 600,
+      "nestedSize": null,
+      "font": "600 10px Inter, sans-serif",
+      "line": 15,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 15
+      },
+      "anchor": {
+        "x": 24,
+        "y": 25,
+        "width": 25.4375,
+        "height": 12
+      },
+      "baseline": 35,
+      "fontAscent": 10,
+      "fontDescent": 2,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 10,
+      "weight": 600,
+      "nestedSize": 14,
+      "font": "600 10px Inter, sans-serif",
+      "line": 15,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 17
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 35.609375,
+        "height": 12
+      },
+      "baseline": 37,
+      "fontAscent": 10,
+      "fontDescent": 2,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 12,
+      "weight": 400,
+      "nestedSize": null,
+      "font": "12px Inter, sans-serif",
+      "line": 18,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 18
+      },
+      "anchor": {
+        "x": 24,
+        "y": 25,
+        "width": 29.90625,
+        "height": 15
+      },
+      "baseline": 37,
+      "fontAscent": 12,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 12,
+      "weight": 400,
+      "nestedSize": 16,
+      "font": "12px Inter, sans-serif",
+      "line": 18,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 20
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 39.5625,
+        "height": 15
+      },
+      "baseline": 39,
+      "fontAscent": 12,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 12,
+      "weight": 600,
+      "nestedSize": null,
+      "font": "600 12px Inter, sans-serif",
+      "line": 18,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 18
+      },
+      "anchor": {
+        "x": 24,
+        "y": 25,
+        "width": 30.53125,
+        "height": 15
+      },
+      "baseline": 37,
+      "fontAscent": 12,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 12,
+      "weight": 600,
+      "nestedSize": 16,
+      "font": "600 12px Inter, sans-serif",
+      "line": 18,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 20
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 40.421875,
+        "height": 15
+      },
+      "baseline": 39,
+      "fontAscent": 12,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 14,
+      "weight": 400,
+      "nestedSize": null,
+      "font": "14px Inter, sans-serif",
+      "line": 21,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 21
+      },
+      "anchor": {
+        "x": 24,
+        "y": 26,
+        "width": 34.890625,
+        "height": 17
+      },
+      "baseline": 40,
+      "fontAscent": 14,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 14,
+      "weight": 400,
+      "nestedSize": 18,
+      "font": "14px Inter, sans-serif",
+      "line": 21,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 22
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 44.15625,
+        "height": 17
+      },
+      "baseline": 41,
+      "fontAscent": 14,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 14,
+      "weight": 600,
+      "nestedSize": null,
+      "font": "600 14px Inter, sans-serif",
+      "line": 21,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 21
+      },
+      "anchor": {
+        "x": 24,
+        "y": 26,
+        "width": 35.609375,
+        "height": 17
+      },
+      "baseline": 40,
+      "fontAscent": 14,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 14,
+      "weight": 600,
+      "nestedSize": 18,
+      "font": "600 14px Inter, sans-serif",
+      "line": 21,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 22
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 45.171875,
+        "height": 17
+      },
+      "baseline": 41,
+      "fontAscent": 14,
+      "fontDescent": 3,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 18,
+      "weight": 400,
+      "nestedSize": null,
+      "font": "18px Inter, sans-serif",
+      "line": 27,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 27
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 44.15625,
+        "height": 21
+      },
+      "baseline": 44,
+      "fontAscent": 17,
+      "fontDescent": 4,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 18,
+      "weight": 400,
+      "nestedSize": 22,
+      "font": "18px Inter, sans-serif",
+      "line": 27,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 28
+      },
+      "anchor": {
+        "x": 24,
+        "y": 28,
+        "width": 53.109375,
+        "height": 21
+      },
+      "baseline": 45,
+      "fontAscent": 17,
+      "fontDescent": 4,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 18,
+      "weight": 600,
+      "nestedSize": null,
+      "font": "600 18px Inter, sans-serif",
+      "line": 27,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 27
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 45.171875,
+        "height": 21
+      },
+      "baseline": 44,
+      "fontAscent": 17,
+      "fontDescent": 4,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 18,
+      "weight": 600,
+      "nestedSize": 22,
+      "font": "600 18px Inter, sans-serif",
+      "line": 27,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 28
+      },
+      "anchor": {
+        "x": 24,
+        "y": 28,
+        "width": 54.4375,
+        "height": 21
+      },
+      "baseline": 45,
+      "fontAscent": 17,
+      "fontDescent": 4,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 22,
+      "weight": 400,
+      "nestedSize": null,
+      "font": "22px Inter, sans-serif",
+      "line": 33,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 33
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 53.109375,
+        "height": 26
+      },
+      "baseline": 48,
+      "fontAscent": 21,
+      "fontDescent": 5,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 22,
+      "weight": 400,
+      "nestedSize": 26,
+      "font": "22px Inter, sans-serif",
+      "line": 33,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 35
+      },
+      "anchor": {
+        "x": 24,
+        "y": 29,
+        "width": 61.765625,
+        "height": 26
+      },
+      "baseline": 50,
+      "fontAscent": 21,
+      "fontDescent": 5,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 22,
+      "weight": 600,
+      "nestedSize": null,
+      "font": "600 22px Inter, sans-serif",
+      "line": 33,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 33
+      },
+      "anchor": {
+        "x": 24,
+        "y": 27,
+        "width": 54.4375,
+        "height": 26
+      },
+      "baseline": 48,
+      "fontAscent": 21,
+      "fontDescent": 5,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 22,
+      "weight": 600,
+      "nestedSize": 26,
+      "font": "600 22px Inter, sans-serif",
+      "line": 33,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 35
+      },
+      "anchor": {
+        "x": 24,
+        "y": 29,
+        "width": 63.4375,
+        "height": 26
+      },
+      "baseline": 50,
+      "fontAscent": 21,
+      "fontDescent": 5,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 32,
+      "weight": 400,
+      "nestedSize": null,
+      "font": "32px Inter, sans-serif",
+      "line": 48,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 28,
+        "width": 74.125,
+        "height": 39
+      },
+      "baseline": 59,
+      "fontAscent": 31,
+      "fontDescent": 8,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 32,
+      "weight": 400,
+      "nestedSize": 36,
+      "font": "32px Inter, sans-serif",
+      "line": 48,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 50
+      },
+      "anchor": {
+        "x": 24,
+        "y": 30,
+        "width": 83.390625,
+        "height": 39
+      },
+      "baseline": 61,
+      "fontAscent": 31,
+      "fontDescent": 8,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 32,
+      "weight": 600,
+      "nestedSize": null,
+      "font": "600 32px Inter, sans-serif",
+      "line": 48,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 28,
+        "width": 76.421875,
+        "height": 39
+      },
+      "baseline": 59,
+      "fontAscent": 31,
+      "fontDescent": 8,
+      "emAscent": null,
+      "emDescent": null
+    },
+    {
+      "size": 32,
+      "weight": 600,
+      "nestedSize": 36,
+      "font": "600 32px Inter, sans-serif",
+      "line": 48,
+      "paragraph": {
+        "x": 24,
+        "y": 24,
+        "width": 500,
+        "height": 50
+      },
+      "anchor": {
+        "x": 24,
+        "y": 30,
+        "width": 85.96875,
+        "height": 39
+      },
+      "baseline": 61,
+      "fontAscent": 31,
+      "fontDescent": 8,
+      "emAscent": null,
+      "emDescent": null
+    }
+  ]
+}

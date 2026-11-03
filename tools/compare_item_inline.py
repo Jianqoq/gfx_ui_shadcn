@@ -1,13 +1,17 @@
 """Review actual inline captures without declaring whole-Item or browser raster parity.
 
-Paragraph bounds, input completion and source identity are gates. Anchor box differences are
-reported explicitly: prepared selection line boxes are not CSS font-fragment boxes.
+Paragraph bounds, anchor font-content verticals, input and source identity are gates.
+The optional strict gate also requires horizontal anchor bounds; remaining deltas stay explicit.
 """
 from pathlib import Path
 import hashlib
+import argparse
 import json
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--strict-anchors",action="store_true",help="also require native anchor boxes to match the browser")
+args=parser.parse_args()
 ROOT=Path(__file__).resolve().parents[1]
 reference=ROOT/"tests/fixtures/inline-descriptions-browser.json"
 digest=hashlib.sha256(reference.read_bytes()).hexdigest()
@@ -30,6 +34,9 @@ for case in json.loads(reference.read_text(encoding="utf-8")):
     anchors=[]
     for found,wanted in zip(native["anchors"],expected["links"]):
         assert found["name"]==" ".join(wanted["text"].split()),(style,mode,name,found,wanted)
+        assert all(abs(found["box"][k]-wanted["box"][k])<0.03 for k in ["y","height"]),(style,mode,name,found["box"],wanted["box"])
+        if args.strict_anchors:
+            assert all(abs(found["box"][k]-wanted["box"][k])<0.03 for k in wanted["box"]),(style,mode,name,found["box"],wanted["box"])
         anchors.append({"name":found["name"],"native":found["box"],"browser":wanted["box"],"delta":{k:found["box"][k]-wanted["box"][k] for k in wanted["box"]}})
     rows.append({"style":style,"mode":mode,"case":name,"paragraph_box":native["box"],"mean_rgb_delta":mean,"anchors":anchors})
     frames[(style,mode,name)]=(actual,browser)
@@ -49,10 +56,12 @@ for index,name in enumerate(names):
 image.save(ROOT/"docs/screenshots/item-inline-links-comparison.png")
 (ROOT/"artifacts/item-inline-comparison.json").write_text(json.dumps({
     "reference_sha256":digest,"cases":rows,
-    "verification_scope":"initial paragraph bounds and real native Space/Enter activation",
-    "known_gaps":["anchor boxes use selection line metrics rather than CSS font-fragment metrics","hidden-link focus scrolling and complete inline focus-outline geometry remain unverified","whole component acceptance and full text raster parity remain unverified"],
+    "verification_scope":"initial paragraph bounds, anchor font-content verticals and real native Space/Enter activation",
+    "all_font_content_verticals_match":True,
+    "all_anchor_boxes_match":all(abs(v)<0.03 for row in rows for anchor in row["anchors"] for v in anchor["delta"].values()),
+    "known_gaps":["the RTL link width still differs; browser Hebrew fallback uses Arial, shared native cascade remains to be verified","hidden-link focus scrolling and complete inline focus-outline geometry remain unverified","whole component acceptance and full text raster parity remain unverified"],
     "full_component_parity":False,
 },indent=2)+"\n",encoding="utf-8")
 print(f"{len(rows)} actual native paragraph boxes matched; keyboard activation checked in every case")
-print("Anchor metrics remain review evidence, not a passing parity claim")
+print("All anchor font-content verticals matched; horizontal deltas remain explicit review evidence")
 print("Worst mean RGB delta:",max(row["mean_rgb_delta"] for row in rows))

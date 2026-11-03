@@ -174,8 +174,7 @@ impl Widget for AnchorSurface {
             .geometry
             .as_ref()
             .map_or(Affine::IDENTITY, |g| g.transform);
-        // These are prepared selection line boxes. CSS font-fragment extents remain a tracked
-        // fidelity gap; shrinking them by a fixed offset would hide the font-metric cause.
+        // The source supplies font-content fragments, independently of selection line leading.
         let bounds = self
             .geometry
             .as_ref()
