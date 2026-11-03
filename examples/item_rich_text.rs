@@ -38,12 +38,15 @@ impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode) = selection();
-        fixture::configure(&mut self.root, ctx, &Theme::new(mode, style))
+        fixture::configure_case(&mut self.root, ctx, &Theme::new(mode, style), &case_name())
     }
 }
 #[app(hierarchy:window,args:())]
 struct Demo {
     window: Window<Scene>,
+}
+fn case_name() -> String {
+    std::env::var("SHADCN_INLINE").unwrap_or_else(|_| "mixed-metrics".to_owned())
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = selection();
@@ -54,12 +57,13 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let node = ui.find_by_id("description").await?.snapshot().await?;
     let reference = include_bytes!("../tests/fixtures/inline-descriptions-browser.json");
-    let file = format!("artifacts/native-item-rich-{style}-{mode}");
+    let name = case_name();
+    let file = format!("artifacts/native-item-rich-{style}-{mode}-{name}");
     ui.screenshot_full().await?.save(format!("{file}.png"))?;
     std::fs::write(
         format!("{file}.json"),
         serde_json::to_string_pretty(&serde_json::json!({
-            "style":style,"mode":mode,"case":"mixed-metrics","coverage":"initial mixed-text layout and paint only",
+            "style":style,"mode":mode,"case":name,"coverage":"initial retained-text layout and paint only",
             "box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height},
             "reference_sha256":format!("{:x}",Sha256::digest(reference)),"all_assertions_completed":true,
         }))?,
@@ -68,7 +72,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
 }
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
-        title: "shadcn/ui - Mixed-font ItemDescription".into(),
+        title: "shadcn/ui - Retained ItemDescription".into(),
         width: 760,
         height: 540,
         default_font: Some(FONT_FAMILY),

@@ -187,5 +187,117 @@
         "text": " that continue beyond the last visible line."
       }
     ]
+  },
+  {
+    "name": "hard-breaks",
+    "width": 210,
+    "runs": [
+      {
+        "text": "First line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Second line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Third line"
+      }
+    ]
+  },
+  {
+    "name": "empty-second-line",
+    "width": 210,
+    "runs": [
+      {
+        "text": "First line"
+      },
+      {
+        "break": true
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Third line"
+      }
+    ]
+  },
+  {
+    "name": "explicit-height",
+    "width": 210,
+    "height": 100,
+    "runs": [
+      {
+        "text": "First line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Second line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Third line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Fourth line"
+      }
+    ]
+  },
+  {
+    "name": "unbroken-word",
+    "width": 140,
+    "runs": [
+      {
+        "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    ]
+  },
+  {
+    "name": "nowrap",
+    "width": 140,
+    "whiteSpace": "nowrap",
+    "runs": [
+      {
+        "text": "These words stay on one overflowing line without a block ellipsis."
+      }
+    ]
+  },
+  {
+    "name": "narrow-marker",
+    "width": 1,
+    "runs": [
+      {
+        "text": "Several words span many lines."
+      }
+    ]
+  },
+  {
+    "name": "colored-spans",
+    "width": 210,
+    "runs": [
+      {
+        "text": "Red words ",
+        "color": "#c8141e"
+      },
+      {
+        "text": "and blue words ",
+        "color": "#143ed0"
+      },
+      {
+        "text": "then inherited text continues across the last visible line and further lines."
+      }
+    ]
   }
 ]

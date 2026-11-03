@@ -2497,6 +2497,335 @@
   },
   {
     "style": "nova",
+    "mode": "light",
+    "name": "hard-breaks",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-hard-breaks-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "First line\nSecond line\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-hard-breaks-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "name": "empty-second-line",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-empty-second-line-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "First line\n\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-empty-second-line-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "name": "explicit-height",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-explicit-height-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "First line\nSecond line\nThird line\nFourth line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-explicit-height-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "name": "unbroken-word",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-unbroken-word-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-unbroken-word-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "name": "nowrap",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-nowrap-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "These words stay on one overflowing line without a block ellipsis.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-nowrap-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "name": "narrow-marker",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-narrow-marker-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "Several words span many lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-narrow-marker-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "light",
+    "name": "colored-spans",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-colored-spans-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-light-colored-spans-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
     "mode": "dark",
     "name": "links",
     "phases": [
@@ -4988,6 +5317,335 @@
           "links": []
         },
         "frame": "artifacts/browser-inline-description-nova-dark-mixed-metrics-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "hard-breaks",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-hard-breaks-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "First line\nSecond line\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-hard-breaks-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "empty-second-line",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-empty-second-line-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "First line\n\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-empty-second-line-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "explicit-height",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-explicit-height-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "First line\nSecond line\nThird line\nFourth line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-explicit-height-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "unbroken-word",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-unbroken-word-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-unbroken-word-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "nowrap",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-nowrap-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "These words stay on one overflowing line without a block ellipsis.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-nowrap-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "narrow-marker",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-narrow-marker-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "Several words span many lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-narrow-marker-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "name": "colored-spans",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-colored-spans-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-nova-dark-colored-spans-selection.png"
       }
     ]
   },
@@ -7489,6 +8147,335 @@
   },
   {
     "style": "vega",
+    "mode": "light",
+    "name": "hard-breaks",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-hard-breaks-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "First line\nSecond line\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-hard-breaks-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "name": "empty-second-line",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-empty-second-line-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "First line\n\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-empty-second-line-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "name": "explicit-height",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-explicit-height-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "First line\nSecond line\nThird line\nFourth line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-explicit-height-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "name": "unbroken-word",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-unbroken-word-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-unbroken-word-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "name": "nowrap",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-nowrap-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "These words stay on one overflowing line without a block ellipsis.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-nowrap-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "name": "narrow-marker",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-narrow-marker-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "Several words span many lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-narrow-marker-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "name": "colored-spans",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-colored-spans-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-light-colored-spans-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
     "mode": "dark",
     "name": "links",
     "phases": [
@@ -9980,6 +10967,335 @@
           "links": []
         },
         "frame": "artifacts/browser-inline-description-vega-dark-mixed-metrics-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "hard-breaks",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-hard-breaks-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineSecond lineThird line",
+          "selection": "First line\nSecond line\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-hard-breaks-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "empty-second-line",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-empty-second-line-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 63,
+          "text": "First lineThird line",
+          "selection": "First line\n\nThird line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-empty-second-line-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "explicit-height",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-explicit-height-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 100
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 100,
+          "text": "First lineSecond lineThird lineFourth line",
+          "selection": "First line\nSecond line\nThird line\nFourth line",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-explicit-height-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "unbroken-word",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-unbroken-word-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "selection": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-unbroken-word-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "nowrap",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-nowrap-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 140,
+            "height": 21
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 21,
+          "text": "These words stay on one overflowing line without a block ellipsis.",
+          "selection": "These words stay on one overflowing line without a block ellipsis.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-nowrap-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "narrow-marker",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-narrow-marker-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 1,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 105,
+          "text": "Several words span many lines.",
+          "selection": "Several words span many lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-narrow-marker-selection.png"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "name": "colored-spans",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-colored-spans-initial.png"
+      },
+      {
+        "op": "selection",
+        "state": {
+          "box": {
+            "x": 24,
+            "y": 24,
+            "width": 210,
+            "height": 42
+          },
+          "line": "21px",
+          "scroll": 0,
+          "scrollHeight": 84,
+          "text": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "selection": "Red words and blue words then inherited text continues across the last visible line and further lines.",
+          "count": 0,
+          "active": null,
+          "links": []
+        },
+        "frame": "artifacts/browser-inline-description-vega-dark-colored-spans-selection.png"
       }
     ]
   }

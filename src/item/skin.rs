@@ -109,8 +109,8 @@ pub(super) fn plain(
                         weight: Some(TextWeight::NORMAL),
                         align: Some(TextAlign::Left),
                         wrap: Some(TextWrap::Word),
-                        // Shape the source's real marker; clipping alone silently hid the tail.
-                        ellipsize: Some(TextEllipsize::End(NonZeroUsize::new(2).unwrap())),
+                        // One budget owns all visual lines; keep full source for focus and copy.
+                        ellipsize: Some(TextEllipsize::LineClamp(NonZeroUsize::new(2).unwrap())),
                         color: Some(Brush::Solid(t.get_val().muted_foreground)),
                         ..Default::default()
                     }

@@ -22,7 +22,7 @@ struct Row {
     text: Text,
 }
 #[test]
-fn description_shapes_a_real_second_line_ellipsis_and_keeps_original_copy() {
+fn description_projects_a_real_second_line_ellipsis_and_keeps_original_copy() {
     with_build_context(|ctx| {
         let theme = Theme::default();
         let mut row = Row::build(ctx).unwrap();
@@ -52,12 +52,13 @@ fn description_shapes_a_real_second_line_ellipsis_and_keeps_original_copy() {
             let buffer = row.text.get_buffer();
             assert_eq!(buffer.lines[0].text(), COPY);
             assert!(
-                buffer
-                    .layout_runs()
-                    .any(|r| r.glyphs.iter().any(|g| g.start == g.end)),
-                "clipping without a shaped ellipsis is not the source line clamp"
+                row.text.line_clamp_marker().is_some(),
+                "clipping alone is not a line clamp"
             );
-            assert_eq!(buffer.layout_runs().count(), 2);
+            assert!(
+                buffer.layout_runs().count() > 2,
+                "hidden source lines remain prepared"
+            );
             drop(buffer);
             assert_eq!(row.text.get_size().1, height);
             assert_eq!(row.description.get_base().get_size().1, height);
@@ -67,12 +68,7 @@ fn description_shapes_a_real_second_line_ellipsis_and_keeps_original_copy() {
         }
         row.text.text("Short description".to_owned());
         semantic_snapshot(row.as_mut(), ctx, (480., 300.)).unwrap();
-        assert!(
-            !row.text
-                .get_buffer()
-                .layout_runs()
-                .any(|r| r.glyphs.iter().any(|g| g.start == g.end))
-        );
+        assert!(row.text.line_clamp_marker().is_none());
         assert_eq!(row.text.get_size().1, 21.);
     });
 }

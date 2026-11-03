@@ -44,68 +44,66 @@ The initial always-fill path collapsed a natural image to 0x0. Dynamic regressio
 natural aspect ratio forcing a square image to 40x20. Scoped intrinsic sizing fixes both causes.
 Failed image reconfiguration retains the previous image and alternative text.
 
-## Description ellipsis
+## Retained descriptions and a global line budget
 
-ItemDescription supplies the source two-line budget through gfx_ui's shared text style.
-Its native owner publishes Paragraph, matching the source p element. The former generic
-container dropped that semantic role; a separate failed-first regression covers the correction.
-The normal 14px/21px and xs 12px/18px recipes retain their real marker at the second line.
-The public regression first failed on the old clipping-only implementation, then verifies
-Default/xs/Default transitions, a complete copy of the unchanged source, and short content.
+ItemDescription supplies `TextEllipsize::LineClamp(2)` through the shared text style and publishes
+Paragraph, matching the source p element. One retained RichText paragraph keeps all source lines,
+font metrics, weights, explicit colors and application metadata. Its visual height follows the
+first two actual line heights: normally 42px, xs 36px, mixed 14/18px text 48px. No fixed pixel cap
+or component-local text truncator is used.
 
-The first real capture also found a shaper issue: Cosmic Text 0.19.0 included the discarded
-wrap-space on its last ellipsized line. Independent Inter glyph metrics showed an extra
-3.9375px indent, causing one fewer visible character than Chrome. Both SDK and renderer now
-pin the same official merged upstream fix #535; no local text rewriting or glyph translation
-is used. Word/WordOrGlyph source-boundary regressions fail with the former dependency.
-This is a shared shaping correction, not a thicker font or a component-specific truncator.
+The shared projection keeps the original soft-wrap boundary and paints a separately shaped
+ellipsis using block font defaults. It omits complete source grapheme/shaping clusters beside the
+marker, preserves RTL/mixed paint order, and maps marker hits to unchanged source cursors. Complete
+hidden source geometry remains available for selection, copying and later focus/scroll. Paint-only
+color changes do not reshape the paragraph. Explicit taller boxes can reveal subsequent lines;
+horizontal overflow without another visual line produces no block marker.
 
-Both native styles/themes and both description sizes have actual captured evidence:
-[Native/browser description comparison](screenshots/items-description-comparison.png).
-The same 132-case matrix still compares 296 states and 2,668 part rectangles; this
-adds the real display marker, not a claim of complete multi-child inline fidelity.
-The final integration passes 557 workspace Release tests (one explicitly accepted
-Taffy conformance gate ignored), formatting and strict all-target Clippy.
+These are root corrections. A fixed 42px cap clipped mixed 21px + 27px lines; paragraph-local End
+produced 63px for three hard paragraphs instead of the browser's 42px. End also pulled part of the
+following soft-wrapped word into its last line ("plus det…"). The global projection retains the
+original boundary ("plus…"). The generic paragraph-local End policy remains available for other
+native callers; neither policy rewrites the source. All dependencies remain official upstreams.
 
-## Mixed-font descriptions and inline source evidence
+Rich span paint uses the same prepared glyph stream. The former uniform-brush path retained span
+color attributes in shaping but painted all spans in one inherited color. Real GPU regression now
+covers explicit red/blue and inherited green at 100%, 125% and 200% DPI in immediate/retained modes.
 
-The shared SDK now accepts immutable RichText/TextSpan declarations. Item authors can supply
-one retained Text with mixed metrics/weight/color and metadata, without writing directly into
-its shaping buffer. Source changes own one binding; resize, selection and range queries reuse
-that buffer. Font/default changes reapply declarations instead of flattening the styled spans.
+## Inline source and actual text evidence
 
-A failed-first installed-browser regression found a fixed 42px cap clipping a mixed 14/18px
-description: the two real source lines are 21px + 27px = 48px. Removing that synthetic pixel cap
-lets the shaped line budget supply the height. All four style/theme bounds and complete source
-contents now match this case; ordinary/xs description regressions still cover 42px/36px.
+The untouched installed browser oracle now records **64 scenes / 228 actual states** across
+Nova/Vega light/dark. Cases include direct/nested anchors, wrapped links, hard breaks, empty lines,
+collapsed whitespace, mixed fonts/colors, RTL, explicit height, unbroken words, nowrap and a 1px
+viewport. Pointer hover uses already visible physical fragments. Tab still legitimately scrolls a
+clipped-away link into view. Those link/scroll states remain native requirements, not parity claims.
 
-The browser oracle contains **36 scenes / 172 actual states**, including direct/nested anchors,
-wrapped links, hard breaks, collapsed whitespace, mixed fonts, RTL and empty content. It uses
-physical pointer coordinates for already visible link fragments: Playwright locator.hover would
-otherwise scroll a hidden link into view. Tab still legitimately scrolls the clipped paragraph
-when a later link receives focus. These link/scroll states are requirements, not native parity claims.
-
-The new native example captures the non-link mixed-font case in Nova/Vega light/dark:
+The native retained-text example covers eight non-link compositions in all four style/theme
+combinations: mixed metrics, hard breaks, an empty second line, explicit height, an unbroken word,
+nowrap, a narrow marker and colored spans. The 32-case browser-bound regression also verifies
+complete source copy and the original soft-wrap cutoff. Existing default/xs transitions and short
+content remain covered separately.
 
 ```shell
 node reference/capture-inline-descriptions.mjs
-cargo test --release --features dx12 --test item_rich_description
+cargo test --release --features dx12 --test item_description --test item_rich_description
 cargo build --release --features dx12 --example item_rich_text
 ```
 
-Run the example with SHADCN_CAPTURE=1 and SHADCN_STYLE/SHADCN_MODE for each combination, then
-`python tools/compare_item_rich.py`. The report checks real native bounds and reference identity;
-it assembles unscaled screenshots and reports raster differences without calling them conformance.
+Run the example with SHADCN_CAPTURE=1, SHADCN_INLINE=<case>, SHADCN_STYLE=nova|vega and
+SHADCN_MODE=light|dark for those eight cases, then `python tools/compare_item_rich.py`. Capture
+reports carry the compiled reference SHA-256. The comparison gates part bounds and source identity,
+assembles unscaled native/browser images and reports raster differences without calling them
+whole-Item conformance. The current worst mean RGB delta is 10.53/255 (mixed metrics in dark
+mode), so matching bounds is not a raster-parity claim. The unchanged first native text line is
+byte-identical to the previously published capture; the remaining browser/native raster difference
+predates this projection and still needs fidelity review.
 
-[Actual mixed-font comparison](screenshots/item-rich-description-comparison.png)
+[Mixed-font comparison](screenshots/item-rich-description-comparison.png) ·
+[Line-clamp edge comparison](screenshots/item-line-clamp-comparison.png)
 
-**A visible gap remains:** the shared End ellipsis fills its last line into the next wrapped
-word ("plus det…" here), while the source line clamp retains its earlier wrap boundary ("plus…").
-Native untruncated runs end that second line at source byte 50; the End view pulls bytes 51–54
-from the following word. A shared block line-clamp projection must preserve that boundary,
-handle hard breaks and keep complete underlying layout for hidden-link focus/scroll. Independent
-Text children still do not form one inline paragraph. This entry remains in_progress; fixing
-the pixel height does not complete inline or whole-Item fidelity.
+**Remaining:** independently authored Text children still do not form one shared inline paragraph.
+Native direct/nested anchor owners, underline/hover styling, keyboard navigation and focus-driven
+scroll must integrate with that shared flow. This checkpoint does not establish those behaviors.
 
 ## Metadata, lifetime and caching
 
@@ -162,8 +160,8 @@ Matching other rectangles must not be described as full visual parity.
 
 ## Required remaining fidelity work
 
-- A global two-line budget across multiple paragraphs or independently authored Text children
-  still requires shared inline formatting; per-paragraph truncation is not full container parity.
+- Independently authored Text children still require one shared inline formatting context;
+  the current retained-source global budget does not merge arbitrary native child widgets.
 - Description's direct anchor underline/offset/hover rules and mixed inline content need native
   flow/context integration and actual interaction coverage.
 - Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
