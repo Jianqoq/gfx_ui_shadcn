@@ -173,7 +173,7 @@ fn grouped_controls_share_native_input_semantics_and_reactive_values_without_ext
     }
 }
 #[test]
-fn addon_alignment_changes_select_layout_and_padding_without_reordering_logical_children() {
+fn addon_alignment_changes_real_placement_and_padding_without_reordering_logical_children() {
     with_build_context(|ctx| {
         let theme = Theme::default();
         let mut scene = Scene::build(ctx).unwrap();
@@ -212,7 +212,29 @@ fn addon_alignment_changes_select_layout_and_padding_without_reordering_logical_
             .unwrap();
         scene.copy.configure(ctx, &theme).unwrap();
         scene.label.text("USD".to_owned());
-        semantic_snapshot(scene.as_mut(), ctx, (760., 540.)).unwrap();
+        for (alignment, horizontal, start) in [
+            (InputGroupAlign::InlineStart, true, true),
+            (InputGroupAlign::BlockStart, false, true),
+            (InputGroupAlign::InlineEnd, true, false),
+        ] {
+            align.set(alignment);
+            semantic_snapshot(scene.as_mut(), ctx, (760., 540.)).unwrap();
+            let addon = ctx.tree.layout(scene.addon.id()).unwrap().location;
+            let input = ctx.tree.layout(scene.input.id()).unwrap().location;
+            let (addon, input) = if horizontal {
+                (addon.x, input.x)
+            } else {
+                (addon.y, input.y)
+            };
+            assert!(
+                if start { addon < input } else { addon > input },
+                "the source's first/last placement must be real layout, without changing logical children: addon={addon}, input={input}"
+            );
+            assert_eq!(
+                ctx.tree.children(scene.group.id()).unwrap(),
+                [scene.input.id(), scene.addon.id()]
+            );
+        }
         assert_eq!(
             ctx.tree
                 .taffy_style(scene.group.id())

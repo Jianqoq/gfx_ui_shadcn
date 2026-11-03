@@ -88,6 +88,12 @@ impl InputGroupAddon {
             .semantic_role(SemanticRole::Group);
         self.root.cursor_icon(CursorIcon::Text);
         let a = align.clone();
+        self.root
+            .layout_order(&b.cell([a.dependency()], move || match a.get_val() {
+                InputGroupAlign::InlineStart | InputGroupAlign::BlockStart => i32::MIN,
+                InputGroupAlign::InlineEnd | InputGroupAlign::BlockEnd => i32::MAX,
+            }));
+        let a = align.clone();
         self.root.width(&b.cell([a.dependency()], move || {
             if matches!(
                 a.get_val(),

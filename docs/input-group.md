@@ -135,14 +135,17 @@ this default, and the addon does not acquire a keyboard Tab stop.
 root paint samples. It reports differences instead of adjusting the source order or expected
 geometry. Reports remain separate from recording completion and full component verification.
 
-The prefix capture confirms an outstanding general visual-order gap: source CSS order-first
-puts an addon before an input even when it follows the input in the authored tree. Current
-Taffy/native layout retains authored order. Reparenting children or inventing part-specific Tab
-handlers would violate the source's independent keyboard order. General visual ordering must be
-implemented at the native layout boundary without maintaining a Taffy fork. Block/intrinsic sizing,
-general descendant opacity overflow, broader custom-control participation, SVG inheritance,
-transitions, nested combobox border inheritance and provider/full-raster acceptance remain explicit
-review axes.
+The original prefix capture exposed a missing placement-order capability: source CSS order-first
+puts an addon before an input even when it follows that input in the authored tree. The addon now
+binds its alignment to the core layout_order rank (i32 minimum/maximum for first/last), while
+logical children, actual editor identity and Tab order remain authored. The core projects only
+Taffy's placement sequence; it does not reparent Widgets, translate already-computed rectangles or
+maintain a Taffy fork. Live alignment and binding replacement are checked by actual native layout.
+The original four-scene / 16-state prefix gate now has zero differences.
+
+Grouped single-line block sizing, CSS order-modified painting/hit stacking, general descendant
+opacity overflow, broader custom-control participation, SVG inheritance, transitions, nested
+combobox border inheritance and provider/full-raster acceptance remain explicit review axes.
 The source-install and full-parity gates stay closed while these requirements are outstanding.
 
 
@@ -167,24 +170,26 @@ Explicit caller-supplied parent border inheritance remains a separate compositio
 
 ## Current complete composition run
 
-The current real-window run covers all 96 official scenes / 396 states. It records 556 strict
-differences: 520 geometry fields, 12 focus outcomes and 24 paint samples. Activation counts,
+The current real-window run covers all 96 official scenes / 396 states. It records 116 strict
+differences: 88 geometry fields, 12 focus outcomes and 16 paint samples. Activation counts,
 input values, read-only/disabled/invalid state have no recorded differences in this scope.
 This is a failing composition gate, not full component acceptance.
 
-Before the general core root-alias hit and opacity-ring fixes, the same unchanged browser oracle
-recorded 672 differences (520 geometry / 36 focus / 116 paint). The fresh native matrix removes all
-24 protruding-addon click focus differences and 92 paint differences, including the disabled outer
-error ring samples. No source expectations or component coordinates were changed. The independent
-48-scene / 240-state Button/Text parts matrix was also recaptured and still has zero differences
-in its behavior, geometry and paint-sample gate; it does not establish full component parity.
+The same unchanged browser oracle recorded 672 differences before the root-alias hit/opacity-ring
+fixes (520 geometry / 36 focus / 116 paint), and 556 after those fixes (520 / 12 / 24). Native
+placement ordering then removed another 432 geometry and eight dependent paint differences,
+including the original prefix failure. No source expectations or component coordinates were
+adjusted. The independent 48-scene / 240-state Button/Text parts matrix was also recaptured and
+still has zero differences in its behavior, geometry and paint-sample gate; it does not establish
+full component parity.
 
-Most geometry differences come from missing general order-first/order-last projection and
-single-line block-layout intrinsic floors. The remaining twelve focus differences are browser
-chrome traversal versus native window Tab wrapping when no earlier control is eligible. That
-window-level distinction must not be disguised with component-specific key handlers. Remaining
-paint samples cover block-layout bounds and ordinary Input focus-ring composition. The verifier
-does not filter them or compensate their expected bounds.
+The remaining measured geometry is confined to single-line block-start/block-end/blocks cases:
+Nova native controls are 32px tall where the source reports 36px, affecting group height, following
+addon positions and below-boundary focus-ring samples. The installed height and replaced-control
+intrinsic contracts still need review; do not assume this is a Taffy bug or add fixture-specific
+minimums. The remaining twelve focus differences are browser chrome traversal versus native
+window Tab wrapping when no earlier control is eligible. That window-level distinction must not
+be disguised with component-specific key handlers. The verifier retains all these differences.
 
 The contact sheet preserves actual source/native pixels at original scale and deliberately shows
 remaining gaps. `InputGroup` stays in_progress and unavailable to the source installer.
