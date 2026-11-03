@@ -1,5 +1,8 @@
 * text=auto eol=lf
 upstream/** -text
 assets/** -text
+# Browser oracle inputs are hashed as bytes; preserve exactly what was captured.
+reference/** -text whitespace=cr-at-eol
+tests/fixtures/** -text whitespace=cr-at-eol
 *.png -text
 upstream/manifest.json text eol=lf

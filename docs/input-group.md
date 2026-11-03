@@ -202,3 +202,17 @@ wrapper delegates its root widget only after a root-rectangle hit. A direct DynC
 supports overflow-visible hits, but an alias around it prevents that runtime subtree from being
 queried outside the root rectangle. The next fix belongs to general macro delegation and its
 alias/clip regression coverage, not to Input Group coordinate compensation.
+
+
+## Reproducible byte-pinned inputs
+
+All browser oracle reference inputs and fixture specifications are stored with Git text conversion
+disabled, like upstream/assets. Captures hash actual file bytes. A post-push audit found five
+measured inputs whose working CRLF bytes matched their oracles but whose Git blobs had silently
+been normalized to LF; a fresh checkout would fail despite a green local run. Preserving those
+measured bytes at the repository boundary fixes the root cause. Oracle digests are not rewritten,
+and no capture input bytes or rendered behavior change as part of this correction.
+
+A failed-first reference regression checks every source-map digest, requires byte-pinned attributes,
+and compares Git's filtered/raw object identities. This keeps future captures portable between
+Windows and other checkouts without making the hash verifier normalize or ignore differences.

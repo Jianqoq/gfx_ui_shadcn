@@ -16,3 +16,25 @@ test('actual reference generation excludes website mobile active opacity and pag
  const generated=await fs.readFile(new URL('reference/generated/reference.css',root),'utf8');
  assert.deepEqual(rules(generated),rules(registryBaseCss(source)));
 });
+
+// Captures hash exact source bytes. Git must not silently store a normalized variant.
+test('browser oracle inputs retain the exact bytes measured by their captures',async()=>{
+ const {execFileSync}=await import('node:child_process');
+ const inputs=new Set();
+ for(const name of await fs.readdir(new URL('tests/fixtures/',root))){
+  if(!name.endsWith('.json'))continue;
+  const fixture=JSON.parse(await fs.readFile(new URL('tests/fixtures/'+name,root),'utf8'));
+  for(const [file,digest] of Object.entries(fixture.sources??{})){
+   const bytes=await fs.readFile(new URL(file,root));
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,file);
+   inputs.add(file);
+  }
+ }
+ const names=[...inputs].sort();assert.ok(names.length>0);
+ const attrs=execFileSync('git',['check-attr','-z','text','--',...names],{cwd:root,encoding:'utf8'}).split('\0');
+ for(let i=0;i<attrs.length-1;i+=3)assert.equal(attrs[i+2],'unset',attrs[i]+' must be byte-pinned');
+ const input=names.join('\n')+'\n';
+ const raw=execFileSync('git',['hash-object','--no-filters','--stdin-paths'],{cwd:root,input,encoding:'utf8'});
+ const stored=execFileSync('git',['hash-object','--stdin-paths'],{cwd:root,input,encoding:'utf8'});
+ assert.equal(stored,raw,'Git filtering would change measured oracle inputs');
+});
