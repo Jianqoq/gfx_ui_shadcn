@@ -279,8 +279,12 @@ fn custom_comparison_falls_back_to_the_owned_initial_value_not_the_registered_ob
             id: 1,
             label: "original",
         };
-        let state = SelectState::single_with(Some(initial.clone()), |v: &Value| v.label.to_owned())
-            .with_comparison(|a, b| a.id == b.id);
+        let state = SelectState::with_serializers(
+            SelectSelection::Single(Some(initial.clone())),
+            |v: &Value| v.label.to_owned(),
+            |v| v.id.to_string(),
+        )
+        .with_comparison(|a, b| a.id == b.id);
         model
             .configure(ctx, &state, SelectEvents::default())
             .unwrap();

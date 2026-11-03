@@ -1,4 +1,6 @@
 //! Native typed Select state and parts, translated against the immutable Base source.
+mod form;
+pub use form::SelectFormSnapshot;
 mod state;
 pub use state::{
     SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState, SelectText,

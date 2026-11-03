@@ -1,0 +1,94 @@
+[
+  {
+    "name": "label",
+    "value": "apple"
+  },
+  {
+    "name": "empty-label",
+    "value": "apple",
+    "emptyLabel": true
+  },
+  {
+    "name": "empty-string",
+    "value": ""
+  },
+  {
+    "name": "multiple-order",
+    "value": [
+      "cherry",
+      "apple"
+    ],
+    "multiple": true
+  },
+  {
+    "name": "required-multiple-empty",
+    "value": [],
+    "multiple": true,
+    "required": true
+  },
+  {
+    "name": "required-multiple-empty-string",
+    "value": [
+      ""
+    ],
+    "multiple": true,
+    "required": true
+  },
+  {
+    "name": "optional-null",
+    "value": null
+  },
+  {
+    "name": "required-null",
+    "value": null,
+    "required": true
+  },
+  {
+    "name": "disabled-null",
+    "value": null,
+    "disabled": true,
+    "required": true
+  },
+  {
+    "name": "readonly-null",
+    "value": null,
+    "readOnly": true,
+    "required": true
+  },
+  {
+    "name": "unnamed-required",
+    "value": null,
+    "required": true,
+    "fieldName": ""
+  },
+  {
+    "name": "custom-wire",
+    "value": "apple",
+    "customWire": true
+  },
+  {
+    "name": "object",
+    "value": {
+      "id": "alpha",
+      "title": "Object alpha"
+    },
+    "object": true
+  },
+  {
+    "name": "single-newlines",
+    "value": "a\r\nb\nc"
+  },
+  {
+    "name": "required-only-newlines",
+    "value": "\r\n\n",
+    "required": true
+  },
+  {
+    "name": "multiple-newlines",
+    "value": [
+      "a\r\nb",
+      "\n"
+    ],
+    "multiple": true
+  }
+]

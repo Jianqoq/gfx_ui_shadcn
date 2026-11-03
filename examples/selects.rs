@@ -13,6 +13,10 @@ mod fixture;
 mod focus;
 #[path = "support/select_focus_fixture.rs"]
 mod focus_fixture;
+#[path = "selects/form.rs"]
+mod form;
+#[path = "support/select_form_fixture.rs"]
+mod form_fixture;
 #[path = "selects/pointer.rs"]
 mod pointer;
 #[path = "selects/popup.rs"]
@@ -43,7 +47,9 @@ struct Scene {
 impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, _: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let populate = if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
+        let populate = if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
+            form_fixture::populate
+        } else if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
             accessibility_fixture::populate
         } else if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
             removal_fixture::populate
@@ -112,7 +118,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
+            if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
+                form::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
                 accessibility::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
                 removal::scenario(style)

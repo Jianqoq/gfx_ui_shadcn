@@ -1,0 +1,2110 @@
+[
+  {
+    "style": "nova",
+    "name": "label",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "apple",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Apple display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "empty-label",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "apple",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": ""
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": ""
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": ""
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "multiple-order",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [
+            "cherry",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "cherry"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Cherry display, Apple display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "required-multiple-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [],
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "required-multiple-empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [
+            ""
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Empty choice"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "optional-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "required-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "disabled-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "readonly-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "unnamed-required",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "custom-wire",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "apple",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "wire:apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Apple display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "wire:banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "wire:banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "object",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": {
+            "id": "alpha",
+            "title": "Object alpha"
+          },
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "alpha"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Object alpha"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": {
+            "id": "beta",
+            "title": "Object beta"
+          },
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "beta"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Object beta"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": {
+            "id": "beta",
+            "title": "Object beta"
+          },
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "beta"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Object beta"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "single-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "a\r\nb\nc",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "abc"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "A\r\nb\nc display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "required-only-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "\r\n\n",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": false,
+          "display": "\r\n\n display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "multiple-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [
+            "a\r\nb",
+            "\n"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "a\r\nb"
+              ],
+              [
+                "fruit",
+                "\n"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "A\r\nb display, \n display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "label",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "apple",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Apple display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "empty-label",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "apple",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": ""
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": ""
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": ""
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "multiple-order",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [
+            "cherry",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "cherry"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Cherry display, Apple display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "required-multiple-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [],
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "required-multiple-empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [
+            ""
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Empty choice"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "optional-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "required-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "disabled-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "readonly-null",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": false,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "unnamed-required",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": null,
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": true,
+          "display": "Choose fruit"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "custom-wire",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "apple",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "wire:apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Apple display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "wire:banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "wire:banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "object",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": {
+            "id": "alpha",
+            "title": "Object alpha"
+          },
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "alpha"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Object alpha"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": {
+            "id": "beta",
+            "title": "Object beta"
+          },
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "beta"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Object beta"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": {
+            "id": "beta",
+            "title": "Object beta"
+          },
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "beta"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Object beta"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "single-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "a\r\nb\nc",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "abc"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "A\r\nb\nc display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "required-only-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": "\r\n\n",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                ""
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": true,
+            "valid": false
+          },
+          "placeholder": false,
+          "display": "\r\n\n display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": "banana",
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display"
+        }
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "multiple-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "state": {
+          "value": [
+            "a\r\nb",
+            "\n"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "a\r\nb"
+              ],
+              [
+                "fruit",
+                "\n"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "A\r\nb display, \n display"
+        }
+      },
+      {
+        "op": "change",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      },
+      {
+        "op": "reset",
+        "state": {
+          "value": [
+            "banana",
+            "apple"
+          ],
+          "snapshot": {
+            "entries": [
+              [
+                "fruit",
+                "banana"
+              ],
+              [
+                "fruit",
+                "apple"
+              ]
+            ],
+            "will_validate": true,
+            "value_missing": false,
+            "valid": true
+          },
+          "placeholder": false,
+          "display": "Banana display, Apple display"
+        }
+      }
+    ]
+  }
+]

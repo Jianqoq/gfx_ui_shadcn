@@ -1438,7 +1438,9 @@
         "src/select/content/tests/dynamic.rs",
         "src/select/model/tests/reconcile.rs",
         "src/select/model/tests/geometry.rs",
-        "tests/select/semantics.rs"
+        "tests/select/semantics.rs",
+        "src/select/form.rs",
+        "tests/select/form.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-selects-nova.png",

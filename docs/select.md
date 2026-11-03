@@ -386,9 +386,63 @@ Run reference/capture-select-accessibility.mjs, build the native selects example
 SHADCN_CAPTURE=1, SHADCN_SELECT_ACCESSIBILITY=<case> and SHADCN_STYLE=nova|vega; then run
 tools/check_select_accessibility_captures.py.
 
-This checkpoint passes 518 workspace Release tests, formatting and strict all-target Clippy,
+The preceding accessibility checkpoint passed 518 workspace Release tests, formatting and strict all-target Clippy,
 including the independent consumer's source-install/compile test. The renderer dependency and
 Cargo lock point to the published native popup-kind/multiple-selection semantic support.
+
+## Independent display, wire values and native field readout
+
+Primitive constructors single_with, multiple_with and controlled_with use T::to_string for wire
+values and keep their caller's label projection independent. Opaque typed values instead use
+with_serializers or controlled_with_serializers, providing both projections explicitly. The previous
+constructor aliased the submission formatter to the label formatter: a label such as Apple display
+incorrectly became the wire value instead of apple, and an empty label incorrectly enabled the
+placeholder for a nonempty value. Failing regressions cover both root causes before the fix. Existing
+object/equality tests now use explicit projections rather than an implicit label-as-data fallback.
+
+SelectContext::form_snapshot(name) reads this live control's ordered successful entries and the
+required validity of its shared native input equivalent. A named single null value contributes one
+empty entry; an empty multiple selection contributes none. Disabled values do not contribute
+entries. Read-only values still contribute entries but are barred from required validation. An empty
+field name suppresses entries without suppressing required validation. A nonempty multiple
+selection clears the shared required flag even when one of its hidden entry values is empty.
+
+Single mode uses a visually hidden text input in the pinned source, so CR/LF are stripped from its
+submitted value before required validity is evaluated. Multiple per-value hidden inputs preserve
+those characters. This sanitization must not be reused for placeholder selection: Base still tests
+the raw serialized single value there. The official DOM capture and a failing native regression
+prove the distinction. Native Trigger accessibility also exposes an empty value when the visible
+Value is painting its placeholder, rather than announcing an unpainted custom label.
+
+The reader never holds Root/state borrows while invoking projections. Root retirement fails the
+read, and value/configuration/constraint revisions are checked before returning entries. Reentrant
+publications retry against current state; a nonconverging serializer reports an error after the
+bounded preparation limit. The reader does not force layout, load items or recompute labels.
+
+The untouched official generated Select is captured with real HTML FormData and Validity:
+16 cases in Nova/Vega, including objects, custom wire values, empty labels, null/empty-string values,
+ordered multiple values, required/disabled/read-only/unnamed cases and CR/LF. The native public
+reader is compared in actual windows across 32 sequences and 64 initial/changed states, including
+the actual Trigger semantic value. The browser capture additionally records reset in all 32
+controlled Roots: the app-owned selected value remains unchanged. No speculative initial-value
+restoration is added. This reset evidence is scoped to these controlled cases.
+
+Run reference/capture-select-forms.mjs; then the native selects example with SHADCN_CAPTURE=1,
+SHADCN_SELECT_FORM=<case> and SHADCN_STYLE=nova|vega; then tools/check_select_form_projections.py.
+The [native form projection report](screenshots/native-select-form-projections.json) preserves each
+compared state. The library public-interface tests also cover retirement, unnamed required input,
+reentrant value publication and nonconverging formatters.
+
+This is control-level entry/required-validity support. Native form-owner discovery/association,
+mixed-control entry ordering, real submit/reset dispatch and focus/validation integration, complete
+Fieldset/portal behavior, custom Field validation and autofill remain required. RadioGroup's
+existing typed submission packet and the Input editing state must be integrated at the same native
+form host; independent caller-side collection is not a finished Form implementation.
+This form-readout checkpoint passes 525 workspace Release checks, formatting and strict all-target
+Clippy, plus 160 complete real native interaction sequences and four focused raster captures.
+
+The HTML entry-list and constraint rules are specified in the
+[HTML Standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list).
 
 ## Remaining required gates
 
@@ -406,7 +460,8 @@ Cargo lock point to the published native popup-kind/multiple-selection semantic 
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.
-- Native Form submission/reset/autofill, full Fieldset/portal integration, screen-reader verification,
+- The shared native form host, owner association and mixed-control submission/reset/focus/validation,
+  autofill, full Fieldset/portal integration, screen-reader verification,
   hidden relationship text and nested popup accessibility. The explicit Label/description/error,
   controls, Group naming, multi-selection and live Field-state matrix above now has separate evidence.
 

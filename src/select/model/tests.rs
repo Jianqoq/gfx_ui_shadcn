@@ -433,3 +433,22 @@ mod focus;
 mod reconcile;
 
 mod geometry;
+
+#[test]
+fn an_empty_custom_display_label_is_not_an_empty_submitted_single_value() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::single_with(Some("apple".to_owned()), |_| String::new());
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let _nodes = members(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        assert!(
+            !model.view().empty.get_val(),
+            "placeholder emptiness follows the submitted value, independently of the display label"
+        );
+        assert_eq!(&*model.view().text.get_ref(), "");
+    });
+}

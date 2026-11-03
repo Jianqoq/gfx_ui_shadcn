@@ -260,3 +260,26 @@ fn field_context_updates_real_trigger_availability_and_validation_without_replac
         }
     });
 }
+
+#[test]
+fn an_empty_serialized_single_value_exposes_an_empty_semantic_value_when_placeholder_is_painted() {
+    use gfx_ui_shadcn::{
+        gfx_ui::semantics::AutomationValue,
+        select::{SelectEvents, SelectState},
+    };
+    with_case(|case, ctx, _, _| {
+        let state = SelectState::single_with(Some(String::new()), |_| "Empty choice".to_owned());
+        case.select
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let snapshot = frames::idle(case, ctx, (760., 640.)).unwrap();
+        let trigger = snapshot
+            .unique_node_by_automation_id("light-semantics-trigger")
+            .unwrap();
+        assert_eq!(
+            trigger.value,
+            Some(AutomationValue::Text(String::new())),
+            "AX must not announce the unpainted label while Value paints its placeholder"
+        );
+    });
+}

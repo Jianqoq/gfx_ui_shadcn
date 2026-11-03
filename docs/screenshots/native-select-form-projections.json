@@ -1,0 +1,1120 @@
+[
+  {
+    "all_assertions_completed": true,
+    "name": "label",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "empty-label",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "multiple-order",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "cherry"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-multiple-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-multiple-empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "optional-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "disabled-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "readonly-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "unnamed-required",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "custom-wire",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "wire:apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "wire:banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "object",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "alpha"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "beta"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "single-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "abc"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-only-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "multiple-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "a\r\nb"
+            ],
+            [
+              "fruit",
+              "\n"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "nova"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "label",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "empty-label",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "multiple-order",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "cherry"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-multiple-empty",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-multiple-empty-string",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "optional-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "disabled-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "readonly-null",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": false
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "unnamed-required",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "custom-wire",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "wire:apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "wire:banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "object",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "alpha"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "beta"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "single-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "abc"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "required-only-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              ""
+            ]
+          ],
+          "valid": false,
+          "value_missing": true,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  },
+  {
+    "all_assertions_completed": true,
+    "name": "multiple-newlines",
+    "phases": [
+      {
+        "op": "initial",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "a\r\nb"
+            ],
+            [
+              "fruit",
+              "\n"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      },
+      {
+        "op": "change",
+        "snapshot": {
+          "entries": [
+            [
+              "fruit",
+              "banana"
+            ],
+            [
+              "fruit",
+              "apple"
+            ]
+          ],
+          "valid": true,
+          "value_missing": false,
+          "will_validate": true
+        }
+      }
+    ],
+    "style": "vega"
+  }
+]

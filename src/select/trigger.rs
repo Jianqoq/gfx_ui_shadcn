@@ -147,13 +147,23 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             &view.disabled,
             ActivationKeys::None,
         );
+        let (text, empty) = (view.text.clone(), view.empty.clone());
+        let semantic_value =
+            self.bindings
+                .value([text.dependency(), empty.dependency()], move || {
+                    if empty.get_val() {
+                        String::new()
+                    } else {
+                        text.get_ref().clone()
+                    }
+                });
         self.inner
             .root
             .semantic_role(SemanticRole::ComboBox)
             .semantic_expandable(&view.open)
             .semantic_has_popup(SemanticPopup::ListBox)
             .semantic_controls(model.controlled_list())
-            .semantic_value(&view.text)
+            .semantic_value(&semantic_value)
             .semantic_invalid(&view.invalid)
             .semantic_required(&view.required)
             .semantic_read_only(&view.read_only);

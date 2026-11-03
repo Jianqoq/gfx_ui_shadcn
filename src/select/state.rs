@@ -60,6 +60,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
         value: State<SelectSelection<T>>,
         controlled_value: bool,
         label: SelectText<T>,
+        submission: SelectText<T>,
     ) -> Self {
         Self {
             value,
@@ -73,30 +74,52 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
             modal: StateCell::new(true),
             highlight_item_on_hover: StateCell::new(true),
             equal: Rc::new(|a, b| a == b),
-            submission: label.clone(),
+            submission,
             label,
             custom_label: true,
         }
     }
-    pub fn single_with(value: Option<T>, label: impl Fn(&T) -> String + 'static) -> Self {
+    /// Arbitrary typed values provide independent label and wire-value projections.
+    pub fn with_serializers(
+        value: SelectSelection<T>,
+        label: impl Fn(&T) -> String + 'static,
+        submission: impl Fn(&T) -> String + 'static,
+    ) -> Self {
         Self::make(
-            State::new(SelectSelection::Single(value)),
+            State::new(value),
             false,
             Rc::new(label),
+            Rc::new(submission),
         )
     }
-    pub fn multiple_with(values: Vec<T>, label: impl Fn(&T) -> String + 'static) -> Self {
-        Self::make(
-            State::new(SelectSelection::Multiple(values)),
-            false,
-            Rc::new(label),
-        )
+    pub fn controlled_with_serializers(
+        value: State<SelectSelection<T>>,
+        label: impl Fn(&T) -> String + 'static,
+        submission: impl Fn(&T) -> String + 'static,
+    ) -> Self {
+        Self::make(value, true, Rc::new(label), Rc::new(submission))
+    }
+    pub fn single_with(value: Option<T>, label: impl Fn(&T) -> String + 'static) -> Self
+    where
+        T: ToString,
+    {
+        // Base itemToStringLabel never changes default itemToStringValue.
+        Self::with_serializers(SelectSelection::Single(value), label, T::to_string)
+    }
+    pub fn multiple_with(values: Vec<T>, label: impl Fn(&T) -> String + 'static) -> Self
+    where
+        T: ToString,
+    {
+        Self::with_serializers(SelectSelection::Multiple(values), label, T::to_string)
     }
     pub fn controlled_with(
         value: State<SelectSelection<T>>,
         label: impl Fn(&T) -> String + 'static,
-    ) -> Self {
-        Self::make(value, true, Rc::new(label))
+    ) -> Self
+    where
+        T: ToString,
+    {
+        Self::controlled_with_serializers(value, label, T::to_string)
     }
     /// Share Field availability/validation; typed values, required and read-only remain Select-owned.
     pub fn with_field(mut self, field: &crate::field::FieldContext) -> Self {
@@ -261,6 +284,26 @@ mod tests {
     use super::*;
     use std::cell::Cell;
     #[test]
+    fn custom_display_labels_do_not_replace_default_submitted_values() {
+        for state in [
+            SelectState::single_with(Some("apple".to_owned()), |_| "Apple display".into()),
+            SelectState::multiple_with(vec!["apple".to_owned()], |_| "Apple display".into()),
+            SelectState::controlled_with(
+                State::new(SelectSelection::Single(Some("apple".to_owned()))),
+                |_| "Apple display".into(),
+            ),
+        ] {
+            assert_eq!(
+                (state.submission)(&"apple".to_owned()),
+                "apple",
+                "itemToStringLabel must not become itemToStringValue"
+            );
+            assert_eq!(state.display_value(), "Apple display");
+        }
+        let empty = SelectState::single_with(Some(String::new()), |_| "Empty choice".into());
+        assert_eq!((empty.submission)(&String::new()), "");
+    }
+    #[test]
     fn typed_single_and_multiple_values_preserve_order_and_custom_equality() {
         let state = SelectState::multiple(vec!["A".to_owned(), "b".to_owned(), "a".to_owned()])
             .with_comparison(|a, b| a.eq_ignore_ascii_case(b));
@@ -389,14 +432,14 @@ mod tests {
             key: u32,
             name: &'static str,
         }
-        let state = SelectState::single_with(
-            Some(Object {
+        let state = SelectState::with_serializers(
+            SelectSelection::Single(Some(Object {
                 key: 3,
                 name: "Cash",
-            }),
+            })),
             |v| v.name.to_owned(),
-        )
-        .with_submission(|v| v.key.to_string());
+            |v| v.key.to_string(),
+        );
         assert_eq!(state.display_value(), "Cash");
         assert_eq!(
             (state.submission)(state.value.get_ref().values().first().unwrap()),
