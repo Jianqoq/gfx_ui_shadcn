@@ -1238,7 +1238,8 @@
         "src/native_select/model/tests.rs",
         "src/native_select/model/availability_tests.rs",
         "tests/native_select.rs",
-        "tests/native_select_dynamic.rs"
+        "tests/native_select_dynamic.rs",
+        "tests/native_select_metrics.rs"
       ],
       "visual_captures": [
         "artifacts/browser-native-select-nova-light-single-default-initial.png",

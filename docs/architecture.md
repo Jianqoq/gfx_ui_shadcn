@@ -921,3 +921,14 @@ cache refreshes before navigation, commits, native property edits and form proje
 committed parent-group identity for inherited disabled state. Text lookup and visible navigation
 have distinct native hidden-option rules. Selection/layout/label caches remain separate; no input
 refresh constructs options or shapes their labels.
+
+Native Select row formatting uses Core Text's default-font normal line height and a separate
+font-relative minimum of 1.2em. Group-label padding belongs to its anonymous box, not font leading.
+Resolving inherited declarations in part preparation makes these constraints current before
+ordinary child layout, without probing or reshaping labels. The control's own pixel line height
+continues to format the collapsed value and does not leak into native option rows.
+
+The native optgroup anonymous label box is independent of its glyph Text. Empty and HTML-space-only
+labels retain box minimum/padding while contributing no text line. Native option text follows the
+same empty-line rule; group display and intrinsic labels normalize HTML ASCII whitespace. This
+avoids sizing the native anonymous box as an editable empty Text line.

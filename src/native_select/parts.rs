@@ -9,6 +9,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     layout::StyleExt,
+    lib::taffy::LengthPercentageAuto,
     macros::component,
     prelude::*,
     semantics::SemanticRole,
@@ -39,12 +40,14 @@ pub struct NativeSelectOptGroupProps<'a> {
     pub label: &'a str,
     pub disabled: Option<&'a StateCell<bool>>,
 }
-#[component(hierarchy:root {text},initialize:initialize)]
+#[component(hierarchy:root {text},initialize:initialize,prepare:prepare_font_minimum)]
 pub struct NativeSelectOption {
     #[child]
     pub root: Rect,
     #[child]
     pub text: Text,
+    #[default(StateCell::new(LengthPercentageAuto::length(0.)))]
+    font_minimum: StateCell<LengthPercentageAuto>,
     #[default(None)]
     owner: Option<Owner>,
     #[default(None)]
@@ -56,6 +59,16 @@ impl NativeSelectOption {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Native Select Option")?);
         self.bindings.attach(ctx, self.id())?;
+        self.root.min_height(&self.font_minimum);
+        Ok(())
+    }
+    fn prepare_font_minimum(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.text.resolve_inherited_style(ctx)?;
+        // Native option min-block-size is 1.2em; font normal line height can be larger.
+        self.font_minimum
+            .set_if_changed(LengthPercentageAuto::length(
+                self.text.get_font_size() * 1.2,
+            ));
         Ok(())
     }
     pub fn configure(
@@ -94,7 +107,11 @@ impl NativeSelectOption {
             .semantic_role(SemanticRole::ListBoxOption)
             .accessible_name(text.clone())
             .activation_keys(gfx_ui::interaction::ActivationKeys::None);
-        self.text.text(text).wrap(TextWrap::None);
+        self.text.visible(!text.is_empty());
+        self.text
+            .text(text)
+            .line_height_normal()
+            .wrap(TextWrap::None);
         self.text.min_width(px(0.));
         let selected = node.selected();
         self.root.semantic_selected(&selected);
@@ -184,12 +201,16 @@ impl Drop for NativeSelectOption {
         }
     }
 }
-#[component(hierarchy:root {heading body},initialize:initialize)]
+#[component(hierarchy:root {label {heading} body},initialize:initialize,prepare:prepare_font_minimum)]
 pub struct NativeSelectOptGroup<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: Rect,
     #[child]
+    pub label: Rect,
+    #[child]
     pub heading: Text,
+    #[default(StateCell::new(LengthPercentageAuto::length(0.)))]
+    font_minimum: StateCell<LengthPercentageAuto>,
     #[child]
     pub body: W,
     #[default(None)]
@@ -207,6 +228,16 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
             "Native Select OptGroup",
         )?);
         self.bindings.attach(ctx, self.id())?;
+        self.label.min_height(&self.font_minimum);
+        Ok(())
+    }
+    fn prepare_font_minimum(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.heading.resolve_inherited_style(ctx)?;
+        // The native anonymous label uses the same 1.2em content minimum plus 1px padding.
+        self.font_minimum
+            .set_if_changed(LengthPercentageAuto::length(
+                self.heading.get_font_size() * 1.2 + 1.,
+            ));
         Ok(())
     }
     pub fn body_mut(&mut self) -> &mut Box<W> {
@@ -226,19 +257,25 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
             group.retire();
         }
         let group = Group::new(ctx, self.root.as_ref(), &model, props)?;
+        let label = super::selection::normalize(props.label);
         self.root
             .width(pct(100.))
             .flex_shrink(0.)
             .flex_direction(flex_column())
             .color(Color::WHITE)
             .semantic_role(SemanticRole::Group)
-            .accessible_name(props.label.to_owned())
+            .accessible_name(label.clone())
             .semantic_disabled(&group.disabled());
+        self.heading.visible(!label.is_empty());
         self.heading
-            .text(props.label.to_owned())
+            .text(label)
             .weight(TextWeight::BOLD)
+            .line_height_normal()
             .wrap(TextWrap::None);
-        self.heading
+        // Empty labels keep the native anonymous box minimum/padding, with no glyph line box.
+        self.label
+            .width(pct(100.))
+            .flex_shrink(0.)
             .pad_left(px(2.))
             .pad_right(px(2.))
             .pad_bottom(px(1.));

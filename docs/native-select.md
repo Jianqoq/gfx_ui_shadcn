@@ -87,6 +87,19 @@ caused the grouped multiple intrinsic-width regression. This is a native formatt
 not a Taffy patch or fixture-specific fixed width. The browser's anonymous label contract is in
 [Chromium](https://chromium.googlesource.com/chromium/src/+/0aee4434a4dba42a42abaea9bfbc0cd196a63bc1/third_party/blink/renderer/core/html/forms/html_opt_group_element.cc).
 
+Options and anonymous group labels use the font's normal line height, not the control's 20px
+line height. The native 1.2em minimum is a font-relative box constraint; the group label adds its
+1px anonymous bottom padding. Part preparation resolves inherited font declarations before
+publishing these minima, then ordinary Text preparation supplies the shared default-font metrics.
+The anonymous label has a separate retained Rect: an empty or HTML-whitespace-only label keeps
+its box minimum/padding without creating a glyph line. Option text likewise contributes no line
+when empty. Group display/intrinsic labels use the same HTML ASCII whitespace normalization as
+the browser. Previously an empty Text forced a full font line, and raw group whitespace inflated
+intrinsic width. These are formatting root-cause corrections, with failed-first browser cases.
+There is no fixed 17px row or family-specific branch. This corrects row and group density while
+retaining the same option nodes and prepared labels. Multiple-list viewport sizing and keyboard
+reveal remain separate fidelity gates; correct row metrics do not establish complete list paint.
+
 The native system option palette is distinct from themed Base UI popup colors. The pinned source
 keeps color-scheme normal even under dark Neutral tokens. Source CSS gives options Canvas and
 CanvasText; platform listbox selection/disabled paint still needs complete fidelity review.
@@ -105,6 +118,12 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
   content/value/label reconfiguration, clean/dirty default attributes, construction versus live
   equal setters before first layout, controlled equal attributes and fallback selectedness. The
   browser capture script, official source and host hashes are checked before using the oracle.
+- `tests/native_select_metrics.rs`: a failed-first real-part comparison of option and group-label
+  heights across Inter, Arial and Segoe UI, five sizes including fractions, and two weights (30
+  Windows browser cases), plus four empty/whitespace/intrinsic-label cases. The licensed Inter
+  face and Windows reference faces are loaded explicitly;
+  script/source/host hashes guard the fixture. Invalid sizes fail preparation without panicking,
+  and the same widget recovers when its font size is corrected.
 - `tests/native_select.rs`: all 34 actual native initial value/index/form projections and intrinsic
   widths, correct single/listbox roles without duplicate listboxes, owning-Form validation
   eligibility and retired contexts.
@@ -120,17 +139,18 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
   Wrapper deltas stay explicit.
 
 The current browser multiple wrapper has a 2px inline-baseline gap that the native block wrapper
-does not yet reproduce. Its options also use normal font line metrics, while the current native
-list retains the control's 20px line height. Full popup placement/scroll/hover/click, broader dynamic
-composition/reparenting, native system-color changes, disabled group compositing,
-motion, accessibility and monitor-DPI/raster parity remain required. No component verification or
+does not yet reproduce. Multiple-list viewport sizing, full popup placement/scroll/hover/click,
+per-option font intrinsic widths, font fallback/raster review, broader dynamic composition/reparenting,
+native system-color changes, disabled group compositing, motion, accessibility and monitor-DPI/raster
+parity remain required. No component verification or
 full-library completion is claimed. No local Taffy modification or geometry compensation is used.
 
 ```shell
 node reference/capture-native-selects.mjs
 node reference/capture-native-select-dynamic.mjs
 node reference/capture-native-select-availability.mjs
-cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic
+node reference/capture-native-select-metrics.mjs
+cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
 # SHADCN_MODE=light|dark; SHADCN_NATIVE_KEYS=1 captures the keyboard sequence.
@@ -139,4 +159,4 @@ python tools/check_native_select_captures.py
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
 ```
 
-![Actual native and official browser focus captures; multiple row metrics remain pending](screenshots/native-select-comparison.png)
+![Actual native and official browser focus captures](screenshots/native-select-comparison.png)

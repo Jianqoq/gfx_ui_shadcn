@@ -28,7 +28,7 @@ impl Group {
         model.validate(ctx)?;
         let g = Self(Rc::new(Entry {
             alive: Cell::new(true),
-            label: RefCell::new(props.label.to_owned()),
+            label: RefCell::new(crate::native_select::selection::normalize(props.label)),
             disabled: props.disabled.cloned().unwrap_or_default(),
             context: model.context(),
             id: root.id(),

@@ -1,0 +1,832 @@
+{
+  "browser": "156.0.8078.80",
+  "source_sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+  "host_sha256": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+  "capture_sha256": "55dac24e2c77bee07506e316f6a14a9d5d84e3da88a0ecdfec19a87e1a74112b",
+  "reports": [
+    {
+      "family": "Inter",
+      "size": 11,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 99.765625,
+      "option": {
+        "height": 14,
+        "lineHeight": "normal",
+        "font": "11px Inter",
+        "fontSize": "11px",
+        "padding": "0px",
+        "minHeight": "13.2px"
+      },
+      "group": {
+        "height": 15,
+        "labelHeight": 15,
+        "font": "700 11px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 11,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 101.375,
+      "option": {
+        "height": 14,
+        "lineHeight": "normal",
+        "font": "700 11px Inter",
+        "fontSize": "11px",
+        "padding": "0px",
+        "minHeight": "13.2px"
+      },
+      "group": {
+        "height": 15,
+        "labelHeight": 15,
+        "font": "700 11px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 14,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 109.515625,
+      "option": {
+        "height": 17,
+        "lineHeight": "normal",
+        "font": "14px Inter",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 18,
+        "labelHeight": 18,
+        "font": "700 14px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 14,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 111.578125,
+      "option": {
+        "height": 17,
+        "lineHeight": "normal",
+        "font": "700 14px Inter",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 18,
+        "labelHeight": 18,
+        "font": "700 14px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 14.5,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 111.03125,
+      "option": {
+        "height": 17.390625,
+        "lineHeight": "normal",
+        "font": "14.5px Inter",
+        "fontSize": "14.5px",
+        "padding": "0px",
+        "minHeight": "17.4px"
+      },
+      "group": {
+        "height": 18.390625,
+        "labelHeight": 18.390625,
+        "font": "700 14.5px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 14.5,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 113.1875,
+      "option": {
+        "height": 17.390625,
+        "lineHeight": "normal",
+        "font": "700 14.5px Inter",
+        "fontSize": "14.5px",
+        "padding": "0px",
+        "minHeight": "17.4px"
+      },
+      "group": {
+        "height": 18.390625,
+        "labelHeight": 18.390625,
+        "font": "700 14.5px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 17,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 118.46875,
+      "option": {
+        "height": 20.390625,
+        "lineHeight": "normal",
+        "font": "17px Inter",
+        "fontSize": "17px",
+        "padding": "0px",
+        "minHeight": "20.4px"
+      },
+      "group": {
+        "height": 21.390625,
+        "labelHeight": 21.390625,
+        "font": "700 17px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 17,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 121.1875,
+      "option": {
+        "height": 20.390625,
+        "lineHeight": "normal",
+        "font": "700 17px Inter",
+        "fontSize": "17px",
+        "padding": "0px",
+        "minHeight": "20.4px"
+      },
+      "group": {
+        "height": 21.390625,
+        "labelHeight": 21.390625,
+        "font": "700 17px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 22,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 132.78125,
+      "option": {
+        "height": 26.390625,
+        "lineHeight": "normal",
+        "font": "22px Inter",
+        "fontSize": "22px",
+        "padding": "0px",
+        "minHeight": "26.4px"
+      },
+      "group": {
+        "height": 27.390625,
+        "labelHeight": 27.390625,
+        "font": "700 22px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Inter",
+      "size": 22,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 136.78125,
+      "option": {
+        "height": 26.390625,
+        "lineHeight": "normal",
+        "font": "700 22px Inter",
+        "fontSize": "22px",
+        "padding": "0px",
+        "minHeight": "26.4px"
+      },
+      "group": {
+        "height": 27.390625,
+        "labelHeight": 27.390625,
+        "font": "700 22px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 11,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 97.015625,
+      "option": {
+        "height": 13.1875,
+        "lineHeight": "normal",
+        "font": "11px Arial",
+        "fontSize": "11px",
+        "padding": "0px",
+        "minHeight": "13.2px"
+      },
+      "group": {
+        "height": 14.1875,
+        "labelHeight": 14.1875,
+        "font": "700 11px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 11,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 99.46875,
+      "option": {
+        "height": 13.1875,
+        "lineHeight": "normal",
+        "font": "700 11px Arial",
+        "fontSize": "11px",
+        "padding": "0px",
+        "minHeight": "13.2px"
+      },
+      "group": {
+        "height": 14.1875,
+        "labelHeight": 14.1875,
+        "font": "700 11px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 14,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 106.015625,
+      "option": {
+        "height": 16.796875,
+        "lineHeight": "normal",
+        "font": "14px Arial",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 17.796875,
+        "labelHeight": 17.796875,
+        "font": "700 14px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 14,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 109.140625,
+      "option": {
+        "height": 16.796875,
+        "lineHeight": "normal",
+        "font": "700 14px Arial",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 17.796875,
+        "labelHeight": 17.796875,
+        "font": "700 14px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 14.5,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 107.515625,
+      "option": {
+        "height": 17.390625,
+        "lineHeight": "normal",
+        "font": "14.5px Arial",
+        "fontSize": "14.5px",
+        "padding": "0px",
+        "minHeight": "17.4px"
+      },
+      "group": {
+        "height": 18.390625,
+        "labelHeight": 18.390625,
+        "font": "700 14.5px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 14.5,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 110.75,
+      "option": {
+        "height": 17.390625,
+        "lineHeight": "normal",
+        "font": "700 14.5px Arial",
+        "fontSize": "14.5px",
+        "padding": "0px",
+        "minHeight": "17.4px"
+      },
+      "group": {
+        "height": 18.390625,
+        "labelHeight": 18.390625,
+        "font": "700 14.5px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 17,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 115.015625,
+      "option": {
+        "height": 20.390625,
+        "lineHeight": "normal",
+        "font": "17px Arial",
+        "fontSize": "17px",
+        "padding": "0px",
+        "minHeight": "20.4px"
+      },
+      "group": {
+        "height": 21.390625,
+        "labelHeight": 21.390625,
+        "font": "700 17px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 17,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 118.8125,
+      "option": {
+        "height": 20.390625,
+        "lineHeight": "normal",
+        "font": "700 17px Arial",
+        "fontSize": "17px",
+        "padding": "0px",
+        "minHeight": "20.4px"
+      },
+      "group": {
+        "height": 21.390625,
+        "labelHeight": 21.390625,
+        "font": "700 17px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 22,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 130.015625,
+      "option": {
+        "height": 26.390625,
+        "lineHeight": "normal",
+        "font": "22px Arial",
+        "fontSize": "22px",
+        "padding": "0px",
+        "minHeight": "26.4px"
+      },
+      "group": {
+        "height": 27.390625,
+        "labelHeight": 27.390625,
+        "font": "700 22px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Arial",
+      "size": 22,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 134.921875,
+      "option": {
+        "height": 26.390625,
+        "lineHeight": "normal",
+        "font": "700 22px Arial",
+        "fontSize": "22px",
+        "padding": "0px",
+        "minHeight": "26.4px"
+      },
+      "group": {
+        "height": 27.390625,
+        "labelHeight": 27.390625,
+        "font": "700 22px Arial",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 11,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 95.765625,
+      "option": {
+        "height": 15,
+        "lineHeight": "normal",
+        "font": "11px \"Segoe UI\"",
+        "fontSize": "11px",
+        "padding": "0px",
+        "minHeight": "13.2px"
+      },
+      "group": {
+        "height": 16,
+        "labelHeight": 16,
+        "font": "700 11px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 11,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 98.5625,
+      "option": {
+        "height": 15,
+        "lineHeight": "normal",
+        "font": "700 11px \"Segoe UI\"",
+        "fontSize": "11px",
+        "padding": "0px",
+        "minHeight": "13.2px"
+      },
+      "group": {
+        "height": 16,
+        "labelHeight": 16,
+        "font": "700 11px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 14,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 104.421875,
+      "option": {
+        "height": 19,
+        "lineHeight": "normal",
+        "font": "14px \"Segoe UI\"",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 20,
+        "labelHeight": 20,
+        "font": "700 14px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 14,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 107.984375,
+      "option": {
+        "height": 19,
+        "lineHeight": "normal",
+        "font": "700 14px \"Segoe UI\"",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 20,
+        "labelHeight": 20,
+        "font": "700 14px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 14.5,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 105.875,
+      "option": {
+        "height": 20,
+        "lineHeight": "normal",
+        "font": "14.5px \"Segoe UI\"",
+        "fontSize": "14.5px",
+        "padding": "0px",
+        "minHeight": "17.4px"
+      },
+      "group": {
+        "height": 21,
+        "labelHeight": 21,
+        "font": "700 14.5px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 14.5,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 109.546875,
+      "option": {
+        "height": 20,
+        "lineHeight": "normal",
+        "font": "700 14.5px \"Segoe UI\"",
+        "fontSize": "14.5px",
+        "padding": "0px",
+        "minHeight": "17.4px"
+      },
+      "group": {
+        "height": 21,
+        "labelHeight": 21,
+        "font": "700 14.5px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 17,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 113.09375,
+      "option": {
+        "height": 22,
+        "lineHeight": "normal",
+        "font": "17px \"Segoe UI\"",
+        "fontSize": "17px",
+        "padding": "0px",
+        "minHeight": "20.4px"
+      },
+      "group": {
+        "height": 23,
+        "labelHeight": 23,
+        "font": "700 17px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 17,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 117.40625,
+      "option": {
+        "height": 22,
+        "lineHeight": "normal",
+        "font": "700 17px \"Segoe UI\"",
+        "fontSize": "17px",
+        "padding": "0px",
+        "minHeight": "20.4px"
+      },
+      "group": {
+        "height": 23,
+        "labelHeight": 23,
+        "font": "700 17px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 22,
+      "weight": 400,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 127.53125,
+      "option": {
+        "height": 30,
+        "lineHeight": "normal",
+        "font": "22px \"Segoe UI\"",
+        "fontSize": "22px",
+        "padding": "0px",
+        "minHeight": "26.4px"
+      },
+      "group": {
+        "height": 31,
+        "labelHeight": 31,
+        "font": "700 22px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "family": "Segoe UI",
+      "size": 22,
+      "weight": 700,
+      "text": "Apple",
+      "label": "Berries",
+      "controlWidth": 133.109375,
+      "option": {
+        "height": 30,
+        "lineHeight": "normal",
+        "font": "700 22px \"Segoe UI\"",
+        "fontSize": "22px",
+        "padding": "0px",
+        "minHeight": "26.4px"
+      },
+      "group": {
+        "height": 31,
+        "labelHeight": 31,
+        "font": "700 22px \"Segoe UI\"",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "name": "empty-option",
+      "text": "",
+      "label": "Berries",
+      "family": "Inter",
+      "size": 14,
+      "weight": 400,
+      "check_width": false,
+      "controlWidth": 109.515625,
+      "option": {
+        "height": 16.796875,
+        "lineHeight": "normal",
+        "font": "14px Inter",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 18,
+        "labelHeight": 18,
+        "font": "700 14px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "name": "empty-group",
+      "text": "Apple",
+      "label": "",
+      "family": "Inter",
+      "size": 14,
+      "weight": 400,
+      "check_width": false,
+      "controlWidth": 109.515625,
+      "option": {
+        "height": 17,
+        "lineHeight": "normal",
+        "font": "14px Inter",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 17.796875,
+        "labelHeight": 17.796875,
+        "font": "700 14px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "name": "whitespace",
+      "text": " \t ",
+      "label": " \t ",
+      "family": "Inter",
+      "size": 14,
+      "weight": 400,
+      "check_width": false,
+      "controlWidth": 109.515625,
+      "option": {
+        "height": 16.796875,
+        "lineHeight": "normal",
+        "font": "14px Inter",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 17.796875,
+        "labelHeight": 17.796875,
+        "font": "700 14px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    },
+    {
+      "name": "normalized-group",
+      "text": "Apple",
+      "label": "  Long    group\tlabel  ",
+      "family": "Inter",
+      "size": 14,
+      "weight": 400,
+      "check_width": true,
+      "controlWidth": 161.90625,
+      "option": {
+        "height": 17,
+        "lineHeight": "normal",
+        "font": "14px Inter",
+        "fontSize": "14px",
+        "padding": "0px",
+        "minHeight": "16.8px"
+      },
+      "group": {
+        "height": 18,
+        "labelHeight": 18,
+        "font": "700 14px Inter",
+        "lineHeight": "normal",
+        "padding": "0px",
+        "minHeight": "0px"
+      }
+    }
+  ]
+}
