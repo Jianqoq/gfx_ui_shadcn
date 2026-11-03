@@ -96,10 +96,8 @@ pub(super) fn plain(
                 .overflow_x(taffy::Overflow::Hidden)
                 .overflow_y(taffy::Overflow::Hidden)
                 .clip_children(true);
-            let f = facts.clone();
-            root.max_height(&b.cell([f.dependency()], move || {
-                taffy::LengthPercentageAuto::length(if f.get_val().xs { 36. } else { 42. })
-            }));
+            // The shaped two-line budget determines height. Mixed span metrics can make
+            // two lines taller than 42px; a fixed cap silently clips their actual glyphs.
             let t = theme.tokens.clone();
             ctx.provide_text_style(
                 root.id(),

@@ -64,8 +64,48 @@ Both native styles/themes and both description sizes have actual captured eviden
 [Native/browser description comparison](screenshots/items-description-comparison.png).
 The same 132-case matrix still compares 296 states and 2,668 part rectangles; this
 adds the real display marker, not a claim of complete multi-child inline fidelity.
-The final integration passes 556 workspace Release tests (one explicitly accepted
+The final integration passes 557 workspace Release tests (one explicitly accepted
 Taffy conformance gate ignored), formatting and strict all-target Clippy.
+
+## Mixed-font descriptions and inline source evidence
+
+The shared SDK now accepts immutable RichText/TextSpan declarations. Item authors can supply
+one retained Text with mixed metrics/weight/color and metadata, without writing directly into
+its shaping buffer. Source changes own one binding; resize, selection and range queries reuse
+that buffer. Font/default changes reapply declarations instead of flattening the styled spans.
+
+A failed-first installed-browser regression found a fixed 42px cap clipping a mixed 14/18px
+description: the two real source lines are 21px + 27px = 48px. Removing that synthetic pixel cap
+lets the shaped line budget supply the height. All four style/theme bounds and complete source
+contents now match this case; ordinary/xs description regressions still cover 42px/36px.
+
+The browser oracle contains **36 scenes / 172 actual states**, including direct/nested anchors,
+wrapped links, hard breaks, collapsed whitespace, mixed fonts, RTL and empty content. It uses
+physical pointer coordinates for already visible link fragments: Playwright locator.hover would
+otherwise scroll a hidden link into view. Tab still legitimately scrolls the clipped paragraph
+when a later link receives focus. These link/scroll states are requirements, not native parity claims.
+
+The new native example captures the non-link mixed-font case in Nova/Vega light/dark:
+
+```shell
+node reference/capture-inline-descriptions.mjs
+cargo test --release --features dx12 --test item_rich_description
+cargo build --release --features dx12 --example item_rich_text
+```
+
+Run the example with SHADCN_CAPTURE=1 and SHADCN_STYLE/SHADCN_MODE for each combination, then
+`python tools/compare_item_rich.py`. The report checks real native bounds and reference identity;
+it assembles unscaled screenshots and reports raster differences without calling them conformance.
+
+[Actual mixed-font comparison](screenshots/item-rich-description-comparison.png)
+
+**A visible gap remains:** the shared End ellipsis fills its last line into the next wrapped
+word ("plus det…" here), while the source line clamp retains its earlier wrap boundary ("plus…").
+Native untruncated runs end that second line at source byte 50; the End view pulls bytes 51–54
+from the following word. A shared block line-clamp projection must preserve that boundary,
+handle hard breaks and keep complete underlying layout for hidden-link focus/scroll. Independent
+Text children still do not form one inline paragraph. This entry remains in_progress; fixing
+the pixel height does not complete inline or whole-Item fidelity.
 
 ## Metadata, lifetime and caching
 

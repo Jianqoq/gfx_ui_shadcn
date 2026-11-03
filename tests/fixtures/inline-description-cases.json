@@ -1,0 +1,191 @@
+[
+  {
+    "name": "links",
+    "width": 280,
+    "runs": [
+      {
+        "text": "Review "
+      },
+      {
+        "text": "the release notes",
+        "link": "#notes"
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "the support guide",
+        "link": "#guide"
+      },
+      {
+        "text": " before applying this update. Additional details and troubleshooting instructions are available in "
+      },
+      {
+        "text": "the archive",
+        "link": "#archive"
+      }
+    ]
+  },
+  {
+    "name": "wrapped-link",
+    "width": 160,
+    "runs": [
+      {
+        "text": "Open "
+      },
+      {
+        "text": "the full documentation and important release notes",
+        "link": "#notes"
+      },
+      {
+        "text": " before making changes."
+      }
+    ]
+  },
+  {
+    "name": "breaks",
+    "width": 210,
+    "runs": [
+      {
+        "text": "First line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Second line"
+      },
+      {
+        "break": true
+      },
+      {
+        "text": "Third line "
+      },
+      {
+        "text": "details",
+        "link": "#details"
+      }
+    ]
+  },
+  {
+    "name": "whitespace",
+    "width": 210,
+    "runs": [
+      {
+        "text": "  Two\n \t separate "
+      },
+      {
+        "text": " release  \n notes ",
+        "link": "#notes"
+      },
+      {
+        "text": " provide useful guidance for this configuration and its following steps."
+      }
+    ]
+  },
+  {
+    "name": "nested-link",
+    "width": 260,
+    "runs": [
+      {
+        "text": "Read "
+      },
+      {
+        "text": "the notes",
+        "link": "#notes",
+        "nested": true
+      },
+      {
+        "text": " and "
+      },
+      {
+        "text": "the guide",
+        "link": "#guide"
+      },
+      {
+        "text": " before continuing with the update."
+      }
+    ]
+  },
+  {
+    "name": "styled",
+    "width": 210,
+    "runs": [
+      {
+        "text": "Important "
+      },
+      {
+        "text": "mixed weight",
+        "weight": 600
+      },
+      {
+        "text": " text with "
+      },
+      {
+        "text": "larger words",
+        "size": 18
+      },
+      {
+        "text": " plus "
+      },
+      {
+        "text": "details",
+        "link": "#details"
+      },
+      {
+        "text": " that continue beyond the last visible line."
+      }
+    ]
+  },
+  {
+    "name": "rtl",
+    "width": 210,
+    "direction": "rtl",
+    "runs": [
+      {
+        "text": "מידע חשוב עבור "
+      },
+      {
+        "text": "המסמך המלא",
+        "link": "#notes"
+      },
+      {
+        "text": " והוראות נוספות לשימוש נכון במערכת ובכל האפשרויות שלה."
+      }
+    ]
+  },
+  {
+    "name": "empty",
+    "width": 210,
+    "runs": []
+  },
+  {
+    "name": "mixed-metrics",
+    "width": 210,
+    "runs": [
+      {
+        "text": "Important "
+      },
+      {
+        "text": "mixed weight",
+        "weight": 600
+      },
+      {
+        "text": " text with "
+      },
+      {
+        "text": "larger words",
+        "size": 18
+      },
+      {
+        "text": " plus "
+      },
+      {
+        "text": "details"
+      },
+      {
+        "text": " that continue beyond the last visible line."
+      }
+    ]
+  }
+]
