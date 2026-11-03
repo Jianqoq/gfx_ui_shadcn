@@ -69,10 +69,16 @@ impl NativeSelectOption {
         model.validate(ctx)?;
         self.root.drop_events(ctx)?;
         self.bindings.clear();
-        if let Some(old) = self.node.take() {
-            old.retire();
-        }
-        let node = Node::new(ctx, self.root.as_ref(), &model, props)?;
+        let node = if let Some(old) = self.node.take() {
+            if old.reconfigure(&model, props)? {
+                old
+            } else {
+                old.retire();
+                Node::new(ctx, self.root.as_ref(), &model, props)?
+            }
+        } else {
+            Node::new(ctx, self.root.as_ref(), &model, props)?
+        };
         let text = super::selection::normalize(
             props
                 .label
@@ -139,8 +145,11 @@ impl NativeSelectOption {
                 move || !hidden.get_val()
             }));
         let n = node.clone();
+        let version = node.version();
         self.root.on_activated_preserving_focus(ctx, move |e| {
-            let Ok(m) = n.model() else { return Ok(()) };
+            let Some(m) = n.activation_model(version) else {
+                return Ok(());
+            };
             e.request_focus_with_visibility(m.owner(), false);
             let modifiers = match e.event.source {
                 gfx_ui::interaction::component_event::ActivationSource::Pointer {

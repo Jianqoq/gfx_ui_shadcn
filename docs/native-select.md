@@ -28,8 +28,12 @@ option inside a group or later in the list is valid. Disabled controls retain in
 but are barred from owning-Form validation. Form binding delegates reset to native default flags.
 
 DefaultSelected and dirty selectedness are independent. Reset restores defaults, choosing the
-last default in single mode or the first effectively enabled option when needed. Equal selected
-property writes remain no-ops as observed in the pinned browser. The root waits for the existing
+last default in single mode or the first effectively enabled option when needed. Initial selected
+properties use preconnection construction semantics, including dirtiness on equal values. Later
+context-bound equal selected writes are no-ops, including before the first layout collection;
+final selectedness after automatic fallback determines dirtiness. Unchanged default attributes
+have no selectedness side effect. These distinct paths match the real browser, including
+[Blink's owned-option binding rule](https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/html/forms/html_option_element.cc). The root waits for the existing
 native child transaction queue to drain before applying initial state; nested optgroup factories
 otherwise made an outside fallback falsely become the initial selection. The integration first
 failed for an empty-valued grouped option and now covers the final committed collection.
@@ -49,6 +53,13 @@ cannot configure a part or mutate a later window. Group and option membership fo
 committed tree. Stable selection/palette updates reuse those nodes and their prepared labels.
 Selection publication copies cheap flags and looks up weak nodes by ID rather than cloning every
 option text or performing a quadratic scan. Membership/attribute reconciliation is separately cached.
+
+Reconfiguring an option within the same context updates its native properties in place. Its native
+node, selected identity, dirty/default flags and cleanup lease survive; an omitted default_selected
+attribute removes the old attribute. Replacing the entry instead had let collection reconciliation
+restore stale flags over new selected/default properties. Input sources are explicitly rebound and
+a revision rejects activations copied before reconfiguration. Moving to a different context still
+retires the old registration. Option and optgroup leases live in separate focused modules.
 
 ## Retained paint and intrinsic sizing
 
@@ -74,7 +85,12 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
 
 - `selection/tests.rs`: 34 real browser cases / 510 HTML API and form states, plus whitespace,
   duplicate identity and structural-placeholder edges.
-- `model/tests.rs`: callback failure, controlled restoration/modifiers and window lifetime.
+- `model/tests.rs`: callback failure, controlled restoration/modifiers, window lifetime and retired
+  option input sources/activation revisions.
+- `tests/native_select_dynamic.rs`: five failed-first regressions against 17 real browser states:
+  content/value/label reconfiguration, clean/dirty default attributes, construction versus live
+  equal setters before first layout, controlled equal attributes and fallback selectedness. The
+  browser capture script, official source and host hashes are checked before using the oracle.
 - `tests/native_select.rs`: all 34 actual native initial value/index/form projections and intrinsic
   widths, correct single/listbox roles without duplicate listboxes, owning-Form validation
   eligibility and retired contexts.
@@ -91,14 +107,15 @@ CanvasText; platform listbox selection/disabled paint still needs complete fidel
 
 The current browser multiple wrapper has a 2px inline-baseline gap that the native block wrapper
 does not yet reproduce. Its options also use normal font line metrics, while the current native
-list retains the control's 20px line height. Full popup placement/scroll/hover/click, dynamic
-reconfiguration/composition, native system-color changes, disabled group compositing,
+list retains the control's 20px line height. Full popup placement/scroll/hover/click, broader dynamic
+composition/reparenting, native system-color changes, disabled group compositing,
 motion, accessibility and monitor-DPI/raster parity remain required. No component verification or
 full-library completion is claimed. No local Taffy modification or geometry compensation is used.
 
 ```shell
 node reference/capture-native-selects.mjs
-cargo test --release --locked --features dx12 --test native_select
+node reference/capture-native-select-dynamic.mjs
+cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
 # SHADCN_MODE=light|dark; SHADCN_NATIVE_KEYS=1 captures the keyboard sequence.

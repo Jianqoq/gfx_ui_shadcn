@@ -909,3 +909,9 @@ perform indexed weak-node lookups; stable frames reuse collection and intrinsic 
 Initial defaults wait for native pending child transactions, including optgroup descendants.
 A real composite owns the retained list render subtree; painting its Rect leaf alone silently
 omitted option content during inline/portal routing. See native-select.md for root causes and gates.
+
+Native Select option reconfiguration keeps its lease and selection identity within the same owner,
+updates native properties directly, and retires superseded input subscriptions and activation
+revisions. Constructor selected properties, live equality, unchanged default attributes and final
+selectedness after automatic fallback have distinct browser-backed dirty-flag semantics. A cached
+collection must not restore stale selected/default flags over a reconfiguration.

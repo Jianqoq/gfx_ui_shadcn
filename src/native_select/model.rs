@@ -1,5 +1,6 @@
 //! One retained select owns weak window-local option/group registrations and HTML selectedness.
 mod collection;
+mod group;
 mod navigation;
 mod node;
 #[cfg(test)]
@@ -16,7 +17,8 @@ use gfx_ui::{
     layout::LayoutTreeScope,
     var::{State, StateCell},
 };
-pub(super) use node::{Group, Node};
+pub(super) use group::Group;
+pub(super) use node::Node;
 use std::{
     cell::{Cell, RefCell},
     collections::HashMap,
@@ -52,7 +54,7 @@ struct Inner {
     configuration: RefCell<Option<Configuration>>,
     selection: RefCell<Selection<ElementId>>,
     nodes: RefCell<HashMap<ElementId, Weak<node::Entry>>>,
-    groups: RefCell<HashMap<ElementId, Weak<node::GroupEntry>>>,
+    groups: RefCell<HashMap<ElementId, Weak<group::Entry>>>,
     prepared: Cell<Option<(u64, u64)>>,
     initialized: Cell<bool>,
     published: Cell<u64>,

@@ -1,11 +1,12 @@
 //! Weak part leases cover Rust drop, native removal, reconfiguration and whole-window teardown.
 use super::super::{
-    NativeSelectOptGroupProps, NativeSelectOptionProps,
+    NativeSelectOptionProps,
     selection::{OptionData, normalize},
 };
 use super::*;
 pub(super) struct Entry {
     pub alive: Cell<bool>,
+    version: Cell<u64>,
     pub data: RefCell<OptionData<ElementId>>,
     pub disabled: StateCell<bool>,
     pub hidden: StateCell<bool>,
@@ -34,10 +35,11 @@ impl Node {
         model.validate(ctx)?;
         let text = normalize(props.text);
         let value = props.value.unwrap_or(&text).to_owned();
-        let disabled = props.disabled.cloned().unwrap_or_default();
-        let hidden = props.hidden.cloned().unwrap_or_default();
+        let disabled = StateCell::new(props.disabled.is_some_and(StateCell::get_val));
+        let hidden = StateCell::new(props.hidden.is_some_and(StateCell::get_val));
         let node = Self(Rc::new(Entry {
             alive: Cell::new(true),
+            version: Cell::new(0),
             data: RefCell::new(OptionData {
                 key: root.id(),
                 value,
@@ -51,11 +53,9 @@ impl Node {
                     .selected
                     .unwrap_or(props.default_selected.unwrap_or(false)),
                 default_selected: props.default_selected.unwrap_or(false),
-                // An equal selected-property assignment is a native no-op. Marking it dirty
-                // here incorrectly blocked later defaultSelected attribute synchronization.
-                dirty: props
-                    .selected
-                    .is_some_and(|selected| selected != props.default_selected.unwrap_or(false)),
+                // Initial properties apply before native option construction connects. Unlike
+                // an owned option's equal setter, this explicitly dirties even an equal value.
+                dirty: props.selected.is_some(),
             }),
             disabled,
             hidden,
@@ -74,18 +74,84 @@ impl Node {
             .nodes
             .borrow_mut()
             .insert(root.id(), Rc::downgrade(&node.0));
-        for source in [&node.0.disabled, &node.0.hidden] {
-            let weak = Rc::downgrade(&node.0);
-            node.0.bindings.watch(source, move |_| {
-                if let Some(e) = weak.upgrade()
-                    && let Ok(m) = e.context.model()
-                {
-                    m.invalidate();
-                }
-            });
-        }
+        node.bind_sources(props);
         model.invalidate();
         Ok(node)
+    }
+    pub fn reconfigure(
+        &self,
+        model: &Model,
+        props: NativeSelectOptionProps<'_>,
+    ) -> anyhow::Result<bool> {
+        if !self.0.alive.get() || !self.0.context.0.ptr_eq(&model.context().0) {
+            return Ok(false);
+        }
+        self.0.version.set(self.0.version.get().wrapping_add(1));
+        self.0.bindings.clear();
+        {
+            let mut data = self.0.data.borrow_mut();
+            data.text = normalize(props.text);
+            data.value = props.value.unwrap_or(&data.text).to_owned();
+            data.label = props.label.map(str::to_owned);
+            data.disabled = props.disabled.is_some_and(StateCell::get_val);
+            data.hidden = props.hidden.is_some_and(StateCell::get_val);
+        }
+        self.bind_sources(props);
+        let index = model
+            .0
+            .selection
+            .borrow()
+            .options
+            .iter()
+            .position(|o| o.key == self.id());
+        if let Some(index) = index {
+            {
+                let mut selection = model.0.selection.borrow_mut();
+                selection.options[index] = self.0.data.borrow().clone();
+                selection.set_default(index, props.default_selected.unwrap_or(false));
+                if let Some(selected) = props.selected {
+                    selection.set_selected(index, selected);
+                }
+            }
+            // Reuse live option identity; retiring/re-registering it let collection reconciliation
+            // overwrite new properties with its cached selected/default flags.
+            model.publish(model.0.initialized.get());
+        } else {
+            self.set_default(props.default_selected.unwrap_or(false))?;
+            if let Some(selected) = props.selected {
+                self.set_selected(selected)?;
+            }
+        }
+        model.invalidate();
+        Ok(true)
+    }
+    fn bind_sources(&self, props: NativeSelectOptionProps<'_>) {
+        for (source, target) in [
+            (props.disabled, &self.0.disabled),
+            (props.hidden, &self.0.hidden),
+        ] {
+            target.set_if_changed(source.is_some_and(StateCell::get_val));
+            if let Some(source) = source {
+                let weak = Rc::downgrade(&self.0);
+                let target = target.clone();
+                self.0.bindings.watch(source, move |value| {
+                    if let Some(entry) = weak.upgrade().filter(|e| e.alive.get()) {
+                        target.set_if_changed(value);
+                        if let Ok(model) = entry.context.model() {
+                            model.invalidate();
+                        }
+                    }
+                });
+            }
+        }
+    }
+    pub fn version(&self) -> u64 {
+        self.0.version.get()
+    }
+    pub fn activation_model(&self, version: u64) -> Option<Model> {
+        (version == self.0.version.get())
+            .then(|| self.model().ok())
+            .flatten()
     }
     pub fn id(&self) -> ElementId {
         self.0.data.borrow().key
@@ -117,8 +183,13 @@ impl Node {
             model.edit(|s| s.set_selected(index, value));
         } else {
             let mut d = self.0.data.borrow_mut();
-            d.selected = value;
-            d.dirty = true;
+            // Context-bound option setters are already owned, even before its first layout
+            // collection pass. Cache absence must not turn an equal write into a dirty one.
+            if d.selected != value {
+                d.selected = value;
+                d.dirty = true;
+                model.invalidate();
+            }
         }
         Ok(())
     }
@@ -136,10 +207,14 @@ impl Node {
             model.edit(|s| s.set_default(index, value));
         } else {
             let mut d = self.0.data.borrow_mut();
+            if d.default_selected == value {
+                return Ok(());
+            }
             d.default_selected = value;
             if !d.dirty {
                 d.selected = value;
             }
+            model.invalidate();
         }
         Ok(())
     }
@@ -155,80 +230,6 @@ impl Node {
                     .is_some_and(|w| w.ptr_eq(&Rc::downgrade(&self.0)))
                 {
                     m.0.nodes.borrow_mut().remove(&id);
-                    m.invalidate();
-                }
-            }
-        }
-    }
-}
-pub(super) struct GroupEntry {
-    pub alive: Cell<bool>,
-    pub label: RefCell<String>,
-    pub disabled: StateCell<bool>,
-    context: NativeSelectContext,
-    id: ElementId,
-    bindings: Bindings,
-}
-pub(in crate::native_select) struct Group(Rc<GroupEntry>);
-struct GroupLease(Weak<GroupEntry>);
-impl Drop for GroupLease {
-    fn drop(&mut self) {
-        if let Some(e) = self.0.upgrade() {
-            Group(e).retire();
-        }
-    }
-}
-impl Group {
-    pub fn new(
-        ctx: &mut BuildContext,
-        root: &impl Widget,
-        model: &Model,
-        props: NativeSelectOptGroupProps<'_>,
-    ) -> anyhow::Result<Self> {
-        model.validate(ctx)?;
-        let g = Self(Rc::new(GroupEntry {
-            alive: Cell::new(true),
-            label: RefCell::new(props.label.to_owned()),
-            disabled: props.disabled.cloned().unwrap_or_default(),
-            context: model.context(),
-            id: root.id(),
-            bindings: Bindings::default(),
-        }));
-        let lease = GroupLease(Rc::downgrade(&g.0));
-        ctx.on_unmount(root.id(), move |_| {
-            drop(lease);
-            Ok(())
-        })?;
-        model
-            .0
-            .groups
-            .borrow_mut()
-            .insert(root.id(), Rc::downgrade(&g.0));
-        let weak = Rc::downgrade(&g.0);
-        g.0.bindings.watch(&g.0.disabled, move |_| {
-            if let Some(g) = weak.upgrade()
-                && let Ok(m) = g.context.model()
-            {
-                m.invalidate();
-            }
-        });
-        model.invalidate();
-        Ok(g)
-    }
-    pub fn disabled(&self) -> StateCell<bool> {
-        self.0.disabled.clone()
-    }
-    pub fn retire(&self) {
-        if self.0.alive.replace(false) {
-            self.0.bindings.clear();
-            if let Ok(m) = self.0.context.model() {
-                let current =
-                    m.0.groups
-                        .borrow()
-                        .get(&self.0.id)
-                        .is_some_and(|w| w.ptr_eq(&Rc::downgrade(&self.0)));
-                if current {
-                    m.0.groups.borrow_mut().remove(&self.0.id);
                     m.invalidate();
                 }
             }

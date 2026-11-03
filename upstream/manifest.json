@@ -1236,7 +1236,8 @@
       "semantic_tests": [
         "src/native_select/selection/tests.rs",
         "src/native_select/model/tests.rs",
-        "tests/native_select.rs"
+        "tests/native_select.rs",
+        "tests/native_select_dynamic.rs"
       ],
       "visual_captures": [
         "artifacts/browser-native-select-nova-light-single-default-initial.png",

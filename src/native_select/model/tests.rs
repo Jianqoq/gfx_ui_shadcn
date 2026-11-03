@@ -172,32 +172,66 @@ fn retired_option_cannot_commit_from_an_input_callback_copied_before_removal() {
 }
 
 #[test]
-fn equal_selected_property_during_construction_keeps_later_default_attribute_updates_live() {
-    for default in [false, true] {
-        with_build_context(|ctx| {
-            let root = Rect::build(ctx).unwrap();
-            let row = Rect::build(ctx).unwrap();
-            ctx.add_child(root.id(), row.id()).unwrap();
-            let model = Model::new(ctx, root.as_ref()).unwrap();
-            let state = NativeSelectState::default();
-            state.multiple.set(true);
-            model
-                .configure(ctx, &state, NativeSelectEvents::default())
-                .unwrap();
-            let option = Node::new(
+fn option_reconfiguration_preserves_identity_but_retires_old_inputs_and_activations() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let row = Rect::build(ctx).unwrap();
+        ctx.add_child(root.id(), row.id()).unwrap();
+        let model = Model::new(ctx, root.as_ref()).unwrap();
+        model
+            .configure(
                 ctx,
-                row.as_ref(),
-                &model,
-                NativeSelectOptionProps {
-                    selected: Some(default),
-                    default_selected: Some(default),
-                    ..NativeSelectOptionProps::new("a", "Apple")
-                },
+                &NativeSelectState::default(),
+                NativeSelectEvents::default(),
             )
             .unwrap();
-            model.prepare(ctx).unwrap();
-            option.set_default(!default).unwrap();
-            assert_eq!(model.snapshot().value, if default { "" } else { "a" });
-        });
-    }
+        let old = StateCell::new(false);
+        let node = Node::new(
+            ctx,
+            row.as_ref(),
+            &model,
+            NativeSelectOptionProps {
+                disabled: Some(&old),
+                ..NativeSelectOptionProps::new("a", "Apple")
+            },
+        )
+        .unwrap();
+        model.prepare(ctx).unwrap();
+        let version = node.version();
+        let new = StateCell::new(false);
+        assert!(
+            node.reconfigure(
+                &model,
+                NativeSelectOptionProps {
+                    disabled: Some(&new),
+                    ..NativeSelectOptionProps::new("a", "Apricot")
+                }
+            )
+            .unwrap()
+        );
+        assert!(
+            node.activation_model(version).is_none(),
+            "a copied old activation cannot select reconfigured content"
+        );
+        assert!(node.activation_model(node.version()).is_some());
+        old.set(true);
+        model.prepare(ctx).unwrap();
+        assert!(!node.disabled().get_val(), "old input subscription retired");
+        new.set(true);
+        model.prepare(ctx).unwrap();
+        assert!(node.disabled().get_val());
+        assert!(
+            model
+                .form_snapshot(Some("fruit"))
+                .unwrap()
+                .entries
+                .is_empty()
+        );
+        node.retire();
+        new.set(false);
+        assert!(
+            node.disabled().get_val(),
+            "removal retires the replacement source too"
+        );
+    });
 }

@@ -93,15 +93,24 @@ impl<K: Clone + PartialEq> Selection<K> {
         if o.selected == selected {
             return;
         }
+        let before = o.selected;
         o.selected = selected;
-        o.dirty = true;
         if selected && !self.multiple {
             self.select_only(Some(index), false);
         }
         self.reset_if_unselected();
+        // Native fallback can immediately select this same option again. Dirtiness follows
+        // final selectedness, not that temporary intermediate state (Blink binding setter).
+        if self.options[index].selected != before {
+            self.options[index].dirty = true;
+        }
     }
     pub fn set_default(&mut self, index: usize, selected: bool) {
         let o = &mut self.options[index];
+        // An unchanged selected attribute does not rerun its selectedness side effect.
+        if o.default_selected == selected {
+            return;
+        }
         o.default_selected = selected;
         if !o.dirty {
             o.selected = selected;

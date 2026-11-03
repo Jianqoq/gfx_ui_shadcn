@@ -1,0 +1,284 @@
+{
+  "browser": "156.0.8078.80",
+  "source_sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+  "host_sha256": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+  "capture_sha256": "437ceff081828e5364b4782cf396ce5e107e4fdf40123b02c356f735190a51cd",
+  "phases": [
+    {
+      "op": "initial",
+      "state": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "value-b",
+      "state": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "content-value-label",
+      "state": {
+        "value": "berry",
+        "index": 1,
+        "values": [
+          "berry"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "berry"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "selected-b-off",
+      "state": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "default-c-on",
+      "state": {
+        "value": "c",
+        "index": 2,
+        "values": [
+          "c"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "c"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "default-c-off",
+      "state": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "default-b-on-dirty",
+      "state": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "reset",
+      "state": {
+        "value": "berry",
+        "index": 1,
+        "values": [
+          "berry"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "berry"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "remove-default-b",
+      "state": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    }
+  ],
+  "detached": [
+    {
+      "initial": false,
+      "state": {
+        "value": "",
+        "index": -1,
+        "values": [],
+        "entries": [],
+        "events": []
+      }
+    },
+    {
+      "initial": true,
+      "state": {
+        "value": "detached",
+        "index": 0,
+        "values": [
+          "detached"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "detached"
+          ]
+        ],
+        "events": []
+      }
+    }
+  ],
+  "before_layout": [
+    {
+      "initial": false,
+      "state": {
+        "value": "detached",
+        "index": 0,
+        "values": [
+          "detached"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "detached"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "initial": true,
+      "state": {
+        "value": "",
+        "index": -1,
+        "values": [],
+        "entries": [],
+        "events": []
+      }
+    }
+  ],
+  "same_default": [
+    {
+      "op": "initial",
+      "state": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "same-default",
+      "state": {
+        "value": "b",
+        "index": 1,
+        "values": [
+          "b"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "b"
+          ]
+        ],
+        "events": []
+      }
+    }
+  ],
+  "fallback_dirtiness": [
+    {
+      "op": "initial",
+      "state": {
+        "value": "a",
+        "index": 0,
+        "values": [
+          "a"
+        ],
+        "entries": [
+          [
+            "fruit",
+            "a"
+          ]
+        ],
+        "events": []
+      }
+    },
+    {
+      "op": "fallback-then-defaults",
+      "state": {
+        "value": "",
+        "index": -1,
+        "values": [],
+        "entries": [],
+        "events": []
+      }
+    }
+  ]
+}
