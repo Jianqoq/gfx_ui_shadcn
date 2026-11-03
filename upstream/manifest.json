@@ -1066,7 +1066,9 @@
         "tests/text_inline_fonts.rs",
         "src/prose/inline/tests.rs",
         "src/prose/inline/body/tests.rs",
-        "src/prose/inline/body/scroll_tests.rs"
+        "src/prose/inline/body/scroll_tests.rs",
+        "src/focus_outline/tests.rs",
+        "tools/compare_inline_outlines.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",
@@ -1081,7 +1083,9 @@
         "docs/screenshots/browser-items-long-title.png",
         "docs/screenshots/native-items-long-description.png",
         "docs/screenshots/browser-items-long-description.png",
-        "docs/screenshots/items-description-comparison.png"
+        "docs/screenshots/items-description-comparison.png",
+        "docs/screenshots/item-inline-focus-comparison.png",
+        "docs/screenshots/item-inline-outline-comparison.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

@@ -57,7 +57,14 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let node = ui.find_by_id("description").await?.snapshot().await?;
     let reference = include_bytes!("../tests/fixtures/inline-descriptions-browser.json");
     let name = case_name();
-    let file = format!("artifacts/native-item-inline-{style}-{mode}-{name}");
+    let file = if let Some(viewport) = fixture::outline_viewport() {
+        format!(
+            "artifacts/native-item-outline-{style}-{mode}-{name}-{viewport}-scale{}",
+            fixture::outline_scale()?
+        )
+    } else {
+        format!("artifacts/native-item-inline-{style}-{mode}-{name}")
+    };
     ui.screenshot_full().await?.save(format!("{file}.png"))?;
     let links = ui
         .find_all_by_role(gfx_ui::semantics::SemanticRole::Link)
@@ -142,7 +149,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("{file}.json"),
         serde_json::to_string_pretty(&serde_json::json!({
-            "style":style,"mode":mode,"case":name,"coverage":"native initial/hover boxes, Enter/Space activation and actual focus scrolling through all anchors",
+            "style":style,"mode":mode,"case":name,"viewport":fixture::outline_viewport(),"authored_scale":fixture::outline_scale()?,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/inline-description-cases.json"))),"coverage":"native initial/hover boxes, Enter/Space activation and actual focus scrolling through all anchors",
             "box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height},
             "anchors":anchors,"keyboard_activation":activated,"focus_phases":focus_phases,
             "reference_sha256":format!("{:x}",Sha256::digest(reference)),"all_assertions_completed":true,

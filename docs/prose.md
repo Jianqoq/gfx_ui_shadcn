@@ -151,8 +151,9 @@ requires every horizontal bound and currently fails the RTL Hebrew link: native 
 Hebrew glyphs and Inter for one space. The shared native fallback/cascade contract still needs
 verification; changing fragment height must not hide a glyph-width difference. The ordinary
 comparison retains those deltas while gating all paragraph boxes and anchor verticals.
-Full multi-fragment auto outlines, selection across arbitrary native widget hosts and full text
-raster parity remain unverified. Component status stays in_progress.
+Selection across arbitrary native widget hosts and full text raster parity remain unverified.
+The explicit paragraph outline implementation and its remaining paint deltas are recorded below.
+Component status stays in_progress.
 
 ### Revealing clipped native links
 
@@ -183,4 +184,73 @@ This covers the explicit paragraph/context composition. A remaining modality gap
 focus that suppresses the keyboard affordance: the browser still reveals the link, while this
 adapter currently tracks the visible-focus state. Native FocusOrigin must distinguish that case
 from pointer focus independently of ring paint. General native ancestor scroll chains, arbitrary
-host/child merging and full multi-fragment outline conformance also remain open.
+host/child merging, full outline raster conformance and monitor-DPI transitions remain open.
+
+
+### Fragment auto outlines and clipping
+
+The former inline anchor painted one rounded bounding rectangle around every line fragment.
+That closed off whitespace which is outside a wrapped link, and did not match the browser's
+stepped contour. Its single translucent stroke also omitted the white outer paint visible on
+dark surfaces. These are root paint fixes in the external library, not layout or glyph offsets.
+
+`focus_outline::AutoOutline` now builds the boundary of each expanded fragment region by a
+coordinate-compressed y-sweep. Overlaps and duplicate boxes produce one boundary; disjoint pieces
+and holes remain separate contours with consistent winding. The inner/outer regions have 1px/2px
+outsets, rounded corners and separate 2px strokes. The pinned source changes Neutral tokens
+without setting CSS color-scheme: the actual browser reports `normal` in both token modes, so
+its outer stroke is white in both. The algorithms are independently implemented from the
+[Chromium outline paint contract](https://chromium.googlesource.com/chromium/src/third_party/+/refs/heads/main/blink/renderer/core/paint/outline_painter.cc)
+and the [Skia corner-effect semantics](https://skia.googlesource.com/skia/+/d2b9e48baf1697760afc1dc8ea3ad40110b8cacc/src/effects/SkCornerPathEffect.cpp).
+
+Only the focus path fits layout edges before the original complete affine. Glyph positions,
+selection, pointer fragments and semantic bounds remain fractional. The Icon disables a second
+path snap. Geometry is cached by source fragments and fractional layout-origin phase; integer
+movement and theme changes retain the path allocation. Theme changes only recolor the draws.
+Hidden focus cues build no paths. Empty geometry clears paint, and invalid geometry preserves
+the previous valid model. No shaping, font queries, source replacement or extra Taffy allocation
+is performed by outline preparation.
+
+ItemDescription's source `overflow:hidden` remains authoritative. A focus outline reaching the
+first/last visible line can legitimately be cut by that viewport, including when Tab reveals a
+link. Both actual browser and native captures show it. Expanding the test viewport reveals the
+remaining contour without changing the source's clip or line-clamp policy.
+
+`reference/capture-inline-outlines.mjs` isolates paint by making glyphs, text fill and decorations
+transparent while retaining metrics, the component, clipping and native UA outlines. The initial
+frame must contain no ink; that check caught Chrome retaining the anonymous clamp marker's old
+brush after a paint-only color mutation. The oracle recreates the same layout once after paint
+isolation, retaining its final styles and checking the original geometry; production code and
+the normal text oracle are unchanged.
+Its permanent oracle contains **252 actual browser scenes / 612 states**: seven link cases,
+Nova/Vega, light/dark, three device scales and original/expanded/fractional-origin viewports.
+The native example exercises the same 252 scenes / 612 states with actual Tab and Enter/Space
+input. Native 1x/1.25x/2x are **authored content affines**, not a claim about physical monitor-DPI
+changes or font-cache transitions. The ordinary 64-scene text matrix also remains required.
+
+```shell
+node reference/capture-inline-outlines.mjs
+cargo build --release --locked --features dx12 --example item_inline_links
+# SHADCN_CAPTURE=1, SHADCN_INLINE=<link-case>, SHADCN_STYLE=nova|vega, SHADCN_MODE=light|dark
+# SHADCN_OUTLINE=source|expanded|fractional, SHADCN_OUTLINE_SCALE=1|1.25|2
+python tools/compare_inline_outlines.py
+python tools/compare_inline_outlines.py --strict-geometry
+```
+
+The comparison gates source identity, paragraph/font verticals, input completion and focus reveal.
+It reports both full-viewport and outline-ink RGB differences, contour coverage and clip-edge
+pixels. The strict gate additionally requires horizontal font bounds and contour coverage within
+one logical pixel rounded out to device pixels; it remains failing for the known RTL font-width difference. Small independent
+font-advance rounding can move an edge by one logical pixel; fractional clip-edge coverage and
+curve antialiasing also differ. These are retained evidence, not browser raster parity or complete
+Item acceptance. Standalone TextLink's earlier single-box focus skin is not changed by this
+explicit InlineText correction and remains subject to its own conformance review.
+
+The six permanent regressions cover stepped gaps, overlaps/duplicates/input order, holes,
+point contacts, empty/invalid/fractional/large geometry, atomic rejection and retained path reuse.
+A failed-first half-pixel regression also caught language `round()` expanding a box by 1px when
+its local edges crossed zero. Browser layout rounds half ties towards positive infinity; the
+shared path fitter now keeps the correct extent through positive/negative integer translations,
+without modifying text metrics. See the [primary layout rounding rule](https://chromium.googlesource.com/chromium/src/+/96b04b8744c3300c980cd87bc41cc3444d463fb0/third_party/blink/renderer/platform/geometry/layout_unit.h).
+[Actual outline-only comparison](screenshots/item-inline-outline-comparison.png) 路
+[Actual text and focus comparison](screenshots/item-inline-focus-comparison.png).

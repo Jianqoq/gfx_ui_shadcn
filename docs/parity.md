@@ -902,7 +902,9 @@ match the browser; 24 additional measured font cases cover size/weight/nested-fo
 Arbitrary separate children do not yet merge into that inline flow.
 Focus scrolling in the explicit description/paragraph composition matches 40 real native Tab
 states and retains shaped runs through zoom/rotation and viewport resize. RTL link width,
-general ancestor scroll chains, complete multi-fragment outlines and unrestricted host/slot
-composition remain open, so Item stays in progress. Intermediate motion/a11y/raster cases need review.
+general ancestor scroll chains and unrestricted host/slot composition remain open. Explicit inline
+focus paint now follows the rounded union of expanded fragments, with 252 actual outline-only
+native/browser scenes / 612 states; inherited clipping stays authoritative. Small pixel-fitting,
+fractional clip-edge, RTL and full raster/monitor-DPI differences remain documented, so Item stays in progress. Intermediate motion/a11y/raster cases need review.
 The accepted official Taffy fit-content difference is visible in long-title text. See
 [Item](item.md) for evidence, executable gates and root causes.

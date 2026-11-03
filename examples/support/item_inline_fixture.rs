@@ -5,6 +5,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{Rect, Text},
         layout::StyleExt,
+        lib::peniko::kurbo::Affine,
         macros::component,
         prelude::*,
         semantics::SemanticRole,
@@ -19,6 +20,7 @@ use serde_json::Value;
 #[component(hierarchy:root {description {inline} counter})]
 pub struct Page {
     #[child]
+    #[view_transform]
     pub root: Rect,
     #[child]
     pub description: ItemDescription,
@@ -30,6 +32,23 @@ pub struct Page {
     count: StateCell<u32>,
     #[default(State::new("0".to_owned()))]
     log: State<String>,
+}
+pub fn outline_viewport() -> Option<&'static str> {
+    match std::env::var("SHADCN_OUTLINE").as_deref() {
+        Ok("expanded") => Some("expanded"),
+        Ok("source") => Some("source"),
+        Ok("fractional") => Some("fractional"),
+        _ => None,
+    }
+}
+// Authored content scaling tests the shared outline path; it is not a monitor-DPI test.
+pub fn outline_scale() -> anyhow::Result<f64> {
+    match std::env::var("SHADCN_OUTLINE_SCALE").as_deref() {
+        Err(_) | Ok("1") => Ok(1.),
+        Ok("1.25") => Ok(1.25),
+        Ok("2") => Ok(2.),
+        _ => anyhow::bail!("Outline scale must be 1, 1.25 or 2"),
+    }
 }
 pub fn configure_case(
     page: &mut Page,
@@ -46,6 +65,7 @@ pub fn configure_case(
         .iter()
         .find(|case| case["name"] == name)
         .ok_or_else(|| anyhow::anyhow!("unknown inline case {name}"))?;
+    let outline = outline_viewport();
     page.root
         .width(px(760.))
         .height(px(540.))
@@ -61,11 +81,24 @@ pub fn configure_case(
     if let Some(height) = spec["height"].as_f64() {
         page.description.height(px(height as f32));
     }
-    if spec["whiteSpace"] == "nowrap" {
+    if outline.is_some() {
+        page.root.translate(Affine::scale(outline_scale()?));
+    }
+    if outline == Some("fractional") {
+        page.root.pad_left(px(24.25)).pad_top(px(24.5));
+    }
+    if matches!(outline, Some("expanded" | "fractional")) {
+        page.description.height(px(200.));
+    }
+    let wrap = (spec["whiteSpace"] == "nowrap").then_some(TextWrap::None);
+    if outline.is_some() || wrap.is_some() {
         ctx.provide_text_style(
             page.inline.id(),
             TextStyle {
-                wrap: Some(TextWrap::None),
+                color: outline
+                    .is_some()
+                    .then_some(gfx_ui::Brush::Solid(gfx_ui::Color::TRANSPARENT)),
+                wrap,
                 ..Default::default()
             },
         )?;
@@ -95,6 +128,9 @@ pub fn configure_case(
                 .transpose()?,
             ..Default::default()
         };
+        if outline.is_some() {
+            span.style.color = Some(gfx_ui::Color::TRANSPARENT);
+        }
         let mut node = InlineNode::styled(span.text, span.style);
         if let Some(href) = run["link"].as_str() {
             node = InlineNode::Link(InlineLink {

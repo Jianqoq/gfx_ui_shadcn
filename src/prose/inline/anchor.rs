@@ -2,9 +2,9 @@
 use super::content::Anchor;
 use crate::{bindings::Bindings, interaction::Control, prose::TextLinkEvents, theme::Theme};
 use gfx_ui::{
-    Brush, Color,
+    Color,
     build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
-    elements::{Rect, TextRangeGeometry, TextSelectionHandle},
+    elements::{Icon, Rect, TextRangeGeometry, TextSelectionHandle},
     errors::{Result, TeardownErrors},
     hit_test::result::BoxHitTestResult,
     input::{CursorIcon, MouseButton},
@@ -13,7 +13,6 @@ use gfx_ui::{
     lib::peniko::kurbo::{Affine, Rect as Bounds},
     macros::WidgetTrace,
     prelude::*,
-    props::{BorderRadius, BorderWidths},
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
     utils::scene::update_scene_rect,
@@ -25,7 +24,9 @@ pub(super) struct AnchorSurface {
     #[widget_trace]
     root: Box<Rect>,
     #[widget_trace]
-    ring: Box<Rect>,
+    ring: Box<Icon>,
+    outline: crate::focus_outline::AutoOutline,
+    pub paint_origin: (f64, f64),
     pub spec: Option<Anchor>,
     pub geometry: Option<TextRangeGeometry>,
     pub control: Control,
@@ -102,11 +103,7 @@ impl AnchorSurface {
             .visible(&self.bindings.cell([state.dependency()], move || {
                 actionable && state.get_val().focused
             }));
-        let tokens = theme.tokens.clone();
-        self.ring
-            .border_color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(crate::theme::alpha(tokens.get_val().ring, 0.5))
-            }));
+        self.outline.bind(self.ring.as_mut(), &self.bindings, theme);
         // Focus/selection registration advertises native focus capability. Apply the final
         // anchor policy afterwards so a non-navigable placeholder remains absent from Tab.
         self.root.interaction_handle().set_focus_target(actionable);
@@ -140,15 +137,12 @@ impl Widget for AnchorSurface {
                 .position(absolute())
                 .width(px(0.))
                 .height(px(0.));
-            let mut ring = Rect::build(ctx)?;
-            ring.color(Color::TRANSPARENT)
-                .position(absolute())
+            let mut ring = Icon::build(ctx)?;
+            ring.position(absolute())
                 .width(px(0.))
                 .height(px(0.))
-                .border_widths(BorderWidths::all(2.))
-                .border_radius(BorderRadius::all(4.))
                 .visible(false)
-                .pixel_snap(true)
+                .pixel_snap(false)
                 .exclude_from_semantics();
             ring.interaction_handle().set_enabled(false);
             ctx.add_child(root.id(), ring.id())?;
@@ -157,6 +151,8 @@ impl Widget for AnchorSurface {
             Ok(Box::new(Self {
                 root,
                 ring,
+                outline: crate::focus_outline::AutoOutline::default(),
+                paint_origin: (0., 0.),
                 spec: None,
                 geometry: None,
                 control: Control::default(),
@@ -174,15 +170,6 @@ impl Widget for AnchorSurface {
             .geometry
             .as_ref()
             .map_or(Affine::IDENTITY, |g| g.transform);
-        // The source supplies font-content fragments, independently of selection line leading.
-        let bounds = self
-            .geometry
-            .as_ref()
-            .into_iter()
-            .flat_map(|g| g.rects.iter())
-            .map(|&(x, y, w, h)| Bounds::new(x.into(), y.into(), (x + w).into(), (y + h).into()))
-            .reduce(|a, b| a.union(b))
-            .unwrap_or(Bounds::ZERO);
         let window_bounds = self
             .geometry
             .as_ref()
@@ -203,10 +190,20 @@ impl Widget for AnchorSurface {
             self.root.as_mut(),
             window_bounds,
         )?;
+        let bounds = if self.ring.is_visible() {
+            let fragments = self
+                .geometry
+                .as_ref()
+                .map_or(&[][..], |g| g.rects.as_slice());
+            self.outline
+                .prepare(self.ring.as_mut(), fragments, self.paint_origin)?
+        } else {
+            Bounds::ZERO
+        };
         update_scene_rect(
             &mut ctx.projected_child_ctx(transform),
             self.ring.as_mut(),
-            bounds.inflate(2., 2.),
+            bounds,
         )?;
         Ok(info)
     }

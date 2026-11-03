@@ -209,7 +209,14 @@ impl Widget for InlineBody {
             // Position-only scene refresh: source text, shaped runs and line-clamp resources stay.
             self.text.after_compute_layout(&mut child)?;
         }
+        let origin = self.text.get_base().get_child_origin();
+        let layout = child.tree.layout(self.text.id())?;
+        let paint_origin = (
+            f64::from(origin.0) + f64::from(layout.border.left + layout.padding.left),
+            f64::from(origin.1) + f64::from(layout.border.top + layout.padding.top),
+        );
         for anchor in &mut self.anchors {
+            anchor.paint_origin = paint_origin;
             anchor.geometry = self.text.inline_range_geometry(
                 anchor.spec.as_ref().unwrap().range,
                 child.build_context().font_system,

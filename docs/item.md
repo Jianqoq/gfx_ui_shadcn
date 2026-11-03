@@ -168,8 +168,11 @@ Matching other rectangles must not be described as full visual parity.
   browser part boxes and verify Enter/Space activation. Actual font-fragment verticals now
   match in every case, with a separate 24-measurement font regression. Forty actual native Tab
   states also match browser focus scrolling, with shaped runs preserved.
+  The bounding-box focus cue is now replaced by the expanded fragment-region contour, including
+  its outer white stroke, with 252 outline-only native/browser scenes and 612 states. Source
+  clipping stays in force; original and expanded viewports are compared separately.
   RTL link width, programmatic focus without a keyboard affordance, general ancestor scroll
-  chains and complete multi-fragment focus outlines
+  chains and full outline raster/monitor-DPI conformance
   still differ or remain unverified; see [shared inline evidence](prose.md#evidence-and-remaining-fidelity).
 - Unrestricted render hosts and raw external widgets imitating a part's slot do not yet receive
   every descendant/sibling style effect. Current explicit Item parts and metadata cases are covered.

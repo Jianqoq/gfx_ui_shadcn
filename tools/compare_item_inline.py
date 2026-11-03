@@ -82,7 +82,7 @@ focus_image.save(ROOT/"docs/screenshots/item-inline-focus-comparison.png")
     "all_font_content_verticals_match":True,
     "native_tab_states":sum(row["focus_states"] for row in rows),
     "all_anchor_boxes_match":all(abs(v)<0.03 for row in rows for anchor in row["anchors"] for v in anchor["delta"].values()),
-    "known_gaps":["the RTL link width still differs; browser Hebrew fallback uses Arial, shared native cascade remains to be verified","complete multi-fragment inline focus-outline geometry remains unverified","whole component acceptance and full text raster parity remain unverified"],
+    "known_gaps":["the RTL link width still differs; browser Hebrew fallback uses Arial, shared native cascade remains to be verified","outline raster, fractional clip edges and monitor-DPI transitions require further conformance review","whole component acceptance and full text raster parity remain unverified"],
     "full_component_parity":False,
 },indent=2)+"\n",encoding="utf-8")
 print(f"{len(rows)} actual native paragraph boxes matched; keyboard activation and all Tab scroll positions checked")
