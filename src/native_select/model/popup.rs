@@ -55,7 +55,7 @@ impl Model {
         });
         self.0.view.text.set_if_changed(text);
     }
-    fn live_list_item(&self, id: ElementId) -> bool {
+    pub(super) fn live_list_item(&self, id: ElementId) -> bool {
         self.0
             .nodes
             .borrow()
@@ -105,6 +105,20 @@ impl Model {
                 .get()
                 .and_then(|i| self.live_list_key(i));
             self.set_popup_active(id);
+        }
+    }
+    pub(super) fn refresh_accessibility_popup_focus(&self) {
+        // System selection follows the restored actual value unless a keyboard preview
+        // already owns the popup. A frozen controlled value must not focus the rejected value.
+        if self.0.view.open.get_val()
+            && !self.0.view.multiple.get_val()
+            && self.0.popup.preview.borrow().is_none()
+        {
+            let id = {
+                let s = self.0.selection.borrow();
+                s.index().map(|i| s.options[i].key)
+            };
+            self.set_popup_value(id);
         }
     }
     fn set_popup_value(&self, id: Option<ElementId>) {

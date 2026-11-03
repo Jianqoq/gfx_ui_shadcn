@@ -110,6 +110,9 @@ impl Model {
             }
         }
         self.0.list_indices.replace(list_indices);
+        if *self.0.list_order.borrow() != list_order {
+            self.clear_notification_selection();
+        }
         self.0.list_order.replace(list_order);
         self.0.logical_order.replace(logical_order);
         self.refresh_popup_candidate();
@@ -136,6 +139,7 @@ impl Model {
 
 impl Model {
     pub(super) fn withdraw_option(&self, id: ElementId) {
+        self.clear_notification_selection();
         self.0.nodes.borrow_mut().remove(&id);
         let index = self
             .0

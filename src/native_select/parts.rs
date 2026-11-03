@@ -253,6 +253,12 @@ impl NativeSelectOption {
             };
             m.choose(n.id(), modifiers.control_key(), modifiers.shift_key())
         });
+        // HTML option SetFocus accepts the system request without changing DOM/input focus
+        // or the popup's keyboard preview. Selection is its separate accessibility action.
+        self.root.on_accessibility_focus_requested(ctx, |_| Ok(()));
+        self.root
+            .semantics_handle()
+            .set_accessibility_activation_focus(model.owner());
         self.node = Some(node);
         Ok(())
     }

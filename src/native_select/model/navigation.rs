@@ -22,6 +22,7 @@ impl Typeahead {
 impl Model {
     pub fn blur(&self) -> anyhow::Result<()> {
         self.0.view.focused.set_if_changed(false);
+        self.clear_notification_selection();
         self.0.typing.borrow_mut().clear();
         self.dismiss_popup()
     }
@@ -191,6 +192,7 @@ impl Model {
                 && modifiers.control_key()
                 && !modifiers.shift_key()
             {
+                self.remember_notification_selection();
                 self.0.cursor.set(Some(id));
                 self.0.redraw.set(true);
             } else {

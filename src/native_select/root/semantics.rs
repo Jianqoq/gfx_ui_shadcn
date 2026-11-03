@@ -54,6 +54,12 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             self.inner.root.accessible_name(name.to_owned());
         }
         let active = self.model.popup_active();
+        // Native providers resolve the current option from the actual input owner. Inline
+        // multiple mode uses its cursor; a single popup uses its separate provisional candidate.
+        self.inner
+            .root
+            .semantics_handle()
+            .set_active_descendant(self.model.accessibility_active_descendant());
         let semantics = self.inner.list.root.semantics_handle();
         b.watch(&active, move |active| {
             if let Some(id) = active {

@@ -13,7 +13,7 @@ if(!$window){throw 'Owned fixture window is not available'}
 $owner=FindProperty $window $scope::Descendants $element::NameProperty 'Fruit'
 if(!$owner){throw 'Fixture select is not available'}
 $target=$owner
-if($TargetName -and $Action -ne 'key'){
+if($TargetName -and $Action -notin @('key','mutate')){
     $matches=$owner.FindAll($scope::Descendants,(New-Object System.Windows.Automation.PropertyCondition($element::NameProperty,$TargetName)))
     if($Occurrence -ge $matches.Count){throw 'Requested option is not exposed'}
     $target=$matches[$Occurrence]
@@ -39,6 +39,11 @@ try {
             if($hwnd -eq [IntPtr]::Zero){throw 'Owned fixture has no native handle'}
             if(![UiaFixtureKey]::PostMessageW($hwnd,0x100,[UIntPtr]::new([UInt64]40),[IntPtr]::new([Int64]0x01500001))){throw 'Native key press failed'}
             if(![UiaFixtureKey]::PostMessageW($hwnd,0x101,[UIntPtr]::new([UInt64]40),[IntPtr]::new([Int64]0xC1500001L))){throw 'Native key release failed'}
+        }
+        'mutate' {
+            $fixture=FindProperty $window $scope::Descendants $element::AutomationIdProperty 'fixture-command'
+            if(!$fixture){throw 'Native fixture mutation endpoint is unavailable'}
+            $fixture.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($TargetName)
         }
         'focus' {$target.SetFocus()}
         'expand' {$owner.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()}

@@ -119,7 +119,7 @@ impl Case {
                 }),
             );
         }
-        for value in ["a", "c"] {
+        for value in ["a", "c", "__missing__"] {
             let owner = context.clone();
             self.popup_mutations.borrow_mut().insert(
                 format!("value-{value}"),
@@ -128,18 +128,22 @@ impl Case {
         }
         let actual = context.actual_selection()?;
         let output = State::new(String::new());
+        let input_focused = Rc::new(std::cell::Cell::new(false));
         self.root.semantic_value(&output);
         let reports = Rc::new(RefCell::new(Vec::<Value>::new()));
         let popup_events = Rc::new(RefCell::new(Vec::<Value>::new()));
+        let input_focus_events = Rc::new(RefCell::new(Vec::<bool>::new()));
         let publish: Rc<dyn Fn() -> anyhow::Result<()>> = Rc::new({
             let output = output.clone();
             let context = context.clone();
             let reports = reports.clone();
             let popup_events = popup_events.clone();
+            let input_focused = input_focused.clone();
+            let input_focus_events = input_focus_events.clone();
             move || {
                 let s = context.snapshot()?;
                 let f = context.form_snapshot(Some("fruit"))?;
-                output.set_if_changed(json!({"value":s.value,"index":s.selected_index.map_or(-1,|i|i as i64),"values":s.selected_values,"entries":f.entries,"valueMissing":f.value_missing,"valid":f.valid,"willValidate":f.will_validate,"events":reports.borrow().clone(),"popup_events":popup_events.borrow().clone()}).to_string());
+                output.set_if_changed(json!({"value":s.value,"index":s.selected_index.map_or(-1,|i|i as i64),"values":s.selected_values,"entries":f.entries,"valueMissing":f.value_missing,"valid":f.valid,"willValidate":f.will_validate,"events":reports.borrow().clone(),"popup_events":popup_events.borrow().clone(),"input_focused":input_focused.get(),"input_focus_events":input_focus_events.borrow().clone()}).to_string());
                 Ok(())
             }
         });
@@ -155,7 +159,9 @@ impl Case {
             let publish = publish.clone();
             let popup_events = popup_events.clone();
             let context = context.clone();
+            let input_focused = input_focused.clone();
             move |kind, e| {
+                input_focus_events.borrow_mut().push(input_focused.get());
                 popup_events.borrow_mut().push(json!({"kind":kind,"value":e.value,"index":e.selected_index.map_or(-1,|i|i as i64),"values":e.selected_values,"open":context.is_open()?}));
                 reports.borrow_mut().push(json!({"kind":kind,"value":e.value,"index":e.selected_index.map_or(-1,|i|i as i64),"values":e.selected_values}));
                 publish()
@@ -245,6 +251,58 @@ impl Case {
                 );
             }
         }
+        // Programmatic browser mutations use a separate writable fixture endpoint. A generic
+        // report container's ValuePattern is read-only on Windows, even with a value handler.
+        self.root
+            .handle()
+            .push_with::<gfx_ui_shadcn::gfx_ui::elements::Rect, _>({
+                let mutations = self.popup_mutations.clone();
+                move |command, ctx| {
+                    command
+                        .position(absolute())
+                        .inset_left(px(700.))
+                        .inset_top(px(400.))
+                        .width(px(1.))
+                        .height(px(1.))
+                        .automation_id("fixture-command")
+                        .semantic_role(gfx_ui_shadcn::gfx_ui::semantics::SemanticRole::TextField)
+                        .semantic_value("");
+                    command.on_set_value_requested(ctx, move |event| {
+                        let gfx_ui_shadcn::gfx_ui::semantics::AutomationValue::Text(command) =
+                            &event.event.value
+                        else {
+                            anyhow::bail!("Expected a fixture command")
+                        };
+                        if command == "blur" {
+                            event.request_clear_focus();
+                            return Ok(());
+                        }
+                        let action = mutations
+                            .borrow()
+                            .get(command)
+                            .cloned()
+                            .ok_or_else(|| anyhow::anyhow!("Unknown fixture command"))?;
+                        action()
+                    });
+                    Ok(())
+                }
+            })
+            .map_err(anyhow::Error::from)?;
+        self.select.on_focused(ctx, {
+            let input_focused = input_focused.clone();
+            let publish = publish.clone();
+            move |_| {
+                input_focused.set(true);
+                publish()
+            }
+        });
+        self.select.on_blurred(ctx, {
+            let publish = publish.clone();
+            move |_| {
+                input_focused.set(false);
+                publish()
+            }
+        });
         publish()?;
         Ok(())
     }

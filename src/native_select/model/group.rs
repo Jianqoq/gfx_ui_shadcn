@@ -54,6 +54,7 @@ impl Group {
                 m.availability_changed();
             }
         });
+        model.clear_notification_selection();
         model.availability_changed();
         Ok(g)
     }
@@ -71,6 +72,7 @@ impl Group {
                         .is_some_and(|w| w.ptr_eq(&Rc::downgrade(&self.0)));
                 if current {
                     m.0.groups.borrow_mut().remove(&self.0.id);
+                    m.clear_notification_selection();
                     m.availability_changed();
                 }
             }

@@ -2,6 +2,22 @@
 use super::*;
 use gfx_ui::semantics::SemanticChildren;
 impl Model {
+    pub fn accessibility_active_descendant(&self) -> gfx_ui::semantics::SemanticTarget {
+        let context = self.context();
+        gfx_ui::semantics::SemanticTarget::computed(move || {
+            let inner = context.0.upgrade().filter(|inner| inner.alive.get())?;
+            if !inner.view.multiple.get_val() {
+                return inner.popup.active.get_val();
+            }
+            if !inner.view.focused.get_val() {
+                return None;
+            }
+            inner.cursor.get().or_else(|| {
+                let selection = inner.selection.borrow();
+                selection.index().map(|i| selection.options[i].key)
+            })
+        })
+    }
     pub fn logical_children(&self, parent: Option<ElementId>) -> SemanticChildren {
         let context = self.context();
         SemanticChildren::computed(move || {

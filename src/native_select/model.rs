@@ -6,6 +6,7 @@ mod collection;
 mod group;
 mod navigation;
 mod node;
+mod notifications;
 mod popup;
 #[cfg(test)]
 mod popup_tests;
@@ -73,6 +74,7 @@ struct Inner {
     cursor: Cell<Option<ElementId>>,
     anchor: Cell<Option<ElementId>>,
     typing: RefCell<navigation::Typeahead>,
+    notification_selection: RefCell<Vec<bool>>,
     popup: popup::Popup,
     scroll: super::scroll::Scroll,
     list_indices: RefCell<HashMap<ElementId, usize>>,
@@ -152,6 +154,7 @@ impl Model {
             cursor: Cell::new(None),
             anchor: Cell::new(None),
             typing: RefCell::default(),
+            notification_selection: RefCell::default(),
             popup: popup::Popup::default(),
             scroll: super::scroll::Scroll::default(),
             list_indices: RefCell::default(),
@@ -241,6 +244,9 @@ impl Model {
         self.refresh_availability();
         if let Ok(c) = self.configuration() {
             let s = c.state;
+            if self.0.selection.borrow().multiple != s.multiple.get_val() {
+                self.clear_notification_selection();
+            }
             self.0
                 .selection
                 .borrow_mut()

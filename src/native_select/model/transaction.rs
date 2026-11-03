@@ -113,10 +113,6 @@ impl Model {
         }
         let c = self.configuration()?;
         let generation = self.0.generation.get();
-        // Native accessibility access-key selection toggles multiple items and emits only
-        // change there; a single select emits input/change without dismissing its popup.
-        let notify_input =
-            source != CommitSource::Accessibility || !self.0.selection.borrow().multiple;
         let before = {
             let s = self.0.selection.borrow();
             s.options
@@ -133,6 +129,9 @@ impl Model {
         });
         if id.is_some() && index.is_none() {
             return Ok(());
+        }
+        if source == CommitSource::User && self.0.selection.borrow().multiple {
+            self.remember_notification_selection();
         }
         let closing_popup = source != CommitSource::Accessibility
             && !self.0.view.multiple.get_val()
@@ -183,12 +182,13 @@ impl Model {
                 .map(|o| o.key)
                 .collect::<Vec<_>>()
         };
+        let (notify_input, notify_change) = self.notification_flags(before != after);
         // HTML selection is committed before input/change; notifications cannot cancel it.
         // Controlled restoration is still guaranteed if a host notification returns an error.
         self.publish(true);
         let current = || self.0.alive.get() && self.0.generation.get() == generation;
         let result = (|| {
-            if before != after && current() {
+            if notify_change && current() {
                 if notify_input && let Some(handler) = c.events.on_input {
                     handler(&self.snapshot())?;
                 }
@@ -202,6 +202,9 @@ impl Model {
         })();
         if current() && c.state.controlled {
             self.apply_property();
+        }
+        if current() && source == CommitSource::Accessibility {
+            self.refresh_accessibility_popup_focus();
         }
         result
     }

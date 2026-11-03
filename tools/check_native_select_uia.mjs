@@ -27,7 +27,8 @@ for(const scene of oracle.reports.filter(scene=>!filter||filter.test(scene.name)
   do{try{const r=await uia({action:"inspect"});if(r.native)return r;}catch(e){error=e;}await new Promise(r=>setTimeout(r,20));}while(performance.now()<until);
   throw error||new Error("native semantic fixture data is not available");
  };
- const state=r=>({value:r.native.value,index:r.native.index,values:r.native.values,events:r.native.popup_events,open:r.owner.expansion==="Expanded",caption:r.owner.value??""});
+ const state=r=>({value:r.native.value,index:r.native.index,values:r.native.values,events:r.native.popup_events.map((event,index)=>({...event,input_focused:r.native.input_focus_events[index]})),open:r.owner.expansion==="Expanded",caption:r.owner.value??"",input_focused:r.native.input_focused,
+  focus:{owner:r.owner.focused,options:r.children.filter(c=>["ControlType.ListItem","ControlType.MenuItem"].includes(c.type)).map(c=>({name:c.name,focusable:c.focusable,focused:c.focused}))}});
  try {
   await read();const phases=[];
   for(const phase of scene.phases) {

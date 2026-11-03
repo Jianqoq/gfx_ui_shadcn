@@ -80,6 +80,7 @@ impl Node {
             .nodes
             .borrow_mut()
             .insert(root.id(), Rc::downgrade(&node.0));
+        model.clear_notification_selection();
         node.bind_sources(props);
         model.availability_changed();
         Ok(node)

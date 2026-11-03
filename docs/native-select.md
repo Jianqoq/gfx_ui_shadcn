@@ -259,28 +259,77 @@ focus callbacks, without re-entering the current handler.
 Option accessibility activation is distinct from pointer acceptance. It commits single selectedness
 without closing the popup or discarding the serialized keyboard preview. Input/change handlers see
 `open=true`; later Collapse still commits an earlier keyboard preview exactly like the browser.
-Multiple access-key selection toggles only its item and dispatches change without input. Controlled
-restoration still runs after notifications and errors. The route checks current option/group/owner
-availability, including hidden flags before another layout, and does not force focus for multiple
-selection. Standard SelectionItem's repeat selection is an idempotent provider operation; remove
-and add requests use the same actual native callback.
+Multiple access-key selection toggles only its item and follows the listbox notification history
+described below. Controlled restoration still runs after notifications and errors. The route checks
+current option/group/owner availability, including hidden flags before another layout. System
+selection establishes actual owner input focus before notifying either single or multiple mode.
+Standard SelectionItem's repeat selection is an idempotent provider operation; remove and add
+requests use the same actual native callback.
 
-`capture-native-select-uia.mjs` records 9 real browser scenes / 39 states, including single and
-multiple selection, repeat selection, removal, keyboard-preview coexistence, hidden rows and managed/
-frozen controlled values. Source, host, case, UIA driver and capture hashes guard the fixture.
-`check_native_select_uia.mjs --scene '^(?!invoke-)'` exact-gates all 7 standard selection scenes /
-33 states against the compiled native program: values/indices, selected values, caption, expanded
-state and notification-time open state. It also requires a closed popup to be absent from the
-on-screen Windows control tree, while the shared internal logical tree retains the options.
+`capture-native-select-uia.mjs` records 20 real browser scenes / 89 states, including single and
+multiple selection, repeat selection, removal, keyboard-preview coexistence, hidden rows, managed/
+frozen controlled values, explicit option/owner focus, keyboard cursor movement and disabled groups.
+The traces also mix keyboard and system selection with programmatic value writes, blur and option
+removal. Source, host, case, UIA driver and capture hashes guard the fixture.
+`check_native_select_uia.mjs --scene '^(?!invoke-)'` exact-gates 18 standard selection/focus scenes /
+83 states against the compiled native program: values/indices, selected values, caption, expanded
+state, notification-time open state and input focus, actual owner input focus, and owner/per-option
+native focus/focusability. It also requires a closed popup to be absent from the on-screen Windows
+control tree, while the shared internal logical tree retains the options.
 
 The complete default UIA gate additionally includes browser Invoke aliases. AccessKit consumer
 0.39.2 deliberately excludes controls with selected state from Invoke and exposes SelectionItem
 instead (`Node::is_invocable`); this browser exposes both. The full gate records that unresolved
 pattern difference and remains failing. It does not change expected source actions or substitute
-selection for an unavailable Invoke. Standalone option focus, full platform property/pattern mapping,
-physical popup input and the other rendering/placement gates remain unfinished; Native Select stays
+selection for an unavailable Invoke. Full platform property/pattern mapping, broader focus/dynamic
+composition, physical popup input and the other rendering/placement gates remain unfinished; Native Select stays
 in_progress and is not source-installable yet. Core separately verifies visual visibility versus
 logical ownership/native hiding, and visible waits must use presentation rather than mere presence.
+
+### Owner, option and platform focus are separate contracts
+
+The active option belongs on the actual keyboard owner. Publishing it only on the unfocused popup
+left the Windows provider focused on the combobox instead of its current option. The owner now uses
+a weak computed semantic target: single mode reads the popup candidate, and focused multiple mode
+reads its keyboard cursor or initial selected option. Blur/close clears the applicable relation.
+Core removes native links to hidden logical targets while leaving the internal ownership intact.
+A visible disabled initially-selected option may be focused without accepting SetFocus/selection,
+as the real disabled-group owner trace demonstrates; focus is not inferred from selectedness alone.
+
+An actual system selection updates a single popup candidate to the restored actual value when
+there is no keyboard preview. An existing preview remains in control, including its later Collapse
+commit. Frozen controlled state restores its original candidate. System selection first establishes real
+input focus on the owner. An active-descendant projection makes the operated option appear focused to the system; it does not create a second input owner.
+Core completes focus callbacks before dispatching the original accessibility activation and
+rechecks the live action/target relation after those callbacks. No parallel virtual-focus channel
+is retained.
+
+Enabled option SetFocus requests are accepted no-ops, matching the actual native HTML option
+contract. Core exposes this independent capability while retaining pointer focus on the owner and
+excluding the option from Tab traversal. Disabled/group-disabled options withdraw the capability.
+These changes are semantic/paint-state updates: original parts, glyph buffers and layout remain
+retained. The permanent retained-part regressions cover owner active descendants, multi-mode cursor,
+preview preservation, frozen restoration and live availability.
+
+### Multiple-selection notification history
+
+A multiple listbox compares selectedness with the last user-selection baseline, not merely its
+current value or focus flag. Pointer/handled keyboard selection remembers one boolean per live
+list item, including group positions. Focus alone does not initialize that history. Blur and
+option/group insertion or removal clear it. System selection and typeahead emit change only
+while history is empty or invalidated; with valid history they update it before callbacks and
+emit input/change only when its selectedness differs. A programmatic value setter can change the
+actual value without changing this baseline, so restoring that same last-notified selection emits
+no additional events. Controlled restoration remains a separate post-notification transaction.
+
+The earlier accessibility-only change rule missed input after keyboard selection. Inferring the
+rule from focus would also dispatch input incorrectly after focus alone. Real mixed-source UIA
+traces and permanent model regressions lock down both failures, the silent setter case, blur and
+removal. This independently authored bookkeeping follows the pinned
+[Chromium listbox contract](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/select_type.cc).
+
+Notification-time input focus is gated for the recorded system-selection and keyboard cases.
+Popup-blur commit notification focus ordering remains a separate unverified callback-order gate.
 
 Browser physical popup hover/acceptance, complete per-option/group paint and all previously listed
 fidelity gates remain unfinished.

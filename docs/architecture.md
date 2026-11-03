@@ -980,14 +980,31 @@ only during committed collection reconciliation; semantic reads filter live opti
 and current inline hidden flags. Closing withdraws physical geometry/actions, not logical names
 or selectedness; ordinary hidden branches retain their exclusion contract. The actual browser
 structure/mode/removal oracle and real-window popup protocol cover independent axes. Native
-accessibility focus/selection actions and full source property mapping remain acceptance work.
+focus/selection actions require the separate actual-system oracle below; structural ownership alone
+does not verify those behaviors or the full provider property mapping.
 
 
 Native Select system accessibility selection uses an explicit access-key commit source, not pointer
 acceptance. Single selection preserves popup/provisional state and notifies input/change while open;
-multiple selection toggles only its target and notifies change only. Availability remains live before
-layout, and controlled restoration/error handling share the existing transaction. Accessible expansion
+multiple selection toggles only its target and compares the native last-user-selection baseline.
+Availability remains live before layout, and controlled restoration/error handling share the existing transaction. Accessible expansion
 commits owner focus before a queued activation opens the popup; disabled/multiple semantics cannot
 advertise a no-op expansion. System presentation visibility is separate from owned logical metadata.
 Actual Windows UIA and mixed native-key traces cover the selector route; browser Invoke aliases and
-standalone option focus remain recorded platform-conformance work, not component verification.
+broader focus/dynamic composition remain recorded platform-conformance work, not component verification.
+
+
+Native Select exposes its active option on the real keyboard/input owner, not only on the separate
+popup. Single mode reads the provisional popup candidate; focused multiple mode reads its cursor
+or initial selected option through one weak computed semantic target. This is an O(1) semantic
+read and does not reshape labels, remount options or invalidate layout. System selection first
+establishes the real input owner through Core's native activation-focus policy. Focus callbacks complete before the original option action; active-descendant projection
+then supplies system focus without a parallel input channel. Explicit option Focus remains an
+accepted no-op, retaining the owner and popup preview, as actual Chrome demonstrates.
+
+Multiple listboxes retain selectedness by live list-item position for native notification history.
+Pointer/handled keyboard selection initializes it; focus alone does not. Blur, mode changes and
+option/group insertion/removal invalidate it. Valid history is updated before input/change, even
+when host callbacks or controlled restoration later change actual values. Empty/invalid history
+produces change only; a programmatic setter restoring the last-notified baseline produces neither
+event. The mixed native-key/UIA, setter, blur and removal browser oracle verifies this root policy.
