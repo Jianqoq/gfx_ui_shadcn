@@ -39,7 +39,13 @@ fn reading(model: &Model, events: &RefCell<Vec<Value>>) -> Value {
     let s = model.snapshot();
     json!({"value":s.value,"index":s.selected_index.map_or(-1,|i|i as i64),"values":s.selected_values,"entries":model.form_snapshot(Some("fruit")).unwrap().entries,"events":events.borrow().clone()})
 }
-fn run(spec: &Value, pointer: bool) {
+#[derive(Clone, Copy, Debug)]
+enum Driver {
+    Key,
+    Pointer,
+    Accessibility,
+}
+fn run(spec: &Value, driver: Driver) {
     with_build_context(|ctx| {
         let root = Rect::build(ctx).unwrap();
         let mut rows = [
@@ -117,7 +123,9 @@ fn run(spec: &Value, pointer: bool) {
         if spec["settled"] == true {
             model.prepare(ctx).unwrap();
         }
-        if pointer {
+        if matches!(driver, Driver::Accessibility) {
+            model.choose_accessibility(rows[1].id()).unwrap();
+        } else if matches!(driver, Driver::Pointer) {
             model.choose(rows[1].id(), false, false).unwrap();
         } else {
             let (key, modifiers) = match spec["key"].as_str().unwrap() {
@@ -130,8 +138,12 @@ fn run(spec: &Value, pointer: bool) {
         }
         assert_eq!(
             reading(&model, &events),
-            spec[if pointer { "before" } else { "after" }],
-            "after {spec}, pointer {pointer}"
+            spec[if matches!(driver, Driver::Key) {
+                "after"
+            } else {
+                "before"
+            }],
+            "after {spec}, driver {driver:?}"
         );
     });
 }
@@ -143,7 +155,7 @@ fn live_arrow_navigation_matches_browser_after_disabled_hidden_and_group_changes
         .iter()
         .filter(|s| s["key"] == "ArrowDown")
     {
-        run(spec, false);
+        run(spec, Driver::Key);
     }
 }
 #[test]
@@ -154,7 +166,7 @@ fn native_typeahead_matches_hidden_options_but_skips_disabled_options_and_groups
         .iter()
         .filter(|s| s["key"] == "b" || s["key"] == "b-multiple")
     {
-        run(spec, false);
+        run(spec, Driver::Key);
     }
 }
 #[test]
@@ -165,7 +177,7 @@ fn live_multiple_range_selection_matches_browser_before_and_after_layout() {
         .iter()
         .filter(|s| s["key"] == "Shift+End")
     {
-        run(spec, false);
+        run(spec, Driver::Key);
     }
 }
 #[test]
@@ -176,6 +188,18 @@ fn pointer_commit_rejects_options_disabled_or_hidden_after_the_last_layout() {
         .iter()
         .filter(|s| s["initial"] == false && s["key"] == "b")
     {
-        run(spec, true);
+        run(spec, Driver::Pointer);
+    }
+}
+
+#[test]
+fn accessibility_commit_rechecks_live_availability_before_collection_layout() {
+    for spec in oracle()["reports"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|s| s["initial"] == false && s["key"] == "b")
+    {
+        run(spec, Driver::Accessibility);
     }
 }

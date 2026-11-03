@@ -981,3 +981,13 @@ and current inline hidden flags. Closing withdraws physical geometry/actions, no
 or selectedness; ordinary hidden branches retain their exclusion contract. The actual browser
 structure/mode/removal oracle and real-window popup protocol cover independent axes. Native
 accessibility focus/selection actions and full source property mapping remain acceptance work.
+
+
+Native Select system accessibility selection uses an explicit access-key commit source, not pointer
+acceptance. Single selection preserves popup/provisional state and notifies input/change while open;
+multiple selection toggles only its target and notifies change only. Availability remains live before
+layout, and controlled restoration/error handling share the existing transaction. Accessible expansion
+commits owner focus before a queued activation opens the popup; disabled/multiple semantics cannot
+advertise a no-op expansion. System presentation visibility is separate from owned logical metadata.
+Actual Windows UIA and mixed native-key traces cover the selector route; browser Invoke aliases and
+standalone option focus remain recorded platform-conformance work, not component verification.

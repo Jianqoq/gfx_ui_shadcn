@@ -1245,7 +1245,8 @@
         "src/native_select/model/popup_tests.rs",
         "src/native_select/model/navigation/tests.rs",
         "src/native_select/root/popup_tests.rs",
-        "tests/native_select_accessibility.rs"
+        "tests/native_select_accessibility.rs",
+        "src/native_select/root/uia_tests.rs"
       ],
       "visual_captures": [
         "artifacts/browser-native-select-nova-light-single-default-initial.png",

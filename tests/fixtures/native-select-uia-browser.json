@@ -1,0 +1,4990 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/156.0.8078.80",
+    "revision": "@fb096c0011f9d50f0a264a9376420cdea9c421e3",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "jsVersion": "15.6.75.27"
+  },
+  "case_sha256": "14a9f80b2155a62c2dda89e5a417d9ad876a0a983b7681d8925213e465d3e4cb",
+  "source_sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+  "host_sha256": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+  "driver_sha256": "331de87308893a28c68806880f2c893dd083f951e5a40f30883b4b7881c6c607",
+  "capture_sha256": "7455d794ed256e4d99eb4d0b885d2b71fa1d2937fd14cac3a34ebd518c0b1cd9",
+  "reports": [
+    {
+      "name": "single",
+      "spec": {
+        "name": "single-default",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": false,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Cherry"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Cherry"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "preview",
+      "spec": {
+        "name": "single-default",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": false,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "key",
+            "target": "ArrowDown"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": false
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": false
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "hidden",
+      "spec": {
+        "name": "hidden-first",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a",
+            "hidden": true
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": false,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "managed",
+      "spec": {
+        "name": "controlled",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "controlled": "managed",
+        "value": "b"
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": false,
+            "events": [],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Cherry"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Cherry"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "frozen",
+      "spec": {
+        "name": "controlled-frozen",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "controlled": "frozen",
+        "value": "b"
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": false,
+            "events": [],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "b",
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Banana"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Banana",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "open": false,
+            "events": [],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": true,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Banana"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "remove",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "open": false
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Apple"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "open": false
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "invoke-single",
+      "spec": {
+        "name": "single-default",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": false,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "expand"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": true,
+            "events": [],
+            "caption": "Apple"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Apple",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "invoke",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": true,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Cherry"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Expanded",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "collapse"
+          },
+          "state": {
+            "value": "c",
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ],
+                "open": true
+              }
+            ],
+            "caption": "Cherry"
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "ValuePatternIdentifiers.Pattern",
+                "ExpandCollapsePatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "expansion": "Collapsed",
+              "name": "Fruit",
+              "type": "ControlType.ComboBox",
+              "value": "Cherry",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": true
+            },
+            "children": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "invoke-multiple",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "open": false,
+            "events": [],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": true,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "invoke",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "multiple-disabled",
+      "spec": {
+        "name": "multiple-disabled",
+        "nodes": [
+          {
+            "id": "g",
+            "label": "Disabled group",
+            "disabled": true,
+            "options": [
+              {
+                "id": "a",
+                "text": "Apple",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b",
+            "disabled": true
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": [
+          "a",
+          "b"
+        ]
+      },
+      "phases": [
+        {
+          "op": {
+            "action": "initial"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "open": false,
+            "events": [],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Disabled group",
+                "type": "ControlType.Group",
+                "enabled": true,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": false,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": true,
+                "focused": false
+              }
+            ]
+          },
+          "result": {
+            "ok": true
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Disabled group",
+                "type": "ControlType.Group",
+                "enabled": true,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Disabled group",
+                "type": "ControlType.Group",
+                "enabled": true,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        },
+        {
+          "op": {
+            "action": "select",
+            "target": "Cherry"
+          },
+          "state": {
+            "value": "a",
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "open": false,
+            "events": [
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                "open": false
+              }
+            ],
+            "caption": ""
+          },
+          "platform": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Disabled group",
+                "type": "ControlType.Group",
+                "enabled": true,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          },
+          "result": {
+            "ok": true,
+            "owner": {
+              "patterns": [
+                "SelectionPatternIdentifiers.Pattern",
+                "ValuePatternIdentifiers.Pattern",
+                "ScrollPatternIdentifiers.Pattern",
+                "ScrollItemPatternIdentifiers.Pattern"
+              ],
+              "id": "",
+              "readonly": false,
+              "name": "Fruit",
+              "type": "ControlType.List",
+              "value": "",
+              "enabled": true,
+              "focusable": true,
+              "offscreen": false,
+              "focused": false
+            },
+            "children": [
+              {
+                "patterns": [
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Disabled group",
+                "type": "ControlType.Group",
+                "enabled": true,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Apple",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": true,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Banana",
+                "type": "ControlType.ListItem",
+                "enabled": false,
+                "focusable": false,
+                "offscreen": false,
+                "focused": false
+              },
+              {
+                "patterns": [
+                  "InvokePatternIdentifiers.Pattern",
+                  "SelectionItemPatternIdentifiers.Pattern",
+                  "ScrollItemPatternIdentifiers.Pattern"
+                ],
+                "id": "",
+                "name": "Cherry",
+                "type": "ControlType.ListItem",
+                "selected": true,
+                "enabled": true,
+                "focusable": true,
+                "offscreen": false,
+                "focused": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

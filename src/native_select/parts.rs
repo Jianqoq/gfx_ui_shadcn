@@ -238,6 +238,11 @@ impl NativeSelectOption {
             let Some(m) = n.activation_model(version) else {
                 return Ok(());
             };
+            if e.event.source
+                == gfx_ui::interaction::component_event::ActivationSource::Accessibility
+            {
+                return m.choose_accessibility(n.id());
+            }
             e.request_focus_with_visibility(m.owner(), false);
             let modifiers = match e.event.source {
                 gfx_ui::interaction::component_event::ActivationSource::Pointer {

@@ -9,8 +9,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             .root
             .semantic_disabled(&view.disabled)
             .semantic_required(&view.required)
-            .semantic_invalid(&view.invalid)
-            .semantic_value(&view.text);
+            .semantic_invalid(&view.invalid);
         let semantics = self.inner.root.semantics_handle();
         self.inner
             .list
@@ -25,6 +24,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         let popup = self.inner.list.root.semantic_node_ref();
         let children = self.model.logical_children(None);
         let open = view.open.clone();
+        let text = view.text.clone();
         // Single select owns a persistent logical popup. Multiple select owns the inline
         // options directly; hidden inline rows are absent, unlike hidden native popup options.
         b.watch(&view.multiple, move |multiple| {
@@ -37,12 +37,15 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
                 semantics.set_multiselectable(true);
                 semantics.clear_has_popup();
                 semantics.clear_expanded();
+                semantics.clear_value();
                 semantics.set_orientation(gfx_ui::semantics::SemanticOrientation::Vertical);
                 semantics.set_logical_children(children.clone());
             } else {
                 semantics.clear_multiselectable();
                 semantics.set_has_popup(gfx_ui::semantics::SemanticPopup::Menu);
                 semantics.set_expanded(&open);
+                semantics.set_expansion_action(true);
+                semantics.set_value(&text);
                 semantics.clear_orientation();
                 semantics.set_logical_children([popup.clone()]);
             }

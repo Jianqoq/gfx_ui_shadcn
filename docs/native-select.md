@@ -242,6 +242,46 @@ screen geometry remain separate unfinished gates; captured fields beyond structu
 not a claim that the untested axes match. General Core ownership/visibility/action isolation tests
 are required as well.
 
+## Actual Windows accessibility transactions
+
+`reference/windows-uia.ps1` queries and acts through Windows UI Automation on an explicitly owned
+fixture process. The browser oracle runs the untouched official component in an isolated headful
+Chrome instance. Background PowerShell clients are hidden. A mixed keyboard trace posts native
+ArrowDown messages only to the owned native fixture HWND; browser input uses Playwright's real
+keyboard route. This is native-message/real-UIA evidence, not hardware mouse/keyboard validation.
+
+UIA Expand/Collapse now has the actual native select invocation contract. Single select advertises
+its live expanded state and action; disabled and multiple select do not offer that action. Multiple
+select has no owner text-value metadata. An accessibility expansion commits owner focus before
+opening through the existing queued focus/activation transaction; availability is rechecked after
+focus callbacks, without re-entering the current handler.
+
+Option accessibility activation is distinct from pointer acceptance. It commits single selectedness
+without closing the popup or discarding the serialized keyboard preview. Input/change handlers see
+`open=true`; later Collapse still commits an earlier keyboard preview exactly like the browser.
+Multiple access-key selection toggles only its item and dispatches change without input. Controlled
+restoration still runs after notifications and errors. The route checks current option/group/owner
+availability, including hidden flags before another layout, and does not force focus for multiple
+selection. Standard SelectionItem's repeat selection is an idempotent provider operation; remove
+and add requests use the same actual native callback.
+
+`capture-native-select-uia.mjs` records 9 real browser scenes / 39 states, including single and
+multiple selection, repeat selection, removal, keyboard-preview coexistence, hidden rows and managed/
+frozen controlled values. Source, host, case, UIA driver and capture hashes guard the fixture.
+`check_native_select_uia.mjs --scene '^(?!invoke-)'` exact-gates all 7 standard selection scenes /
+33 states against the compiled native program: values/indices, selected values, caption, expanded
+state and notification-time open state. It also requires a closed popup to be absent from the
+on-screen Windows control tree, while the shared internal logical tree retains the options.
+
+The complete default UIA gate additionally includes browser Invoke aliases. AccessKit consumer
+0.39.2 deliberately excludes controls with selected state from Invoke and exposes SelectionItem
+instead (`Node::is_invocable`); this browser exposes both. The full gate records that unresolved
+pattern difference and remains failing. It does not change expected source actions or substitute
+selection for an unavailable Invoke. Standalone option focus, full platform property/pattern mapping,
+physical popup input and the other rendering/placement gates remain unfinished; Native Select stays
+in_progress and is not source-installable yet. Core separately verifies visual visibility versus
+logical ownership/native hiding, and visible waits must use presentation rather than mere presence.
+
 Browser physical popup hover/acceptance, complete per-option/group paint and all previously listed
 fidelity gates remain unfinished.
 
@@ -254,6 +294,8 @@ fidelity gates remain unfinished.
 - `model/availability_tests.rs`: four failed-first input regressions against 48 real browser
   actions / 96 states, before and after layout, with live disabled/hidden/group changes. These
   distinguish arrow navigation, single/multiple typeahead, Shift ranges and blocked pointer commits.
+  A separate accessibility-source regression repeats live hidden/disabled/group rejection before
+  and after layout, so a queued system request cannot use stale row availability.
   Browser capture, source and host hashes guard the evidence.
 - `tests/native_select_dynamic.rs`: five failed-first regressions against 17 real browser states:
   content/value/label reconfiguration, clean/dirty default attributes, construction versus live
@@ -302,6 +344,7 @@ node reference/capture-native-select-metrics.mjs
 node reference/capture-native-select-scroll.mjs
 node reference/capture-native-select-popup.mjs
 node reference/capture-native-select-accessibility.mjs
+node reference/capture-native-select-uia.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics --test native_select_accessibility
 cargo build --release --locked --features dx12 --example native_selects
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
@@ -311,6 +354,8 @@ cargo build --release --locked --features dx12 --example native_selects
 python tools/check_native_select_captures.py
 # SHADCN_NATIVE_POPUP=<popup-oracle-scene> captures actual window popup traces.
 python tools/check_native_select_popup_captures.py
+# Real Windows UIA selection regression; the unfiltered gate additionally audits pending Invoke aliases.
+node tools/check_native_select_uia.mjs --scene '^(?!invoke-)'
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.
 ```
 

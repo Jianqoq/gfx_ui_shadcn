@@ -146,9 +146,20 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
             gfx_ui::interaction::ActivationKeys::None,
         );
         let weak = self.model.context();
-        self.inner
-            .root
-            .on_activated(ctx, move |_| weak.model()?.toggle_open());
+        self.inner.root.on_activated(ctx, move |event| {
+            let model = weak.model()?;
+            if event.event.source
+                == gfx_ui::interaction::component_event::ActivationSource::Accessibility
+                && !model.view().focused.get_val()
+            {
+                // Native expansion first commits owner focus. Queue activation so Focused
+                // callbacks can disable/remove the owner before the popup opens.
+                event.request_focus_with_visibility(model.owner(), false);
+                event.request_activation(model.owner());
+                return Ok(());
+            }
+            model.toggle_open()
+        });
         let weak = self.model.context();
         self.inner.root.on_keyboard_input(ctx, move |e, modifiers| {
             if e.event.state == gfx_ui::input::ElementState::Pressed {
@@ -290,3 +301,6 @@ mod scroll_tests;
 mod popup_tests;
 #[cfg(test)]
 mod test_scene;
+
+#[cfg(test)]
+mod uia_tests;

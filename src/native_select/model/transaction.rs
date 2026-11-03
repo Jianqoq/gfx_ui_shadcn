@@ -5,6 +5,7 @@ pub(super) enum CommitSource {
     User,
     Typeahead,
     Popup,
+    Accessibility,
 }
 impl Model {
     pub(super) fn publish(&self, publish_value: bool) {
@@ -81,6 +82,9 @@ impl Model {
     pub fn choose(&self, id: ElementId, toggle: bool, extend: bool) -> anyhow::Result<()> {
         self.commit(Some(id), toggle, extend, CommitSource::User)
     }
+    pub fn choose_accessibility(&self, id: ElementId) -> anyhow::Result<()> {
+        self.commit(Some(id), true, false, CommitSource::Accessibility)
+    }
     pub(super) fn commit(
         &self,
         id: Option<ElementId>,
@@ -109,6 +113,10 @@ impl Model {
         }
         let c = self.configuration()?;
         let generation = self.0.generation.get();
+        // Native accessibility access-key selection toggles multiple items and emits only
+        // change there; a single select emits input/change without dismissing its popup.
+        let notify_input =
+            source != CommitSource::Accessibility || !self.0.selection.borrow().multiple;
         let before = {
             let s = self.0.selection.borrow();
             s.options
@@ -120,12 +128,15 @@ impl Model {
         let index = self.0.selection.borrow().options.iter().position(|o| {
             Some(o.key) == id
                 && (source == CommitSource::Popup || !o.disabled())
-                && (source != CommitSource::User || !o.hidden)
+                && (!matches!(source, CommitSource::User | CommitSource::Accessibility)
+                    || !o.hidden)
         });
         if id.is_some() && index.is_none() {
             return Ok(());
         }
-        let closing_popup = !self.0.view.multiple.get_val() && self.0.view.open.get_val();
+        let closing_popup = source != CommitSource::Accessibility
+            && !self.0.view.multiple.get_val()
+            && self.0.view.open.get_val();
         if closing_popup {
             self.discard_popup();
         }
@@ -178,7 +189,7 @@ impl Model {
         let current = || self.0.alive.get() && self.0.generation.get() == generation;
         let result = (|| {
             if before != after && current() {
-                if let Some(handler) = c.events.on_input {
+                if notify_input && let Some(handler) = c.events.on_input {
                     handler(&self.snapshot())?;
                 }
                 if current()
