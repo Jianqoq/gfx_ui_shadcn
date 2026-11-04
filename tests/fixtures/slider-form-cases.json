@@ -1,0 +1,136 @@
+[
+  {
+    "name": "array",
+    "defaultValue": [
+      20,
+      70
+    ]
+  },
+  {
+    "name": "scalar",
+    "defaultValue": 35
+  },
+  {
+    "name": "single-array",
+    "defaultValue": [
+      35
+    ]
+  },
+  {
+    "name": "empty",
+    "defaultValue": []
+  },
+  {
+    "name": "unsorted",
+    "defaultValue": [
+      85,
+      10,
+      45
+    ]
+  },
+  {
+    "name": "off-grid",
+    "defaultValue": [
+      0.04,
+      0.26
+    ],
+    "min": 0,
+    "max": 1,
+    "step": 0.1
+  },
+  {
+    "name": "outside",
+    "defaultValue": [
+      -20,
+      120
+    ]
+  },
+  {
+    "name": "decimal-base",
+    "defaultValue": [
+      -0.23,
+      0.04
+    ],
+    "min": -0.27,
+    "max": 0.23,
+    "step": 0.1
+  },
+  {
+    "name": "half-ties",
+    "defaultValue": [
+      0.05,
+      0.95
+    ],
+    "min": 0,
+    "max": 1,
+    "step": 0.1
+  },
+  {
+    "name": "off-grid-maximum",
+    "defaultValue": [
+      0.99
+    ],
+    "min": 0,
+    "max": 1,
+    "step": 0.3
+  },
+  {
+    "name": "scientific",
+    "defaultValue": [
+      1e-07,
+      2e-07
+    ],
+    "min": 0,
+    "max": 1e-06,
+    "step": 1e-07
+  },
+  {
+    "name": "large",
+    "defaultValue": [
+      1e+20,
+      1.1e+20
+    ],
+    "min": 0,
+    "max": 1e+21,
+    "step": 1e+19
+  },
+  {
+    "name": "signed-zero",
+    "defaultValue": [
+      -0.0,
+      70
+    ]
+  },
+  {
+    "name": "disabled",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "disabled": true
+  },
+  {
+    "name": "controlled-accept",
+    "value": [
+      20,
+      70
+    ],
+    "controlled": "accept"
+  },
+  {
+    "name": "controlled-reject",
+    "value": [
+      20,
+      70
+    ],
+    "controlled": "reject"
+  },
+  {
+    "name": "unnamed",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "fieldName": ""
+  }
+]

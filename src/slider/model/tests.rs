@@ -387,3 +387,31 @@ fn direct_controlled_publications_refresh_snapshot_number_identity() {
         });
     }
 }
+
+#[test]
+fn rejected_candidates_cannot_replace_a_committed_slider_configuration() {
+    use gfx_ui::{elements::DynChildren, testing::semantic_snapshot};
+    with_build_context(|ctx| {
+        let original = SliderState::new(SliderValue::Array(vec![20., 70.]));
+        let (_root, model) = configured(ctx, &original, SliderEvents::default());
+        let candidate = model.clone();
+        let mut host = DynChildren::build(ctx).unwrap();
+        host.handle()
+            .push_with::<Rect, _>(move |_, ctx| {
+                candidate.configure(
+                    ctx,
+                    &SliderState::new(SliderValue::Scalar(90.)),
+                    SliderEvents::default(),
+                )?;
+                Err(anyhow::anyhow!("Reject after attempting to reconfigure another owner").into())
+            })
+            .unwrap();
+        assert!(semantic_snapshot(host.as_mut(), ctx, (100., 100.)).is_err());
+        assert_eq!(
+            model.snapshot().unwrap().value,
+            SliderValue::Array(vec![20., 70.])
+        );
+        assert!(model.key(0, SliderKey::Right, false).unwrap());
+        assert_eq!(original.value(), Some(SliderValue::Array(vec![21., 70.])));
+    });
+}

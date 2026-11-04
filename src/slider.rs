@@ -6,6 +6,8 @@ pub use math::{
     SliderValue,
 };
 
+mod form;
+pub use form::SliderFormSnapshot;
 mod state;
 pub use state::{
     SliderChange, SliderChangeHandler, SliderChangeReason, SliderCommitHandler, SliderEvents,

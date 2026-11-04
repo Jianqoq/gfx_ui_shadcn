@@ -328,3 +328,25 @@ impl Drop for Slider {
 
 #[cfg(test)]
 mod tests;
+
+impl crate::form::FormControl for Slider {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<crate::form::Control> {
+        self.model.validate(ctx)?;
+        self.model.snapshot()?;
+        let owner = self.context();
+        let parts = Rc::downgrade(&self.parts);
+        Ok(crate::form::Control::new(ctx, move |name| {
+            let snapshot = owner.form_snapshot(name)?;
+            let focus_target = snapshot
+                .invalid_thumb
+                .and_then(|ordinal| parts.upgrade()?.borrow().get(ordinal)?.id.get());
+            Ok(crate::form::FieldSnapshot {
+                entries: snapshot.entries,
+                error: snapshot.error,
+                focus_target,
+            })
+        }))
+        // Range does not block implicit text submission. Its controlled nested input tracks
+        // the current thumb value as defaultValue, so native reset must not restore initial state.
+    }
+}

@@ -44,6 +44,11 @@ fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
             include_str!("../../../../tests/fixtures/slider-identity-browser.json"),
         ),
         (
+            34,
+            374,
+            include_str!("../../../../tests/fixtures/slider-form-browser.json"),
+        ),
+        (
             100,
             1400,
             include_str!("../../../../tests/fixtures/slider-window-browser.json"),

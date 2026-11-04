@@ -18,6 +18,7 @@ gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "d4f4d4348326e
 anyhow = "1.0"
 unicode-segmentation = "1.12"
 unicode-properties = "0.1.4"
+ryu-js = "1.0.3"
 
 [dev-dependencies]
 # Differential browser oracles must retain the exact IEEE-754 input, not an adjacent float.

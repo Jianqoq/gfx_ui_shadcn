@@ -30,6 +30,9 @@ impl FormData {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ValidationError {
     ValueMissing,
+    RangeUnderflow,
+    RangeOverflow,
+    StepMismatch,
     Custom(String),
 }
 #[derive(Clone, Debug, Default)]

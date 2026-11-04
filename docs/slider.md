@@ -269,3 +269,85 @@ The ordinary 100-scene / 1,300-operation window matrix remains at zero recorded-
 The identity checkpoint passes 711 workspace release tests, with three existing ignores,
 plus formatting and strict all-target/workspace Clippy. All earlier source oracles remain
 unchanged; the new identity oracle is hash-verified alongside them.
+
+
+## Native form projection (in progress)
+
+The root's raw authored/proposal value is not its submitted value. The pinned SliderThumb renders
+an HTML range input. Each physical thumb therefore contributes a separately sanitized value,
+clamped to the range and rounded to its allowed step. A scalar/default wrapper template renders
+two physical thumbs and therefore two repeated-name entries; an array default retains its own
+template count even if a later proposal is scalar. Entries use physical document order, and
+disabled or nameless controls contribute no successful entries. An empty array creates no inputs. Required/read-only are not range constraints.
+
+`SliderContext::form_snapshot` reads those values without changing the root or dispatching callbacks.
+`FormContext::bind` associates the real Slider with a form, independently of its layout parent.
+The adapter follows retained reconfiguration, live scale/disabled changes, name changes and owner
+transfer. Range does not block implicit text submission. Like the recorded controlled nested inputs,
+its adapter deliberately has no reset-to-initial callback: native form reset must not overwrite the
+current Slider state. The complete actual-window form sequence below now proves this behavior;
+invalid-control submission focus and Field integration remain separate required gates.
+
+The finite decimal boundary follows the browser input implementation, separately from Base UI's
+proposal arithmetic. It retains an 18-digit coefficient during operations and the browser's range
+number serialization. Parsing starts with ECMAScript number formatting (`ryu-js`), including the
+fractional-leading-zero precision budget. Constraint validation reparses the actual serialized input,
+so an extreme minimum rounded down during serialization can be underflowing instead of silently
+being declared valid. The Form host now has typed RangeUnderflow/RangeOverflow/StepMismatch errors.
+Arithmetic attribution is retained in `licenses/chromium-decimal.txt`.
+
+Primary references: [HTML range state](https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range)),
+[Chromium finite Decimal](https://chromium.googlesource.com/chromium/src/+/HEAD/third_party/blink/renderer/platform/wtf/decimal.cc),
+source blob `39f5a2ede8adae0550e70b1bd913a7d205abb207`.
+This is a targeted native input-value implementation, not a browser runtime.
+
+Evidence at this checkpoint:
+
+- `reference/capture-slider-range.mjs` independently creates 2,052 actual browser range inputs,
+  covering boundary ties, decimal bases, off-grid maxima and exponents -320 through 300. Exact
+  serialized values and all three range/step validity flags match the native projection.
+- `reference/capture-slider-form.mjs` records 34 actual official Nova/Vega scenes / 374 states,
+  including enabled reset, rename, disable, owner transfer and live step changes. Hashes bind the
+  source components, installed Base UI, scene and recorder. These are source expectations.
+- `tests/slider_form.rs` constructs real native Slider/Form widgets, matches all 34 **initial**
+  source form states and checks later native binding/constraint/reconfiguration/lifetime edges.
+  `examples/slider_forms.rs` separately drives real platform keys, the actual Reset button, live
+  native Form association and step changes across all 34 scenes / 374 states. The independent
+  comparator finds zero differences for entries/constraints, sanitized values, raw numeric thumb
+  semantics, controlled state and every change/commit/reset callback. The source snapshot alone
+  is not used as native evidence.
+- A separate regression first reproduced rejected dynamic factories replacing a committed Slider's
+  state/callback configuration. `Model::validate` now checks candidate ownership before any mutation.
+  This fixes the configuration root cause, rather than hiding changed entries at submission time.
+
+Reproduce that window acceptance with:
+
+```shell
+node reference/capture-slider-form.mjs
+cargo build --release --locked --features dx12 --example slider_forms
+python tools/capture_slider_forms.py --exe <target>/release/examples/slider_forms.exe
+```
+
+The runner deletes only its own per-scene report before launching that native binary and requires
+all 34 unique scenes, all 374 phases and the exact reference hash. The comparator checks the live
+reports and source hashes without value exceptions. Its deliberately corrupted-report check must
+fail, so a green report is not just a successful process exit. The bounded permanent report is
+[saved here](screenshots/slider-native-forms.json). The representative unscaled image pairs cover
+initial and reset states in Nova/Vega:
+
+![Native Nova form after reset](screenshots/slider-native-forms-nova-reset.png)
+![Official Nova form after reset](screenshots/slider-browser-forms-nova-reset.png)
+![Native Vega form after reset](screenshots/slider-native-forms-vega-reset.png)
+![Official Vega form after reset](screenshots/slider-browser-forms-vega-reset.png)
+
+Slider remains in progress and not source-installable. Invalid submission focus, Field/screen-reader
+integration, locale/value-text, composition, paint/motion and high-DPI gates remain; this checkpoint
+does not promote the component or change the official text/layout dependency policy.
+
+
+The final form checkpoint passes 717 workspace Release tests with three existing ignores,
+formatting and strict all-target/workspace Clippy. The freshly built native binary repeats all
+34 form scenes / 374 states with zero recorded-scope differences after the final module cleanup;
+seven reference tests, all 64 components / 387 export declarations and the incomplete-port audit
+also pass. Official Taffy/Cosmic Text/Core/Tileink pins remain unchanged; only `ryu-js` is newly
+required for the independent ECMAScript numeric-string boundary.

@@ -122,3 +122,18 @@ components expose those capabilities. Textarea shares the adapter but does not y
 mixed-control native/browser reset matrix as Input. Single-field implicit submission and dynamic
 submitter mutation also need additional real-window source comparisons. The Select installation
 and whole-port verified gates remain unchanged; the App has not migrated.
+
+
+## Slider adapter checkpoint
+
+Slider now implements `FormControl`. The host collects one sanitized range entry per physical
+thumb; the scalar/default two-thumb template has two repeated entries. Disabled or unnamed controls are omitted,
+while nameless enabled inputs still participate in their applicable constraints. Range constraint
+errors are typed as RangeUnderflow, RangeOverflow and StepMismatch, and validation focus targets
+the first invalid thumb when its native part exists. A rejected factory cannot reconfigure a
+committed Slider before the form reader observes it. Slider keeps no initial-value resetter and
+is not an implicit-submission blocker. The independent input sanitization and 34 initial native
+form scenes are covered. The independent actual-window Slider sequence now matches all 34 scenes /
+374 states, including enabled reset, current values, disabled participation, names, form owners,
+step changes and callbacks. Invalid-control submission focus and full Field integration remain
+separate gates. See [Slider form projection](slider.md#native-form-projection-in-progress) for the exact scope.

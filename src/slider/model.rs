@@ -125,6 +125,9 @@ impl Model {
             self.0.alive.get() && ctx.tree.has_node(self.0.owner),
             "Slider has retired"
         );
+        // A dynamic candidate may only configure its own subtree. Checking window/liveness
+        // alone let a rejected factory replace a committed Slider's state and callbacks.
+        ctx.validate_owner(self.0.owner)?;
         Ok(())
     }
     fn configuration(&self) -> anyhow::Result<Configuration> {
