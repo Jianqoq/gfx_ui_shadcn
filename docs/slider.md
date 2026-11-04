@@ -245,3 +245,27 @@ Representative unscaled captures from that exact window run:
 ![Official Nova light, after resize](screenshots/slider-browser-nova-light-range-resize.png)
 ![Native Vega dark, vertical drag](screenshots/slider-native-vega-dark-vertical-drag.png)
 ![Official Vega dark, vertical drag](screenshots/slider-browser-vega-dark-vertical-drag.png)
+
+## Live property number identity
+
+The independent `capture-slider-identity.mjs` fixture adds 12 source scenes / 84 states that
+publish negative/positive zero through real controlled Root properties before and after resizing.
+It checks ordinary arrays, repeated zero thumbs and scalar values; the browser bridge records
+that the sign survives serialization. The first retained native run found 140 geometry differences,
+including a 1.5px missing refresh after narrowing a Nova slider.
+
+The cause was two uses of numeric `PartialEq` at property boundaries: `SliderState::set_value`
+suppressed the publication, and the model's snapshot cache also suppressed a direct host
+publication. Property/effect identity now preserves signed zeros through publication, snapshots,
+retained configuration and thumb readings. User proposals still use ordinary numeric equality,
+matching the source setter; a zero-sign publication does not invent a change/commit callback.
+Scalar normalization stays independent, so changing a raw scalar sign does not refresh a source
+thumb whose clamped percentage is unchanged. Shared number-identity helpers remove the prior
+independent effect-key comparison. These changes fix the publication/cache causes without changing
+Taffy or translating rendered coordinates.
+
+The two focused model regressions failed first; the full 84-state native comparison now passes.
+The ordinary 100-scene / 1,300-operation window matrix remains at zero recorded-scope differences.
+The identity checkpoint passes 711 workspace release tests, with three existing ignores,
+plus formatting and strict all-target/workspace Clippy. All earlier source oracles remain
+unchanged; the new identity oracle is hash-verified alongside them.

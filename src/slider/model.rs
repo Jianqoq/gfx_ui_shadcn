@@ -17,12 +17,20 @@ use std::{
     cell::{Cell, RefCell},
     rc::{Rc, Weak},
 };
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug)]
 pub(super) struct ThumbReading {
     pub value: f64,
     pub scale: super::SliderScale,
     pub disabled: bool,
     pub orientation: super::SliderOrientation,
+}
+impl PartialEq for ThumbReading {
+    fn eq(&self, other: &Self) -> bool {
+        super::state::same_number(self.value, other.value)
+            && self.scale.same_property(other.scale)
+            && self.disabled == other.disabled
+            && self.orientation == other.orientation
+    }
 }
 #[derive(Clone)]
 struct Configuration {
@@ -190,7 +198,16 @@ impl Model {
             dragging: self.0.dragging.get(),
         };
         self.0.dirty.set(false);
-        self.0.view.set_if_changed(Some(snapshot));
+        // Native view caches must not turn a committed +0/-0 property change into a no-op.
+        let changed = self
+            .0
+            .view
+            .get_ref()
+            .as_ref()
+            .is_none_or(|old| !old.same_view(&snapshot));
+        if changed {
+            self.0.view.set(Some(snapshot));
+        }
         Ok(())
     }
     pub fn snapshot(&self) -> anyhow::Result<SliderSnapshot> {

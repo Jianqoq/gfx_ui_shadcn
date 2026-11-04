@@ -5,10 +5,6 @@ pub(super) struct Measurement {
     input: f64,
     position: Option<f64>,
 }
-fn changed_number(a: f64, b: f64) -> bool {
-    // React effect dependencies use Object.is: NaNs compare equal and signed zeros differ.
-    a.to_bits() != b.to_bits() && !(a.is_nan() && b.is_nan())
-}
 fn update_thumb(
     part: &thumb::Part,
     s: &SliderSnapshot,
@@ -33,7 +29,7 @@ fn update_thumb(
     // so no ResizeObserver is registered. Its microtask measures after mount; thereafter
     // only this thumb's value percentage refreshes its cache. Resizing, changing orientation
     // or removing a neighbour must not recompute other thumbs or indicator endpoints.
-    if measurement.is_none_or(|old| changed_number(old.input, input)) {
+    if measurement.is_none_or(|old| !crate::slider::state::same_number(old.input, input)) {
         let position = (thumb_axis * 0.5 + (axis - thumb_axis) * input / 100.) / axis * 100.;
         let next = position.is_finite().then_some(position);
         measurement = Some(Measurement {

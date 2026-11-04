@@ -61,10 +61,21 @@ impl SliderState {
     }
     /// Explicit host publication. Interactions publish only for an uncontrolled source.
     pub fn set_value(&self, value: SliderValue) {
-        match &self.source {
-            Source::Uncontrolled(s) => s.set_if_changed(Some(value)),
-            Source::Controlled(s) => s.set_if_changed(value),
+        // Properties/effect dependencies use number identity, while user proposals use
+        // numeric equality. Filtering both through PartialEq discarded signed-zero updates.
+        let changed = match &self.source {
+            Source::Uncontrolled(s) => s
+                .get_ref()
+                .as_ref()
+                .is_none_or(|old| !old.same_property(&value)),
+            Source::Controlled(s) => !s.get_ref().same_property(&value),
         };
+        if changed {
+            match &self.source {
+                Source::Uncontrolled(s) => s.set(Some(value)),
+                Source::Controlled(s) => s.set(value),
+            }
+        }
     }
     pub(super) fn is_controlled(&self) -> bool {
         matches!(self.source, Source::Controlled(_))
@@ -136,4 +147,50 @@ pub struct SliderSnapshot {
     pub orientation: SliderOrientation,
     pub css_direction: Direction,
     pub dragging: bool,
+}
+
+// React dependency identity differs from arithmetic/proposal equality for signed zeros.
+// Keep this at the property boundary rather than changing SliderValue's numeric PartialEq.
+pub(super) fn same_number(a: f64, b: f64) -> bool {
+    a.to_bits() == b.to_bits() || (a.is_nan() && b.is_nan())
+}
+fn same_numbers(a: &[f64], b: &[f64]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(&a, &b)| same_number(a, b))
+}
+impl SliderValue {
+    pub(super) fn same_property(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Scalar(a), Self::Scalar(b)) => same_number(*a, *b),
+            (Self::Array(a), Self::Array(b)) => same_numbers(a, b),
+            _ => false,
+        }
+    }
+}
+impl SliderScale {
+    pub(super) fn same_property(self, other: Self) -> bool {
+        [
+            (self.min, other.min),
+            (self.max, other.max),
+            (self.step, other.step),
+            (self.large_step, other.large_step),
+            (
+                self.min_steps_between_values,
+                other.min_steps_between_values,
+            ),
+        ]
+        .into_iter()
+        .all(|(a, b)| same_number(a, b))
+    }
+}
+impl SliderSnapshot {
+    pub(super) fn same_view(&self, other: &Self) -> bool {
+        self.value.same_property(&other.value)
+            && same_numbers(&self.values, &other.values)
+            && self.scale.same_property(other.scale)
+            && self.thumb_count == other.thumb_count
+            && self.disabled == other.disabled
+            && self.orientation == other.orientation
+            && self.css_direction == other.css_direction
+            && self.dragging == other.dragging
+    }
 }

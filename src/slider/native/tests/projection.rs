@@ -2,14 +2,14 @@
 use super::*;
 use crate::slider::{SliderScale, SliderValue};
 
-fn value(v: &Value) -> SliderValue {
+pub(super) fn value(v: &Value) -> SliderValue {
     if let Some(values) = v.as_array() {
         SliderValue::Array(values.iter().map(|n| n.as_f64().unwrap()).collect())
     } else {
         SliderValue::Scalar(v.as_f64().unwrap())
     }
 }
-fn check_box(
+pub(super) fn check_box(
     differences: &mut Vec<String>,
     label: &str,
     actual: (f32, f32, f32, f32),
@@ -30,13 +30,18 @@ fn check_box(
     }
 }
 #[test]
-fn projection_and_window_oracles_keep_their_official_sources_and_inputs_hash_verified() {
+fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
     use sha2::{Digest, Sha256};
     for (scenes, states, text) in [
         (
             20,
             140,
             include_str!("../../../../tests/fixtures/slider-projection-browser.json"),
+        ),
+        (
+            12,
+            84,
+            include_str!("../../../../tests/fixtures/slider-identity-browser.json"),
         ),
         (
             100,

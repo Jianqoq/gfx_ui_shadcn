@@ -185,7 +185,12 @@ impl Slider {
         };
         let s = self.model.snapshot()?;
         let style = theme.style.get_val();
-        if self.configured.as_ref() == Some(&s) && self.styled == Some(style) {
+        if self
+            .configured
+            .as_ref()
+            .is_some_and(|old| old.same_view(&s))
+            && self.styled == Some(style)
+        {
             return Ok(());
         }
         let orientation_changed = self

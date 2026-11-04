@@ -310,3 +310,80 @@ fn overlapping_maxima_rewind_only_a_direct_thumb_press_not_a_track_tie() {
         });
     }
 }
+
+#[test]
+fn host_publications_retain_signed_zero_without_emitting_numeric_change_callbacks() {
+    for scalar in [false, true] {
+        for controlled in [false, true] {
+            with_build_context(|ctx| {
+                let number = |n| {
+                    if scalar {
+                        SliderValue::Scalar(n)
+                    } else {
+                        SliderValue::Array(vec![n, 70.])
+                    }
+                };
+                let state = if controlled {
+                    SliderState::controlled(State::new(number(-0.)))
+                } else {
+                    SliderState::new(number(-0.))
+                };
+                let changes = Rc::new(Cell::new(0));
+                let count = changes.clone();
+                let (_root, model) = configured(
+                    ctx,
+                    &state,
+                    SliderEvents {
+                        on_value_change: Some(Rc::new(move |_| {
+                            count.set(count.get() + 1);
+                            Ok(ChangeDecision::Accept)
+                        })),
+                        ..Default::default()
+                    },
+                );
+                assert!(
+                    !model.input(0, 0.).unwrap(),
+                    "numeric proposals still use equality of numbers"
+                );
+                assert_eq!(changes.get(), 0);
+                state.set_value(number(0.));
+                let first = |v: SliderValue| match v {
+                    SliderValue::Scalar(v) => v,
+                    SliderValue::Array(v) => v[0],
+                };
+                assert_eq!(first(state.value().unwrap()).to_bits(), 0);
+                assert_eq!(first(model.snapshot().unwrap().value).to_bits(), 0);
+                assert_eq!(changes.get(), 0, "host publications are not user proposals");
+            });
+        }
+    }
+}
+#[test]
+fn direct_controlled_publications_refresh_snapshot_number_identity() {
+    for scalar in [false, true] {
+        with_build_context(|ctx| {
+            let number = |n| {
+                if scalar {
+                    SliderValue::Scalar(n)
+                } else {
+                    SliderValue::Array(vec![n, 70.])
+                }
+            };
+            let raw = State::new(number(-0.));
+            let state = SliderState::controlled(raw.clone());
+            let (_root, model) = configured(ctx, &state, SliderEvents::default());
+            raw.set(number(0.));
+            let snapshot = model.snapshot().unwrap();
+            let first = match snapshot.value {
+                SliderValue::Scalar(v) => v,
+                SliderValue::Array(v) => v[0],
+            };
+            assert_eq!(
+                first.to_bits(),
+                0,
+                "the native view cache must retain the newly published property"
+            );
+            assert_eq!(snapshot.values[0].to_bits(), 0);
+        });
+    }
+}

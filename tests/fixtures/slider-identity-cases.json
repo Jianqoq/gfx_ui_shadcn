@@ -1,0 +1,139 @@
+[
+  {
+    "name": "array",
+    "base": "range-resize",
+    "initial": {
+      "value": [
+        -0.0,
+        70
+      ],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "positive",
+        "value": [
+          0.0,
+          70
+        ]
+      },
+      {
+        "label": "same",
+        "value": [
+          0.0,
+          70
+        ]
+      },
+      {
+        "label": "negative",
+        "value": [
+          -0.0,
+          70
+        ]
+      },
+      {
+        "label": "widen",
+        "width": 400
+      },
+      {
+        "label": "positive-wide",
+        "value": [
+          0.0,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "name": "repeated-zero",
+    "base": "shape",
+    "initial": {
+      "value": [
+        -0.0,
+        0.0,
+        70
+      ],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "positive",
+        "value": [
+          0.0,
+          -0.0,
+          70
+        ]
+      },
+      {
+        "label": "same",
+        "value": [
+          0.0,
+          -0.0,
+          70
+        ]
+      },
+      {
+        "label": "negative",
+        "value": [
+          -0.0,
+          0.0,
+          70
+        ]
+      },
+      {
+        "label": "widen",
+        "width": 400
+      },
+      {
+        "label": "positive-wide",
+        "value": [
+          0.0,
+          -0.0,
+          70
+        ]
+      }
+    ]
+  },
+  {
+    "name": "scalar",
+    "base": "range-resize",
+    "initial": {
+      "value": -0.0,
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "positive",
+        "value": 0.0
+      },
+      {
+        "label": "same",
+        "value": 0.0
+      },
+      {
+        "label": "negative",
+        "value": -0.0
+      },
+      {
+        "label": "widen",
+        "width": 400
+      },
+      {
+        "label": "positive-wide",
+        "value": 0.0
+      }
+    ]
+  }
+]
