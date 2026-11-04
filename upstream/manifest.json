@@ -1493,9 +1493,19 @@
         "ScrollBar"
       ],
       "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "semantic_tests": [
+        "tests/scroll_area.rs",
+        "src/scroll_area/model.rs",
+        "src/scroll_area/geometry.rs",
+        "src/scroll_area/bar.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/scroll-area-native-nova-light.png",
+        "docs/screenshots/scroll-area-browser-nova-light.png",
+        "docs/screenshots/scroll-area-native-nova-dark.png",
+        "docs/screenshots/scroll-area-browser-nova-dark.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

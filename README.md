@@ -98,3 +98,5 @@ Independent native Item parts, metadata selectors, ready images and their actual
 
 Native HTML select selectedness, native parts and explicit remaining fidelity gates:
 [Native Select](docs/native-select.md). This is separate from the Base UI composite Select.
+
+Native typed Scroll Area, overlay ScrollBar parts and actual browser/native acceptance: [Scroll Area](docs/scroll-area.md).
