@@ -33,10 +33,18 @@ fn vega_applies_both_official_shadow_sm_layers_and_live_nova_removes_them() {
                 layers::Layers::default(),
             )
             .unwrap();
-        let color = crate::theme::alpha(Color::BLACK, 0.1);
         let expected = vec![
-            RectShadowLayer::new(RectShadow::new(0., 1., 1.5).outer(), color),
-            RectShadowLayer::new(RectShadow::new(0., 1., 1.).outer().spread(-1.), color),
+            RectShadowLayer::new(
+                RectShadow::new(0., 1., 1.5).outer().strength(0.1),
+                Color::BLACK,
+            ),
+            RectShadowLayer::new(
+                RectShadow::new(0., 1., 1.)
+                    .outer()
+                    .spread(-1.)
+                    .strength(0.1),
+                Color::BLACK,
+            ),
         ];
         assert_eq!(
             thumb.inner.visual.get_shadows(),

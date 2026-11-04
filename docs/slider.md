@@ -661,3 +661,24 @@ focus or full Field integration. Slider remains in progress and is not source-in
 
 The original library retirement and complete registry migration remain active. This checkpoint
 does not promote a whole component or claim full port completion.
+
+
+## Shadow alpha precision checkpoint — 2026-11-04
+
+Vega's two CSS `shadow-sm` layers author black at alpha `0.1`. Encoding that value
+in `Color` first rounded it to `26/255` (`0.101960786`), changing the parameter
+before compositing. The component now keeps opaque black and passes the authored
+float through `RectShadow::strength(0.1)`. This fixes parameter precision at the
+binding, without changing Core/Tileink, blur order, sigma, offset, spread or layout.
+The failed-first regression explicitly rejects the former rounded alpha; the native
+binding test still checks both independent layers and live Vega/Nova updates.
+
+The fresh [native press matrix](screenshots/slider-native-shadow-alpha-press.json)
+repeats all 20 scenes / 660 states with zero differences in its recorded scope.
+The [pixel comparison](screenshots/slider-native-shadow-alpha-pixels.json) still
+reports the same 27 light Vega coincident-thumb shadow samples out of 4,356.
+Preserving authored alpha does not resolve that separate raster difference. The
+two-level RGB tolerance and independent source captures stay intact. The workspace
+passes 725 Release tests (three existing ignores), formatting and strict
+workspace/all-target Release Clippy. All 64 components / 387 source exports remain
+intact. Slider remains in progress and is not eligible for source installation.
