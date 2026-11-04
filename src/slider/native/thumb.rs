@@ -34,11 +34,13 @@ impl Part {
         }
     }
 }
-#[component(hierarchy:root)]
+#[component(hierarchy:root {hit_target})]
 struct Surface {
     #[child]
     #[opacity]
     root: Rect,
+    #[child]
+    hit_target: Rect,
 }
 #[derive(WidgetTrace)]
 pub(super) struct Thumb {
@@ -73,6 +75,7 @@ impl Thumb {
         model: SliderContext,
         pointer: Rc<pointer::Pointer>,
         part: Rc<Part>,
+        layers: layers::Layers,
     ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         self.inner.root.drop_events(ctx)?;
@@ -106,6 +109,24 @@ impl Thumb {
             .inset_top(&self.bindings.cell([position.dependency()], move || {
                 gfx_ui::lib::taffy::LengthPercentageAuto::length(position.get_val().1)
             }));
+        // Nova's ::after enlarges pointer coverage without changing the measured thumb.
+        // A real transparent child preserves inherited clips/transforms and the original
+        // pointer coordinates; clamping a hit point would corrupt the drag's grab offset.
+        let style = theme.style.clone();
+        self.inner
+            .hit_target
+            .position(absolute())
+            .inset_left(px(-8.))
+            .inset_right(px(-8.))
+            .inset_top(px(-8.))
+            .inset_bottom(px(-8.))
+            .color(Color::TRANSPARENT)
+            .exclude_from_semantics()
+            .visible(
+                &self
+                    .bindings
+                    .cell([style.dependency()], move || style.get_val() == Style::Nova),
+            );
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
         self.inner.root.border_color(self.bindings.value(
@@ -182,7 +203,15 @@ impl Thumb {
             weak.model()?.input(ordinal, value)?;
             Ok(())
         });
-        self.inner.root.on_focused(ctx, |_| Ok(()));
+        let focused = layers.clone();
+        self.inner.root.on_focused(ctx, move |_| {
+            focused.focus(ordinal);
+            Ok(())
+        });
+        self.inner.root.on_blurred(ctx, move |_| {
+            layers.blur();
+            Ok(())
+        });
         pointer.install_target(ctx, self.inner.root.as_mut(), model, Some(ordinal));
         Ok(())
     }
@@ -227,6 +256,14 @@ fn before(v: &mut Thumb, ctx: &mut BuildContext, visible: bool) -> gfx_ui::error
     v.inner.before_compute_layout(ctx, visible)
 }
 fn after(v: &mut Thumb, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+    // Revoking a focus capability leaves Core's raw-input owner intact. An HTML-disabled
+    // range instead blurs immediately; clear only our own owner while retaining div hover.
+    if v.configured
+        .is_some_and(|(s, _, shown)| s.disabled || !shown)
+        && ctx.build_context().focused_element() == Some(v.inner.root.id())
+    {
+        ctx.request_clear_focus();
+    }
     if let Some(part) = &v.part {
         let layout = ctx.tree.layout(v.inner.root.id())?;
         part.size.set((layout.size.width, layout.size.height));

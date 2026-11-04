@@ -423,3 +423,89 @@ source and executable hashes. Representative actual-size captures:
 Slider and the complete port remain in progress. This checkpoint does not cover locale/value-text,
 invalid form-submission focus, full Field integration, arbitrary composition/paint, focus-visible/
 active-thumb stacking, other alignment modes, animation or high-DPI acceptance.
+
+
+## Native focus layers and expanded pointer coverage
+
+The pinned Thumb puts its numeric input inside a styled outer div. Focus changes the div's
+z-index: a range's active logical thumb is at 2, its last-used thumb remains at 1 after blur,
+and the other thumbs retain authored order. Scalar wrappers can contain two physical thumbs
+that both address logical index zero; their equal priorities must preserve physical painter
+order. Focus state is independent of the pointer gesture's active index and survives ordinary
+value changes. Reordering the actual children would incorrectly reorder Tab and semantics.
+
+`native/layers.rs` projects that source state through Core's existing
+`DynChildren.foreground_children`. Only paint/hit order changes; surviving IDs, layout and the
+semantic/Tab projection remain unchanged. The projection retains a safe last-used logical
+index across cardinality edits and clears active priority when disabled. No Core modification
+or new z-index abstraction is required.
+
+Nova also has a `::after` pseudo-element with an 8px negative inset. Omitting it made a press
+just outside the painted circle become a track jump: the failing overlapping-thumb native
+repro changed 50 to 47. A transparent, semantics-excluded native child now represents the
+actual pseudo-element. It uses ordinary framework layout/hit traversal, preserving inherited
+clips and transforms and the unmodified pointer coordinates needed for the drag offset.
+It changes neither the thumb's measured size nor its numeric semantic bounds. Vega has no
+such pseudo-element; live style changes remove/reinstate its hit coverage.
+
+The real window sequence independently exposed retained focus after disabling a range.
+Revoking Core's focus capability deliberately preserves a raw-input owner; HTML-disabled range
+inputs instead blur. Thumb now queues an ordinary clear-focus transaction only when it still
+owns committed focus and becomes disabled/measurement-hidden. It keeps the outer surface
+hoverable, matching the source div, instead of disabling the entire native subtree.
+
+`reference/capture-slider-paint.mjs` records 20 independent official scenes / 400 states,
+covering Nova/Vega, light/dark, distinct/overlapping/triple/scalar thumbs and disabled state.
+It observes real focus, computed paint, hit-test topmost elements and captures actual images.
+`examples/slider_paint.rs` drives the same native platform focus, Tab, arrow, outer/overlap
+press, drag, disable and enable operations. Its comparator's explicit scope is control/thumb
+geometry, numeric semantics and committed focus. Actual images are retained separately for
+visual review; this numeric/focus comparison does **not** prove complete color, shadow,
+transition or high-DPI fidelity.
+
+The initial Nova overlap scene had 72 differences. Adding only the pseudo-element reduced
+this to 36; focus layers then removed all interaction/geometry differences. The complete
+matrix isolated 12 disabled-focus differences, which the clear-focus transaction resolves.
+Three native regression tests cover hit coordinates/bounds, clipping/live style and retained
+paint order without semantic/identity changes. The checker also rejects changed focus/value/
+geometry, duplicate or incomplete scenes and stale source hashes; its failed-first NaN test
+prevents non-finite geometry from slipping through an ordinary tolerance comparison.
+
+One source detail is intentionally preserved: keyboard focus belongs to the nested input,
+while the pinned wrapper's `focus-visible:ring-*` class belongs to the outer div. In the
+recorded keyboard states the input matches `:focus-visible` and the div does not. Native
+focus therefore changes priority without inventing a keyboard ring absent from actual source
+paint. Hover/active CSS and complete transition acceptance remain separate paint gates.
+
+```shell
+node reference/capture-slider-paint.mjs
+cargo build --release --locked --features dx12 --example slider_paint
+python tools/capture_slider_paint.py --exe <target>/release/examples/slider_paint.exe
+python -m unittest discover -s tools -p test_compare_slider_paint.py
+```
+
+The shared animation integration requirements are recorded in [motion-integration.md](motion-integration.md).
+Slider remains in progress, with no source-install eligibility or whole-component promotion.
+
+
+This focus/hit checkpoint passes 721 workspace Release tests (three existing ignores),
+formatting and strict all-target/workspace Clippy. Seven reference tests, all 64/387 exports,
+the incomplete-port audit and five evidence-checker tests also pass. The current actual
+native focus matrix matches all 20 scenes / 400 states with zero differences in its bounded
+scope. [The aggregate](screenshots/slider-native-paint.json) retains the exact reference and
+native executable hashes; [one complete real packet](screenshots/slider-native-paint-overlap.json)
+is retained for checker regressions and selected framebuffer images.
+
+![Native Nova expanded hover](screenshots/slider-native-paint-overlap-hover-outer.png)
+![Official Nova expanded hover](screenshots/slider-browser-paint-overlap-hover-outer.png)
+![Native Nova after Tab](screenshots/slider-native-paint-overlap-tab-first.png)
+![Official Nova after Tab](screenshots/slider-browser-paint-overlap-tab-first.png)
+
+
+The final freshly linked implementation also repeats all 100 original interaction scenes /
+1,300 states, 34 form scenes / 374 states and 24 later-mount scenes / 176 states with zero
+recorded-scope differences. The [interaction report](screenshots/slider-native-interaction-focus-checkpoint.json),
+[form report](screenshots/slider-native-forms.json) and
+[lifecycle report](screenshots/slider-native-lifecycle.json) retain this checkpoint's results.
+The unscaled Nova expanded-hover and keyboard-focus image pairs were inspected directly.
+This completes the focus/hit checkpoint; the remaining Slider gates and the complete port stay active.

@@ -1,0 +1,730 @@
+{
+  "capture_completed": true,
+  "full_component_parity": false,
+  "mode": "light",
+  "name": "overlap",
+  "phases": [
+    {
+      "frame": null,
+      "op": "initial",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "hover-first",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "docs/screenshots/slider-native-paint-overlap-hover-outer.png",
+      "op": "hover-outer",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "press-outer",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "release-outer",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "leave",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "docs/screenshots/slider-native-paint-overlap-tab-first.png",
+      "op": "tab-first",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "press-focused",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "release-focused",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "arrow",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "tab-next",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "blur",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "docs/screenshots/slider-native-paint-overlap-focus-last.png",
+      "op": "focus-last",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "docs/screenshots/slider-native-paint-overlap-press-center.png",
+      "op": "press-center",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "release-center",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 50.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 186.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "track-down",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 121.31999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 29.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 121.31999969482422,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 29.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "drag",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 121.31999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 29.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 216.8000030517578,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 60.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "release",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 121.31999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 29.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 216.8000030517578,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 60.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "disable",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 121.31999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 29.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 216.8000030517578,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 60.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": null,
+      "op": "enable",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 121.31999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 29.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 216.8000030517578,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 60.0
+          }
+        ]
+      }
+    }
+  ],
+  "reference_sha256": "ba3f53832f05b3b0a970df427b3a7f27dab6b9dea11e84bdcf4514da3a448463",
+  "style": "nova"
+}

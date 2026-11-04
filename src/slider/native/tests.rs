@@ -284,3 +284,5 @@ mod projection;
 mod identity;
 
 mod lifecycle;
+
+mod paint;

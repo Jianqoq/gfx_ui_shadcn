@@ -35,6 +35,11 @@ fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
     for (scenes, states, text) in [
         (
             20,
+            400,
+            include_str!("../../../../tests/fixtures/slider-paint-browser.json"),
+        ),
+        (
+            20,
             140,
             include_str!("../../../../tests/fixtures/slider-projection-browser.json"),
         ),

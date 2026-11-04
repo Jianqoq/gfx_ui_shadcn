@@ -1,4 +1,5 @@
 //! Retained native Root/Control/Track/Indicator/Thumb parts; layout never rebuilds value state.
+mod layers;
 mod layout;
 mod pointer;
 mod thumb;
@@ -53,6 +54,7 @@ pub struct Slider {
     pointer: Rc<pointer::Pointer>,
     parts: Rc<RefCell<Vec<Rc<thumb::Part>>>>,
     children: Vec<DynChildId>,
+    layers: layers::Layers,
     theme: Option<Theme>,
     name: String,
     configured: Option<SliderSnapshot>,
@@ -64,7 +66,9 @@ pub struct Slider {
     indicator_length: StateCell<f32>,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
-    let inner = Surface::build(ctx)?;
+    let mut inner = Surface::build(ctx)?;
+    let layers = layers::Layers::default();
+    inner.thumbs.foreground_children(&layers.order);
     let bindings = Bindings::default();
     bindings.attach(ctx, inner.id())?;
     let direction = use_direction(ctx, inner.control.as_ref())?;
@@ -79,6 +83,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
         pointer,
         parts,
         children: Vec::new(),
+        layers,
         theme: None,
         name: String::new(),
         configured: None,
@@ -293,14 +298,17 @@ impl Slider {
             self.parts.borrow_mut().push(part.clone());
             let model = self.model.context();
             let pointer = self.pointer.clone();
+            let layers = self.layers.clone();
             let theme = theme.clone();
             let (id, _) = handle
                 .push_with::<thumb::Thumb, _>(move |thumb, ctx| {
-                    thumb.configure(ctx, &theme, model, pointer, part)
+                    thumb.configure(ctx, &theme, model, pointer, part, layers)
                 })
                 .map_err(anyhow::Error::new)?;
             self.children.push(id);
         }
+        self.layers
+            .update(&self.children, s.values.len(), s.disabled);
         self.configured = Some(s);
         Ok(())
     }

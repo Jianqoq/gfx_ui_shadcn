@@ -1,0 +1,36 @@
+[
+  {
+    "name": "range",
+    "defaultValue": [
+      20,
+      70
+    ]
+  },
+  {
+    "name": "overlap",
+    "defaultValue": [
+      50,
+      50
+    ]
+  },
+  {
+    "name": "three",
+    "defaultValue": [
+      50,
+      50,
+      50
+    ]
+  },
+  {
+    "name": "scalar",
+    "defaultValue": 35
+  },
+  {
+    "name": "disabled",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "disabled": true
+  }
+]
