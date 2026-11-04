@@ -36,7 +36,7 @@ pub struct SwitchProps<'a> {
     pub accessible_name: &'a str,
     pub size: SwitchSize,
 }
-#[component(hierarchy:root {surface {thumb} ring},initialize:initialize)]
+#[component(hierarchy:root {surface {thumb} ring},initialize:initialize,prepare:prepare)]
 pub struct Switch {
     #[child]
     pub root: Rect,
@@ -53,6 +53,8 @@ pub struct Switch {
     bindings: Bindings,
     #[default(Control::default())]
     control: Control,
+    #[default(None)]
+    model: Option<checkable::Model>,
 }
 fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> ControlColors {
     let dark = t.mode == Mode::Dark;
@@ -90,7 +92,14 @@ fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> 
 }
 impl Switch {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model.as_ref().unwrap().prepare(ctx)
+    }
+    pub fn context(&self) -> checkable::CheckableContext {
+        self.model.as_ref().unwrap().context()
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -103,8 +112,15 @@ impl Switch {
         if props.accessible_name.trim().is_empty() {
             return Err(anyhow::anyhow!("Switch requires an accessible name").into());
         }
+        self.model.as_ref().unwrap().configure(
+            ctx,
+            state,
+            gfx_ui::var::StateCell::new(false),
+            events,
+        )?;
         self.drop_events(ctx)?;
         self.bindings.clear();
+        let context = self.context();
         checkable::install(
             self.root.as_mut(),
             ctx,
@@ -112,7 +128,7 @@ impl Switch {
             &self.control,
             state,
             props.accessible_name,
-            events,
+            context,
         );
         let (width, height, thumb) = props.size.metrics();
         self.root
@@ -195,5 +211,19 @@ impl Switch {
                 if disabled.get_val() { 0.5 } else { 1.0 }
             }));
         Ok(())
+    }
+}
+
+impl Drop for Switch {
+    fn drop(&mut self) {
+        self.bindings.clear();
+        if let Some(model) = &self.model {
+            model.retire();
+        }
+    }
+}
+impl crate::form::FormControl for Switch {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<crate::form::Control> {
+        self.model.as_ref().unwrap().form_control(ctx)
     }
 }

@@ -27,7 +27,7 @@ pub struct CheckboxProps<'a> {
     /// The containing FieldLabel's native focus-visible state suppresses the inner ring.
     pub field_label_focus: Option<&'a StateCell<bool>>,
 }
-#[component(hierarchy:root {surface {indicator} ring},initialize:initialize)]
+#[component(hierarchy:root {surface {indicator} ring},initialize:initialize,prepare:prepare)]
 pub struct Checkbox {
     #[child]
     pub root: Rect,
@@ -44,6 +44,8 @@ pub struct Checkbox {
     bindings: Bindings,
     #[default(Control::default())]
     control: Control,
+    #[default(None)]
+    model: Option<checkable::Model>,
 }
 fn colors(
     t: Tokens,
@@ -64,7 +66,14 @@ fn colors(
 
 impl Checkbox {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model.as_ref().unwrap().prepare(ctx)
+    }
+    pub fn context(&self) -> checkable::CheckableContext {
+        self.model.as_ref().unwrap().context()
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -77,8 +86,17 @@ impl Checkbox {
         if props.accessible_name.trim().is_empty() {
             return Err(anyhow::anyhow!("Checkbox requires an accessible name").into());
         }
+        let mixed = props
+            .indeterminate
+            .cloned()
+            .unwrap_or_else(|| StateCell::new(false));
+        self.model
+            .as_ref()
+            .unwrap()
+            .configure(ctx, state, mixed.clone(), events)?;
         self.drop_events(ctx)?;
         self.bindings.clear();
+        let context = self.context();
         checkable::install(
             self.root.as_mut(),
             ctx,
@@ -86,12 +104,8 @@ impl Checkbox {
             &self.control,
             state,
             props.accessible_name,
-            events,
+            context,
         );
-        let mixed = props
-            .indeterminate
-            .cloned()
-            .unwrap_or_else(|| StateCell::new(false));
         // Base Checkbox reserves Enter for its form; only Space toggles keyboard selection.
         self.root
             .activation_keys(gfx_ui::interaction::ActivationKeys::Space)
@@ -184,6 +198,20 @@ impl Checkbox {
                 if disabled.get_val() { 0.5 } else { 1.0 }
             }));
         Ok(())
+    }
+}
+
+impl Drop for Checkbox {
+    fn drop(&mut self) {
+        self.bindings.clear();
+        if let Some(model) = &self.model {
+            model.retire();
+        }
+    }
+}
+impl crate::form::FormControl for Checkbox {
+    fn form_control(&self, ctx: &BuildContext) -> anyhow::Result<crate::form::Control> {
+        self.model.as_ref().unwrap().form_control(ctx)
     }
 }
 

@@ -185,3 +185,17 @@ rectangles match the browser for entry order, validation, focus, checked radios
 and submit/reset events. The [fresh native regression report](screenshots/fieldset-native-mixed-forms.json)
 records executable/source/output hashes; this protects ordinary form behavior
 and does not stand in for the new fieldset physical interaction gate above.
+
+
+## Checkable hidden-input adapter — 2026-11-04
+
+Checkbox and Switch now implement FormControl through their shared retained native
+input model. The reader includes checked entries and optional unchecked hidden
+entries in source DOM order, bars disabled native inputs from validation and
+successful data, and keeps required read-only checkbox constraints active. Native
+form reset changes hidden checkedness without fabricating a root checked change;
+this may temporarily produce both unchecked and checked entries, matching the
+independent pinned browser. Existing bound readers follow model reconfiguration;
+foreign candidates and retired owners fail without stealing live bindings.
+See [Checkable root/input semantics](checkable.md) for the source matrix, transaction
+root cause, lifecycle invariants and remaining physical Field/visual gates.

@@ -1,0 +1,25 @@
+{
+  "scope": "Existing real-window native control pointer/keyboard regression after checkable input model integration",
+  "full_component_parity": false,
+  "source_visual_parity_verified": false,
+  "native_binary_sha256": "03fde12811c3e3fc2285dd5662661d65057db9b868284102441cd29d2a440e06",
+  "all_scenario_assertions_completed": true,
+  "actions": [
+    "pointer checkbox toggle",
+    "Space checkbox toggle",
+    "Checkbox Enter does not toggle",
+    "mixed state remains independent",
+    "read-only checkbox rejects Space",
+    "pointer Switch toggle",
+    "Switch Space toggle",
+    "Switch Enter toggle"
+  ],
+  "frames": {
+    "checkable-controls.png": "d78ac539b4be6e5f75684bcb8605a1c2445328c83d292406d4034effdd36e000",
+    "checkable-controls-interaction.png": "4018444ad71e6241657ea520aac8fa583746c6c3cec05f15fa6d8f03b94985dd"
+  },
+  "remaining_gates": [
+    "physical FieldSet/form/reset matrix",
+    "official checkbox opacity and full visual fidelity"
+  ]
+}

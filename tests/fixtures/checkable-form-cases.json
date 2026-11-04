@@ -1,0 +1,225 @@
+[
+  {
+    "name": "checkbox-default",
+    "kind": "checkbox"
+  },
+  {
+    "name": "checkbox-required",
+    "kind": "checkbox",
+    "required": true
+  },
+  {
+    "name": "checkbox-checked",
+    "kind": "checkbox",
+    "checked": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-values",
+    "kind": "checkbox",
+    "value": "yes",
+    "uncheckedValue": "no"
+  },
+  {
+    "name": "checkbox-empty-values",
+    "kind": "checkbox",
+    "value": "",
+    "uncheckedValue": ""
+  },
+  {
+    "name": "checkbox-read-only",
+    "kind": "checkbox",
+    "readOnly": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-disabled",
+    "kind": "checkbox",
+    "disabled": true,
+    "checked": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-controlled",
+    "kind": "checkbox",
+    "controlled": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-controlled-follow",
+    "kind": "checkbox",
+    "controlled": true,
+    "follow": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-cancel",
+    "kind": "checkbox",
+    "cancel": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-nameless",
+    "kind": "checkbox",
+    "checked": true,
+    "required": true,
+    "fieldName": null
+  },
+  {
+    "name": "checkbox-empty-name",
+    "kind": "checkbox",
+    "required": true,
+    "fieldName": ""
+  },
+  {
+    "name": "checkbox-fieldset",
+    "kind": "checkbox",
+    "fieldset": true,
+    "required": true
+  },
+  {
+    "name": "switch-default",
+    "kind": "switch"
+  },
+  {
+    "name": "switch-required",
+    "kind": "switch",
+    "required": true
+  },
+  {
+    "name": "switch-checked",
+    "kind": "switch",
+    "checked": true,
+    "required": true
+  },
+  {
+    "name": "switch-values",
+    "kind": "switch",
+    "value": "yes",
+    "uncheckedValue": "no"
+  },
+  {
+    "name": "switch-empty-values",
+    "kind": "switch",
+    "value": "",
+    "uncheckedValue": ""
+  },
+  {
+    "name": "switch-read-only",
+    "kind": "switch",
+    "readOnly": true,
+    "required": true
+  },
+  {
+    "name": "switch-disabled",
+    "kind": "switch",
+    "disabled": true,
+    "checked": true,
+    "required": true
+  },
+  {
+    "name": "switch-controlled",
+    "kind": "switch",
+    "controlled": true,
+    "required": true
+  },
+  {
+    "name": "switch-controlled-follow",
+    "kind": "switch",
+    "controlled": true,
+    "follow": true,
+    "required": true
+  },
+  {
+    "name": "switch-cancel",
+    "kind": "switch",
+    "cancel": true,
+    "required": true
+  },
+  {
+    "name": "switch-nameless",
+    "kind": "switch",
+    "checked": true,
+    "required": true,
+    "fieldName": null
+  },
+  {
+    "name": "switch-empty-name",
+    "kind": "switch",
+    "required": true,
+    "fieldName": ""
+  },
+  {
+    "name": "switch-fieldset",
+    "kind": "switch",
+    "fieldset": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-mixed",
+    "kind": "checkbox",
+    "mixed": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-mixed-checked",
+    "kind": "checkbox",
+    "mixed": true,
+    "checked": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-disable-on-change",
+    "kind": "checkbox",
+    "disableOnChange": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-readonly-on-change",
+    "kind": "checkbox",
+    "readOnlyOnChange": true,
+    "required": true
+  },
+  {
+    "name": "switch-disable-on-change",
+    "kind": "switch",
+    "disableOnChange": true,
+    "required": true
+  },
+  {
+    "name": "switch-readonly-on-change",
+    "kind": "switch",
+    "readOnlyOnChange": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-values-checked",
+    "kind": "checkbox",
+    "checked": true,
+    "value": "yes",
+    "uncheckedValue": "no",
+    "required": true
+  },
+  {
+    "name": "switch-values-checked",
+    "kind": "switch",
+    "checked": true,
+    "value": "yes",
+    "uncheckedValue": "no",
+    "required": true
+  },
+  {
+    "name": "checkbox-mixed-controlled",
+    "kind": "checkbox",
+    "mixed": true,
+    "controlled": true,
+    "required": true
+  },
+  {
+    "name": "checkbox-mixed-cancel",
+    "kind": "checkbox",
+    "mixed": true,
+    "cancel": true,
+    "required": true
+  }
+]
