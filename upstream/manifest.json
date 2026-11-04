@@ -1971,7 +1971,10 @@
       ],
       "native_module": null,
       "semantic_tests": [
-        "src/slider/math/tests.rs"
+        "src/slider/math/tests.rs",
+        "src/slider/model/tests.rs",
+        "src/slider/native/tests.rs",
+        "src/slider/native/pointer.rs"
       ],
       "visual_captures": [],
       "status": "in_progress",

@@ -1,0 +1,139 @@
+//! Authored properties and cancelable proposals are independent of the native view.
+use super::{SliderCollisionBehavior, SliderScale, SliderValue};
+use crate::{bindings::Bindings, checkable::ChangeDecision, direction::Direction};
+use gfx_ui::var::{State, StateCell};
+use std::rc::Rc;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SliderOrientation {
+    #[default]
+    Horizontal,
+    Vertical,
+}
+#[derive(Clone)]
+enum Source {
+    Uncontrolled(State<Option<SliderValue>>),
+    Controlled(State<SliderValue>),
+}
+#[derive(Clone)]
+pub struct SliderState {
+    source: Source,
+    pub(super) default_value: Option<SliderValue>,
+    pub scale: StateCell<SliderScale>,
+    pub disabled: StateCell<bool>,
+    pub orientation: StateCell<SliderOrientation>,
+    pub collision: StateCell<SliderCollisionBehavior>,
+    /// CSS-like placement direction; behavior inherits the independent DirectionProvider.
+    pub css_direction: StateCell<Direction>,
+}
+impl Default for SliderState {
+    fn default() -> Self {
+        Self {
+            source: Source::Uncontrolled(State::new(None)),
+            default_value: None,
+            scale: StateCell::new(SliderScale::default()),
+            disabled: StateCell::default(),
+            orientation: StateCell::default(),
+            collision: StateCell::default(),
+            css_direction: StateCell::default(),
+        }
+    }
+}
+impl SliderState {
+    pub fn new(default_value: SliderValue) -> Self {
+        Self {
+            source: Source::Uncontrolled(State::new(Some(default_value.clone()))),
+            default_value: Some(default_value),
+            ..Self::default()
+        }
+    }
+    pub fn controlled(value: State<SliderValue>) -> Self {
+        Self {
+            source: Source::Controlled(value),
+            ..Self::default()
+        }
+    }
+    pub fn value(&self) -> Option<SliderValue> {
+        match &self.source {
+            Source::Uncontrolled(s) => s.get_ref().clone(),
+            Source::Controlled(s) => Some(s.get_ref().clone()),
+        }
+    }
+    /// Explicit host publication. Interactions publish only for an uncontrolled source.
+    pub fn set_value(&self, value: SliderValue) {
+        match &self.source {
+            Source::Uncontrolled(s) => s.set_if_changed(Some(value)),
+            Source::Controlled(s) => s.set_if_changed(value),
+        };
+    }
+    pub(super) fn is_controlled(&self) -> bool {
+        matches!(self.source, Source::Controlled(_))
+    }
+    pub(super) fn thumb_count(&self, raw: &SliderValue) -> usize {
+        let template = if self.is_controlled() {
+            Some(raw)
+        } else {
+            self.default_value.as_ref()
+        };
+        match template {
+            Some(SliderValue::Array(v)) => v.len(),
+            _ => 2,
+        }
+    }
+    pub(super) fn watch(&self, bindings: &Bindings, changed: Rc<dyn Fn()>) {
+        match &self.source {
+            Source::Uncontrolled(s) => {
+                let callback = changed.clone();
+                let watch = s.watch(move || callback());
+                bindings.on_retire(move || drop(watch));
+            }
+            Source::Controlled(s) => {
+                let callback = changed.clone();
+                let watch = s.watch(move || callback());
+                bindings.on_retire(move || drop(watch));
+            }
+        }
+        macro_rules! watch {
+            ($source:expr) => {{
+                let callback = changed.clone();
+                bindings.watch($source, move |_| callback());
+            }};
+        }
+        watch!(&self.scale);
+        watch!(&self.disabled);
+        watch!(&self.orientation);
+        watch!(&self.collision);
+        watch!(&self.css_direction);
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SliderChangeReason {
+    Keyboard,
+    InputChange,
+    TrackPress,
+    Drag,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct SliderChange {
+    pub value: SliderValue,
+    pub reason: SliderChangeReason,
+    pub active_thumb_index: usize,
+}
+pub type SliderChangeHandler = Rc<dyn Fn(&SliderChange) -> anyhow::Result<ChangeDecision>>;
+pub type SliderCommitHandler = Rc<dyn Fn(&SliderChange) -> anyhow::Result<()>>;
+#[derive(Clone, Default)]
+pub struct SliderEvents {
+    pub on_value_change: Option<SliderChangeHandler>,
+    pub on_value_committed: Option<SliderCommitHandler>,
+}
+#[derive(Clone, Debug, PartialEq)]
+pub struct SliderSnapshot {
+    pub value: SliderValue,
+    pub values: Vec<f64>,
+    pub thumb_count: usize,
+    pub scale: SliderScale,
+    pub disabled: bool,
+    pub orientation: SliderOrientation,
+    pub css_direction: Direction,
+    pub dragging: bool,
+}

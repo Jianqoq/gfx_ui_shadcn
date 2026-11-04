@@ -106,6 +106,19 @@ impl SliderScale {
         );
         Ok(())
     }
+    pub(super) fn pointer_value(self, ratio: f64) -> anyhow::Result<f64> {
+        self.validate()?;
+        finite(ratio)?;
+        Ok(clamp(
+            round_to_step(
+                self.min + (self.max - self.min) * ratio.clamp(0., 1.),
+                self.step,
+                self.min,
+            )?,
+            self.min,
+            self.max,
+        ))
+    }
     fn gap(self) -> f64 {
         self.step * self.min_steps_between_values
     }

@@ -1,7 +1,21 @@
-//! Slider value semantics translated from the pinned Base UI algorithms.
-//! Native parts and interaction acceptance are still in progress; this is not an installable port.
+//! Retained Slider parts and value transactions translated directly from the pinned Base UI source.
+//! Form, locale, motion and actual-window fidelity gates remain in progress; not source-installable.
 mod math;
 pub use math::{
     SliderCollision, SliderCollisionBehavior, SliderCollisionResult, SliderKey, SliderScale,
     SliderValue,
 };
+
+mod state;
+pub use state::{
+    SliderChange, SliderChangeHandler, SliderChangeReason, SliderCommitHandler, SliderEvents,
+    SliderOrientation, SliderSnapshot, SliderState,
+};
+mod model;
+pub use model::SliderContext;
+
+mod native;
+pub use native::{Slider, SliderProps};
+
+#[cfg(test)]
+mod fixtures;

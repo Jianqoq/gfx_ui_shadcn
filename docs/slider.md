@@ -1,9 +1,10 @@
-# Slider: source oracle and numeric foundation
+# Slider: native parts, controller and source oracles
 
 The pinned official Slider exports one wrapper. It uses Base UI Root/Control/Track/Indicator/Thumb
 with edge-aligned thumbs and the installed Nova/Vega recipes. The port is in_progress, with no
-native_module entry and no source-install eligibility. Numeric semantics are implemented; a working
-native Slider widget and actual native interaction/raster evidence are still required.
+native_module entry and no source-install eligibility. Numeric semantics and retained
+native Root/Control/Track/Indicator/Thumb parts are implemented. Full native window interaction,
+form and raster acceptance are still required. The registry deliberately remains gated.
 
 ## Authoritative evidence
 
@@ -106,8 +107,9 @@ on the semantic thumb and the larger pointer target's hover state independent.
 
 ## Remaining native work
 
-Implement retained parts, edge geometry from actual thumb/control boxes, live state, independent
-CSS/behavior direction, captured pointer transactions, keyboard/focus and semantic numeric actions.
+The retained parts now expose live state, edge geometry, independent CSS/behavior direction,
+captured pointer transactions, keyboard actions and native numeric semantics. Actual-window
+interaction/raster acceptance remains a separate gate.
 Controlled values, cancellation/reentrancy, owner retirement, field/form behavior, disabled state,
 locale/value text, hidden-input step sanitization versus ARIA raw values, thumb-count changes,
 custom sizing, motion and high-DPI rendering need native
@@ -124,3 +126,40 @@ The release workspace suite passes 691 tests with the existing three ignores. Fo
 strict all-target/workspace Clippy pass. The nine Slider numeric tests include the 5,659 independent
 official cases and failed-first input-decoder, keyboard precision and finite-domain overflow
 regressions. This checkpoint does not supply native Slider parts or prove a completed component.
+
+
+## Retained native checkpoint
+
+`Slider` builds its own native Root, Control, Track, Indicator and dynamic Thumb primitives. It
+never reads or wraps gfx_components. A window-local model owns weak contexts and retires with the
+native node even when a caller retains its Rust object. Only the host publishes controlled values;
+canceled proposals cannot change the gesture index or its last accepted commit. Disabling in a
+callback stops capture but still allows an accepted uncontrolled value, matching the source setter.
+
+The independent browser fixture now checks 500 keyboard states and their complete callback order
+against the native controller. A separate actual native-tree layout test checks every initial
+Root/Control/Track/Indicator/Thumb box in all 100 official scenes, with the existing 0.025px browser
+quantization tolerance. These are real retained native nodes and semantics, not GPU/window proof.
+
+Those failed-first checks found an incorrect geometry clamp: the source clamps scalar values but
+preserves out-of-domain array percentages. The native projection now keeps those authored array
+positions. Additional failed-first regressions cover three reconfiguration boundaries: existing
+thumbs retain their identity while observing the replacement theme, repeated configuration reuses
+one owner-scoped pointer observer, and value publications preserve custom track dimensions instead
+of re-applying recipe layout.
+
+Native thumb identities follow physical ordinal, not sorted value. Dynamic array length changes
+retain surviving nodes, and stable frames neither rebuild the tree nor duplicate the entire values
+array for every thumb. The pointer observer is active only for captured gestures and supplies real
+window moves before the framework drag threshold; framework capture still owns cancellation.
+Layout projection and input mapping use measured native control/thumbnail extents and transforms.
+
+Remaining gates include actual-window pointer/focus/capture and source callback comparison, full
+form/Field integration and hidden HTML-range step projection, value text and locale formatting,
+large hover targets, source motion/shadow/raster/high-DPI fidelity, and arbitrary composition.
+The component remains in_progress with no native_module/source-install eligibility until those
+acceptance gates are addressed. No expected browser data or comparator exception was introduced.
+
+This retained-native checkpoint passes 705 workspace release tests, with 3 existing ignores,
+plus formatting and strict all-target/workspace Clippy. The seven official reference tests, export
+check and audit also pass; zero components are marked fully verified.

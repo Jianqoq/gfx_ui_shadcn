@@ -1,0 +1,311 @@
+//! Retained native Root/Control/Track/Indicator/Thumb parts; layout never rebuilds value state.
+mod layout;
+mod pointer;
+mod thumb;
+use super::{
+    SliderContext, SliderEvents, SliderOrientation, SliderSnapshot, SliderState, model::Model,
+};
+use crate::{
+    bindings::Bindings,
+    direction::{Direction, DirectionReading, use_direction},
+    native_alias::native_alias,
+    style::Style,
+    theme::Theme,
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildId, DynChildren, Rect},
+    layout::StyleExt,
+    macros::{WidgetTrace, component},
+    prelude::*,
+    props::BorderRadius,
+    scene::scene_ctx::SceneCtx,
+    var::StateCell,
+};
+use std::{cell::RefCell, rc::Rc};
+#[derive(Clone, Copy, Default)]
+pub struct SliderProps<'a> {
+    pub accessible_name: &'a str,
+}
+#[component(hierarchy:root {control {track {indicator} thumbs}})]
+struct Surface {
+    #[child]
+    root: Rect,
+    #[child]
+    #[opacity]
+    control: Rect,
+    #[child]
+    track: Rect,
+    #[child]
+    indicator: Rect,
+    #[child]
+    thumbs: DynChildren,
+}
+#[derive(WidgetTrace)]
+pub struct Slider {
+    #[widget_trace]
+    inner: Box<Surface>,
+    model: Model,
+    direction: DirectionReading,
+    bindings: Bindings,
+    pointer: Rc<pointer::Pointer>,
+    parts: Rc<RefCell<Vec<Rc<thumb::Part>>>>,
+    children: Vec<DynChildId>,
+    theme: Option<Theme>,
+    name: String,
+    configured: Option<SliderSnapshot>,
+    styled: Option<Style>,
+    indicator_start: StateCell<f32>,
+    indicator_length: StateCell<f32>,
+}
+fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
+    let inner = Surface::build(ctx)?;
+    let bindings = Bindings::default();
+    bindings.attach(ctx, inner.id())?;
+    let direction = use_direction(ctx, inner.control.as_ref())?;
+    let model = Model::new(ctx, inner.root.as_ref(), direction.source())?;
+    let parts = Rc::new(RefCell::new(Vec::new()));
+    let pointer = pointer::Pointer::new(parts.clone());
+    Ok(Box::new(Slider {
+        inner,
+        model,
+        direction,
+        bindings,
+        pointer,
+        parts,
+        children: Vec::new(),
+        theme: None,
+        name: String::new(),
+        configured: None,
+        styled: None,
+        indicator_start: StateCell::new(0.),
+        indicator_length: StateCell::new(0.),
+    }))
+}
+impl Slider {
+    pub fn context(&self) -> SliderContext {
+        self.model.context()
+    }
+    pub fn control_mut(&mut self) -> &mut Rect {
+        self.inner.control.as_mut()
+    }
+    pub fn track_mut(&mut self) -> &mut Rect {
+        self.inner.track.as_mut()
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &SliderState,
+        props: SliderProps<'_>,
+        events: SliderEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.model.configure(ctx, state, events)?;
+        self.bindings.clear();
+        self.inner.control.drop_events(ctx)?;
+        self.pointer
+            .install(ctx, self.inner.control.as_mut(), self.model.context())?;
+        let pointer = Rc::downgrade(&self.pointer);
+        self.bindings.watch(&self.model.captured(), move |active| {
+            if let Some(pointer) = pointer.upgrade() {
+                pointer.observe(active);
+            }
+        });
+        let redraw = self.inner.root.get_base().get_redraw_signal();
+        self.bindings.watch(&theme.style, move |_| redraw.set(true));
+        // Existing thumbs retain this component-owned theme. Replace host subscriptions,
+        // not the theme identity, so reconfiguration updates their paint without remounting.
+        let skin = self.theme.get_or_insert_with(Theme::default).clone();
+        let output = skin.tokens.clone();
+        self.bindings
+            .watch(&theme.tokens, move |v| output.set_if_changed(v));
+        let output = skin.style.clone();
+        self.bindings
+            .watch(&theme.style, move |v| output.set_if_changed(v));
+        let output = skin.motion.clone();
+        self.bindings
+            .watch(&theme.motion, move |v| output.set_if_changed(v));
+        let theme = &skin;
+        self.name = props.accessible_name.to_owned();
+        self.configured = None;
+        self.inner
+            .root
+            .display(gfx_ui::lib::taffy::Display::Block)
+            .width(pct(100.))
+            .color(Color::TRANSPARENT);
+        self.inner
+            .control
+            .color(Color::TRANSPARENT)
+            .align_items(align_center())
+            .position(relative());
+        self.inner
+            .thumbs
+            .position(absolute())
+            .inset_left(px(0.))
+            .inset_top(px(0.))
+            .width(pct(100.))
+            .height(pct(100.));
+        self.inner
+            .track
+            .position(relative())
+            .border_radius(BorderRadius::all(9999.))
+            .clip_children(true);
+        let tokens = theme.tokens.clone();
+        self.inner
+            .track
+            .color(self.bindings.value([tokens.dependency()], move || {
+                Brush::Solid(tokens.get_val().muted)
+            }));
+        let tokens = theme.tokens.clone();
+        self.inner.indicator.position(absolute()).color(
+            self.bindings.value([tokens.dependency()], move || {
+                Brush::Solid(tokens.get_val().primary)
+            }),
+        );
+        self.refresh(ctx)
+    }
+    fn refresh(&mut self, _ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let Some(theme) = self.theme.as_ref() else {
+            return Ok(());
+        };
+        let s = self.model.snapshot()?;
+        let style = theme.style.get_val();
+        if self.configured.as_ref() == Some(&s) && self.styled == Some(style) {
+            return Ok(());
+        }
+        let orientation_changed = self
+            .configured
+            .as_ref()
+            .is_none_or(|old| old.orientation != s.orientation);
+        let skin_changed = orientation_changed || self.styled != Some(style);
+        let disabled_changed = self
+            .configured
+            .as_ref()
+            .is_none_or(|old| old.disabled != s.disabled);
+        self.styled = Some(style);
+        let vertical = s.orientation == SliderOrientation::Vertical;
+        let thickness = if style == Style::Nova { 4. } else { 6. };
+        // Value publications change projection and semantics, not recipe ownership. Re-applying
+        // dimensions here overwrote custom track styling and dirtied layout on every input step.
+        if skin_changed {
+            self.inner
+                .control
+                .width(pct(100.))
+                .height(if vertical {
+                    gfx_ui::lib::taffy::Dimension::percent(1.)
+                } else {
+                    gfx_ui::lib::taffy::Dimension::length(thickness)
+                })
+                .min_height(px(if vertical { 160. } else { 0. }))
+                .flex_direction(if vertical { flex_column() } else { flex_row() });
+            self.inner
+                .track
+                .width(if vertical {
+                    gfx_ui::lib::taffy::Dimension::length(thickness)
+                } else {
+                    gfx_ui::lib::taffy::Dimension::percent(1.)
+                })
+                .height(if vertical {
+                    gfx_ui::lib::taffy::Dimension::percent(1.)
+                } else {
+                    gfx_ui::lib::taffy::Dimension::length(thickness)
+                });
+        }
+        if disabled_changed {
+            self.inner
+                .control
+                .opacity(if s.disabled { 0.5 } else { 1. });
+        }
+        if self
+            .configured
+            .as_ref()
+            .is_none_or(|old| old.orientation != s.orientation)
+        {
+            let start = self.indicator_start.clone();
+            let length = self.indicator_length.clone();
+            self.inner
+                .indicator
+                .inset_left(px(0.))
+                .inset_top(px(0.))
+                .width(pct(100.))
+                .height(pct(100.));
+            if vertical {
+                self.inner.indicator.inset_top(
+                    &self.bindings.cell([start.dependency()], move || {
+                        gfx_ui::lib::taffy::LengthPercentageAuto::length(start.get_val())
+                    }),
+                );
+                self.inner.indicator.height(
+                    &self.bindings.cell([length.dependency()], move || {
+                        gfx_ui::lib::taffy::Dimension::length(length.get_val())
+                    }),
+                );
+            } else {
+                self.inner.indicator.inset_left(
+                    &self.bindings.cell([start.dependency()], move || {
+                        gfx_ui::lib::taffy::LengthPercentageAuto::length(start.get_val())
+                    }),
+                );
+                self.inner
+                    .indicator
+                    .width(&self.bindings.cell([length.dependency()], move || {
+                        gfx_ui::lib::taffy::Dimension::length(length.get_val())
+                    }));
+            }
+        }
+        for part in self.parts.borrow().iter() {
+            part.name.set_if_changed(self.name.clone());
+        }
+        let handle = self.inner.thumbs.handle();
+        // Stable physical ordinals survive value changes, sorting, swaps and controlled shape edits.
+        while self.children.len() > s.thumb_count {
+            handle
+                .remove(self.children.pop().unwrap())
+                .map_err(anyhow::Error::new)?;
+            self.parts.borrow_mut().pop();
+        }
+        while self.children.len() < s.thumb_count {
+            let ordinal = self.children.len();
+            let part = Rc::new(thumb::Part::new(ordinal));
+            part.name.set(self.name.clone());
+            self.parts.borrow_mut().push(part.clone());
+            let model = self.model.context();
+            let pointer = self.pointer.clone();
+            let theme = theme.clone();
+            let (id, _) = handle
+                .push_with::<thumb::Thumb, _>(move |thumb, ctx| {
+                    thumb.configure(ctx, &theme, model, pointer, part)
+                })
+                .map_err(anyhow::Error::new)?;
+            self.children.push(id);
+        }
+        self.configured = Some(s);
+        Ok(())
+    }
+}
+fn before(v: &mut Slider, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+    v.direction.prepare(ctx)?;
+    if v.theme.is_some() {
+        v.refresh(ctx)?;
+    }
+    v.inner.before_compute_layout(ctx, visible)
+}
+
+fn hit(
+    v: &Slider,
+    r: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+    p: (f32, f32),
+    c: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+) -> gfx_ui::errors::Result<bool> {
+    v.inner.hit_test(r, p, c)
+}
+native_alias!([] Slider => Surface, build:build, before:before, hit:hit, after:layout::after);
+impl Drop for Slider {
+    fn drop(&mut self) {
+        self.model.retire();
+    }
+}
+
+#[cfg(test)]
+mod tests;

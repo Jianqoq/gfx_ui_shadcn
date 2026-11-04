@@ -1,0 +1,314 @@
+//! Window-local owner and proposal transactions; callbacks never run under model borrows.
+mod gesture;
+#[cfg(test)]
+mod tests;
+use super::{
+    SliderChange, SliderChangeReason, SliderEvents, SliderKey, SliderSnapshot, SliderState,
+    SliderValue,
+};
+use crate::{bindings::Bindings, checkable::ChangeDecision, direction::Direction};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    layout::LayoutTreeScope,
+    var::{State, StateCell},
+};
+use std::{
+    cell::{Cell, RefCell},
+    rc::{Rc, Weak},
+};
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct ThumbReading {
+    pub value: f64,
+    pub scale: super::SliderScale,
+    pub disabled: bool,
+    pub orientation: super::SliderOrientation,
+}
+#[derive(Clone)]
+struct Configuration {
+    state: SliderState,
+    events: SliderEvents,
+}
+struct Inner {
+    alive: Cell<bool>,
+    owner: ElementId,
+    scope: LayoutTreeScope,
+    generation: Cell<u64>,
+    epoch: Cell<u64>,
+    dirty: Cell<bool>,
+    configuration: RefCell<Option<Configuration>>,
+    view: State<Option<SliderSnapshot>>,
+    gesture: RefCell<Option<gesture::Gesture>>,
+    dragging: Cell<bool>,
+    captured: StateCell<bool>,
+    direction: StateCell<Direction>,
+    bindings: Bindings,
+    redraw: Rc<Cell<bool>>,
+}
+#[derive(Clone)]
+pub(super) struct Model(Rc<Inner>);
+#[derive(Clone)]
+pub struct SliderContext(Weak<Inner>);
+struct Lease(Model);
+impl Drop for Lease {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
+impl SliderContext {
+    pub(super) fn model(&self) -> anyhow::Result<Model> {
+        self.0
+            .upgrade()
+            .filter(|m| m.alive.get())
+            .map(Model)
+            .ok_or_else(|| anyhow::anyhow!("Slider has retired"))
+    }
+    pub fn snapshot(&self) -> anyhow::Result<SliderSnapshot> {
+        self.model()?.snapshot()
+    }
+    pub fn state(&self) -> anyhow::Result<SliderState> {
+        Ok(self.model()?.configuration()?.state)
+    }
+}
+impl Model {
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        direction: StateCell<Direction>,
+    ) -> gfx_ui::errors::Result<Self> {
+        let model = Self(Rc::new(Inner {
+            alive: Cell::new(true),
+            owner: root.id(),
+            scope: ctx.tree.scope().clone(),
+            generation: Cell::new(0),
+            epoch: Cell::new(0),
+            dirty: Cell::new(true),
+            configuration: RefCell::default(),
+            view: State::new(None),
+            gesture: RefCell::default(),
+            dragging: Cell::new(false),
+            captured: StateCell::new(false),
+            direction,
+            bindings: Bindings::default(),
+            redraw: root.get_base().get_redraw_signal(),
+        }));
+        let lease = Lease(model.clone());
+        ctx.on_unmount(root.id(), move |_| {
+            drop(lease);
+            Ok(())
+        })?;
+        Ok(model)
+    }
+    pub fn direction(&self) -> Direction {
+        self.0.direction.get_val()
+    }
+    pub fn captured(&self) -> StateCell<bool> {
+        self.0.captured.clone()
+    }
+    pub fn context(&self) -> SliderContext {
+        SliderContext(Rc::downgrade(&self.0))
+    }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.0.scope == *ctx.tree.scope(),
+            "Slider belongs to another window"
+        );
+        anyhow::ensure!(
+            self.0.alive.get() && ctx.tree.has_node(self.0.owner),
+            "Slider has retired"
+        );
+        Ok(())
+    }
+    fn configuration(&self) -> anyhow::Result<Configuration> {
+        self.0
+            .configuration
+            .borrow()
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("Slider is not configured"))
+    }
+    pub fn configure(
+        &self,
+        ctx: &BuildContext,
+        state: &SliderState,
+        events: SliderEvents,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        let scale = state.scale.get_val();
+        let raw = state.value().unwrap_or(SliderValue::Scalar(scale.min));
+        raw.values(scale)?;
+        self.0.bindings.clear();
+        self.stop();
+        self.0
+            .generation
+            .set(self.0.generation.get().wrapping_add(1));
+        self.0.configuration.replace(Some(Configuration {
+            state: state.clone(),
+            events,
+        }));
+        if state.value().is_none() {
+            state.set_value(raw);
+        }
+        let weak = self.context();
+        state.watch(
+            &self.0.bindings,
+            Rc::new(move || {
+                if let Ok(model) = weak.model() {
+                    model.invalidate();
+                    if model
+                        .configuration()
+                        .is_ok_and(|c| c.state.disabled.get_val())
+                    {
+                        model.stop();
+                    }
+                }
+            }),
+        );
+        self.invalidate();
+        self.prepare()
+    }
+    fn invalidate(&self) {
+        self.0.dirty.set(true);
+        self.0.redraw.set(true);
+    }
+    pub fn prepare(&self) -> anyhow::Result<()> {
+        anyhow::ensure!(self.0.alive.get(), "Slider has retired");
+        if !self.0.dirty.get() {
+            return Ok(());
+        }
+        let state = self.configuration()?.state;
+        let scale = state.scale.get_val();
+        let value = state.value().unwrap_or(SliderValue::Scalar(scale.min));
+        let values = value.values(scale)?;
+        let snapshot = SliderSnapshot {
+            thumb_count: state.thumb_count(&value),
+            value,
+            values,
+            scale,
+            disabled: state.disabled.get_val(),
+            orientation: state.orientation.get_val(),
+            css_direction: state.css_direction.get_val(),
+            dragging: self.0.dragging.get(),
+        };
+        self.0.dirty.set(false);
+        self.0.view.set_if_changed(Some(snapshot));
+        Ok(())
+    }
+    pub fn snapshot(&self) -> anyhow::Result<SliderSnapshot> {
+        self.prepare()?;
+        self.0
+            .view
+            .get_ref()
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("Slider is not configured"))
+    }
+    fn propose(&self, change: &SliderChange) -> anyhow::Result<bool> {
+        let config = self.configuration()?;
+        if !self.0.alive.get()
+            || config.state.disabled.get_val()
+            || config.state.value().as_ref() == Some(&change.value)
+        {
+            return Ok(false);
+        }
+        let generation = self.0.generation.get();
+        let decision = config
+            .events
+            .on_value_change
+            .as_ref()
+            .map_or(Ok(ChangeDecision::Accept), |f| f(change))?;
+        // Unlike generic checkable controls, source Slider does not re-check disabled after
+        // the callback. Disabling cancels capture, but an accepted uncontrolled value still applies.
+        if decision == ChangeDecision::Cancel
+            || !self.0.alive.get()
+            || self.0.generation.get() != generation
+        {
+            return Ok(false);
+        }
+        if !config.state.is_controlled() {
+            config.state.set_value(change.value.clone());
+        }
+        self.invalidate();
+        self.prepare()?;
+        Ok(true)
+    }
+    fn commit(&self, change: &SliderChange) -> anyhow::Result<()> {
+        if let Some(f) = self.configuration()?.events.on_value_committed {
+            f(change)?;
+        }
+        Ok(())
+    }
+    pub fn key(&self, ordinal: usize, key: SliderKey, shift: bool) -> anyhow::Result<bool> {
+        let s = self.snapshot()?;
+        if s.disabled || ordinal >= s.thumb_count || s.values.is_empty() {
+            return Ok(false);
+        }
+        let index = if matches!(s.value, SliderValue::Array(_)) {
+            ordinal
+        } else {
+            0
+        };
+        let Some(value) =
+            s.scale
+                .keyboard(&s.value, index, key, self.0.direction.get_val(), shift)?
+        else {
+            return Ok(false);
+        };
+        let change = SliderChange {
+            value,
+            reason: SliderChangeReason::Keyboard,
+            active_thumb_index: index,
+        };
+        let applied = self.propose(&change)?;
+        if applied {
+            self.commit(&change)?;
+        }
+        Ok(applied)
+    }
+    pub fn thumb_reading(&self, ordinal: usize) -> anyhow::Result<Option<ThumbReading>> {
+        self.prepare()?;
+        let view = self.0.view.get_ref();
+        let Some(s) = view.as_ref() else {
+            return Ok(None);
+        };
+        let index = if matches!(s.value, SliderValue::Scalar(_)) {
+            0
+        } else {
+            ordinal
+        };
+        Ok(s.values.get(index).map(|value| ThumbReading {
+            value: *value,
+            scale: s.scale,
+            disabled: s.disabled,
+            orientation: s.orientation,
+        }))
+    }
+    pub fn input(&self, ordinal: usize, value: f64) -> anyhow::Result<bool> {
+        let s = self.snapshot()?;
+        if s.disabled || ordinal >= s.thumb_count || s.values.is_empty() {
+            return Ok(false);
+        }
+        let range = matches!(s.value, SliderValue::Array(_));
+        let index = if range { ordinal } else { 0 };
+        let value = s.scale.input_value(value, index, range, &s.values)?;
+        if !s.scale.valid_distance(&value) {
+            return Ok(false);
+        }
+        let change = SliderChange {
+            value,
+            reason: SliderChangeReason::InputChange,
+            active_thumb_index: index,
+        };
+        let applied = self.propose(&change)?;
+        if applied {
+            self.commit(&change)?;
+        }
+        Ok(applied)
+    }
+    pub fn retire(&self) {
+        if !self.0.alive.replace(false) {
+            return;
+        }
+        self.stop();
+        self.0.bindings.clear();
+        self.0.configuration.borrow_mut().take();
+    }
+}
