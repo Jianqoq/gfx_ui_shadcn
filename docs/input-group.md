@@ -143,7 +143,8 @@ Taffy's placement sequence; it does not reparent Widgets, translate already-comp
 maintain a Taffy fork. Live alignment and binding replacement are checked by actual native layout.
 The original four-scene / 16-state prefix gate now has zero differences.
 
-Grouped single-line block sizing, CSS order-modified painting/hit stacking, general descendant
+The known upstream responsive block-sizing difference, CSS order-modified painting/hit stacking,
+general descendant
 opacity overflow, broader custom-control participation, SVG inheritance, transitions, nested
 combobox border inheritance and provider/full-raster acceptance remain explicit review axes.
 The source-install and full-parity gates stay closed while these requirements are outstanding.
@@ -170,26 +171,26 @@ Explicit caller-supplied parent border inheritance remains a separate compositio
 
 ## Current complete composition run
 
-The current real-window run covers all 96 official scenes / 396 states. It records 116 strict
-differences: 88 geometry fields, 12 focus outcomes and 16 paint samples. Activation counts,
+The current real-window run covers all 96 official scenes / 396 states. It records 12 strict
+focus differences, with zero geometry or root paint-sample differences. Activation counts,
 input values, read-only/disabled/invalid state have no recorded differences in this scope.
 This is a failing composition gate, not full component acceptance.
 
 The same unchanged browser oracle recorded 672 differences before the root-alias hit/opacity-ring
 fixes (520 geometry / 36 focus / 116 paint), and 556 after those fixes (520 / 12 / 24). Native
-placement ordering then removed another 432 geometry and eight dependent paint differences,
-including the original prefix failure. No source expectations or component coordinates were
-adjusted. The independent 48-scene / 240-state Button/Text parts matrix was also recaptured and
+placement ordering then reduced that to 116 (88 geometry / 12 focus / 16 paint), including the
+original prefix failure. Correct percentage basis and single-line font-content metrics remove
+all remaining geometry and paint differences at the captured 760px viewport. No source
+expectations or component coordinates were adjusted. The independent 48-scene / 240-state Button/Text parts matrix was also recaptured and
 still has zero differences in its behavior, geometry and paint-sample gate; it does not establish
 full component parity.
 
-The remaining measured geometry is confined to single-line block-start/block-end/blocks cases:
-Nova native controls are 32px tall where the source reports 36px, affecting group height, following
-addon positions and below-boundary focus-ring samples. The installed height and replaced-control
-intrinsic contracts still need review; do not assume this is a Taffy bug or add fixture-specific
-minimums. The remaining twelve focus differences are browser chrome traversal versus native
-window Tab wrapping when no earlier control is eligible. That window-level distinction must not
-be disguised with component-specific key handlers. The verifier retains all these differences.
+The original prefix, block-start, block-end and both-block scenes each now have zero differences
+in their four-scene / 16-state focused gates. The remaining twelve focus differences are browser
+chrome traversal versus native window Tab wrapping when no earlier control is eligible. That
+window-level distinction must not be disguised with component-specific key handlers. The verifier
+retains every such difference. Separate Inputs, Fields and Button Group native interaction
+sequences were also rerun; successful recording is not a claim of full component raster parity.
 
 The contact sheet preserves actual source/native pixels at original scale and deliberately shows
 remaining gaps. `InputGroup` stays in_progress and unavailable to the source installer.
@@ -237,3 +238,45 @@ and no capture input bytes or rendered behavior change as part of this correctio
 A failed-first reference regression checks every source-map digest, requires byte-pinned attributes,
 and compares Git's filtered/raw object identities. This keeps future captures portable between
 Windows and other checkouts without making the hash verifier normalize or ignore differences.
+
+## Single-line intrinsic metrics and the browser flex shorthand
+
+Two independent root causes affected block layouts. The core flex helper claimed a percentage
+basis but stored a zero length, and editable controls/Field Content repeated that hand-written
+expansion. An actual unmodified official Input Group browser fixture measured a 36px Nova control;
+changing only flex-basis from 0% to 0px reproduced the former 32px native control, and restoring 0%
+restored 36px. The core helper and component use sites now preserve browser percentage semantics,
+retire every replaced shorthand source, and share one expansion. No special grouped-control height
+is introduced. Failed-first core/Field/Input Group regressions guard these actual properties.
+
+After that correction, using the paragraph's 24px line box as the single-line input content box
+made the native control 40px instead of 36px. Default single-line input content uses resolved
+normal font extents (Inter 20px at 16px type, 17px at 14px type), while a textarea retains its
+explicit paragraph metrics. Both actual text and placeholder use Text::line_height_normal.
+Font metrics come from the primitive's existing font resolution, not font-size ratios. Caret/IME
+fallbacks read TextEditHandle::line_height from the same prepared buffer; the duplicate CSS line
+state is removed. Explicit text line-height overrides still use the primitive's normal precedence.
+Semantic editor tests load the same declared Inter resource as real windows rather than relying
+on missing/host-dependent font metadata. The sizing regression checks empty/nonempty content,
+alignment changes, retained identity, both default styles and the supported responsive cases.
+
+## Known upstream indefinite-percentage difference
+
+At the 900px Vega breakpoint a 17px normal font box plus 16px padding should size a column input
+to 33px even though its preferred height is 36px. Taffy 0.15 keeps 36px. This is independently
+reproduced without gfx_ui or the component library: an auto-height column containing a flex:1,
+height:36px item with a fixed 17px payload and 16px padding measures 33px in Chrome and 36px in
+raw Taffy. A plain-div browser model gives the same result with or without the native-style inner
+wrapper, separating this from font, control or wrapper compensation.
+
+The raw-Taffy and actual wide-Vega regressions retain the strict 33px browser expectation and are
+explicitly ignored pending an upstream correction. They can be rechecked with:
+
+```powershell
+cargo test --release --features dx12 --test input_group_sizing -- --ignored
+```
+
+They currently fail as documented. The normal source fixture verifier is unchanged and does not
+filter differences. No Taffy fork, local algorithm patch or component-specific height compensation
+is added, in accordance with the accepted upstream-layout exception. This known difference and
+the remaining composition/provider/customization/raster review axes keep the component unverified.

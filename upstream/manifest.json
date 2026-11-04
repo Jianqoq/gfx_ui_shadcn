@@ -999,7 +999,8 @@
         "tests/input_group.rs",
         "src/input_group_context/tests.rs",
         "src/input_group/group.rs",
-        "src/part_index/tests.rs"
+        "src/part_index/tests.rs",
+        "tests/input_group_sizing.rs"
       ],
       "visual_captures": [
         "docs/screenshots/input-group-parts-comparison.png",
@@ -1034,7 +1035,8 @@
       "native_module": "src/input.rs",
       "semantic_tests": [
         "tests/inputs.rs",
-        "src/text_field/tests.rs"
+        "src/text_field/tests.rs",
+        "tests/input_group_sizing.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-inputs.png",

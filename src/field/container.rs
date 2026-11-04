@@ -154,8 +154,7 @@ impl FieldContent {
         self.root
             .color(Color::TRANSPARENT)
             .flex_direction(flex_column())
-            .flex_grow(1.0)
-            .flex_basis(px(0.0))
+            .flex(1.0)
             .min_width(px(0.0))
             .gap(&gap(&self.bindings, theme, 2.0, 4.0));
     }

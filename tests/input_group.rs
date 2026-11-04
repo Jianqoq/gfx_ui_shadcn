@@ -1,15 +1,12 @@
 //! Shared editor and actual composable group anatomy; browser/native acceptance is separate.
+#[path = "support/context.rs"]
+mod font_context;
+use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     form::{FieldProps, Form, FormEvents, FormProps},
     gfx_ui::{
-        animation::VisualTransition,
-        build::Widget,
-        elements::Text,
-        layout::StyleExt,
-        macros::component,
-        prelude::*,
-        testing::{semantic_snapshot, with_build_context},
-        var::StateCell,
+        animation::VisualTransition, build::Widget, elements::Text, layout::StyleExt,
+        macros::component, prelude::*, testing::semantic_snapshot, var::StateCell,
     },
     input::{Input, InputEvents, InputProps, InputState},
     input_group::{
@@ -18,7 +15,7 @@ use gfx_ui_shadcn::{
     },
     style::Style,
     textarea::{TextareaEvents, TextareaProps, TextareaState},
-    theme::{FONT_INTER, Mode, Theme},
+    theme::{Mode, Theme},
 };
 #[component(hierarchy:root {group {input addon {copy {label}}} multiline {textarea} plain})]
 struct Scene {
@@ -45,7 +42,6 @@ struct Scene {
 fn grouped_controls_share_native_input_semantics_and_reactive_values_without_extra_roots() {
     for style in [Style::Nova, Style::Vega] {
         with_build_context(|ctx| {
-            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
             let theme = Theme::new(Mode::Light, style);
             theme.motion.set(VisualTransition::Instant);
             let mut scene = Scene::build(ctx).unwrap();
@@ -219,6 +215,11 @@ fn addon_alignment_changes_real_placement_and_padding_without_reordering_logical
         ] {
             align.set(alignment);
             semantic_snapshot(scene.as_mut(), ctx, (760., 540.)).unwrap();
+            assert_eq!(
+                ctx.tree.taffy_style(scene.input.id()).unwrap().flex_basis,
+                gfx_ui_shadcn::gfx_ui::lib::taffy::Dimension::percent(0.0),
+                "the actual source flex-1 preserves its percentage basis in every alignment"
+            );
             let addon = ctx.tree.layout(scene.addon.id()).unwrap().location;
             let input = ctx.tree.layout(scene.input.id()).unwrap().location;
             let (addon, input) = if horizontal {

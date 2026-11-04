@@ -159,10 +159,14 @@ impl TextControl {
         let font = self.bindings.cell([narrow.dependency()], move || {
             if narrow.get_val() { 16.0 } else { 14.0 }
         });
-        let f = font.clone();
-        let line = self.bindings.cell([f.dependency()], move || {
-            if f.get_val() == 16.0 { 24.0 } else { 20.0 }
-        });
+        let line = if mode == Mode::Multiline {
+            let f = font.clone();
+            Some(self.bindings.cell([f.dependency()], move || {
+                if f.get_val() == 16.0 { 24.0 } else { 20.0 }
+            }))
+        } else {
+            None
+        };
         let style = theme.style.clone();
         let height = self.bindings.cell([style.dependency()], move || {
             gfx_ui::lib::taffy::Dimension::length(if style.get_val() == Style::Nova {
@@ -262,7 +266,6 @@ impl TextControl {
             .text(mode.source(&state.value.get_ref()))
             .family(FONT_FAMILY)
             .font_size(&font)
-            .line_height(&line)
             .weight(TextWeight::NORMAL);
         self.text.wrap(if mode == Mode::SingleLine {
             TextWrap::None
@@ -281,12 +284,21 @@ impl TextControl {
             .text(props.placeholder.to_owned())
             .family(FONT_FAMILY)
             .font_size(&font)
-            .line_height(&line)
             .weight(TextWeight::NORMAL)
             .position(absolute())
             .inset_left(px(0.0))
             .inset_top(px(0.0))
             .width(pct(100.0));
+        if let Some(line) = &line {
+            self.text.line_height(line);
+            self.placeholder.line_height(line);
+        } else {
+            // A single-line native input's default content box uses normal font extents,
+            // unlike a paragraph/textarea. Reuse the primitive's resolved font policy rather
+            // than adding a font-size ratio or a compensating grouped-control height.
+            self.text.line_height_normal();
+            self.placeholder.line_height_normal();
+        }
         self.placeholder.wrap(if mode == Mode::SingleLine {
             TextWrap::None
         } else {
@@ -399,6 +411,11 @@ impl TextControl {
                     t.get_val().radius * if s.get_val() == Style::Nova { 1.0 } else { 0.8 }
                 })
             });
+        // Source flex-1 uses a percentage basis. A hand-written 0px basis changes intrinsic
+        // sizing in auto-height column groups; keep this expansion shared with native layout.
+        if grouped || self.group.is_some() && mode == Mode::SingleLine {
+            self.root.flex(1.0);
+        }
         let radius = if let Some(group) = self.group.as_ref().filter(|_| !grouped) {
             let borders = group.border_widths(&self.bindings, 1.0);
             self.surface.border_widths(&borders);
@@ -412,21 +429,9 @@ impl TextControl {
                         20.0 + widths.left + widths.right,
                     )
                 }));
-            if mode == Mode::SingleLine {
-                self.root
-                    .flex_grow(1.0)
-                    .flex_shrink(1.0)
-                    .flex_basis(px(0.0));
-            }
             group.radius(&self.bindings, &radius, false)
         } else {
             self.root.min_width(px(if grouped { 20.0 } else { 22.0 }));
-            if grouped {
-                self.root
-                    .flex_grow(1.0)
-                    .flex_shrink(1.0)
-                    .flex_basis(px(0.0));
-            }
             radius
         };
         self.surface.border_radius(&radius);
@@ -522,9 +527,8 @@ impl TextControl {
             model: model.clone(),
             viewport: self.viewport.id(),
             caret: StateCell::new(Affine::IDENTITY),
-            height: StateCell::new(20.0),
+            height: StateCell::new(model.handle.line_height()),
             scroll: StateCell::new(0.0),
-            line: line.as_state().clone(),
         });
         self.caret.translate(&geometry.caret);
         let h = geometry.height.clone();

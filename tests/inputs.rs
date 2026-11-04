@@ -1,8 +1,11 @@
+#[path = "support/context.rs"]
+mod font_context;
+use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::Widget,
         semantics::{AutomationValue, SemanticRole},
-        testing::{semantic_snapshot, with_build_context},
+        testing::semantic_snapshot,
     },
     input::{Input, InputEvents, InputProps, InputState},
     textarea::{Textarea, TextareaEvents, TextareaProps, TextareaState},

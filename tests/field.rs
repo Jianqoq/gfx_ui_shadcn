@@ -1,3 +1,6 @@
+#[path = "support/context.rs"]
+mod font_context;
+use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     field::{FieldError, FieldErrorState},
     gfx_ui::{
@@ -7,7 +10,7 @@ use gfx_ui_shadcn::{
         macros::component,
         prelude::*,
         semantics::{AutomationSnapshot, SemanticRole},
-        testing::{semantic_snapshot, with_build_context},
+        testing::semantic_snapshot,
     },
     input::{Input, InputEvents, InputProps, InputState},
     theme::{Mode, Theme},
@@ -223,4 +226,29 @@ fn input_error_relationships_follow_feedback_visibility_without_overwriting_vali
         assert!(node.described_by.is_empty());
         assert_eq!(node.invalid, Some(true));
     });
+}
+
+#[test]
+fn source_flex_one_field_content_replaces_all_previous_shorthand_bindings() {
+    use gfx_ui_shadcn::{
+        field::FieldContent,
+        gfx_ui::{lib::taffy, var::StateCell},
+        style::Style,
+    };
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            let mut content = FieldContent::build(ctx).unwrap();
+            let old_shrink = StateCell::new(0.25_f32);
+            let old_basis = StateCell::new(taffy::Dimension::length(50.0));
+            content.flex_shrink(&old_shrink).flex_basis(&old_basis);
+            content.configure(&Theme::new(Mode::Light, style));
+            old_shrink.set(0.0);
+            old_basis.set(taffy::Dimension::length(100.0));
+            semantic_snapshot(content.as_mut(), ctx, (320.0, 200.0)).unwrap();
+            let native = ctx.tree.taffy_style(content.id()).unwrap();
+            assert_eq!(native.flex_grow, 1.0);
+            assert_eq!(native.flex_shrink, 1.0);
+            assert_eq!(native.flex_basis, taffy::Dimension::percent(0.0));
+        });
+    }
 }

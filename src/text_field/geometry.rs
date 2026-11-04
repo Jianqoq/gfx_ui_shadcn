@@ -14,7 +14,6 @@ pub(super) struct Geometry {
     pub(super) caret: StateCell<Affine>,
     pub(super) height: StateCell<f32>,
     pub(super) scroll: StateCell<f32>,
-    pub(super) line: StateCell<f32>,
 }
 impl Geometry {
     pub(super) fn update<E>(&self, e: &mut EventCtx<E>) -> anyhow::Result<()> {
@@ -29,7 +28,7 @@ impl Geometry {
             .model
             .handle
             .selection()
-            .caret_rect(self.line.get_val(), 1.0)
+            .caret_rect(self.model.handle.line_height(), 1.0)
         else {
             return Ok(());
         };

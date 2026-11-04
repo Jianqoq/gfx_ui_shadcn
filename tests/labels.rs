@@ -1,3 +1,6 @@
+#[path = "support/context.rs"]
+mod font_context;
+use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
     gfx_ui::{
@@ -7,7 +10,7 @@ use gfx_ui_shadcn::{
         macros::component,
         prelude::*,
         semantics::SemanticRole,
-        testing::{pointer_handler_counts, semantic_snapshot, with_build_context},
+        testing::{pointer_handler_counts, semantic_snapshot},
         var::StateCell,
     },
     input::{Input, InputEvents, InputProps},

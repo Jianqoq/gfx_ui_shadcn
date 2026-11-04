@@ -1,3 +1,6 @@
+#[path = "support/context.rs"]
+mod font_context;
+use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     field::{
         DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription, FieldError,
@@ -5,13 +8,8 @@ use gfx_ui_shadcn::{
         FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
     },
     gfx_ui::{
-        build::Widget,
-        elements::Rect,
-        layout::StyleExt,
-        macros::component,
-        prelude::*,
-        semantics::SemanticRole,
-        testing::{semantic_snapshot, with_build_context},
+        build::Widget, elements::Rect, layout::StyleExt, macros::component, prelude::*,
+        semantics::SemanticRole, testing::semantic_snapshot,
     },
     input::{Input, InputEvents, InputProps},
     style::Style,

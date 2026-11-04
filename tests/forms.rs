@@ -1,11 +1,13 @@
 //! Public native form ownership/order, reactive Input readout and teardown/candidate isolation.
+#[path = "support/context.rs"]
+mod font_context;
+use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     form::{FieldProps, Form, FormEvents, FormProps},
     gfx_ui::{
         build::Widget,
         elements::{DynChildren, Rect},
         macros::component,
-        testing::with_build_context,
     },
     input::{Input, InputEvents, InputProps, InputState},
     theme::Theme,
