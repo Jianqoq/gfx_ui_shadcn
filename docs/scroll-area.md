@@ -305,3 +305,103 @@ counterparts, rather than incorrectly obtaining behavior direction from a CSS pr
 flags and boxes. Earlier matrix differences remain byte-for-byte unchanged. Manual captures also
 show an unresolved RTL inline-text alignment difference; this keeps inherited-content typography
 an explicit gate, separate from the now-matching body box and scrolling behavior.
+
+
+## Official text dependency decision
+
+Cosmic Text remains the official pinned dependency. The forced-direction RTL text issue is an
+upstream limitation, and does not justify maintaining a dependency fork. Its isolated experimental
+patch and the dependent native text-direction changes are not part of this implementation.
+Continue other components without claiming that Scroll Area typography has passed that gate.
+
+
+## Upstream issue draft: RTL first-word width is zero
+
+Recorded on 2026-11-04. This is an upstream Cosmic Text issue, not a Taffy issue. Keep the
+project's official dependency unchanged; no fix branch has been adopted and no issue has been
+submitted. The draft below can be copied into an upstream issue after rechecking the then-current
+upstream revision.
+
+**Suggested title:** Forced RTL Latin text: initial word has zero measured width and negative
+Left/End glyph positions.
+
+**Affected version:** Cosmic Text 0.19.0, official commit
+`5ea7aae78611652a6c88ba84d8ef3e3099fb32cf`. The same implementation was also present in the previously
+inspected official commit `b07cb90a872cb9fec7fea1c72d734f81907fe3ad`; that is an observation about those
+specific revisions, not a claim about future HEAD.
+
+**Minimal reproduction:** Use the embedded Inter font, 14px font size / 24px line height, a
+200px-wide buffer, `Wrap::None`, `Direction::RightToLeft`, and plain text `AAPL`. Compare
+`Align::Left`, `Align::End` and `Align::Right`. No Scroll Area, gfx_ui, renderer, browser or Taffy
+is required to reproduce it.
+
+```toml
+[dependencies]
+cosmic-text = { git = "https://github.com/pop-os/cosmic-text.git", rev = "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf", features = ["peniko"] }
+```
+
+Place the project's `assets/Inter.ttf` beside this program as `Inter.ttf`:
+
+```rust
+use cosmic_text::{Align, Attrs, Buffer, Direction, Family, FontSystem, Metrics, Shaping, Wrap};
+
+fn main() {
+    let mut fonts = FontSystem::new();
+    fonts.db_mut().load_font_data(std::fs::read("Inter.ttf").unwrap());
+    for align in [Align::Left, Align::End, Align::Right] {
+        let mut buffer = Buffer::new(&mut fonts, Metrics::new(14., 24.));
+        buffer.set_size(Some(200.), Some(24.));
+        buffer.set_wrap(Wrap::None);
+        buffer.set_direction(Direction::RightToLeft);
+        buffer.set_text(
+            "AAPL", &Attrs::new().family(Family::Name("Inter")),
+            Shaping::Advanced, Some(align),
+        );
+        buffer.shape_until_scroll(&mut fonts, false);
+        for run in buffer.layout_runs() {
+            let left = run.glyphs.iter().map(|g| g.x).fold(f32::INFINITY, f32::min);
+            let right = run.glyphs.iter().map(|g| g.x + g.w).fold(f32::NEG_INFINITY, f32::max);
+            println!(
+                "{align:?}: rtl={} line_w={:.6} glyphs={} x=[{left:.6}, {right:.6}]",
+                run.rtl, run.line_w, run.glyphs.len(),
+            );
+        }
+    }
+}
+```
+
+**Actual output, independently rerun against the unmodified official revision in release mode:**
+
+```text
+Left: rtl=true line_w=0.000000 glyphs=4 x=[-36.380859, 0.000000]
+End: rtl=true line_w=0.000000 glyphs=4 x=[-36.380859, 0.000000]
+Right: rtl=true line_w=0.000000 glyphs=4 x=[163.619141, 200.000000]
+```
+
+**Expected:** A nonzero measured width for the emitted four glyphs. Left and RTL End should
+start at x=0, approximately spanning `[0, 36.380859]` with this font; Right should preserve its
+right edge at x=200. The source text must remain unchanged. Injecting direction-control characters,
+adding manual glyph offsets, or compensating inside Scroll Area would hide the measurement bug.
+
+**Root cause:** In `src/shape.rs`, `ShapeLine::layout_spans` substitutes
+`SpanWordGlyphPos::ZERO` for an absent initial continuation (`start_opt: None`). When the first
+word runs opposite to the base direction, `get_glyph_start_end` interprets that synthetic zero as
+an actual continuation and returns an empty glyph range. The word width becomes zero even though
+its glyphs are subsequently emitted. Alignment then offsets those glyphs using the wrong width.
+This also affects the shared width/ellipsis helper path.
+
+**Candidate root fix, kept isolated:** Preserve `Option<SpanWordGlyphPos>` through
+`get_glyph_start_end` and `fit_glyphs`, and pass the original `start_opt` into them. `None` means
+the entire word `(0, word.glyphs.len())`; `Some` keeps the existing continuation slicing semantics.
+The isolated experiment changed nine lines in `src/shape.rs`, with no dependency fork published.
+
+**Existing validation of that candidate:** 72 actual native/browser typography scenes / 504
+states / zero recorded geometry differences under the isolated patch and the dependent Core
+text-direction changes. The Core release suite passed 1,404 tests with one existing ignore.
+Those experiment results are not acceptance of the currently shipped, unpatched Scroll Area.
+
+**Evidence retained locally:** `artifacts/cosmic-rtl-issue-official.log` contains the fresh standalone
+release run; `artifacts/cosmic-text-rtl-width.patch` contains the candidate diff;
+`artifacts/scroll-area-text-direction-decision.json` records the official-dependency decision and
+isolated stash references. The exact minimal reproduction and actual output are included above
+so the issue material remains useful even if ignored local artifacts are later removed.
