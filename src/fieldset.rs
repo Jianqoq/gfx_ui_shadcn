@@ -32,6 +32,17 @@ impl Reading {
     pub fn source(&self) -> StateCell<bool> {
         self.disabled.clone()
     }
+    /// Derive native :disabled without changing the caller's authored disabled property.
+    pub fn bind_disabled(&self, bindings: &Bindings, own: &StateCell<bool>) -> StateCell<bool> {
+        let own = own.clone();
+        let inherited = self.source();
+        bindings
+            .cell([own.dependency(), inherited.dependency()], move || {
+                own.get_val() || inherited.get_val()
+            })
+            .as_state()
+            .clone()
+    }
     pub fn is_disabled(&self) -> bool {
         self.disabled.get_val()
     }

@@ -90,6 +90,8 @@ pub struct TextControl {
     #[default(false)]
     pub(crate) input_group: bool,
     #[default(None)]
+    availability: Option<crate::fieldset::Reading>,
+    #[default(None)]
     part: Option<crate::input_group_context::Part>,
     #[default(None)]
     data: Option<crate::data::Provider>,
@@ -102,6 +104,7 @@ impl TextControl {
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
+        self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.part = Some(crate::input_group_context::Part::new(
             ctx,
             self.root.as_ref(),
@@ -111,6 +114,7 @@ impl TextControl {
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub(crate) fn configure(
@@ -147,6 +151,15 @@ impl TextControl {
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
+        // A parent hit gate cannot model native :disabled: it left FormData, validation,
+        // opacity and editing capabilities enabled. Share values but derive availability.
+        let mut effective = state.clone();
+        effective.disabled = self
+            .availability
+            .as_ref()
+            .unwrap()
+            .bind_disabled(&self.bindings, &state.disabled);
+        let state = &effective;
         // A popup/factory can mount after the last resize. Seed from this frame's viewport;
         // the event below then handles actual future resizes without replaying old events.
         let narrow = StateCell::new(ctx.viewport_size().is_some_and(|size| size.0 < 768.0));

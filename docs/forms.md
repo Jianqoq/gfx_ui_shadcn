@@ -137,3 +137,50 @@ form scenes are covered. The independent actual-window Slider sequence now match
 374 states, including enabled reset, current values, disabled participation, names, form owners,
 step changes and callbacks. Invalid-control submission focus and full Field integration remain
 separate gates. See [Slider form projection](slider.md#native-form-projection-in-progress) for the exact scope.
+
+
+## Native FieldSet control participation — 2026-11-04
+
+Disabled ancestry is native input state, not an authored `disabled` property and not
+an instruction to disable every arbitrary descendant. `Input`, `Textarea` and
+`Button` now read the existing window-local fieldset scope themselves. A private
+owned binding combines the caller's own flag with inherited availability; it never
+rewrites the caller's state. For the shared text editor the effective state drives
+successful entries, required validation, editing/focus capabilities and disabled
+paint. Button uses that same state for activation, focus, its disabled paint and
+InputGroup metadata. Source replacement and owner retirement cancel the bindings.
+
+This fixes the root cause demonstrated by failed-first regressions. A disabled
+FieldSet previously only gated its content's hit/focus subtree: Input/Textarea
+still submitted body entries and validated missing values, while Button's own
+interaction/paint model stayed enabled. Deriving native availability inside each
+control fixes both immediate FormData/validity reads and the actual control model;
+no frame-delayed form filter or caller-state mutation is used.
+
+`reference/field-native.tsx` and `capture-field-native.mjs` compose the untouched
+pinned official Input, Textarea, Button and nested FieldSets. The independent
+browser capture has eight scenes (Nova/Vega, light/dark, filled/required-empty) and
+72 states covering own/inherited disabling, re-enabling, nested disabled ancestry
+and the first-legend exception. Trusted pointer clicks also record native button
+versus arbitrary span behavior. `tests/fieldset_native.rs` verifies the fixture's
+source hashes and compares the native controls' availability, FormData and validity
+through every state; an extra regression reads immediately before another frame.
+The fixture's button click log and opacity are browser evidence, not yet a complete
+72-state actual-window native interaction/pixel comparison.
+
+Whole-subtree gates in FieldSet/Field/FieldLabel still remain pending migration of
+all native control participants (including NativeSelect and hidden checkable
+inputs). They are not correct for a span/div descendant. Physical label/track
+behavior, portal ancestry boundaries and the complete native Field acceptance
+matrix remain open. This checkpoint does not promote any component to verified.
+
+
+This checkpoint passes 736 workspace Release tests (3 existing ignores across 69
+suites), formatting and strict workspace/all-target Release Clippy. The final
+source-fixture isolation cleanup was retested with all three new semantic tests
+and strict all-target Clippy. A newly built native mixed-form executable also
+repeats all ten existing real-window sequences: 90 states and 540 control
+rectangles match the browser for entry order, validation, focus, checked radios
+and submit/reset events. The [fresh native regression report](screenshots/fieldset-native-mixed-forms.json)
+records executable/source/output hashes; this protects ordinary form behavior
+and does not stand in for the new fieldset physical interaction gate above.

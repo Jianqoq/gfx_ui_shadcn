@@ -765,8 +765,9 @@ and current combined value, so a superseded callback cannot restore its old stat
 This completes the range-input propagation seam, not the complete Field UI gate.
 The old whole-subtree interaction gates in FieldSet/Field/FieldLabel still need to
 be replaced with participation by native controls; they must not be silently removed
-while ordinary inputs still rely on them. That migration, label association, physical
-track/label interactions, detached portal boundaries and the full 432-state native
+before all native input kinds have their own participation. Input, Textarea and Button
+now do (see the native FieldSet checkpoint in forms.md). The remaining native
+control kinds, label association, physical track/label interactions, detached portal boundaries and the full 432-state native
 window sequence remain required work. No registry entry is promoted by this slice.
 
 The fieldset propagation checkpoint passes 733 workspace Release tests (3 existing

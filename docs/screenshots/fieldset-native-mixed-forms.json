@@ -1,0 +1,62 @@
+{
+  "scope": "Actual-window mixed native form regression after native FieldSet control bindings",
+  "full_component_parity": false,
+  "native_binary_sha256": "49098c48b58f03e6cd785725758779d2e173f6f3ff801aed65ebf4c7639e6984",
+  "source_fixture_sha256": "dc2fd4ef1e12d26414f1f1bfd6d4f32eff64defbc8c486a9300f77663c2b038f",
+  "sequences": 10,
+  "states": 90,
+  "compared_control_rectangles": 540,
+  "differences": 0,
+  "reports": [
+    {
+      "style": "nova",
+      "variant": "basic",
+      "sha256": "0215fea56df4ecc61abd15df0f5cf8707cb4dbd0785b253baf56769bcc447421"
+    },
+    {
+      "style": "nova",
+      "variant": "cancel-reset",
+      "sha256": "36d81bcee30faa18422af1658e949d7612312da86fc6a5cf4df8a1f4ae66f442"
+    },
+    {
+      "style": "nova",
+      "variant": "no-validate",
+      "sha256": "e26bfb38c845b3269d752d3531bd8e21929233b1cafa8098cadcb906b3c15032"
+    },
+    {
+      "style": "nova",
+      "variant": "disabled-default",
+      "sha256": "bdedfa70f6f9389f7093c91193e653d498377eca3e7b3c3c44275ec5aa2ca166"
+    },
+    {
+      "style": "nova",
+      "variant": "no-default",
+      "sha256": "eaaf2f0a40f15bde6c1c5840c8c4be4ec74b6ffac1df71f08475e5b6efcf43ef"
+    },
+    {
+      "style": "vega",
+      "variant": "basic",
+      "sha256": "654ff4f4e3b815f63d6e0cd5bd9561577fd988c9b474faca1eec9fa980244355"
+    },
+    {
+      "style": "vega",
+      "variant": "cancel-reset",
+      "sha256": "90fdf09dd81a6df7c9d9c5b9dcdf0dac56892c6ee6bbdfcef0fdaa696b5979f0"
+    },
+    {
+      "style": "vega",
+      "variant": "no-validate",
+      "sha256": "fc4fe0469cb663a5516f70e9610c4e7fb28939861c3c6348aee2322773fb92ff"
+    },
+    {
+      "style": "vega",
+      "variant": "disabled-default",
+      "sha256": "7e358d83c6dda643fe1b1afe10ebcd370f31cef444786cf0c60689c18f645f73"
+    },
+    {
+      "style": "vega",
+      "variant": "no-default",
+      "sha256": "931637b619d0d28a7a6592b455e3a6b92cb1dbaddfcc56b80a18c90b891605d4"
+    }
+  ]
+}

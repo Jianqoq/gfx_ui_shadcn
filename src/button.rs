@@ -80,9 +80,12 @@ pub struct Button {
     group: Option<ButtonGroupItem>,
     #[default(None)]
     input_group: Option<crate::input_group_context::Part>,
+    #[default(None)]
+    availability: Option<crate::fieldset::Reading>,
 }
 impl Button {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.input_group = Some(crate::input_group_context::Part::new(
             ctx,
@@ -92,6 +95,7 @@ impl Button {
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)?;
         self.input_group.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
@@ -145,6 +149,16 @@ impl Button {
             ctx,
             &gfx_ui::var::State::new(crate::data::Attributes::default().with("slot", "button")),
         )?;
+        self.drop_events(ctx)?;
+        self.bindings.clear();
+        self.drop_animations(ctx)?;
+        // Button is a native button. Inherited :disabled must drive its actual activation,
+        // focus, opacity and InputGroup state; the ancestor hit gate is not sufficient.
+        let disabled = self
+            .availability
+            .as_ref()
+            .unwrap()
+            .bind_disabled(&self.bindings, &disabled);
         let part = self.input_group.as_ref().unwrap();
         part.bindings.clear();
         let d = disabled.clone();
@@ -161,9 +175,6 @@ impl Button {
             },
         );
         part.bind_scope_source(scope.as_state());
-        self.drop_events(ctx)?;
-        self.bindings.clear();
-        self.drop_animations(ctx)?;
         self.control.install_with_keys(
             self.root.as_mut(),
             ctx,
