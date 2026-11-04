@@ -77,6 +77,24 @@ impl ScrollAreaSnapshot {
             y_end: m.1 - self.offset.1,
         }
     }
+    /// Native equivalent of CSS scrollLeft; behavior context must not change this coordinate system.
+    pub(super) fn scroll_left(self) -> f32 {
+        self.offset.0
+            * if self.direction == Direction::Rtl {
+                -1.
+            } else {
+                1.
+            }
+    }
+    pub(super) fn inline_offset(self, scroll_left: f32) -> f32 {
+        let value = scroll_left
+            * if self.direction == Direction::Rtl {
+                -1.
+            } else {
+                1.
+            };
+        value.clamp(0., self.maximum().0)
+    }
     pub(super) fn translation(self) -> (f64, f64) {
         let x = if self.direction == Direction::Rtl {
             self.maximum().0 - self.offset.0
@@ -91,6 +109,7 @@ pub(super) struct Model {
     alive: Rc<Cell<bool>>,
     pub snapshot: StateCell<ScrollAreaSnapshot>,
     pub activity: Rc<Activity>,
+    pub viewport_direction: StateCell<Direction>,
     pub corner: StateCell<(f32, f32)>,
     pub rails: Rc<Rails>,
     pub horizontal: StateCell<bool>,
@@ -111,7 +130,11 @@ impl Drop for Lifetime {
 #[derive(Clone)]
 pub struct ScrollAreaContext(pub(super) Rc<Model>);
 impl ScrollAreaContext {
-    pub(super) fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
+    pub(super) fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        viewport_direction: StateCell<Direction>,
+    ) -> gfx_ui::errors::Result<Self> {
         let alive = Rc::new(Cell::new(true));
         let corner = StateCell::new((0., 0.));
         let rails = Rails::new(corner.clone());
@@ -126,6 +149,7 @@ impl ScrollAreaContext {
         Ok(Self(Rc::new(Model {
             owner: Owner::new(ctx, root, "Scroll Area")?,
             activity: Activity::new(ctx, root)?,
+            viewport_direction,
             alive,
             snapshot: StateCell::default(),
             corner,
@@ -145,6 +169,23 @@ impl ScrollAreaContext {
     pub fn snapshot(&self) -> anyhow::Result<ScrollAreaSnapshot> {
         self.live()?;
         Ok(self.0.snapshot.get_val())
+    }
+    /// Commit the CSS coordinate system at the fallible preparation barrier. The browser keeps
+    /// signed scrollLeft and clamps it to the new bounds; it does not preserve an inline distance.
+    pub(super) fn set_css_direction(&self, direction: Direction) -> anyhow::Result<bool> {
+        self.live()?;
+        let old = self.0.snapshot.get_val();
+        if old.direction == direction {
+            return Ok(false);
+        }
+        let mut next = old;
+        next.direction = direction;
+        next.offset.0 = next.inline_offset(old.scroll_left());
+        if next.offset != old.offset {
+            self.0.activity.scroll_event(next.offset)?;
+        }
+        self.0.snapshot.set(next);
+        Ok(true)
     }
     /// A clipped, transactional update. Invalid input leaves both axes unchanged.
     pub fn scroll_to(&self, x: f32, y: f32) -> anyhow::Result<bool> {
@@ -195,7 +236,14 @@ impl ScrollAreaContext {
                 v
             }
         };
-        let x = normalize(s.offset.0, m.0);
+        // Viewport useDirection reads a nonvisual provider, not the viewport's CSS direction.
+        let raw = s.scroll_left()
+            * if self.0.viewport_direction.get_val() == Direction::Rtl {
+                -1.
+            } else {
+                1.
+            };
+        let x = normalize(raw.clamp(0., m.0), m.0);
         let y = normalize(s.offset.1, m.1);
         Ok(ScrollOverflowState {
             x_start: x > threshold.x_start.max(0.),
@@ -268,7 +316,7 @@ mod tests {
     fn metrics_clamp_both_axes_atomically() {
         gfx_ui::testing::with_build_context(|ctx| {
             let root = gfx_ui::elements::Rect::build(ctx).unwrap();
-            let c = ScrollAreaContext::new(ctx, root.as_ref()).unwrap();
+            let c = ScrollAreaContext::new(ctx, root.as_ref(), StateCell::default()).unwrap();
             c.measure((100., 100.), (400., 500.)).unwrap();
             c.scroll_to(250., 350.).unwrap();
             c.measure((110., 120.), (150., 130.)).unwrap();
@@ -286,7 +334,7 @@ mod tests {
     fn source_negative_overflow_threshold_is_clamped_to_zero() {
         gfx_ui::testing::with_build_context(|ctx| {
             let root = gfx_ui::elements::Rect::build(ctx).unwrap();
-            let c = ScrollAreaContext::new(ctx, root.as_ref()).unwrap();
+            let c = ScrollAreaContext::new(ctx, root.as_ref(), StateCell::default()).unwrap();
             c.measure((100., 100.), (400., 500.)).unwrap();
             c.0.threshold.set(OverflowEdges::uniform(-20.));
             let edges = c.overflow_state().unwrap();

@@ -158,8 +158,8 @@ A passing geometry/interaction matrix would still not constitute full raster/man
 Source render-null presence now excludes a retained rail and all its descendants from attribute
 queries and structural membership. Caller visibility and caller data aliases cannot override that
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
-Remaining axes include independent DirectionProvider versus CSS direction, narrow RTL typed content
-placement, arbitrary additional/custom ScrollBar placement and overrides, stationary-pointer hover
+Remaining axes include narrow RTL typed content placement, arbitrary additional/custom ScrollBar
+placement and overrides, independently authored CSS directions on custom hosts, stationary-pointer hover
 when mounting or changing layout, native/platform smooth keyboard/touch behavior, descendant focus scrolling, high-DPI
 pointer matrices, and complete focus-outline/transition/raster review. Known upstream layout
 limitations must be recorded without component-local translations or a Taffy fork.
@@ -170,7 +170,7 @@ formula. App migration and old-library retirement remain separate, unfinished fu
 
 ## Recorded checkpoint
 
-The current checkpoint passed 676 release tests, with the existing 3 documented ignores; formatting
+The current checkpoint passed 681 release tests, with the existing 3 documented ignores; formatting
 and strict workspace/all-target Clippy passed. New Scroll Area tests are not ignored. The actual
 16-scene / 144-state comparison improved from 156 to 52 remaining geometry/state differences
 when the horizontal rail calculation was corrected; no comparison exceptions were added.
@@ -272,8 +272,9 @@ All captured fields in the initial, move and refreshed phases match. These diffe
 pinned source's cached corner/ref measurements; native measurement updates immediately. The oracle
 and comparator have no acceptance exceptions. Rail boxes and corner variables alone do not verify
 thumb raster, focus or arbitrary composition, and the component remains in_progress/unverified.
-Duplicate-axis pointer behavior, independent direction contexts and the earlier remaining gates
-still require separate work.
+Duplicate-axis pointer behavior and the earlier remaining gates still require separate work.
+Independent viewport/track direction contexts now have their own source/native matrix; see
+[direction semantics](scroll-area-direction.md).
 
 ```shell
 node reference/capture-scroll-area-composition.mjs
@@ -289,3 +290,18 @@ Actual unscaled initial horizontal composition and post-removal vertical composi
 ![Official horizontal Nova light](screenshots/scroll-area-composition-browser-nova-light.png)
 ![Native vertical removal Nova dark](screenshots/scroll-area-composition-native-nova-dark.png)
 ![Official vertical removal Nova dark](screenshots/scroll-area-composition-browser-nova-dark.png)
+
+
+## Independent direction checkpoint
+
+CSS scroll coordinates, the viewport's nonvisual direction reading and an exported rail's own
+reading are distinct. Provider changes update source overflow flags and thumb clamping without
+moving/remounting content. CSS changes clamp the previous signed coordinate using the browser's
+new bounds. Track targets defer coordinate clamping to the viewport. These rules and their
+failed-first regressions are documented in [Scroll Area direction](scroll-area-direction.md).
+The existing native RTL fixtures now include the same actual DirectionProvider as their official
+counterparts, rather than incorrectly obtaining behavior direction from a CSS property. The final
+32-scene / 352-state direction comparison has zero differences in its recorded coordinates, edge
+flags and boxes. Earlier matrix differences remain byte-for-byte unchanged. Manual captures also
+show an unresolved RTL inline-text alignment difference; this keeps inherited-content typography
+an explicit gate, separate from the now-matching body box and scrolling behavior.

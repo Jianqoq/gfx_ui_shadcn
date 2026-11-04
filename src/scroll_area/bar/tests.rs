@@ -66,11 +66,64 @@ fn pointer_mapping_uses_the_measured_thumb_when_a_caller_overrides_its_length() 
 fn a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar() {
     gfx_ui::testing::with_build_context(|ctx| {
         let mut root = Rect::build(ctx).unwrap();
-        let c = ScrollAreaContext::new(ctx, root.as_ref()).unwrap();
+        let c = ScrollAreaContext::new(ctx, root.as_ref(), StateCell::default()).unwrap();
         let mut bar = ScrollBar::build(ctx).unwrap();
         bar.configure(ctx, &Theme::default(), &c, ScrollBarProps::default())
             .unwrap();
         root.drop_widget(ctx).unwrap();
         assert!(bar.data.press(0.).is_err());
+    });
+}
+
+#[test]
+fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        let mut area = crate::scroll_area::ScrollArea::<Rect>::build(ctx).unwrap();
+        area.width(px(240.)).height(px(160.));
+        area.inner
+            .root
+            .border_widths(gfx_ui::props::BorderWidths::all(1.));
+        area.content_mut().width(px(360.)).height(px(520.));
+        area.configure(
+            ctx,
+            &Theme::default(),
+            crate::scroll_area::ScrollAreaProps {
+                direction: Direction::Rtl,
+                horizontal_scrollbar: true,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
+        area.context().scroll_to(61., 0.).unwrap();
+        crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
+        area.inner.horizontal.data.press(3.).unwrap();
+        let browser: serde_json::Value = serde_json::from_str(include_str!(
+            "../../../tests/fixtures/scroll-area-direction-browser.json"
+        ))
+        .unwrap();
+        let case = browser["reports"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| {
+                r["style"] == "nova"
+                    && r["mode"] == "light"
+                    && r["scene"] == "direction-rtl-rtl-ltr"
+            })
+            .unwrap();
+        let expected = case["phases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|p| p["op"] == "track")
+            .unwrap()["state"]["offset"]
+            .as_f64()
+            .unwrap() as f32;
+        assert_eq!(
+            area.context().snapshot().unwrap().offset.0,
+            expected,
+            "track ratio is a raw CSS coordinate; early positive clamping loses valid RTL movement"
+        );
     });
 }

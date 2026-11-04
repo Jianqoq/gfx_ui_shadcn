@@ -50,17 +50,24 @@ impl BarGeometry {
         } else {
             0.
         };
-        travel * ratio * if rtl { -1. } else { 1. }
+        // Source transforms clamp signed CSS scrollLeft according to Viewport's context.
+        let offset = travel * ratio;
+        if rtl {
+            offset.clamp(-travel, 0.)
+        } else {
+            offset.clamp(0., travel)
+        }
     }
     /// DOM pointer math rounds offset dimensions; painted lengths remain fractional.
     pub fn input_travel(self) -> f32 {
         (self.span.round() - self.length.round() - self.padding - self.margin).max(0.)
     }
+    /// Unclamped source track target. Only the viewport knows its CSS coordinate bounds;
+    /// early positive clamping loses valid movement when CSS and behavior directions differ.
     pub fn offset_at(self, point: f32, rtl: bool) -> f32 {
         let travel = self.input_travel();
         let fraction = if travel > 0. {
-            ((point - self.padding - self.length.round() * 0.5 + self.margin * 0.5) / travel)
-                .clamp(0., 1.)
+            (point - self.padding - self.length.round() * 0.5 + self.margin * 0.5) / travel
         } else {
             0.
         };
@@ -99,12 +106,12 @@ mod tests {
         assert!(huge.input_travel().is_finite());
     }
     #[test]
-    fn rtl_changes_motion_and_click_direction_without_changing_layout_dimensions() {
+    fn rtl_changes_raw_click_direction_and_the_viewport_owns_final_clamping() {
         let g = BarGeometry::calculate(100., 400., 90., 2., 0.).unwrap();
         assert_eq!(g.length, 22.5);
-        assert_eq!(g.visual_offset(300., true), -65.5);
-        assert_eq!(g.offset_at(-100., true), 300.);
-        assert_eq!(g.offset_at(1000., true), 0.);
+        assert_eq!(g.visual_offset(-300., true), -65.5);
+        assert!(g.offset_at(-100., true) > g.maximum);
+        assert!(g.offset_at(1000., true) < 0.);
     }
     #[test]
     fn authored_padding_and_margins_participate_in_size_and_pointer_mapping() {

@@ -15,7 +15,8 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     let s = c.snapshot()?;
     let axis = value.data.orientation.get_val();
     let horizontal = axis == ScrollOrientation::Horizontal;
-    let rtl = horizontal && s.direction == Direction::Rtl;
+    let rtl = horizontal && c.0.viewport_direction.get_val() == Direction::Rtl;
+    let css_rtl = s.direction == Direction::Rtl;
     let root = ctx.tree.layout(value.inner.root.id())?;
     let thumb = ctx.tree.layout(value.inner.thumb.id())?;
     let span = if horizontal {
@@ -30,7 +31,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     };
     // The pinned source doubles margin-inline-start in horizontal orientation for Safari.
     let margin = if horizontal {
-        if rtl {
+        if css_rtl {
             thumb.margin.right * 2.
         } else {
             thumb.margin.left * 2.
@@ -39,7 +40,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
         thumb.margin.top + thumb.margin.bottom
     };
     let (viewport, content, offset) = if horizontal {
-        (s.viewport.0, s.content.0, s.offset.0)
+        (s.viewport.0, s.content.0, s.scroll_left())
     } else {
         (s.viewport.1, s.content.1, s.offset.1)
     };

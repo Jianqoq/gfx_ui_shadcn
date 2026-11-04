@@ -4,7 +4,10 @@ use super::{
     geometry::BarGeometry,
 };
 use crate::{
-    bindings::Bindings, direction::Direction, native_alias::native_alias, owner::Owner,
+    bindings::Bindings,
+    direction::{Direction, DirectionReading, use_direction},
+    native_alias::native_alias,
+    owner::Owner,
     theme::Theme,
 };
 use gfx_ui::{
@@ -42,6 +45,7 @@ struct Data {
     context: RefCell<Option<ScrollAreaContext>>,
     reference: RefCell<Option<super::rails::Reference>>,
     orientation: StateCell<ScrollOrientation>,
+    direction: StateCell<Direction>,
     keep: StateCell<bool>,
     enabled: StateCell<bool>,
     mounted: StateCell<bool>,
@@ -71,7 +75,7 @@ impl Data {
                     if self.orientation.get_val() == ScrollOrientation::Vertical {
                         s.offset.1
                     } else {
-                        s.offset.0
+                        s.scroll_left()
                     }
                 })
             })
@@ -85,7 +89,7 @@ impl Data {
             if self.orientation.get_val() == ScrollOrientation::Vertical {
                 c.scroll_to(s.offset.0, value)?;
             } else {
-                c.scroll_to(value, s.offset.1)?;
+                c.scroll_to(s.inline_offset(value), s.offset.1)?;
             }
         }
         Ok(())
@@ -95,12 +99,14 @@ impl Data {
         let axis = self.orientation.get_val();
         let (start, length) = self.thumb_bounds.get();
         if point < start || point > start + length {
-            let rtl = self
-                .context
-                .borrow()
-                .as_ref()
-                .is_some_and(|c| c.0.snapshot.get_val().direction == Direction::Rtl);
-            self.set_offset(g.offset_at(point, axis == ScrollOrientation::Horizontal && rtl))?;
+            let rtl =
+                axis == ScrollOrientation::Horizontal && self.direction.get_val() == Direction::Rtl;
+            let mut value = g.offset_at(point, rtl);
+            // The pinned track handler chooses the RTL sign from the current raw scrollLeft.
+            if rtl && self.offset()?.is_some_and(|offset| offset <= 0.) {
+                value = -value;
+            }
+            self.set_offset(value)?;
             if let Some(c) = self.context.borrow().as_ref() {
                 c.0.activity.direct_scroll(c.snapshot()?.offset)?;
             }
@@ -122,26 +128,37 @@ impl Data {
         };
         let s = c.snapshot()?;
         let horizontal = self.orientation.get_val() == ScrollOrientation::Horizontal;
-        let sign = if horizontal && s.direction == Direction::Rtl {
-            -1.
-        } else {
-            1.
-        };
-        let amount = if horizontal {
-            -x * super::WHEEL_PIXELS * sign
-        } else {
-            -y * super::WHEEL_PIXELS
-        };
-        let delta = c.scroll_by(
-            if horizontal { amount } else { 0. },
-            if horizontal { 0. } else { amount },
-        )?;
-        let changed = delta != (0., 0.);
-        if changed {
-            c.0.activity.direct_scroll(c.snapshot()?.offset)?;
+        let amount = -if horizontal { x } else { y } * super::WHEEL_PIXELS;
+        if amount == 0. {
+            return Ok(false);
         }
-        Ok(changed)
+        let maximum = if horizontal {
+            s.maximum().0
+        } else {
+            s.maximum().1
+        };
+        let rtl = horizontal && self.direction.get_val() == Direction::Rtl;
+        let (min, max) = if rtl { (-maximum, 0.) } else { (0., maximum) };
+        let value = if horizontal {
+            s.scroll_left()
+        } else {
+            s.offset.1
+        };
+        if value <= min && amount < 0. || value >= max && amount > 0. {
+            return Ok(false);
+        }
+        let next =
+            (f64::from(value) + f64::from(amount)).clamp(f64::from(min), f64::from(max)) as f32;
+        if horizontal {
+            c.scroll_to(s.inline_offset(next), s.offset.1)?;
+        } else {
+            c.scroll_to(s.offset.0, next)?;
+        }
+        c.0.activity.direct_scroll(c.snapshot()?.offset)?;
+        // The source prevents a valid rail wheel even when CSS clamps its context-based target.
+        Ok(true)
     }
+
     fn end_drag(&self) -> anyhow::Result<()> {
         self.pressed.set(None);
         if let Some(c) = self.context.borrow().as_ref() {
@@ -159,16 +176,11 @@ impl Data {
             if travel <= 0. {
                 return Ok(());
             }
-            let rtl = self.orientation.get_val() == ScrollOrientation::Horizontal
-                && self
-                    .context
-                    .borrow()
-                    .as_ref()
-                    .is_some_and(|c| c.0.snapshot.get_val().direction == Direction::Rtl);
-            let delta = (f64::from(point) - f64::from(start)) / f64::from(travel)
-                * f64::from(g.maximum)
-                * if rtl { -1. } else { 1. };
-            self.set_offset((f64::from(offset) + delta).clamp(0., f64::from(g.maximum)) as f32)?;
+            // Root thumb dragging adds physical displacement to raw scrollLeft independently
+            // of both Viewport and Scrollbar useDirection contexts.
+            let delta =
+                (f64::from(point) - f64::from(start)) / f64::from(travel) * f64::from(g.maximum);
+            self.set_offset((f64::from(offset) + delta) as f32)?;
         }
         Ok(())
     }
@@ -181,6 +193,7 @@ pub struct ScrollBar {
     owner: Owner,
     bindings: Bindings,
     data: Rc<Data>,
+    direction: DirectionReading,
     attributes: [Part; 2],
     _presence: crate::data::Presence,
 }
@@ -196,10 +209,12 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         let owner = Owner::new(ctx, inner.root.as_ref(), "ScrollBar")?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
+        let direction = use_direction(ctx, inner.root.as_ref())?;
         let data = Rc::new(Data {
             context: RefCell::default(),
             reference: RefCell::default(),
             orientation: StateCell::default(),
+            direction: direction.source(),
             keep: StateCell::new(false),
             enabled: StateCell::new(false),
             mounted: StateCell::new(false),
@@ -273,6 +288,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             owner,
             bindings,
             data,
+            direction,
             attributes,
             _presence: presence,
         }))
@@ -284,6 +300,7 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
     if let Some(c) = value.data.context.borrow().as_ref() {
         c.validate(ctx)?;
     }
+    value.direction.prepare(ctx)?;
     value.refresh_attributes()?;
     // A source part returning null cannot be painted by overriding a retained node's visibility.
     value

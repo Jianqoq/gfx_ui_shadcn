@@ -1037,3 +1037,13 @@ entries reset their computed facts. No full-tree frame callback or parent-path c
 ScrollBar shares one mounting fact between this metadata contract, physical paint and actual shared
 axis refs; author visibility cannot paint a source-null part. See scroll-area.md and data-attributes.md
 for failed-first root-cause regressions and the remaining full-fidelity gates.
+
+
+Scroll Area keeps CSS scroll coordinates separate from nonvisual direction consumers. Viewport
+and each exported bar own independent logical DirectionProvider readings. CSS placement/translation
+and native default input use the viewport coordinate system; source overflow flags and thumb
+clamping use the viewport provider; track clicks/wheels use the bar provider; captured root dragging
+adds physical delta to signed scrollLeft. Only the viewport applies final CSS bounds. CSS direction
+input commits at the fallible preparation barrier, preserving vertical position while clamping the
+previous signed horizontal coordinate. See scroll-area-direction.md for source-backed regressions,
+actual window evidence and remaining full-component gates.

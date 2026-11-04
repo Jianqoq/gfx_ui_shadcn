@@ -7,7 +7,7 @@ use super::{
 };
 use crate::{
     bindings::Bindings,
-    direction::Direction,
+    direction::{Direction, DirectionReading, use_direction},
     native_alias::native_alias,
     theme::{Theme, alpha},
 };
@@ -62,6 +62,8 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     #[widget_trace]
     pub inner: Box<Surface<C>>,
     context: ScrollAreaContext,
+    direction: DirectionReading,
+    css_direction: StateCell<Direction>,
     bindings: Bindings,
     focused: StateCell<bool>,
     attributes: [Part; 2],
@@ -88,7 +90,8 @@ fn build<C: Widget + StyleExt + 'static>(
             .position(absolute())
             .inset_bottom(px(0.))
             .color(Color::TRANSPARENT);
-        let context = ScrollAreaContext::new(ctx, inner.root.as_ref())?;
+        let direction = use_direction(ctx, inner.viewport.as_ref())?;
+        let context = ScrollAreaContext::new(ctx, inner.root.as_ref(), direction.source())?;
         let attributes = [
             Part::new(ctx, inner.root.as_ref(), Kind::Root)?,
             Part::new(ctx, inner.viewport.as_ref(), Kind::Viewport)?,
@@ -127,6 +130,9 @@ fn build<C: Widget + StyleExt + 'static>(
                     gfx_ui::lib::taffy::LengthPercentageAuto::length(0.)
                 }
             }));
+        let css_direction = StateCell::default();
+        let redraw = inner.root.get_base().get_redraw_signal();
+        bindings.watch(&css_direction, move |_| redraw.set(true));
         let focused = StateCell::new(false);
         let focus = focused.clone();
         inner.viewport.on_focused(ctx, move |e| {
@@ -171,6 +177,8 @@ fn build<C: Widget + StyleExt + 'static>(
         Ok(Box::new(ScrollArea {
             inner,
             context,
+            direction,
+            css_direction,
             bindings: configuration,
             focused,
             attributes,
@@ -184,6 +192,8 @@ fn before<C: Widget + StyleExt + 'static>(
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     v.context.validate(ctx)?;
+    v.direction.prepare(ctx)?;
+    v.context.set_css_direction(v.css_direction.get_val())?;
     v.pointer.set_enabled(visible);
     if !visible {
         v.context.0.activity.hover(false)?;
@@ -261,6 +271,7 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         props: ScrollAreaProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.context.validate(ctx)?;
+        self.direction.prepare(ctx)?;
         ctx.validate_owner(self.id())?;
         props
             .overflow_edge_threshold_source
@@ -287,17 +298,15 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         } else {
             horizontal.set_if_changed(props.horizontal_scrollbar);
         }
-        let snapshot = self.context.0.snapshot.clone();
-        let direction = move |value| {
-            let mut s = snapshot.get_val();
-            s.direction = value;
-            snapshot.set_if_changed(s);
-        };
+        let css = self.css_direction.clone();
         if let Some(s) = props.direction_source {
-            self.bindings.watch(s, direction);
+            self.bindings
+                .watch(s, move |value| css.set_if_changed(value));
         } else {
-            direction(props.direction);
+            css.set_if_changed(props.direction);
         }
+        self.context
+            .set_css_direction(self.css_direction.get_val())?;
         let threshold = self.context.0.threshold.clone();
         if let Some(s) = props.overflow_edge_threshold_source {
             self.bindings.watch(s, move |v| threshold.set_if_changed(v));

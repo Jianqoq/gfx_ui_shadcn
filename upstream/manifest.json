@@ -1504,7 +1504,8 @@
         "tests/scroll_area_composition.rs",
         "src/scroll_area/rails/tests.rs",
         "src/data/tests.rs",
-        "src/part_index/tests.rs"
+        "src/part_index/tests.rs",
+        "tests/scroll_area_direction.rs"
       ],
       "visual_captures": [
         "docs/screenshots/scroll-area-native-nova-light.png",
@@ -1522,7 +1523,11 @@
         "docs/screenshots/scroll-area-composition-native-nova-light.png",
         "docs/screenshots/scroll-area-composition-native-nova-dark.png",
         "docs/screenshots/scroll-area-composition-browser-nova-light.png",
-        "docs/screenshots/scroll-area-composition-browser-nova-dark.png"
+        "docs/screenshots/scroll-area-composition-browser-nova-dark.png",
+        "docs/screenshots/scroll-area-direction-native-nova-light.png",
+        "docs/screenshots/scroll-area-direction-native-nova-dark.png",
+        "docs/screenshots/scroll-area-direction-browser-nova-light.png",
+        "docs/screenshots/scroll-area-direction-browser-nova-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

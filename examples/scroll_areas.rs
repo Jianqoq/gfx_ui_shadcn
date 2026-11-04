@@ -1,7 +1,7 @@
 //! Real native scrolling and pointer/keyboard capture, paired with the pinned official fixture.
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
-    direction::Direction,
+    direction::{Direction, DirectionProvider},
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -58,7 +58,7 @@ struct Scene {
     #[child]
     root: Rect,
     #[child]
-    area: ScrollArea<Content>,
+    area: DirectionProvider<ScrollArea<Content>>,
     #[child]
     actions: Actions,
     #[child]
@@ -111,24 +111,35 @@ impl WidgetInit for Scene {
                 ..Default::default()
             },
         )?;
+        self.area.configure(
+            ctx,
+            Some(&StateCell::new(if rtl {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            })),
+        )?;
         let width = StateCell::new(Dimension::length(240.));
         let height = StateCell::new(Dimension::length(160.));
         let content_width = StateCell::new(Dimension::length(initial.0));
         let content_height = StateCell::new(Dimension::length(initial.1));
         self.area
+            .root
             .position(absolute())
             .inset_left(px(24.))
             .inset_top(px(24.))
             .width(&width)
             .height(&height);
         self.area
+            .root
             .inner
             .root
             .border_widths(gfx_ui::props::BorderWidths::all(1.))
             .border_color(theme.tokens.get_val().border);
         self.area
+            .root
             .border_radius(gfx_ui::props::BorderRadius::all(8.));
-        self.area.configure(
+        self.area.root.configure(
             ctx,
             &theme,
             ScrollAreaProps {
@@ -138,27 +149,29 @@ impl WidgetInit for Scene {
             },
         )?;
         if scene.starts_with("styled-") {
-            self.area.inner.vertical.width(px(18.)).pad(px(3.));
-            self.area.inner.horizontal.height(px(18.)).pad(px(3.));
+            self.area.root.inner.vertical.width(px(18.)).pad(px(3.));
+            self.area.root.inner.horizontal.height(px(18.)).pad(px(3.));
             if variant == "thumb" {
-                self.area.inner.vertical.thumb_mut().height(px(60.));
+                self.area.root.inner.vertical.thumb_mut().height(px(60.));
             }
         }
-        self.area.automation_id("area");
-        self.area.inner.viewport.automation_id("viewport");
-        self.area.inner.vertical.automation_id("vertical");
+        self.area.root.automation_id("area");
+        self.area.root.inner.viewport.automation_id("viewport");
+        self.area.root.inner.vertical.automation_id("vertical");
         self.area
+            .root
             .inner
             .vertical
             .thumb_mut()
             .automation_id("vertical-thumb");
-        self.area.inner.horizontal.automation_id("horizontal");
+        self.area.root.inner.horizontal.automation_id("horizontal");
         self.area
+            .root
             .inner
             .horizontal
             .thumb_mut()
             .automation_id("horizontal-thumb");
-        let body = self.area.content_mut();
+        let body = self.area.root.content_mut();
         body.root
             .display(Display::Block)
             .width(&content_width)
@@ -179,8 +192,8 @@ impl WidgetInit for Scene {
             .line_height(24.)
             .font_size(14.)
             .wrap(gfx_ui::text::TextWrap::None);
-        let c = self.area.context();
-        let viewport_handle = self.area.inner.viewport.interaction_handle();
+        let c = self.area.root.context();
+        let viewport_handle = self.area.root.inner.viewport.interaction_handle();
         let status = State::new(serde_json::to_string(&json!({"offset":[0.,0.]}))?);
         let output = status.clone();
         let latest = StateCell::new(c.snapshot()?);
