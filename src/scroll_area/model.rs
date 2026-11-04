@@ -1,3 +1,4 @@
+use super::activity::{Activity, ScrollActivity};
 use crate::{direction::Direction, owner::Owner};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -86,6 +87,7 @@ pub(super) struct Model {
     pub owner: Owner,
     alive: Rc<Cell<bool>>,
     pub snapshot: StateCell<ScrollAreaSnapshot>,
+    pub activity: Rc<Activity>,
     pub corner: StateCell<(f32, f32)>,
     pub horizontal: StateCell<bool>,
     pub threshold: StateCell<OverflowEdges>,
@@ -110,6 +112,7 @@ impl ScrollAreaContext {
         })?;
         Ok(Self(Rc::new(Model {
             owner: Owner::new(ctx, root, "Scroll Area")?,
+            activity: Activity::new(ctx, root)?,
             alive,
             snapshot: StateCell::default(),
             corner: StateCell::new((0., 0.)),
@@ -141,6 +144,7 @@ impl ScrollAreaContext {
         s.offset = (x.clamp(0., m.0), y.clamp(0., m.1));
         let changed = self.0.snapshot.get_val() != s;
         if changed {
+            self.0.activity.scroll_event(s.offset)?;
             self.0.snapshot.set(s);
             self.0.redraw.set(true);
         }
@@ -186,6 +190,18 @@ impl ScrollAreaContext {
             y_end: m.1 - y > threshold.y_end.max(0.),
         })
     }
+    /// Current pointer and per-axis user-scrolling state. Silent code-driven motion does not start scrolling.
+    pub fn activity(&self) -> anyhow::Result<ScrollActivity> {
+        self.live()?;
+        Ok(self.0.activity.state.get_val())
+    }
+    /// Observe changes in activity facts without rebuilding content or subscribing to every scroll position.
+    pub fn watch_activity(
+        &self,
+        callback: impl Fn(ScrollActivity) + 'static,
+    ) -> gfx_ui::var::WatchHandle {
+        self.0.activity.state.watch(callback)
+    }
     pub fn watch_scroll(
         &self,
         callback: impl Fn(ScrollAreaSnapshot) + 'static,
@@ -210,6 +226,9 @@ impl ScrollAreaContext {
         let m = s.maximum();
         s.offset = (s.offset.0.min(m.0), s.offset.1.min(m.1));
         let changed = s != old;
+        if s.offset != old.offset {
+            self.0.activity.scroll_event(s.offset)?;
+        }
         self.0.snapshot.set_if_changed(s);
         Ok(changed)
     }

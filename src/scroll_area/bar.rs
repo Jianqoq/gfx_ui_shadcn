@@ -1,4 +1,8 @@
-use super::{ScrollAreaContext, ScrollOrientation, geometry::BarGeometry};
+use super::{
+    ScrollAreaContext, ScrollOrientation,
+    attributes::{Kind, Part},
+    geometry::BarGeometry,
+};
 use crate::{
     bindings::Bindings, direction::Direction, native_alias::native_alias, owner::Owner,
     theme::Theme,
@@ -95,13 +99,59 @@ impl Data {
                 .as_ref()
                 .is_some_and(|c| c.0.snapshot.get_val().direction == Direction::Rtl);
             self.set_offset(g.offset_at(point, axis == ScrollOrientation::Horizontal && rtl))?;
+            if let Some(c) = self.context.borrow().as_ref() {
+                c.0.activity.direct_scroll(c.snapshot()?.offset)?;
+            }
         }
         self.pressed
             .set(self.offset()?.map(|offset| (point, offset)));
         Ok(())
     }
+    fn start_drag(&self, start: f32, point: f32) -> anyhow::Result<()> {
+        if self.pressed.get().is_none() {
+            self.press(start)?;
+        }
+        // DragStarted already carries the first moved position; ignoring it loses that displacement.
+        self.drag(point)
+    }
+    fn wheel(&self, x: f32, y: f32) -> anyhow::Result<bool> {
+        let Some(c) = self.context.borrow().clone() else {
+            return Ok(false);
+        };
+        let s = c.snapshot()?;
+        let horizontal = self.orientation.get_val() == ScrollOrientation::Horizontal;
+        let sign = if horizontal && s.direction == Direction::Rtl {
+            -1.
+        } else {
+            1.
+        };
+        let amount = if horizontal {
+            -x * super::WHEEL_PIXELS * sign
+        } else {
+            -y * super::WHEEL_PIXELS
+        };
+        let delta = c.scroll_by(
+            if horizontal { amount } else { 0. },
+            if horizontal { 0. } else { amount },
+        )?;
+        let changed = delta != (0., 0.);
+        if changed {
+            c.0.activity.direct_scroll(c.snapshot()?.offset)?;
+        }
+        Ok(changed)
+    }
+    fn end_drag(&self) -> anyhow::Result<()> {
+        self.pressed.set(None);
+        if let Some(c) = self.context.borrow().as_ref() {
+            c.0.activity.end_drag(self.orientation.get_val())?;
+        }
+        Ok(())
+    }
     fn drag(&self, point: f32) -> anyhow::Result<()> {
         if let Some((start, offset)) = self.pressed.get() {
+            if let Some(c) = self.context.borrow().as_ref() {
+                c.0.activity.drag(self.orientation.get_val())?;
+            }
             let g = self.geometry.get();
             let travel = g.input_travel();
             if travel <= 0. {
@@ -129,12 +179,17 @@ pub struct ScrollBar {
     owner: Owner,
     bindings: Bindings,
     data: Rc<Data>,
+    attributes: [Part; 2],
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
     ctx.construct(|ctx| {
         let mut inner = Surface::build(ctx)?;
         inner.root.position(absolute()).color(Color::TRANSPARENT);
         inner.thumb.position(relative()).pill_border_radius();
+        let attributes = [
+            Part::new(ctx, inner.root.as_ref(), Kind::Bar)?,
+            Part::new(ctx, inner.thumb.as_ref(), Kind::Thumb)?,
+        ];
         let owner = Owner::new(ctx, inner.root.as_ref(), "ScrollBar")?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
@@ -160,11 +215,23 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
                 Ok(())
             });
         let d = data.clone();
-        inner.root.on_drag_started(ctx, move |e| {
-            if d.pressed.get().is_none() {
-                d.press(d.point(e.event.start_x, e.event.start_y))?;
+        inner.root.on_wheel(ctx, move |e| {
+            if e.event.modifiers.control_key() {
+                return Ok(());
+            }
+            let (x, y) = e.remaining_delta();
+            // Source prevents the wheel default only when this rail can move its own axis.
+            if d.wheel(x, y)? {
+                e.consume_delta(x, y);
             }
             Ok(())
+        });
+        let d = data.clone();
+        inner.root.on_drag_started(ctx, move |e| {
+            d.start_drag(
+                d.point(e.event.start_x, e.event.start_y),
+                d.point(e.event.x, e.event.y),
+            )
         });
         let d = data.clone();
         inner.root.on_drag(ctx, move |e| {
@@ -173,17 +240,11 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             Ok(())
         });
         let d = data.clone();
-        inner.root.on_drag_ended(ctx, move |_| {
-            d.pressed.set(None);
-            Ok(())
-        });
+        inner.root.on_drag_ended(ctx, move |_| d.end_drag());
         let d = data.clone();
         inner
             .root
-            .on_mouse_up(ctx, gfx_ui::input::MouseButton::Left, move |_| {
-                d.pressed.set(None);
-                Ok(())
-            });
+            .on_mouse_up(ctx, gfx_ui::input::MouseButton::Left, move |_| d.end_drag());
         let lifetime = Bindings::default();
         lifetime.attach(ctx, inner.id())?;
         let redraw = inner.root.get_base().get_redraw_signal();
@@ -201,6 +262,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             owner,
             bindings,
             data,
+            attributes,
         }))
     })
 }
@@ -210,6 +272,7 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
     if let Some(c) = value.data.context.borrow().as_ref() {
         c.validate(ctx)?;
     }
+    value.refresh_attributes()?;
     value.inner.before_compute_layout(ctx, v)
 }
 
@@ -223,6 +286,14 @@ fn hit(
 }
 native_alias!([] ScrollBar => Surface,build:build,before:before,hit:hit,after:layout::measure);
 impl ScrollBar {
+    fn refresh_attributes(&self) -> anyhow::Result<()> {
+        if let Some(c) = self.data.context.borrow().as_ref() {
+            for part in &self.attributes {
+                part.refresh(c, self.data.orientation.get_val())?;
+            }
+        }
+        Ok(())
+    }
     pub fn thumb(&self) -> &Rect {
         self.inner.thumb.as_ref()
     }
@@ -285,37 +356,10 @@ impl ScrollBar {
             },
         ));
         skin::configure(self.inner.as_mut(), &self.bindings, &self.data, area, theme);
+        self.refresh_attributes()?;
         Ok(())
     }
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn pointer_mapping_uses_the_measured_thumb_when_a_caller_overrides_its_length() {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let mut area = crate::scroll_area::ScrollArea::<Rect>::build(ctx).unwrap();
-            area.width(px(200.)).height(px(100.));
-            area.content_mut().width(px(400.)).height(px(500.));
-            area.configure(ctx, &Theme::default(), Default::default())
-                .unwrap();
-            area.inner.vertical.thumb_mut().height(px(60.));
-            crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
-            assert_eq!(area.inner.vertical.thumb().get_base().get_size().1, 60.);
-            assert_eq!(area.inner.vertical.data.geometry.get().input_travel(), 38.);
-        });
-    }
-    #[test]
-    fn a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar() {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let mut root = Rect::build(ctx).unwrap();
-            let c = ScrollAreaContext::new(ctx, root.as_ref()).unwrap();
-            let mut bar = ScrollBar::build(ctx).unwrap();
-            bar.configure(ctx, &Theme::default(), &c, ScrollBarProps::default())
-                .unwrap();
-            root.drop_widget(ctx).unwrap();
-            assert!(bar.data.press(0.).is_err());
-        });
-    }
-}
+mod tests;

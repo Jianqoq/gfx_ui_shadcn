@@ -1,0 +1,243 @@
+use super::*;
+use crate::{data::Reading, theme::Theme};
+use gfx_ui::{
+    build::Widget, elements::Rect, layout::StyleExt, prelude::*, testing::with_build_context,
+};
+
+#[test]
+fn official_slots_and_overflow_attributes_follow_the_rendered_parts_and_boundaries() {
+    with_build_context(|ctx| {
+        let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(400.)).height(px(500.));
+        area.configure(
+            ctx,
+            &Theme::default(),
+            ScrollAreaProps {
+                horizontal_scrollbar: true,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&area.get_base().get_redraw_signal()),
+        );
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        for (id, slot) in [
+            (area.id(), "scroll-area"),
+            (area.inner.viewport.id(), "scroll-area-viewport"),
+            (area.inner.vertical.id(), "scroll-area-scrollbar"),
+            (area.inner.horizontal.id(), "scroll-area-scrollbar"),
+            (area.inner.vertical.thumb().id(), "scroll-area-thumb"),
+            (area.inner.horizontal.thumb().id(), "scroll-area-thumb"),
+        ] {
+            assert!(
+                reading.matches(id, "slot", slot),
+                "missing official slot {slot}"
+            );
+        }
+        for (x, y, start) in [(0., 0., false), (200., 400., true)] {
+            area.context().scroll_to(x, y).unwrap();
+            crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+            for id in [
+                area.id(),
+                area.inner.viewport.id(),
+                area.inner.vertical.id(),
+                area.inner.horizontal.id(),
+            ] {
+                assert!(reading.matches(id, "has-overflow-x", ""));
+                assert!(reading.matches(id, "has-overflow-y", ""));
+                assert_eq!(reading.contains(id, "overflow-x-start"), start);
+                assert_eq!(reading.contains(id, "overflow-y-start"), start);
+                assert_eq!(reading.contains(id, "overflow-x-end"), !start);
+                assert_eq!(reading.contains(id, "overflow-y-end"), !start);
+                assert!(!reading.contains(id, "corner-hidden"));
+                assert!(!reading.contains(id, "hovering"));
+                assert!(!reading.contains(id, "scrolling"));
+            }
+        }
+        for (bar, orientation) in [
+            (&area.inner.vertical, "vertical"),
+            (&area.inner.horizontal, "horizontal"),
+        ] {
+            assert!(reading.matches(bar.id(), "orientation", orientation));
+            assert!(reading.matches(bar.thumb().id(), "orientation", orientation));
+            assert!(!reading.contains(bar.thumb().id(), "has-overflow-x"));
+        }
+        assert!(!reading.contains(area.inner.corner.id(), "slot"));
+        assert!(!reading.contains(area.inner.corner.id(), "orientation"));
+    });
+}
+
+#[test]
+fn caller_slots_keep_priority_across_reconfiguration_and_inactive_content_drops_overflow_flags() {
+    use crate::data::{Attributes, DataAttributes};
+    use gfx_ui::var::State;
+    with_build_context(|ctx| {
+        let mut outer = DataAttributes::<ScrollArea<Rect>>::build(ctx).unwrap();
+        outer.root.width(px(200.)).height(px(100.));
+        outer.root.content_mut().width(px(400.)).height(px(500.));
+        let theme = Theme::default();
+        outer
+            .root
+            .configure(ctx, &theme, Default::default())
+            .unwrap();
+        outer
+            .configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "application-scroll")),
+            )
+            .unwrap();
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&outer.get_base().get_redraw_signal()),
+        );
+        for _ in 0..2 {
+            outer
+                .root
+                .configure(ctx, &theme, Default::default())
+                .unwrap();
+            crate::test_frames::idle(outer.as_mut(), ctx, (200., 100.)).unwrap();
+            assert!(reading.matches(outer.id(), "slot", "application-scroll"));
+            assert!(reading.contains(outer.id(), "has-overflow-y"));
+        }
+        outer.root.content_mut().width(px(80.)).height(px(50.));
+        crate::test_frames::idle(outer.as_mut(), ctx, (200., 100.)).unwrap();
+        for key in [
+            "has-overflow-x",
+            "has-overflow-y",
+            "overflow-x-start",
+            "overflow-x-end",
+            "overflow-y-start",
+            "overflow-y-end",
+        ] {
+            assert!(!reading.contains(outer.id(), key), "stale {key}");
+        }
+        let context = outer.root.context();
+        let id = outer.id();
+        outer.drop_widget(ctx).unwrap();
+        assert!(!reading.contains(id, "slot"));
+        assert!(context.activity().is_err());
+        assert!(context.0.activity.input().is_err());
+    });
+}
+#[test]
+fn a_stable_attribute_frame_does_not_republish_the_same_facts() {
+    with_build_context(|ctx| {
+        let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(400.)).height(px(500.));
+        area.configure(ctx, &Theme::default(), Default::default())
+            .unwrap();
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&area.get_base().get_redraw_signal()),
+        );
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        let revision = reading.revision();
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        assert_eq!(reading.revision(), revision);
+        area.context().scroll_to(10., 10.).unwrap();
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        let revision = reading.revision();
+        area.context().scroll_to(20., 20.).unwrap();
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        assert_eq!(
+            reading.revision(),
+            revision,
+            "moving within the same edge states does not rebuild attribute maps"
+        );
+    });
+}
+
+#[test]
+fn native_attributes_match_the_pinned_official_browser_before_and_during_user_motion() {
+    let fixture: serde_json::Value = serde_json::from_str(include_str!(
+        "../../tests/fixtures/scroll-area-activity-browser.json"
+    ))
+    .unwrap();
+    let report = fixture["reports"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["style"] == "nova" && r["mode"] == "light" && r["scene"] == "activity-both")
+        .unwrap();
+    with_build_context(|ctx| {
+        let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+        area.width(px(240.)).height(px(160.));
+        area.inner
+            .root
+            .border_widths(gfx_ui::props::BorderWidths::all(1.));
+        area.content_mut().width(px(360.)).height(px(520.));
+        area.configure(
+            ctx,
+            &Theme::default(),
+            ScrollAreaProps {
+                horizontal_scrollbar: true,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&area.get_base().get_redraw_signal()),
+        );
+        let c = area.context();
+        for op in ["initial", "programmatic", "hover", "wheel-y"] {
+            match op {
+                "programmatic" => {
+                    c.scroll_to(61., 137.).unwrap();
+                }
+                "hover" => {
+                    c.0.activity.hover(true).unwrap();
+                    c.0.activity.input().unwrap();
+                }
+                "wheel-y" => {
+                    c.0.activity.input().unwrap();
+                    c.scroll_by(0., 40.).unwrap();
+                }
+                _ => {}
+            }
+            crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
+            let expected = &report["phases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|p| p["op"] == op)
+                .unwrap()["attributes"];
+            for (name, id) in [
+                ("root", area.id()),
+                ("viewport", area.inner.viewport.id()),
+                ("vertical", area.inner.vertical.id()),
+                ("horizontal", area.inner.horizontal.id()),
+                ("verticalThumb", area.inner.vertical.thumb().id()),
+                ("horizontalThumb", area.inner.horizontal.thumb().id()),
+            ] {
+                for key in [
+                    "slot",
+                    "orientation",
+                    "hovering",
+                    "scrolling",
+                    "has-overflow-x",
+                    "has-overflow-y",
+                    "overflow-x-start",
+                    "overflow-x-end",
+                    "overflow-y-start",
+                    "overflow-y-end",
+                    "corner-hidden",
+                ] {
+                    let value = expected[name][format!("data-{key}")].as_str();
+                    assert_eq!(
+                        reading.contains(id, key),
+                        value.is_some(),
+                        "{op} {name} {key}"
+                    );
+                    if let Some(value) = value {
+                        assert!(reading.matches(id, key, value), "{op} {name} {key} value");
+                    }
+                }
+            }
+        }
+    });
+}

@@ -48,6 +48,36 @@ Construction-time motion/focus subscriptions have a separate node-owned lifetime
 configuration bindings. Reconfiguring retires previous direction, threshold, bar and theme inputs.
 No content-local state or reactive input is reconstructed for a scroll, resize, hover or palette edit.
 
+## Source attributes and activity
+
+The native data-attribute providers use the same stable owner priority as other independent native
+components. Root and viewport publish the official slots, scrolling and the six overflow attributes.
+Rails additionally publish orientation and root hovering, with scrolling specific to their own axis.
+Thumbs publish only their slot, orientation and per-axis scrolling. False boolean attributes are
+absent, true attributes have the empty string value, and the source-suppressed corner-hidden state
+is never invented. The corner has no default data-slot. Caller attributes override only supplied
+keys; applying another configuration does not move the internal provider above the caller.
+
+Attributes are refreshed from copyable facts before layout and after measurement. Their maps are
+rebuilt only when those facts change; moving within unchanged overflow-edge states does not allocate
+another map or revise the data index. This lets structural styling follow measured content without
+rebuilding it. Invalid thresholds still fail at the normal validation boundary.
+
+`context().activity()` and `watch_activity(...)` expose `ScrollActivity`: root pointer presence and
+independent scrolling_x/scrolling_y flags. The pinned source uses 500ms axis deadlines. Viewport
+pointer, wheel and keyboard interaction enables user modality, which returns to programmatic after
+100ms without an actual scroll event. Silent programmatic offsets do not update the source's last
+user-reported position. Consequently, code movement during an eligible user sequence can be reported
+as user scrolling, exactly as in the pinned implementation. Track clicks and rail wheels explicitly
+report movement; a captured thumb move sets its axis active even when the range clamps, and releasing
+or cancelling the thumb ends that axis immediately.
+
+One owner-scoped deadline callback schedules the earliest pending deadline and expires each axis
+independently. Stable pointer moves neither restart unchanged reservations nor request continuous
+frames. Removing the owner cancels its callback and pointer observer; retained controllers reject
+activity access and commands after retirement. Pointer ancestry observation uses the committed native
+hit path and adds no hit surface. It is enabled only while the area participates visibly.
+
 ## Root causes fixed during native acceptance
 
 - Metrics publish both axes atomically before notifying subscribers. The regression exercises range
@@ -64,6 +94,24 @@ No content-local state or reactive input is reconstructed for a scroll, resize, 
 - Using the calculated thumb length for input ignored an authored 60px thumb. A failed-first test
   measured 78px pointer travel instead of 38px. Input now uses actual measured thumb dimensions,
   as the pinned source reads DOM offsetWidth/Height; visual translation retains the source formula.
+
+- Root Hovered hooks did not implement descendant pointer-enter semantics: Core emits the entering
+  event for the frontmost hover owner. The failed actual-window comparison had hovering=false while
+  the pointer was inside content. Owner-scoped observation of the real hit ancestry now supplies
+  root presence and viewport user modality, without competing for the hit target.
+- A wheel handler on the root treated a Y wheel over the horizontal rail as content Y movement.
+  The failed native fixture moved from y=177 to 217 where the official stayed at 177. Viewport wheel
+  routing now belongs to the viewport; each sibling rail handles only its own axis and prevents the
+  wheel default only when that axis moves. Boundary events remain available to enclosing regions.
+- DragStarted carries the first moved position. Previously only later Dragging events consumed
+  displacement, so a one-move gesture lost its entire motion. A failed-first component regression
+  expected y=92 and observed zero. Start and continuation now consume the same absolute-pointer
+  mapping, and the actual window fixture retains a single moved position to lock down this case.
+
+- A synchronous activity observer can cancel the just-started scroll. The failed-first regression
+  confirmed that publishing before reserving a deadline reinstated a stale callback after cancellation.
+  Deadline reservation now precedes publication, so nested observer commands keep their newer decision.
+  No extra wakeup is retained after the only active scroll has been cancelled.
 
 ## Evidence and reproduction
 
@@ -87,12 +135,15 @@ are unchanged. The native example uses the same actions with `styled-*` cases.
 ```shell
 node reference/capture-scroll-area.mjs
 node reference/capture-scroll-area-style.mjs
+node reference/capture-scroll-area-activity.mjs
 cargo build --release --locked --features dx12 --example scroll_areas
 # SHADCN_CAPTURE=1; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark;
 # SHADCN_SCROLL_CASE=vertical|both|rtl|fit|styled-vertical|styled-both|styled-rtl|styled-thumb
+# Activity cases: activity-both|activity-rtl|activity-fit
 # Run the built example for each combination.
 python tools/compare_scroll_areas.py
 python tools/compare_scroll_areas.py tests/fixtures/scroll-area-style-browser.json
+python tools/compare_scroll_areas.py tests/fixtures/scroll-area-activity-browser.json
 cargo test --release --locked --workspace --features dx12 -- --test-threads=1
 cargo fmt --all --check
 cargo clippy --release --locked --workspace --features dx12 --all-targets -- -D warnings
@@ -102,10 +153,11 @@ cargo clippy --release --locked --workspace --features dx12 --all-targets -- -D 
 
 The comparison records every difference, without exceptions that declare a failing case accepted.
 A passing geometry/interaction matrix would still not constitute full raster/manual acceptance.
+Structural-selector behavior for retained hidden native rails versus unmounted source rails also
+remains a composition acceptance gate.
 Remaining axes include independent DirectionProvider versus CSS direction, narrow RTL typed content
-placement, arbitrary additional/custom ScrollBar placement and overrides, source hover/scrolling
-state timing, native data-slot/orientation/overflow attribute integration, native/platform smooth
-keyboard/touch behavior, descendant focus scrolling, high-DPI
+placement, arbitrary additional/custom ScrollBar placement and overrides, stationary-pointer hover
+when mounting or changing layout, native/platform smooth keyboard/touch behavior, descendant focus scrolling, high-DPI
 pointer matrices, and complete focus-outline/transition/raster review. Known upstream layout
 limitations must be recorded without component-local translations or a Taffy fork.
 
@@ -115,7 +167,7 @@ formula. App migration and old-library retirement remain separate, unfinished fu
 
 ## Recorded checkpoint
 
-The current checkpoint passed 657 release tests, with the existing 3 documented ignores; formatting
+The current checkpoint passed 667 release tests, with the existing 3 documented ignores; formatting
 and strict workspace/all-target Clippy passed. New Scroll Area tests are not ignored. The actual
 16-scene / 144-state comparison improved from 156 to 52 remaining geometry/state differences
 when the horizontal rail calculation was corrected; no comparison exceptions were added.
@@ -149,3 +201,29 @@ Caller-style window captures (18px tracks and 3px padding):
 ![Official styled browser Nova light](screenshots/scroll-area-styled-browser-nova-light.png)
 ![Native styled Nova dark](screenshots/scroll-area-styled-native-nova-dark.png)
 ![Official styled browser Nova dark](screenshots/scroll-area-styled-browser-nova-dark.png)
+
+## Activity acceptance evidence
+
+`reference/capture-scroll-area-activity.mjs` records 12 official Nova/Vega light/dark scenes and 180
+states for both axes, RTL and fitting content. It preserves the official parts' raw data attributes
+and separately records observable activity and offsets. The actual native example repeats programmatic
+movement, descendant hover, viewport wheels, 120ms and 600ms deadlines, rail wheels, one-move captured
+thumb dragging, release and pointer leave. The final activity/offset comparison has **0 differences**.
+These state checks do not assert pixel/raster acceptance or erase the separate default/style matrix
+differences. Hovering is observable through mounted rails; absent rail fields are null in both
+captures, rather than claiming an unmounted source rail has a state.
+
+The unit regression reads actual native data providers and compares every source attribute of the
+root, viewport, both rails and both thumbs against the pinned browser capture before and during
+user movement. Separate regressions cover caller priority across configuration replacement, fitting
+content, retirement, unchanged data-index revisions, independent axis deadlines, programmatic/user
+modality, wheel axis isolation and the first captured displacement. Clock boundaries are tested with
+injected monotonic times without sleeping; actual window captures additionally validate real deadline
+delivery. This remains a checkpoint of an in-progress component.
+
+Actual native and official windows during a held, one-move thumb drag:
+
+![Native activity Nova light](screenshots/scroll-area-activity-native-nova-light.png)
+![Official activity browser Nova light](screenshots/scroll-area-activity-browser-nova-light.png)
+![Native activity Nova dark](screenshots/scroll-area-activity-native-nova-dark.png)
+![Official activity browser Nova dark](screenshots/scroll-area-activity-browser-nova-dark.png)

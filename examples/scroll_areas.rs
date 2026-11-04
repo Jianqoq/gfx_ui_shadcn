@@ -24,6 +24,8 @@ use gfx_ui_shadcn::{
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
+#[path = "scroll_areas/activity_capture.rs"]
+mod activity_capture;
 fn choice() -> (String, String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
@@ -61,14 +63,17 @@ struct Scene {
     actions: Actions,
     #[child]
     status: Rect,
-    #[default(None)]
-    watch: Option<WatchHandle>,
+    #[default(Vec::new())]
+    watches: Vec<WatchHandle>,
 }
 impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode, scene) = choice();
-        let variant = scene.strip_prefix("styled-").unwrap_or(&scene);
+        let variant = scene
+            .strip_prefix("styled-")
+            .or_else(|| scene.strip_prefix("activity-"))
+            .unwrap_or(&scene);
         let rtl = variant == "rtl";
         let horizontal = variant == "both" || rtl;
         let initial = if variant == "fit" {
@@ -178,7 +183,24 @@ impl WidgetInit for Scene {
         let viewport_handle = self.area.inner.viewport.interaction_handle();
         let status = State::new(serde_json::to_string(&json!({"offset":[0.,0.]}))?);
         let output = status.clone();
-        self.watch=Some(c.watch_scroll(move |s|{output.set(serde_json::to_string(&json!({"offset":[s.offset.0,s.offset.1],"viewport":[s.viewport.0,s.viewport.1],"content":[s.content.0,s.content.1],"tabIndex":if viewport_handle.is_tab_stop(){0}else{-1}})).unwrap());}));
+        let latest = StateCell::new(c.snapshot()?);
+        let activity = StateCell::new(c.activity()?);
+        let a = activity.clone();
+        let latest_out = latest.clone();
+        let viewport = viewport_handle.clone();
+        self.watches.push(c.watch_scroll(move |s| {
+            latest_out.set(s);
+            output.set(status_value(s, a.get_val(), viewport.is_tab_stop()));
+        }));
+        let output = status.clone();
+        self.watches.push(c.watch_activity(move |a| {
+            activity.set(a);
+            output.set(status_value(
+                latest.get_val(),
+                a,
+                viewport_handle.is_tab_stop(),
+            ));
+        }));
         self.status
             .position(absolute())
             .width(px(0.))
@@ -259,6 +281,13 @@ impl WidgetInit for Scene {
 struct ScrollApp {
     window: Window<Scene>,
 }
+fn status_value(
+    s: gfx_ui_shadcn::scroll_area::ScrollAreaSnapshot,
+    a: gfx_ui_shadcn::scroll_area::ScrollActivity,
+    tab: bool,
+) -> String {
+    serde_json::to_string(&json!({"offset":[s.offset.0,s.offset.1],"viewport":[s.viewport.0,s.viewport.1],"content":[s.content.0,s.content.1],"tabIndex":if tab {0}else{-1},"activity":{"hovering":a.hovering,"x":a.scrolling_x,"y":a.scrolling_y,"scrolling":a.scrolling_x||a.scrolling_y}})).unwrap()
+}
 async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
     let bounds = |b: gfx_ui::semantics::AutomationBounds| json!({"x":b.x,"y":b.y,"width":b.width,"height":b.height});
     let snapshot = ui.semantics_snapshot().await?;
@@ -286,11 +315,14 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
         });
     }
     Ok(
-        json!({"viewport":bounds(v.bounds),"content":bounds(content.bounds),"offset":status["offset"],"tabIndex":status["tabIndex"],"focused":v.focused,"vertical":bars[0],"horizontal":bars[1]}),
+        json!({"viewport":bounds(v.bounds),"content":bounds(content.bounds),"offset":status["offset"],"tabIndex":status["tabIndex"],"focused":v.focused,"vertical":bars[0],"horizontal":bars[1],"activity":status["activity"]}),
     )
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, scene) = choice();
+    if scene.starts_with("activity-") {
+        return activity_capture::capture(ui, style, mode, scene).await;
+    }
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     ui.wait_for_id("area").visible().await?;
     let mut phases = Vec::new();

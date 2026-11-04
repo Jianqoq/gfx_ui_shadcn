@@ -1,5 +1,7 @@
+mod input;
 use super::{
     ScrollBar,
+    attributes::{Kind, Part},
     bar::ScrollBarProps,
     model::{OverflowEdges, ScrollAreaContext, ScrollOrientation},
 };
@@ -13,7 +15,6 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Empty, Rect},
-    input::{ElementState, Key, NamedKey},
     layout::StyleExt,
     lib::{
         peniko::kurbo::Affine,
@@ -63,6 +64,8 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     context: ScrollAreaContext,
     bindings: Bindings,
     focused: StateCell<bool>,
+    attributes: [Part; 2],
+    pointer: gfx_ui::interaction::PointerObserver,
 }
 fn build<C: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
@@ -86,6 +89,10 @@ fn build<C: Widget + StyleExt + 'static>(
             .inset_bottom(px(0.))
             .color(Color::TRANSPARENT);
         let context = ScrollAreaContext::new(ctx, inner.root.as_ref())?;
+        let attributes = [
+            Part::new(ctx, inner.root.as_ref(), Kind::Root)?,
+            Part::new(ctx, inner.viewport.as_ref(), Kind::Viewport)?,
+        ];
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let corner = context.0.corner.clone();
@@ -152,71 +159,7 @@ fn build<C: Widget + StyleExt + 'static>(
             handle.set_focus_target(true);
             handle.set_tab_stop(x || y);
         });
-        let c = context.clone();
-        inner.root.on_scroll_by(ctx, move |e| {
-            let (x, y) = e.remaining_delta();
-            let s = c.snapshot()?;
-            let sign = if s.direction == Direction::Rtl {
-                -1.
-            } else {
-                1.
-            };
-            let d = c.scroll_by(-x * sign, -y)?;
-            e.consume_delta(-d.0 * sign, -d.1);
-            Ok(())
-        });
-        let c = context.clone();
-        inner.root.on_wheel(ctx, move |e| {
-            if e.event.modifiers.control_key() {
-                return Ok(());
-            }
-            let (x, y) = e.remaining_delta();
-            let s = c.snapshot()?;
-            let sign = if s.direction == Direction::Rtl {
-                -1.
-            } else {
-                1.
-            };
-            // gfx_ui wheel events are native wheel units; semantic scrolling remains exact pixels.
-            let d = c.scroll_by(-x * 40. * sign, -y * 40.)?;
-            e.consume_delta(-d.0 * sign / 40., -d.1 / 40.);
-            Ok(())
-        });
-        let c = context.clone();
-        let viewport = inner.viewport.id();
-        inner.viewport.on_keyboard_input(ctx, move |e, mods| {
-            if e.event.state != ElementState::Pressed
-                || !e.is_focused(viewport)
-                || mods.control_key()
-                || mods.alt_key()
-                || mods.super_key()
-            {
-                return Ok(());
-            }
-            let s = c.snapshot()?;
-            let sign = if s.direction == Direction::Rtl {
-                -1.
-            } else {
-                1.
-            };
-            let mut next = s.offset;
-            match e.event.logical_key {
-                Key::Named(NamedKey::ArrowDown) => next.1 += 40.,
-                Key::Named(NamedKey::ArrowUp) => next.1 -= 40.,
-                Key::Named(NamedKey::ArrowRight) => next.0 += 40. * sign,
-                Key::Named(NamedKey::ArrowLeft) => next.0 -= 40. * sign,
-                Key::Named(NamedKey::PageDown) => next.1 += s.viewport.1 * 0.875,
-                Key::Named(NamedKey::PageUp) => next.1 -= s.viewport.1 * 0.875,
-                Key::Named(NamedKey::Home) => next.1 = 0.,
-                Key::Named(NamedKey::End) => next.1 = s.maximum().1,
-                Key::Named(NamedKey::Space) => {
-                    next.1 += s.viewport.1 * 0.875 * if mods.shift_key() { -1. } else { 1. }
-                }
-                _ => return Ok(()),
-            }
-            c.scroll_to(next.0, next.1)?;
-            Ok(())
-        });
+        let pointer = input::install(ctx, inner.root.as_mut(), inner.viewport.as_mut(), &context)?;
         let redraw = inner.root.get_base().get_redraw_signal();
         bindings.watch(&context.0.snapshot, move |_| redraw.set(true));
         let redraw = inner.root.get_base().get_redraw_signal();
@@ -231,6 +174,8 @@ fn build<C: Widget + StyleExt + 'static>(
             context,
             bindings: configuration,
             focused,
+            attributes,
+            pointer,
         }))
     })
 }
@@ -240,7 +185,12 @@ fn before<C: Widget + StyleExt + 'static>(
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     v.context.validate(ctx)?;
+    v.pointer.set_enabled(visible);
+    if !visible {
+        v.context.0.activity.hover(false)?;
+    }
     v.context.0.threshold.get_val().validate()?;
+    v.refresh_attributes()?;
     v.inner.horizontal.enabled(v.context.0.horizontal.get_val());
     v.inner.before_compute_layout(ctx, visible)
 }
@@ -256,6 +206,7 @@ fn after<C: Widget + StyleExt + 'static>(
             viewport.scrollable_overflow_rect.bottom,
         ),
     )?;
+    v.refresh_attributes()?;
     if changed {
         ctx.request_redraw();
     }
@@ -272,6 +223,12 @@ fn hit<C: Widget + StyleExt + 'static>(
 }
 native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:build,before:before,hit:hit,after:after);
 impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
+    fn refresh_attributes(&self) -> anyhow::Result<()> {
+        for part in &self.attributes {
+            part.refresh(&self.context, ScrollOrientation::Vertical)?;
+        }
+        Ok(())
+    }
     /// Apply the root radius and the source viewport's inherited radius from one authored value.
     pub fn border_radius<'a>(
         &mut self,
@@ -361,6 +318,7 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
                 Brush::Solid(alpha(tokens.get_val().ring, 0.5))
             }),
         );
+        self.refresh_attributes()?;
         Ok(())
     }
 }

@@ -1498,7 +1498,9 @@
         "tests/scroll_area_style.rs",
         "src/scroll_area/model.rs",
         "src/scroll_area/geometry.rs",
-        "src/scroll_area/bar.rs"
+        "src/scroll_area/bar/tests.rs",
+        "src/scroll_area/tests.rs",
+        "src/scroll_area/activity/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/scroll-area-native-nova-light.png",
@@ -1508,7 +1510,11 @@
         "docs/screenshots/scroll-area-styled-native-nova-light.png",
         "docs/screenshots/scroll-area-styled-browser-nova-light.png",
         "docs/screenshots/scroll-area-styled-native-nova-dark.png",
-        "docs/screenshots/scroll-area-styled-browser-nova-dark.png"
+        "docs/screenshots/scroll-area-styled-browser-nova-dark.png",
+        "docs/screenshots/scroll-area-activity-native-nova-light.png",
+        "docs/screenshots/scroll-area-activity-browser-nova-light.png",
+        "docs/screenshots/scroll-area-activity-native-nova-dark.png",
+        "docs/screenshots/scroll-area-activity-browser-nova-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

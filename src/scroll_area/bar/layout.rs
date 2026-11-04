@@ -8,6 +8,7 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
 };
 pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+    value.refresh_attributes()?;
     let Some(c) = value.data.context.borrow().clone() else {
         return Ok(false);
     };
