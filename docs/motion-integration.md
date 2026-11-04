@@ -34,6 +34,23 @@ The port uses `G:/Code/northstar-trading-app/target` for Cargo acceptance. Concu
 Motion builds should use a separate target directory to avoid shared Cargo artifact locks.
 
 
+## Motion driver migration
+
+The component library will use Motion through ordinary native Rust APIs. The current
+`src/motion.rs` is a CSS-transition adapter over the pinned Core timeline; it is not
+an integration with the new `gfx_motion` runtime yet. Replace its driver after the
+native API is published, then update the ordinary Core Git pin and rerun acceptance.
+Component CSS rules remain the authority for durations, timing functions, reversal
+shortening, displayed-value retargeting and premultiplied OKLab color interpolation.
+
+The migration includes the shared transition adapter, repeating decorative cycles,
+and Dialog/Accordion exit retention. It needs reusable owner-scoped controls,
+cancellation, repeat policy and isolated completion notifications. Preserve existing
+animation behavior while replacing the driver; do not introduce component timers or
+parallel animation runtimes. `Theme.motion` policy and native automation's presented
+completion barrier must migrate with the bindings rather than becoming stale shims.
+
+
 ## Published pointer buttons integration
 
 The new Slider source oracle distinguishes mouse releases from pointer releases: a mouse
