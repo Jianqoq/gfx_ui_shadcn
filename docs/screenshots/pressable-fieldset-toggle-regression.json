@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "example": "toggles",
+      "style": "nova",
+      "native_binary_sha256": "2429f645ff634418388220d73fba306c59b8f796ae8a3901bd323ee6a0409a40",
+      "frame": "artifacts\\native-toggles.png",
+      "frame_sha256": "af34bdd7c7bc0e0dc639da750e0f2cf571c729075496ceb44c1c6fcb2ebc7f31",
+      "native_pointer_keyboard_scenario_passed": true
+    },
+    {
+      "example": "toggles",
+      "style": "vega",
+      "native_binary_sha256": "2429f645ff634418388220d73fba306c59b8f796ae8a3901bd323ee6a0409a40",
+      "frame": "artifacts\\native-toggles-vega.png",
+      "frame_sha256": "bec00f97181ba1bababf02dbd03f7dbd0dceb4fd31033cacb8039e0b4766d091",
+      "native_pointer_keyboard_scenario_passed": true
+    },
+    {
+      "example": "toggle_groups",
+      "style": "nova",
+      "native_binary_sha256": "f9df807f129d9f627d8a8aa192ea412ed0cf5f37a4e5a84b971930c470e234ea",
+      "frame": "artifacts\\native-toggle-groups.png",
+      "frame_sha256": "7b8b2e5eff299c33240f8c7aa1ea4bf84a62b8532f62d384f6389fba2d2f9c71",
+      "native_pointer_keyboard_scenario_passed": true
+    },
+    {
+      "example": "toggle_groups",
+      "style": "vega",
+      "native_binary_sha256": "f9df807f129d9f627d8a8aa192ea412ed0cf5f37a4e5a84b971930c470e234ea",
+      "frame": "artifacts\\native-toggle-groups-vega.png",
+      "frame_sha256": "de47879751be9ecc0ebaa18a84740c4e84f6fc6e8848cc03eb72379fc0f0416a",
+      "native_pointer_keyboard_scenario_passed": true
+    }
+  ],
+  "full_component_parity": false
+}

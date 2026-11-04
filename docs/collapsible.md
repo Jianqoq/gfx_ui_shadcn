@@ -88,3 +88,10 @@ The two actual native window scenarios pass. They match 88 visible official-sour
 0.014648 logical px), 24 ordered change events and 12 panel/border pixel samples. The pinned source
 hashes and 64-component/387-export inventory remain intact; complete registry fidelity and App
 migration/legacy retirement remain unproven and unfinished.
+
+## Native Trigger FieldSet ancestry — 2026-11-04
+
+Trigger disabled=false can override Root but cannot override HTML FieldSet
+disability. Native focus remains available for authored ARIA disability and is
+removed by inherited native disability. See [native pressable scopes](native-pressables-fieldset.md)
+for source evidence and the independent actual-button regression.

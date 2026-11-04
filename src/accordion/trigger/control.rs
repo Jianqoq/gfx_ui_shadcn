@@ -25,6 +25,7 @@ impl TriggerControl {
         button: &mut Rect,
         item: &AccordionItemContext,
         own_disabled: Option<&StateCell<bool>>,
+        inherited_disabled: &StateCell<bool>,
         bindings: &Bindings,
     ) -> Result<StateCell<bool>> {
         self.reading.set_if_changed(item.reading()?);
@@ -57,6 +58,10 @@ impl TriggerControl {
         button
             .activation_keys(ActivationKeys::EnterAndSpace)
             .semantic_disabled(&self.disabled);
+        // Base's authored aria-disabled keeps the native button focusable. Only HTML
+        // FieldSet ancestry disables this button; never feed it back into Item/Root state.
+        let handle = button.interaction_handle();
+        bindings.watch(inherited_disabled, move |value| handle.set_enabled(!value));
         let state = self.reading.clone();
         let open = bindings.cell([state.dependency()], move || state.get_val().open);
         button.semantic_expanded(&open);
@@ -96,7 +101,11 @@ impl TriggerControl {
         bindings.on_retire(move || retire.set(false));
         let context = item.clone();
         let id = button.id();
+        let inherited_disabled = inherited_disabled.clone();
         button.on_activated(ctx, move |event| {
+            if inherited_disabled.get_val() {
+                return Ok(());
+            }
             context.activate(id, event.event.source, || lease.get() && !own.get_val())?;
             Ok(())
         });

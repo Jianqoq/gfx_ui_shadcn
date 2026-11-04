@@ -75,7 +75,7 @@ pub struct DialogButtonProps<'a> {
     pub disabled: Option<&'a StateCell<bool>>,
 }
 /// Base's default unstyled native button. Use DialogTrigger<Button> for shadcn Button rendering.
-#[component(hierarchy:root {label},initialize:initialize)]
+#[component(hierarchy:root {label},initialize:initialize,prepare:prepare)]
 pub struct DialogButton {
     #[child]
     pub root: Rect,
@@ -85,10 +85,16 @@ pub struct DialogButton {
     bindings: Bindings,
     #[default(Control::default())]
     control: Control,
+    #[default(None)]
+    availability: Option<crate::fieldset::Reading>,
 }
 impl DialogButton {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)
     }
 }
 impl DialogAction for DialogButton {
@@ -107,6 +113,7 @@ impl DialogAction for DialogButton {
         if props.label.is_empty() && props.accessible_name.is_none() {
             return Err(anyhow::anyhow!("A Dialog button requires an accessible name").into());
         }
+        self.availability.as_ref().unwrap().validate(ctx)?;
         self.bindings.clear();
         self.root
             .color(Color::TRANSPARENT)
@@ -132,7 +139,14 @@ impl DialogAction for DialogButton {
             }));
         let control = self.control.clone();
         let bindings = self.bindings.clone();
-        control.install(self.as_mut(), ctx, &bindings, state.disabled);
+        // Default Dialog actions render native buttons. A logical Dialog context must not
+        // erase the button's physical FieldSet ancestry or mutate the authored disabled prop.
+        let disabled = self
+            .availability
+            .as_ref()
+            .unwrap()
+            .bind_disabled(&bindings, state.disabled);
+        control.install(self.as_mut(), ctx, &bindings, &disabled);
         self.on_activated(ctx, move |e| {
             if let Some(f) = &events.on_activate {
                 f(e)?;

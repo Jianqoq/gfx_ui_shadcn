@@ -1,0 +1,5798 @@
+{
+  "browser": "156.0.8078.80",
+  "sources": {
+    "upstream/base/accordion.tsx": "2322a35cef124ca359476584e209bb21bc5c4b233b4dfdffc1a2c7a7839cad4f",
+    "upstream/base/collapsible.tsx": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065",
+    "upstream/base/toggle.tsx": "b53df3a8d6ad7ae3853a5e72f8bbf11e39daababfc8b0e369347b355eb9af120",
+    "upstream/base/dialog.tsx": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.js": "7156318e816a26463457588555e884f29652773d16c1ab8c30ced4d57617108d",
+    "reference/node_modules/@base-ui/react/utils/useFocusableWhenDisabled.js": "c3fcad74a502143b7f1d71249addad52f2363afbbde75abaa2673b9eb1d84402",
+    "reference/node_modules/@base-ui/react/accordion/trigger/AccordionTrigger.js": "08ca7c5231bfd141944d08ed448343b68349fa1ac408d31ac7145e5a5ad57eca",
+    "reference/node_modules/@base-ui/react/collapsible/trigger/CollapsibleTrigger.js": "d1b9b6b26821b1ccf7bd6d6425c8c31474603516ea854b371405648870c8b810",
+    "reference/node_modules/@base-ui/react/toggle/Toggle.js": "755a69d35c5907c1cf760af0d69c17cbdd22167afb93929e7c5a3c9180964fe1",
+    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.js": "922f0b32769de098a4798b70c49e5d5aee23ef3522e3480628dc94d48d434cd6",
+    "reference/pressable-fieldset.html": "33a4fa4f20fe385690fafd24db6c7a5d62b274f5f7a72568b266e4185fe407da",
+    "reference/pressable-fieldset.tsx": "fc1a3ea700c366e7b77c4c5857e1b2465877ab967dd70ec693022f1995ac9958",
+    "reference/capture-pressable-fieldset.mjs": "5e325e800a9363ab76a3451bb90ecd90e1990c737f0a5ca9706a1dbe52d5054b"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "name": "inherit",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "name": "collapsible-override",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "name": "inherit",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "name": "collapsible-override",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "name": "inherit",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "name": "collapsible-override",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "name": "inherit",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "name": "collapsible-override",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": true,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "inner-enabled",
+          "state": {
+            "state": {
+              "own": true,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": true,
+                "focusable": true,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": true,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "both-disabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": true
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "outer-enabled",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": true,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 0.5
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": true,
+                "ariaDisabled": false,
+                "focusable": false,
+                "opacity": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "own": false,
+              "inner": false,
+              "outer": false
+            },
+            "controls": [
+              {
+                "name": "legend-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "legend-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-accordion",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-collapsible",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-toggle",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              },
+              {
+                "name": "body-dialog",
+                "disabled": false,
+                "effectiveDisabled": false,
+                "ariaDisabled": false,
+                "focusable": true,
+                "opacity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "callbacks": [
+        {
+          "name": "standalone",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "item-root",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-own",
+          "pressed": true,
+          "disabled": true
+        },
+        {
+          "name": "group-root",
+          "pressed": true,
+          "disabled": true
+        }
+      ],
+      "keyboard": [
+        "legend-accordion",
+        "legend-collapsible"
+      ]
+    }
+  ]
+}

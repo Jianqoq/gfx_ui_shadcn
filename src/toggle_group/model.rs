@@ -239,14 +239,14 @@ impl Model {
             owner()
                 && self.0.alive.get()
                 && generation == self.0.generation.get()
-                && !current.disabled.get_val()
-                && !state.disabled.get_val()
                 && item.live()
                 && item
                     .key()
                     .is_some_and(|id| self.0.order.borrow().contains(&id))
         };
-        if !valid() {
+        // Availability gates the initial native click. Accepted callbacks may disable
+        // Root or Item synchronously without canceling the already-dispatched proposal.
+        if !valid() || current.disabled.get_val() || state.disabled.get_val() {
             return Ok(false);
         }
         let next = !item.pressed();

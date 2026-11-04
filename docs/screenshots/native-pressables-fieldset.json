@@ -1,0 +1,48 @@
+{
+  "native_scenes": 8,
+  "native_states": 72,
+  "native_button_readings": 576,
+  "keyboard_sequences": 8,
+  "source_scenes": 8,
+  "full_matrix_complete": true,
+  "differences": [],
+  "recorded_scope_differences": 0,
+  "reference_sha256": "ed45497bcb37b04ae555930cb1bf8c3d210426df9fc9f060e63ef53c703a822e",
+  "full_component_parity": false,
+  "scope": [
+    "own versus inherited native disability",
+    "first legend and nested FieldSet",
+    "independent native interaction handles",
+    "real disabled/focus semantics",
+    "native pointer focus and keyboard Tab"
+  ],
+  "not_compared": [
+    "full raster equality",
+    "wrapper geometry",
+    "non-native render props",
+    "portal boundaries",
+    "native callback UI events; accepted callbacks have separate source and Rust unit regressions"
+  ],
+  "native_binary_sha256": "9ac0e652383f1c31decb3710e1f53bf0d834700750ad7c844e7441a9c138d63a",
+  "checks": {
+    "release_passed": 767,
+    "failed": 0,
+    "existing_ignored": 3,
+    "suites": 75,
+    "format_check_passed": true,
+    "strict_release_workspace_all_target_clippy_passed": true
+  },
+  "selected_settled_frames": [
+    {
+      "path": "native-pressable-fieldset-nova-light-inherit.png",
+      "sha256": "8f4af4b81c469ba1aec5cbec107d16629fa6900dc2156fa0b787a7692c18aea7"
+    },
+    {
+      "path": "native-pressable-fieldset-vega-dark-collapsible-override.png",
+      "sha256": "2fbb4c1a980794dbcf1692b7ba64bfd64c9d7773e15ddcc78dd7848e3676d87c"
+    }
+  ],
+  "component_status_promotions": 0,
+  "core_rev": "afb0c35829ab23f19416a9b568af40c612235b04",
+  "motion_driver_migrated": false
+}

@@ -31,6 +31,7 @@ pub struct AccordionTrigger {
     view: Box<TriggerView>,
     bindings: Bindings,
     scope: LayoutTreeScope,
+    availability: crate::fieldset::Reading,
 }
 impl AccordionTrigger {
     /// The source component includes an h3 wrapper; this is the actual button's ID.
@@ -61,8 +62,14 @@ impl AccordionTrigger {
         if !ctx.tree.has_node(self.id()) {
             return Err(anyhow::anyhow!("AccordionTrigger has retired").into());
         }
-        self.view
-            .configure(ctx, theme, context, props, &self.bindings)
+        self.view.configure(
+            ctx,
+            theme,
+            context,
+            props,
+            &self.bindings,
+            &self.availability.source(),
+        )
     }
 }
 // Style overrides belong to the source Trigger button, not its generated Header wrapper.
@@ -84,18 +91,21 @@ impl Widget for AccordionTrigger {
     }
     fn build(ctx: &mut BuildContext) -> Result<Box<Self>> {
         let view = TriggerView::build(ctx)?;
+        let availability = crate::fieldset::Reading::new(ctx, view.button.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, view.id())?;
         Ok(Box::new(Self {
             view,
             bindings,
             scope: ctx.tree.scope().clone(),
+            availability,
         }))
     }
     fn bind_interaction_transform(&mut self, t: &StateCell<Affine>) {
         self.view.bind_interaction_transform(t)
     }
     fn before_compute_layout(&mut self, ctx: &mut BuildContext, visible: bool) -> Result<bool> {
+        self.availability.prepare(ctx)?;
         self.view.before_compute_layout(ctx, visible)
     }
     fn after_compute_layout(&mut self, ctx: &mut SceneCtx) -> Result<SceneInfo> {
@@ -125,7 +135,7 @@ impl Widget for AccordionTrigger {
     ) -> Result<bool> {
         // Guard the complete subtree. Disabling only the button Rect leaves its text/content
         // hit-testable and incorrectly focuses an ARIA-disabled disclosure on pointer press.
-        if self.view.control.disabled.get_val() {
+        if self.view.control.disabled.get_val() || self.availability.is_disabled() {
             Ok(false)
         } else {
             self.view.hit_test(hits, pos, clip)

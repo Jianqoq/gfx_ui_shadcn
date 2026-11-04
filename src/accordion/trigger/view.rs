@@ -51,6 +51,7 @@ impl TriggerView {
         item: &AccordionItemContext,
         props: AccordionTriggerProps<'_>,
         bindings: &Bindings,
+        inherited_disabled: &gfx_ui::var::StateCell<bool>,
     ) -> Result<()> {
         item.validate(ctx)?;
         item.reading()?;
@@ -63,9 +64,14 @@ impl TriggerView {
         self.drop_events(ctx)?;
         bindings.clear();
         self.drop_animations(ctx)?;
-        let open =
-            self.control
-                .install(ctx, self.button.as_mut(), item, props.disabled, bindings)?;
+        let open = self.control.install(
+            ctx,
+            self.button.as_mut(),
+            item,
+            props.disabled,
+            inherited_disabled,
+            bindings,
+        )?;
         let disabled = &self.control.disabled;
         let focused = self.control.focused.clone();
         let tokens = theme.tokens.clone();

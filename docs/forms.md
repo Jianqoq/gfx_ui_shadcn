@@ -231,3 +231,12 @@ The reader retries if a serializer changes native input scope without changing
 value/configuration. Inherited flags do not replace the application's Root
 properties. See [Select physical scopes](select-fieldset.md) for the independent
 source/native matrix and remaining native-pressable/whole-subtree gates.
+
+## Native disclosure, Toggle and Dialog button scopes — 2026-11-04
+
+Default Accordion/Collapsible Trigger, Toggle and DialogButton now resolve native
+FieldSet ancestry at the actual button. Focusable authored ARIA disability stays
+separate from inherited native disability. Toggle/ToggleGroup also commit accepted
+callbacks that synchronously disable Item or Root; lifetime/cancellation checks
+remain separate. See [native pressable scopes](native-pressables-fieldset.md) for
+the independent oracle, regressions, actual-window matrix and remaining gates.

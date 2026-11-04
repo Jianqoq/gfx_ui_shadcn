@@ -256,3 +256,10 @@ The actual source/native light/dark Nova/Vega scenes match 28 boxes within 0.014
 bands. A failed-first pixel assertion caught the too-thin focus cue; only its device-fitted paint
 changed. See [native prose](prose.md) for the interface and remaining composition limitations.
 The overall component remains in_progress until the full source surface is independently accepted.
+
+## Native Trigger FieldSet ancestry — 2026-11-04
+
+The default native Trigger now resolves FieldSet ancestry independently of its
+focusable authored ARIA disability. It keeps source opacity tied to aria-disabled
+and does not overwrite Root/Item flags. See [native pressable scopes](native-pressables-fieldset.md)
+for the root cause, failed-first regression and official/native interaction matrix.

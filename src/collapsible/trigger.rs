@@ -17,7 +17,7 @@ pub struct CollapsibleTriggerProps<'a> {
     pub disabled: Option<bool>,
     pub disabled_source: Option<&'a StateCell<bool>>,
 }
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 struct TriggerView {
     #[child]
     root: DynChildren,
@@ -29,9 +29,12 @@ struct TriggerView {
     disabled: StateCell<bool>,
     #[default(StateCell::new(false))]
     focus: StateCell<bool>,
+    #[default(None)]
+    availability: Option<crate::fieldset::Reading>,
 }
 impl TriggerView {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.scope = Some(ctx.tree.scope().clone());
         self.bindings.attach(ctx, self.id())?;
         self.root
@@ -39,6 +42,9 @@ impl TriggerView {
             .width(Dimension::fit_content())
             .semantic_role(SemanticRole::Button);
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)
     }
     fn configure(
         &mut self,
@@ -76,6 +82,12 @@ impl TriggerView {
             .activation_keys(gfx_ui::interaction::ActivationKeys::EnterAndSpace);
         self.root.interaction_handle().set_focus_target(true);
         self.root.interaction_handle().set_activation_target(true);
+        // Authored disabled is ARIA-only, but the default native button still inherits
+        // HTML FieldSet disability, including its first-legend exception.
+        let inherited = self.availability.as_ref().unwrap().source();
+        let handle = self.root.interaction_handle();
+        self.bindings
+            .watch(&inherited, move |value| handle.set_enabled(!value));
         let r = reading.clone();
         self.root.semantic_expanded(
             &self
@@ -118,7 +130,7 @@ impl TriggerView {
         let id = self.id();
         let disabled = self.disabled.clone();
         self.root.on_activated(ctx, move |e| {
-            if alive.get() && !disabled.get_val() {
+            if alive.get() && !disabled.get_val() && !inherited.get_val() {
                 root.activate(id, e.event.source, || alive.get())?;
             }
             Ok(())
@@ -158,7 +170,8 @@ impl CollapsibleTrigger {
         p: (f32, f32),
         c: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
     ) -> gfx_ui::errors::Result<bool> {
-        if self.inner.disabled.get_val() {
+        if self.inner.disabled.get_val() || self.inner.availability.as_ref().unwrap().is_disabled()
+        {
             Ok(false)
         } else {
             self.inner.hit_test(r, p, c)

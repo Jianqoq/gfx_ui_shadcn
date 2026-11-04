@@ -158,3 +158,10 @@ invocation alone kept a retained root's context and unopened application factory
 window was destroyed. `tests/popup_lifetimes.rs` first failed on both behaviors and covers the root
 cause fix for Dialog and its anchored adapters. This is shared lifetime cleanup, not a Select-only
 workaround or an extra renderer/window cache.
+
+## Default native action scope — 2026-11-04
+
+Default DialogButton actions now resolve their own native FieldSet ancestry, as
+actions composed through Button already did. This does not make the logical Dialog
+Root disabled or complete the separate physical portal-boundary audit. See
+[native pressable scopes](native-pressables-fieldset.md) for scope and focus evidence.

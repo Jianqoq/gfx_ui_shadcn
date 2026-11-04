@@ -150,26 +150,45 @@ fn item_callback_precedes_group_and_explicit_controlled_values_supersede_the_pro
     });
 }
 #[test]
-fn disabling_retiring_or_replacing_an_owner_cancels_inflight_group_commits() {
+fn accepted_group_callbacks_keep_the_proposal_when_they_disable_item_or_root() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        for in_item in [true, false] {
+            for disable_root in [true, false] {
+                let (group, state, own, item) = fixture(ctx);
+                let phases = RefCell::new(Vec::new());
+                assert!(
+                    group
+                        .model
+                        .propose(
+                            &item,
+                            &own,
+                            || true,
+                            |change| {
+                                let item_phase = matches!(change, Proposed::Item(_));
+                                phases.borrow_mut().push(item_phase);
+                                if item_phase == in_item {
+                                    if disable_root {
+                                        state.disabled.set(true);
+                                    } else {
+                                        own.disabled.set(true);
+                                    }
+                                }
+                                Ok(ChangeDecision::Accept)
+                            }
+                        )
+                        .unwrap()
+                );
+                assert_eq!(*phases.borrow(), [true, false]);
+                assert_eq!(*state.value.get_ref(), ["a"]);
+            }
+        }
+    });
+}
+#[test]
+fn retiring_or_replacing_an_owner_cancels_inflight_group_commits() {
     gfx_ui::testing::with_build_context(|ctx| {
         let (group, state, own, item) = fixture(ctx);
         let model = &group.model;
-        assert!(
-            !model
-                .propose(
-                    &item,
-                    &own,
-                    || true,
-                    |change| {
-                        assert!(matches!(change, Proposed::Item(_)));
-                        own.disabled.set(true);
-                        Ok(ChangeDecision::Accept)
-                    }
-                )
-                .unwrap()
-        );
-        assert!(state.value.get_ref().is_empty());
-        own.disabled.set(false);
         let live = Cell::new(true);
         assert!(
             !model

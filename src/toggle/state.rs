@@ -29,7 +29,9 @@ impl ToggleState {
         }
         let revision = self.pressed.revision();
         let next = !self.pressed.get_val();
-        if accept(next)? != ChangeDecision::Accept || !owner() || self.disabled.get_val() {
+        // Disability gates dispatch. Changing it inside an accepted callback cannot cancel
+        // the already-dispatched source click; only cancellation or owner retirement can.
+        if accept(next)? != ChangeDecision::Accept || !owner() {
             return Ok(false);
         }
         // A callback may publish a controlled/group value. That newer source owns the outcome;
@@ -131,7 +133,7 @@ mod tests {
         );
     }
     #[test]
-    fn disabling_or_retiring_inside_callback_cancels_the_pending_proposal() {
+    fn retiring_inside_callback_cancels_the_pending_proposal() {
         let state = ToggleState::default();
         let active = Cell::new(true);
         assert!(
@@ -146,11 +148,15 @@ mod tests {
                 .unwrap()
         );
         assert!(!state.pressed.get_val());
-        active.set(true);
+    }
+    #[test]
+    fn accepted_callback_disability_does_not_retroactively_cancel_the_click() {
+        // Base checks disabled before dispatch, then commits an accepted onPressedChange.
+        let state = ToggleState::default();
         assert!(
-            !state
+            state
                 .request(
-                    || active.get(),
+                    || true,
                     |_| {
                         state.disabled.set(true);
                         Ok(ChangeDecision::Accept)
@@ -158,7 +164,7 @@ mod tests {
                 )
                 .unwrap()
         );
-        assert!(!state.pressed.get_val());
+        assert!(state.disabled.get_val() && state.pressed.get_val());
     }
     #[test]
     fn callback_source_publications_supersede_an_inflight_proposal() {

@@ -30,7 +30,7 @@ pub struct ToggleProps<'a> {
     pub icon_position: ToggleIconPosition,
     pub custom: bool,
 }
-#[component(hierarchy:root {surface {leading label trailing content} ring},initialize:initialize)]
+#[component(hierarchy:root {surface {leading label trailing content} ring},initialize:initialize,prepare:prepare)]
 pub struct Toggle {
     #[child]
     pub root: Rect,
@@ -56,10 +56,16 @@ pub struct Toggle {
     control: Control,
     #[default(StateCell::default())]
     foreground: StateCell<Color>,
+    #[default(None)]
+    availability: Option<crate::fieldset::Reading>,
 }
 impl Toggle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)
     }
     /// Stable foreground for caller-authored native SVG/text children.
     pub fn foreground(&self) -> StateCell<Color> {
@@ -78,6 +84,7 @@ impl Toggle {
             .icon
             .map(|icon| SvgDocument::parse(icon, theme.tokens.get_val().foreground))
             .transpose()?;
+        self.availability.as_ref().unwrap().validate(ctx)?;
         // Rebinding owns only this control's root handlers/timelines. Recursive teardown
         // retired caller-owned dynamic content even though those nodes remained mounted.
         self.root.drop_events(ctx)?;
@@ -89,6 +96,16 @@ impl Toggle {
                 member.bind(&scope, self, ctx, state)
             }
             None => state.clone(),
+        };
+        // Resolve the actual native button after group binding without mutating either
+        // authored source. This also drives the wrapper's :disabled opacity and focus.
+        let state = ToggleState {
+            disabled: self
+                .availability
+                .as_ref()
+                .unwrap()
+                .bind_disabled(&self.bindings, &state.disabled),
+            ..state
         };
         self.control
             .install(self.root.as_mut(), ctx, &self.bindings, &state.disabled);
