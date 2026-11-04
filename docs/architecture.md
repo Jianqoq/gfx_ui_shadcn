@@ -1027,3 +1027,13 @@ allocation for every visited node. Input Group addon focusing is the first consu
 Support consumed by a bare native control must not import a larger public composition module.
 Input Group selector support lives independently so Input and Textarea can each still be copied
 by the source installer without copying the other wrapper or the entire Input Group composition.
+
+
+Source render-null presence is independent of caller paint visibility. Structural readers validate
+the current window and walk current logical ancestry, so a retained absent subtree cannot supply
+attributes or family membership through caller aliases. A separate presence epoch invalidates all
+families, while ordinary attribute changes invalidate only declared selector consumers. Absent
+entries reset their computed facts. No full-tree frame callback or parent-path cache is involved.
+ScrollBar shares one mounting fact between this metadata contract, physical paint and actual shared
+axis refs; author visibility cannot paint a source-null part. See scroll-area.md and data-attributes.md
+for failed-first root-cause regressions and the remaining full-fidelity gates.

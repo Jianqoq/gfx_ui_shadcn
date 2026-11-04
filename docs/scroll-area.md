@@ -32,8 +32,10 @@ keeps the full root height even when a corner exists; the horizontal rail reserv
 
 Rails, thumbs and the corner are ordinary Taffy nodes. Caller width, height, padding and margin
 bindings control their actual layout; no fixed-size scene projection overwrites those declarations.
-The measured rail thickness updates the other axis and the corner. Only the source proportional
-thumb length and scrolling transform are computed from measured viewport/content metrics.
+The measured rail thickness updates the other axis and the corner. Extra exported `ScrollBar`
+parts configured with the same context participate through their actual native hierarchy; the
+convenience horizontal property is not a requirement. Only the source proportional thumb length
+and scrolling transform are computed from measured viewport/content metrics.
 
 Paint keeps fractional dimensions. The pinned Base UI pointer algorithm separately uses rounded
 DOM offset dimensions, padding and thumb margins for track clicks and thumb dragging. Authored
@@ -153,8 +155,9 @@ cargo clippy --release --locked --workspace --features dx12 --all-targets -- -D 
 
 The comparison records every difference, without exceptions that declare a failing case accepted.
 A passing geometry/interaction matrix would still not constitute full raster/manual acceptance.
-Structural-selector behavior for retained hidden native rails versus unmounted source rails also
-remains a composition acceptance gate.
+Source render-null presence now excludes a retained rail and all its descendants from attribute
+queries and structural membership. Caller visibility and caller data aliases cannot override that
+absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
 Remaining axes include independent DirectionProvider versus CSS direction, narrow RTL typed content
 placement, arbitrary additional/custom ScrollBar placement and overrides, stationary-pointer hover
 when mounting or changing layout, native/platform smooth keyboard/touch behavior, descendant focus scrolling, high-DPI
@@ -167,7 +170,7 @@ formula. App migration and old-library retirement remain separate, unfinished fu
 
 ## Recorded checkpoint
 
-The current checkpoint passed 667 release tests, with the existing 3 documented ignores; formatting
+The current checkpoint passed 676 release tests, with the existing 3 documented ignores; formatting
 and strict workspace/all-target Clippy passed. New Scroll Area tests are not ignored. The actual
 16-scene / 144-state comparison improved from 156 to 52 remaining geometry/state differences
 when the horizontal rail calculation was corrected; no comparison exceptions were added.
@@ -227,3 +230,62 @@ Actual native and official windows during a held, one-move thumb drag:
 ![Official activity browser Nova light](screenshots/scroll-area-activity-browser-nova-light.png)
 ![Native activity Nova dark](screenshots/scroll-area-activity-native-nova-dark.png)
 ![Official activity browser Nova dark](screenshots/scroll-area-activity-browser-nova-dark.png)
+
+## Exported-part composition and source presence
+
+Each configured bar holds one weak registration with its area's shared axis references. Its real
+measured dimensions, mounted state and orientation control the corresponding reference. The last
+attached part supplies that axis. The pinned merged object-ref cleanup clears its axis without
+searching for a previous bar, so removing an extra vertical part can leave corner width zero even
+while the default vertical part remains mounted. Native cleanup preserves this source behavior.
+Changing areas releases only the previous registration; same-area reconfiguration retains it.
+Dynamic unmount releases the reference even when a caller retains the native widget/controller.
+
+`context().corner_size()` and `watch_corner(...)` expose the source corner-width/height variable
+equivalents for application-authored parts and decorations. They report current measurements,
+including zero when either overflow axis disappears. They do not infer current dimensions from a
+hidden node's retained last paint rectangle. Retiring the area rejects further corner reads and
+reference mutations without affecting a different area's controller.
+
+Source mounting is one shared derived fact used by rail paint, structural data presence and ref
+registration. It is distinct from CSS-like author visibility. Returning null in the source cannot
+be undone by an outer native `visible(true)` or a data-attribute alias. Kept-mounted but visually
+hidden parts continue to supply source structural metadata.
+
+Failed-first regressions exposed three separate root causes: an additional horizontal bar measured
+300px rather than 282px because the private convenience flag had incorrectly controlled its shared
+corner; absent rails still exposed alias attributes; and non-attribute structural families retained
+facts from a render-null subtree. An explicit visibility override also painted an absent part.
+Shared real refs, ancestor-aware source presence and separate structural invalidation fix those
+causes without projecting custom geometry or changing Taffy. The tests cover dynamic mount/remount,
+content fit/grow, live orientation, cross-area reconfiguration, retirement, current ancestry,
+caller aliases, keep-mounted visibility and independent family caches.
+
+`reference/capture-scroll-area-composition.mjs` captures the actual pinned exported parts in eight
+Nova/Vega light/dark scenes and 80 states. `examples/scroll_area_composition.rs` repeats the actions
+in real native windows. The horizontal case adds a 22px rail without the convenience flag; the
+vertical case appends a 26px rail and removes/readds it with a real dynamic slot. Both include
+content fit/grow and independent scroll-event flushes in the browser reference.
+
+The strict comparison records 60 remaining fields: 12 after hide, 12 after show and 36 after grow.
+All captured fields in the initial, move and refreshed phases match. These differences expose the
+pinned source's cached corner/ref measurements; native measurement updates immediately. The oracle
+and comparator have no acceptance exceptions. Rail boxes and corner variables alone do not verify
+thumb raster, focus or arbitrary composition, and the component remains in_progress/unverified.
+Duplicate-axis pointer behavior, independent direction contexts and the earlier remaining gates
+still require separate work.
+
+```shell
+node reference/capture-scroll-area-composition.mjs
+cargo build --release --locked --features dx12 --example scroll_area_composition
+# SHADCN_CAPTURE=1; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark;
+# SHADCN_COMPOSITION=horizontal|vertical; run the built example for every combination.
+python tools/compare_scroll_areas.py tests/fixtures/scroll-area-composition-browser.json
+```
+
+Actual unscaled initial horizontal composition and post-removal vertical composition:
+
+![Native horizontal Nova light](screenshots/scroll-area-composition-native-nova-light.png)
+![Official horizontal Nova light](screenshots/scroll-area-composition-browser-nova-light.png)
+![Native vertical removal Nova dark](screenshots/scroll-area-composition-native-nova-dark.png)
+![Official vertical removal Nova dark](screenshots/scroll-area-composition-browser-nova-dark.png)

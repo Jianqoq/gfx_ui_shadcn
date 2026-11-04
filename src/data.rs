@@ -1,4 +1,5 @@
-//! Native data-* attributes for structural selectors, independent of layout and semantics.
+//! Native data-* attributes for structural selectors, independent of paint visibility and semantics.
+mod presence;
 use crate::bindings::Bindings;
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -8,6 +9,7 @@ use gfx_ui::{
     macros::component,
     var::State,
 };
+pub(crate) use presence::Presence;
 use std::{
     cell::{Cell, RefCell},
     collections::{BTreeMap, HashMap},
@@ -26,19 +28,48 @@ impl Attributes {
     }
 }
 struct Index {
+    scope: LayoutTreeScope,
     next: Cell<u64>,
     revision: Cell<u64>,
+    presence_revision: Cell<u64>,
     entries: RefCell<HashMap<ElementId, BTreeMap<u64, Weak<Entry>>>>,
     redraw: Weak<Cell<bool>>,
 }
 impl Index {
-    fn new(redraw: Weak<Cell<bool>>) -> Self {
+    fn new(scope: LayoutTreeScope, redraw: Weak<Cell<bool>>) -> Self {
         Self {
+            scope,
             next: Cell::new(0),
             revision: Cell::new(0),
+            presence_revision: Cell::new(0),
             entries: RefCell::default(),
             redraw,
         }
+    }
+    fn mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
+        if self.scope != *ctx.tree.scope() {
+            return false;
+        }
+        let Ok(node) = ctx.tree.node(id) else {
+            return false;
+        };
+        let entries = self.entries.borrow();
+        for owner in node.ancestors() {
+            if entries.get(&owner.id()).is_some_and(|providers| {
+                providers
+                    .values()
+                    .filter_map(Weak::upgrade)
+                    .any(|entry| entry.alive.get() && entry.present.get() == Some(false))
+            }) {
+                return false;
+            }
+        }
+        true
+    }
+    fn presence_changed(&self) {
+        self.presence_revision
+            .set(self.presence_revision.get().wrapping_add(1));
+        self.changed();
     }
     fn changed(&self) {
         self.revision.set(self.revision.get().wrapping_add(1));
@@ -54,6 +85,7 @@ struct Entry {
     alive: Cell<bool>,
     generation: Cell<u64>,
     values: RefCell<Attributes>,
+    present: Cell<Option<bool>>,
     source: RefCell<Option<State<Attributes>>>,
     index: Weak<Index>,
     bindings: Bindings,
@@ -108,7 +140,11 @@ impl Entry {
                 }
             }
             drop(entries);
-            index.changed();
+            if self.present.get().is_some() {
+                index.presence_changed();
+            } else {
+                index.changed();
+            }
         }
     }
 }
@@ -144,6 +180,7 @@ impl Provider {
             alive: Cell::new(true),
             generation: Cell::new(0),
             values: RefCell::default(),
+            present: Cell::new(None),
             source: RefCell::default(),
             index: reading.0,
             bindings: Bindings::default(),
@@ -178,15 +215,27 @@ impl Provider {
 pub(crate) struct Reading(Weak<Index>);
 impl Reading {
     pub fn new(ctx: &mut BuildContext, redraw: Weak<Cell<bool>>) -> Self {
-        Self(ctx.window_shared(|| Index::new(redraw)))
+        let scope = ctx.tree.scope().clone();
+        Self(ctx.window_shared(|| Index::new(scope, redraw)))
+    }
+    pub fn is_mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
+        self.0.upgrade().is_some_and(|index| index.mounted(ctx, id))
+    }
+    pub fn presence_revision(&self) -> u64 {
+        self.0
+            .upgrade()
+            .map_or(0, |index| index.presence_revision.get())
     }
     pub fn revision(&self) -> u64 {
         self.0.upgrade().map_or(0, |index| index.revision.get())
     }
-    pub fn contains(&self, id: ElementId, key: &str) -> bool {
+    pub fn contains(&self, ctx: &BuildContext, id: ElementId, key: &str) -> bool {
         let Some(index) = self.0.upgrade() else {
             return false;
         };
+        if !index.mounted(ctx, id) {
+            return false;
+        }
         index.entries.borrow().get(&id).is_some_and(|owners| {
             owners
                 .values()
@@ -195,10 +244,13 @@ impl Reading {
                 .any(|entry| entry.alive.get() && entry.values.borrow().get(key).is_some())
         })
     }
-    pub fn matches(&self, id: ElementId, key: &str, value: &str) -> bool {
+    pub fn matches(&self, ctx: &BuildContext, id: ElementId, key: &str, value: &str) -> bool {
         let Some(index) = self.0.upgrade() else {
             return false;
         };
+        if !index.mounted(ctx, id) {
+            return false;
+        }
         index.entries.borrow().get(&id).is_some_and(|owners| {
             owners
                 .values()

@@ -45,19 +45,19 @@ fn group_button_keeps_the_sources_button_slot_and_only_adds_size() {
             .find(|p| p["id"] == "action")
             .unwrap();
         assert!(
-            reading.matches(wrapped.id(), "slot", action["slot"].as_str().unwrap()),
+            reading.matches(ctx, wrapped.id(), "slot", action["slot"].as_str().unwrap()),
             "InputGroupButton forwards Button's original data-slot"
         );
-        assert!(reading.matches(wrapped.id(), "size", "xs"));
+        assert!(reading.matches(ctx, wrapped.id(), "size", "xs"));
         wrapped
             .configure(
                 ctx,
                 &State::new(Attributes::default().with("slot", "application-action")),
             )
             .unwrap();
-        assert!(reading.matches(wrapped.id(), "slot", "application-action"));
+        assert!(reading.matches(ctx, wrapped.id(), "slot", "application-action"));
         assert!(
-            reading.matches(wrapped.id(), "size", "xs"),
+            reading.matches(ctx, wrapped.id(), "size", "xs"),
             "caller attributes override only supplied keys"
         );
     });

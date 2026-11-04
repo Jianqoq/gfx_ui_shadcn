@@ -15,16 +15,16 @@ fn alias_priority_absence_empty_values_and_live_sources_follow_retained_ownershi
         let outer = State::new(Attributes::default().with("size", "xs"));
         node.root.configure(ctx, &inner).unwrap();
         node.configure(ctx, &outer).unwrap();
-        assert!(reading.matches(node.id(), "size", "xs"));
+        assert!(reading.matches(ctx, node.id(), "size", "xs"));
         inner.set(Attributes::default().with("size", "default"));
-        assert!(reading.matches(node.id(), "size", "xs"));
+        assert!(reading.matches(ctx, node.id(), "size", "xs"));
         outer.set(Attributes::default());
-        assert!(reading.matches(node.id(), "size", "default"));
+        assert!(reading.matches(ctx, node.id(), "size", "default"));
         outer.set(Attributes::default().with("size", ""));
-        assert!(reading.matches(node.id(), "size", ""));
-        assert!(!reading.matches(node.id(), "size", "default"));
+        assert!(reading.matches(ctx, node.id(), "size", ""));
+        assert!(!reading.matches(ctx, node.id(), "size", "default"));
         ctx.remove(node.id()).unwrap();
-        assert!(!reading.matches(node.id(), "size", ""));
+        assert!(!reading.matches(ctx, node.id(), "size", ""));
         assert!(node.configure(ctx, &inner).is_err());
     });
 }
@@ -52,7 +52,7 @@ fn foreign_and_rejected_candidate_configuration_cannot_replace_committed_attribu
             .unwrap();
         assert!(semantic_snapshot(candidate.as_mut(), ctx, (100., 100.)).is_err());
         source.set(Attributes::default().with("size", "xs"));
-        assert!(reading.matches(node.id(), "size", "xs"));
+        assert!(reading.matches(ctx, node.id(), "size", "xs"));
     });
 }
 #[test]
@@ -70,7 +70,7 @@ fn copied_notifications_from_a_replaced_source_cannot_overwrite_the_new_attribut
         node.configure(ctx, &source).unwrap();
         let reading = Reading::new(ctx, Rc::downgrade(&node.get_base().get_redraw_signal()));
         source.set(Attributes::default().with("size", "sm"));
-        assert!(reading.matches(node.id(), "size", "xs"));
+        assert!(reading.matches(ctx, node.id(), "size", "xs"));
     });
 }
 
@@ -83,9 +83,49 @@ fn dropping_a_provider_releases_attributes_while_its_native_node_is_still_alive(
         provider
             .bind(ctx, &State::new(Attributes::default().with("size", "sm")))
             .unwrap();
-        assert!(reading.matches(root.id(), "size", "sm"));
+        assert!(reading.matches(ctx, root.id(), "size", "sm"));
         drop(provider);
         assert!(ctx.tree.has_node(root.id()));
-        assert!(!reading.matches(root.id(), "size", "sm"));
+        assert!(!reading.matches(ctx, root.id(), "size", "sm"));
+    });
+}
+
+#[test]
+fn render_presence_follows_current_ancestry_and_cannot_be_overridden_by_alias_attributes() {
+    with_build_context(|ctx| {
+        let parent = Rect::build(ctx).unwrap();
+        let other = Rect::build(ctx).unwrap();
+        let child = DataAttributes::<Rect>::build(ctx).unwrap();
+        child
+            .configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "child")),
+            )
+            .unwrap();
+        ctx.tree.set_children(parent.id(), &[child.id()]).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&parent.get_base().get_redraw_signal()));
+        let present = gfx_ui::var::StateCell::new(false);
+        let _presence = Presence::new(ctx, parent.as_ref(), &present).unwrap();
+        assert!(!reading.matches(ctx, child.id(), "slot", "child"));
+        present.set(true);
+        assert!(reading.matches(ctx, child.id(), "slot", "child"));
+        present.set(false);
+        ctx.tree.set_children(parent.id(), &[]).unwrap();
+        ctx.tree.set_children(other.id(), &[child.id()]).unwrap();
+        assert!(
+            reading.matches(ctx, child.id(), "slot", "child"),
+            "reparenting never uses a stale ancestry cache"
+        );
+        with_build_context(|foreign| {
+            assert!(!reading.contains(foreign, child.id(), "slot"));
+        });
+        ctx.remove(child.id()).unwrap();
+        let revision = reading.revision();
+        present.set(true);
+        assert!(!reading.contains(ctx, child.id(), "slot"));
+        assert!(
+            reading.revision() > revision,
+            "the still-live ancestor updates, while its removed child stays absent"
+        );
     });
 }

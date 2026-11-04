@@ -40,9 +40,11 @@ struct Surface {
 }
 struct Data {
     context: RefCell<Option<ScrollAreaContext>>,
+    reference: RefCell<Option<super::rails::Reference>>,
     orientation: StateCell<ScrollOrientation>,
     keep: StateCell<bool>,
     enabled: StateCell<bool>,
+    mounted: StateCell<bool>,
     geometry: Cell<BarGeometry>,
     inverse: Cell<Affine>,
     pressed: Cell<Option<(f32, f32)>>,
@@ -180,6 +182,7 @@ pub struct ScrollBar {
     bindings: Bindings,
     data: Rc<Data>,
     attributes: [Part; 2],
+    _presence: crate::data::Presence,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
     ctx.construct(|ctx| {
@@ -195,9 +198,11 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         bindings.attach(ctx, inner.id())?;
         let data = Rc::new(Data {
             context: RefCell::default(),
+            reference: RefCell::default(),
             orientation: StateCell::default(),
             keep: StateCell::new(false),
             enabled: StateCell::new(false),
+            mounted: StateCell::new(false),
             geometry: Cell::default(),
             inverse: Cell::new(Affine::IDENTITY),
             pressed: Cell::new(None),
@@ -206,6 +211,12 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             motion: StateCell::new(Affine::IDENTITY),
             thumb_bounds: Cell::new((0., 0.)),
         });
+        let presence = crate::data::Presence::new(ctx, inner.root.as_ref(), &data.mounted)?;
+        let d = data.clone();
+        ctx.on_unmount(inner.id(), move |_| {
+            d.reference.borrow_mut().take();
+            Ok(())
+        })?;
         inner.thumb.translate(&data.motion);
         let d = data.clone();
         inner
@@ -263,6 +274,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             bindings,
             data,
             attributes,
+            _presence: presence,
         }))
     })
 }
@@ -273,7 +285,10 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
         c.validate(ctx)?;
     }
     value.refresh_attributes()?;
-    value.inner.before_compute_layout(ctx, v)
+    // A source part returning null cannot be painted by overriding a retained node's visibility.
+    value
+        .inner
+        .before_compute_layout(ctx, v && value.data.mounted.get_val())
 }
 
 fn hit(
@@ -316,6 +331,15 @@ impl ScrollBar {
         self.bindings.clear();
         self.data.pressed.set(None);
         *self.data.context.borrow_mut() = Some(area.clone());
+        if !self
+            .data
+            .reference
+            .borrow()
+            .as_ref()
+            .is_some_and(|r| r.belongs_to(&area.0.rails))
+        {
+            self.data.reference.replace(Some(area.0.rails.register()?));
+        }
         self.data.enabled.set(true);
         let orientation = self.data.orientation.clone();
         if let Some(s) = props.orientation_source {
@@ -336,7 +360,7 @@ impl ScrollBar {
             self.data.keep.clone(),
             self.data.enabled.clone(),
         );
-        self.inner.root.visible(&self.bindings.cell(
+        let mounted = self.bindings.cell(
             [
                 snapshot.dependency(),
                 orientation.dependency(),
@@ -354,7 +378,12 @@ impl ScrollBar {
                             x
                         })
             },
-        ));
+        );
+        let output = self.data.mounted.clone();
+        self.bindings.watch(mounted.as_state(), move |value| {
+            output.set_if_changed(value)
+        });
+        self.inner.root.visible(&self.data.mounted);
         skin::configure(self.inner.as_mut(), &self.bindings, &self.data, area, theme);
         self.refresh_attributes()?;
         Ok(())

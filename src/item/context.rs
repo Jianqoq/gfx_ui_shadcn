@@ -69,10 +69,10 @@ impl PartFamily for Family {
             while let Some(child) = descendants.pop() {
                 let f = facts.get_mut(&id).unwrap();
                 if entry.kind == Kind::Group {
-                    f.small |= data.matches(child, "size", "sm");
-                    f.xs |= data.matches(child, "size", "xs");
+                    f.small |= data.matches(ctx, child, "size", "sm");
+                    f.xs |= data.matches(ctx, child, "size", "xs");
                 } else {
-                    f.description |= data.matches(child, "slot", "item-description");
+                    f.description |= data.matches(ctx, child, "slot", "item-description");
                 }
                 descendants.extend(ctx.tree.children(child)?);
             }
@@ -80,11 +80,12 @@ impl PartFamily for Family {
         for (&id, entry) in live {
             let mut inherited = Facts::default();
             for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-                inherited.dropdown |= data.matches(ancestor.id(), "slot", "dropdown-menu-content");
+                inherited.dropdown |=
+                    data.matches(ctx, ancestor.id(), "slot", "dropdown-menu-content");
                 if let Some(parent) = live.get(&ancestor.id()) {
                     if parent.kind == Kind::Item {
-                        inherited.small |= data.matches(parent.id, "size", "sm");
-                        inherited.xs |= data.matches(parent.id, "size", "xs");
+                        inherited.small |= data.matches(ctx, parent.id, "size", "sm");
+                        inherited.xs |= data.matches(ctx, parent.id, "size", "xs");
                         inherited.description |= facts[&parent.id].description;
                     }
                     if parent.kind == Kind::Media {
@@ -107,7 +108,7 @@ impl PartFamily for Family {
             f.image_sized = inherited.image_sized;
             f.dropdown = inherited.dropdown;
             if entry.kind == Kind::Content
-                && data.matches(id, "slot", "item-content")
+                && data.matches(ctx, id, "slot", "item-content")
                 && let Some(parent) = ctx.tree.node(id)?.parent()
             {
                 let children = parent.child_ids().collect::<Vec<_>>();

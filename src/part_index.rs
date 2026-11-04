@@ -34,7 +34,7 @@ pub(crate) struct Entry<F: Family> {
 struct Index<F: Family> {
     entries: RefCell<HashMap<ElementId, Weak<Entry<F>>>>,
     revision: Cell<u64>,
-    prepared: Cell<Option<(u64, u64, u64)>>,
+    prepared: Cell<Option<(u64, u64, u64, u64)>>,
     data: crate::data::Reading,
     redraw: Weak<Cell<bool>>,
 }
@@ -58,6 +58,7 @@ impl<F: Family> Index<F> {
         let key = (
             ctx.tree.structure_generation(),
             self.revision.get(),
+            self.data.presence_revision(),
             if F::ATTRIBUTE_SELECTORS {
                 self.data.revision()
             } else {
@@ -67,16 +68,20 @@ impl<F: Family> Index<F> {
         if self.prepared.get() == Some(key) {
             return Ok(());
         }
-        let live: Entries<F> = self
-            .entries
-            .borrow()
-            .iter()
-            .filter_map(|(&id, weak)| {
-                weak.upgrade()
-                    .filter(|e| e.alive.get() && ctx.tree.has_node(id))
-                    .map(|e| (id, e))
-            })
-            .collect();
+        let mut live: Entries<F> = HashMap::new();
+        let mut absent = Vec::new();
+        for (&id, weak) in self.entries.borrow().iter() {
+            if let Some(entry) = weak.upgrade()
+                && entry.alive.get()
+                && ctx.tree.has_node(id)
+            {
+                if self.data.is_mounted(ctx, id) {
+                    live.insert(id, entry);
+                } else {
+                    absent.push(entry);
+                }
+            }
+        }
         let facts = F::compute(ctx, &live, &self.data)?;
         self.prepared.set(Some(key));
         // Clients compute private style facts. Publishing never holds membership borrows or
@@ -85,6 +90,11 @@ impl<F: Family> Index<F> {
             if let Some(entry) = live.get(&id) {
                 entry.facts.set_if_changed(facts);
             }
+        }
+        // Render-null membership is independent of CSS-like hiding and attribute selectors.
+        // Retained native objects must not preserve style facts for an absent source subtree.
+        for entry in absent {
+            entry.facts.set_if_changed(F::Facts::default());
         }
         Ok(())
     }

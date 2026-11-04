@@ -1,4 +1,7 @@
-use super::activity::{Activity, ScrollActivity};
+use super::{
+    activity::{Activity, ScrollActivity},
+    rails::Rails,
+};
 use crate::{direction::Direction, owner::Owner};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -89,14 +92,19 @@ pub(super) struct Model {
     pub snapshot: StateCell<ScrollAreaSnapshot>,
     pub activity: Rc<Activity>,
     pub corner: StateCell<(f32, f32)>,
+    pub rails: Rc<Rails>,
     pub horizontal: StateCell<bool>,
     pub threshold: StateCell<OverflowEdges>,
     redraw: Rc<Cell<bool>>,
 }
-struct Lifetime(Rc<Cell<bool>>);
+struct Lifetime {
+    alive: Rc<Cell<bool>>,
+    rails: Rc<Rails>,
+}
 impl Drop for Lifetime {
     fn drop(&mut self) {
-        self.0.set(false);
+        self.alive.set(false);
+        self.rails.retire();
     }
 }
 /// Window-owned controller; retaining this handle never retains the content widget.
@@ -105,7 +113,12 @@ pub struct ScrollAreaContext(pub(super) Rc<Model>);
 impl ScrollAreaContext {
     pub(super) fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
         let alive = Rc::new(Cell::new(true));
-        let lease = Lifetime(alive.clone());
+        let corner = StateCell::new((0., 0.));
+        let rails = Rails::new(corner.clone());
+        let lease = Lifetime {
+            alive: alive.clone(),
+            rails: rails.clone(),
+        };
         ctx.on_unmount(root.id(), move |_| {
             drop(lease);
             Ok(())
@@ -115,7 +128,8 @@ impl ScrollAreaContext {
             activity: Activity::new(ctx, root)?,
             alive,
             snapshot: StateCell::default(),
-            corner: StateCell::new((0., 0.)),
+            corner,
+            rails,
             horizontal: StateCell::new(false),
             threshold: StateCell::default(),
             redraw: root.get_base().get_redraw_signal(),
@@ -190,6 +204,18 @@ impl ScrollAreaContext {
             y_end: m.1 - y > threshold.y_end.max(0.),
         })
     }
+    /// Source corner-width/height CSS-variable equivalents, including zero while the corner is absent.
+    pub fn corner_size(&self) -> anyhow::Result<(f32, f32)> {
+        self.live()?;
+        Ok(self.0.corner.get_val())
+    }
+    /// Observe shared measured rail dimensions for application-authored parts and decorations.
+    pub fn watch_corner(
+        &self,
+        callback: impl Fn((f32, f32)) + 'static,
+    ) -> gfx_ui::var::WatchHandle {
+        self.0.corner.watch(callback)
+    }
     /// Current pointer and per-axis user-scrolling state. Silent code-driven motion does not start scrolling.
     pub fn activity(&self) -> anyhow::Result<ScrollActivity> {
         self.live()?;
@@ -230,6 +256,8 @@ impl ScrollAreaContext {
             self.0.activity.scroll_event(s.offset)?;
         }
         self.0.snapshot.set_if_changed(s);
+        let (x, y) = s.has_overflow();
+        self.0.rails.overflow(x && y);
         Ok(changed)
     }
 }

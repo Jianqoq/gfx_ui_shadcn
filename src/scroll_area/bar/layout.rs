@@ -86,18 +86,9 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
             extent,
         ));
     }
-    let size = root.size;
-    let (ox, oy) = s.has_overflow();
-    let old = c.0.corner.get_val();
-    let next = if ox && oy && c.0.horizontal.get_val() {
-        if horizontal {
-            (old.0, size.height)
-        } else {
-            (size.width, old.1)
-        }
-    } else {
-        (0., 0.)
-    };
-    c.0.corner.set_if_changed(next);
+    let mounted = value.data.mounted.get_val();
+    if let Some(reference) = value.data.reference.borrow().as_ref() {
+        reference.update(axis, mounted, (root.size.width, root.size.height))?;
+    }
     Ok(changed)
 }

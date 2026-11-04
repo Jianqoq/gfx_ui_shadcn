@@ -116,14 +116,14 @@ impl Family for AttributeFamily {
     type Scope = ();
     type Facts = bool;
     fn compute(
-        _: &BuildContext,
+        ctx: &BuildContext,
         live: &Entries<Self>,
         data: &crate::data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, bool>> {
         ATTRIBUTE_COMPUTES.set(ATTRIBUTE_COMPUTES.get() + 1);
         Ok(live
             .keys()
-            .map(|&id| (id, data.matches(id, "size", "xs")))
+            .map(|&id| (id, data.matches(ctx, id, "size", "xs")))
             .collect())
     }
 }
@@ -231,5 +231,30 @@ fn event_time_queries_preserve_depth_first_order_and_see_reparenting_before_prep
                 .unwrap(),
             None
         );
+    });
+}
+
+#[test]
+fn render_null_ancestors_invalidate_membership_even_without_attribute_selectors() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let child = Rect::build(ctx).unwrap();
+        ctx.tree.set_children(root.id(), &[child.id()]).unwrap();
+        let mounted = StateCell::new(true);
+        let _presence = crate::data::Presence::new(ctx, root.as_ref(), &mounted).unwrap();
+        let part = Part::<TestFamily>::new(ctx, child.as_ref(), ()).unwrap();
+        part.bind_scope_source(&StateCell::new(7));
+        part.prepare(ctx).unwrap();
+        assert_eq!(part.facts().get_val(), 7);
+        mounted.set(false);
+        part.prepare(ctx).unwrap();
+        assert_eq!(
+            part.facts().get_val(),
+            0,
+            "an absent subtree has no structural member"
+        );
+        mounted.set(true);
+        part.prepare(ctx).unwrap();
+        assert_eq!(part.facts().get_val(), 7);
     });
 }

@@ -78,26 +78,28 @@ impl PartFamily for Family {
                     let group = facts.get_mut(&ancestor.id()).unwrap();
                     group.disabled |= scope.disabled;
                     group.focus_within |= scope.focused;
-                    group.invalid |= scope.invalid && data.contains(id, "slot");
+                    group.invalid |= scope.invalid && data.contains(ctx, id, "slot");
                     group.focused |=
-                        scope.focused && data.matches(id, "slot", "input-group-control");
+                        scope.focused && data.matches(ctx, id, "slot", "input-group-control");
                 }
             }
             if entry.kind == Kind::Group {
                 let f = facts.get_mut(&id).unwrap();
                 for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-                    f.combobox |= data.matches(ancestor.id(), "slot", "combobox-content");
+                    f.combobox |= data.matches(ctx, ancestor.id(), "slot", "combobox-content");
                 }
                 for child in ctx.tree.node(id)?.child_ids() {
                     f.textarea |= live.get(&child).is_some_and(|e| {
                         e.kind == Kind::Control && e.scope.get().is_some_and(|s| s.multiline)
                     });
                     f.block_start |=
-                        data.matches(child, "align", InputGroupAlign::BlockStart.wire());
-                    f.block_end |= data.matches(child, "align", InputGroupAlign::BlockEnd.wire());
+                        data.matches(ctx, child, "align", InputGroupAlign::BlockStart.wire());
+                    f.block_end |=
+                        data.matches(ctx, child, "align", InputGroupAlign::BlockEnd.wire());
                     f.inline_start |=
-                        data.matches(child, "align", InputGroupAlign::InlineStart.wire());
-                    f.inline_end |= data.matches(child, "align", InputGroupAlign::InlineEnd.wire());
+                        data.matches(ctx, child, "align", InputGroupAlign::InlineStart.wire());
+                    f.inline_end |=
+                        data.matches(ctx, child, "align", InputGroupAlign::InlineEnd.wire());
                 }
             }
             if entry.kind == Kind::Addon {
@@ -108,12 +110,12 @@ impl PartFamily for Family {
                         .is_some_and(|e| e.kind == Kind::Group)
                     {
                         // Named CSS group variants match any ancestor with that name.
-                        f.group_disabled |= data.matches(ancestor.id(), "disabled", "true");
+                        f.group_disabled |= data.matches(ctx, ancestor.id(), "disabled", "true");
                     }
                 }
                 for child in ctx.tree.node(id)?.child_ids() {
                     f.direct_button |= live.get(&child).is_some_and(|e| e.kind == Kind::Button);
-                    f.direct_kbd |= data.matches(child, "slot", "kbd");
+                    f.direct_kbd |= data.matches(ctx, child, "slot", "kbd");
                 }
             }
         }

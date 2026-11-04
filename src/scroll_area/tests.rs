@@ -33,7 +33,7 @@ fn official_slots_and_overflow_attributes_follow_the_rendered_parts_and_boundari
             (area.inner.horizontal.thumb().id(), "scroll-area-thumb"),
         ] {
             assert!(
-                reading.matches(id, "slot", slot),
+                reading.matches(ctx, id, "slot", slot),
                 "missing official slot {slot}"
             );
         }
@@ -46,27 +46,27 @@ fn official_slots_and_overflow_attributes_follow_the_rendered_parts_and_boundari
                 area.inner.vertical.id(),
                 area.inner.horizontal.id(),
             ] {
-                assert!(reading.matches(id, "has-overflow-x", ""));
-                assert!(reading.matches(id, "has-overflow-y", ""));
-                assert_eq!(reading.contains(id, "overflow-x-start"), start);
-                assert_eq!(reading.contains(id, "overflow-y-start"), start);
-                assert_eq!(reading.contains(id, "overflow-x-end"), !start);
-                assert_eq!(reading.contains(id, "overflow-y-end"), !start);
-                assert!(!reading.contains(id, "corner-hidden"));
-                assert!(!reading.contains(id, "hovering"));
-                assert!(!reading.contains(id, "scrolling"));
+                assert!(reading.matches(ctx, id, "has-overflow-x", ""));
+                assert!(reading.matches(ctx, id, "has-overflow-y", ""));
+                assert_eq!(reading.contains(ctx, id, "overflow-x-start"), start);
+                assert_eq!(reading.contains(ctx, id, "overflow-y-start"), start);
+                assert_eq!(reading.contains(ctx, id, "overflow-x-end"), !start);
+                assert_eq!(reading.contains(ctx, id, "overflow-y-end"), !start);
+                assert!(!reading.contains(ctx, id, "corner-hidden"));
+                assert!(!reading.contains(ctx, id, "hovering"));
+                assert!(!reading.contains(ctx, id, "scrolling"));
             }
         }
         for (bar, orientation) in [
             (&area.inner.vertical, "vertical"),
             (&area.inner.horizontal, "horizontal"),
         ] {
-            assert!(reading.matches(bar.id(), "orientation", orientation));
-            assert!(reading.matches(bar.thumb().id(), "orientation", orientation));
-            assert!(!reading.contains(bar.thumb().id(), "has-overflow-x"));
+            assert!(reading.matches(ctx, bar.id(), "orientation", orientation));
+            assert!(reading.matches(ctx, bar.thumb().id(), "orientation", orientation));
+            assert!(!reading.contains(ctx, bar.thumb().id(), "has-overflow-x"));
         }
-        assert!(!reading.contains(area.inner.corner.id(), "slot"));
-        assert!(!reading.contains(area.inner.corner.id(), "orientation"));
+        assert!(!reading.contains(ctx, area.inner.corner.id(), "slot"));
+        assert!(!reading.contains(ctx, area.inner.corner.id(), "orientation"));
     });
 }
 
@@ -99,8 +99,8 @@ fn caller_slots_keep_priority_across_reconfiguration_and_inactive_content_drops_
                 .configure(ctx, &theme, Default::default())
                 .unwrap();
             crate::test_frames::idle(outer.as_mut(), ctx, (200., 100.)).unwrap();
-            assert!(reading.matches(outer.id(), "slot", "application-scroll"));
-            assert!(reading.contains(outer.id(), "has-overflow-y"));
+            assert!(reading.matches(ctx, outer.id(), "slot", "application-scroll"));
+            assert!(reading.contains(ctx, outer.id(), "has-overflow-y"));
         }
         outer.root.content_mut().width(px(80.)).height(px(50.));
         crate::test_frames::idle(outer.as_mut(), ctx, (200., 100.)).unwrap();
@@ -112,12 +112,12 @@ fn caller_slots_keep_priority_across_reconfiguration_and_inactive_content_drops_
             "overflow-y-start",
             "overflow-y-end",
         ] {
-            assert!(!reading.contains(outer.id(), key), "stale {key}");
+            assert!(!reading.contains(ctx, outer.id(), key), "stale {key}");
         }
         let context = outer.root.context();
         let id = outer.id();
         outer.drop_widget(ctx).unwrap();
-        assert!(!reading.contains(id, "slot"));
+        assert!(!reading.contains(ctx, id, "slot"));
         assert!(context.activity().is_err());
         assert!(context.0.activity.input().is_err());
     });
@@ -229,15 +229,93 @@ fn native_attributes_match_the_pinned_official_browser_before_and_during_user_mo
                 ] {
                     let value = expected[name][format!("data-{key}")].as_str();
                     assert_eq!(
-                        reading.contains(id, key),
+                        reading.contains(ctx, id, key),
                         value.is_some(),
                         "{op} {name} {key}"
                     );
                     if let Some(value) = value {
-                        assert!(reading.matches(id, key, value), "{op} {name} {key} value");
+                        assert!(
+                            reading.matches(ctx, id, key, value),
+                            "{op} {name} {key} value"
+                        );
                     }
                 }
             }
         }
+    });
+}
+
+#[test]
+fn an_unmounted_bar_hides_all_alias_attributes_but_keep_mounted_preserves_them() {
+    use crate::data::{Attributes, DataAttributes};
+    use gfx_ui::{
+        elements::Empty,
+        macros::component,
+        var::{State, StateCell},
+    };
+    #[component(hierarchy:root {bar})]
+    struct Scene {
+        #[child]
+        root: ScrollArea<Empty>,
+        #[child]
+        bar: DataAttributes<ScrollBar>,
+    }
+    with_build_context(|ctx| {
+        let mut s = Scene::build(ctx).unwrap();
+        s.root.width(px(200.)).height(px(100.));
+        let theme = Theme::default();
+        s.root.configure(ctx, &theme, Default::default()).unwrap();
+        let keep = StateCell::new(false);
+        s.bar
+            .root
+            .configure(
+                ctx,
+                &theme,
+                &s.root.context(),
+                ScrollBarProps {
+                    orientation: ScrollOrientation::Horizontal,
+                    keep_mounted_source: Some(&keep),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        s.bar
+            .configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "application-rail")),
+            )
+            .unwrap();
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&s.get_base().get_redraw_signal()),
+        );
+        crate::test_frames::idle(s.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(
+            !reading.contains(ctx, s.bar.id(), "slot"),
+            "a source bar returning null has no attributes, including caller aliases"
+        );
+        assert!(!reading.contains(ctx, s.bar.root.thumb().id(), "slot"));
+        s.bar.automation_id("application-rail").visible(true);
+        let snapshot = crate::test_frames::idle(s.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(
+            !snapshot
+                .nodes
+                .iter()
+                .any(|n| n.automation_id.as_deref() == Some("application-rail") && n.visible),
+            "a visibility override cannot paint a source part returning null"
+        );
+        keep.set(true);
+        crate::test_frames::idle(s.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(reading.matches(ctx, s.bar.id(), "slot", "application-rail"));
+        assert!(reading.matches(ctx, s.bar.root.thumb().id(), "slot", "scroll-area-thumb"));
+        s.bar.visible(false);
+        crate::test_frames::idle(s.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(
+            reading.matches(ctx, s.bar.id(), "slot", "application-rail"),
+            "CSS-like hiding does not unmount a kept part"
+        );
+        keep.set(false);
+        crate::test_frames::idle(s.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(!reading.contains(ctx, s.bar.id(), "slot"));
     });
 }

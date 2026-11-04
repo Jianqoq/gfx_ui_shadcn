@@ -144,14 +144,13 @@ fn build<C: Widget + StyleExt + 'static>(
             .translate(&bindings.cell([s.dependency()], move || {
                 Affine::translate(s.get_val().translation())
             }));
-        let (snapshot, horizontal) = (context.0.snapshot.clone(), context.0.horizontal.clone());
-        inner.corner.visible(&bindings.cell(
-            [snapshot.dependency(), horizontal.dependency()],
-            move || {
+        let snapshot = context.0.snapshot.clone();
+        inner
+            .corner
+            .visible(&bindings.cell([snapshot.dependency()], move || {
                 let (x, y) = snapshot.get_val().has_overflow();
-                x && y && horizontal.get_val()
-            },
-        ));
+                x && y
+            }));
         let handle = inner.viewport.interaction_handle();
         let s = context.0.snapshot.clone();
         bindings.watch(&s, move |s| {
