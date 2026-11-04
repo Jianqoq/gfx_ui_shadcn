@@ -430,3 +430,80 @@ The independent release checkpoint uses the published Core f3e9efad with officia
 and Taffy dependencies: 682 release tests pass with three existing ignores, including the real
 source-install consumer, and formatting plus strict workspace/all-target Clippy pass. This is a
 measurement regression fix; Native Select remains in_progress until its other fidelity gates pass.
+
+
+## Inherited FieldSet availability and complete inline opacity — 2026-11-04
+
+The native select now reads disabled FieldSet ancestry through the shared
+window-local scope. Its actual disabled view and form participation combine that
+state with the caller's own property. `context().state().disabled` remains the
+original authored cell. A first legend skips its own FieldSet's content scope but
+still inherits a disabled outer FieldSet. Inherited changes reach control/form
+reads synchronously after topology preparation, without waiting for another
+layout or modifying selectedness. Reconfiguration and owner retirement use the
+existing owned model subscriptions.
+
+The failed-first regressions exposed the root cause: the old FieldSet interaction
+gate hid availability in the UI but NativeSelect still submitted body entries and
+participated in required validation. NativeSelect now projects inherited native
+availability itself. Barred validation and intrinsic validity remain distinct:
+a disabled required-empty select keeps `valueMissing=true` and `valid=false`,
+but `willValidate=false` omits it from the owning form's validity check. Native
+programmatic value/index changes and reset remain allowed while disabled.
+
+The independent pinned browser scene in `reference/fieldset-select.tsx` covers
+six single/multiple cases across Nova/Vega and light/dark: 24 scenes / 312 states.
+It includes disabled selected options, required placeholders/empty multiple values,
+nested disabled ancestry, first-legend exceptions, repeated flags, DOM setters
+and reset. `tests/fieldset_select.rs` verifies source hashes and compares actual
+retained components; its shared scene also runs as the `fieldset_select` example.
+The real-window driver reads actual model/form data and Core disabled/focus
+capabilities independently, so a parent hit gate cannot impersonate native input
+participation. Input/change callbacks are observed; they are not predicted from
+source answers.
+
+Screenshot review found a second root cause: only the main surface had opacity,
+leaving the separately painted chevron and inline option list opaque. NativeSelect
+now uses the existing public Opacitable recording scope around the complete inline
+paint, closing it on success, retry or error. The native single-select popup remains
+a separate paint pass, matching its independent native window. There is no icon
+color compensation or layout-box clip. A failed-first screenshot regression saw
+unchanged native chevron contrast (about 1x) where the browser has about 0.5x;
+all 12 disabled-chevron comparisons now pass across both styles and modes. The
+checker measures each renderer's actual stroke before/after against its local
+background, tolerating raster/byte rounding rather than requiring identical glyph
+coverage. It also checks complete opaque canvases and all expected frame sizes.
+
+```shell
+node reference/capture-fieldset-select.mjs
+cargo test --release --locked --features dx12 --test fieldset_select
+cargo build --release --locked --features dx12 --example fieldset_select
+python tools/capture_fieldset_select.py --exe <release-fieldset_select.exe>
+```
+
+The actual-window report covers all 24 scenes / 312 states plus 12 frame pairs and
+12 disabled-chevron pixel comparisons. This is scoped acceptance: full raster,
+wrapper geometry/baseline, popup input behavior and portal ancestry boundaries
+remain separate gates. Generic FieldSet/Field/FieldLabel interaction gates still
+await all native control participants. No component is promoted to verified.
+
+
+The final checkpoint passes 739 workspace Release tests (3 existing ignores across
+70 suites), formatting and strict workspace/all-target Release Clippy. A newly
+built executable repeats the entire actual-window matrix with zero recorded-scope
+differences; see [native FieldSet/select report](screenshots/fieldset-native-select.json).
+The shared capture runner now accepts an explicit per-component case environment
+name rather than hardcoding Slider. Its existing Slider/Form caller is independently
+rerun after that change: [34 scenes / 374 states](screenshots/fieldset-select-slider-form-regression.json),
+with zero differences in its recorded scope. Binary hashes are recorded after
+these final builds and checked unchanged throughout each capture.
+
+Native and official disabled control examples (the first legend stays enabled):
+
+| Native Nova light | Official Nova light |
+| --- | --- |
+| ![Native](screenshots/native-fieldset-select-nova-light-disabled.png) | ![Official](screenshots/browser-fieldset-select-nova-light-disabled.png) |
+
+| Native Vega dark | Official Vega dark |
+| --- | --- |
+| ![Native](screenshots/native-fieldset-select-vega-dark-disabled.png) | ![Official](screenshots/browser-fieldset-select-vega-dark-disabled.png) |

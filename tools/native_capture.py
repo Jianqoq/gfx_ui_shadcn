@@ -16,7 +16,7 @@ def binary_hash(path):
         return hashlib.file_digest(binary, "sha256").hexdigest()
 
 
-def run_matrix(source_name, prefix, key_fields, comparator):
+def run_matrix(source_name, prefix, key_fields, comparator, *, case_env):
     parser = argparse.ArgumentParser(description="Capture and compare the complete native matrix.")
     parser.add_argument("--exe", required=True, type=Path, help="Release native example binary")
     args = parser.parse_args()
@@ -32,8 +32,8 @@ def run_matrix(source_name, prefix, key_fields, comparator):
             raise ValueError("native report path escapes artifacts")
         report.unlink(missing_ok=True)
         env = os.environ.copy()
-        env.update(SHADCN_CAPTURE="1", SHADCN_STYLE=case["style"],
-                   SHADCN_MODE=case["mode"], SHADCN_SLIDER_CASE=case["name"])
+        env.update(SHADCN_CAPTURE="1", SHADCN_STYLE=case["style"], SHADCN_MODE=case["mode"])
+        env[case_env] = case["name"]
         with (ARTIFACTS / f"{prefix}-{identity}.log").open("w", encoding="utf-8") as log:
             subprocess.run([str(exe)], cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
                            check=True, timeout=60)

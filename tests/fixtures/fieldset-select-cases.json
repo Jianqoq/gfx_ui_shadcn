@@ -1,0 +1,44 @@
+[
+  {
+    "name": "single-selected",
+    "multiple": false,
+    "required": false,
+    "value": "b"
+  },
+  {
+    "name": "single-required-empty",
+    "multiple": false,
+    "required": true,
+    "value": ""
+  },
+  {
+    "name": "single-required-disabled-value",
+    "multiple": false,
+    "required": true,
+    "value": "c"
+  },
+  {
+    "name": "multiple-selected",
+    "multiple": true,
+    "required": false,
+    "value": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "name": "multiple-required-empty",
+    "multiple": true,
+    "required": true,
+    "value": []
+  },
+  {
+    "name": "multiple-disabled-value",
+    "multiple": true,
+    "required": true,
+    "value": [
+      "a",
+      "c"
+    ]
+  }
+]

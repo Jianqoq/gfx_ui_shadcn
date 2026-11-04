@@ -121,7 +121,7 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
 
     let d = view.disabled.clone();
     s.inner
-        .surface
+        .root
         .opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
     let a = s.interaction.state.clone();
     let t = theme.tokens.clone();

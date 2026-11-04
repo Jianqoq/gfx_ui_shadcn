@@ -168,9 +168,10 @@ through every state; an extra regression reads immediately before another frame.
 The fixture's button click log and opacity are browser evidence, not yet a complete
 72-state actual-window native interaction/pixel comparison.
 
-Whole-subtree gates in FieldSet/Field/FieldLabel still remain pending migration of
-all native control participants (including NativeSelect and hidden checkable
-inputs). They are not correct for a span/div descendant. Physical label/track
+Whole-subtree gates in FieldSet/Field/FieldLabel still await the remaining native
+participants, including hidden checkable inputs. Those gates incorrectly disable
+a span/div descendant. NativeSelect now also participates; its independent matrix
+and complete-inline-opacity fix are documented in native-select.md. Physical label/track
 behavior, portal ancestry boundaries and the complete native Field acceptance
 matrix remain open. This checkpoint does not promote any component to verified.
 

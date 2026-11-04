@@ -69,6 +69,7 @@ struct Inner {
     initialized: Cell<bool>,
     published: Cell<u64>,
     view: View,
+    fieldset: crate::fieldset::Reading,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
     cursor: Cell<Option<ElementId>>,
@@ -149,6 +150,7 @@ impl Model {
             initialized: Cell::new(false),
             published: Cell::new(0),
             view: View::default(),
+            fieldset: crate::fieldset::Reading::new(ctx, root)?,
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
             cursor: Cell::new(None),
@@ -221,7 +223,9 @@ impl Model {
             }
         });
         self.0.bindings.on_retire(move || drop(watch));
+        let inherited = self.0.fieldset.source();
         for source in [
+            &inherited,
             &state.multiple,
             &state.disabled,
             &state.required,
@@ -240,6 +244,10 @@ impl Model {
         self.invalidate();
         Ok(())
     }
+    /// Native :disabled includes disabled fieldset ancestors, unlike the authored property.
+    fn disabled(&self, state: &NativeSelectState) -> bool {
+        state.disabled.get_val() || self.0.fieldset.is_disabled()
+    }
     fn flags_changed(&self) {
         self.refresh_availability();
         if let Ok(c) = self.configuration() {
@@ -252,7 +260,7 @@ impl Model {
                 .borrow_mut()
                 .set_multiple(s.multiple.get_val());
             self.0.view.multiple.set_if_changed(s.multiple.get_val());
-            self.0.view.disabled.set_if_changed(s.disabled.get_val());
+            self.0.view.disabled.set_if_changed(self.disabled(&s));
             self.0.view.required.set_if_changed(s.required.get_val());
             self.0.view.invalid.set_if_changed(s.invalid.get_val());
             if s.multiple.get_val() {
@@ -293,9 +301,12 @@ impl Model {
         let state = self.configuration()?.state;
         let s = self.0.selection.borrow();
         let missing = s.value_missing(state.required.get_val());
+        // A disabled ancestor omits successful entries and bars validation, but it must not
+        // erase selectedness, the caller's own flag, or the select's valueMissing validity bit.
+        let disabled = self.disabled(&state);
         Ok(NativeSelectFormSnapshot {
-            entries: s.entries(name, state.disabled.get_val()),
-            will_validate: !state.disabled.get_val(),
+            entries: s.entries(name, disabled),
+            will_validate: !disabled,
             value_missing: missing,
             valid: !missing,
         })

@@ -1,0 +1,27 @@
+{
+  "native_scenes": 24,
+  "native_states": 312,
+  "source_scenes": 24,
+  "full_matrix_complete": true,
+  "recorded_scope_differences": 0,
+  "differences": [],
+  "frame_pairs": 12,
+  "disabled_chevron_checks": 12,
+  "reference_sha256": "bfc60f718ad60759e523a7f40a231be35ac1219440de8a4b1fb872182624ddb7",
+  "full_component_parity": false,
+  "scope": [
+    "native selectedness and programmatic setters/reset",
+    "own versus inherited disability",
+    "real Core disabled/focus capabilities",
+    "form entries/constraints",
+    "input/change callbacks",
+    "disabled chevron pixel contrast"
+  ],
+  "not_compared": [
+    "full raster equality",
+    "wrapper geometry/baseline",
+    "native popup interactions",
+    "portal ancestry boundaries"
+  ],
+  "native_binary_sha256": "23ac0583c0d6221ff57fe97b39122b0300f4119200b7a17ef4f2e7f52011b23e"
+}

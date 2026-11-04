@@ -3,4 +3,4 @@ from native_capture import run_matrix
 
 if __name__ == "__main__":
     run_matrix("slider-form-browser.json", "native-slider-form", ("style", "name"),
-               "compare_slider_forms.py")
+               "compare_slider_forms.py", case_env="SHADCN_SLIDER_CASE")

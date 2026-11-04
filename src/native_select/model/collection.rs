@@ -3,6 +3,7 @@ use super::*;
 impl Model {
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        self.0.fieldset.prepare(ctx)?;
         if self.0.configuration.borrow().is_none() {
             return Ok(());
         }

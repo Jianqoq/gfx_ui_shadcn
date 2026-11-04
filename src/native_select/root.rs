@@ -7,7 +7,9 @@ use super::{NativeSelectContext, NativeSelectEvents, NativeSelectState, model::M
 use crate::{bindings::Bindings, interaction::Control, native_alias::native_alias, theme::Theme};
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget, WidgetTraceNode},
+    build::{
+        BuildContext, Opacitable, RecordingResultExt, RecordingScopeExt, Widget, WidgetTraceNode,
+    },
     elements::{DynChildren, Rect, Svg, Text},
     layout::StyleExt,
     lib::{
@@ -49,7 +51,6 @@ struct Surface<W: Widget + StyleExt + 'static> {
     #[child]
     pub root: Rect,
     #[child]
-    #[opacity]
     pub surface: Rect,
     #[child]
     #[opacity]
@@ -257,11 +258,20 @@ fn render<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     v: &mut NativeSelect<W>,
     ctx: &mut gfx_ui::build::RenderCtx,
 ) -> gfx_ui::build::Recording {
-    v.inner.render(ctx)?;
-    if v.model.view().multiple.get_val() {
-        ctx.render_widget(v.inner.list.as_mut())?;
+    if !v.inner.root.begin_opacity(ctx).recording()? {
+        return gfx_ui::build::Recording::Continue(());
     }
-    ctx.render_widget(v.inner.arrow.as_mut())
+    // The wrapper's CSS opacity covers the select, overflow ring, inline options and
+    // separately painted chevron. Fading only the surface left the latter two opaque.
+    // The native single-select popup is a separate pass and remains outside this group.
+    let paint = (|| {
+        v.inner.render(ctx)?;
+        if v.model.view().multiple.get_val() {
+            ctx.render_widget(v.inner.list.as_mut())?;
+        }
+        ctx.render_widget(v.inner.arrow.as_mut())
+    })();
+    paint.finish_scope(|| v.inner.root.end_opacity(ctx))
 }
 fn render_portals<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     v: &mut NativeSelect<W>,
