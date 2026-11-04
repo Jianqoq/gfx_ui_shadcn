@@ -322,6 +322,12 @@ project's official dependency unchanged; no fix branch has been adopted and no i
 submitted. The draft below can be copied into an upstream issue after rechecking the then-current
 upstream revision.
 
+**Upstream recheck (2026-11-04):** Official main
+`b07cb90a872cb9fec7fea1c72d734f81907fe3ad` still reproduces this bug in the standalone Release
+program. An existing same-cause [PR #521](https://github.com/pop-os/cosmic-text/pull/521) was closed
+without merging. Review the [upstream investigation](cosmic-text-rtl-upstream-status.md) before
+filing a new issue; it records the fresh output, exact source locations and related reports.
+
 **Suggested title:** Forced RTL Latin text: initial word has zero measured width and negative
 Left/End glyph positions.
 
