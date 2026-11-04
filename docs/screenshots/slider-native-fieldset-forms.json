@@ -1,0 +1,18 @@
+{
+  "native_scenes": 34,
+  "native_states": 374,
+  "source_scenes": 34,
+  "full_matrix_complete": true,
+  "recorded_scope_differences": 0,
+  "differences": [],
+  "full_component_parity": false,
+  "reference_sha256": "9dc585543b3bf713309799b6521351555d46228ef1d4ecc349a122c84b15cc79",
+  "scope": [
+    "form entries/constraints",
+    "input values",
+    "raw numeric semantics",
+    "controlled value and callbacks",
+    "native reset/owner/step changes"
+  ],
+  "native_binary_sha256": "f9097db35322052813d9b14fb775c612de35d7101dd622c9c9642e2745a4ed7d"
+}

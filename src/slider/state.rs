@@ -144,6 +144,8 @@ pub struct SliderSnapshot {
     pub thumb_count: usize,
     pub scale: SliderScale,
     pub disabled: bool,
+    /// Effective native range disablement; fieldset inheritance does not disable the div Control.
+    pub input_disabled: bool,
     pub orientation: SliderOrientation,
     pub css_direction: Direction,
     pub dragging: bool,
@@ -189,6 +191,7 @@ impl SliderSnapshot {
             && self.scale.same_property(other.scale)
             && self.thumb_count == other.thumb_count
             && self.disabled == other.disabled
+            && self.input_disabled == other.input_disabled
             && self.orientation == other.orientation
             && self.css_direction == other.css_direction
             && self.dragging == other.dragging

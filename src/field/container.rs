@@ -15,6 +15,7 @@ use gfx_ui::{
     semantics::SemanticRole,
     var::StateCell,
 };
+use std::{cell::Cell, rc::Rc};
 fn gap(
     scope: &Bindings,
     theme: &Theme,
@@ -30,7 +31,7 @@ fn gap(
         })
     })
 }
-#[component(hierarchy:root {legend content},initialize:initialize)]
+#[component(hierarchy:root {legend content},initialize:initialize,prepare:prepare)]
 pub struct FieldSet {
     #[child]
     pub root: Rect,
@@ -43,11 +44,22 @@ pub struct FieldSet {
     bindings: Bindings,
     #[default(FieldSetContext::default())]
     context: FieldSetContext,
+    #[default(None)]
+    availability: Option<crate::fieldset::Scope>,
 }
 impl FieldSet {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.legend.visible(false);
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        self.availability = Some(crate::fieldset::Scope::new(
+            ctx,
+            self.root.as_ref(),
+            self.content.as_ref(),
+        )?);
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.availability.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> &FieldSetContext {
         &self.context
@@ -84,11 +96,28 @@ impl FieldSet {
                 },
             ));
         let disabled = disabled.cloned().unwrap_or_default();
+        let inherited = self.availability.as_ref().unwrap().inherited();
+        let combined = self
+            .bindings
+            .cell([disabled.dependency(), inherited.dependency()], move || {
+                disabled.get_val() || inherited.get_val()
+            });
         let output = self.context.disabled.clone();
+        let descendants = self.availability.as_ref().unwrap().descendants();
         let available = self.content.interaction_handle();
-        self.bindings.watch(&disabled, move |value| {
-            output.set_if_changed(value);
-            available.set_enabled(!value)
+        let current = combined.as_state().clone();
+        let source = current.clone();
+        let active = Rc::new(Cell::new(true));
+        let live = active.clone();
+        self.bindings.on_retire(move || live.set(false));
+        self.bindings.watch(&source, move |value| {
+            // Descendant signals can reverse/rebind this fieldset while propagation is running.
+            // Publish only the still-current value, after input state, with no later stale writes.
+            available.set_enabled(!value);
+            descendants.set_if_changed(crate::fieldset::Disabled(value));
+            if active.get() && current.get_val() == value {
+                output.set_if_changed(value);
+            }
         });
     }
 }

@@ -34,6 +34,11 @@ fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
     use sha2::{Digest, Sha256};
     for (scenes, states, text) in [
         (
+            48,
+            432,
+            include_str!("../../../../tests/fixtures/slider-field-browser.json"),
+        ),
+        (
             20,
             400,
             include_str!("../../../../tests/fixtures/slider-paint-browser.json"),

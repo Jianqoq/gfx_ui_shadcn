@@ -50,6 +50,7 @@ struct Inner {
     dragging: Cell<bool>,
     captured: StateCell<bool>,
     direction: StateCell<Direction>,
+    fieldset: crate::fieldset::Reading,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
 }
@@ -84,6 +85,7 @@ impl Model {
         root: &impl Widget,
         direction: StateCell<Direction>,
     ) -> gfx_ui::errors::Result<Self> {
+        let fieldset = crate::fieldset::Reading::new(ctx, root)?;
         let model = Self(Rc::new(Inner {
             alive: Cell::new(true),
             owner: root.id(),
@@ -97,6 +99,7 @@ impl Model {
             dragging: Cell::new(false),
             captured: StateCell::new(false),
             direction,
+            fieldset,
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
         }));
@@ -174,8 +177,18 @@ impl Model {
                 }
             }),
         );
+        // Native input inheritance changes focus/form participation, not the enabled div's gesture.
+        let weak = self.context();
+        self.0.bindings.watch(&self.0.fieldset.source(), move |_| {
+            if let Ok(model) = weak.model() {
+                model.invalidate();
+            }
+        });
         self.invalidate();
         self.prepare()
+    }
+    pub fn prepare_fieldset(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.0.fieldset.prepare(ctx)
     }
     fn invalidate(&self) {
         self.0.dirty.set(true);
@@ -196,6 +209,7 @@ impl Model {
             values,
             scale,
             disabled: state.disabled.get_val(),
+            input_disabled: state.disabled.get_val() || self.0.fieldset.is_disabled(),
             orientation: state.orientation.get_val(),
             css_direction: state.css_direction.get_val(),
             dragging: self.0.dragging.get(),
@@ -297,7 +311,7 @@ impl Model {
         Ok(s.values.get(index).map(|value| ThumbReading {
             value: *value,
             scale: s.scale,
-            disabled: s.disabled,
+            disabled: s.input_disabled,
             orientation: s.orientation,
         }))
     }

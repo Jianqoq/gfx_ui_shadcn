@@ -724,3 +724,54 @@ scenes / 660 states with zero differences in its recorded scope. The pixel rerun
 still has the same 27 remaining shadow samples out of 4,356; no tolerance or
 expected source image changes. The 432 Field/form source states above remain an
 independent oracle awaiting complete native interaction acceptance.
+
+
+## Native fieldset input propagation — 2026-11-04
+
+A failed-first native comparison showed that disabling a containing FieldSet still
+returned both range entries and allowed validation: the old parent interaction gate
+affected hit/focus capability but never the input's successful-entry/constraint state.
+`SliderSnapshot` now separates authored `disabled` from effective `input_disabled`.
+Numeric semantics, focus targets and form projection use the latter; opacity,
+pointer proposals and gesture cancellation continue using the Root's own flag.
+The caller's SliderState is never rewritten to impersonate inherited HTML state.
+
+A window-local fieldset scope reuses the existing nonvisual provider machinery.
+Only FieldSet content provides its combined own/outer disability. Its first legend
+inherits an outer fieldset, but skips its own FieldSet's content scope. Live source
+changes propagate to range snapshots immediately, including submission before the
+next frame. Topology refresh remains keyed to structure/context revisions, and all
+memberships/subscriptions retire with their native owner/window.
+
+The native projection test now compares all 48 official Field scenes / 432 states
+for entries, validity, validation participation and effective input disablement.
+Separate regressions cover first-legend exceptions under nested disabled fieldsets,
+source replacement, repeated disable/enable, immediate reads and preservation of
+raw values and authored flags. The Field source oracle joins the hash-integrity
+regression alongside the existing source matrices.
+
+
+Two additional failed-first regressions caught public disability notifications being
+emitted before descendant input state and the legacy gate were updated. A callback
+could read the previous FormData or re-enable its source only to have an older outer
+callback disable it again. FieldSet now updates internal capabilities/input state
+before publishing its public context signal, with no writes after that notification.
+This fixes publication ordering and reentrancy rather than delaying a form read.
+Descendant notifications are application callbacks too: separate
+failed-first tests reverse the ancestor or replace its source while propagation is
+running. Before final publication the emitter now checks both its binding lifetime
+and current combined value, so a superseded callback cannot restore its old state.
+
+This completes the range-input propagation seam, not the complete Field UI gate.
+The old whole-subtree interaction gates in FieldSet/Field/FieldLabel still need to
+be replaced with participation by native controls; they must not be silently removed
+while ordinary inputs still rely on them. That migration, label association, physical
+track/label interactions, detached portal boundaries and the full 432-state native
+window sequence remain required work. No registry entry is promoted by this slice.
+
+The fieldset propagation checkpoint passes 733 workspace Release tests (3 existing
+ignores, 68 suites), formatting and strict workspace/all-target Release Clippy.
+The fresh [native form report](screenshots/slider-native-fieldset-forms.json) repeats
+all 34 ordinary form scenes / 374 states with zero differences in its recorded
+scope. The 48-scene / 432-state new fieldset projection is a native semantic test;
+it does not replace the still-required physical Field/label/track window sequence.

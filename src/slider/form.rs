@@ -25,7 +25,9 @@ impl SliderContext {
         let mut input_values = Vec::with_capacity(snapshot.thumb_count);
         let mut error = None;
         let mut invalid_thumb = None;
-        let will_validate = !snapshot.disabled && snapshot.thumb_count != 0;
+        // Inherited fieldset disablement bars the actual range inputs from validity and FormData.
+        // The Control div's own disabled flag alone cannot describe that native input state.
+        let will_validate = !snapshot.input_disabled && snapshot.thumb_count != 0;
         for ordinal in 0..snapshot.thumb_count {
             let index = if matches!(snapshot.value, SliderValue::Array(_)) {
                 ordinal
@@ -50,7 +52,7 @@ impl SliderContext {
             input_values.push(projected.value);
         }
         let entries = name
-            .filter(|n| !snapshot.disabled && !n.is_empty())
+            .filter(|n| !snapshot.input_disabled && !n.is_empty())
             .map_or_else(Vec::new, |name| {
                 input_values
                     .iter()
