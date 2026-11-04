@@ -9,7 +9,7 @@ published separately and consumed through an ordinary Git revision.
 The dependency direction can remain `gfx_ui -> gfx_motion`; the independent motion crate
 must not depend on UI or OS types. A `Motion<W>` adapter belongs in the UI layer. Do not
 introduce a `#[motion]` attribute. Native nodes retain identity and window-local ownership.
-The private port currently pins published Core `2fe48ec3709d995431abbbb61cbadfea28329c0e`;
+The private port currently pins published Core `afb0c35829ab23f19416a9b568af40c612235b04`;
 new APIs require a published commit before updating that ordinary Git dependency.
 
 Required integration semantics:
@@ -87,3 +87,21 @@ existing hover policy until release. Only actual input requests reconciliation; 
 drag or value event is emitted. Its failed-first native moving-thumb regression, wheel case and
 capture-preservation case pass, alongside all 1,416 Core Release tests including doctests (one
 existing ignore), formatting and strict all-target Release Clippy.
+
+
+## Unbounded subtree opacity
+
+Published Core `afb0c35829ab23f19416a9b568af40c612235b04` and Tileink
+`7660d7a6c900b8bcd1668e92f274acda7fea63ff` keep descendant paint when an opacity
+owner has a smaller layout box. Ordinary Rect/Callout alpha uses an unmasked
+`OpacityGroup`; intentional clipping and backdrop sampling remain independent.
+This fixes the disabled Slider Control clipping its larger thumbs and rings.
+Core changes are isolated on `codex/subtree-opacity`, preserving the separate
+Motion worktree's ownership. This follows the shared input commits without
+changing observer or motion APIs.
+
+Opacity revisions track alpha, not descendant layout. Descendant scene revisions
+and transforms supply their own damage; group output/cache domains must retain
+all actual paint through consecutive alpha updates. Animation integration must
+preserve this contract and must not replace it with per-leaf alpha or layout-box
+masking.

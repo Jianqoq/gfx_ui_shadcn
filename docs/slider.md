@@ -605,3 +605,59 @@ source-image reuse is used to hide the rendering defect.
 
 The complete Slider and complete registry port remain in progress; no entry is promoted by
 these bounded input and settled-paint checks.
+
+
+## Native subtree opacity checkpoint — 2026-11-04
+
+The private port now pins published Core `afb0c35829ab23f19416a9b568af40c612235b04`
+and Tileink `7660d7a6c900b8bcd1668e92f274acda7fea63ff`. Rect and Callout fade their
+complete descendant paint through an unmasked opacity group. The Control's four/six-pixel
+layout is preserved; larger thumbs, rings, text and shadows remain visible without an implicit
+layout-sized clip. Explicit clips and backdrop sampling keep their own boundaries.
+
+A second failed-first regression caught an empty retained layer shell replacing the actual
+subtree output domain during parameter patches. Consecutive alpha changes could then leave
+old pixels. The published materializer resolves the installed subtree for damage, spatial
+output and structural ordering. Unmasked groups retain one source surface, allocate no mask,
+and preserve unaffected tiles during partial updates. This fixes the rendering causes rather
+than changing Slider layout, paint colors or source parameters.
+
+Core passes 1,409 Release tests (one existing ignore), formatting and strict all-target Release
+Clippy. Tileink passes 1,036 ordinary Release tests; 51 actual DX12 renderer tests and the new
+DX12/Vulkan matrices cover overlapping children, local filters, nested groups, partial cached
+updates, movement and explicit clipping. All 1,712 native SVG images match an unmodified build
+on the same host byte for byte. Stored repository PNG differences reproduce on that unchanged
+build; no reference PNG is updated. The public
+[SVG comparison record](https://github.com/Jianqoq/tileink/blob/7660d7a6c900b8bcd1668e92f274acda7fea63ff/docs/native/opacity-groups-svg-check.json)
+records that separate baseline.
+
+The freshly linked private implementation passes 724 workspace Release tests (three existing
+ignores), formatting and strict workspace/all-target Release Clippy. All 64 pinned components /
+387 exports retain their source integrity. Six numeric/evidence checker regressions and four
+pixel-checker regressions also pass.
+
+Actual native acceptance repeats all 2,910 states against the independent official captures:
+20 press scenes / 660 states, 20 focus/overlap scenes / 400 states, 34 form scenes / 374 states,
+24 late-mount scenes / 176 states and 100 interaction scenes / 1,300 states, with zero differences
+in their recorded scopes. The [press](screenshots/slider-native-opacity-press.json),
+[focus](screenshots/slider-native-opacity-paint.json),
+[form](screenshots/slider-native-opacity-forms.json),
+[lifecycle](screenshots/slider-native-opacity-lifecycle.json) and
+[interaction](screenshots/slider-native-opacity-interaction.json) reports retain the exact
+source and executable identities. A [complete representative packet](screenshots/slider-native-opacity-range.json)
+retains the phase data; the selected real framebuffers below are copied unchanged.
+
+The [pixel comparison](screenshots/slider-native-opacity-pixels.json) removes all 300 disabled
+clipping mismatches from the prior checkpoint. Of 4,356 samples, 27 mismatches remain, all in
+three coincident light Vega thumbs during three phases: the source is white and native shadow
+tails are three RGB levels darker. The tolerance remains two. This narrow ring-interior check
+still does not prove complete shadow/raster, motion, high-DPI, locale/value text, invalid-submit
+focus or full Field integration. Slider remains in progress and is not source-install eligible.
+
+![Native disabled subtree after the opacity fix](screenshots/slider-native-opacity-disabled.png)
+![Official disabled subtree](screenshots/slider-browser-opacity-disabled.png)
+![Native coincident Vega thumbs — remaining shadow samples](screenshots/slider-native-opacity-vega-three.png)
+![Official coincident Vega thumbs](screenshots/slider-browser-opacity-vega-three.png)
+
+The original library retirement and complete registry migration remain active. This checkpoint
+does not promote a whole component or claim full port completion.

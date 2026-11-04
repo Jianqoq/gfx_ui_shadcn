@@ -1,0 +1,1198 @@
+{
+  "capture_completed": true,
+  "full_component_parity": false,
+  "mode": "light",
+  "name": "range",
+  "phases": [
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-initial.png",
+      "op": "initial",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 93.5999984741211,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 20.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 247.60000610351562,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 70.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-press.png",
+      "op": "press",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 93.5999984741211,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 20.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 247.60000610351562,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 70.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-away.png",
+      "op": "away",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 100.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-release.png",
+      "op": "release",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 100.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-leave.png",
+      "op": "leave",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 100.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-track-down.png",
+      "op": "track-down",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 40.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-track-away.png",
+      "op": "track-away",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-track-up.png",
+      "op": "track-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-right-press.png",
+      "op": "right-press",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-right-away.png",
+      "op": "right-away",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-right-up.png",
+      "op": "right-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-middle-press.png",
+      "op": "middle-press",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-middle-away.png",
+      "op": "middle-away",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-middle-up.png",
+      "op": "middle-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-mixed-left.png",
+      "op": "mixed-left",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-mixed-right.png",
+      "op": "mixed-right",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-mixed-left-up.png",
+      "op": "mixed-left-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-mixed-right-up.png",
+      "op": "mixed-right-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-post-mixed-away.png",
+      "op": "post-mixed-away",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-outside-right.png",
+      "op": "outside-right",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-outside-left.png",
+      "op": "outside-left",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-outside-move.png",
+      "op": "outside-move",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-outside-right-up.png",
+      "op": "outside-right-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-outside-left-up.png",
+      "op": "outside-left-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-captured-left.png",
+      "op": "captured-left",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": true,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-captured-right.png",
+      "op": "captured-right",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-captured-left-up.png",
+      "op": "captured-left-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-captured-move.png",
+      "op": "captured-move",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-captured-right-up.png",
+      "op": "captured-right-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-disabled.png",
+      "op": "disabled",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-disabled-press.png",
+      "op": "disabled-press",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-disabled-away.png",
+      "op": "disabled-away",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    },
+    {
+      "frame": "artifacts/native-slider-press-nova-light-range-disabled-up.png",
+      "op": "disabled-up",
+      "state": {
+        "control": {
+          "box": {
+            "height": 4.0,
+            "width": 320.0,
+            "x": 32.0,
+            "y": 48.0
+          }
+        },
+        "thumbs": [
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 155.1999969482422,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 40.0
+          },
+          {
+            "box": {
+              "height": 12.0,
+              "width": 12.0,
+              "x": 340.0,
+              "y": 44.0
+            },
+            "focused": false,
+            "now": 100.0
+          }
+        ]
+      }
+    }
+  ],
+  "reference_sha256": "6ed43fab4a7d90f377216e2a7d9f30d0bfc414d9578dbb7c505e7448d82f97b0",
+  "style": "nova"
+}

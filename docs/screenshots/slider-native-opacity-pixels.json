@@ -1,0 +1,663 @@
+{
+  "native_scenes": 20,
+  "source_scenes": 20,
+  "full_matrix_complete": true,
+  "samples": 4356,
+  "differences": [
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 0,
+      "xy": [
+        191,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 0,
+      "xy": [
+        192,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 0,
+      "xy": [
+        193,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 1,
+      "xy": [
+        191,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 1,
+      "xy": [
+        192,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 1,
+      "xy": [
+        193,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 2,
+      "xy": [
+        191,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 2,
+      "xy": [
+        192,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "initial",
+      "thumb": 2,
+      "xy": [
+        193,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 0,
+      "xy": [
+        343,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 0,
+      "xy": [
+        344,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 0,
+      "xy": [
+        345,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 1,
+      "xy": [
+        343,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 1,
+      "xy": [
+        344,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 1,
+      "xy": [
+        345,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 2,
+      "xy": [
+        343,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 2,
+      "xy": [
+        344,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-right",
+      "thumb": 2,
+      "xy": [
+        345,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 0,
+      "xy": [
+        343,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 0,
+      "xy": [
+        344,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 0,
+      "xy": [
+        345,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 1,
+      "xy": [
+        343,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 1,
+      "xy": [
+        344,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 1,
+      "xy": [
+        345,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 2,
+      "xy": [
+        343,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 2,
+      "xy": [
+        344,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    },
+    {
+      "case": [
+        "vega",
+        "light",
+        "three"
+      ],
+      "phase": "captured-left-up",
+      "thumb": 2,
+      "xy": [
+        345,
+        41
+      ],
+      "source_rgb": [
+        255,
+        255,
+        255
+      ],
+      "native_rgb": [
+        252,
+        252,
+        252
+      ],
+      "max_error": 3
+    }
+  ],
+  "difference_count": 27,
+  "reference_sha256": "6ed43fab4a7d90f377216e2a7d9f30d0bfc414d9578dbb7c505e7448d82f97b0",
+  "full_component_parity": false,
+  "scope": "actual scale-one pixels inside the outside ring; does not prove full raster, complete shadows or motion",
+  "native_binary_sha256": "b3b4776c8c9456437372e50fc0383942b162378ade7405d970059fb1582ebdab",
+  "core_revision": "afb0c35829ab23f19416a9b568af40c612235b04",
+  "tileink_revision": "7660d7a6c900b8bcd1668e92f274acda7fea63ff"
+}

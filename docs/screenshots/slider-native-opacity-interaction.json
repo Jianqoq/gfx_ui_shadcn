@@ -1,0 +1,12 @@
+{
+  "scenes": 100,
+  "states": 1300,
+  "expected_scenes": 100,
+  "coverage_matches": true,
+  "difference_count": 0,
+  "differences": [],
+  "full_component_parity": false,
+  "scope": "Root/control/track/range/thumb boxes; raw numeric semantics; disabled/focus/dragging/direction; controlled property and callback order. Excludes form/reset, hidden input, locale, paint, motion and high DPI.",
+  "native_binary_sha256": "9ed7799d09ad63e7f9181cabf7ae92cf484ff6a22508a60cd3ba10f71111bd6a",
+  "reference_sha256": "f00b5f5dc1a9c4c68f2993077506bfaf0d782a3cf8f44044688d429a081b86d7"
+}
