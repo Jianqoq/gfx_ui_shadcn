@@ -22,6 +22,7 @@ use gfx_ui::{
     prelude::*,
     props::BorderRadius,
     scene::scene_ctx::SceneCtx,
+    semantics::SemanticRole,
     var::StateCell,
 };
 use std::{cell::RefCell, rc::Rc};
@@ -144,8 +145,11 @@ impl Slider {
         let theme = &skin;
         self.name = props.accessible_name.to_owned();
         self.configured = None;
+        // Base UI Root is a group distinct from its nested, focusable range inputs.
+        // Leaving it generic loses the source's composite accessibility boundary.
         self.inner
             .root
+            .semantic_role(SemanticRole::Group)
             .display(gfx_ui::lib::taffy::Display::Block)
             .width(pct(100.))
             .color(Color::TRANSPARENT);

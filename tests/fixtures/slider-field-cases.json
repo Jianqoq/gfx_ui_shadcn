@@ -1,0 +1,95 @@
+[
+  {
+    "name": "range-direct",
+    "defaultValue": [
+      20,
+      70
+    ]
+  },
+  {
+    "name": "scalar-direct",
+    "defaultValue": 35
+  },
+  {
+    "name": "range-wrapped",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "wrapped": true
+  },
+  {
+    "name": "scalar-wrapped",
+    "defaultValue": 35,
+    "wrapped": true
+  },
+  {
+    "name": "single-wrapped",
+    "defaultValue": [
+      35
+    ],
+    "wrapped": true
+  },
+  {
+    "name": "empty-wrapped",
+    "defaultValue": [],
+    "wrapped": true
+  },
+  {
+    "name": "disabled-wrapped",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "wrapped": true,
+    "disabled": true
+  },
+  {
+    "name": "fieldset-disabled-wrapped",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "wrapped": true,
+    "fieldsetDisabled": true
+  },
+  {
+    "name": "invalid-direct",
+    "defaultValue": [
+      -5.983905363058616e-301
+    ],
+    "min": -1.8367980606853962e-301,
+    "max": 1.422725399862975e-299,
+    "step": 5.486813618093729e-300
+  },
+  {
+    "name": "invalid-wrapped",
+    "defaultValue": [
+      -5.983905363058616e-301
+    ],
+    "min": -1.8367980606853962e-301,
+    "max": 1.422725399862975e-299,
+    "step": 5.486813618093729e-300,
+    "wrapped": true
+  },
+  {
+    "name": "invalid-no-validate",
+    "defaultValue": [
+      -5.983905363058616e-301
+    ],
+    "min": -1.8367980606853962e-301,
+    "max": 1.422725399862975e-299,
+    "step": 5.486813618093729e-300,
+    "noValidate": true
+  },
+  {
+    "name": "invalid-disabled",
+    "defaultValue": [
+      -5.983905363058616e-301
+    ],
+    "min": -1.8367980606853962e-301,
+    "max": 1.422725399862975e-299,
+    "step": 5.486813618093729e-300,
+    "disabled": true
+  }
+]

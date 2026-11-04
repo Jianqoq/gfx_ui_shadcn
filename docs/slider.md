@@ -682,3 +682,45 @@ two-level RGB tolerance and independent source captures stay intact. The workspa
 passes 725 Release tests (three existing ignores), formatting and strict
 workspace/all-target Release Clippy. All 64 components / 387 source exports remain
 intact. Slider remains in progress and is not eligible for source installation.
+
+
+## Field and invalid-submission source oracle — 2026-11-04
+
+`reference/capture-slider-field.mjs` records 48 actual official Nova/Vega, light/dark
+scenes / 432 states. Its pinned Field/Slider page covers direct labels targeting the
+non-labelable Root, a wrapping FieldLabel, scalar/range/single/empty templates,
+disabled Root versus native disabled fieldset, exact serialized range underflow,
+live label text, submit focus and `noValidate`. Labels receive real mouse coordinates:
+Playwright's label actionability guard otherwise refuses to click a label with a
+disabled associated input, hiding the very native behavior under investigation.
+
+The independent browser evidence shows that a direct label targeting Slider's div
+does not label/focus a nested range. A wrapping label associates only the first
+physical input, even when the wrapper renders two inputs for a scalar default.
+Disabled fieldset inheritance disables the nested HTML inputs without changing the
+Root's authored disabled flag. Invalid range submission focuses the first invalid
+input; `noValidate` permits submission and leaves focus on its submit button.
+These are recorded source facts, not claims that all native Field interactions pass.
+
+A real-pointer follow-up to `fieldset-disabled-wrapped` also clicked Control at 80%
+width and half-height. The pinned source changed `[20,70]` to `[20,81]` and emitted
+track-press change/commit while its inherited-disabled inputs remained unfocusable
+and absent from FormData. The same click with Root disabled emitted no proposal.
+The native implementation must preserve these distinct availability sources instead
+of merging inherited input disablement into the div Control's disabled state.
+
+The first failed-first native comparison found Root was `Generic` instead of the
+source's `Group`. Root now publishes the explicit non-focusable grouping role while
+its numeric inputs retain their separate focus and semantics. The regression uses
+all 48 source configurations, including disabled and empty sliders; it fixes the
+component's missing semantic role, without changing layout or the renderer.
+Full native Field association, inherited fieldset availability and the complete
+432-state focus/submission matrix remain required acceptance work.
+
+The root-role checkpoint passes 726 workspace Release tests (3 existing ignores),
+formatting and strict workspace/all-target Release Clippy. The fresh
+[native press report](screenshots/slider-native-field-root-press.json) repeats 20
+scenes / 660 states with zero differences in its recorded scope. The pixel rerun
+still has the same 27 remaining shadow samples out of 4,356; no tolerance or
+expected source image changes. The 432 Field/form source states above remain an
+independent oracle awaiting complete native interaction acceptance.
