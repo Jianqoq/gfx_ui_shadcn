@@ -1970,9 +1970,11 @@
         "Slider"
       ],
       "native_module": null,
-      "semantic_tests": [],
+      "semantic_tests": [
+        "src/slider/math/tests.rs"
+      ],
       "visual_captures": [],
-      "status": "pending",
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
@@ -2314,7 +2316,8 @@
     "upstream/build/create-style-map.ts": "8ff2b38fc151043ec62c2b18980d74b709ecb9b3f7eea69c139c285beb7cf47b",
     "upstream/build/transform-style-map.ts": "b262a052592eef9d1d3761a8230c1dc68fcdf360415de291d6a3fb9258db4e26",
     "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
-    "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476"
+    "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
+    "upstream/LICENSE.base-ui": "07fc1b39d69d14bc7d40482a628f47226258eb01265db68ae684944b916beb2a"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",

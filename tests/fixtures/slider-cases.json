@@ -1,0 +1,195 @@
+[
+  {
+    "name": "default"
+  },
+  {
+    "name": "scalar-default",
+    "defaultValue": 35
+  },
+  {
+    "name": "scalar-controlled",
+    "controlled": "accept",
+    "value": 35
+  },
+  {
+    "name": "single-array",
+    "defaultValue": [
+      35
+    ]
+  },
+  {
+    "name": "range",
+    "defaultValue": [
+      20,
+      70
+    ]
+  },
+  {
+    "name": "unsorted",
+    "defaultValue": [
+      80,
+      20
+    ]
+  },
+  {
+    "name": "three",
+    "defaultValue": [
+      10,
+      45,
+      85
+    ]
+  },
+  {
+    "name": "overlapping",
+    "defaultValue": [
+      50,
+      50
+    ]
+  },
+  {
+    "name": "empty",
+    "defaultValue": []
+  },
+  {
+    "name": "vertical",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "orientation": "vertical"
+  },
+  {
+    "name": "rtl",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "css": "rtl",
+    "context": "rtl"
+  },
+  {
+    "name": "context-rtl",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "context": "rtl"
+  },
+  {
+    "name": "css-rtl",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "css": "rtl"
+  },
+  {
+    "name": "disabled",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "disabled": true
+  },
+  {
+    "name": "fractional",
+    "defaultValue": [
+      -0.25,
+      0.75
+    ],
+    "min": -0.35,
+    "max": 1.05,
+    "step": 0.1,
+    "largeStep": 0.3
+  },
+  {
+    "name": "offset-step",
+    "defaultValue": [
+      17,
+      73
+    ],
+    "min": 3,
+    "max": 101,
+    "step": 7,
+    "largeStep": 15
+  },
+  {
+    "name": "push-gap",
+    "defaultValue": [
+      20,
+      60,
+      80
+    ],
+    "step": 5,
+    "minStepsBetweenValues": 2
+  },
+  {
+    "name": "swap-gap",
+    "defaultValue": [
+      20,
+      60,
+      80
+    ],
+    "step": 5,
+    "minStepsBetweenValues": 2,
+    "thumbCollisionBehavior": "swap"
+  },
+  {
+    "name": "none-gap",
+    "defaultValue": [
+      20,
+      60,
+      80
+    ],
+    "step": 5,
+    "minStepsBetweenValues": 2,
+    "thumbCollisionBehavior": "none"
+  },
+  {
+    "name": "controlled-reject",
+    "controlled": "reject",
+    "value": [
+      20,
+      70
+    ]
+  },
+  {
+    "name": "controlled-transform",
+    "controlled": "transform",
+    "value": [
+      20,
+      70
+    ]
+  },
+  {
+    "name": "cancel-keyboard",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "cancel": "keyboard"
+  },
+  {
+    "name": "cancel-drag",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "cancel": "drag"
+  },
+  {
+    "name": "cancel-track",
+    "defaultValue": [
+      20,
+      70
+    ],
+    "cancel": "track-press"
+  },
+  {
+    "name": "outside-domain",
+    "defaultValue": [
+      -20,
+      120
+    ]
+  }
+]

@@ -50,6 +50,7 @@ pub mod select;
 pub mod separator;
 pub mod sheet;
 pub mod skeleton;
+pub mod slider;
 pub mod spinner;
 pub mod style;
 pub mod switch;
