@@ -68,9 +68,10 @@ impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode, scene) = choice();
-        let rtl = scene == "rtl";
-        let horizontal = scene == "both" || rtl;
-        let initial = if scene == "fit" {
+        let variant = scene.strip_prefix("styled-").unwrap_or(&scene);
+        let rtl = variant == "rtl";
+        let horizontal = variant == "both" || rtl;
+        let initial = if variant == "fit" {
             (120., 80.)
         } else {
             (if horizontal { 360. } else { 200. }, 520.)
@@ -131,6 +132,13 @@ impl WidgetInit for Scene {
                 ..Default::default()
             },
         )?;
+        if scene.starts_with("styled-") {
+            self.area.inner.vertical.width(px(18.)).pad(px(3.));
+            self.area.inner.horizontal.height(px(18.)).pad(px(3.));
+            if variant == "thumb" {
+                self.area.inner.vertical.thumb_mut().height(px(60.));
+            }
+        }
         self.area.automation_id("area");
         self.area.inner.viewport.automation_id("viewport");
         self.area.inner.vertical.automation_id("vertical");
@@ -159,7 +167,7 @@ impl WidgetInit for Scene {
         body.label
             .text(
                 (1..=20)
-                    .map(|i| format!("Observation {i:02} · AAPL"))
+                    .map(|i| format!("Observation {i:02} \u{b7} AAPL"))
                     .collect::<Vec<_>>()
                     .join("\n"),
             )
@@ -343,10 +351,15 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         ui.screenshot_full().await?.save(&frame)?;
         phases.push(json!({"op":op,"frame":frame,"state":read(&ui).await?}));
     }
+    let reference = if scene.starts_with("styled-") {
+        "tests/fixtures/scroll-area-style-browser.json"
+    } else {
+        "tests/fixtures/scroll-area-browser.json"
+    };
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"scene":scene,"phases":phases,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/scroll-area-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"scene":scene,"phases":phases,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(reference)?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

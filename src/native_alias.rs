@@ -1,6 +1,6 @@
 //! Root aliases with no extra layout node; explicit preparation, hit and scoped paint policies.
 macro_rules! native_alias {
-    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, scene:$scene:path)? $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)? $(, render:$render:path)? $(, portal_render:$portal_render:path)?) => {
+    ([$($generics:tt)*] $name:ty => $target:ty, build:$build:path, before:$before:path, hit:$hit:path $(, after:$after:path)? $(, projected:$projected:path)? $(, portal_hit:$portal_hit:path)? $(, render:$render:path)? $(, portal_render:$portal_render:path)?) => {
         impl $($generics)* gfx_ui::build::Widget for $name {
             const HAS_PORTALS: bool = <$target as gfx_ui::build::Widget>::HAS_PORTALS;
             fn root(&self) -> &impl gfx_ui::build::Widget {
@@ -29,7 +29,7 @@ macro_rules! native_alias {
                 &mut self,
                 ctx: &mut gfx_ui::scene::scene_ctx::SceneCtx,
             ) -> gfx_ui::errors::Result<gfx_ui::build::SceneInfo> {
-                let info = $crate::native_alias::alias_scene!(self,ctx $(,$scene)?)?;
+                let info = self.inner.after_compute_layout(ctx)?;
                 $(let info=if $after(self,ctx)? {self.inner.after_compute_layout(ctx)?}else{info};)?
                 $($projected(self,ctx)?;)?
                 Ok(info)
@@ -128,15 +128,3 @@ macro_rules! alias_portal_render {
     };
 }
 pub(crate) use alias_portal_render;
-
-// Owner-resolved overlay leaves have an empty Taffy footprint. Replaying ordinary leaf scene
-// layout before their projection would publish zero size and invalidate unchanged paint every frame.
-macro_rules! alias_scene {
-    ($value:expr,$ctx:expr) => {
-        $value.inner.after_compute_layout($ctx)
-    };
-    ($value:expr,$ctx:expr,$handler:path) => {
-        $handler($value, $ctx)
-    };
-}
-pub(crate) use alias_scene;

@@ -1,0 +1,6073 @@
+{
+  "browser": "156.0.8078.80",
+  "sources": {
+    "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/scroll-area-style.tsx": "653ffa66ff60a546ea07004fa58de7122911c6b82ff94a9fb8290c6c0efa9ecb",
+    "reference/scroll-area-style.html": "81abd63d170fdff4ae137fadc00d7c4dd8809fdc5cb086cb92ddcc7e2391d007",
+    "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
+    "reference/capture-scroll-area-style.mjs": "5237f84a41962f2771cbff63ad59baa8db43a32548c0bb1bee5b395417525732",
+    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
+    "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
+    "reference/package.json": "dae48f0d5517fae5a0434a8deb8e0582e29e56175c120ae9b4a43e05b1d83d1c",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/reference-globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "reference/node_modules/@base-ui/react/scroll-area/root/ScrollAreaRoot.mjs": "26b76c49d2f54655097ff683dff22be9a78f0c900706020bdf6ab8636cd8da47",
+    "reference/node_modules/@base-ui/react/scroll-area/viewport/ScrollAreaViewport.mjs": "9f0415aa4e0f65ac67f700f56541345b7983869dd08d776004ed54a0ac84a4a2",
+    "reference/node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.mjs": "2bf07b278a5f2005e6ddd21ff1960c406e4e706b41848cc73ac6f9ee7d2d1e6c",
+    "reference/node_modules/@base-ui/react/scroll-area/thumb/ScrollAreaThumb.mjs": "6419e4b25c82b275b24ebc574ad4a4ef4ad55938375f90a8572e96ad5d4e914b",
+    "reference/node_modules/@base-ui/react/scroll-area/corner/ScrollAreaCorner.mjs": "72b5222681131a442a2ad08ad86fe547fa2e01cef0b139e15c14236ad0fbd48a",
+    "reference/node_modules/@base-ui/react/scroll-area/constants.mjs": "caaa4e8bd517b73473784cfba28b97ef65ea1600a6b82f556d3fcbfce681e0d8",
+    "reference/node_modules/@base-ui/react/scroll-area/utils/getOffset.mjs": "c0cf13a4d1e3209d3d475225aa6188473e5befe6c167dd162c91e9687126ffa5",
+    "reference/node_modules/@base-ui/react/utils/scrollEdges.mjs": "8de3852c4616b0e3eb66749c54094f8fbe1308bbaae28df9c9aec172697f508f"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "styled-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 5,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -56,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-vertical-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 65.796875
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "styled-both",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-both-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "styled-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 114.5625,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 143,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-rtl-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": -37,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 88.234375,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "styled-thumb",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -46,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              71
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 48.75384521484375,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-light-styled-thumb-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "styled-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 5,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -56,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-vertical-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 65.796875
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "styled-both",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-both-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "styled-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 114.5625,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 143,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-rtl-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": -37,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 88.234375,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "styled-thumb",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -46,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              71
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 48.75384521484375,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-nova-dark-styled-thumb-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "styled-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 5,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -56,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-vertical-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 65.796875
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "styled-both",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-both-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "styled-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 114.5625,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 143,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-rtl-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": -37,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 88.234375,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "styled-thumb",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -46,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              71
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 48.75384521484375,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-light-styled-thumb-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "styled-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 5,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -56,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-vertical-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 65.796875
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "styled-both",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 62.27777862548828,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-both-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 25,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 28,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "styled-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 42.53125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 114.5625,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -112,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -337,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": 5,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              20
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 33.846153259277344,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -36,
+              "y": -56,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              61,
+              81
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 29,
+                "y": 51.67692565917969,
+                "width": 11,
+                "height": 46.171875
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 165,
+                "width": 220,
+                "height": 18
+              },
+              "thumb": {
+                "x": 80.28472137451172,
+                "y": 169,
+                "width": 145.4375,
+                "height": 11
+              }
+            }
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 143,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": -97,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-rtl-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": -37,
+              "y": 25,
+              "width": 360,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 25,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 29,
+                "y": 28,
+                "width": 11,
+                "height": 61.453125
+              }
+            },
+            "horizontal": {
+              "box": {
+                "x": 43,
+                "y": 195,
+                "width": 280,
+                "height": 18
+              },
+              "thumb": {
+                "x": 88.234375,
+                "y": 199,
+                "width": 231.765625,
+                "height": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "styled-thumb",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-initial.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "move",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-move.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "focus",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-focus.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -112,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              137
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 68.04615783691406,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "end",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-end.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -337,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              362
+            ],
+            "tabIndex": 0,
+            "focused": true,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 133.8153839111328,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-track.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-drag.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": -46,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              71
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 245,
+                "y": 25,
+                "width": 18,
+                "height": 158
+              },
+              "thumb": {
+                "x": 249,
+                "y": 48.75384521484375,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        },
+        {
+          "op": "shrink",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-shrink.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 120,
+              "height": 80
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "grow",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-grow.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 238,
+              "height": 158
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": -1,
+            "focused": false,
+            "vertical": null,
+            "horizontal": null
+          }
+        },
+        {
+          "op": "resize",
+          "frame": "artifacts/browser-scroll-area-vega-dark-styled-thumb-resize.png",
+          "state": {
+            "viewport": {
+              "x": 25,
+              "y": 25,
+              "width": 298,
+              "height": 188
+            },
+            "content": {
+              "x": 25,
+              "y": 25,
+              "width": 200,
+              "height": 520
+            },
+            "offset": [
+              0,
+              0
+            ],
+            "tabIndex": 0,
+            "focused": false,
+            "vertical": {
+              "box": {
+                "x": 305,
+                "y": 25,
+                "width": 18,
+                "height": 188
+              },
+              "thumb": {
+                "x": 309,
+                "y": 28,
+                "width": 11,
+                "height": 60
+              }
+            },
+            "horizontal": null
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,13 +16,12 @@ use gfx_ui::{
     input::{ElementState, Key, NamedKey},
     layout::StyleExt,
     lib::{
-        peniko::kurbo::{Affine, Rect as Bounds},
+        peniko::kurbo::Affine,
         taffy::{Display, Overflow},
     },
     macros::{WidgetTrace, component},
     prelude::*,
     scene::scene_ctx::SceneCtx,
-    utils::scene::update_scene_rect,
     var::StateCell,
 };
 #[derive(Clone, Copy, Default)]
@@ -84,12 +83,43 @@ fn build<C: Widget + StyleExt + 'static>(
         inner
             .corner
             .position(absolute())
-            .width(px(0.))
-            .height(px(0.))
+            .inset_bottom(px(0.))
             .color(Color::TRANSPARENT);
         let context = ScrollAreaContext::new(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
+        let corner = context.0.corner.clone();
+        inner
+            .corner
+            .width(&bindings.cell([corner.dependency()], move || {
+                gfx_ui::lib::taffy::Dimension::length(corner.get_val().0)
+            }));
+        let corner = context.0.corner.clone();
+        inner
+            .corner
+            .height(&bindings.cell([corner.dependency()], move || {
+                gfx_ui::lib::taffy::Dimension::length(corner.get_val().1)
+            }));
+        let snapshot = context.0.snapshot.clone();
+        inner
+            .corner
+            .inset_left(&bindings.cell([snapshot.dependency()], move || {
+                if snapshot.get_val().direction == Direction::Rtl {
+                    gfx_ui::lib::taffy::LengthPercentageAuto::length(0.)
+                } else {
+                    gfx_ui::lib::taffy::LengthPercentageAuto::auto()
+                }
+            }));
+        let snapshot = context.0.snapshot.clone();
+        inner
+            .corner
+            .inset_right(&bindings.cell([snapshot.dependency()], move || {
+                if snapshot.get_val().direction == Direction::Rtl {
+                    gfx_ui::lib::taffy::LengthPercentageAuto::auto()
+                } else {
+                    gfx_ui::lib::taffy::LengthPercentageAuto::length(0.)
+                }
+            }));
         let focused = StateCell::new(false);
         let focus = focused.clone();
         inner.viewport.on_focused(ctx, move |e| {
@@ -218,13 +248,6 @@ fn after<C: Widget + StyleExt + 'static>(
     v: &mut ScrollArea<C>,
     ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    let root = ctx.tree.layout(v.inner.root.id())?;
-    let frame = (
-        root.border.left,
-        root.border.top,
-        (root.size.width - root.border.left - root.border.right).max(0.),
-        (root.size.height - root.border.top - root.border.bottom).max(0.),
-    );
     let viewport = ctx.tree.layout(v.inner.viewport.id())?;
     let changed = v.context.measure(
         (viewport.size.width, viewport.size.height),
@@ -232,37 +255,13 @@ fn after<C: Widget + StyleExt + 'static>(
             viewport.scrollable_overflow_rect.right,
             viewport.scrollable_overflow_rect.bottom,
         ),
-        frame,
     )?;
     if changed {
         ctx.request_redraw();
     }
     Ok(changed)
 }
-fn projected<C: Widget + StyleExt + 'static>(
-    v: &mut ScrollArea<C>,
-    ctx: &mut SceneCtx,
-) -> gfx_ui::errors::Result<()> {
-    let c = &v.context;
-    let s = c.snapshot()?;
-    let (x, y, w, h) = c.0.frame.get();
-    let left = if s.direction == Direction::Rtl {
-        x
-    } else {
-        x + w - 10.
-    };
-    update_scene_rect(
-        &mut ctx.child_ctx(v.inner.root.get_base().get_child_origin()),
-        v.inner.corner.as_mut(),
-        Bounds::new(
-            left.into(),
-            (y + h - 10.).into(),
-            (left + 10.).into(),
-            (y + h).into(),
-        ),
-    )?;
-    Ok(())
-}
+
 fn hit<C: Widget + StyleExt + 'static>(
     v: &ScrollArea<C>,
     out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
@@ -271,7 +270,7 @@ fn hit<C: Widget + StyleExt + 'static>(
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(out, p, clip)
 }
-native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:build,before:before,hit:hit,after:after,projected:projected);
+native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:build,before:before,hit:hit,after:after);
 impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
     /// Apply the root radius and the source viewport's inherited radius from one authored value.
     pub fn border_radius<'a>(

@@ -30,8 +30,15 @@ The source scrollbar is 10px, padded 1px, with a transparent 1px leading cross-a
 pill thumb is border-colored, proportional and at least 16px. The vertical source h-full declaration
 keeps the full root height even when a corner exists; the horizontal rail reserves the corner.
 
+Rails, thumbs and the corner are ordinary Taffy nodes. Caller width, height, padding and margin
+bindings control their actual layout; no fixed-size scene projection overwrites those declarations.
+The measured rail thickness updates the other axis and the corner. Only the source proportional
+thumb length and scrolling transform are computed from measured viewport/content metrics.
+
 Paint keeps fractional dimensions. The pinned Base UI pointer algorithm separately uses rounded
-DOM offset dimensions and both padding edges for track clicks and thumb dragging. Native pointer
+DOM offset dimensions, padding and thumb margins for track clicks and thumb dragging. Authored
+thumb-size overrides remain authoritative for pointer input, even when the source visual translation
+uses the calculated proportional length. Native pointer
 positions are fitted at the live device scale, while explicit controller motion remains exact.
 Clicks on the nonfocusable rail/thumb follow ordinary pointer focus behavior, not a focus-preserving
 policy. `overflow_state()` exposes the source's four overflow edge states, including one-pixel
@@ -43,23 +50,28 @@ No content-local state or reactive input is reconstructed for a scroll, resize, 
 
 ## Root causes fixed during native acceptance
 
-- A short-circuited comparison initially skipped committing the rail frame when metrics changed.
-  The atomic measurement test failed first; every field now commits before publishing the snapshot.
+- Metrics publish both axes atomically before notifying subscribers. The regression exercises range
+  clamping and rejects invalid updates without leaving a partially committed snapshot.
 - Configuration replacement initially left old direction/bar observers alive. A failed-first test
   writes the retired inputs after replacing props and proves they no longer control the area.
 - Treating no-overflow as nonfocusable incorrectly removed explicit/programmatic focus. The public
   semantic snapshot regression now distinguishes focus capability from sequential Tab membership.
-- Generic root-alias scene traversal initially reset manually positioned rail/thumb leaves to their
-  empty Taffy footprint on every frame. The stable-scene regression clears consumed paint dirtiness
-  and proves an unchanged traversal does not mark size dirty again. The private alias helper has a
-  dedicated owner-resolved scene hook; ordinary aliases retain their existing scene traversal.
-  This fixes the geometry ownership boundary instead of caching over repeated invalidation.
+- A failed-first width-override regression exposed split layout ownership: the caller declaration
+  and Taffy layout both measured 18px, but the manual scene projection painted 10px. Rails/thumbs
+  now use real Taffy layout. The previous zero-size footprints, root frame cache, manual geometry
+  projection and special alias scene hook have been removed. The stable-scene regression still
+  proves unchanged traversal does not invalidate paint or size.
+- Using the calculated thumb length for input ignored an authored 60px thumb. A failed-first test
+  measured 78px pointer travel instead of 38px. Input now uses actual measured thumb dimensions,
+  as the pinned source reads DOM offsetWidth/Height; visual translation retains the source formula.
 
 ## Evidence and reproduction
 
 `tests/scroll_area.rs` tests actual typed native content, clipping, configuration replacement,
 viewport resizing, ownership retirement, cross-window rejection, focus/Tab policy, overflow edges
-and stable geometry. Pure controller/geometry edge cases live in the component's model/geometry tests.
+and stable geometry. `tests/scroll_area_style.rs` covers live width/padding bindings, unequal
+horizontal/vertical track thickness, corner placement and thumb margins. Pure controller/geometry
+edge cases live in the component's model/geometry tests.
 
 `reference/capture-scroll-area.mjs` builds the fixed official install transform in a separate entry
 point, preserving previous components' byte-pinned oracle inputs. It records Nova/Vega, light/dark,
@@ -67,12 +79,20 @@ vertical/both-axis/RTL/fitting content: 16 scenes and 144 states. Source hashes 
 capture. `examples/scroll_areas.rs` performs the actual native button, keyboard, rail and drag
 operations. Captures are actual windows, not browser-rendered substitutes for native code.
 
+`reference/capture-scroll-area-style.mjs` adds another 16 scenes / 144 states for 18px tracks,
+3px padding and a caller-authored 60px thumb, including both axes and RTL. It captures untouched
+official component modules with caller CSS in a separate fixture; prior byte-pinned oracle inputs
+are unchanged. The native example uses the same actions with `styled-*` cases.
+
 ```shell
 node reference/capture-scroll-area.mjs
+node reference/capture-scroll-area-style.mjs
 cargo build --release --locked --features dx12 --example scroll_areas
 # SHADCN_CAPTURE=1; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark;
-# SHADCN_SCROLL_CASE=vertical|both|rtl|fit; run the built example for each combination.
+# SHADCN_SCROLL_CASE=vertical|both|rtl|fit|styled-vertical|styled-both|styled-rtl|styled-thumb
+# Run the built example for each combination.
 python tools/compare_scroll_areas.py
+python tools/compare_scroll_areas.py tests/fixtures/scroll-area-style-browser.json
 cargo test --release --locked --workspace --features dx12 -- --test-threads=1
 cargo fmt --all --check
 cargo clippy --release --locked --workspace --features dx12 --all-targets -- -D warnings
@@ -95,8 +115,8 @@ formula. App migration and old-library retirement remain separate, unfinished fu
 
 ## Recorded checkpoint
 
-The final release run passed 652 tests, with the existing 3 documented ignores; formatting and
-strict workspace/all-target Clippy passed. New Scroll Area tests are not ignored. The actual
+The current checkpoint passed 657 release tests, with the existing 3 documented ignores; formatting
+and strict workspace/all-target Clippy passed. New Scroll Area tests are not ignored. The actual
 16-scene / 144-state comparison improved from 156 to 52 remaining geometry/state differences
 when the horizontal rail calculation was corrected; no comparison exceptions were added.
 
@@ -108,10 +128,13 @@ and resized thumb 64.34375 to 67.234375. This identifies the pinned source's mea
 the browser oracle is preserved and the component stays unverified. Native content changes
 continue to update its measured range immediately rather than intentionally retaining stale state.
 
-The narrow-RTL placement difference is retained as a layout/composition gate. Native root-size,
-padding and arbitrary part-style overrides also require full composition acceptance; current
-owner-resolved rails supply the fixed default recipe. Do not declare custom style parity from the
-default-size matrix or add local coordinate compensation for upstream layout differences.
+The narrow-RTL placement difference is retained as a layout/composition gate. The Taffy ownership
+refactor preserves the default matrix's 52 differences and adds real caller-style evidence. The
+styled matrix has 60 entries: 40 post-growth scrollbar/Tab-state entries, 8 first-corner thumb
+entries, 8 post-resize corner thumb entries, and 4 narrow-RTL content-placement entries. All other
+captured fields, including pointer clicks/dragging with the 60px authored thumb, match within the
+comparator's existing 0.025px browser-quantization tolerance. No comparison exceptions were added.
+This does not establish arbitrary composition or raster parity; those gates remain open.
 
 Actual unscaled window captures:
 
@@ -119,3 +142,10 @@ Actual unscaled window captures:
 ![Official browser Nova light](screenshots/scroll-area-browser-nova-light.png)
 ![Native Nova dark](screenshots/scroll-area-native-nova-dark.png)
 ![Official browser Nova dark](screenshots/scroll-area-browser-nova-dark.png)
+
+Caller-style window captures (18px tracks and 3px padding):
+
+![Native styled Nova light](screenshots/scroll-area-styled-native-nova-light.png)
+![Official styled browser Nova light](screenshots/scroll-area-styled-browser-nova-light.png)
+![Native styled Nova dark](screenshots/scroll-area-styled-native-nova-dark.png)
+![Official styled browser Nova dark](screenshots/scroll-area-styled-browser-nova-dark.png)

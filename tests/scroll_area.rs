@@ -250,7 +250,7 @@ fn retired_controllers_and_cross_window_configuration_cannot_mutate_a_live_area(
 }
 
 #[test]
-fn stable_overlay_scene_does_not_reset_leaf_geometry_through_an_empty_taffy_footprint() {
+fn stable_scene_preserves_rail_and_thumb_geometry_without_paint_invalidation() {
     with_build_context(|ctx| {
         let mut s = Scene::build(ctx).unwrap();
         s.root.width(px(500.)).height(px(400.));

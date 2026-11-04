@@ -1,8 +1,8 @@
 """Compare every captured scroll phase to untouched official browser expectations."""
 from pathlib import Path
-import hashlib,json,math
+import hashlib,json,math,sys
 root=Path(__file__).resolve().parents[1]
-reference=root/'tests/fixtures/scroll-area-browser.json'
+reference=root/(sys.argv[1] if len(sys.argv)>1 else 'tests/fixtures/scroll-area-browser.json')
 expected=json.loads(reference.read_text(encoding='utf-8'))
 for relative,digest in expected['sources'].items():
     if hashlib.sha256((root/relative).read_bytes()).hexdigest()!=digest:
@@ -32,7 +32,7 @@ for report in expected['reports']:
         if phase['op'] not in phases: differences.append(f"{key}.{phase['op']}: phase missing");continue
         compare(phase['state'],phases[phase['op']],key+'.'+phase['op'])
 result={'scenes':len(expected['reports']),'states':sum(len(r['phases']) for r in expected['reports']),'differences':differences,'verified':False}
-(root/'artifacts/scroll-area-comparison.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+(root/('artifacts/'+reference.stem.replace('-browser','-comparison')+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 print(f"{result['scenes']} scenes / {result['states']} states / {len(differences)} differences")
 for d in differences[:18]:print(d)
 raise SystemExit(bool(differences))

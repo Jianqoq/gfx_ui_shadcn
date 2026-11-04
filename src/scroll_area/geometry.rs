@@ -1,190 +1,120 @@
-//! Fractional paint geometry and the pinned source's separate DOM pointer geometry.
-use super::{ScrollAreaSnapshot, ScrollOrientation};
-use crate::direction::Direction;
+//! Source main-axis scroll math. Placement, cross-axis size, borders and padding belong to Taffy.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(super) struct BarGeometry {
-    pub rail: (f32, f32, f32, f32),
-    pub thumb: (f32, f32, f32, f32),
+    pub span: f32,
+    pub length: f32,
+    pub padding: f32,
+    pub margin: f32,
     pub maximum: f32,
 }
 impl BarGeometry {
     pub fn calculate(
-        s: ScrollAreaSnapshot,
-        frame: (f32, f32, f32, f32),
-        axis: ScrollOrientation,
-        horizontal: bool,
-    ) -> Self {
-        let (x, y, w, h) = frame;
-        let (ox, oy) = s.has_overflow();
-        let corner = if ox && oy && horizontal { 10. } else { 0. };
-        let (v, c, o, span) = match axis {
-            ScrollOrientation::Vertical => (s.viewport.1, s.content.1, s.offset.1, h),
-            ScrollOrientation::Horizontal => {
-                (s.viewport.0, s.content.0, s.offset.0, (w - corner).max(0.))
-            }
-        };
-        let usable = (span - 2.).max(0.);
-        // f64 ratio avoids overflow for otherwise-valid finite f32 content extents.
-        let length = if c > v && v > 0. {
-            (f64::from(span.min((v - 2.).max(0.))) * f64::from(v) / f64::from(c)) as f32
+        viewport: f32,
+        content: f32,
+        span: f32,
+        padding: f32,
+        margin: f32,
+    ) -> anyhow::Result<Self> {
+        anyhow::ensure!(
+            [viewport, content, span, padding]
+                .into_iter()
+                .all(|v| v.is_finite() && v >= 0.)
+                && margin.is_finite(),
+            "Scroll geometry requires finite nonnegative extents and finite margins"
+        );
+        let maximum = (content - viewport).max(0.);
+        let next = if maximum > 0. { viewport } else { 0. };
+        let ratio = if content > 0. {
+            f64::from(viewport) / f64::from(content)
         } else {
             0.
-        }
-        .max(16.);
-        let travel = (usable - length).max(0.);
-        let maximum = (c - v).max(0.);
-        let ratio = if maximum > 0. { o / maximum } else { 0. };
-        let position = travel
-            * if axis == ScrollOrientation::Horizontal && s.direction == Direction::Rtl {
-                1. - ratio
-            } else {
-                ratio
-            };
-        match axis {
-            ScrollOrientation::Vertical => Self {
-                rail: (
-                    if s.direction == Direction::Rtl {
-                        x
-                    } else {
-                        x + (w - 10.).max(0.)
-                    },
-                    y,
-                    10.,
-                    span,
-                ),
-                thumb: (2., 1. + position, 7., length),
-                maximum,
-            },
-            ScrollOrientation::Horizontal => Self {
-                rail: (
-                    x + if s.direction == Direction::Rtl {
-                        corner
-                    } else {
-                        0.
-                    },
-                    y + (h - 10.).max(0.),
-                    span,
-                    10.,
-                ),
-                thumb: (1. + position, 2., length, 7.),
-                maximum,
-            },
-        }
-    }
-    /// Source pointer geometry uses rounded DOM offset dimensions, unlike fractional thumb paint.
-    pub fn input_travel(self, axis: ScrollOrientation) -> f32 {
-        let (span, length) = if axis == ScrollOrientation::Vertical {
-            (self.rail.3, self.thumb.3)
-        } else {
-            (self.rail.2, self.thumb.2)
         };
-        (span.round() - length.round() - 2.).max(0.)
+        let ideal = f64::from(next) - f64::from(padding) - f64::from(margin);
+        let length = (f64::from(span).min(ideal) * ratio).max(16.);
+        anyhow::ensure!(
+            length <= f64::from(f32::MAX),
+            "Scroll thumb exceeds the native coordinate range"
+        );
+        Ok(Self {
+            span,
+            length: length as f32,
+            padding,
+            margin,
+            maximum,
+        })
     }
-    pub fn offset_at(self, point: f32, axis: ScrollOrientation, rtl: bool) -> f32 {
-        let length = if axis == ScrollOrientation::Vertical {
-            self.thumb.3
+    pub fn visual_offset(self, offset: f32, rtl: bool) -> f32 {
+        let travel = (self.span - self.length - self.padding - self.margin).max(0.);
+        let ratio = if self.maximum > 0. {
+            offset / self.maximum
         } else {
-            self.thumb.2
+            0.
         };
-        let travel = self.input_travel(axis);
+        travel * ratio * if rtl { -1. } else { 1. }
+    }
+    /// DOM pointer math rounds offset dimensions; painted lengths remain fractional.
+    pub fn input_travel(self) -> f32 {
+        (self.span.round() - self.length.round() - self.padding - self.margin).max(0.)
+    }
+    pub fn offset_at(self, point: f32, rtl: bool) -> f32 {
+        let travel = self.input_travel();
         let fraction = if travel > 0. {
-            ((point - 2. - length.round() * 0.5) / travel).clamp(0., 1.)
+            ((point - self.padding - self.length.round() * 0.5 + self.margin * 0.5) / travel)
+                .clamp(0., 1.)
         } else {
             0.
         };
-        self.maximum
-            * if axis == ScrollOrientation::Horizontal && rtl {
-                1. - fraction
-            } else {
-                fraction
-            }
+        self.maximum * if rtl { 1. - fraction } else { fraction }
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
     #[test]
     fn horizontal_corner_uses_the_smaller_of_rail_span_and_padded_viewport() {
-        let s = ScrollAreaSnapshot {
-            viewport: (238., 158.),
-            content: (360., 520.),
-            ..Default::default()
-        };
-        let g =
-            BarGeometry::calculate(s, (0., 0., 238., 158.), ScrollOrientation::Horizontal, true);
-        // The pinned source uses min(offsetWidth, viewportWidth - totalPadding), not railWidth - padding.
-        assert!((g.thumb.2 - 228. * 238. / 360.).abs() < 0.0001);
+        let g = BarGeometry::calculate(238., 360., 228., 2., 0.).unwrap();
+        assert!((g.length - 228. * 238. / 360.).abs() < 0.0001);
     }
     #[test]
     fn kept_mounted_track_without_overflow_has_the_source_minimum_thumb() {
-        let s = ScrollAreaSnapshot {
-            viewport: (100., 100.),
-            content: (100., 100.),
-            ..Default::default()
-        };
-        let g = BarGeometry::calculate(s, (0., 0., 100., 100.), ScrollOrientation::Vertical, false);
-        assert_eq!(g.thumb, (2., 1., 7., 16.));
+        let g = BarGeometry::calculate(100., 100., 100., 2., 0.).unwrap();
+        assert_eq!(g.length, 16.);
         assert_eq!(g.maximum, 0.);
     }
     #[test]
     fn source_track_click_uses_both_padding_edges_and_the_dom_offset_height() {
-        let s = ScrollAreaSnapshot {
-            viewport: (238., 158.),
-            content: (238., 520.),
-            ..Default::default()
-        };
-        let g = BarGeometry::calculate(s, (0., 0., 238., 158.), ScrollOrientation::Vertical, false);
-        // Pinned Base UI uses offsetHeight (47), not the fractional painted height (47.4).
+        let g = BarGeometry::calculate(158., 520., 158., 2., 0.).unwrap();
         let expected = (35. - 47. / 2. - 2.) / (158. - 47. - 2.) * 362.;
-        assert!((g.offset_at(35., ScrollOrientation::Vertical, false) - expected).abs() < 0.0001);
+        assert!((g.offset_at(35., false) - expected).abs() < 0.0001);
     }
     #[test]
     fn source_thumb_ratio_padding_and_minimum_are_not_integer_quantized() {
-        let s = ScrollAreaSnapshot {
-            viewport: (200., 100.),
-            content: (200., 400.),
-            offset: (0., 150.),
-            ..Default::default()
-        };
-        let g = BarGeometry::calculate(s, (0., 0., 200., 100.), ScrollOrientation::Vertical, false);
-        assert_eq!(g.rail, (190., 0., 10., 100.));
-        assert_eq!(g.thumb, (2., 37.75, 7., 24.5));
-        let pointer = (50. - 25. / 2. - 2.) / (100. - 25. - 2.) * 300.;
-        assert!((g.offset_at(50., ScrollOrientation::Vertical, false) - pointer).abs() < 0.0001);
-        let g = BarGeometry::calculate(
-            ScrollAreaSnapshot {
-                content: (200., f32::MAX),
-                ..s
-            },
-            (0., 0., 200., 100.),
-            ScrollOrientation::Vertical,
-            false,
-        );
-        assert_eq!(g.thumb.3, 16.);
-        assert!(g.input_travel(ScrollOrientation::Vertical).is_finite());
+        let g = BarGeometry::calculate(100., 400., 100., 2., 0.).unwrap();
+        assert_eq!(g.length, 24.5);
+        assert_eq!(g.visual_offset(150., false), 36.75);
+        let expected = (50. - 25. / 2. - 2.) / (100. - 25. - 2.) * 300.;
+        assert!((g.offset_at(50., false) - expected).abs() < 0.0001);
+        let huge = BarGeometry::calculate(100., f32::MAX, 100., 2., 0.).unwrap();
+        assert_eq!(huge.length, 16.);
+        assert!(huge.input_travel().is_finite());
     }
     #[test]
-    fn rtl_reverses_only_horizontal_motion_and_moves_vertical_track_to_inline_end() {
-        let s = ScrollAreaSnapshot {
-            viewport: (100., 100.),
-            content: (400., 400.),
-            direction: Direction::Rtl,
-            ..Default::default()
-        };
-        let g =
-            BarGeometry::calculate(s, (1., 1., 100., 100.), ScrollOrientation::Horizontal, true);
-        assert_eq!(g.rail, (11., 91., 90., 10.));
-        assert_eq!(g.thumb.0, 66.5);
-        assert_eq!(
-            g.offset_at(-100., ScrollOrientation::Horizontal, true),
-            300.
-        );
-        assert_eq!(g.offset_at(1000., ScrollOrientation::Horizontal, true), 0.);
-        assert_eq!(
-            BarGeometry::calculate(s, (1., 1., 100., 100.), ScrollOrientation::Vertical, true).rail,
-            (1., 1., 10., 100.)
-        );
-        assert_eq!(s.translation(), (-300., -0.));
+    fn rtl_changes_motion_and_click_direction_without_changing_layout_dimensions() {
+        let g = BarGeometry::calculate(100., 400., 90., 2., 0.).unwrap();
+        assert_eq!(g.length, 22.5);
+        assert_eq!(g.visual_offset(300., true), -65.5);
+        assert_eq!(g.offset_at(-100., true), 300.);
+        assert_eq!(g.offset_at(1000., true), 0.);
+    }
+    #[test]
+    fn authored_padding_and_margins_participate_in_size_and_pointer_mapping() {
+        let g = BarGeometry::calculate(180., 900., 180., 6., 4.).unwrap();
+        assert_eq!(g.length, 34.);
+        assert_eq!(g.input_travel(), 136.);
+        assert_eq!(g.visual_offset(720., false), 136.);
+        let expected = (70. - 6. - 17. + 2.) / 136. * 720.;
+        assert!((g.offset_at(70., false) - expected).abs() < 0.0001);
+        assert!(BarGeometry::calculate(100., 400., 100., f32::NAN, 0.).is_err());
+        assert!(BarGeometry::calculate(100., 400., -1., 2., 0.).is_err());
     }
 }

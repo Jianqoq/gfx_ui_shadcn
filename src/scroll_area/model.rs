@@ -86,7 +86,7 @@ pub(super) struct Model {
     pub owner: Owner,
     alive: Rc<Cell<bool>>,
     pub snapshot: StateCell<ScrollAreaSnapshot>,
-    pub frame: Cell<(f32, f32, f32, f32)>,
+    pub corner: StateCell<(f32, f32)>,
     pub horizontal: StateCell<bool>,
     pub threshold: StateCell<OverflowEdges>,
     redraw: Rc<Cell<bool>>,
@@ -112,7 +112,7 @@ impl ScrollAreaContext {
             owner: Owner::new(ctx, root, "Scroll Area")?,
             alive,
             snapshot: StateCell::default(),
-            frame: Cell::new((0., 0., 0., 0.)),
+            corner: StateCell::new((0., 0.)),
             horizontal: StateCell::new(false),
             threshold: StateCell::default(),
             redraw: root.get_base().get_redraw_signal(),
@@ -196,16 +196,11 @@ impl ScrollAreaContext {
         &self,
         viewport: (f32, f32),
         content: (f32, f32),
-        frame: (f32, f32, f32, f32),
     ) -> anyhow::Result<bool> {
         anyhow::ensure!(
-            [
-                viewport.0, viewport.1, content.0, content.1, frame.2, frame.3
-            ]
-            .into_iter()
-            .all(|v| v.is_finite() && v >= 0.)
-                && frame.0.is_finite()
-                && frame.1.is_finite(),
+            [viewport.0, viewport.1, content.0, content.1]
+                .into_iter()
+                .all(|v| v.is_finite() && v >= 0.),
             "Scroll measurements must be finite nonnegative extents"
         );
         let old = self.0.snapshot.get_val();
@@ -214,9 +209,7 @@ impl ScrollAreaContext {
         s.content = (content.0.max(viewport.0), content.1.max(viewport.1));
         let m = s.maximum();
         s.offset = (s.offset.0.min(m.0), s.offset.1.min(m.1));
-        // Commit every measured field even when the first comparison already changed.
-        let old_frame = self.0.frame.replace(frame);
-        let changed = s != old || old_frame != frame;
+        let changed = s != old;
         self.0.snapshot.set_if_changed(s);
         Ok(changed)
     }
@@ -225,22 +218,16 @@ impl ScrollAreaContext {
 mod tests {
     use super::*;
     #[test]
-    fn metrics_publish_frame_and_clamp_both_axes_atomically() {
+    fn metrics_clamp_both_axes_atomically() {
         gfx_ui::testing::with_build_context(|ctx| {
             let root = gfx_ui::elements::Rect::build(ctx).unwrap();
             let c = ScrollAreaContext::new(ctx, root.as_ref()).unwrap();
-            c.measure((100., 100.), (400., 500.), (1., 2., 100., 100.))
-                .unwrap();
-            assert_eq!(c.0.frame.get(), (1., 2., 100., 100.));
+            c.measure((100., 100.), (400., 500.)).unwrap();
             c.scroll_to(250., 350.).unwrap();
-            c.measure((110., 120.), (150., 130.), (2., 3., 110., 120.))
-                .unwrap();
+            c.measure((110., 120.), (150., 130.)).unwrap();
             assert_eq!(c.snapshot().unwrap().offset, (40., 10.));
             let before = c.snapshot().unwrap();
-            assert!(
-                c.measure((f32::NAN, 20.), (100., 100.), (0., 0., 0., 0.))
-                    .is_err()
-            );
+            assert!(c.measure((f32::NAN, 20.), (100., 100.)).is_err());
             assert_eq!(c.snapshot().unwrap(), before);
             assert!(c.scroll_to(f32::NAN, 20.).is_err());
             assert_eq!(c.snapshot().unwrap(), before);
@@ -253,8 +240,7 @@ mod tests {
         gfx_ui::testing::with_build_context(|ctx| {
             let root = gfx_ui::elements::Rect::build(ctx).unwrap();
             let c = ScrollAreaContext::new(ctx, root.as_ref()).unwrap();
-            c.measure((100., 100.), (400., 500.), (0., 0., 100., 100.))
-                .unwrap();
+            c.measure((100., 100.), (400., 500.)).unwrap();
             c.0.threshold.set(OverflowEdges::uniform(-20.));
             let edges = c.overflow_state().unwrap();
             assert!(!edges.x_start && !edges.y_start && edges.x_end && edges.y_end);

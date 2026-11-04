@@ -4,17 +4,17 @@ use crate::{
     theme::Theme,
 };
 use gfx_ui::{
-    Brush, Color,
+    Color,
     build::{BuildContext, Widget},
     elements::Rect,
     layout::StyleExt,
-    lib::peniko::kurbo::{Affine, Point, Rect as Bounds},
+    lib::peniko::kurbo::{Affine, Point},
     macros::{WidgetTrace, component},
     prelude::*,
-    scene::scene_ctx::SceneCtx,
-    utils::scene::update_scene_rect,
     var::StateCell,
 };
+mod layout;
+mod skin;
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,
@@ -29,6 +29,7 @@ pub struct ScrollBarProps<'a> {
 #[component(hierarchy:root {thumb})]
 struct Surface {
     #[child]
+    #[view_transform]
     root: Rect,
     #[child]
     thumb: Rect,
@@ -42,6 +43,9 @@ struct Data {
     inverse: Cell<Affine>,
     pressed: Cell<Option<(f32, f32)>>,
     scale: Cell<f32>,
+    length: StateCell<f32>,
+    motion: StateCell<Affine>,
+    thumb_bounds: Cell<(f32, f32)>,
 }
 impl Data {
     fn point(&self, x: f32, y: f32) -> f32 {
@@ -83,18 +87,14 @@ impl Data {
     fn press(&self, point: f32) -> anyhow::Result<()> {
         let g = self.geometry.get();
         let axis = self.orientation.get_val();
-        let (start, length) = if axis == ScrollOrientation::Vertical {
-            (g.thumb.1, g.thumb.3)
-        } else {
-            (g.thumb.0, g.thumb.2)
-        };
+        let (start, length) = self.thumb_bounds.get();
         if point < start || point > start + length {
             let rtl = self
                 .context
                 .borrow()
                 .as_ref()
                 .is_some_and(|c| c.0.snapshot.get_val().direction == Direction::Rtl);
-            self.set_offset(g.offset_at(point, axis, rtl))?;
+            self.set_offset(g.offset_at(point, axis == ScrollOrientation::Horizontal && rtl))?;
         }
         self.pressed
             .set(self.offset()?.map(|offset| (point, offset)));
@@ -103,7 +103,7 @@ impl Data {
     fn drag(&self, point: f32) -> anyhow::Result<()> {
         if let Some((start, offset)) = self.pressed.get() {
             let g = self.geometry.get();
-            let travel = g.input_travel(self.orientation.get_val());
+            let travel = g.input_travel();
             if travel <= 0. {
                 return Ok(());
             }
@@ -133,18 +133,8 @@ pub struct ScrollBar {
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
     ctx.construct(|ctx| {
         let mut inner = Surface::build(ctx)?;
-        inner
-            .root
-            .position(absolute())
-            .width(px(0.))
-            .height(px(0.))
-            .color(Color::TRANSPARENT);
-        inner
-            .thumb
-            .position(absolute())
-            .width(px(0.))
-            .height(px(0.))
-            .pill_border_radius();
+        inner.root.position(absolute()).color(Color::TRANSPARENT);
+        inner.thumb.position(relative()).pill_border_radius();
         let owner = Owner::new(ctx, inner.root.as_ref(), "ScrollBar")?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
@@ -157,7 +147,11 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             inverse: Cell::new(Affine::IDENTITY),
             pressed: Cell::new(None),
             scale: Cell::new(ctx.scale_factor()),
+            length: StateCell::new(0.),
+            motion: StateCell::new(Affine::IDENTITY),
+            thumb_bounds: Cell::new((0., 0.)),
         });
+        inner.thumb.translate(&data.motion);
         let d = data.clone();
         inner
             .root
@@ -218,66 +212,7 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
     }
     value.inner.before_compute_layout(ctx, v)
 }
-fn scene(
-    value: &mut ScrollBar,
-    ctx: &mut SceneCtx,
-) -> gfx_ui::errors::Result<gfx_ui::build::SceneInfo> {
-    let context = value.data.context.borrow().clone();
-    let axis = value.data.orientation.get_val();
-    let (active, geometry) = if let Some(c) = context.as_ref() {
-        let s = c.snapshot()?;
-        let (x, y) = s.has_overflow();
-        let overflow = if axis == ScrollOrientation::Vertical {
-            y
-        } else {
-            x
-        };
-        (
-            value.data.enabled.get_val() && (overflow || value.data.keep.get_val()),
-            BarGeometry::calculate(s, c.0.frame.get(), axis, c.0.horizontal.get_val()),
-        )
-    } else {
-        (false, BarGeometry::default())
-    };
-    value.data.geometry.set(geometry);
-    let r = geometry.rail;
-    update_scene_rect(
-        ctx,
-        value.inner.root.as_mut(),
-        Bounds::new(
-            r.0.into(),
-            r.1.into(),
-            (r.0 + r.2).into(),
-            (r.1 + r.3).into(),
-        ),
-    )?;
-    let origin = value.inner.root.get_base().get_child_origin();
-    let t = geometry.thumb;
-    update_scene_rect(
-        &mut ctx.child_ctx(origin),
-        value.inner.thumb.as_mut(),
-        Bounds::new(
-            t.0.into(),
-            t.1.into(),
-            (t.0 + t.2).into(),
-            (t.1 + t.3).into(),
-        ),
-    )?;
-    if active {
-        value.data.inverse.set(
-            value
-                .inner
-                .root
-                .get_base()
-                .validated_world_transform(value.inner.id())?
-                .inverse(),
-        );
-    }
-    Ok(gfx_ui::build::SceneInfo {
-        x: ctx.parent_pos.0,
-        y: ctx.parent_pos.1,
-    })
-}
+
 fn hit(
     value: &ScrollBar,
     out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
@@ -286,7 +221,7 @@ fn hit(
 ) -> gfx_ui::errors::Result<bool> {
     value.inner.hit_test(out, p, clip)
 }
-native_alias!([] ScrollBar => Surface,build:build,before:before,hit:hit,scene:scene);
+native_alias!([] ScrollBar => Surface,build:build,before:before,hit:hit,after:layout::measure);
 impl ScrollBar {
     pub fn thumb(&self) -> &Rect {
         self.inner.thumb.as_ref()
@@ -349,12 +284,7 @@ impl ScrollBar {
                         })
             },
         ));
-        let tokens = theme.tokens.clone();
-        self.inner
-            .thumb
-            .color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(tokens.get_val().border)
-            }));
+        skin::configure(self.inner.as_mut(), &self.bindings, &self.data, area, theme);
         Ok(())
     }
 }
@@ -362,6 +292,20 @@ impl ScrollBar {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn pointer_mapping_uses_the_measured_thumb_when_a_caller_overrides_its_length() {
+        gfx_ui::testing::with_build_context(|ctx| {
+            let mut area = crate::scroll_area::ScrollArea::<Rect>::build(ctx).unwrap();
+            area.width(px(200.)).height(px(100.));
+            area.content_mut().width(px(400.)).height(px(500.));
+            area.configure(ctx, &Theme::default(), Default::default())
+                .unwrap();
+            area.inner.vertical.thumb_mut().height(px(60.));
+            crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+            assert_eq!(area.inner.vertical.thumb().get_base().get_size().1, 60.);
+            assert_eq!(area.inner.vertical.data.geometry.get().input_travel(), 38.);
+        });
+    }
     #[test]
     fn a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar() {
         gfx_ui::testing::with_build_context(|ctx| {
