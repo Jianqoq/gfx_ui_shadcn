@@ -38,6 +38,7 @@ struct Surface {
     #[child]
     track: Rect,
     #[child]
+    #[opacity]
     indicator: Rect,
     #[child]
     thumbs: DynChildren,
@@ -56,6 +57,8 @@ pub struct Slider {
     name: String,
     configured: Option<SliderSnapshot>,
     styled: Option<Style>,
+    indicator_position: (Option<f64>, Option<f64>),
+    indicator_visible: StateCell<bool>,
     indicator_start: StateCell<f32>,
     indicator_length: StateCell<f32>,
 }
@@ -79,6 +82,8 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
         name: String::new(),
         configured: None,
         styled: None,
+        indicator_position: (None, None),
+        indicator_visible: StateCell::new(false),
         indicator_start: StateCell::new(0.),
         indicator_length: StateCell::new(0.),
     }))
@@ -92,6 +97,9 @@ impl Slider {
     }
     pub fn track_mut(&mut self) -> &mut Rect {
         self.inner.track.as_mut()
+    }
+    pub fn indicator_mut(&mut self) -> &mut Rect {
+        self.inner.indicator.as_mut()
     }
     pub fn configure(
         &mut self,
@@ -163,6 +171,12 @@ impl Slider {
                 Brush::Solid(tokens.get_val().primary)
             }),
         );
+        let visible = self.indicator_visible.clone();
+        self.inner
+            .indicator
+            .opacity(&self.bindings.cell([visible.dependency()], move || {
+                if visible.get_val() { 1. } else { 0. }
+            }));
         self.refresh(ctx)
     }
     fn refresh(&mut self, _ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

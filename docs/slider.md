@@ -163,3 +163,85 @@ acceptance gates are addressed. No expected browser data or comparator exception
 This retained-native checkpoint passes 705 workspace release tests, with 3 existing ignores,
 plus formatting and strict all-target/workspace Clippy. The seven official reference tests, export
 check and audit also pass; zero components are marked fully verified.
+
+## Native measurement and window acceptance
+
+`examples/sliders.rs` opens an actual native window and repeats the source keyboard, track,
+five-move thumb drag, independent direction changes, resize, disabled and external-value actions.
+`tools/compare_sliders.py` validates every recorded operation and source hash. It compares geometry
+with the existing 0.025px browser quantization tolerance and compares numeric semantics, controlled
+properties and the complete callback sequence exactly. Its result deliberately says
+`full_component_parity: false`: form/reset, hidden-input sanitization, locale, paint/motion and
+high-DPI acceptance are separate gates. The native fixture retains its own resize state producer;
+a borrowed temporary derived state is not an owned reactive producer.
+
+The first complete native matrix exposed an observation error in the earlier byte-frozen browser
+recorder: Base UI 1.6 uses `data-orientation="vertical"`, but that recorder tested for an absent
+`data-vertical` attribute. It reported horizontal state and clicked horizontally while the source
+was laid out vertically. The earlier recorder and `slider-browser.json` remain unchanged for their
+existing numeric/initial-box evidence. `reference/capture-slider-window.mjs` independently records
+all 100 source scenes / 1,400 states using the actual attribute for both observation and pointer
+coordinates. `slider-window-browser.json` records all source hashes and the previous oracle's hash;
+the native window comparator uses this corrected evidence. This repairs the evidence boundary,
+not an exception that accepts a component failure.
+
+The separate `capture-slider-projection.mjs` oracle records 20 source scenes / 140 states for
+resize, cardinality, orientation, scale, CSS/behavior direction and zero-size mount transitions.
+The failed-first retained native regression originally found 208 geometry/visibility differences.
+Thumbs now retain their own measured inset percentage and their value-percentage effect key.
+In the pinned source, the initial effect observes an unset parent ref and registers no
+ResizeObserver; the post-mount microtask measures once, then only the particular thumb's changed
+value percentage refreshes its measurement. Pure size/orientation changes preserve that cache.
+Indicator endpoints are retained independently: removing an unchanged last thumb does not update
+its old endpoint. Empty/scalar ranges and invalid negative CSS sizes retain their source behavior.
+This is component measurement ownership, not a Taffy patch or a translation for an upstream layout
+bug. The 140-state regression passes without changing its recorded expected values.
+
+Source `visibility: hidden` retains measurable boxes. Native measurement-hidden parts keep their
+layout and gate paint through component opacity; hidden numeric thumbs additionally leave the
+semantic and focus projections and reject pointer hits. Using Core's conditional `visible(false)`
+would remove their layout, producing zero measurements when they later become visible. The source
+zero-size/value-change cases cover this root cause, including independent endpoint updates.
+
+The window matrix also found a distinct overlapping-maxima bug. The source rewinds to the first
+maximal thumb only for a direct thumb press; a track click preserves the nearest physical thumb,
+including its last-wins distance tie. Applying that rewind to both paths incorrectly changed
+[100,100] to [60,100] rather than [60,60]. A failed-first controller regression covers both paths;
+the native press path now preserves that distinction.
+
+A zero-length indicator followed by disabled opacity exposed a Tileink execution-plan bug: adding
+a new opacity/mask root around existing empty layers retained their old batches alongside the new
+ones. Tileink PR #63 fixes the root insertion eligibility and recompiles the affected hierarchy;
+it does not suppress missing-owner errors or omit drawings. Its regression covers direct/grouped
+reparenting, opacity/mask wrappers and the first subsequent child. All 1,712 SVG renderings are
+pixel-identical before/after, and the previously crashing native sequence completes. The fix is
+merged in Tileink main at `06d9be0a720e22007d645ec7b0dfef852bcd395b`.
+
+```shell
+node reference/capture-slider-projection.mjs
+node reference/capture-slider-window.mjs
+cargo test --release --locked --features dx12 --lib slider -- --test-threads=1
+cargo build --release --locked --features dx12 --example sliders
+# Run the example for every Nova/Vega, light/dark and slider-cases.json case with
+# SHADCN_CAPTURE=1, SHADCN_STYLE, SHADCN_MODE and SHADCN_SLIDER_CASE, then:
+python tools/compare_sliders.py
+```
+
+The library remains in_progress and is not source-installable until its remaining form,
+accessibility, interaction/composition and raster/motion gates are completed.
+
+This window checkpoint uses the published Core `d4f4d4348326eab77979ac11657c86c8a600a8d7`
+and Tileink main revisions through ordinary Git dependencies, with no local dependency override.
+Only `gfx_ui`, its macros and Tileink changed in the lockfile; official Cosmic Text and Taffy
+remain unchanged. All 100 actual native scenes / 1,300 recorded operations have zero differences
+in the comparator's explicitly bounded scope. The workspace release suite passes 708 tests with
+three existing ignores; formatting, strict all-target/workspace Clippy, seven reference tests,
+export checking and the incomplete-port audit pass. This does not establish complete paint,
+form/reset, locale, arbitrary composition or high-DPI parity, and does not mark Slider verified.
+
+Representative unscaled captures from that exact window run:
+
+![Native Nova light, after resize](screenshots/slider-native-nova-light-range-resize.png)
+![Official Nova light, after resize](screenshots/slider-browser-nova-light-range-resize.png)
+![Native Vega dark, vertical drag](screenshots/slider-native-vega-dark-vertical-drag.png)
+![Official Vega dark, vertical drag](screenshots/slider-browser-vega-dark-vertical-drag.png)

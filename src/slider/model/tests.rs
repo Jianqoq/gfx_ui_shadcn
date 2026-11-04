@@ -286,3 +286,27 @@ fn native_controller_matches_all_frozen_browser_keyboard_phases_and_callback_ord
     }
     assert_eq!(checked, 500);
 }
+
+#[test]
+fn overlapping_maxima_rewind_only_a_direct_thumb_press_not_a_track_tie() {
+    for direct in [false, true] {
+        with_build_context(|ctx| {
+            let state = SliderState::new(SliderValue::Array(vec![100., 100.]));
+            let (_root, model) = configured(ctx, &state, SliderEvents::default());
+            model.press(1, direct, 60.).unwrap();
+            assert_eq!(model.active_index(), Some(if direct { 0 } else { 1 }));
+            if direct {
+                model.move_to(60.).unwrap();
+            }
+            assert_eq!(
+                state.value(),
+                Some(SliderValue::Array(if direct {
+                    vec![60., 100.]
+                } else {
+                    vec![60., 60.]
+                }))
+            );
+            model.release(false).unwrap();
+        });
+    }
+}

@@ -18,4 +18,6 @@ mod native;
 pub use native::{Slider, SliderProps};
 
 #[cfg(test)]
+use crate::{checkable::ChangeDecision, direction::Direction};
+#[cfg(test)]
 mod fixtures;

@@ -22,8 +22,9 @@ impl Model {
         if index >= s.values.len() {
             return Ok(false);
         }
-        // Pressing overlapping maxima selects the first equal maximum, as the source control does.
-        if s.values[index] == s.scale.max {
+        // Only a direct thumb press rewinds overlapping maxima. A track press keeps the
+        // closest physical thumb selected by the control, including its last-wins tie.
+        if direct_thumb && s.values[index] == s.scale.max {
             while index > 0 && s.values[index - 1] == s.scale.max {
                 index -= 1;
             }

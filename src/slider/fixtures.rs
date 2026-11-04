@@ -1,6 +1,5 @@
 //! Test adapter for the frozen official cases; expected values come only from the browser file.
 use super::*;
-use crate::{checkable::ChangeDecision, direction::Direction};
 use gfx_ui::var::State;
 use serde_json::{Value, json};
 use std::{cell::RefCell, rc::Rc};
