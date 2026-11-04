@@ -1,0 +1,17 @@
+{
+  "native_scenes": 24,
+  "native_states": 176,
+  "source_scenes": 24,
+  "full_matrix_complete": true,
+  "recorded_scope_differences": 0,
+  "differences": [],
+  "full_component_parity": false,
+  "reference_sha256": "0ef634e56c29464cef32005da54eb831a6fd6a052ca1cb9b8bd1937d7b78fa07",
+  "scope": [
+    "Root/Control/Track/Indicator boxes",
+    "visible thumb boxes and numeric semantics",
+    "late mounts/remounts",
+    "zero-size reveal and orientation/size changes"
+  ],
+  "native_binary_sha256": "6baf5dbad9daee642b8237975bb7db9cf43b254e08f145fe32c2bc0b274b267d"
+}

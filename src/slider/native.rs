@@ -56,6 +56,7 @@ pub struct Slider {
     theme: Option<Theme>,
     name: String,
     configured: Option<SliderSnapshot>,
+    control_committed: bool,
     styled: Option<Style>,
     indicator_position: (Option<f64>, Option<f64>),
     indicator_visible: StateCell<bool>,
@@ -81,6 +82,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
         theme: None,
         name: String::new(),
         configured: None,
+        control_committed: false,
         styled: None,
         indicator_position: (None, None),
         indicator_visible: StateCell::new(false),
@@ -286,7 +288,7 @@ impl Slider {
         }
         while self.children.len() < s.thumb_count {
             let ordinal = self.children.len();
-            let part = Rc::new(thumb::Part::new(ordinal));
+            let part = Rc::new(thumb::Part::new(ordinal, self.control_committed));
             part.name.set(self.name.clone());
             self.parts.borrow_mut().push(part.clone());
             let model = self.model.context();

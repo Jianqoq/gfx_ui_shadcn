@@ -57,7 +57,10 @@ def main():
         if sha(ROOT / name) != digest:
             raise ValueError(f"Official source changed: {name}")
     expected = {(r["style"], r["mode"], r["name"]): r for r in reference["reports"]}
-    files = args.files or sorted((ROOT / "artifacts").glob("native-slider-*.json"))
+    # Exact source identities keep independent form/lifecycle packets out of this matrix.
+    # A broad prefix both parsed unrelated schemas and could count them as missing-case evidence.
+    files = args.files or [ROOT / "artifacts" / f"native-slider-{style}-{mode}-{name}.json"
+                           for style, mode, name in expected]
     differences = []
     seen = set()
     states = 0

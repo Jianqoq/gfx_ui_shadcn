@@ -10,6 +10,8 @@ pub(super) struct Part {
     pub ordinal: usize,
     pub id: Cell<Option<ElementId>>,
     pub size: Cell<(f32, f32)>,
+    pub content_size: Cell<(f32, f32)>,
+    pub observe_resize: bool,
     pub ready: Cell<bool>,
     pub measurement: Cell<Option<layout::Measurement>>,
     pub visible: StateCell<bool>,
@@ -17,11 +19,13 @@ pub(super) struct Part {
     pub name: gfx_ui::var::State<String>,
 }
 impl Part {
-    pub fn new(ordinal: usize) -> Self {
+    pub fn new(ordinal: usize, observe_resize: bool) -> Self {
         Self {
             ordinal,
             id: Cell::new(None),
             size: Cell::new((0., 0.)),
+            content_size: Cell::new((0., 0.)),
+            observe_resize,
             ready: Cell::new(false),
             measurement: Cell::new(None),
             visible: StateCell::new(false),
@@ -226,6 +230,7 @@ fn after(v: &mut Thumb, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
     if let Some(part) = &v.part {
         let layout = ctx.tree.layout(v.inner.root.id())?;
         part.size.set((layout.size.width, layout.size.height));
+        part.content_size.set(layout::content_size(layout));
         part.ready.set(true);
     }
     Ok(false)

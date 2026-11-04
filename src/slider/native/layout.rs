@@ -1,14 +1,34 @@
-//! Insets retain each thumb's measured percentage, independently of subsequent box changes.
+//! Insets follow each thumb's actual mount and resize-observer lifetime.
 use super::*;
 #[derive(Clone, Copy)]
 pub(super) struct Measurement {
     input: f64,
     position: Option<f64>,
+    resize: Option<((f32, f32), (f32, f32))>,
+}
+pub(super) fn content_size(layout: &gfx_ui::lib::taffy::Layout) -> (f32, f32) {
+    (
+        (layout.size.width
+            - layout.padding.left
+            - layout.padding.right
+            - layout.border.left
+            - layout.border.right
+            - layout.scrollbar_size.width)
+            .max(0.),
+        (layout.size.height
+            - layout.padding.top
+            - layout.padding.bottom
+            - layout.border.top
+            - layout.border.bottom
+            - layout.scrollbar_size.height)
+            .max(0.),
+    )
 }
 fn update_thumb(
     part: &thumb::Part,
     s: &SliderSnapshot,
     size: (f32, f32),
+    control_content: (f32, f32),
     behavior_direction: Direction,
     indicator: &mut (Option<f64>, Option<f64>),
 ) -> bool {
@@ -25,16 +45,21 @@ fn update_thumb(
     let thumb_axis = f64::from(if vertical { extent.1 } else { extent.0 });
     let input = (*value - s.scale.min) * 100. / (s.scale.max - s.scale.min);
     let mut measurement = part.measurement.get();
-    // In the pinned source, the initial thumb effect runs before its parent's ref exists,
-    // so no ResizeObserver is registered. Its microtask measures after mount; thereafter
-    // only this thumb's value percentage refreshes its cache. Resizing, changing orientation
-    // or removing a neighbour must not recompute other thumbs or indicator endpoints.
-    if measurement.is_none_or(|old| !crate::slider::state::same_number(old.input, input)) {
+    // Initial effects run before the control ref exists, but later-born thumbs register
+    // ResizeObserver against their own and the control's content boxes. Applying only the
+    // initial cache rule to every birth left later thumbs stale or hidden after resize.
+    let resize = part
+        .observe_resize
+        .then_some((control_content, part.content_size.get()));
+    if measurement.is_none_or(|old| {
+        !crate::slider::state::same_number(old.input, input) || old.resize != resize
+    }) {
         let position = (thumb_axis * 0.5 + (axis - thumb_axis) * input / 100.) / axis * 100.;
         let next = position.is_finite().then_some(position);
         measurement = Some(Measurement {
             input,
             position: next,
+            resize,
         });
         part.measurement.set(measurement);
         if index == 0 {
@@ -83,6 +108,8 @@ pub(super) fn after(v: &mut Slider, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
         .ok_or_else(|| anyhow::anyhow!("Slider control transform is not invertible"))?;
     let layout = ctx.tree.layout(v.inner.control.id())?;
     let vertical = s.orientation == SliderOrientation::Vertical;
+    v.control_committed = true;
+    let control_content = content_size(layout);
     v.pointer.geometry.set(pointer::Geometry {
         size,
         inverse,
@@ -103,6 +130,7 @@ pub(super) fn after(v: &mut Slider, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
             part,
             s,
             size,
+            control_content,
             v.direction.source().get_val(),
             &mut v.indicator_position,
         );

@@ -189,9 +189,10 @@ The separate `capture-slider-projection.mjs` oracle records 20 source scenes / 1
 resize, cardinality, orientation, scale, CSS/behavior direction and zero-size mount transitions.
 The failed-first retained native regression originally found 208 geometry/visibility differences.
 Thumbs now retain their own measured inset percentage and their value-percentage effect key.
-In the pinned source, the initial effect observes an unset parent ref and registers no
-ResizeObserver; the post-mount microtask measures once, then only the particular thumb's changed
-value percentage refreshes its measurement. Pure size/orientation changes preserve that cache.
+In the pinned source, an initially mounted thumb's effect observes an unset parent ref and
+registers no ResizeObserver; the post-mount microtask measures once, then only that thumb's changed
+value percentage refreshes its measurement. Pure size/orientation changes preserve this initial
+thumb's cache. Later-born thumbs have a different observer lifetime, documented below.
 Indicator endpoints are retained independently: removing an unchanged last thumb does not update
 its old endpoint. Empty/scalar ranges and invalid negative CSS sizes retain their source behavior.
 This is component measurement ownership, not a Taffy patch or a translation for an upstream layout
@@ -351,3 +352,74 @@ formatting and strict all-target/workspace Clippy. The freshly built native bina
 seven reference tests, all 64 components / 387 export declarations and the incomplete-port audit
 also pass. Official Taffy/Cosmic Text/Core/Tileink pins remain unchanged; only `ryu-js` is newly
 required for the independent ECMAScript numeric-string boundary.
+
+
+## Later-mounted thumb observation
+
+Initial and later-born thumbs do not share the same measurement lifetime in the pinned source.
+The initial effects run before the parent control ref is assigned; a thumb added after that commit
+finds an existing control and registers ResizeObserver for its own and the control's content box.
+An unconditional initial-thumb cache therefore preserves the first-mount cases but leaves appended
+or remounted thumbs stale after resize. It can also keep a later thumb hidden forever when a
+zero-width control becomes nonzero.
+
+`reference/capture-slider-lifecycle.mjs` independently records 24 Nova/Vega light/dark scenes /
+176 states: initially empty controls, append/remount/grow/shrink, width changes, orientation changes
+and initially zero-sized controls with both old and new thumbs. The failed-first retained native
+regression found 248 position/visibility differences. There were no Root/Control/Track box errors,
+and no initial/add/grow-phase errors, isolating the observer lifetime rather than layout size or
+incorrect part reuse.
+
+The root now records when its configured control has committed layout. Each new physical part
+captures whether its birth occurs after that point. Only those later parts also compare actual
+observed content-box sizes when updating their cached inset position. Initial parts retain their
+value-percentage effect keys. Remounting gives a new observation lifetime; surviving parts keep
+their existing one. Indicator endpoints still change only when the corresponding source thumb
+would measure. This fixes the lifetime root cause without rebuilding indicators or changing Taffy.
+Content-box observation uses the current official layout sizes with border/padding/scrollbar
+subtracted; measured positions still use the control and thumb boxes, as the source does.
+
+The focused native comparison now matches all 176 states. `examples/slider_lifecycle.rs` separately
+publishes those authored changes through real native commands and reads actual window node boxes,
+visible numeric semantics and indicator geometry. Its full 24-scene / 176-state comparator also
+reports zero recorded-scope differences; the formal final run and representative image pairs are
+recorded with the checkpoint after verification. This is additional scoped evidence, not whole
+Slider completion.
+
+```shell
+node reference/capture-slider-lifecycle.mjs
+cargo build --release --locked --features dx12 --example slider_lifecycle
+python tools/capture_slider_lifecycle.py --exe <target>/release/examples/slider_lifecycle.exe
+```
+
+The native matrix runners share stale-report rejection, scoped file cleanup, exact executable
+hash checks and full-scene comparison through `tools/native_capture.py`. Their component-specific
+entry points and comparison scopes remain separate. A discovered checker bug is also covered by
+two failed-first CLI regression tests: the legacy default Slider report glob matched the new
+form/lifecycle report names and could even count a foreign packet as a missing interaction scene.
+It now derives exact report paths from the official scene identities. This is an evidence-selection
+fix, not an exception in geometry comparison. `tools/test_compare_sliders.py` uses deliberately
+synthetic packets only to isolate filename discovery; those tests are not component fidelity
+proof. Real native acceptance remains the independent window runs.
+
+
+The completed lifecycle checkpoint passes 718 workspace Release tests with three existing ignores,
+formatting and strict all-target/workspace Clippy. Two CLI discovery regressions and seven reference
+tests also pass. The final native lifecycle run matches all 24 scenes / 176 states; the same built
+implementation also repeats the original 100 scenes / 1,300 interaction states and all 34 scenes /
+374 form states with zero recorded-scope differences. After cleaning screenshot metadata, the full
+32-test Slider library slice and fresh 24-scene native run were repeated; declared source frames now
+exist, and uncaptured phases explicitly have no image. The legacy default no-argument comparator
+also passes with all three report families present. Official dependencies remain unchanged.
+
+The bounded [native lifecycle report](screenshots/slider-native-lifecycle.json) retains the exact
+source and executable hashes. Representative actual-size captures:
+
+![Native Nova later-born thumbs after narrowing](screenshots/slider-native-lifecycle-nova-light.png)
+![Official Nova later-born thumbs after narrowing](screenshots/slider-browser-lifecycle-nova-light.png)
+![Native Vega initially-zero mixed lifetimes after widening](screenshots/slider-native-lifecycle-vega-dark.png)
+![Official Vega initially-zero mixed lifetimes after widening](screenshots/slider-browser-lifecycle-vega-dark.png)
+
+Slider and the complete port remain in progress. This checkpoint does not cover locale/value-text,
+invalid form-submission focus, full Field integration, arbitrary composition/paint, focus-visible/
+active-thumb stacking, other alignment modes, animation or high-DPI acceptance.

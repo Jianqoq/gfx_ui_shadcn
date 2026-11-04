@@ -1,0 +1,263 @@
+[
+  {
+    "name": "late-pair",
+    "initial": {
+      "value": [],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "add",
+        "value": [
+          20,
+          70
+        ]
+      },
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "widen",
+        "width": 400
+      },
+      {
+        "label": "values",
+        "value": [
+          15,
+          85
+        ]
+      },
+      {
+        "label": "narrow-again",
+        "width": 280
+      }
+    ]
+  },
+  {
+    "name": "append",
+    "initial": {
+      "value": [
+        20
+      ],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "add",
+        "value": [
+          20,
+          70
+        ]
+      },
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "third",
+        "value": [
+          20,
+          50,
+          70
+        ]
+      },
+      {
+        "label": "widen",
+        "width": 400
+      },
+      {
+        "label": "reorder",
+        "value": [
+          70,
+          20,
+          50
+        ]
+      },
+      {
+        "label": "narrow-again",
+        "width": 280
+      },
+      {
+        "label": "remove",
+        "value": [
+          20
+        ]
+      },
+      {
+        "label": "narrow-last",
+        "width": 200
+      }
+    ]
+  },
+  {
+    "name": "remount",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "remove",
+        "value": []
+      },
+      {
+        "label": "add",
+        "value": [
+          20,
+          70
+        ]
+      },
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "vertical",
+        "orientation": "vertical",
+        "width": 32,
+        "height": 200
+      },
+      {
+        "label": "short",
+        "height": 120
+      },
+      {
+        "label": "horizontal",
+        "orientation": "horizontal",
+        "width": 320
+      },
+      {
+        "label": "narrow-again",
+        "width": 240
+      }
+    ]
+  },
+  {
+    "name": "grow-third",
+    "initial": {
+      "value": [
+        20,
+        70
+      ],
+      "width": 320
+    },
+    "changes": [
+      {
+        "label": "grow",
+        "value": [
+          20,
+          50,
+          70
+        ]
+      },
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "widen",
+        "width": 400
+      },
+      {
+        "label": "values",
+        "value": [
+          10,
+          50,
+          90
+        ]
+      },
+      {
+        "label": "narrow-again",
+        "width": 240
+      },
+      {
+        "label": "zero",
+        "width": 0
+      },
+      {
+        "label": "open",
+        "width": 320
+      }
+    ]
+  },
+  {
+    "name": "late-zero",
+    "initial": {
+      "value": [],
+      "width": 0
+    },
+    "changes": [
+      {
+        "label": "add",
+        "value": [
+          20,
+          70
+        ]
+      },
+      {
+        "label": "open",
+        "width": 320
+      },
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "zero",
+        "width": 0
+      },
+      {
+        "label": "reopen",
+        "width": 400
+      }
+    ]
+  },
+  {
+    "name": "mixed-zero",
+    "initial": {
+      "value": [
+        20
+      ],
+      "width": 0
+    },
+    "changes": [
+      {
+        "label": "add",
+        "value": [
+          20,
+          70
+        ]
+      },
+      {
+        "label": "open",
+        "width": 320
+      },
+      {
+        "label": "values",
+        "value": [
+          20,
+          80
+        ]
+      },
+      {
+        "label": "narrow",
+        "width": 240
+      },
+      {
+        "label": "reveal-first",
+        "value": [
+          30,
+          80
+        ]
+      },
+      {
+        "label": "widen",
+        "width": 400
+      }
+    ]
+  }
+]
