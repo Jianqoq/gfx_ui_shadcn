@@ -9,13 +9,9 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         {
             ctx.request_clear_focus();
         }
-        let maximum = self
-            .inner
-            .measurement
-            .get_buffer()
-            .layout_runs()
-            .map(|r| r.line_w)
-            .fold(0., f32::max);
+        // The max-content node owns intrinsic width. Its final glyph viewport can have zero
+        // height under the measurement host, so visible layout runs are not intrinsic metrics.
+        let maximum = self.inner.measurement.get_base().get_size().0;
         let multiple = self.model.view().multiple.get_val();
         let maximum = maximum
             .max(if multiple && self.model.view().has_groups.get_val() {

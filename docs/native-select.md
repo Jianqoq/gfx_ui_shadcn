@@ -411,3 +411,22 @@ node tools/check_native_select_uia.mjs --scene '^(?!invoke-)'
 ![Actual native and official browser focus captures](screenshots/native-select-comparison.png)
 
 ![Actual popup opening, preview and dismissal](screenshots/native-select-popup-comparison.png)
+
+## Intrinsic size versus the committed glyph viewport
+
+The main measurement Text has max-content width inside an intentionally zero-height, transparent
+measurement host. NativeSelect reads that node's resolved Taffy width for intrinsic control sizing,
+just as it does for grouped-label measurement. It must not read the maximum of layout_runs from
+the shared render buffer: after Core correctly commits final content-box height, that zero-height
+viewport can have no visible runs even though its intrinsic width is nonzero.
+
+This fixes the ownership root cause rather than adding a minimum-width compensation or shaping
+a second buffer. The failed-first retained-option regression changes a short label to a long one
+and back while preserving owner identity and zero host height. Before the fix both widths stayed
+at the 44px border/padding extent. The existing untouched official browser initial-state matrix
+separately checks the full control dimensions, values, form projection and native roles.
+
+The independent release checkpoint uses the published Core f3e9efad with official Cosmic Text
+and Taffy dependencies: 682 release tests pass with three existing ignores, including the real
+source-install consumer, and formatting plus strict workspace/all-target Clippy pass. This is a
+measurement regression fix; Native Select remains in_progress until its other fidelity gates pass.

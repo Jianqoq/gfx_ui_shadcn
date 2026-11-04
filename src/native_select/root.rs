@@ -304,3 +304,6 @@ mod test_scene;
 
 #[cfg(test)]
 mod uia_tests;
+
+#[cfg(test)]
+mod layout_tests;
