@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -41,7 +42,8 @@ def compare(expected, actual, path, differences):
     elif isinstance(expected, (int, float)) and not isinstance(expected, bool):
         numeric = isinstance(actual, (int, float)) and not isinstance(actual, bool)
         tolerance = 0.025 if path.rsplit(".", 1)[-1] in ("x", "y", "width", "height") else 0
-        if not numeric or abs(expected - actual) > tolerance:
+        # NaN makes an ordinary tolerance comparison false and could silently accept bad evidence.
+        if not numeric or not math.isfinite(actual) or abs(expected - actual) > tolerance:
             differences.append({"path": path, "expected": expected, "actual": actual})
     elif type(expected) is not type(actual) or expected != actual:
         differences.append({"path": path, "expected": expected, "actual": actual})

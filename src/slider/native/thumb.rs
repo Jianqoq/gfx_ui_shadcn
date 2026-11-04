@@ -6,9 +6,12 @@ use gfx_ui::{
     semantics::{AutomationValue, SemanticNumericRange, SemanticOrientation, SemanticRole},
 };
 use std::cell::Cell;
+mod input;
+mod skin;
 pub(super) struct Part {
     pub ordinal: usize,
     pub id: Cell<Option<ElementId>>,
+    pub target: Cell<Option<ElementId>>,
     pub size: Cell<(f32, f32)>,
     pub content_size: Cell<(f32, f32)>,
     pub observe_resize: bool,
@@ -17,12 +20,15 @@ pub(super) struct Part {
     pub visible: StateCell<bool>,
     pub position: StateCell<(f32, f32)>,
     pub name: gfx_ui::var::State<String>,
+    pub hover: StateCell<bool>,
+    pub pressed: StateCell<bool>,
 }
 impl Part {
     pub fn new(ordinal: usize, observe_resize: bool) -> Self {
         Self {
             ordinal,
             id: Cell::new(None),
+            target: Cell::new(None),
             size: Cell::new((0., 0.)),
             content_size: Cell::new((0., 0.)),
             observe_resize,
@@ -31,14 +37,20 @@ impl Part {
             visible: StateCell::new(false),
             position: StateCell::new((0., 0.)),
             name: gfx_ui::var::State::default(),
+            hover: StateCell::default(),
+            pressed: StateCell::default(),
         }
     }
 }
-#[component(hierarchy:root {hit_target})]
+#[component(hierarchy:root {numeric visual {hit_target}})]
 struct Surface {
     #[child]
     #[opacity]
     root: Rect,
+    #[child]
+    numeric: input::ValueInput,
+    #[child]
+    visual: Rect,
     #[child]
     hit_target: Rect,
 }
@@ -50,7 +62,6 @@ pub(super) struct Thumb {
     part: Option<Rc<Part>>,
     theme: Option<Theme>,
     bindings: Bindings,
-    hover: StateCell<bool>,
     configured: Option<(super::super::model::ThumbReading, Style, bool)>,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Thumb>> {
@@ -63,7 +74,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Thumb>> {
         part: None,
         theme: None,
         bindings,
-        hover: StateCell::default(),
         configured: None,
     }))
 }
@@ -78,17 +88,37 @@ impl Thumb {
         layers: layers::Layers,
     ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
-        self.inner.root.drop_events(ctx)?;
+        self.inner.visual.drop_events(ctx)?;
+        self.inner.numeric.surface_mut().drop_events(ctx)?;
         self.model = Some(model.clone());
         self.part = Some(part.clone());
         self.theme = Some(theme.clone());
-        part.id.set(Some(self.inner.root.id()));
+        part.id.set(Some(self.inner.numeric.id()));
+        part.target.set(Some(self.inner.visual.id()));
         self.inner
             .root
             .position(absolute())
             .border_radius(BorderRadius::all(9999.))
+            .color(Color::TRANSPARENT);
+        self.inner
+            .visual
+            .position(absolute())
+            .inset_left(px(0.))
+            .inset_top(px(0.))
+            .width(pct(100.))
+            .height(pct(100.))
+            .border_radius(BorderRadius::all(9999.))
             .color(Color::WHITE)
             .border_widths(gfx_ui::props::BorderWidths::all(1.));
+        self.inner
+            .numeric
+            .surface_mut()
+            .position(absolute())
+            .inset_left(px(0.))
+            .inset_top(px(0.))
+            .width(pct(100.))
+            .height(pct(100.))
+            .color(Color::TRANSPARENT);
         // CSS visibility keeps the measured box. Core's visible(false) removes its layout;
         // keep layout mounted and gate opacity, input and semantics together instead.
         let visible = part.visible.clone();
@@ -127,92 +157,76 @@ impl Thumb {
                     .bindings
                     .cell([style.dependency()], move || style.get_val() == Style::Nova),
             );
-        let tokens = theme.tokens.clone();
-        let style = theme.style.clone();
-        self.inner.root.border_color(self.bindings.value(
-            [tokens.dependency(), style.dependency()],
-            move || {
-                Brush::Solid(if style.get_val() == Style::Nova {
-                    tokens.get_val().ring
-                } else {
-                    tokens.get_val().primary
-                })
-            },
-        ));
-        let hover = self.hover.clone();
-        let style = theme.style.clone();
-        let width = self
-            .bindings
-            .cell([hover.dependency(), style.dependency()], move || {
-                if hover.get_val() {
-                    if style.get_val() == Style::Nova {
-                        3.
-                    } else {
-                        4.
-                    }
-                } else {
-                    0.
-                }
-            });
-        let tokens = theme.tokens.clone();
-        self.inner.root.ring(
-            &width,
-            self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(crate::theme::alpha(tokens.get_val().ring, 0.5))
-            }),
+        skin::bind(
+            &mut self.inner.visual,
+            &self.bindings,
+            theme,
+            &part.hover,
+            &part.pressed,
+            &pointer.hover_capture,
+            part.ordinal,
         );
+        // The window observer owns physical :active. A secondary button pressed after an
+        // outside first button is not a new PointerDown, even if native MouseDown hits us.
         self.inner
-            .root
+            .numeric
+            .surface_mut()
             .semantic_role(SemanticRole::Slider)
             .accessible_name(&part.name);
-        let hover = self.hover.clone();
-        self.inner.root.on_hovered(ctx, move |_| {
+        let hover = part.hover.clone();
+        self.inner.visual.on_hovered(ctx, move |_| {
             hover.set_if_changed(true);
             Ok(())
         });
-        let hover = self.hover.clone();
-        self.inner.root.on_hovered_out(ctx, move |_| {
+        let hover = part.hover.clone();
+        self.inner.visual.on_hovered_out(ctx, move |_| {
             hover.set_if_changed(false);
             Ok(())
         });
         let ordinal = part.ordinal;
         let weak = model.clone();
-        self.inner.root.on_keyboard_input(ctx, move |e, mods| {
-            if e.event.state != ElementState::Pressed {
-                return Ok(());
-            }
-            let key = match e.event.logical_key {
-                Key::Named(NamedKey::ArrowUp) => super::super::SliderKey::Up,
-                Key::Named(NamedKey::ArrowDown) => super::super::SliderKey::Down,
-                Key::Named(NamedKey::ArrowLeft) => super::super::SliderKey::Left,
-                Key::Named(NamedKey::ArrowRight) => super::super::SliderKey::Right,
-                Key::Named(NamedKey::PageUp) => super::super::SliderKey::PageUp,
-                Key::Named(NamedKey::PageDown) => super::super::SliderKey::PageDown,
-                Key::Named(NamedKey::Home) => super::super::SliderKey::Home,
-                Key::Named(NamedKey::End) => super::super::SliderKey::End,
-                _ => return Ok(()),
-            };
-            weak.model()?.key(ordinal, key, mods.shift_key())?;
-            Ok(())
-        });
+        self.inner
+            .numeric
+            .surface_mut()
+            .on_keyboard_input(ctx, move |e, mods| {
+                if e.event.state != ElementState::Pressed {
+                    return Ok(());
+                }
+                let key = match e.event.logical_key {
+                    Key::Named(NamedKey::ArrowUp) => super::super::SliderKey::Up,
+                    Key::Named(NamedKey::ArrowDown) => super::super::SliderKey::Down,
+                    Key::Named(NamedKey::ArrowLeft) => super::super::SliderKey::Left,
+                    Key::Named(NamedKey::ArrowRight) => super::super::SliderKey::Right,
+                    Key::Named(NamedKey::PageUp) => super::super::SliderKey::PageUp,
+                    Key::Named(NamedKey::PageDown) => super::super::SliderKey::PageDown,
+                    Key::Named(NamedKey::Home) => super::super::SliderKey::Home,
+                    Key::Named(NamedKey::End) => super::super::SliderKey::End,
+                    _ => return Ok(()),
+                };
+                weak.model()?.key(ordinal, key, mods.shift_key())?;
+                Ok(())
+            });
         let weak = model.clone();
-        self.inner.root.on_set_value_requested(ctx, move |e| {
-            let AutomationValue::Number(value) = e.event.value else {
-                anyhow::bail!("Slider needs a numeric value")
-            };
-            weak.model()?.input(ordinal, value)?;
-            Ok(())
-        });
+        self.inner
+            .numeric
+            .surface_mut()
+            .on_set_value_requested(ctx, move |e| {
+                let AutomationValue::Number(value) = e.event.value else {
+                    anyhow::bail!("Slider needs a numeric value")
+                };
+                weak.model()?.input(ordinal, value)?;
+                Ok(())
+            });
         let focused = layers.clone();
-        self.inner.root.on_focused(ctx, move |_| {
+        self.inner.numeric.surface_mut().on_focused(ctx, move |_| {
             focused.focus(ordinal);
             Ok(())
         });
-        self.inner.root.on_blurred(ctx, move |_| {
+        self.inner.numeric.surface_mut().on_blurred(ctx, move |_| {
             layers.blur();
             Ok(())
         });
-        pointer.install_target(ctx, self.inner.root.as_mut(), model, Some(ordinal));
+        pointer.install_target(ctx, self.inner.visual.as_mut(), model, Some(ordinal));
         Ok(())
     }
 }
@@ -232,10 +246,10 @@ fn before(v: &mut Thumb, ctx: &mut BuildContext, visible: bool) -> gfx_ui::error
         } else {
             16.
         };
+        v.inner.root.width(px(size)).height(px(size));
         v.inner
-            .root
-            .width(px(size))
-            .height(px(size))
+            .numeric
+            .surface_mut()
             .semantic_value(s.value)
             .semantic_numeric_range(
                 SemanticNumericRange::new(s.scale.min, s.scale.max).map_err(anyhow::Error::new)?,
@@ -249,7 +263,8 @@ fn before(v: &mut Thumb, ctx: &mut BuildContext, visible: bool) -> gfx_ui::error
         // The source div remains hoverable with its nested input disabled. Disable focus
         // and proposals separately, preserving the div's hover paint and pointer tracking.
         v.inner
-            .root
+            .numeric
+            .surface_mut()
             .interaction_handle()
             .set_focus_target(!s.disabled && shown);
     }
@@ -260,14 +275,15 @@ fn after(v: &mut Thumb, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
     // range instead blurs immediately; clear only our own owner while retaining div hover.
     if v.configured
         .is_some_and(|(s, _, shown)| s.disabled || !shown)
-        && ctx.build_context().focused_element() == Some(v.inner.root.id())
+        && ctx.build_context().focused_element() == Some(v.inner.numeric.id())
     {
         ctx.request_clear_focus();
     }
     if let Some(part) = &v.part {
         let layout = ctx.tree.layout(v.inner.root.id())?;
         part.size.set((layout.size.width, layout.size.height));
-        part.content_size.set(layout::content_size(layout));
+        part.content_size
+            .set(layout::content_size(ctx.tree.layout(v.inner.visual.id())?));
         part.ready.set(true);
     }
     Ok(false)
@@ -284,3 +300,6 @@ fn hit(
     v.inner.hit_test(r, p, c)
 }
 native_alias!([] Thumb => Surface, build:build, before:before, hit:hit, after:after);
+
+#[cfg(test)]
+mod tests;

@@ -29,7 +29,7 @@ fn nova_expanded_thumb_target_keeps_original_pointer_coordinates_and_semantic_bo
         let point = (b.x - 4., b.y + b.height / 2.);
         let mut hits = BoxHitTestResult::default();
         scene.hit_test(&mut hits, point, None).unwrap();
-        let thumb = scene.scope.root.parts.borrow()[0].id.get().unwrap();
+        let thumb = scene.scope.root.parts.borrow()[0].target.get().unwrap();
         assert!(
             hits.entries().iter().any(|e| e.target == thumb),
             "Nova's 8px pseudo-element must receive the press outside the painted circle"
@@ -78,7 +78,7 @@ fn focus_layers_change_hit_order_without_reordering_semantics_layout_or_identity
             scene.hit_test(&mut hits, point, None).unwrap();
             hits.entries()
                 .iter()
-                .find_map(|e| parts.iter().position(|p| p.id.get() == Some(e.target)))
+                .find_map(|e| parts.iter().position(|p| p.target.get() == Some(e.target)))
         };
         assert_eq!(front(&scene), Some(2));
         let layers = scene.scope.root.layers.clone();
@@ -156,7 +156,7 @@ fn expanded_targets_follow_live_style_and_inherited_clipping() {
                 .bounds;
             // Above the 4px/6px control: this must be the overflow child, not the track.
             let point = (b.x - 4., b.y - 4.);
-            let thumb = scene.scope.root.parts.borrow()[0].id.get().unwrap();
+            let thumb = scene.scope.root.parts.borrow()[0].target.get().unwrap();
             let contains = |scene: &Scene| {
                 let mut hits = BoxHitTestResult::default();
                 scene.hit_test(&mut hits, point, None).unwrap();

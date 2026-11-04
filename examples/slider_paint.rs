@@ -18,6 +18,8 @@ use gfx_ui_shadcn::{
 use serde_json::{Value, json};
 #[path = "slider_paint/capture.rs"]
 mod capture;
+#[path = "slider_paint/press_capture.rs"]
+mod press_capture;
 fn choice() -> (String, String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
@@ -142,11 +144,22 @@ fn main() -> anyhow::Result<()> {
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
-        window = window.spawn_automation_test(
-            1,
-            AutomationScenario::new("slider-paint")
-                .step("Official focus and pointer sequence", capture::capture),
-        );
+        let pressed = std::env::var("SHADCN_SLIDER_PHASESET").as_deref() == Ok("press");
+        window = if pressed {
+            window.spawn_automation_test(
+                1,
+                AutomationScenario::new("slider-press").step(
+                    "Primary and non-primary pointer paint",
+                    press_capture::capture,
+                ),
+            )
+        } else {
+            window.spawn_automation_test(
+                1,
+                AutomationScenario::new("slider-paint")
+                    .step("Official focus and pointer sequence", capture::capture),
+            )
+        };
     }
     AppRunner::new(Demo { window }).run(())
 }

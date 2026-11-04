@@ -166,6 +166,19 @@ pub(super) fn after(v: &mut Slider, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
     v.indicator_visible.set_if_changed(visible);
     v.indicator_start.set_if_changed(start);
     v.indicator_length.set_if_changed(length);
+    if v.pointer.pending_clear_focus.replace(false)
+        && ctx
+            .build_context()
+            .focused_element()
+            .is_some_and(|focused| {
+                v.parts
+                    .borrow()
+                    .iter()
+                    .any(|part| part.id.get() == Some(focused))
+            })
+    {
+        ctx.request_clear_focus();
+    }
     if let Some(id) = v.pointer.pending_focus.take() {
         ctx.request_focus(id, false);
     }

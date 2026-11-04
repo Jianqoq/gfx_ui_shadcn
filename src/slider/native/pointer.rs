@@ -3,10 +3,14 @@ use super::*;
 use gfx_ui::{
     ids::ElementId,
     input::MouseButton,
-    interaction::PointerObserver,
+    interaction::{
+        PointerButtonChange, PointerButtonEvent, PointerButtonObserver, PointerObserver,
+        WindowPointer,
+    },
     lib::peniko::kurbo::{Affine, Point},
 };
 use std::cell::Cell;
+mod buttons;
 #[derive(Clone, Copy)]
 pub(super) struct Geometry {
     pub size: (f32, f32),
@@ -24,21 +28,42 @@ impl Default for Geometry {
         }
     }
 }
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+pub(super) enum HoverCapture {
+    #[default]
+    Free,
+    Pressed(Option<usize>),
+    Moved,
+}
 pub(super) struct Pointer {
+    pub hover_capture: StateCell<HoverCapture>,
     parts: Rc<RefCell<Vec<Rc<thumb::Part>>>>,
     pub geometry: Cell<Geometry>,
     observer: RefCell<Option<PointerObserver>>,
+    button_observer: RefCell<Option<PointerButtonObserver>>,
+    visual_button: Cell<Option<MouseButton>>,
+    hover_tracking: Cell<bool>,
+    pub pending_clear_focus: Cell<bool>,
+    redraw: Rc<Cell<bool>>,
     offset: Cell<f64>,
+    last_position: Cell<Option<(f32, f32)>>,
     active: Cell<usize>,
     pub pending_focus: Cell<Option<ElementId>>,
 }
 impl Pointer {
-    pub fn new(parts: Rc<RefCell<Vec<Rc<thumb::Part>>>>) -> Rc<Self> {
+    pub fn new(parts: Rc<RefCell<Vec<Rc<thumb::Part>>>>, redraw: Rc<Cell<bool>>) -> Rc<Self> {
         Rc::new(Self {
             parts,
+            hover_capture: StateCell::new(HoverCapture::Free),
             geometry: Cell::default(),
             observer: RefCell::default(),
+            button_observer: RefCell::default(),
+            visual_button: Cell::new(None),
+            hover_tracking: Cell::new(false),
+            pending_clear_focus: Cell::new(false),
+            redraw,
             offset: Cell::new(0.),
+            last_position: Cell::new(None),
             active: Cell::new(0),
             pending_focus: Cell::new(None),
         })
@@ -57,7 +82,24 @@ impl Pointer {
             let weak = model.clone();
             let observer = ctx.pointer_observer(control.id(), move |event| {
                 if let Some(p) = pointer.upgrade() {
+                    // Re-sending the same automation/native coordinate is not physical motion.
+                    // It must not activate capture hover or manufacture a value proposal.
+                    if p.last_position.replace(Some(event.position)) == Some(event.position) {
+                        return Ok(());
+                    }
                     let model = weak.model()?;
+                    if p.hover_capture.get_val() != HoverCapture::Free {
+                        // Left mouse capture ends before the pointer's final button release.
+                        // Subsequent Right-only moves still update the value, with ordinary hover.
+                        p.hover_capture.set_if_changed(
+                            if event.buttons.contains(&MouseButton::Left) {
+                                HoverCapture::Moved
+                            } else {
+                                HoverCapture::Free
+                            },
+                        );
+                    }
+                    p.sync_hover(event);
                     if model.active_index().is_some() {
                         let before = model.active_index();
                         if let Some(value) = p.value_for(
@@ -82,6 +124,19 @@ impl Pointer {
             })?;
             self.observer.replace(Some(observer));
         }
+        if self.button_observer.borrow().is_none() {
+            let pointer = Rc::downgrade(self);
+            let weak = model.clone();
+            let owner = control.id();
+            let observer = ctx.pointer_button_observer(owner, move |event| {
+                if let Some(pointer) = pointer.upgrade() {
+                    pointer.button_event(&weak.model()?, owner, event)?;
+                }
+                Ok(())
+            })?;
+            observer.set_enabled(true);
+            self.button_observer.replace(Some(observer));
+        }
         self.install_target(ctx, control, model, None);
         Ok(())
     }
@@ -92,19 +147,34 @@ impl Pointer {
         model: SliderContext,
         ordinal: Option<usize>,
     ) {
+        // Only a primary press focuses the hidden numeric input. Non-primary div presses
+        // follow the browser default blur without proposing a new value.
+        for button in [
+            MouseButton::Right,
+            MouseButton::Middle,
+            MouseButton::Back,
+            MouseButton::Forward,
+        ] {
+            root.on_mouse_down(ctx, button, |event| {
+                event.request_clear_focus();
+                Ok(())
+            });
+        }
         let pointer = self.clone();
         let weak = model.clone();
         root.on_mouse_down(ctx, MouseButton::Left, move |e| {
+            // Native MouseDown fires per button; the source listens to first-button PointerDown.
+            if e.pointer().buttons != [MouseButton::Left]
+                || pointer.hover_capture.get_val() != HoverCapture::Free
+            {
+                return Ok(());
+            }
             let model = weak.model()?;
             if let Some(target) = pointer.press(&model, (e.event.x, e.event.y), ordinal)? {
+                pointer.pending_clear_focus.set(false);
                 e.request_focus_with_visibility(target, false);
             }
             Ok(())
-        });
-        let pointer = self.clone();
-        root.on_mouse_up(ctx, MouseButton::Left, move |e| {
-            pointer.observe(false);
-            model.model()?.release(e.event.cancelled)
         });
         // Capture belongs to the framework; movement itself uses the observer, including moves
         // shorter than its intentional-drag threshold. There is only one proposal per real move.
@@ -112,7 +182,11 @@ impl Pointer {
     }
     pub(super) fn observe(&self, enabled: bool) {
         if let Some(o) = self.observer.borrow().as_ref() {
-            o.set_enabled(enabled);
+            o.set_enabled(
+                enabled
+                    || self.hover_tracking.get()
+                    || self.hover_capture.get_val() != HoverCapture::Free,
+            );
         }
     }
     fn focus_target(&self, model: &Model) -> Option<ElementId> {
@@ -171,6 +245,9 @@ impl Pointer {
             .value_for(&s, point, ordinal, model.direction())?
             .unwrap_or(s.scale.min);
         if model.press(ordinal, direct.is_some(), value)? {
+            self.last_position.set(Some(point));
+            self.hover_capture
+                .set_if_changed(HoverCapture::Pressed(direct));
             if let Some(i) = model.active_index() {
                 self.active.set(i);
             }
@@ -226,11 +303,15 @@ mod tests {
             model
                 .configure(ctx, &SliderState::default(), SliderEvents::default())
                 .unwrap();
-            let pointer = Pointer::new(Rc::new(RefCell::new(Vec::new())));
+            let pointer = Pointer::new(
+                Rc::new(RefCell::new(Vec::new())),
+                root.get_base().get_redraw_signal(),
+            );
             pointer
                 .install(ctx, control.as_mut(), model.context())
                 .unwrap();
             let original = pointer.observer.borrow().as_ref().unwrap().clone();
+            let buttons = pointer.button_observer.borrow().as_ref().unwrap().clone();
             pointer
                 .install(ctx, control.as_mut(), model.context())
                 .unwrap();
@@ -240,6 +321,17 @@ mod tests {
                 "reconfiguration allocated another retained observer"
             );
             original.set_enabled(false);
+            assert!(buttons.set_enabled(false));
+            assert!(
+                !pointer
+                    .button_observer
+                    .borrow()
+                    .as_ref()
+                    .unwrap()
+                    .is_enabled(),
+                "reconfiguration allocated another button observer"
+            );
+            buttons.set_enabled(true);
         });
     }
 }

@@ -13,12 +13,12 @@ def finite_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def compare(paths, complete):
-    source = json.loads(SOURCE.read_text(encoding="utf-8"))
+def compare(paths, complete, source_path=SOURCE):
+    source = json.loads(source_path.read_text(encoding="utf-8"))
     for path, expected in source["sources"].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected:
             raise ValueError(f"official source changed: {path}")
-    reference_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+    reference_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
     cases = {(r["style"], r["mode"], r["name"]): r for r in source["reports"]}
     seen, differences, states = set(), [], 0
 
@@ -62,13 +62,13 @@ def compare(paths, complete):
                       "Control/thumb boxes and numeric semantics"]}
 
 
-def main():
+def main(source_path=SOURCE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("captures", nargs="+")
     parser.add_argument("--complete", action="store_true")
     parser.add_argument("--output")
     args = parser.parse_args()
-    report = compare(args.captures, args.complete)
+    report = compare(args.captures, args.complete, source_path)
     text = json.dumps(report, ensure_ascii=False, indent=2)
     if args.output:
         Path(args.output).write_text(text+"\n", encoding="utf-8")

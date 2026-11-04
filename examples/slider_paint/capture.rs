@@ -10,7 +10,7 @@ use std::time::Duration;
 fn rect(b: AutomationBounds) -> Value {
     json!({"x":b.x,"y":b.y,"width":b.width,"height":b.height})
 }
-async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
+pub(super) async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
     let snapshot = ui.semantics_snapshot().await?;
     let control = snapshot
         .unique_node_by_automation_id("control")
@@ -19,7 +19,7 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
         json!({"control":{"box":rect(control.bounds)}, "thumbs":snapshot.nodes.iter().filter(|n|n.role==SemanticRole::Slider).map(|n| json!({"box":rect(n.bounds),"now":match n.value {Some(AutomationValue::Number(v))=>Some(v),_=>None},"focused":n.focused})).collect::<Vec<_>>() }),
     )
 }
-async fn point(ui: &UiAutomation, kind: &str) -> anyhow::Result<(f32, f32)> {
+pub(super) async fn point(ui: &UiAutomation, kind: &str) -> anyhow::Result<(f32, f32)> {
     let snapshot = ui.semantics_snapshot().await?;
     let b = snapshot
         .nodes

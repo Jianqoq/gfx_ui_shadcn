@@ -74,7 +74,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Slider>> {
     let direction = use_direction(ctx, inner.control.as_ref())?;
     let model = Model::new(ctx, inner.root.as_ref(), direction.source())?;
     let parts = Rc::new(RefCell::new(Vec::new()));
-    let pointer = pointer::Pointer::new(parts.clone());
+    let pointer = pointer::Pointer::new(parts.clone(), inner.root.get_base().get_redraw_signal());
     Ok(Box::new(Slider {
         inner,
         model,

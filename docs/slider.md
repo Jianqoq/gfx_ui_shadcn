@@ -509,3 +509,99 @@ recorded-scope differences. The [interaction report](screenshots/slider-native-i
 [lifecycle report](screenshots/slider-native-lifecycle.json) retain this checkpoint's results.
 The unscaled Nova expanded-hover and keyboard-focus image pairs were inspected directly.
 This completes the focus/hit checkpoint; the remaining Slider gates and the complete port stay active.
+
+## Native button transactions and settled paint
+
+The independent `capture-slider-press.mjs` oracle records the actual pinned browser component
+across first/last button releases, outside presses, Right/Middle presses, capture and disabled
+input states. It retains 20 Nova/Vega and light/dark scenes / 660 states with real framebuffers.
+The numeric/focus/geometry comparator and the outside-ring pixel comparator have separate scopes;
+a green semantic report cannot substitute for raster acceptance.
+
+The input adapter consumes published Core `2fe48ec3709d995431abbbb61cbadfea28329c0e`, including
+the window-level button observation contract introduced in `a8e183d9`. A Left MouseDown while
+Right is already held is not a first-button PointerDown. A Left MouseUp while Right remains held
+does not commit the value gesture. Only a final real release commits; cancellation cleans up
+without manufacturing a commit. This fixes the actual input seam rather than maintaining another
+window button list inside each component. Core moves borrow the observed button slice.
+
+Physical press paint, numeric focus, the logical value gesture and capture hover have different
+lifetimes. Retained thumb parts own their physical hover/press state; the first held button names
+the physical press origin. Core's resolved hit/ancestry determines the actual target, including
+expanded Nova pseudo-element coverage and frontmost overlap layers. Re-sending an unchanged
+native/automation coordinate does not manufacture physical capture motion or a value proposal.
+When hover observation starts after an outside first button, it starts at that new press position,
+not an older position observed before the component owned the interaction.
+
+Core coalesces post-layout hover reconciliation after uncaptured input changes hit geometry.
+This includes a remaining Right-only value gesture: the value can keep moving while ordinary
+hover resumes. It retains primary draggable capture's existing hover policy. Reconciliation emits
+only hover/out; it does not dispatch another move/drag, recompute a value proposal or rearrange
+layout/semantic order. Native Core regressions cover move/wheel geometry changes and preservation
+of primary capture until release.
+
+A non-primary press can blur a still-owned numeric input even on blank space. The layout guard
+never clears another control's committed focus. The deferred clear must request its own native
+frame: it is not a bound paint property, so waiting for a screenshot or unrelated state change
+would hide a missing wake-up. Its regression failed first before the queue explicitly invalidated
+the window. Reconfiguration keeps both owner-scoped observer registrations instead of accumulating
+listeners; owner/window removal retires their callback resources.
+
+Thumb anatomy separates the transparent measured group, numeric input, styled visual surface and
+Nova hit child. Only the numeric input becomes disabled/focusable/semantic; the outer div remains
+hoverable as in the actual source. The visual's border content box and the measured outer box stay
+distinct. Vega applies both `shadow-sm` layers, including the second layer's negative spread.
+The settled ring follows actual hover/physical press and does not invent a keyboard ring absent
+from the pinned outer div.
+
+Pixel validation samples actual native/source framebuffers with a two-level RGB rounding allowance.
+It rejects stale sources, duplicate/incomplete packets, wrong extents and reused source images;
+synthetic tool tests validate those checks and are never component evidence. The real checker still
+reports unresolved opacity/paint differences. In particular, disabled Control opacity currently
+clips descendant thumb/ring paint to the Control's four/six-pixel surface; the bound ring width
+alone is therefore not proof of output. That is a rendering/group-bounds issue to fix below the
+component, without inflating its layout or semantic box. Complete shadows, transitions, high DPI,
+locale/value text, invalid-submit focus and full Field integration remain separate gates.
+
+```shell
+node reference/capture-slider-press.mjs
+cargo build --release --locked --features dx12 --example slider_paint
+python tools/capture_slider_press.py --exe <target>/release/examples/slider_paint.exe
+# Pixel tooling requires the capture Python environment with Pillow.
+python -m unittest discover -s tools -p test_slider_pixels.py
+```
+
+Slider remains in progress and is not eligible for source installation.
+
+This button/paint checkpoint passes 724 workspace Release tests (three existing ignores),
+formatting and strict workspace/all-target Release Clippy. Seven reference/export checks retain
+all 64 components / 387 runtime exports. Six comparison-tool regressions and four pixel-tool
+regressions pass; the failed-first numeric checker test also closes a legacy NaN tolerance hole.
+
+The freshly linked implementation matches all 20 press scenes / 660 states, the original
+20 focus/overlap scenes / 400 states, all 100 interaction scenes / 1,300 states, 34 form scenes /
+374 states and 24 later-mount scenes / 176 states in their explicitly recorded scopes. The
+[press report](screenshots/slider-native-press.json),
+[one real packet](screenshots/slider-native-press-range.json),
+[interaction report](screenshots/slider-native-interaction-buttons-checkpoint.json),
+[focus report](screenshots/slider-native-paint.json),
+[form report](screenshots/slider-native-forms.json) and
+[lifecycle report](screenshots/slider-native-lifecycle.json) retain source/executable identity.
+These 2,910 scoped states do not establish complete component parity.
+
+The real [pixel report](screenshots/slider-native-press-pixels.json) deliberately remains red:
+327 of 4,356 sampled pixels differ. Three hundred belong to disabled opacity/clipping states;
+the remaining 27 are three-level RGB shadow differences in the light Vega triple-thumb scene.
+The RGB tolerance stays at two. The actual unscaled framebuffers below show the matching
+Right-only move and the unresolved disabled-group clipping. No layout/semantic-box inflation or
+source-image reuse is used to hide the rendering defect.
+
+![Native Right-only move](screenshots/slider-native-press-nova-light-range-captured-move.png)
+![Official Right-only move](screenshots/slider-browser-press-nova-light-range-captured-move.png)
+![Native Vega unchanged-coordinate press](screenshots/slider-native-press-vega-light-range-mixed-right.png)
+![Official Vega unchanged-coordinate press](screenshots/slider-browser-press-vega-light-range-mixed-right.png)
+![Native disabled opacity clipping](screenshots/slider-native-press-nova-light-range-disabled-press.png)
+![Official disabled thumb](screenshots/slider-browser-press-nova-light-range-disabled-press.png)
+
+The complete Slider and complete registry port remain in progress; no entry is promoted by
+these bounded input and settled-paint checks.

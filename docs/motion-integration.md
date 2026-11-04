@@ -3,12 +3,13 @@
 The shadcn port owns component semantics and pinned CSS motion parameters. It does not
 read or use the retired gfx_components implementation. The independent Motion work owns
 `gfx_motion`, Core animation execution and frame integration. No Core source files are
-currently being modified by the Slider acceptance work.
+being modified in the Motion worktree by the Slider acceptance work. Shared input changes are
+published separately and consumed through an ordinary Git revision.
 
 The dependency direction can remain `gfx_ui -> gfx_motion`; the independent motion crate
 must not depend on UI or OS types. A `Motion<W>` adapter belongs in the UI layer. Do not
 introduce a `#[motion]` attribute. Native nodes retain identity and window-local ownership.
-The private port currently pins published Core `d4f4d4348326eab77979ac11657c86c8a600a8d7`;
+The private port currently pins published Core `2fe48ec3709d995431abbbb61cbadfea28329c0e`;
 new APIs require a published commit before updating that ordinary Git dependency.
 
 Required integration semantics:
@@ -31,3 +32,58 @@ behavior; do not add a keyboard ring absent from the pinned wrapper's actual ren
 
 The port uses `G:/Code/northstar-trading-app/target` for Cargo acceptance. Concurrent
 Motion builds should use a separate target directory to avoid shared Cargo artifact locks.
+
+
+## Published pointer buttons integration
+
+The new Slider source oracle distinguishes mouse releases from pointer releases: a mouse
+pointer starts on the first held button and ends only when the last held button is released.
+A Left release while Right remains held is not PointerUp. This applies even when another
+button was pressed or released outside the component. Source control pointer capture also
+keeps CSS thumb hover suppressed until capture ends; physical press visuals and numeric
+focus/capture remain separate.
+
+Core input commit `a8e183d94cd0e4035e19c6819f4b1f367a6924a6` is published on
+`codex/pointer-buttons` in the ordinary renderer repository. It starts from published
+`d4f4d4348326eab77979ac11657c86c8a600a8d7`; the separate Motion worktree's animation/base/lib
+changes remain untouched. The port pins the published input commit without path overrides.
+The shared contract is:
+
+- `WindowPointer.buttons` exposes the observed held mouse buttons as a borrowed read-only
+  slice, including Other buttons; moves do not allocate or clone a held-button collection.
+- `BuildContext::pointer_button_observer(owner, callback)` returns a disabled-by-default,
+  owner-scoped `PointerButtonObserver`. Its enabled callbacks observe transitions anywhere in
+  the window after ordinary target dispatch, even when no interactive target was hit.
+- `PointerButtonChange` distinguishes Pressed { button, first }, Released { button, last }
+  and Cancelled { button: Option<MouseButton> }. A cancelled interaction never commits as a
+  real final release. Duplicate down/up events do not invent state transitions.
+- `PointerButtonEvent` includes the current WindowPointer and transition. Buttons describe
+  the post-transition snapshot. Normal mouse down/up handlers retain their existing meaning;
+  the old PointerObserver remains strictly move-only.
+- Observers retain the existing owner/window lifetime, copied-dispatch revision protection,
+  callback resource cleanup and error propagation. Live hidden/disabled owners must still be
+  able to retire an existing interaction on release/cancel; dead owners never receive work.
+- Window focus loss, automation reset and modal/capture cancellation clear observed state
+  coherently. Window teardown retires callbacks instead of calling destroyed owners.
+
+Physical-only cleanup forms a dispatch barrier before painting/capture, without consuming the
+focus/activation transaction budget. Actual native-window tests cover inside Left + blank-space
+Right, final release, cancellation and failed hit geometry clearing the prior target. Semantic
+regressions cover duplicate/Other events, snapshots, callback errors/panics, copied dispatches,
+owner/window lifetime and disabled-owner cleanup. The published input commit passes 1,414 Core
+Release tests including doctests (one existing ignore), formatting and strict all-target Release
+Clippy. This is a shared input seam for Slider and Motion while_tap. Slider's adapter and its
+complete paint/interaction acceptance remain in progress.
+
+The paint oracle also exposed a separate bounds issue: under disabled Control opacity, the
+native visual reports hover=true, pressed=true and ring width 3, yet its outside pixels remain
+background. The tagged one-shot diagnosis is saved in artifacts/slider-press-debug.log and the
+probe has been removed from source. Investigate opacity/effect bounds rather than forcing
+component layout or expanding its semantic bounds to hide the clipping.
+
+The input follow-up `2fe48ec3709d995431abbbb61cbadfea28329c0e` coalesces hover refresh
+after uncaptured move/wheel handlers change hit geometry. Primary draggable capture retains its
+existing hover policy until release. Only actual input requests reconciliation; no synthetic move,
+drag or value event is emitted. Its failed-first native moving-thumb regression, wheel case and
+capture-preservation case pass, alongside all 1,416 Core Release tests including doctests (one
+existing ignore), formatting and strict all-target Release Clippy.

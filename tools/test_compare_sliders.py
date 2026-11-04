@@ -1,4 +1,4 @@
-"""Artifact discovery regressions only; synthetic packets are not native component evidence."""
+"""Artifact selection and numeric validation; synthetic packets are not native component evidence."""
 import contextlib
 import hashlib
 import importlib.util
@@ -57,6 +57,15 @@ class DefaultArtifactDiscovery(unittest.TestCase):
             with patch.object(COMPARE, "ROOT", root), patch.object(sys, "argv", ["compare_sliders.py", "--expected-scenes", "1"]), contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaises(FileNotFoundError):
                     COMPARE.main()
+
+
+class NumericEvidence(unittest.TestCase):
+    def test_nonfinite_native_values_cannot_pass_a_finite_reference_comparison(self):
+        for value in [float("nan"), float("inf"), -float("inf")]:
+            with self.subTest(value=value):
+                differences = []
+                COMPARE.compare(1.0, value, "thumb.now", differences)
+                self.assertEqual(len(differences), 1)
 
 
 if __name__ == "__main__":

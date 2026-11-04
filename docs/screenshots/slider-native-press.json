@@ -1,0 +1,16 @@
+{
+  "native_scenes": 20,
+  "native_states": 660,
+  "source_scenes": 20,
+  "full_matrix_complete": true,
+  "recorded_scope_differences": 0,
+  "differences": [],
+  "full_component_parity": false,
+  "reference_sha256": "6ed43fab4a7d90f377216e2a7d9f30d0bfc414d9578dbb7c505e7448d82f97b0",
+  "scope": [
+    "actual platform focus and keyboard sequence",
+    "overlap and expanded-hit pointer proposals",
+    "Control/thumb boxes and numeric semantics"
+  ],
+  "native_binary_sha256": "e9d7ea46a89bc13c4a73ba7cf4007f2eaf985b1ae043b3a664fab31794e2457f"
+}
