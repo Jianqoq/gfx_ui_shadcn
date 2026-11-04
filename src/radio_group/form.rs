@@ -21,7 +21,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
                     && model
                         .ordered()
                         .iter()
-                        .any(|m| m.matches(value.as_ref()) && !m.flags().disabled)
+                        .any(|m| m.matches(value.as_ref()) && !m.flags().input_disabled)
                 {
                     name.filter(|n| !n.is_empty()).and_then(|name| {
                         value
@@ -41,18 +41,21 @@ impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
                 let selected = members.iter().find(|m| m.matches(value.as_ref()));
                 let checked = selected.is_some();
                 let disabled =
-                    state.disabled.get_val() || selected.is_some_and(|m| m.flags().disabled);
+                    state.disabled.get_val() || selected.is_some_and(|m| m.flags().input_disabled);
                 let entries = wire.filter(|_| !disabled && checked).into_iter().collect();
-                let error = (!state.disabled.get_val()
+                // Native radios need a nonempty grouping name; readOnly radios are barred
+                // from constraint validation. Required alone is not a form-level error.
+                let error = (name.is_some_and(|name| !name.is_empty())
+                    && !state.disabled.get_val()
                     && !checked
                     && members.iter().any(|m| {
                         let f = m.flags();
-                        f.required && !f.disabled
+                        f.required && !f.input_disabled && !f.read_only
                     }))
                 .then_some(ValidationError::ValueMissing);
                 let target = selected
-                    .filter(|m| !m.flags().disabled)
-                    .or_else(|| members.iter().find(|m| !m.flags().disabled))
+                    .filter(|m| !m.flags().input_disabled)
+                    .or_else(|| members.iter().find(|m| !m.flags().input_disabled))
                     .map(|m| m.id());
                 return Ok(FieldSnapshot {
                     entries,

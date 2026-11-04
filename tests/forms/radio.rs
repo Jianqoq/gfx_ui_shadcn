@@ -69,7 +69,7 @@ fn setup(
     case
 }
 #[test]
-fn readonly_required_group_still_validates_and_disabled_checked_items_are_not_submitted() {
+fn readonly_radios_are_barred_from_validation_and_disabled_checked_items_are_not_submitted() {
     with_build_context(|ctx| {
         let state = RadioGroupState::new(None);
         state.required.set(true);
@@ -86,6 +86,8 @@ fn readonly_required_group_still_validates_and_disabled_checked_items_are_not_su
                 },
             )
             .unwrap();
+        assert!(owner.check_validity(ctx).unwrap());
+        state.read_only.set(false);
         assert!(!owner.check_validity(ctx).unwrap());
         state.value.set(Some("unregistered".into()));
         assert!(owner.data(ctx).unwrap().entries.is_empty());

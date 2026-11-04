@@ -1,0 +1,21 @@
+{
+  "scope": "Existing actual-window RadioGroup pointer/keyboard automation after input-scope and callback fixes",
+  "styles": [
+    "nova",
+    "vega"
+  ],
+  "process_exit_codes": [
+    0,
+    0
+  ],
+  "native_binary_sha256": "ae3466e50e504257f54753c8370a9d0269f0675e5b00b415d746990dadaedc57",
+  "artifacts": {
+    "native-radio-groups-nova.json": "3b622ff729e00748129002d203a583132a026515a8d2112ebfd7526443d4923e",
+    "native-radio-groups-nova.png": "b5a6a930c05e7d3706095dc4b0d33ec39c00e8334361ec341f5165e00961bcc0",
+    "native-radio-groups-nova-disabled-focus.png": "341d84f8e5262fa0135a37121375bb7c5b76483692ad8b1bb0f46055192f0964",
+    "native-radio-groups-vega.json": "ad34cea910a0499b7f2cf914e7ab2124e5a90c2c257576539b07e6f306193cac",
+    "native-radio-groups-vega.png": "812fd5f5096fb7dc5292940bf64026ddb4808471a9f3e3b1880f199f883f4114",
+    "native-radio-groups-vega-disabled-focus.png": "c732424e3e17a97c8623882594a43963e56a81e539197e1aa5954b4e12298459"
+  },
+  "full_component_parity": false
+}

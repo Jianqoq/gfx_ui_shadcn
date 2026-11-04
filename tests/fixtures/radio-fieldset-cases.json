@@ -1,0 +1,164 @@
+[
+  {
+    "name": "span-body",
+    "native": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "span-legend",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "legend": true
+  },
+  {
+    "name": "span-split",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "split": true,
+    "inner": true
+  },
+  {
+    "name": "span-split-outer",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "split": true,
+    "inner": true,
+    "outer": true
+  },
+  {
+    "name": "span-split-legend",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "split": true,
+    "legend": true,
+    "inner": true,
+    "outer": true
+  },
+  {
+    "name": "span-required-empty",
+    "native": false,
+    "value": null,
+    "required": true
+  },
+  {
+    "name": "span-nameless",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "fieldName": null
+  },
+  {
+    "name": "span-empty-name",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "fieldName": ""
+  },
+  {
+    "name": "span-own-disabled",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "ownB": true
+  },
+  {
+    "name": "span-readonly-empty",
+    "native": false,
+    "value": null,
+    "required": true,
+    "readOnly": true
+  },
+  {
+    "name": "button-body",
+    "native": true,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "button-legend",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "legend": true
+  },
+  {
+    "name": "button-split",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "split": true,
+    "inner": true
+  },
+  {
+    "name": "button-split-outer",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "split": true,
+    "inner": true,
+    "outer": true
+  },
+  {
+    "name": "button-split-legend",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "split": true,
+    "legend": true,
+    "inner": true,
+    "outer": true
+  },
+  {
+    "name": "button-required-empty",
+    "native": true,
+    "value": null,
+    "required": true
+  },
+  {
+    "name": "button-nameless",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "fieldName": null
+  },
+  {
+    "name": "button-empty-name",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "fieldName": ""
+  },
+  {
+    "name": "button-own-disabled",
+    "native": true,
+    "value": "b",
+    "required": true,
+    "ownB": true
+  },
+  {
+    "name": "button-readonly-empty",
+    "native": true,
+    "value": null,
+    "required": true,
+    "readOnly": true
+  },
+  {
+    "name": "span-disable-after-change",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "callback": "disable"
+  },
+  {
+    "name": "span-readonly-after-change",
+    "native": false,
+    "value": "b",
+    "required": true,
+    "callback": "readonly"
+  }
+]

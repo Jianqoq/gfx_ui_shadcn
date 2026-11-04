@@ -15,6 +15,7 @@ use gfx_ui::{
     semantics::SemanticRole,
 };
 pub use item::{RadioGroupItem, RadioGroupItemProps};
+pub use member::{RadioGroupItemContext, RadioGroupItemSnapshot};
 use model::Model;
 pub use model::RadioGroupContext;
 pub use state::{

@@ -17,6 +17,7 @@ use std::{
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct Flags {
     pub disabled: bool,
+    pub input_disabled: bool,
     pub read_only: bool,
     pub required: bool,
     pub invalid: bool,
@@ -130,6 +131,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let s = &c.state;
         Flags {
             disabled: s.disabled.get_val() || own.disabled.get_val(),
+            input_disabled: false,
             read_only: s.read_only.get_val() || own.read_only.get_val(),
             required: s.required.get_val() || own.required.get_val(),
             invalid: s.invalid.get_val() || own.invalid.get_val(),
@@ -209,7 +211,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             let index = items
                 .iter()
                 .position(|m| m.matches(current.as_ref()) && current.is_some())
-                .or_else(|| items.iter().position(|m| !m.flags().disabled))
+                .or_else(|| items.iter().position(|m| !m.disabled_for_activation()))
                 .unwrap_or(0);
             self.0.highlighted.set(Some(index));
         }
@@ -264,7 +266,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn select_on_focus(&self, item: &Member<T>) -> bool {
         let f = item.flags();
-        !f.disabled && !f.read_only && self.0.touched.replace(false)
+        !f.disabled && !f.read_only && self.0.touched.replace(false) && !f.input_disabled
     }
     pub fn target(&self, from: ElementId, key: NamedKey) -> Option<ElementId> {
         let s = self.state();
@@ -292,7 +294,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         for distance in 1..=items.len() {
             let i =
                 (at as isize + step * distance as isize).rem_euclid(items.len() as isize) as usize;
-            if !items[i].flags().disabled && items[i].visible() {
+            if !items[i].disabled_for_activation() && items[i].visible() {
                 return Some(items[i].id());
             }
         }
@@ -304,6 +306,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         item_generation: u64,
         e: &mut EventCtx<Activated>,
     ) -> anyhow::Result<bool> {
+        // Availability guards event dispatch. A callback that disables the control is not
+        // cancellation in Base UI; only retirement/replacement can invalidate its commit.
+        if item.disabled_for_activation() || item.flags().read_only {
+            return Ok(false);
+        }
         let state = self.state();
         let generation = self.0.generation.get();
         let Some(next) = item.value() else {
@@ -315,10 +322,6 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 && item.generation() == item_generation
                 && item.belongs_to(self)
                 && self.0.order.borrow().contains(&item.id())
-                && {
-                    let f = item.flags();
-                    !f.disabled && !f.read_only
-                }
         };
         let callback = self.0.config.borrow().events.on_value_change.clone();
         state::propose(&state, &next, valid, |next| match callback {
@@ -340,7 +343,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         drop(c);
         self.ordered()
             .iter()
-            .any(|m| m.matches(Some(&value)) && !m.flags().disabled)
+            .any(|m| m.matches(Some(&value)) && !m.flags().input_disabled)
             .then_some(RadioGroupSubmission { name, form, value })
     }
     pub fn retire(&self) {

@@ -321,6 +321,9 @@ impl<V: Value> Reading<V> {
     pub fn value(&self) -> StateCell<V> {
         self.member.entry.value.clone()
     }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.member.validate(ctx)
+    }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.member.prepare(ctx)
     }

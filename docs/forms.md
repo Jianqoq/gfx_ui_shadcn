@@ -1,6 +1,7 @@
 # Native form host
 
-The native form host is shared by Input, Textarea, Select and RadioGroup. It closes the former
+The native form host is shared by Input, Textarea, NativeSelect, Select, Slider, RadioGroup,
+Checkbox and Switch. It closes the former
 control-only gap: callers no longer have to independently collect values, find invalid controls,
 reset text inputs or special-case Enter in each form. It uses gfx_ui primitives; no browser or
 old component library participates in the implementation.
@@ -20,8 +21,10 @@ standalone control readout, not an implicit second Form association.
 
 FormContext::data returns successful entries in actual native document order, retaining duplicate
 names and their order. Binding order does not determine submission order. Disabled fields are
-excluded; read-only text/Select fields are submitted but do not fail required validation. Radio
-read-only does not bar its required constraint. The radio adapter emits an entry only when a
+excluded; read-only text, Select and Radio fields are submitted but do not fail required
+validation. Checkbox/Switch read-only roots retain their native required constraints, as their
+source hidden inputs do not acquire the radio input's readOnly property. The radio adapter
+emits an entry only when a
 registered item is actually checked, and omits a disabled checked item. Root disabling suppresses
 its constraints. Custom controls implement FormControl or provide a Control reader with
 bind_control; they can return a ValidationError without a focus target.
@@ -199,3 +202,21 @@ independent pinned browser. Existing bound readers follow model reconfiguration;
 foreign candidates and retired owners fail without stealing live bindings.
 See [Checkable root/input semantics](checkable.md) for the source matrix, transaction
 root cause, lifecycle invariants and remaining physical Field/visual gates.
+
+
+## Radio input scope and native constraints — 2026-11-04
+
+RadioGroup now determines successful entries and validation from each item's own
+native FieldSet ancestry. An input in a first legend escapes its own FieldSet and
+still inherits outer disabling. A default span's Base disabled state remains
+separate; explicit native buttons also lose their native interaction capability.
+The application-owned group/item flags are never overwritten by inherited flags.
+
+The independent source matrix corrects two earlier form assumptions: native
+readOnly radio inputs are barred from validation, and radios without a nonempty
+name do not form a required native group. An accepted callback that disables or
+makes the group read-only still commits its choice; cancellation and owner
+retirement/replacement continue to win. Retained item contexts reject dropped
+widgets immediately, and foreign standalone reconfiguration is rejected before
+copied sources or events change. See [Radio Group input scope](radio-group.md)
+for root-cause regressions, the real-window matrix and remaining gates.

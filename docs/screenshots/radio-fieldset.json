@@ -1,0 +1,15 @@
+{
+  "scope": "Per-item HTML FieldSet inheritance, root enablement, live selection, FormData and native constraints",
+  "scenes": 88,
+  "states": 1224,
+  "differences": [],
+  "reference_sha256": "507d74615a23c5c4dabd62d2cc0b74083395cc3c64fd46ab564e78f1eafaaa58",
+  "full_component_parity": false,
+  "remaining_gates": [
+    "whole-subtree Field/FieldSet interaction gate removal",
+    "physical pointer/keyboard under FieldSets",
+    "native radio input reset",
+    "full visual and motion fidelity"
+  ],
+  "native_binary_sha256": "88202dbc451cf2cfb1f6c407c2260193378463c1e1b1aa954e786da102c26585"
+}

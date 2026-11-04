@@ -39,7 +39,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItemProps<'_, T> {
         }
     }
 }
-#[component(hierarchy:root {surface {dot} ring hit},initialize:initialize)]
+#[component(hierarchy:root {surface {dot} ring hit},initialize:initialize,prepare:prepare)]
 pub struct RadioGroupItem<T: Clone + PartialEq + 'static = String> {
     #[child]
     pub root: Rect,
@@ -63,7 +63,14 @@ pub struct RadioGroupItem<T: Clone + PartialEq + 'static = String> {
 impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
-        self.member.mount(self.id(), ctx)
+        self.member.mount(self.root.as_ref(), ctx)
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.member.prepare(ctx)
+    }
+    /// Retained native input availability and root selection, analogous to Base's input ref.
+    pub fn context(&self) -> super::RadioGroupItemContext<T> {
+        self.member.context()
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -72,6 +79,8 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         state: &RadioGroupItemState,
         props: RadioGroupItemProps<'_, T>,
     ) -> gfx_ui::errors::Result<()> {
+        // Validate this item even without a group, before retiring events or copied sources.
+        self.member.validate(ctx)?;
         let model = props.group.map(RadioGroupContext::model).transpose()?;
         if let Some(model) = &model {
             model.validate(ctx)?;
@@ -120,15 +129,26 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             let item = self.member.clone();
             self.bindings.watch(flag, move |_| item.refresh());
         }
+        let item = self.member.clone();
+        self.bindings
+            .watch(&self.member.inherited_disabled(), move |_| item.refresh());
         let flags = self.member.0.flags.clone();
+        let native = props.native_button;
         let flag = |pick: fn(super::model::Flags) -> bool| {
             let flags = flags.clone();
             self.bindings
                 .cell([flags.dependency()], move || pick(flags.get_val()))
         };
+        let disabled = {
+            let flags = flags.clone();
+            self.bindings.cell([flags.dependency()], move || {
+                let flags = flags.get_val();
+                flags.disabled || (native && flags.input_disabled)
+            })
+        };
         self.root
             .semantic_checked(&self.member.0.checked)
-            .semantic_disabled(&flag(|f| f.disabled))
+            .semantic_disabled(&disabled)
             .semantic_read_only(&flag(|f| f.read_only))
             .semantic_required(&flag(|f| f.required))
             .semantic_invalid(&flag(|f| f.invalid));
@@ -151,7 +171,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
                     tokens.get_val(),
                     Interaction {
                         focused: focus.get_val(),
-                        disabled: native && f.disabled,
+                        disabled: native && f.input_disabled,
                         ..Default::default()
                     },
                     checked.get_val(),
@@ -174,7 +194,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         let flags = self.member.0.flags.clone();
         self.surface
             .opacity(&self.bindings.cell([flags.dependency()], move || {
-                if native && flags.get_val().disabled {
+                if native && flags.get_val().input_disabled {
                     0.5
                 } else {
                     1.0
@@ -254,7 +274,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         });
         let item = self.member.clone();
         self.hit.on_mouse_down(ctx, MouseButton::Left, move |e| {
-            if !item.flags().disabled {
+            if !item.disabled_for_activation() {
                 e.request_focus_with_visibility(item.id(), false);
             }
             Ok(())
@@ -262,11 +282,20 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         let item = self.member.clone();
         self.hit.on_activated_preserving_focus(ctx, move |e| {
             let f = item.flags();
-            if !f.disabled && !f.read_only {
+            if !item.disabled_for_activation() && !f.read_only {
                 e.request_activation(item.id());
             }
             Ok(())
         });
+    }
+}
+
+// Core unmount callbacks may run after the owning widget is dropped. Retained input
+// references must retire immediately and release typed values at the widget boundary.
+impl<T: Clone + PartialEq + 'static> Drop for RadioGroupItem<T> {
+    fn drop(&mut self) {
+        self.bindings.clear();
+        self.member.retire();
     }
 }
 

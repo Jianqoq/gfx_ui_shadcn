@@ -46,6 +46,9 @@ impl Reading {
     pub fn is_disabled(&self) -> bool {
         self.disabled.get_val()
     }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        self.source.validate(ctx)
+    }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.source.prepare(ctx)
     }
