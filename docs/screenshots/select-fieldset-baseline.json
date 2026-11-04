@@ -1,0 +1,19 @@
+{
+  "scope": "Existing closed Select native/browser geometry and representative paint regression",
+  "styles": [
+    "nova",
+    "vega"
+  ],
+  "rectangles": 144,
+  "paint_samples": 16,
+  "differences": 0,
+  "full_component_parity": false,
+  "native_binary_sha256": "95d708b59639208af8102830fa8bf03d7c13aa6318f150fd16ec231a0a0e39af",
+  "reference_sha256": "d69a7c7c18fb933b3e9ea3e778a416f8dffbe8816ca10309e17a88c0e0c91751",
+  "artifacts": {
+    "native-selects-nova.json": "60fc385cd0bba6e36d55ddf32c16965529b043a96230daf7f82c1a784758cf01",
+    "native-selects-nova.png": "ce86f6fedc78e828dff01cdf5d223940bd73d430720c799b09b8e666e5258426",
+    "native-selects-vega.json": "3ca8cbaad8ef274e7844109deea8f1c6e2c672543b4e74a236c452e73e964ded",
+    "native-selects-vega.png": "ff1e99e9544028f3606e401a0ab8d5e3d3dbc098d210c0ba730d6797b3e5acad"
+  }
+}

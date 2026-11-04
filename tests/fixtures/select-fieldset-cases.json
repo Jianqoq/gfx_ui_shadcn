@@ -1,0 +1,219 @@
+[
+  {
+    "name": "single-body",
+    "root": "body",
+    "trigger": "body",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "single-legend",
+    "root": "legend",
+    "trigger": "legend",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "single-trigger-only",
+    "root": "outside",
+    "trigger": "inner-body",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "single-input-only",
+    "root": "inner-body",
+    "trigger": "outside",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "single-input-body-trigger-legend",
+    "root": "inner-body",
+    "trigger": "inner-legend",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "single-input-legend-trigger-body",
+    "root": "inner-legend",
+    "trigger": "inner-body",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "single-inner-legend",
+    "root": "inner-legend",
+    "trigger": "inner-legend",
+    "multiple": false,
+    "value": "b",
+    "required": true
+  },
+  {
+    "name": "multiple-body",
+    "root": "body",
+    "trigger": "body",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "multiple-legend",
+    "root": "legend",
+    "trigger": "legend",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "multiple-trigger-only",
+    "root": "outside",
+    "trigger": "inner-body",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "multiple-input-only",
+    "root": "inner-body",
+    "trigger": "outside",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "multiple-input-body-trigger-legend",
+    "root": "inner-body",
+    "trigger": "inner-legend",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "multiple-input-legend-trigger-body",
+    "root": "inner-legend",
+    "trigger": "inner-body",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "multiple-inner-legend",
+    "root": "inner-legend",
+    "trigger": "inner-legend",
+    "multiple": true,
+    "value": [
+      "a",
+      "b"
+    ],
+    "required": true
+  },
+  {
+    "name": "single-empty",
+    "root": "body",
+    "trigger": "body",
+    "multiple": false,
+    "value": null,
+    "required": true
+  },
+  {
+    "name": "multiple-empty",
+    "root": "body",
+    "trigger": "body",
+    "multiple": true,
+    "value": [],
+    "required": true
+  },
+  {
+    "name": "nameless-empty",
+    "root": "inner-body",
+    "trigger": "outside",
+    "value": null,
+    "required": true,
+    "fieldName": null
+  },
+  {
+    "name": "empty-name-multiple",
+    "root": "body",
+    "trigger": "inner-legend",
+    "multiple": true,
+    "value": [],
+    "required": true,
+    "fieldName": ""
+  },
+  {
+    "name": "portal-outer",
+    "root": "body",
+    "trigger": "body",
+    "value": "b",
+    "required": true,
+    "outer": true,
+    "popup": true
+  },
+  {
+    "name": "portal-inner",
+    "root": "inner-body",
+    "trigger": "outside",
+    "value": "b",
+    "required": true,
+    "inner": true,
+    "popup": true
+  },
+  {
+    "name": "trigger-disabled",
+    "root": "body",
+    "trigger": "body",
+    "value": "b",
+    "required": true,
+    "triggerOwn": true
+  },
+  {
+    "name": "span-body",
+    "root": "body",
+    "trigger": "body",
+    "value": "b",
+    "required": true,
+    "native": false
+  },
+  {
+    "name": "span-trigger-disabled",
+    "root": "outside",
+    "trigger": "inner-body",
+    "value": "b",
+    "required": true,
+    "triggerOwn": true,
+    "native": false
+  },
+  {
+    "name": "invalid-trigger",
+    "root": "body",
+    "trigger": "body",
+    "value": "b",
+    "required": true,
+    "invalid": true
+  }
+]

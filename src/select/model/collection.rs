@@ -13,6 +13,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
+        self.0.fieldset.prepare(ctx)?;
         let mut registered = false;
         for _ in 0..64 {
             let Ok(state) = self.state() else {

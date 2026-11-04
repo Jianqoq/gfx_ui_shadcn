@@ -209,7 +209,7 @@ pub(super) fn trigger<
     s.surface
         .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
     let d = view.disabled.clone();
-    s.surface
+    s.root
         .opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
     s.ring
         .position(absolute())

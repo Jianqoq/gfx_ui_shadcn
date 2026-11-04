@@ -19,17 +19,30 @@ pub enum SelectSize {
     Default,
     Sm,
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct SelectTriggerProps<'a> {
     pub size: SelectSize,
     pub accessible_name: Option<&'a str>,
+    pub disabled: Option<&'a StateCell<bool>>,
+    /// The default button inherits HTML FieldSet disability; custom nonnative roots do not.
+    pub native_button: bool,
+}
+impl Default for SelectTriggerProps<'_> {
+    fn default() -> Self {
+        Self {
+            size: SelectSize::Default,
+            accessible_name: None,
+            disabled: None,
+            native_button: true,
+        }
+    }
 }
 #[component(hierarchy:root {surface {content arrow} ring})]
 pub(super) struct Surface<W: Widget + StyleExt + 'static> {
     #[child]
+    #[opacity]
     pub root: Rect,
     #[child]
-    #[opacity]
     pub surface: Rect,
     #[child]
     pub content: W,
@@ -47,6 +60,7 @@ pub struct SelectTrigger<
     #[widget_trace]
     inner: Box<Surface<W>>,
     owner: Owner,
+    fieldset: crate::fieldset::Reading,
     bindings: Bindings,
     control: Control,
     context: Option<SelectContext<T>>,
@@ -60,11 +74,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = Surface::build(ctx)?;
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Trigger")?;
+        let fieldset = crate::fieldset::Reading::new(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
             owner,
+            fieldset,
             bindings,
             control: Control::default(),
             context: None,
@@ -78,6 +94,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         ctx: &mut BuildContext,
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
+        self.fieldset.prepare(ctx)?;
         if !self.published
             && let Some(context) = &self.context
         {
@@ -140,11 +157,25 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner.root.drop_events(ctx)?;
         self.bindings.clear();
         let view = model.view();
+        let own = props.disabled.cloned().unwrap_or_default();
+        let root_disabled = view.disabled.clone();
+        let base = self
+            .bindings
+            .cell([own.dependency(), root_disabled.dependency()], move || {
+                own.get_val() || root_disabled.get_val()
+            })
+            .as_state()
+            .clone();
+        let disabled = if props.native_button {
+            self.fieldset.bind_disabled(&self.bindings, &base)
+        } else {
+            base
+        };
         self.control.install_with_keys(
             self.inner.root.as_mut(),
             ctx,
             &self.bindings,
-            &view.disabled,
+            &disabled,
             ActivationKeys::None,
         );
         let (text, empty) = (view.text.clone(), view.empty.clone());
@@ -270,12 +301,20 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .width(px(16.))
             .height(px(16.))
             .flex_shrink(0.);
+        // CSS :disabled opacity covers the whole button, including its overflowing ring.
+        // A custom span's authored aria-disabled state does not match that pseudo-class.
+        let mut paint = view;
+        paint.disabled = if props.native_button {
+            disabled
+        } else {
+            StateCell::new(false)
+        };
         super::skin::trigger(
             ctx,
             &mut self.inner,
             &self.bindings,
             theme,
-            view,
+            paint,
             self.control.state.clone(),
             props.size,
         )?;

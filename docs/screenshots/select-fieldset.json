@@ -1,0 +1,15 @@
+{
+  "scope": "Independent hidden input/Trigger/Portal disability, constraints and whole-trigger opacity",
+  "scenes": 96,
+  "states": 1344,
+  "disabled_ring_pixel_checks": 4,
+  "differences": [],
+  "reference_sha256": "619cd80e06d2d59e94132544a14b8900acae7193f31b696c3f8e53fc675744c4",
+  "full_component_parity": false,
+  "remaining_gates": [
+    "whole-subtree Field/FieldSet/FieldLabel interaction gate removal",
+    "physical keyboard/pointer under FieldSets",
+    "full visual, popup and Motion fidelity"
+  ],
+  "native_binary_sha256": "16cff983eaaefb6801c984350070ef861a5014558446bc068aec918b4af23265"
+}

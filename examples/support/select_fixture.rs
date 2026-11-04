@@ -154,6 +154,7 @@ impl Case {
                     SelectSize::Default
                 },
                 accessible_name: Some(name),
+                ..Default::default()
             },
         )?;
         self.trigger

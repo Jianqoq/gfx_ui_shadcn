@@ -18,7 +18,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
             self.required.revision(),
         ]
     }
-    fn project_form(&self, name: Option<&str>) -> SelectFormSnapshot {
+    fn project_form(&self, name: Option<&str>, inherited_disabled: bool) -> SelectFormSnapshot {
         let selected = self.value.get_ref().clone();
         let multiple = selected.multiple();
         let values: Vec<_> = match &selected {
@@ -35,7 +35,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
                 values.iter().map(|v| (self.submission)(v)).collect()
             }
         };
-        let disabled = self.disabled.get_val();
+        let disabled = self.disabled.get_val() || inherited_disabled;
         let will_validate = !disabled && !self.read_only.get_val();
         // Multiple uses one nameless text input plus one hidden entry per value. Its shared
         // required flag is cleared by a nonempty selection, even when an entry serializes to "".
@@ -71,9 +71,13 @@ impl<T: Clone + PartialEq + 'static> SelectContext<T> {
             let generation = model.generation();
             let state = model.state()?;
             let revision = state.form_revision();
-            let result = state.project_form(name);
+            let scope_revision = model.input_scope_revision();
+            let result = state.project_form(name, model.inherited_input_disabled());
             let current = self.model()?;
-            if current.generation() == generation && state.form_revision() == revision {
+            if current.generation() == generation
+                && state.form_revision() == revision
+                && current.input_scope_revision() == scope_revision
+            {
                 return Ok(result);
             }
         }

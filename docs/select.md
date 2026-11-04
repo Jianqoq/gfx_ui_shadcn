@@ -468,3 +468,13 @@ The HTML entry-list and constraint rules are specified in the
   controls, Group naming, multi-selection and live Field-state matrix above now has separate evidence.
 
 The full 64-component port and actual App migration/retirement remain required.
+
+
+## Physical native FieldSet scopes — 2026-11-04
+
+Root's hidden inputs, its separately composed Trigger and portaled Content now
+have independent native scope handling. Trigger-owned disability and custom
+nonnative roots are explicit; inherited state preserves Root's authored state.
+The complete Trigger opacity group includes its overflowing ring. The source
+matrix, failed-first regressions, real-window scope/raster evidence and remaining
+whole-subtree gates are documented in [Select physical scopes](select-fieldset.md).

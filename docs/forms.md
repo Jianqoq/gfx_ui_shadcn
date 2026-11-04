@@ -220,3 +220,14 @@ retirement/replacement continue to win. Retained item contexts reject dropped
 widgets immediately, and foreign standalone reconfiguration is rejected before
 copied sources or events change. See [Radio Group input scope](radio-group.md)
 for root-cause regressions, the real-window matrix and remaining gates.
+
+
+## Select Root input scope — 2026-11-04
+
+Select's successful entries and shared-input constraints now use the Root input's
+own FieldSet scope. Trigger availability is resolved separately at the Trigger;
+portaled content severs native FieldSet ancestry while keeping logical contexts.
+The reader retries if a serializer changes native input scope without changing
+value/configuration. Inherited flags do not replace the application's Root
+properties. See [Select physical scopes](select-fieldset.md) for the independent
+source/native matrix and remaining native-pressable/whole-subtree gates.

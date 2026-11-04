@@ -54,6 +54,17 @@ impl Reading {
     }
 }
 
+/// An actual portal severs HTML native ancestry while preserving other logical contexts.
+pub(crate) struct Portal(scoped::Provider<Disabled>);
+impl Portal {
+    pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        Ok(Self(scoped::Provider::new(ctx, root)?))
+    }
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.0.prepare(ctx)
+    }
+}
+
 /// The provider covers content only. A first legend inherits the outer fieldset,
 /// while its own fieldset's disabled flag applies to the remaining content.
 pub(crate) struct Scope {

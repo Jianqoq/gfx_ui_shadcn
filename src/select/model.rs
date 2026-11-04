@@ -77,6 +77,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     value_text: StateCell<Option<crate::anchored::AnchorRect>>,
     value_owner: Cell<Option<ElementId>>,
     bindings: Bindings,
+    fieldset: crate::fieldset::Reading,
     redraw: Rc<Cell<bool>>,
     typing: RefCell<typing::Typeahead>,
     gesture: RefCell<super::gesture::Gesture>,
@@ -113,6 +114,11 @@ impl<T: Clone + PartialEq + 'static> SelectContext<T> {
     }
     pub fn state(&self) -> anyhow::Result<SelectState<T>> {
         self.model()?.state()
+    }
+    /// Effective disability of Root's hidden native inputs, independently of the trigger.
+    pub fn input_disabled(&self) -> anyhow::Result<bool> {
+        let model = self.model()?;
+        Ok(model.state()?.disabled.get_val() || model.inherited_input_disabled())
     }
     pub fn open(&self) -> anyhow::Result<bool> {
         self.model()?
@@ -161,6 +167,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             value_text: StateCell::new(None),
             value_owner: Cell::new(None),
             bindings: Bindings::default(),
+            fieldset: crate::fieldset::Reading::new(ctx, root)?,
             redraw: root.get_base().get_redraw_signal(),
             typing: RefCell::default(),
             gesture: RefCell::default(),
@@ -277,6 +284,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.observe_pointer(false);
             self.0.popup_aligned.set(false);
         }
+    }
+    pub fn inherited_input_disabled(&self) -> bool {
+        self.0.fieldset.is_disabled()
+    }
+    pub fn input_scope_revision(&self) -> u64 {
+        self.0.fieldset.source().revision()
     }
     pub fn generation(&self) -> u64 {
         self.0.generation.get()
