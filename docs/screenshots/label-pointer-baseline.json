@@ -1,0 +1,15 @@
+{
+  "native_scenarios": [
+    {
+      "style": "nova",
+      "passed": true
+    },
+    {
+      "style": "vega",
+      "passed": true
+    }
+  ],
+  "native_binary_sha256": "3f2d7268c87626383f309cec46e13d1eb3119e39b67338e6393698e76d3d1aa7",
+  "capture_completed": true,
+  "core_rev": "83d5b702f9f02bdb72b048ef85b47bf3739ff826"
+}

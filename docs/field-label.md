@@ -48,6 +48,7 @@ paint. It adds no timer, sleeps, disabled animation or production special case.
 
 Durable results and selected frames are in
 [screenshots/field-label.json](screenshots/field-label.json). Full raster/geometry,
-wrapped hover descendant selectors, arbitrary custom content, and generic Label
-pointer-events-none/child-override/portal behavior remain separate fidelity gates.
+wrapped hover descendant selectors and arbitrary custom content remain separate
+fidelity gates. The subsequent [Label pointer checkpoint](label-pointer.md) verifies
+the generic disabled-group pointer, explicit child override and physical portal paths.
 No component status is promoted and the App has not migrated.

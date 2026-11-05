@@ -1,0 +1,27 @@
+{
+  "native_scenes": 12,
+  "native_states": 108,
+  "native_pointer_attempts": 216,
+  "native_keyboard_sequences": 12,
+  "source_scenes": 12,
+  "full_matrix_complete": true,
+  "differences": [],
+  "focus_paint_differences": [],
+  "focus_paint_samples": 8,
+  "reference_sha256": "68451265c4fe191dd95ca9a28b414ea3af9cff3a9a1b6374f28527069ec01ad3",
+  "full_component_parity": false,
+  "scope": [
+    "direct/content/wrapped FieldLabel",
+    "Field metadata vs own native disability",
+    "native FieldSet ancestry",
+    "label association, nested interactive control and Tab/Enter",
+    "wrapped focus border and ring under disabled metadata"
+  ],
+  "not_compared": [
+    "full raster equality",
+    "wrapper geometry",
+    "generic Label pointer-events-none"
+  ],
+  "native_binary_sha256": "26c7cdc4ecd5e0d2877057e524e7f533bb286eab11b9182d894dbfb92fead2e7",
+  "core_rev": "83d5b702f9f02bdb72b048ef85b47bf3739ff826"
+}

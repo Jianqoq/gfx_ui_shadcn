@@ -152,7 +152,7 @@ fn reassigning_and_removing_an_explicit_target_updates_both_controls_without_rem
     });
 }
 #[test]
-fn a_disabled_peer_does_not_disable_custom_children_but_a_disabled_group_does() {
+fn disabled_label_groups_suppress_pointer_hits_but_preserve_keyboard_children() {
     with_build_context(|ctx| {
         let mut label = Label::build(ctx).unwrap();
         let theme = Theme::default();
@@ -196,7 +196,21 @@ fn a_disabled_peer_does_not_disable_custom_children_but_a_disabled_group_does() 
         group.set(true);
         let disabled = semantic_snapshot(label.as_mut(), ctx, (200.0, 70.0)).unwrap();
         let child = disabled.unique_node_by_automation_id("embedded").unwrap();
-        assert!(child.disabled && !child.focusable && !child.invokable);
+        assert!(!child.disabled && child.focusable && child.invokable);
+        let mut hits = gfx_ui_shadcn::gfx_ui::hit_test::result::BoxHitTestResult::new();
+        assert!(
+            !label
+                .hit_test(
+                    &mut hits,
+                    (
+                        child.bounds.x + child.bounds.width / 2.,
+                        child.bounds.y + child.bounds.height / 2.
+                    ),
+                    None
+                )
+                .unwrap()
+        );
+        assert!(hits.is_empty());
         assert_eq!(child.id, identity);
         group.set(false);
         peer.set(false);
@@ -288,7 +302,11 @@ fn replacement_and_failed_self_association_preserve_label_ownership_and_sources(
             .find(|n| n.role == SemanticRole::Label)
             .unwrap();
         assert_eq!(node.name.as_deref(), Some("Updated"));
-        assert!(node.disabled);
+        assert!(!node.disabled);
+        assert_eq!(
+            label.pointer_events(),
+            gfx_ui_shadcn::gfx_ui::interaction::PointerEvents::None
+        );
         assert_eq!(pointer_handler_counts(ctx, id).hovered, 1);
         assert!(label.link().connect(ctx, label.root.as_mut()).is_err());
     });
@@ -373,5 +391,50 @@ fn rejected_candidate_association_cannot_change_a_committed_controls_accessible_
                 .labelled_by,
             original
         );
+    });
+}
+
+#[test]
+fn label_pointer_binding_preserves_authored_availability_and_discards_old_groups() {
+    use gfx_ui_shadcn::gfx_ui::interaction::PointerEvents;
+    with_build_context(|ctx| {
+        let mut label = Label::build(ctx).unwrap();
+        let theme = Theme::default();
+        let old = StateCell::new(false);
+        let current = StateCell::new(false);
+        label.root.set_enabled(false);
+        label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Old",
+                    group_disabled: Some(&old),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        assert!(!label.interaction_handle().is_enabled());
+        label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Current",
+                    group_disabled: Some(&current),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        old.set(true);
+        assert_eq!(label.pointer_events(), PointerEvents::Inherit);
+        assert!(!label.interaction_handle().is_enabled());
+        label.root.set_enabled(true);
+        current.set(true);
+        old.set(false);
+        assert_eq!(label.pointer_events(), PointerEvents::None);
+        assert!(label.interaction_handle().is_enabled());
+        current.set(false);
+        assert_eq!(label.pointer_events(), PointerEvents::Inherit);
     });
 }

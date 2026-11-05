@@ -10,6 +10,7 @@ use gfx_ui::{
     elements::{DynChildren, Rect, Text},
     ids::ElementId,
     input::CursorIcon,
+    interaction::PointerEvents,
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -109,9 +110,16 @@ impl Label {
                     if g.get_val() || p.get_val() { 0.5 } else { 1.0 }
                 }),
         );
-        let availability = self.root.interaction_handle();
-        self.bindings
-            .watch(&group, move |disabled| availability.set_enabled(!disabled));
+        // CSS pointer-events:none is inherited, but does not disable keyboard or native
+        // activation. Explicit Auto descendants and physical portals remain targetable.
+        let pointer = self.root.interaction_handle();
+        self.bindings.watch(&group, move |disabled| {
+            pointer.set_pointer_events(if disabled {
+                PointerEvents::None
+            } else {
+                PointerEvents::Inherit
+            });
+        });
         // A disabled peer changes this label's cursor; only a disabled group suppresses pointer events.
         self.root.on_mouse_move(ctx, move |event| {
             event.set_cursor_icon(if peer.get_val() {

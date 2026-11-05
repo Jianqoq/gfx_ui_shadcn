@@ -385,8 +385,9 @@ fn main() -> anyhow::Result<()> {
                             .unwrap()
                             .disabled
                     );
+                    // Disabled-group CSS suppresses pointer targets, not semantic availability.
                     assert!(
-                        s.unique_node_by_automation_id("dark-group-label")
+                        !s.unique_node_by_automation_id("dark-group-label")
                             .unwrap()
                             .disabled
                     );

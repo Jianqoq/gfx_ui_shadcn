@@ -1,0 +1,2112 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/direction.tsx": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+    "upstream/base/dialog.tsx": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff",
+    "upstream/base/popover.tsx": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7",
+    "upstream/base/hover-card.tsx": "9c1412f06a968da1a5f7fd6d30d0f615445ac8e48b04fcc40bd70c8dfdfc7cb5",
+    "upstream/base/tooltip.tsx": "dc5ec917d8276af9d66e7c951b0608d67c149bcb311072166bc8ce67ee2b7488",
+    "reference/portal-fieldset.html": "1c0eb82ad03872798b155a0af81aedea9592b2860e71bb9311e059c1933298ee",
+    "reference/portal-fieldset.tsx": "ad58e0c9a968fce4f7593540ee41efc8478931bb0483959d35777aa1dd2adb4f",
+    "reference/capture-portal-fieldset.mjs": "689e0ae9ef7e46a775b9f3538f5f35f72a2f5ad4be03735a6e2299efbd580c23",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "reference/label-pointer.html": "d9d94e52a63a6d127f1dc08284736192a9fcecf14b77c47955f38a6360071df7",
+    "reference/label-pointer.tsx": "706334075ac33b934ca973728cb618cff132d8fc9341841118f8dc7d587381f3",
+    "reference/capture-label-pointer.mjs": "c5ea8e6ecab3cce378cd095ebc7397b331011071e0a919c066785cfb69bc7904"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "name": "default",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 0,
+              "override": 1,
+              "peer": 1,
+              "portal": 1
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-enabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 1,
+              "override": 2,
+              "peer": 2,
+              "portal": 2
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "peer-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-disabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 4,
+              "portal": 4
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-inherit",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": false
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 5,
+              "portal": 5
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-auto",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 5,
+              "peer": 6,
+              "portal": 6
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 6,
+              "peer": 7,
+              "portal": 7
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        }
+      ],
+      "keyboard": {
+        "state": {
+          "state": {
+            "group": true,
+            "peer": false,
+            "own": false,
+            "override": true
+          },
+          "presses": {
+            "plain": 3,
+            "override": 6,
+            "peer": 7,
+            "portal": 7
+          },
+          "focused": "plain",
+          "controls": [
+            {
+              "name": "target",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "plain",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "override",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "portal",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer-input",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer",
+              "disabled": false,
+              "focusable": true
+            }
+          ]
+        },
+        "frame": "artifacts/browser-label-pointer-nova-light-default.png",
+        "swatches": {
+          "group-swatch": {
+            "x": 24,
+            "y": 98,
+            "width": 16,
+            "height": 16
+          },
+          "portal-swatch": {
+            "x": 420,
+            "y": 72,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "frameSha256": "2d5b6b4b9cba028235b4fb59d21cdc37b14cb652415162dec38917ca3d06c07f"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "name": "default",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 0,
+              "override": 1,
+              "peer": 1,
+              "portal": 1
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-enabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 1,
+              "override": 2,
+              "peer": 2,
+              "portal": 2
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "peer-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-disabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 4,
+              "portal": 4
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-inherit",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": false
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 5,
+              "portal": 5
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-auto",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 5,
+              "peer": 6,
+              "portal": 6
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 6,
+              "peer": 7,
+              "portal": 7
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        }
+      ],
+      "keyboard": {
+        "state": {
+          "state": {
+            "group": true,
+            "peer": false,
+            "own": false,
+            "override": true
+          },
+          "presses": {
+            "plain": 3,
+            "override": 6,
+            "peer": 7,
+            "portal": 7
+          },
+          "focused": "plain",
+          "controls": [
+            {
+              "name": "target",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "plain",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "override",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "portal",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer-input",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer",
+              "disabled": false,
+              "focusable": true
+            }
+          ]
+        },
+        "frame": "artifacts/browser-label-pointer-nova-dark-default.png",
+        "swatches": {
+          "group-swatch": {
+            "x": 24,
+            "y": 98,
+            "width": 16,
+            "height": 16
+          },
+          "portal-swatch": {
+            "x": 420,
+            "y": 72,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "frameSha256": "25bf6d4011a893ef2feacde076daf485ae71a62c0ac7ebec4c506abf44254195"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "name": "default",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 0,
+              "override": 1,
+              "peer": 1,
+              "portal": 1
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-enabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 1,
+              "override": 2,
+              "peer": 2,
+              "portal": 2
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "peer-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-disabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 4,
+              "portal": 4
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-inherit",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": false
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 5,
+              "portal": 5
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-auto",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 5,
+              "peer": 6,
+              "portal": 6
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 6,
+              "peer": 7,
+              "portal": 7
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        }
+      ],
+      "keyboard": {
+        "state": {
+          "state": {
+            "group": true,
+            "peer": false,
+            "own": false,
+            "override": true
+          },
+          "presses": {
+            "plain": 3,
+            "override": 6,
+            "peer": 7,
+            "portal": 7
+          },
+          "focused": "plain",
+          "controls": [
+            {
+              "name": "target",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "plain",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "override",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "portal",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer-input",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer",
+              "disabled": false,
+              "focusable": true
+            }
+          ]
+        },
+        "frame": "artifacts/browser-label-pointer-vega-light-default.png",
+        "swatches": {
+          "group-swatch": {
+            "x": 24,
+            "y": 102,
+            "width": 16,
+            "height": 16
+          },
+          "portal-swatch": {
+            "x": 420,
+            "y": 72,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "frameSha256": "e4ed001e513f5cf0057f86961025e315d0a0c6e625121f65a77574299e33fe6f"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "name": "default",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 0,
+              "override": 1,
+              "peer": 1,
+              "portal": 1
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-enabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 1,
+              "override": 2,
+              "peer": 2,
+              "portal": 2
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "peer-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-disabled",
+          "state": {
+            "state": {
+              "group": false,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "group-disabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": true,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 3,
+              "peer": 3,
+              "portal": 3
+            },
+            "focused": null,
+            "controls": [
+              {
+                "name": "target",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "plain",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "override",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "portal",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": true,
+                "focusable": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "own-enabled",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 4,
+              "portal": 4
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-inherit",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": false
+            },
+            "presses": {
+              "plain": 2,
+              "override": 4,
+              "peer": 5,
+              "portal": 5
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "override-auto",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": true,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 5,
+              "peer": 6,
+              "portal": 6
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": true,
+                "focusable": false
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "restored",
+          "state": {
+            "state": {
+              "group": true,
+              "peer": false,
+              "own": false,
+              "override": true
+            },
+            "presses": {
+              "plain": 2,
+              "override": 6,
+              "peer": 7,
+              "portal": 7
+            },
+            "focused": "portal",
+            "controls": [
+              {
+                "name": "target",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "plain",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "override",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "portal",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer-input",
+                "disabled": false,
+                "focusable": true
+              },
+              {
+                "name": "peer",
+                "disabled": false,
+                "focusable": true
+              }
+            ]
+          }
+        }
+      ],
+      "keyboard": {
+        "state": {
+          "state": {
+            "group": true,
+            "peer": false,
+            "own": false,
+            "override": true
+          },
+          "presses": {
+            "plain": 3,
+            "override": 6,
+            "peer": 7,
+            "portal": 7
+          },
+          "focused": "plain",
+          "controls": [
+            {
+              "name": "target",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "plain",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "override",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "portal",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer-input",
+              "disabled": false,
+              "focusable": true
+            },
+            {
+              "name": "peer",
+              "disabled": false,
+              "focusable": true
+            }
+          ]
+        },
+        "frame": "artifacts/browser-label-pointer-vega-dark-default.png",
+        "swatches": {
+          "group-swatch": {
+            "x": 24,
+            "y": 102,
+            "width": 16,
+            "height": 16
+          },
+          "portal-swatch": {
+            "x": 420,
+            "y": 72,
+            "width": 16,
+            "height": 16
+          }
+        },
+        "frameSha256": "40292ac368d8eae5ce585bcba9b82178f4311c2562aedd24f8407c53b96937b4"
+      }
+    }
+  ]
+}

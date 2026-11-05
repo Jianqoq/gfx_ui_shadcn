@@ -9,7 +9,7 @@ published separately and consumed through an ordinary Git revision.
 The dependency direction can remain `gfx_ui -> gfx_motion`; the independent motion crate
 must not depend on UI or OS types. A `Motion<W>` adapter belongs in the UI layer. Do not
 introduce a `#[motion]` attribute. Native nodes retain identity and window-local ownership.
-The private port currently pins published Core `afb0c35829ab23f19416a9b568af40c612235b04`;
+The private port currently pins published Core `83d5b702f9f02bdb72b048ef85b47bf3739ff826`;
 new APIs require a published commit before updating that ordinary Git dependency.
 
 Required integration semantics:
@@ -132,3 +132,18 @@ curves explicitly; generic Motion EaseInOut is not a replacement for the authore
 Tailwind curve. No legacy easing functions or old polynomial aliases are a
 correctness/compatibility reference. The new interface is still unpublished and
 the formal ordinary Git dependency remains unchanged until a release SHA exists.
+
+
+## Pointer-only inheritance and CSS interpolation contract — 2026-11-04
+
+Published Core `83d5b702f9f02bdb72b048ef85b47bf3739ff826` adds independent
+PointerEvents inheritance/Auto overrides and physical portal hit boundaries. It
+changes no animation interfaces. The input work remains isolated from the separate
+Motion worktree and uses an ordinary published Git pin, without path overrides.
+
+The Motion work confirms an unpublished BrushTrack::with_interpolator hook taking
+`fn(&Brush, &Brush, f64) -> Result<Brush, BrushInterpolationError>`. Explicit CSS
+premultiplied OKLab interpolation must remain selected by the CSS adapter rather
+than being replaced by Motion's default color algorithm. Local progress/easing
+stays f64 and retargeting retains the selected mixer. This is an agreed interface,
+not a claim that the new Motion runtime has been published or integrated yet.

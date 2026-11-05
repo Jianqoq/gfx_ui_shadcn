@@ -46,6 +46,7 @@ full raster equality, Field geometry and Label pointer-events-none behavior. Lab
 and FieldLabel have distinct rules. The subsequent [FieldLabel checkpoint](field-label.md)
 removes its incorrect root gate and verifies native focus/actions and wrapped focus
 paint. The standalone Label's generic disabled-group selector really does use
-pointer-events-none; that path still needs pointer-only/focus acceptance, including
-physical portals and explicit child pointer overrides. No component is promoted to
+pointer-events-none. The subsequent [Label pointer checkpoint](label-pointer.md)
+now verifies pointer-only behavior, physical portals and explicit child overrides;
+cursor inheritance, arbitrary content and complete component fidelity remain open. No component is promoted to
 verified, and this checkpoint does not claim completion of the whole port or App migration.

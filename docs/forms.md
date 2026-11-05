@@ -272,3 +272,15 @@ metadata is disabled. The 12-scene official/native matrix, failed-first regressi
 108 states, 216 pointer attempts and eight focus-paint samples are documented in
 [FieldLabel metadata and focus](field-label.md). Generic Label pointer-events-none
 and complete component fidelity remain open.
+
+
+## Label pointer-only disability — 2026-11-04
+
+Generic Label disabled-group styling now uses the published Core PointerEvents
+policy instead of disabling native descendants. Keyboard/native activation stays
+available; explicit Auto children and actual portals remain pointer targets.
+The four-theme source/native matrix covers 36 states, 144 actual pointer attempts,
+four Tab/Enter sequences and eight physical opacity samples. The original wrong
+keyboard assertion was corrected and failed before the implementation fix. See
+[Label pointer targeting](label-pointer.md) for root cause, source hashes, native
+evidence and the remaining full-component fidelity gates.
