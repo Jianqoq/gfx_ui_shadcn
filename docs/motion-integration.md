@@ -166,7 +166,7 @@ when that variant stops generating boxes.
 ## Migration validation
 
 The published renderer pin includes Motion execution and all cooperating Core commits through
-`756415e7`, including Attachment's dashed borders. All867 release tests pass (432 library tests,
+`756415e7`, including Attachment's dashed borders. All869 release tests pass (434 library tests,
 component integrations and CLI tests), with3 pre-existing official-Taffy ignores. The CLI test
 installs every available component into an independent workspace and compiles/runs that consumer
 with warnings denied. Pinned source-oracle files are hash checked before the component suites;

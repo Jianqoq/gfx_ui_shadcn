@@ -22,9 +22,18 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = super::choice();
     ui.wait_for_id("h-default-trigger").visible().await?;
     let mut phases = Vec::new();
+    let mut state_frames = serde_json::Map::new();
     for name in ["done", "idle", "uploading", "processing", "error"] {
         ui.invoke_command(format!("attachment.{name}")).await?;
         phases.push(json!({"name":name,"snapshot":read(&ui).await?}));
+        if name == "idle" {
+            ui.move_mouse((890., 890.)).await?;
+            ui.wait_until_idle(Duration::from_secs(3)).await?;
+            let frame = format!("artifacts/native-attachment-idle-{style}-{mode}.png");
+            ui.screenshot_full().await?.save(&frame)?;
+            let hash = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+            state_frames.insert(name.into(), json!({"frame": frame, "sha256": hash}));
+        }
     }
     ui.invoke_command("attachment.done").await?;
     for id in ["h-default-action", "h-default-trigger"] {
@@ -57,7 +66,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-attachment-{style}-{mode}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"phases":phases,"frame":frame,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/attachment-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"phases":phases,"stateFrames":state_frames,"frame":frame,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/attachment-browser.json")?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

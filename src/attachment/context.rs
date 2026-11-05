@@ -26,6 +26,7 @@ pub(super) struct Facts {
     pub xs: bool,
     pub vertical: bool,
     pub error: bool,
+    pub idle: bool,
     pub opaque: bool,
     pub control: bool,
 }
@@ -40,6 +41,7 @@ impl Default for Facts {
             xs: false,
             vertical: false,
             error: false,
+            idle: false,
             opaque: false,
             control: false,
         }
@@ -87,6 +89,7 @@ impl PartFamily for Family {
             }
             if e.kind == Kind::Root {
                 f.error = data.matches(ctx, id, "state", "error");
+                f.idle = data.matches(ctx, id, "state", "idle");
                 let mut stack: Vec<_> = ctx.tree.node(id)?.child_ids().collect();
                 while let Some(child) = stack.pop() {
                     if !data.is_mounted(ctx, child) {

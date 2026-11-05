@@ -10,7 +10,7 @@ use gfx_ui::{
     layout::StyleExt,
     lib::taffy::{Dimension, Display, FlexWrap, LengthPercentage, LengthPercentageAuto, Position},
     prelude::*,
-    props::{BorderRadius, BorderWidths},
+    props::{BorderRadius, BorderStyle, BorderWidths},
     text::{TextEllipsize, TextStyle, TextWeight, TextWrap},
     var::StateCell,
 };
@@ -99,6 +99,17 @@ pub(super) fn root(
             )
         }));
     root.surface_mut().border_widths(BorderWidths::all(1.));
+    let f = facts.clone();
+    // Match the effective root data selector, independently of the prop-selected recipe.
+    // The retained Rect changes paint only; native parts and their geometry stay mounted.
+    root.surface_mut()
+        .border_style(&b.cell([f.dependency()], move || {
+            if f.get_val().idle {
+                BorderStyle::Dashed
+            } else {
+                BorderStyle::Solid
+            }
+        }));
     let t = theme.tokens.clone();
     let f = facts.clone();
     root.surface_mut().color(b.value(
