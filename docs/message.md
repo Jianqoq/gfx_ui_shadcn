@@ -47,9 +47,20 @@ ignored layout conformance checks, and format/strict all-target Clippy checks pa
 [Native dark](screenshots/native-message-nova-dark-end-ghost.png) ·
 [Official dark](screenshots/browser-message-nova-dark-end-ghost.png)
 
-Original dark captures also show a visible difference in text edge contrast/antialiasing from
-Chromium. Its renderer cause has not been established. Matching part rectangles does not prove
-text raster equality; this remains an explicit fidelity review item, not a verified match.
+The original preview explicitly disabled WindowConfig.pixel_align. That opted stationary UI
+text out of the renderer's existing pixel-fitting policy, causing fractional glyph placements
+to be bilinearly resampled. An eight-window controlled comparison changed only pixel fitting
+and grayscale/RGB mask selection, with the same font, size, weight and source composition.
+Restoring fitting raised neutral text coverage purity from 84.5% to 99.4% of the browser in light
+mode and from 90.3% to 101.7% in dark mode. Coverage mass remained within 2% of the browser,
+and every measured semantic box stayed identical. Selecting RGB masks alone did not fix it.
+
+The preview now uses the normal UI pixel policy; renderer defaults, font weights and component
+geometry are unchanged. This fixes the preview's root cause rather than hiding it with bolder
+fonts. The permanent native acceptance checks the actual unscaled Ghost text pixels, with a
+separate coverage-mass bound to reject artificial emboldening. Two genuine pre-fix frames keep
+the checker red-capable. This is a bounded sharpness regression, not a proof of all text raster
+or arbitrary-font equivalence. See [the controlled policy comparison](message-text-policy.json).
 
 
 Two intrinsic-width extremes remain unresolved and are not represented as visual parity.

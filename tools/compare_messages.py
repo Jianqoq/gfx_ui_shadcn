@@ -4,6 +4,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from message_text_pixels import compare_text
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/fixtures/message-browser.json"
 TOLERANCE = 0.07
@@ -28,6 +29,7 @@ def compare(paths, complete):
             raise ValueError(f"Changed Source input: {name}")
     cases = {(r["style"], r["mode"]): r for r in source["reports"]}
     seen, differences, intrinsic, frames = set(), [], [], []
+    text_edges = []
     count, states, maximum = 0, 0, 0.
     for path in paths:
         native = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -65,6 +67,10 @@ def compare(paths, complete):
                     raise ValueError("Message frame changed after capture")
             if png_size(ROOT / actual["frame"]) != png_size(ROOT / expected["frame"]):
                 raise ValueError("Native and browser Message frames have different physical dimensions")
+            if actual["name"] == "end-ghost":
+                measurements, failures = compare_text(ROOT, actual["frame"], expected["frame"], expected["snapshot"]["boxes"])
+                text_edges.append({"case": key, **measurements})
+                differences.extend({"case": key, "phase": actual["name"], **failure} for failure in failures)
             frames.append({"case": key, "phase": actual["name"], "native": actual["frame"],
                            "native_sha256": actual["sha256"], "source": expected["frame"],
                            "source_sha256": expected["sha256"]})
@@ -76,7 +82,9 @@ def compare(paths, complete):
                       "examples/support/message_fixture.rs"]
     return {"windows": len(seen), "states": states, "boxes": count, "maximum_geometry_error_px": maximum,
             "differences": differences, "known_intrinsic_width_differences": intrinsic, "frames": frames,
-            "native_sources": {p: sha256(ROOT / p) for p in native_sources}, "full_component_parity": False}
+            "native_sources": {p: sha256(ROOT / p) for p in native_sources},
+            "verifier_sources": {p: sha256(ROOT / p) for p in ["tools/compare_messages.py", "tools/message_text_pixels.py", "tools/png_pixels.py", "tools/native_capture.py"]},
+            "text_edges": text_edges, "full_component_parity": False}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

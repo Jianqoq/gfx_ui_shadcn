@@ -1,0 +1,121 @@
+{
+  "binary_sha256": "1f8785a7eb5d709ecb05aa4769e0c68dc3371b558366ad3288fc97d68aa4ca75",
+  "results": [
+    {
+      "mode": "dark",
+      "aligned": false,
+      "subpixel": "default",
+      "relative_purity": 0.9034887474782644,
+      "relative_coverage": 0.9842372914018704,
+      "colored_pixels": 0,
+      "frame": "docs/screenshots/text-policy-dark-unfitted-gray.png",
+      "sha256": "133b736c4261d23f041c569a435b1473423c0d6061ac4848aabf80a8a94c6f8c"
+    },
+    {
+      "mode": "dark",
+      "aligned": false,
+      "subpixel": "rgb",
+      "relative_purity": 0.8922486875869395,
+      "relative_coverage": 0.986010617400958,
+      "colored_pixels": 865,
+      "frame": "docs/screenshots/text-policy-dark-unfitted-rgb.png",
+      "sha256": "d2a07f7588ce89f6847276b095c0a48e64f6d65a60953a3abf57d75f89a6b512"
+    },
+    {
+      "mode": "dark",
+      "aligned": true,
+      "subpixel": "default",
+      "relative_purity": 1.0174366308155889,
+      "relative_coverage": 0.9853931131896203,
+      "colored_pixels": 0,
+      "frame": "docs/screenshots/text-policy-dark-fitted-gray.png",
+      "sha256": "a63b83c4ceca4288e952c2576f5720a8aa39028d24dc1e54268d1cf9b2d5fef5"
+    },
+    {
+      "mode": "dark",
+      "aligned": true,
+      "subpixel": "rgb",
+      "relative_purity": 0.9925750808312379,
+      "relative_coverage": 0.9870335361948565,
+      "colored_pixels": 702,
+      "frame": "docs/screenshots/text-policy-dark-fitted-rgb.png",
+      "sha256": "4745dfef46158a939c07e6b75926cc0db27a7899ac79812fc17f88fdc3602465"
+    },
+    {
+      "mode": "light",
+      "aligned": false,
+      "subpixel": "default",
+      "relative_purity": 0.8452430763060564,
+      "relative_coverage": 0.984009984818734,
+      "colored_pixels": 0,
+      "frame": "docs/screenshots/text-policy-light-unfitted-gray.png",
+      "sha256": "5ac7a02faa9995c2ac9a62f234603597072c93483c10c1ed6b7403776d480c34"
+    },
+    {
+      "mode": "light",
+      "aligned": false,
+      "subpixel": "rgb",
+      "relative_purity": 0.8469240494434432,
+      "relative_coverage": 0.989497612702161,
+      "colored_pixels": 827,
+      "frame": "docs/screenshots/text-policy-light-unfitted-rgb.png",
+      "sha256": "917b5825c373b2db07ce69be36bf773b509946cb5d8632bdc6c62af2847f8353"
+    },
+    {
+      "mode": "light",
+      "aligned": true,
+      "subpixel": "default",
+      "relative_purity": 0.9943325191741798,
+      "relative_coverage": 0.9851130251066186,
+      "colored_pixels": 0,
+      "frame": "docs/screenshots/text-policy-light-fitted-gray.png",
+      "sha256": "f4f80cf801c62bedc51204a7e6cc320205ad72109443292a55abe36f740e1956"
+    },
+    {
+      "mode": "light",
+      "aligned": true,
+      "subpixel": "rgb",
+      "relative_purity": 0.9793870325634016,
+      "relative_coverage": 0.98977769424086,
+      "colored_pixels": 706,
+      "frame": "docs/screenshots/text-policy-light-fitted-rgb.png",
+      "sha256": "f5b1a5d5d82ab1313877cbfbcc33f36e4b6b7ae2658e85bc0bde2546abf096b3"
+    }
+  ],
+  "source_commit": "84e1ec44e9b7e4ceb188166772c2e2517736ada1",
+  "renderer_revision": "7e70edf36a9d25f15e3c9e0aebf55a86d7164697",
+  "composition": "examples/support/message_fixture.rs",
+  "case": "end-ghost",
+  "viewport": [
+    900,
+    560
+  ],
+  "semantic_boxes_unchanged": [
+    {
+      "height": 16.0,
+      "name": "header",
+      "width": 22.646484375,
+      "x": 321.353515625,
+      "y": 24.0
+    },
+    {
+      "height": 24.75,
+      "name": "bubble-content",
+      "width": 123.2421875,
+      "x": 220.7578125,
+      "y": 50.0
+    },
+    {
+      "height": 16.0,
+      "name": "footer",
+      "width": 31.283203125,
+      "x": 312.716796875,
+      "y": 140.75
+    }
+  ],
+  "font_size_px": 14,
+  "font_weight": 400,
+  "source_font": "assets/Inter.ttf",
+  "metric": "Unscaled neutral glyph coverage purity, sum(coverage^2)/sum(coverage), relative to actual browser. Coverage mass is checked separately. This does not prove complete raster equivalence.",
+  "reproduction": "Use the same Message scene with WindowConfig.pixel_align false/true, crossed with RenderConfig default text/with_subpixel_mode(Rgb), in light/dark modes. Font settings, content and geometry remain fixed."
+}

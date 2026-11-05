@@ -49,7 +49,9 @@ fn main() -> anyhow::Result<()> {
         title: "shadcn/ui - Message".into(),
         width: 900,
         height: 560,
-        pixel_align: false,
+        // Resting UI must use the renderer's pixel-fitting policy. Opting out here
+        // bilinearly resampled fractional glyph placements and softened the preview.
+        pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
         ..Default::default()

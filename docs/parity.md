@@ -275,7 +275,7 @@ component to verified parity.
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | pending |  | 0 | 0 |
 | message-scroller | pending |  | 0 | 0 |
-| message | in_progress | src/message.rs | 3 | 3 |
+| message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
 | navigation-menu | pending |  | 0 | 0 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
@@ -972,6 +972,7 @@ boxes. Full component/raster/forms/motion/assistive parity remains open; the ent
 Six caller-owned Message parts now preserve named ancestor selectors, live alignment, arbitrary
 immediate data-slot child alignment and Avatar subtree translation. Real Bubble source attributes
 fix Ghost composition. The four-window, 56-state native acceptance archives 604 part rectangles
-and original-size paired frames. Two intrinsic-width extremes and the visible dark text raster
-difference remain open; this entry stays in_progress. See [Message](message.md) and its exact
+and original-size paired frames. The preview's disabled pixel-fitting policy caused soft text
+and now has a failed-first pixel regression. Two intrinsic-width extremes and broad fidelity remain open; this entry stays
+in_progress. See [Message](message.md) and its exact
 [comparison report](message-comparison.json). All animation execution remains with gfx_motion.

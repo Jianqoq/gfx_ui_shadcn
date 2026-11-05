@@ -1353,12 +1353,14 @@
       "semantic_tests": [
         "src/message/tests.rs",
         "tests/message.rs",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "tools/test_message_text_pixels.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-message-nova-light-start.png",
         "docs/screenshots/browser-message-nova-light-start.png",
-        "docs/message-comparison.json"
+        "docs/message-comparison.json",
+        "docs/message-text-policy.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
