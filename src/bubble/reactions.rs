@@ -4,13 +4,13 @@ use super::{
     context::{Kind, Part},
     skin,
 };
-use crate::{native_alias::native_alias, theme::Theme};
+use crate::{data, native_alias::native_alias, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{State, StateCell},
 };
 #[doc(hidden)]
 #[component(hierarchy:root)]
@@ -24,14 +24,17 @@ pub struct BubbleReactions {
     #[widget_trace]
     pub inner: Box<BubbleReactionsSurface>,
     part: Part,
+    data: data::Provider,
     height: StateCell<f32>,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<BubbleReactions>> {
     let inner = BubbleReactionsSurface::build(ctx)?;
     let part = Part::new(ctx, inner.as_ref(), Kind::Reactions)?;
+    let data = data::Provider::new(ctx, inner.as_ref())?;
     Ok(Box::new(BubbleReactions {
         inner,
         part,
+        data,
         height: StateCell::new(0.0),
     }))
 }
@@ -77,6 +80,24 @@ impl BubbleReactions {
             .align_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.align));
+        let source_side = side.clone();
+        let source_align = align.clone();
+        let state = self.part.bindings.cell(
+            [source_side.dependency(), source_align.dependency()],
+            move || (source_side.get_val(), source_align.get_val()),
+        );
+        let attrs = State::new(data::Attributes::default());
+        self.data.bind(ctx, &attrs)?;
+        self.part
+            .bindings
+            .watch(state.as_state(), move |(side, align)| {
+                attrs.set_if_changed(
+                    data::Attributes::default()
+                        .with("slot", "bubble-reactions")
+                        .with("side", side.as_str())
+                        .with("align", align.as_str()),
+                );
+            });
         skin::reactions(
             ctx,
             &mut self.inner.root,

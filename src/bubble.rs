@@ -3,9 +3,14 @@ mod context;
 mod reactions;
 pub use reactions::BubbleReactions;
 mod skin;
-use crate::theme::Theme;
+use crate::{data, theme::Theme};
 use context::{Kind, Part, Scope};
-use gfx_ui::{build::BuildContext, elements::DynChildren, macros::component, var::StateCell};
+use gfx_ui::{
+    build::BuildContext,
+    elements::DynChildren,
+    macros::component,
+    var::{State, StateCell},
+};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum BubbleVariant {
@@ -62,10 +67,13 @@ macro_rules! part {
             pub root: DynChildren,
             #[default(None)]
             part: Option<Part>,
+            #[default(None)]
+            data: Option<data::Provider>,
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
+                self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -83,6 +91,10 @@ impl BubbleGroup {
         let part = self.part.as_ref().unwrap();
         part.validate(ctx)?;
         part.bindings.clear();
+        self.data.as_ref().unwrap().bind(
+            ctx,
+            &State::new(data::Attributes::default().with("slot", "bubble-group")),
+        )?;
         skin::group(&mut self.root);
         Ok(())
     }
@@ -113,6 +125,18 @@ impl Bubble {
                 align: a.get_val(),
             });
         part.bind_scope_source(scope.as_state());
+        let attrs = State::new(data::Attributes::default());
+        self.data.as_ref().unwrap().bind(ctx, &attrs)?;
+        // These are source attributes, not merely internal styling inputs. Other
+        // component groups (notably Message) select the live Ghost variant.
+        part.bindings.watch(scope.as_state(), move |scope| {
+            attrs.set_if_changed(
+                data::Attributes::default()
+                    .with("slot", "bubble")
+                    .with("variant", scope.variant.as_str())
+                    .with("align", scope.align.as_str()),
+            );
+        });
         skin::bubble(&mut self.root, &part.bindings, variant, align);
         Ok(())
     }
@@ -126,6 +150,45 @@ impl BubbleContent {
         let part = self.part.as_ref().unwrap();
         part.validate(ctx)?;
         part.bindings.clear();
+        self.data.as_ref().unwrap().bind(
+            ctx,
+            &State::new(data::Attributes::default().with("slot", "bubble-content")),
+        )?;
         skin::content(ctx, &mut self.root, part, theme)
     }
 }
+
+impl BubbleVariant {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Default => "default",
+            Self::Secondary => "secondary",
+            Self::Muted => "muted",
+            Self::Tinted => "tinted",
+            Self::Outline => "outline",
+            Self::Ghost => "ghost",
+            Self::Destructive => "destructive",
+        }
+    }
+}
+
+impl BubbleAlign {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Start => "start",
+            Self::End => "end",
+        }
+    }
+}
+
+impl BubbleSide {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Top => "top",
+            Self::Bottom => "bottom",
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

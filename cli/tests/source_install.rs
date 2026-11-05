@@ -143,6 +143,13 @@ fn main() {
         action.configure(ctx,&widgets::theme::Theme::default(),widgets::attachment::AttachmentActionProps{accessible_name:Some("Remove attachment"),..Default::default()},widgets::button::ButtonEvents::default()).unwrap();
         let mut attachment_trigger=widgets::attachment::AttachmentTrigger::build(ctx).unwrap();
         attachment_trigger.configure(ctx,widgets::attachment::AttachmentTriggerProps{accessible_name:"Open attachment",..Default::default()},widgets::button::ButtonEvents::default()).unwrap();
+        let mut message=widgets::message::Message::build(ctx).unwrap();
+        message.configure(ctx,&theme,widgets::message::MessageProps::default()).unwrap();
+        let mut message_group=widgets::message::MessageGroup::build(ctx).unwrap();message_group.configure(ctx,&theme).unwrap();
+        let mut message_avatar=widgets::message::MessageAvatar::build(ctx).unwrap();message_avatar.configure(ctx,&theme).unwrap();
+        let mut message_content=widgets::message::MessageContent::build(ctx).unwrap();message_content.configure(ctx,&theme).unwrap();
+        let mut message_header=widgets::message::MessageHeader::build(ctx).unwrap();message_header.configure(ctx,&theme).unwrap();
+        let mut message_footer=widgets::message::MessageFooter::build(ctx).unwrap();message_footer.configure(ctx,&theme).unwrap();
         let mut trigger=widgets::combobox::ComboboxTrigger::<String>::build(ctx).unwrap();
         trigger.configure_value(ctx,&theme,&context,Default::default(),"Choose fruit").unwrap();
         assert_ne!(trigger.id(),chips.id());

@@ -33,6 +33,16 @@ of the official 1.4 radius token). The same recipe now drives real paint and the
 radius, padding and color checks. Low-alpha color comparisons use premultiplied coverage because
 Canvas unpremultiplication loses precision; this does not change product blending rules.
 
+## Published source attributes
+
+Every part publishes its source `data-slot`; Bubble additionally publishes live `data-variant`
+and `data-align`, and Reactions publishes live `data-side` and `data-align`. Caller attribute
+providers retain their normal override priority. Reconfiguration retires the previous input
+observers. This fixes a root cause discovered by composing real Bubble and Message parts:
+Ghost painted correctly inside Bubble but Message's descendant selector could not see it,
+so Header and Footer retained incorrect horizontal padding. The regression uses the real
+native components and repeatedly changes the variant without remounting their children.
+
 ## Evidence
 
 - tests/bubble.rs covers all 132 source part boxes, default passive semantics, live variant and
