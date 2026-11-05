@@ -11,6 +11,17 @@ pub struct AnchorRect {
     pub width: f64,
     pub height: f64,
 }
+impl AnchorRect {
+    /// Base's size middleware rounds both physical edges, not the width in isolation.
+    pub(crate) fn device_size(self, scale: f32) -> (f64, f64) {
+        let scale = f64::from(scale);
+        let edge = |value: f64| (value * scale + 0.5).floor();
+        (
+            (edge(self.x + self.width) - edge(self.x)) / scale,
+            (edge(self.y + self.height) - edge(self.y)) / scale,
+        )
+    }
+}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Side {
     Top,

@@ -14,11 +14,17 @@ metal = ["gfx_ui/metal"]
 vulkan = ["gfx_ui/vulkan"]
 
 [dependencies]
-gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "eddf6e52c9565fd1fc32ee20d407ae3c7f10d0ac", default-features = false }
+gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "ae362dddf563fc0003bee8114704270661e58a6e", default-features = false }
 anyhow = "1.0"
 unicode-segmentation = "1.12"
 unicode-properties = "0.1.4"
 ryu-js = "1.0.3"
+icu_collator = { version = "=2.4.0", default-features = false, features = ["serde"] }
+icu_locale_core = "=2.4.0"
+icu_locale_fallback = "=2.4.0"
+icu_provider_blob = "=2.4.0"
+icu_provider_adapters = "=2.4.0"
+sys-locale = "0.3.2"
 
 [dev-dependencies]
 # Differential browser oracles must retain the exact IEEE-754 input, not an adjacent float.

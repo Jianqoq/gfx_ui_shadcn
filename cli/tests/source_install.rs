@@ -110,6 +110,10 @@ fn main() {
         let owner=form.form.context();
         owner.bind(ctx,form.input.as_ref(),FieldProps{name:Some("note")}).unwrap();
         assert_eq!(owner.data(ctx).unwrap().get("note"),Some("owned value"));
+        let combo = widgets::combobox::Combobox::<String>::build(ctx).unwrap();
+        let state = widgets::combobox::ComboboxState::new(Some("Apple".to_owned()));
+        combo.configure(ctx, &state, Default::default(), None, Some("en-US")).unwrap();
+        assert_eq!(&*combo.context().state().unwrap().input_value.get_ref(), "Apple");
         Dialog::<()>::build(ctx).unwrap()
     });
     assert!(popup.context().state().is_err(), "a retained widget cannot retain a destroyed consumer window");

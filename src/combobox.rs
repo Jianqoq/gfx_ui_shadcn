@@ -1,0 +1,26 @@
+//! Native typed, editable Combobox primitives from the pinned Base registry.
+mod model;
+mod state;
+pub use model::ComboboxContext;
+pub use state::{
+    AutoHighlight, ComboboxChange, ComboboxChangeReason, ComboboxEquality, ComboboxEvents,
+    ComboboxFilterFn, ComboboxHighlightDetails, ComboboxHighlightHandler, ComboboxSelection,
+    ComboboxState, ComboboxText,
+};
+mod content;
+mod input;
+mod item;
+mod root;
+pub use content::{Align, AnchorRect, ComboboxContent, ComboboxContentProps, Position, Side};
+pub use input::{ComboboxInput, ComboboxInputProps};
+pub use item::{ComboboxItem, ComboboxItemProps};
+pub use root::Combobox;
+mod list;
+mod parts;
+pub use crate::text_filter::{FilterQuery as ComboboxFilterQuery, StringFilter as ComboboxFilter};
+pub use list::ComboboxList;
+pub use parts::{ComboboxEmpty, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxValue};
+mod form;
+#[cfg(test)]
+mod tests;
+pub use form::ComboboxFormSnapshot;

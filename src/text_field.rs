@@ -43,10 +43,22 @@ impl TextChange<'_> {
 }
 pub type TextChangeHandler = Rc<dyn Fn(&mut TextChange<'_>) -> anyhow::Result<()>>;
 pub type TextSubmitHandler = Rc<dyn Fn(&str) -> anyhow::Result<()>>;
+/// Snapshot before native editing. Returning true consumes only this key's editor default action;
+/// focus, IME, selection ownership and command routing remain in the native editor.
+pub struct TextKeyInput<'a> {
+    pub key: &'a gfx_ui::input::Key,
+    pub modifiers: gfx_ui::input::ModifiersState,
+    pub composing: bool,
+    pub value: &'a str,
+    pub selection: gfx_ui::elements::TextSelection,
+}
+pub type TextKeyHandler = Rc<dyn Fn(TextKeyInput<'_>) -> anyhow::Result<bool>>;
+
 #[derive(Clone, Default)]
 pub struct TextFieldEvents {
     pub on_change: Option<TextChangeHandler>,
     pub on_submit: Option<TextSubmitHandler>,
+    pub on_key_down: Option<TextKeyHandler>,
 }
 impl TextFieldEvents {
     pub fn new(f: impl Fn(&mut TextChange<'_>) -> anyhow::Result<()> + 'static) -> Self {

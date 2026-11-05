@@ -1,0 +1,32 @@
+{
+  "scenes": 8,
+  "states": 136,
+  "boxes": 320,
+  "max_geometry_error": 0.0,
+  "failures": [],
+  "uncovered_scenes": [
+    [
+      "nova",
+      "dark",
+      "multiple"
+    ],
+    [
+      "nova",
+      "light",
+      "multiple"
+    ],
+    [
+      "vega",
+      "dark",
+      "multiple"
+    ],
+    [
+      "vega",
+      "light",
+      "multiple"
+    ]
+  ],
+  "full_component_parity": false,
+  "scope": "single/selected final states, real virtual focus and value/query/open events; no multi-chip or timing claim",
+  "native_binary_sha256": "dec7362bfcf036215f73ae26d75bc766cf32457f92aa0aa1eb75dc5fbbe1fab1"
+}

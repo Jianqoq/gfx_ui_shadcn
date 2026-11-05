@@ -236,6 +236,14 @@ mod tests {
         }
     }
     #[test]
+    fn binary_component_assets_are_bundled_independently_of_their_extension() {
+        assert!(
+            !bytes("assets/combobox-collation.postcard")
+                .unwrap()
+                .is_empty()
+        );
+    }
+    #[test]
     fn bundle_has_no_unregistered_top_level_native_modules() {
         let registry = Registry::load().unwrap();
         for (path, _) in bundle::FILES {

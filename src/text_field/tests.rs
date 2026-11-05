@@ -192,3 +192,57 @@ fn empty_preedit_cancels_preview_and_restores_the_original_selection() {
         assert!(!model.undo(false).unwrap());
     });
 }
+
+#[test]
+fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_borrows() {
+    with_build_context(|ctx| {
+        let source = TextFieldState::new("Old");
+        let value = source.value.clone();
+        let calls = Rc::new(std::cell::RefCell::new(Vec::new()));
+        let log = calls.clone();
+        let mut text = Text::build(ctx).unwrap();
+        let scope = Bindings::default();
+        let model = Editor::new(
+            &scope,
+            &source,
+            text.editing_handle(),
+            Mode::SingleLine,
+            TextFieldEvents {
+                on_key_down: Some(Rc::new(move |event| {
+                    log.borrow_mut().push((
+                        event.value.to_owned(),
+                        event.composing,
+                        event.selection.has_range(),
+                    ));
+                    value.set("Newer".into());
+                    Ok(matches!(
+                        event.key,
+                        gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Enter)
+                    ))
+                })),
+                ..Default::default()
+            },
+        );
+        model.handle.selection().select_all();
+        assert!(
+            model
+                .intercept_key(
+                    &gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Enter),
+                    Default::default()
+                )
+                .unwrap()
+        );
+        assert_eq!(model.handle.text(), "Newer");
+        assert_eq!(calls.borrow().as_slice(), [("Old".into(), false, true)]);
+        model.preedit("ni");
+        assert!(
+            !model
+                .intercept_key(
+                    &gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::ArrowDown),
+                    Default::default()
+                )
+                .unwrap()
+        );
+        assert!(calls.borrow().last().unwrap().1);
+    });
+}

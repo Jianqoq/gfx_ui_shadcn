@@ -1,36 +1,10 @@
 //! Typed values and cancelable proposals are independent of mounting, labels and popup geometry.
+pub use crate::selection::Selection as SelectSelection;
 use gfx_ui::{
     interaction::component_event::ActivationSource,
     var::{State, StateCell},
 };
 use std::rc::Rc;
-#[derive(Clone, Debug, PartialEq)]
-pub enum SelectSelection<T> {
-    Single(Option<T>),
-    Multiple(Vec<T>),
-}
-impl<T> Default for SelectSelection<T> {
-    fn default() -> Self {
-        Self::Single(None)
-    }
-}
-impl<T> SelectSelection<T> {
-    pub fn multiple(&self) -> bool {
-        matches!(self, Self::Multiple(_))
-    }
-    pub fn is_empty(&self) -> bool {
-        match self {
-            Self::Single(value) => value.is_none(),
-            Self::Multiple(values) => values.is_empty(),
-        }
-    }
-    pub fn values(&self) -> &[T] {
-        match self {
-            Self::Single(value) => value.as_slice(),
-            Self::Multiple(values) => values,
-        }
-    }
-}
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Proposal {
     Input,

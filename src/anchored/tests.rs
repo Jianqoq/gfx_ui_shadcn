@@ -213,3 +213,26 @@ fn visible_arrow_geometry_matches_the_independent_floating_ui_oracle() {
         assert_eq!(p.anchor_hidden, e["anchor_hidden"].as_bool().unwrap());
     }
 }
+
+#[test]
+fn source_anchor_dimensions_round_physical_edges_at_each_monitor_scale() {
+    let a = AnchorRect {
+        x: 25.,
+        y: -0.4,
+        width: 250.8,
+        height: 32.2,
+    };
+    assert_eq!(a.device_size(1.), (251., 32.));
+    assert_eq!(a.device_size(2.), (251., 32.5));
+    let b = AnchorRect {
+        x: 0.4,
+        y: 0.4,
+        width: 0.4,
+        height: 0.4,
+    };
+    assert_eq!(
+        b.device_size(1.),
+        (1., 1.),
+        "rounding an isolated width loses the physical edge difference"
+    );
+}

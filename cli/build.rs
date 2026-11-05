@@ -58,11 +58,14 @@ fn main() {
         root.join("LICENSE"),
         root.join("upstream/manifest.json"),
     ]);
+    // Component dependency discovery selects assets later; bundling must not discard
+    // binary data based on its format (for example ICU search tables).
+    println!("cargo:rerun-if-changed={}", root.join("assets").display());
     files.extend(
         fs::read_dir(root.join("assets"))
             .unwrap()
             .map(|p| p.unwrap().path())
-            .filter(|p| p.extension().is_some_and(|e| e == "txt" || e == "ttf")),
+            .filter(|p| p.is_file()),
     );
     files.sort();
     files.dedup();

@@ -104,3 +104,6 @@ Native typed Scroll Area, overlay ScrollBar parts and actual browser/native acce
 [Marker](docs/marker.md) has three native composable parts and its variant recipe, including true
 generated separator boxes, inherited content typography and direct-child link styling. Its actual
 Nova/Vega light/dark geometry and pointer/Space acceptance is recorded; full parity remains open.
+
+[Combobox](docs/combobox.md) currently has ten native parts, default locale search and scoped
+actual native/browser single-selection evidence. Six exports and full parity remain unfinished.

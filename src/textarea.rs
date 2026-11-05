@@ -1,7 +1,7 @@
 //! Native content-sized multiline editing surface with the official Textarea skin.
 pub use crate::text_field::{
     TextFieldEvents as TextareaEvents, TextFieldProps as TextareaProps,
-    TextFieldState as TextareaState,
+    TextFieldState as TextareaState, TextKeyHandler, TextKeyInput,
 };
 use crate::{
     form::{Control, FormControl},

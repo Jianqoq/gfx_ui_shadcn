@@ -1,0 +1,291 @@
+//! Each outer command owns a token; callbacks may replace/retire the session without stale writes.
+use super::*;
+use gfx_ui::interaction::component_event::ActivationSource;
+impl<T: Clone + PartialEq + 'static> Model<T> {
+    fn begin(&self) -> (u64, u64) {
+        let command = self.0.command.get().wrapping_add(1);
+        self.0.command.set(command);
+        (self.generation(), command)
+    }
+    fn current(&self, token: (u64, u64)) -> bool {
+        self.valid(token.0) && self.0.command.get() == token.1
+    }
+    fn query(
+        &self,
+        next: String,
+        reason: ComboboxChangeReason,
+        source: Option<ActivationSource>,
+        token: (u64, u64),
+    ) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        let revision = c.state.input_value.revision();
+        if !propose(
+            &next,
+            reason,
+            source,
+            c.events.on_input_value_change.as_ref(),
+        )? || !self.current(token)
+        {
+            return Ok(false);
+        }
+        if c.state.input_value.revision() != revision && *c.state.input_value.get_ref() != next {
+            return Ok(false);
+        }
+        if !c.state.controlled_query && c.state.input_value.revision() == revision {
+            c.state.input_value.set_if_changed(next);
+        }
+        self.invalidate();
+        Ok(true)
+    }
+    fn value(
+        &self,
+        next: ComboboxSelection<T>,
+        reason: ComboboxChangeReason,
+        source: Option<ActivationSource>,
+        token: (u64, u64),
+    ) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        let revision = c.state.value.revision();
+        let label = match &next {
+            ComboboxSelection::Single(Some(v)) => (c.state.label)(v),
+            _ => String::new(),
+        };
+        if !self.current(token)
+            || !propose(&next, reason, source, c.events.on_value_change.as_ref())?
+            || !self.current(token)
+            || !c.state.available()
+        {
+            return Ok(false);
+        }
+        if c.state.value.revision() != revision && *c.state.value.get_ref() != next {
+            return Ok(false);
+        }
+        if !c.state.controlled_value && c.state.value.revision() == revision {
+            c.state.value.set_if_changed(next.clone());
+        }
+        if !next.multiple() && !self.0.input_inside_popup.get() {
+            self.query(label, reason, source, token)?;
+        }
+        self.invalidate();
+        Ok(self.current(token))
+    }
+    fn open(
+        &self,
+        next: bool,
+        reason: ComboboxChangeReason,
+        source: Option<ActivationSource>,
+        token: (u64, u64),
+    ) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        if c.state.open.get_val() == next {
+            return Ok(true);
+        }
+        if next && !c.state.available() {
+            return Ok(false);
+        }
+        let revision = c.state.open.revision();
+        if !propose(&next, reason, source, c.events.on_open_change.as_ref())?
+            || !self.current(token)
+            || (next && !c.state.available())
+        {
+            return Ok(false);
+        }
+        if c.state.open.revision() != revision && c.state.open.get_val() != next {
+            return Ok(false);
+        }
+        if !next
+            && c.state.multiple()
+            && !c.state.input_value.get_ref().is_empty()
+            && (!self.0.input_inside_popup.get() || c.state.inline.get_val())
+        {
+            self.query(
+                String::new(),
+                ComboboxChangeReason::InputClear,
+                source,
+                token,
+            )?;
+        }
+        if !self.current(token) {
+            return Ok(false);
+        }
+        if !c.state.controlled_open && c.state.open.revision() == revision {
+            c.state.open.set(next);
+        }
+        if next {
+            self.0.opening.set(true);
+        } else {
+            self.set_active(None, ComboboxChangeReason::None, source)?;
+        }
+        self.invalidate();
+        Ok(self.current(token))
+    }
+    pub(super) fn sync_selection_query(&self, next: String) -> anyhow::Result<bool> {
+        self.query(next, ComboboxChangeReason::None, None, self.begin())
+    }
+    pub fn request_open(
+        &self,
+        next: bool,
+        reason: ComboboxChangeReason,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        self.open(next, reason, source, self.begin())
+    }
+    pub fn editor_input(&self, next: &str) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        if !c.state.available() {
+            return Ok(false);
+        }
+        let token = self.begin();
+        let revision = c.state.input_value.revision();
+        if !propose(
+            &next.to_owned(),
+            ComboboxChangeReason::InputChange,
+            None,
+            c.events.on_input_value_change.as_ref(),
+        )? || !self.current(token)
+        {
+            return Ok(false);
+        }
+        // The editor must publish its own accepted transaction. Publishing here looked like an
+        // external replacement and erased native undo/redo history on every keystroke.
+        if c.state.input_value.revision() != revision {
+            if *c.state.input_value.get_ref() == next {
+                self.after_editor_input()?;
+            }
+            return Ok(false);
+        }
+        if c.state.controlled_query {
+            self.input_policy(next, token)?;
+            return Ok(false);
+        }
+        self.0.pending_editor.set(true);
+        Ok(true)
+    }
+    pub fn after_editor_input(&self) -> anyhow::Result<()> {
+        let query = self.config()?.state.input_value.get_ref().clone();
+        let token = self.begin();
+        self.input_policy(&query, token)?;
+        Ok(())
+    }
+    fn input_policy(&self, next: &str, token: (u64, u64)) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        self.0.query_changed.set(!next.trim().is_empty());
+        if next.is_empty() && !c.state.multiple() && !c.state.value.get_ref().is_empty() {
+            self.value(
+                ComboboxSelection::Single(None),
+                ComboboxChangeReason::InputClear,
+                None,
+                token,
+            )?;
+        }
+        if !self.current(token) {
+            return Ok(false);
+        }
+        if c.state.auto_highlight.get_val() == AutoHighlight::Never {
+            self.set_active(None, ComboboxChangeReason::Keyboard, None)?;
+        }
+        if !next.trim().is_empty() {
+            self.open(true, ComboboxChangeReason::InputChange, None, token)?;
+        }
+        Ok(self.current(token))
+    }
+    pub fn choose(&self, item: T, source: Option<ActivationSource>) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        if !c.state.available() {
+            return Ok(false);
+        }
+        let token = self.begin();
+        let was_filtering = !c.state.input_value.get_ref().trim().is_empty();
+        let multiple = c.state.multiple();
+        let next = c.state.next_selection(item);
+        if !self.current(token)
+            || !self.value(next, ComboboxChangeReason::ItemPress, source, token)?
+        {
+            return Ok(false);
+        }
+        if multiple {
+            if was_filtering {
+                if self.0.input_inside_popup.get() {
+                    self.query(
+                        String::new(),
+                        ComboboxChangeReason::InputClear,
+                        source,
+                        token,
+                    )?;
+                } else {
+                    self.open(false, ComboboxChangeReason::ItemPress, source, token)?;
+                }
+            }
+        } else {
+            self.open(false, ComboboxChangeReason::ItemPress, source, token)?;
+        }
+        Ok(self.current(token))
+    }
+    pub fn clear(
+        &self,
+        reason: ComboboxChangeReason,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        if !c.state.available() {
+            return Ok(false);
+        }
+        let token = self.begin();
+        let empty = if c.state.multiple() {
+            ComboboxSelection::Multiple(Vec::new())
+        } else {
+            ComboboxSelection::Single(None)
+        };
+        if !self.query(String::new(), reason, source, token)? {
+            return Ok(false);
+        }
+        self.set_active(None, ComboboxChangeReason::None, source)?;
+        self.value(empty, reason, source, token)
+    }
+    pub fn remove_at(
+        &self,
+        index: usize,
+        reason: ComboboxChangeReason,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        let c = self.config()?;
+        if !c.state.available() {
+            return Ok(false);
+        }
+        let token = self.begin();
+        let snapshot = c.state.value.get_ref().clone();
+        let ComboboxSelection::Multiple(mut values) = snapshot else {
+            return Ok(false);
+        };
+        if index >= values.len() {
+            return Ok(false);
+        }
+        values.remove(index);
+        self.set_active(None, ComboboxChangeReason::None, source)?;
+        self.value(ComboboxSelection::Multiple(values), reason, source, token)
+    }
+    pub fn complete_close(&self) -> anyhow::Result<()> {
+        let c = self.config()?;
+        if c.state.open.get_val() {
+            return Ok(());
+        }
+        let token = self.begin();
+        let text = if c.state.multiple() || self.0.input_inside_popup.get() {
+            String::new()
+        } else {
+            c.state.display_value()
+        };
+        if !self.current(token) {
+            return Ok(());
+        }
+        if *c.state.input_value.get_ref() != text {
+            let reason = if text.is_empty() {
+                ComboboxChangeReason::InputClear
+            } else {
+                ComboboxChangeReason::None
+            };
+            self.query(text, reason, None, token)?;
+        }
+        Ok(())
+    }
+}

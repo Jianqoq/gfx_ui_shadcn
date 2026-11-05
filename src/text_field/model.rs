@@ -127,6 +127,24 @@ impl Editor {
         scope.on_retire(move || editor.active.set(false));
         this
     }
+    pub fn intercept_key(
+        &self,
+        key: &gfx_ui::input::Key,
+        modifiers: gfx_ui::input::ModifiersState,
+    ) -> anyhow::Result<bool> {
+        let Some(handler) = &self.events.on_key_down else {
+            return Ok(false);
+        };
+        // Copy before calling application policy: it may publish/reconfigure the same value.
+        let value = self.handle.text();
+        handler(super::TextKeyInput {
+            key,
+            modifiers,
+            composing: self.composing(),
+            value: &value,
+            selection: self.handle.selection().get(),
+        })
+    }
     pub fn editable(&self) -> bool {
         self.active.get_val() && !self.state.disabled.get_val() && !self.state.read_only.get_val()
     }

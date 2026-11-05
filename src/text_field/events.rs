@@ -70,6 +70,13 @@ pub(super) fn install(
         {
             return Ok(());
         }
+        let consumed = edit.intercept_key(&e.event.logical_key, modifiers)?;
+        if !edit.active.get_val() || edit.state.disabled.get_val() {
+            return Ok(());
+        }
+        if consumed {
+            return g.update(e);
+        }
         let primary = if cfg!(target_os = "macos") {
             modifiers.super_key()
         } else {

@@ -1,0 +1,367 @@
+//! One native session owns query/selection proposals and virtual list navigation.
+mod actions;
+mod keyboard;
+mod node;
+mod reconcile;
+#[cfg(test)]
+mod tests;
+use super::state::*;
+use crate::{bindings::Bindings, text_filter::StringFilter};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    layout::LayoutTreeScope,
+    var::{State, StateCell},
+};
+pub(super) use node::Node;
+use std::{
+    cell::{Cell, RefCell},
+    collections::HashMap,
+    rc::{Rc, Weak},
+};
+#[derive(Clone, Default)]
+pub(super) struct View {
+    pub open: StateCell<bool>,
+    pub disabled: StateCell<bool>,
+    pub multiple: StateCell<bool>,
+    pub text: State<String>,
+    pub has_value: StateCell<bool>,
+    pub empty: StateCell<bool>,
+}
+#[derive(Clone)]
+pub(super) struct Configuration<T: Clone + PartialEq + 'static> {
+    pub state: ComboboxState<T>,
+    pub events: ComboboxEvents<T>,
+    pub items: Option<State<Vec<T>>>,
+    pub filter: StringFilter,
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct FilterInputs {
+    generation: u64,
+    value: u64,
+    query: u64,
+    items: Option<u64>,
+    membership: u64,
+    topology: u64,
+    limit: u64,
+}
+pub(super) struct Inner<T: Clone + PartialEq + 'static> {
+    alive: Cell<bool>,
+    owner: ElementId,
+    scope: LayoutTreeScope,
+    generation: Cell<u64>,
+    epoch: Cell<u64>,
+    command: Cell<u64>,
+    configuration: RefCell<Option<Configuration<T>>>,
+    nodes: RefCell<HashMap<ElementId, Weak<node::Entry<T>>>>,
+    order: RefCell<Vec<ElementId>>,
+    membership: Cell<u64>,
+    prepared: Cell<Option<(u64, u64, u64)>>,
+    filtered_at: Cell<Option<FilterInputs>>,
+    pub view: View,
+    pub filtered: State<Vec<T>>,
+    pub active: StateCell<Option<ElementId>>,
+    pub input: Cell<Option<ElementId>>,
+    pub list: Cell<Option<ElementId>>,
+    pub popup: Cell<Option<ElementId>>,
+    pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    pub chips: Cell<bool>,
+    pub input_inside_popup: Cell<bool>,
+    pending_navigation: Cell<Option<bool>>,
+    query_changed: Cell<bool>,
+    opening: Cell<bool>,
+    pending_editor: Cell<bool>,
+    last_value: Cell<Option<u64>>,
+    bindings: Bindings,
+    redraw: Rc<Cell<bool>>,
+}
+pub(super) struct Model<T: Clone + PartialEq + 'static>(pub Rc<Inner<T>>);
+impl<T: Clone + PartialEq + 'static> Clone for Model<T> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+}
+pub struct ComboboxContext<T: Clone + PartialEq + 'static = String>(Weak<Inner<T>>);
+impl<T: Clone + PartialEq + 'static> Clone for ComboboxContext<T> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+}
+impl<T: Clone + PartialEq + 'static> ComboboxContext<T> {
+    pub(super) fn model(&self) -> anyhow::Result<Model<T>> {
+        self.0
+            .upgrade()
+            .filter(|m| m.alive.get())
+            .map(Model)
+            .ok_or_else(|| anyhow::anyhow!("Combobox context has retired"))
+    }
+    pub fn state(&self) -> anyhow::Result<ComboboxState<T>> {
+        Ok(self.model()?.config()?.state)
+    }
+    pub fn open(&self) -> anyhow::Result<bool> {
+        self.model()?
+            .request_open(true, ComboboxChangeReason::None, None)
+    }
+    pub fn close(&self) -> anyhow::Result<bool> {
+        self.model()?
+            .request_open(false, ComboboxChangeReason::None, None)
+    }
+    pub fn filtered_items(&self) -> anyhow::Result<State<Vec<T>>> {
+        Ok(self.model()?.0.filtered.clone())
+    }
+    pub fn active_item(&self) -> anyhow::Result<Option<T>> {
+        let model = self.model()?;
+        Ok(model.active_node().and_then(|n| n.value()))
+    }
+    pub fn clear(&self) -> anyhow::Result<bool> {
+        self.model()?.clear(ComboboxChangeReason::ClearPress, None)
+    }
+}
+struct Lease<T: Clone + PartialEq + 'static>(Model<T>);
+impl<T: Clone + PartialEq + 'static> Drop for Lease<T> {
+    fn drop(&mut self) {
+        self.0.retire();
+    }
+}
+impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        let model = Self(Rc::new(Inner {
+            alive: Cell::new(true),
+            owner: root.id(),
+            scope: ctx.tree.scope().clone(),
+            generation: Cell::new(0),
+            epoch: Cell::new(0),
+            command: Cell::new(0),
+            configuration: RefCell::new(None),
+            nodes: RefCell::new(HashMap::new()),
+            order: RefCell::new(Vec::new()),
+            membership: Cell::new(0),
+            prepared: Cell::new(None),
+            filtered_at: Cell::new(None),
+            view: View::default(),
+            filtered: State::new(Vec::new()),
+            active: StateCell::new(None),
+            input: Cell::new(None),
+            list: Cell::new(None),
+            popup: Cell::new(None),
+            anchor: StateCell::new(None),
+            chips: Cell::new(false),
+            input_inside_popup: Cell::new(false),
+            pending_navigation: Cell::new(None),
+            query_changed: Cell::new(false),
+            opening: Cell::new(false),
+            pending_editor: Cell::new(false),
+            last_value: Cell::new(None),
+            bindings: Bindings::default(),
+            redraw: root.get_base().get_redraw_signal(),
+        }));
+        let lease = Lease(model.clone());
+        ctx.on_unmount(root.id(), move |_| {
+            drop(lease);
+            Ok(())
+        })?;
+        Ok(model)
+    }
+    pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.0.scope == *ctx.tree.scope(),
+            "Combobox belongs to another window"
+        );
+        anyhow::ensure!(
+            self.0.alive.get() && ctx.tree.has_node(self.0.owner),
+            "Combobox has retired"
+        );
+        Ok(())
+    }
+    pub fn context(&self) -> ComboboxContext<T> {
+        ComboboxContext(Rc::downgrade(&self.0))
+    }
+    pub fn config(&self) -> anyhow::Result<Configuration<T>> {
+        self.0
+            .configuration
+            .borrow()
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("Combobox is not configured"))
+    }
+    pub fn generation(&self) -> u64 {
+        self.0.generation.get()
+    }
+    pub fn valid(&self, generation: u64) -> bool {
+        self.0.alive.get() && self.generation() == generation
+    }
+    pub fn invalidate(&self) {
+        self.0.epoch.set(self.0.epoch.get().wrapping_add(1));
+        self.0.prepared.set(None);
+        self.0.redraw.set(true);
+    }
+    pub fn configure(
+        &self,
+        ctx: &BuildContext,
+        state: &ComboboxState<T>,
+        events: ComboboxEvents<T>,
+        items: Option<&State<Vec<T>>>,
+        locale: Option<&str>,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        let filter = StringFilter::new(locale)?;
+        self.0.bindings.clear();
+        self.0.generation.set(self.generation().wrapping_add(1));
+        self.0.configuration.replace(Some(Configuration {
+            state: state.clone(),
+            events,
+            items: items.cloned(),
+            filter,
+        }));
+        self.0.last_value.set(Some(state.value.revision()));
+        self.0.active.set(None);
+        self.0.pending_navigation.set(None);
+        self.0.pending_editor.set(false);
+        let generation = self.generation();
+        let watch = self.context();
+        let observer = state.value.watch(move || {
+            if let Ok(m) = watch.model()
+                && m.valid(generation)
+            {
+                m.invalidate();
+            }
+        });
+        self.0.bindings.on_retire(move || drop(observer));
+        let watch = self.context();
+        let reporter = ctx.error_reporter();
+        let observer = state.input_value.watch(move || {
+            if let Ok(m) = watch.model()
+                && m.valid(generation)
+            {
+                m.invalidate();
+                if m.0.pending_editor.replace(false)
+                    && let Err(error) = m.after_editor_input()
+                {
+                    reporter.report(error);
+                }
+            }
+        });
+        self.0.bindings.on_retire(move || drop(observer));
+        if let Some(items) = items {
+            let watch = self.context();
+            let observer = items.watch(move || {
+                if let Ok(m) = watch.model()
+                    && m.valid(generation)
+                {
+                    m.invalidate();
+                }
+            });
+            self.0.bindings.on_retire(move || drop(observer));
+        }
+        macro_rules! watch {($($field:ident),*)=>{$(let c=self.context();self.0.bindings.watch(&state.$field,move|_|{if let Ok(m)=c.model(){m.invalidate();}});)*}}
+        watch!(
+            open,
+            disabled,
+            read_only,
+            required,
+            invalid,
+            open_on_input_click,
+            auto_highlight,
+            loop_focus,
+            highlight_item_on_hover,
+            keep_highlight,
+            modal,
+            inline,
+            limit
+        );
+        self.invalidate();
+        Ok(())
+    }
+    pub fn retire(&self) {
+        if !self.0.alive.replace(false) {
+            return;
+        }
+        self.0.bindings.clear();
+        self.0.configuration.take();
+        self.0.nodes.borrow_mut().clear();
+        self.0.active.set(None);
+        self.0.anchor.set(None);
+        self.0.view.open.set(false);
+        self.0.view.disabled.set(true);
+    }
+    fn registered_members(&self) -> Vec<Node<T>> {
+        let nodes = self.0.nodes.borrow();
+        self.0
+            .order
+            .borrow()
+            .iter()
+            .filter_map(|id| nodes.get(id)?.upgrade())
+            .filter(|n| n.alive.get())
+            .map(Node)
+            .collect()
+    }
+    pub fn members(&self) -> Vec<Node<T>> {
+        self.registered_members()
+            .into_iter()
+            .filter(|n| n.0.visible.get_val())
+            .collect()
+    }
+    pub fn active_node(&self) -> Option<Node<T>> {
+        let id = self.0.active.get_val()?;
+        self.0
+            .nodes
+            .borrow()
+            .get(&id)?
+            .upgrade()
+            .filter(|n| n.alive.get())
+            .map(Node)
+    }
+    pub fn set_active(
+        &self,
+        id: Option<ElementId>,
+        reason: ComboboxChangeReason,
+        source: Option<gfx_ui::interaction::component_event::ActivationSource>,
+    ) -> anyhow::Result<()> {
+        if self.0.active.get_val() == id {
+            return Ok(());
+        }
+        let config = self.config()?;
+        let value = id
+            .and_then(|id| self.0.nodes.borrow().get(&id).and_then(Weak::upgrade))
+            .and_then(|n| Node(n).value());
+        self.0.active.set_if_changed(id);
+        self.invalidate();
+        if let Some(callback) = config.events.on_item_highlighted {
+            let index = id.and_then(|id| self.members().iter().position(|node| node.id() == id));
+            callback(
+                value.as_ref(),
+                ComboboxHighlightDetails {
+                    index,
+                    reason,
+                    source,
+                },
+            )?;
+        }
+        Ok(())
+    }
+    pub fn input_target(&self) -> gfx_ui::semantics::SemanticTarget {
+        let c = self.context();
+        gfx_ui::semantics::SemanticTarget::computed(move || {
+            c.model().ok().and_then(|m| m.0.input.get())
+        })
+    }
+    pub fn control_targets(&self) -> gfx_ui::semantics::SemanticTargets {
+        let c = self.context();
+        gfx_ui::semantics::SemanticTargets::computed(move || {
+            c.model()
+                .ok()
+                .filter(|m| m.0.view.open.get_val())
+                .and_then(|m| m.0.list.get())
+                .into_iter()
+                .collect()
+        })
+    }
+    pub fn active_descendant(&self) -> gfx_ui::semantics::SemanticTarget {
+        let c = self.context();
+        gfx_ui::semantics::SemanticTarget::computed(move || {
+            c.model()
+                .ok()
+                .filter(|m| m.0.view.open.get_val())
+                .and_then(|m| m.0.active.get_val())
+        })
+    }
+}

@@ -251,7 +251,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
 | code-block | pending |  | 0 | 0 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
-| combobox | pending |  | 0 | 0 |
+| combobox | in_progress | src/combobox.rs | 8 | 13 |
 | command | pending |  | 0 | 0 |
 | context-menu | pending |  | 0 | 0 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
@@ -261,17 +261,17 @@ part of the full completion target. Evidence counts include image and metric/int
 | empty | in_progress | src/empty.rs | 6 | 6 |
 | field | in_progress | src/field.rs | 7 | 12 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
-| input-group | pending |  | 0 | 0 |
+| input-group | in_progress |  | 7 | 2 |
 | input-otp | pending |  | 0 | 0 |
-| input | in_progress | src/input.rs | 2 | 4 |
+| input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | in_progress | src/kbd.rs | 1 | 2 |
 | label | in_progress | src/label.rs | 3 | 6 |
-| marker | pending |  | 0 | 0 |
+| marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | pending |  | 0 | 0 |
 | message-scroller | pending |  | 0 | 0 |
 | message | pending |  | 0 | 0 |
-| native-select | in_progress |  | 3 | 32 |
+| native-select | in_progress |  | 14 | 34 |
 | navigation-menu | pending |  | 0 | 0 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
@@ -279,13 +279,13 @@ part of the full completion target. Evidence counts include image and metric/int
 | questionnaire | pending |  | 0 | 0 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | pending |  | 0 | 0 |
-| scroll-area | pending |  | 0 | 0 |
+| scroll-area | in_progress |  | 12 | 20 |
 | select | in_progress |  | 22 | 188 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | pending |  | 0 | 0 |
 | skeleton | in_progress | src/skeleton.rs | 1 | 2 |
-| slider | pending |  | 0 | 0 |
+| slider | in_progress |  | 4 | 0 |
 | sonner | pending |  | 0 | 0 |
 | spinner | in_progress | src/spinner.rs | 1 | 2 |
 | switch | in_progress | src/switch.rs | 3 | 3 |
@@ -921,3 +921,21 @@ window harness compares both official styles and modes, physical hover/Tab and k
 These are limited acceptance scopes, not full Native Select or registry verification. Source
 installation remains gated while normal listbox line metrics, inline wrapper baseline, complete
 popup/scroll/pointer, motion and platform/system-color acceptance remain. See [Native Select](native-select.md).
+
+## Combobox single-selection checkpoint
+
+[Combobox](combobox.md) now has ten native parts, locale-aware default search, cancelable
+selection/query/open proposals and retained popup ownership. The actual Nova/Vega light/dark
+single/selected comparison covers 8 scenes, 136 states and 320 boxes with zero geometry error;
+focus, visible semantic options, callback order and value/query/open state match those records.
+Native pointer selection retains the input. Virtual assistive focus policy is frame-tested;
+platform assistive requests, multi-chip input and source motion remain unverified.
+
+A failed-first root fix in gfx_ui permits a focused editable controller to publish its active
+row in an explicitly controlled composite popup, as required by ARIA 1.2. Native regressions
+also cover deferred selected highlight, filtered semantic exclusion, editor-owned undo,
+foreign-window rebinding and preserving navigation without refiltering.
+
+The inventory is 44 in_progress, 20 pending and zero verified. Six Combobox exports and the
+remaining composition/form/motion gates are still required; this is not full component parity
+or App migration. [Scoped comparison](combobox-comparison.json) records uncovered scenes.

@@ -1,6 +1,7 @@
 //! Native translation of the official Base Input; editing policy lives in text_field.
 pub use crate::text_field::{
     TextFieldEvents as InputEvents, TextFieldProps as InputProps, TextFieldState as InputState,
+    TextKeyHandler, TextKeyInput,
 };
 use crate::{
     form::{Control, FormControl},

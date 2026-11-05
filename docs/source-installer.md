@@ -39,6 +39,9 @@ or updates its normal dependency lock when the project is built.
 
 - The bundled native roots use ordinary external module declarations in `src/lib.rs`; unrelated
   unregistered source trees are excluded from the command.
+- Asset bundling preserves binary data independently of file extension. Installation still
+  selects referenced data from the component dependency closure and retains license notices.
+  A failed-first regression covers the ICU search tables being omitted by a font/text-only filter.
 - Dependencies come from the production Rust module graph. There is no separate manually
   maintained component dependency list. Test-only modules and fixtures are not installed.
 - Rust syntax is parsed before rewriting crate paths, including grouped imports and `$crate`
