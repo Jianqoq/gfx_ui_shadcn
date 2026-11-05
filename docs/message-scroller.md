@@ -29,3 +29,28 @@ source/reference artifacts; Rust production code will not load React, JavaScript
   needs real input, scrollbar/overflow, prepend/streaming, native pixel and accessibility review.
 
 The component remains pending until its working native parts and semantic/native evidence exist.
+
+## Actual browser oracle
+
+The immutable Base wrapper and @shadcn/react implementation run together through a separate
+Vite configuration. An exact alias resolves the archived package entry rather than changing
+the global reference dependency lock or shipping JavaScript in the native library.
+Four real Chromium windows (Nova/Vega, light/dark) capture 18 states each. The bounded fixture
+uses 64px rows, 8px gap, 12px content padding and a 520x240 viewport frame. The real thin scrollbar
+reserves 10px, including when the transcript is empty.
+
+The 72-state sequence verifies default End, Start, explicit/nearest jumps, prepend preservation,
+append without following, following a growing reply, a new turn anchor with a tail spacer,
+trusted wheel release, append while away, viewport resize, missing target, short last-anchor,
+empty transcript and first appended row. Scroll state, visibility/current anchor, command return
+values, all actual part boxes, spacer style and button inertness/tab order are recorded. Tests
+assert relationships between these states rather than accepting any successfully captured page.
+
+The actual Chromium accessibility tree exposes Content as Log with Polite, Atomic false and
+Relevant additions. This is a source contract, not inferred from the CSS or a mock DOM.
+The native foundation must preserve that role without substituting atomic Status updates.
+
+[Source browser report](message-scroller-source.json) records exact source/frame hashes and
+all 72 original PNGs. tests/fixtures/message-scroller-browser.json is the full numeric oracle;
+reference/capture-message-scroller.mjs and tools/check_message_scroller_source.py reproduce
+and verify it. This evidence remains Source-only and does not change the native pending status.
