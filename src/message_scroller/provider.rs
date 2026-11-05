@@ -175,12 +175,19 @@ impl MessageScrollerProvider {
         }
         self.publish();
     }
+    pub(super) fn publish_viewport(&self) {
+        // A controller can decide the opening before its requested offset is installed.
+        // Commands and new subscribers must not reveal that uncommitted presentation.
+        let pending = self.0.model.borrow().pending_default();
+        self.0.pending_default.set_if_changed(pending);
+        self.publish();
+    }
     pub(super) fn publish(&self) {
         let generation = self.0.publication.get().wrapping_add(1);
         self.0.publication.set(generation);
         // Reactive callbacks can synchronously issue commands. Release the model borrow
         // before notifying and let a newer nested publication supersede the remaining fields.
-        let (edges, pending, visibility) = {
+        let (edges, visibility) = {
             let model = self.0.model.borrow();
             let options = model.options();
             let visibility = (self.0.visibility_readers.get() > 0).then(|| {
@@ -188,13 +195,9 @@ impl MessageScrollerProvider {
                     layout.visibility(options.scroll_margin, options.previous_item_peek)
                 })
             });
-            (model.scrollable(), model.pending_default(), visibility)
+            (model.scrollable(), visibility)
         };
         self.0.edges.set_if_changed(edges);
-        if self.0.publication.get() != generation || !self.0.alive.get() {
-            return;
-        }
-        self.0.pending_default.set_if_changed(pending);
         if self.0.publication.get() == generation
             && self.0.alive.get()
             && let Some(visibility) = visibility

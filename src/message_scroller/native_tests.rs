@@ -485,6 +485,8 @@ fn root_pending_attribute_tracks_the_same_initial_scroll_state_as_the_viewport()
             )
             .unwrap();
         provider.publish();
+        assert!(reading.matches(ctx, root.id(), "pending-scroll", ""));
+        provider.publish_viewport();
         assert!(!reading.matches(ctx, root.id(), "pending-scroll", ""));
     });
 }

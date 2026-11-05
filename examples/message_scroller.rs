@@ -1,4 +1,4 @@
-//! Real native Message Scroller viewport acceptance. Floating Buttons are tracked separately.
+//! Real native Message Scroller viewport, paint, and input acceptance.
 #[path = "message_scroller/capture.rs"]
 mod capture;
 #[path = "support/message_scroller_fixture.rs"]
@@ -37,6 +37,7 @@ impl WidgetInit for fixture::Scene {
                     Style::Nova
                 },
             ),
+            std::env::var_os("SHADCN_CAPTURE").is_some(),
         )
     }
 }

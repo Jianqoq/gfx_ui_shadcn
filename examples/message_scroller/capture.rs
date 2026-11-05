@@ -44,6 +44,15 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("scroller-scene").visible().await?;
     ui.move_mouse((890., 640.)).await?;
     let mut phases = Vec::new();
+    phase(&ui, "pending", 0., &mut phases).await?;
+    anyhow::ensure!(
+        ui.semantics_snapshot()
+            .await?
+            .unique_node_by_automation_id("scroller-viewport")
+            .is_none(),
+        "The pending viewport is exposed to assistive technology"
+    );
+    ui.invoke_command("scroller.bind-content").await?;
     phase(&ui, "default", 352., &mut phases).await?;
     ui.move_mouse((284., 54.)).await?;
     phase(&ui, "button-hover", 352., &mut phases).await?;

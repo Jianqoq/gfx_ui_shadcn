@@ -99,6 +99,40 @@ fn initial_end_position_uses_real_native_overflow_in_the_first_settled_frame() {
     });
 }
 #[test]
+fn switching_providers_hides_stale_content_until_the_new_opening_is_presented() {
+    with_build_context(|ctx| {
+        let Fixture { mut case, .. } = fixture(ctx);
+        let theme = Theme::default();
+        let viewport = "pending-viewport";
+        case.viewport.inner.root.automation_id(viewport);
+        let shown = settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert!(shown.unique_node_by_automation_id(viewport).is_some());
+        assert_eq!(case.viewport.position(), 352.);
+
+        let provider =
+            MessageScrollerProvider::new(ctx, case.root.as_ref(), Options::default()).unwrap();
+        case.viewport.apply(ctx, &theme, &provider).unwrap();
+        let pending = settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert!(provider.0.pending_default.get_val());
+        assert!(
+            pending.unique_node_by_automation_id(viewport).is_none(),
+            "a pending viewport is still exposed"
+        );
+        let mut hits = gfx_ui::hit_test::result::BoxHitTestResult::default();
+        assert!(!case.viewport.hit_test(&mut hits, (25., 25.), None).unwrap());
+
+        case.viewport.content_mut().apply(ctx, &provider).unwrap();
+        let shown = settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert!(!provider.0.pending_default.get_val());
+        assert_eq!(case.viewport.position(), 352.);
+        assert!(
+            shown
+                .unique_node_by_automation_id(viewport)
+                .is_some_and(|node| node.focusable)
+        );
+    });
+}
+#[test]
 fn commands_use_actual_native_message_geometry_and_repeated_scene_updates_are_stable() {
     with_build_context(|ctx| {
         let Fixture {

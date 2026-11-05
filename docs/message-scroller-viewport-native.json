@@ -1,11 +1,11 @@
 {
   "full_component_parity": false,
-  "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full raster, bottom fade, horizontal overflow, pending paint and long transcript performance remain open.",
+  "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Full raster, horizontal overflow and long transcript performance remain open.",
   "source_fixture_sha256": "4b1b4706cf723778990e6cd72ba72f32d4abf0023c96b248212b1c4dfffe6e99",
   "button_fixture_sha256": "2343055bc9197ec0f4992c60b3f6b1cb238afc91c20655515c5202d1048569cf",
   "native_sources": {
-    "Cargo.toml": "70baf327d6897775af1cb47794fc96d548113b66dd48d10e8fd3b21e434b9ee9",
-    "Cargo.lock": "5da5b883ffad496116e06e45d39cc3bef07ce856595b0a7b50f12851808be91f",
+    "Cargo.toml": "b6b18591c42fdbcd8429cc19466af0241d2db27b7c6bbb77b3977f59eaa51693",
+    "Cargo.lock": "8e6ac17f27e74c523e0165a02737406772169a75b6e6b56767ee19270f223495",
     "src/theme.rs": "a937b13402d3965ae246facd510f25f6aaa97902ca9acf4b7276c7daae6f9f02",
     "src/message_scroller.rs": "415f97b865770d2938e691f7d5f52858f8ec8cf34a1e54c0f1026b87a17d1cfe",
     "src/data.rs": "3b94391aeabf9dc04506e69c39f037a86a4b4b3962b7517fdda475e30934f68e",
@@ -18,34 +18,162 @@
     "src/message_scroller/controller.rs": "9ba3d37c81990b763c9f7e3c11815a4acaed779265bdddc9ddbf3dcea7f0e4e3",
     "src/message_scroller/geometry.rs": "2d1d68e60b19f4048d353c11f4bd6a2516084d7e3f07571e69f48eb43014403a",
     "src/message_scroller/parts.rs": "e6718e7b08f3bec9719b579a5c84ef0a01f938cdff82e3c2c771f17009a47b04",
-    "src/message_scroller/provider.rs": "7f32dcd94a8a645617c0e850e8d39f55e9c70fcf2175e0c266b9fb75f827c5cd",
+    "src/message_scroller/provider.rs": "3e415da429d13240d111007fb0ec0b3418499ee103a465a0b0898ae12dfef5e0",
     "src/message_scroller/subscriptions.rs": "7ad454e0313c99229ee58ab77040c72f05f05b6e85b9bb7537c8c4fdc90434f2",
     "src/message_scroller/types.rs": "3107c64f7f8b22daa39a07b417de525bc579814c941ad6a131e762e4678bfe5e",
     "src/message_scroller/viewport/body.rs": "8eff02a684e8ac9a2785dd8b47588294cbd41c19929afc99321302f3d88d26c5",
+    "src/message_scroller/viewport/fade.rs": "2b09e8c8884b0f22ce47dd5769f1f9dd15c9d5f609564e71dd99a443035b671b",
     "src/message_scroller/viewport/input.rs": "aafb91e109d4eaf27111791c953979779a51bbb4040c080255901b65d100feaf",
-    "src/message_scroller/viewport/measure.rs": "630ef327430f537f68723439e2574359b8793ce6055f03ca2a781df9f5941b7e",
+    "src/message_scroller/viewport/measure.rs": "028517bc11fe806a9b6426e271f151e7a07bed887081b977b48c2f4ec335c2b7",
     "src/message_scroller/viewport/motion.rs": "8d61bc2039912541ac5b04b8b8a59219558e0e9ec971cf788a3a6bdc169bd272",
-    "src/message_scroller/viewport.rs": "277a92397635e277766a22e96cdfeec780546d41a27e048ee402e13e647e7650",
-    "examples/message_scroller.rs": "4c8bfb8f5cb56653dd28d70ccf8e39412cf3c3683716697b7e6f8c5bbcb07591",
-    "examples/message_scroller/capture.rs": "a7ed035d7baf00ecebc99b4a88c8d9aaf571bc2824906f49a7a14a6a80a002df",
-    "examples/support/message_scroller_fixture.rs": "439352d76a9e4cbf1b06a60d7b6518543969e7f70488ff748151bdc4e39e2479"
+    "src/message_scroller/viewport.rs": "69f898382f2470961abd85fa867ea8fb3124b280388db7c47f13c7e2695b3df9",
+    "examples/message_scroller.rs": "f9051d8352423edeebfba99b968a52e2049079198aa6cb126e2d2216f979665b",
+    "examples/message_scroller/capture.rs": "ca21318c8334d1df4d66988d792f1c8cb3881d9d4a9057486b97dc01736ecdbd",
+    "examples/support/message_scroller_fixture.rs": "60b518ecfea31318c2f3e38cab7ea41e1bb3632d90858a5b81fdc395b99d98e5"
   },
   "comparison": {
     "browser_comparisons": 28,
     "compared_boxes": 380,
     "button_comparisons": 24,
     "button_compared_boxes": 96,
+    "fade_pixels": 88,
+    "pending_pixels": 12,
     "native_input_phases": 24,
     "native_motion_completions": 4
   },
   "reports": [
     {
-      "binary_sha256": "7e4c58698e185f21dc8d5a0fc49efaef60c472219e19c18581646b936ed149d5",
+      "binary_sha256": "113affd9c5632fbf72a60800d721cceec09fcc6adfb2555417cf122196ac0221",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 5.815293312072754,
+      "interrupted_at": 5.77614688873291,
       "mode": "light",
       "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-pending.png",
+          "name": "pending",
+          "sha256": "c50197bf4def0e7bc39944ee430a4abbf11b851adbc5b4774c71f57802737c7a",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 26.599999999999994,
+                "name": "button-start",
+                "width": 26.600000000000023,
+                "x": 270.7,
+                "y": 12.699999809265137
+              },
+              {
+                "height": 26.600000000000023,
+                "name": "button-end",
+                "width": 26.600000000000023,
+                "x": 270.7,
+                "y": 248.6999969482422
+              },
+              {
+                "height": 15.2,
+                "name": "button-start-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 18.400000715255732
+              },
+              {
+                "height": 15.199999999999989,
+                "name": "button-end-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 254.39999694824218
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 0.0,
+            "scrollHeight": 0.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": false,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": []
+            }
+          }
+        },
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-default.png",
           "name": "default",
@@ -436,7 +564,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-button-clicked.png",
           "name": "button-clicked",
-          "sha256": "e3c9534d4b119e1970ea10453177bde3bcc6bf8cdd641ca7e7cf9fb9348b73e8",
+          "sha256": "3b29d26b95cbcaff88830291220e10eed7def43136efbf99009be41536287e43",
           "snapshot": {
             "boxes": [
               {
@@ -566,7 +694,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-button-keyboard.png",
           "name": "button-keyboard",
-          "sha256": "9a0e247966dbb051b01e8cba97924171c47eb44b83e04b558d0a4f9b53a3d7b6",
+          "sha256": "de289e9199ac7595492cb0272cb0b9bf96cf0bbb3228728ba0915808e441dcce",
           "snapshot": {
             "boxes": [
               {
@@ -954,7 +1082,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-start.png",
           "name": "start",
-          "sha256": "e3c9534d4b119e1970ea10453177bde3bcc6bf8cdd641ca7e7cf9fb9348b73e8",
+          "sha256": "3b29d26b95cbcaff88830291220e10eed7def43136efbf99009be41536287e43",
           "snapshot": {
             "boxes": [
               {
@@ -1084,7 +1212,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-middle.png",
           "name": "middle",
-          "sha256": "9a5ca9431b1dbfd2d87297a4146cc2f8df515a9edc36f022e982477d6198abda",
+          "sha256": "7fe0564da77dffb370a59455f5a7c908803ca1ada0d5a91b9841986ef62f64f7",
           "snapshot": {
             "boxes": [
               {
@@ -1214,7 +1342,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-nearest.png",
           "name": "nearest",
-          "sha256": "9a5ca9431b1dbfd2d87297a4146cc2f8df515a9edc36f022e982477d6198abda",
+          "sha256": "7fe0564da77dffb370a59455f5a7c908803ca1ada0d5a91b9841986ef62f64f7",
           "snapshot": {
             "boxes": [
               {
@@ -1344,7 +1472,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-prepend.png",
           "name": "prepend",
-          "sha256": "9a5ca9431b1dbfd2d87297a4146cc2f8df515a9edc36f022e982477d6198abda",
+          "sha256": "7fe0564da77dffb370a59455f5a7c908803ca1ada0d5a91b9841986ef62f64f7",
           "snapshot": {
             "boxes": [
               {
@@ -1617,7 +1745,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-append.png",
           "name": "append",
-          "sha256": "a2c176312b69e930229a2ae3c9e64964d0f850883a2c582ccf39a961c776fd82",
+          "sha256": "c5a457ce62b7360a231f95677ab5057edee2a31590b8369ac89e5194e3e35b60",
           "snapshot": {
             "boxes": [
               {
@@ -1761,7 +1889,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-wheel-up.png",
           "name": "wheel-up",
-          "sha256": "9f1eca6e22cd43a83398d8b46f0b888c79da73ac6c03770e99d14f05dfd82abe",
+          "sha256": "988dad49b3ec5d82973d54eb872953ba64d26a5797aee22d7f57d05aaba7ddb2",
           "snapshot": {
             "boxes": [
               {
@@ -1904,7 +2032,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-keyboard-home.png",
           "name": "keyboard-home",
-          "sha256": "6b39019d3467f2e53d0e8efcf554d16423873b567b1125af60dd9d45a81d093f",
+          "sha256": "c4bae396890db245125d5bbb1bbf4891c75d5436ef396f3c3e0f1301ff88eae9",
           "snapshot": {
             "boxes": [
               {
@@ -2190,7 +2318,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-before-thumb.png",
           "name": "before-thumb",
-          "sha256": "6b39019d3467f2e53d0e8efcf554d16423873b567b1125af60dd9d45a81d093f",
+          "sha256": "c4bae396890db245125d5bbb1bbf4891c75d5436ef396f3c3e0f1301ff88eae9",
           "snapshot": {
             "boxes": [
               {
@@ -2476,7 +2604,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-light-thumb-interrupted.png",
           "name": "thumb-interrupted",
-          "sha256": "6b39019d3467f2e53d0e8efcf554d16423873b567b1125af60dd9d45a81d093f",
+          "sha256": "c4bae396890db245125d5bbb1bbf4891c75d5436ef396f3c3e0f1301ff88eae9",
           "snapshot": {
             "boxes": [
               {
@@ -2763,12 +2891,137 @@
       "style": "nova"
     },
     {
-      "binary_sha256": "7e4c58698e185f21dc8d5a0fc49efaef60c472219e19c18581646b936ed149d5",
+      "binary_sha256": "113affd9c5632fbf72a60800d721cceec09fcc6adfb2555417cf122196ac0221",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.900143027305603,
+      "interrupted_at": 5.756910800933838,
       "mode": "dark",
       "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-pending.png",
+          "name": "pending",
+          "sha256": "28fda88aa9f1941e6cbb4e9bc64f366b33d9fe6119c7b89c474d621e8a73e64e",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 26.599999999999994,
+                "name": "button-start",
+                "width": 26.600000000000023,
+                "x": 270.7,
+                "y": 12.699999809265137
+              },
+              {
+                "height": 26.600000000000023,
+                "name": "button-end",
+                "width": 26.600000000000023,
+                "x": 270.7,
+                "y": 248.6999969482422
+              },
+              {
+                "height": 15.2,
+                "name": "button-start-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 18.400000715255732
+              },
+              {
+                "height": 15.199999999999989,
+                "name": "button-end-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 254.39999694824218
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 0.0,
+            "scrollHeight": 0.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": false,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": []
+            }
+          }
+        },
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-default.png",
           "name": "default",
@@ -3159,7 +3412,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-button-clicked.png",
           "name": "button-clicked",
-          "sha256": "306e76ec60e198f00a1cdb21dbb634046b7d8cde42d9e3b780bf8df92760aced",
+          "sha256": "002b0e86f108ea029282fd839c2b41fbbf3c2988b2f1e867ba36537be1057e05",
           "snapshot": {
             "boxes": [
               {
@@ -3289,7 +3542,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-button-keyboard.png",
           "name": "button-keyboard",
-          "sha256": "14b7c98ed2c303aba41d959519cf45e2c7a42ee151d9ca2e507c6bdf51b88ed9",
+          "sha256": "32d355d1f95ea8928d0d65372674278fee7524c136606da732d7e8b6809a1c23",
           "snapshot": {
             "boxes": [
               {
@@ -3677,7 +3930,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-start.png",
           "name": "start",
-          "sha256": "306e76ec60e198f00a1cdb21dbb634046b7d8cde42d9e3b780bf8df92760aced",
+          "sha256": "002b0e86f108ea029282fd839c2b41fbbf3c2988b2f1e867ba36537be1057e05",
           "snapshot": {
             "boxes": [
               {
@@ -3807,7 +4060,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-middle.png",
           "name": "middle",
-          "sha256": "5ef5245cce06664b78e4616c5e4f65179f7c1d11fe34ecdebc4f081ee70e4369",
+          "sha256": "b38c46d0e6755f01d5cf38fb9e35c07da3650a9a5b93cedee48aae807e23c997",
           "snapshot": {
             "boxes": [
               {
@@ -3937,7 +4190,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-nearest.png",
           "name": "nearest",
-          "sha256": "5ef5245cce06664b78e4616c5e4f65179f7c1d11fe34ecdebc4f081ee70e4369",
+          "sha256": "b38c46d0e6755f01d5cf38fb9e35c07da3650a9a5b93cedee48aae807e23c997",
           "snapshot": {
             "boxes": [
               {
@@ -4067,7 +4320,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-prepend.png",
           "name": "prepend",
-          "sha256": "5ef5245cce06664b78e4616c5e4f65179f7c1d11fe34ecdebc4f081ee70e4369",
+          "sha256": "b38c46d0e6755f01d5cf38fb9e35c07da3650a9a5b93cedee48aae807e23c997",
           "snapshot": {
             "boxes": [
               {
@@ -4340,7 +4593,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-append.png",
           "name": "append",
-          "sha256": "06ec31eb0dd51a76bae8f7c8e2bcba5aba8f6e4b2ece3bfb2e581615decf5f70",
+          "sha256": "cfc043d974c5aae463ab6ff3f6761057d3f38cf4492d732c89e44af90b16e80f",
           "snapshot": {
             "boxes": [
               {
@@ -4484,7 +4737,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-wheel-up.png",
           "name": "wheel-up",
-          "sha256": "d8166d6373d8650a1ddb2678e92df8427d4456f7a9ea3b1292d9745dbec40f55",
+          "sha256": "fbe2bd77714994d1abb808e063e0e884aec41a8c1cb4b107c7d781414251b013",
           "snapshot": {
             "boxes": [
               {
@@ -4627,7 +4880,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-keyboard-home.png",
           "name": "keyboard-home",
-          "sha256": "5aee4431255db00cf2248cc4cee0f89d227ed8228dd1555a6aa2bbdaf8f94c04",
+          "sha256": "bb6072bcd493ea950827ff819f1e70be3992ddf6df1f315313a2564a84c47c59",
           "snapshot": {
             "boxes": [
               {
@@ -4913,7 +5166,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-before-thumb.png",
           "name": "before-thumb",
-          "sha256": "5aee4431255db00cf2248cc4cee0f89d227ed8228dd1555a6aa2bbdaf8f94c04",
+          "sha256": "bb6072bcd493ea950827ff819f1e70be3992ddf6df1f315313a2564a84c47c59",
           "snapshot": {
             "boxes": [
               {
@@ -5199,7 +5452,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-nova-dark-thumb-interrupted.png",
           "name": "thumb-interrupted",
-          "sha256": "5aee4431255db00cf2248cc4cee0f89d227ed8228dd1555a6aa2bbdaf8f94c04",
+          "sha256": "bb6072bcd493ea950827ff819f1e70be3992ddf6df1f315313a2564a84c47c59",
           "snapshot": {
             "boxes": [
               {
@@ -5486,12 +5739,137 @@
       "style": "nova"
     },
     {
-      "binary_sha256": "7e4c58698e185f21dc8d5a0fc49efaef60c472219e19c18581646b936ed149d5",
+      "binary_sha256": "113affd9c5632fbf72a60800d721cceec09fcc6adfb2555417cf122196ac0221",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 5.829075813293457,
+      "interrupted_at": 0.000640025595203042,
       "mode": "light",
       "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-pending.png",
+          "name": "pending",
+          "sha256": "c50197bf4def0e7bc39944ee430a4abbf11b851adbc5b4774c71f57802737c7a",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 30.4,
+                "name": "button-start",
+                "width": 30.399999999999977,
+                "x": 268.8,
+                "y": 8.800000190734863
+              },
+              {
+                "height": 30.399999999999977,
+                "name": "button-end",
+                "width": 30.399999999999977,
+                "x": 268.8,
+                "y": 248.8000030517578
+              },
+              {
+                "height": 15.2,
+                "name": "button-start-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 16.39999928474426
+              },
+              {
+                "height": 15.199999999999989,
+                "name": "button-end-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 256.3999885559082
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 0.0,
+            "scrollHeight": 0.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": false,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": []
+            }
+          }
+        },
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-default.png",
           "name": "default",
@@ -5882,7 +6260,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-button-clicked.png",
           "name": "button-clicked",
-          "sha256": "c26d444a36ed3fc34110b047b24e0a8feb1ccd1c3d3eec59cd56f876cfce2522",
+          "sha256": "100cea91ec76b6be06c034ac3e9677a5b6575e463a3063d67b517b41a5f3b9f1",
           "snapshot": {
             "boxes": [
               {
@@ -6012,7 +6390,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-button-keyboard.png",
           "name": "button-keyboard",
-          "sha256": "0fea99af6131585993197c9e904632fa5f7793c89af2cd377d0986d70dfeaa43",
+          "sha256": "879908b3021070ef5f0854d38434bb58af6b997d59a94c4b56dfa4ab5b8ed7a0",
           "snapshot": {
             "boxes": [
               {
@@ -6400,7 +6778,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-start.png",
           "name": "start",
-          "sha256": "c26d444a36ed3fc34110b047b24e0a8feb1ccd1c3d3eec59cd56f876cfce2522",
+          "sha256": "100cea91ec76b6be06c034ac3e9677a5b6575e463a3063d67b517b41a5f3b9f1",
           "snapshot": {
             "boxes": [
               {
@@ -6530,7 +6908,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-middle.png",
           "name": "middle",
-          "sha256": "fe6e62f9d7f5c350059b7e520e5bb344b9ae71ae4ee9e5404bb5e5ddda43e742",
+          "sha256": "7f13edf327a8fa269b4a52fb4ccacacc0169ae445114200462661aa837200d6d",
           "snapshot": {
             "boxes": [
               {
@@ -6660,7 +7038,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-nearest.png",
           "name": "nearest",
-          "sha256": "fe6e62f9d7f5c350059b7e520e5bb344b9ae71ae4ee9e5404bb5e5ddda43e742",
+          "sha256": "7f13edf327a8fa269b4a52fb4ccacacc0169ae445114200462661aa837200d6d",
           "snapshot": {
             "boxes": [
               {
@@ -6790,7 +7168,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-prepend.png",
           "name": "prepend",
-          "sha256": "fe6e62f9d7f5c350059b7e520e5bb344b9ae71ae4ee9e5404bb5e5ddda43e742",
+          "sha256": "7f13edf327a8fa269b4a52fb4ccacacc0169ae445114200462661aa837200d6d",
           "snapshot": {
             "boxes": [
               {
@@ -7063,7 +7441,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-append.png",
           "name": "append",
-          "sha256": "65310b681d858bd7838fb84fb4ac4510b841ecbfe55254d74d1b61d594b54ed6",
+          "sha256": "086108f9b4e973ffabf98bc70ab4cfe2dac089ae51f8a4c5b452016e70bd15d3",
           "snapshot": {
             "boxes": [
               {
@@ -7207,7 +7585,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-wheel-up.png",
           "name": "wheel-up",
-          "sha256": "2a722545f45c8c893a9eabcff6d74f1090b9d20a9b8d24751bac7a569c668d1a",
+          "sha256": "d6814368b648aac1365b290db5e3ecb5094e1ed8fdbd2fffba9d25715c303bad",
           "snapshot": {
             "boxes": [
               {
@@ -7350,7 +7728,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-keyboard-home.png",
           "name": "keyboard-home",
-          "sha256": "cb48dde352206ebb79a6d12bb35005fd439ce0a4a6903db05d75493a68a4475f",
+          "sha256": "e00ed97de2f2a668ee2f21ec93e733946d940e33d2261e38b8bc362370651bdd",
           "snapshot": {
             "boxes": [
               {
@@ -7636,7 +8014,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-before-thumb.png",
           "name": "before-thumb",
-          "sha256": "cb48dde352206ebb79a6d12bb35005fd439ce0a4a6903db05d75493a68a4475f",
+          "sha256": "e00ed97de2f2a668ee2f21ec93e733946d940e33d2261e38b8bc362370651bdd",
           "snapshot": {
             "boxes": [
               {
@@ -7922,7 +8300,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-light-thumb-interrupted.png",
           "name": "thumb-interrupted",
-          "sha256": "cb48dde352206ebb79a6d12bb35005fd439ce0a4a6903db05d75493a68a4475f",
+          "sha256": "e00ed97de2f2a668ee2f21ec93e733946d940e33d2261e38b8bc362370651bdd",
           "snapshot": {
             "boxes": [
               {
@@ -8209,12 +8587,137 @@
       "style": "vega"
     },
     {
-      "binary_sha256": "7e4c58698e185f21dc8d5a0fc49efaef60c472219e19c18581646b936ed149d5",
+      "binary_sha256": "113affd9c5632fbf72a60800d721cceec09fcc6adfb2555417cf122196ac0221",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.001984246075153351,
+      "interrupted_at": 5.763829231262207,
       "mode": "dark",
       "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-pending.png",
+          "name": "pending",
+          "sha256": "28fda88aa9f1941e6cbb4e9bc64f366b33d9fe6119c7b89c474d621e8a73e64e",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 30.4,
+                "name": "button-start",
+                "width": 30.399999999999977,
+                "x": 268.8,
+                "y": 8.800000190734863
+              },
+              {
+                "height": 30.399999999999977,
+                "name": "button-end",
+                "width": 30.399999999999977,
+                "x": 268.8,
+                "y": 248.8000030517578
+              },
+              {
+                "height": 15.2,
+                "name": "button-start-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 16.39999928474426
+              },
+              {
+                "height": 15.199999999999989,
+                "name": "button-end-glyph",
+                "width": 15.199999999999989,
+                "x": 276.40000000000003,
+                "y": 256.3999885559082
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 0.0,
+            "scrollHeight": 0.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": false,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": []
+            }
+          }
+        },
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-default.png",
           "name": "default",
@@ -8605,7 +9108,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-button-clicked.png",
           "name": "button-clicked",
-          "sha256": "68cd11fa7659eb8f2018d8db12f5c907f649b41c59b95c7c23414344f91fc249",
+          "sha256": "3eb55e53f8873ebe4dcc15f76862a35b5c783308f10ea73ded1bd598fa4f6782",
           "snapshot": {
             "boxes": [
               {
@@ -8735,7 +9238,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-button-keyboard.png",
           "name": "button-keyboard",
-          "sha256": "39100820fe5fbb6053c168e96838d94de680f69003a6cbafc15dc5f77f2ffda7",
+          "sha256": "dbca6d84f94095de76f0bfa7855322aea766dffc20806436633b6b2f512cd2f7",
           "snapshot": {
             "boxes": [
               {
@@ -9123,7 +9626,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-start.png",
           "name": "start",
-          "sha256": "68cd11fa7659eb8f2018d8db12f5c907f649b41c59b95c7c23414344f91fc249",
+          "sha256": "3eb55e53f8873ebe4dcc15f76862a35b5c783308f10ea73ded1bd598fa4f6782",
           "snapshot": {
             "boxes": [
               {
@@ -9253,7 +9756,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-middle.png",
           "name": "middle",
-          "sha256": "4881235b4bbcd5136be804caff7430658cff8fd2cc8860dbe0deaa8ea425e31c",
+          "sha256": "dd88d084f2661a2df1e9126b0816adc450aa8aeb43e925927273155d3cc3d3c6",
           "snapshot": {
             "boxes": [
               {
@@ -9383,7 +9886,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-nearest.png",
           "name": "nearest",
-          "sha256": "4881235b4bbcd5136be804caff7430658cff8fd2cc8860dbe0deaa8ea425e31c",
+          "sha256": "dd88d084f2661a2df1e9126b0816adc450aa8aeb43e925927273155d3cc3d3c6",
           "snapshot": {
             "boxes": [
               {
@@ -9513,7 +10016,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-prepend.png",
           "name": "prepend",
-          "sha256": "4881235b4bbcd5136be804caff7430658cff8fd2cc8860dbe0deaa8ea425e31c",
+          "sha256": "dd88d084f2661a2df1e9126b0816adc450aa8aeb43e925927273155d3cc3d3c6",
           "snapshot": {
             "boxes": [
               {
@@ -9786,7 +10289,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-append.png",
           "name": "append",
-          "sha256": "ef466765d286e724130bee38f9fb32d4ba5e9f106b2635da6c2a4caef361d15c",
+          "sha256": "4fbf577ca76f704069ebfba74f975ace5e21c5048cff483bd4c880e22fb63c61",
           "snapshot": {
             "boxes": [
               {
@@ -9930,7 +10433,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-wheel-up.png",
           "name": "wheel-up",
-          "sha256": "0825db99667c2dc38b1ac8491458fc93effe4891bb13d93680962d2d8c31fc14",
+          "sha256": "e165b345357c6a98b0c53c55966511a45c153334124e775a78d9e742cb617154",
           "snapshot": {
             "boxes": [
               {
@@ -10073,7 +10576,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-keyboard-home.png",
           "name": "keyboard-home",
-          "sha256": "e1da80ba69a71e34bb21b76e35a42ab25495395aa025be97dc140181af26e28e",
+          "sha256": "31c76b13d077c6624a0f1f3ee1d31bc60e6485eb12252699ff9a4f3fae4edffe",
           "snapshot": {
             "boxes": [
               {
@@ -10359,7 +10862,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-before-thumb.png",
           "name": "before-thumb",
-          "sha256": "e1da80ba69a71e34bb21b76e35a42ab25495395aa025be97dc140181af26e28e",
+          "sha256": "31c76b13d077c6624a0f1f3ee1d31bc60e6485eb12252699ff9a4f3fae4edffe",
           "snapshot": {
             "boxes": [
               {
@@ -10645,7 +11148,7 @@
         {
           "frame": "docs/screenshots/native-message-scroller-vega-dark-thumb-interrupted.png",
           "name": "thumb-interrupted",
-          "sha256": "e1da80ba69a71e34bb21b76e35a42ab25495395aa025be97dc140181af26e28e",
+          "sha256": "31c76b13d077c6624a0f1f3ee1d31bc60e6485eb12252699ff9a4f3fae4edffe",
           "snapshot": {
             "boxes": [
               {

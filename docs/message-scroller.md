@@ -187,7 +187,7 @@ and light/dark. Extra wheel/Home/End phases exercise real native event routing.
 not a full-component approval. The archived results are in `message-scroller-viewport-native.json`.
 
 This viewport checkpoint preceded the floating Button and reactive subscriptions below.
-Bottom fade, horizontal overflow and pending-paint visibility remain open.
+Bottom fade, horizontal overflow and pending-paint visibility were still open.
 
 
 Reapplying a Viewport with the same provider now distinguishes provider identity from live theme
@@ -276,5 +276,34 @@ and strict all-target Clippy. Four real windows produced 80 original PNGs. The v
 covers 28 states and 380 rectangles. The floating-button comparison covers 24 states and 96
 button and glyph rectangles.
 
-Bottom fade, horizontal overflow, pending-paint visibility, long-transcript performance and
-broader visual and interaction acceptance remain open. Source installation remains pending.
+## Viewport alpha fade and initial presentation
+
+The bottom fade samples the authored CSS ease-in-out through Motion over the last 96 logical
+pixels of real vertical overflow. Its full depth is 12% of the viewport's border box, capped at
+40px. A shorter scroll range begins partway through the same reveal. At the bottom, or when
+there is no overflow, the viewport paints directly.
+
+The complete ordinary viewport paint, including its scrollbar, is isolated during a fade. A
+destination-in blend uses a mask that stays opaque above the bottom band. The parent backdrop
+and floating sibling buttons stay intact. The GPU interpolates the ramp from four corner values.
+The retained gradient and layer revisions stay stable while their size and projection are stable.
+A fractional clip at the start of the band attenuated the mask before the ramp, leaving a
+one-pixel seam in the native window. Both the mask fill and blend now span the viewport. The
+pixel regression checks the ramp boundary as well as full, partial and zero fade depth.
+
+The initial visibility flag belongs to the presented viewport. Previously the controller could
+clear it when deciding a scroll request, and any command or new subscriber could publish that
+decision before the scroll was applied. The pending viewport could also still paint and appear
+in the accessibility tree. Viewport finalization now publishes the opening only after the
+physical offset is applied. Paint, hit, focus and accessibility gates follow that flag.
+Measurements remain available while pending, including for an opening that must wait for a
+layout retry. The real native window starts with a deferred transcript and verifies that rows
+have geometry while they are absent from the screen and the accessibility tree.
+
+The final build on renderer b4692997 passed 913 release tests with five existing ignores,
+format and strict all-target Clippy. Four actual native windows archived 84 original frames.
+The comparator checked 88 pixels across the fade depths and 12 pixels in the pending scene,
+alongside the established geometry and input cases. See the [native report](message-scroller-viewport-native.json).
+
+Horizontal overflow, long-transcript performance and broader visual and interaction acceptance
+remain open. Source installation remains pending.

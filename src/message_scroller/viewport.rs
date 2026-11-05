@@ -1,5 +1,6 @@
 //! Physical Source viewport: Core ScrollBar owns wheel/drag/clamping; native Motion owns time.
 mod body;
+mod fade;
 mod input;
 mod measure;
 mod motion;
@@ -14,9 +15,10 @@ use crate::{
     theme::{Theme, alpha},
 };
 use body::{Body, ClientClip};
+use fade::BottomFade;
 use gfx_ui::{
     Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Recording, RenderCtx, Widget},
     elements::{GeometryHandle, Rect, ScrollBarY},
     ids::ElementId,
     layout::StyleExt,
@@ -64,6 +66,7 @@ pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrol
     pointer: gfx_ui::interaction::PointerObserver,
     buttons: gfx_ui::interaction::PointerButtonObserver,
     scrolling: ScrollMotion,
+    fade: BottomFade,
     theme: Option<Theme>,
     held_request: Option<ScrollRequest>,
     last_content: Option<ElementId>,
@@ -186,6 +189,7 @@ fn build<C: Widget + StyleExt + 'static>(
             pointer,
             buttons,
             scrolling,
+            fade: BottomFade::default(),
             theme: None,
             held_request: None,
             last_content: None,
@@ -216,7 +220,20 @@ fn hit<C: Widget + StyleExt + 'static>(
     point: (f32, f32),
     clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
 ) -> gfx_ui::errors::Result<bool> {
+    if v.is_pending() {
+        return Ok(false);
+    }
     v.inner.hit_test(out, point, clip)
+}
+fn portal_hit<C: Widget + StyleExt + 'static>(
+    v: &MessageScrollerViewport<C>,
+    out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+    point: (f32, f32),
+) -> gfx_ui::errors::Result<bool> {
+    if v.is_pending() {
+        return Ok(false);
+    }
+    v.inner.hit_test_portals(out, point)
 }
 fn after<C: Widget + StyleExt + 'static>(
     v: &mut MessageScrollerViewport<C>,
@@ -224,8 +241,42 @@ fn after<C: Widget + StyleExt + 'static>(
 ) -> gfx_ui::errors::Result<bool> {
     measure::update(v, ctx)
 }
-native_alias!([<C:Widget+StyleExt+'static>] MessageScrollerViewport<C> => Surface<C>,build:build,before:before,hit:hit,after:after);
+fn render<C: Widget + StyleExt + 'static>(
+    viewport: &mut MessageScrollerViewport<C>,
+    ctx: &mut RenderCtx,
+) -> Recording {
+    if viewport.is_pending() {
+        return Recording::Continue(());
+    }
+    let base = viewport.inner.root.get_base();
+    let control = viewport.inner.rail.controller();
+    let remaining = f64::from(control.max_offset()) - f64::from(control.logical_offset());
+    viewport.fade.render(
+        ctx,
+        viewport.inner.id(),
+        base.get_size(),
+        base.world_transform(),
+        remaining,
+        |ctx| viewport.inner.render(ctx),
+    )
+}
+fn portal_render<C: Widget + StyleExt + 'static>(
+    viewport: &mut MessageScrollerViewport<C>,
+    ctx: &mut RenderCtx,
+) -> Recording {
+    if viewport.is_pending() {
+        return Recording::Continue(());
+    }
+    viewport.inner.render_portals(ctx)
+}
+native_alias!([<C:Widget+StyleExt+'static>] MessageScrollerViewport<C> => Surface<C>,build:build,before:before,hit:hit,after:after,portal_hit:portal_hit,render:render,portal_render:portal_render);
 impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
+    fn is_pending(&self) -> bool {
+        self.provider
+            .as_ref()
+            .is_some_and(|provider| provider.0.pending_default.get_val())
+    }
+
     pub fn content_mut(&mut self) -> &mut C {
         self.inner.body.inner.content.as_mut()
     }
@@ -301,6 +352,18 @@ impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
         let edges = provider.0.edges.clone();
         let auto = provider.0.autoscrolling.clone();
         let pending = provider.0.pending_default.clone();
+        let semantics = self.inner.root.semantics_handle();
+        let viewport_input = self.inner.root.interaction_handle();
+        let transcript_input = self.inner.body.inner.root.interaction_handle();
+        let rail_input = self.inner.rail.interaction_handle();
+        self.configuration.watch(&pending, move |pending| {
+            // Keep geometry live for the first scroll. The private frame gates descendants'
+            // native focus without changing their own authored tab stops or availability.
+            semantics.set_excluded(pending);
+            viewport_input.set_focus_target(!pending);
+            transcript_input.set_enabled(!pending);
+            rail_input.set_enabled(!pending);
+        });
         let flags = self.configuration.cell(
             [edges.dependency(), auto.dependency(), pending.dependency()],
             move || (edges.get_val(), auto.get_val(), pending.get_val()),

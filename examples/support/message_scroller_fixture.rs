@@ -87,7 +87,7 @@ impl Rows {
         Ok(())
     }
 }
-#[component(hierarchy:root {scroller {viewport start end}})]
+#[component(hierarchy:root {scroller {viewport start end}}, prepare:prepare)]
 pub struct Scene {
     #[child]
     pub root: Rect,
@@ -101,9 +101,26 @@ pub struct Scene {
     end: MessageScrollerButton,
     #[default(State::new(String::new()))]
     readout: State<String>,
+    #[default(None)]
+    deferred_content: Option<(MessageScrollerProvider, StateCell<bool>)>,
 }
 impl Scene {
-    pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        if let Some((provider, ready)) = &self.deferred_content
+            && ready.get_val()
+        {
+            self.viewport.content_mut().apply(ctx, provider)?;
+            self.deferred_content = None;
+        }
+        Ok(())
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        defer_content: bool,
+    ) -> anyhow::Result<()> {
         self.root
             .width(px(900.))
             .height(px(650.))
@@ -153,7 +170,16 @@ impl Scene {
             .root
             .automation_id("scroller-button-end");
         let content = self.viewport.content_mut();
-        content.apply(ctx, &provider)?;
+        let ready = StateCell::new(!defer_content);
+        if defer_content {
+            // Keep a real mounted transcript from another provider during the handoff.
+            let previous =
+                MessageScrollerProvider::new(ctx, self.scroller.root.as_ref(), Options::default())?;
+            content.apply(ctx, &previous)?;
+            self.deferred_content = Some((provider.clone(), ready.clone()));
+        } else {
+            content.apply(ctx, &provider)?;
+        }
         content.root.pad(px(12.)).gap(px(8.));
         let handle = content.root.handle();
         let boxes: Boxes = Default::default();
@@ -189,14 +215,21 @@ impl Scene {
                 index == 3 || index == 7,
             )?;
         }
-        let mut commands = vec![gfx_ui::Command::new(
-            "scroller.veto",
-            "Toggle Start action veto",
-            move |_| {
+        let mut commands = vec![
+            gfx_ui::Command::new("scroller.veto", "Toggle Start action veto", move |_| {
                 veto.set(!veto.get_val());
                 Ok(())
-            },
-        )];
+            }),
+            gfx_ui::Command::new(
+                "scroller.bind-content",
+                "Bind the deferred transcript",
+                move |event| {
+                    ready.set(true);
+                    event.request_redraw();
+                    Ok(())
+                },
+            ),
+        ];
         for name in ["start", "end", "middle", "nearest", "smooth-end", "unknown"] {
             let provider = provider.clone();
             commands.push(gfx_ui::Command::new(

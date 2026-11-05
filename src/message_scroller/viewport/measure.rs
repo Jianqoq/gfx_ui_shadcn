@@ -233,6 +233,6 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             provider.0.autoscrolling.get_val(),
         )?;
     }
-    provider.publish();
+    provider.publish_viewport();
     Ok(metrics_changed || before != current || v.position.get_val() != before)
 }

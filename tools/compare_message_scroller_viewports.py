@@ -5,6 +5,8 @@ import hashlib
 import json
 import shutil
 
+from png_pixels import read_png
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "docs/message-scroller-viewport-native.json"
 SOURCE = ROOT / "tests/fixtures/message-scroller-browser.json"
@@ -58,6 +60,39 @@ def check_box(native_boxes, name, expected, phase):
         assert abs(actual - value) <= .025, f"{phase}/{name}/{key}: {actual} != {value}"
 
 
+def check_fade(native, browser, label, distances):
+    source_frame = ROOT / browser["frame"]
+    assert sha(source_frame) == browser["sha256"], f"{label}: changed source PNG"
+    _, source = read_png(source_frame)
+    _, actual = read_png(ROOT / native["frame"])
+    viewport = next(box for box in browser["snapshot"]["boxes"] if box["name"] == "viewport")
+    left = int(viewport["x"])
+    bottom = int(viewport["y"] + viewport["height"])
+    # Use interior row fill samples and one point outside the viewport's mask.
+    points = [(left + 166, bottom - distance) for distance in distances]
+    points.append((left - 4, bottom - 5))
+    for x, y in points:
+        found, expected = actual(x, y), source(x, y)
+        error = max(abs(a - b) for a, b in zip(found, expected, strict=True))
+        assert error <= 2, f"{label}: fade pixel {(x, y)}: {found} != {expected}"
+    return len(points)
+
+
+def check_pending(phase, label):
+    snapshot = phase["snapshot"]
+    assert snapshot["scrollTop"] == 0, f"{label}: pending viewport scrolled too early"
+    boxes = {box["name"]: box for box in snapshot["boxes"]}
+    _, pixel = read_png(ROOT / phase["frame"])
+    backdrop = pixel(int(boxes["viewport"]["x"]) - 4, int(boxes["viewport"]["y"]) + 8)
+    for name in ("row-m1", "row-m2", "row-m3"):
+        row = boxes[name]
+        assert row["width"] > 0 and row["height"] > 0, f"{label}: pending layout was removed"
+        x = int(row["x"] + row["width"] / 2)
+        y = int(row["y"] + row["height"] / 2)
+        assert pixel(x, y) == backdrop, f"{label}: {name} painted before the opening scroll"
+    return 3
+
+
 def compare(reports):
     oracle = json.loads(SOURCE.read_text(encoding="utf-8"))
     button_oracle = json.loads(BUTTON_SOURCE.read_text(encoding="utf-8"))
@@ -67,20 +102,20 @@ def compare(reports):
     buttons = {(report["style"], report["mode"]): report for report in button_oracle["reports"]}
     assert len(reports) == 4 and {(r["style"], r["mode"]) for r in reports} == set(browsers) == set(buttons)
     boxes, comparisons, input_phases = 0, 0, 0
-    button_boxes, button_comparisons = 0, 0
+    button_boxes, button_comparisons, fade_pixels, pending_pixels = 0, 0, 0, 0
     for report in reports:
         style_mode = report["style"], report["mode"]
-        expected = {p["name"]: p["snapshot"] for p in browsers[style_mode]["phases"]}
+        expected = {p["name"]: p for p in browsers[style_mode]["phases"]}
         actual = {p["name"]: p for p in report["phases"]}
         assert 0 < report["interrupted_at"] < 480, "No observed native Motion intermediate frame"
-        assert set(actual) >= set(PAIRS) | set(BUTTON_PAIRS) | set(INPUT) | {"smooth-end"}, (
+        assert set(actual) >= set(PAIRS) | set(BUTTON_PAIRS) | set(INPUT) | {"pending", "smooth-end"}, (
             "Incomplete native input scenario"
         )
         assert actual["smooth-end"]["snapshot"]["scrollTop"] == 480, "Native Motion completion regressed"
         for phase in actual.values():
             assert sha(ROOT / phase["frame"]) == phase["sha256"], f"Changed native PNG: {phase['frame']}"
         for native_name, browser_name in PAIRS.items():
-            native, browser = actual[native_name]["snapshot"], expected[browser_name]
+            native, browser = actual[native_name]["snapshot"], expected[browser_name]["snapshot"]
             for key in ["scrollTop", "scrollHeight", "clientHeight", "scrollable", "visibility"]:
                 assert native[key] == browser[key], f"{report['style']}/{report['mode']}/{native_name}/{key}: {native[key]} != {browser[key]}"
             native_boxes = {b["name"]: b for b in native["boxes"]}
@@ -99,12 +134,22 @@ def compare(reports):
                 check_box(native_boxes, name + "-glyph", browser[direction]["glyph"], native_name)
                 button_boxes += 2
             button_comparisons += 1
+        pending_pixels += check_pending(actual["pending"], "/".join(style_mode))
+        for name, distances in (
+            ("default", (40, 25, 15, 5, 1)),
+            ("start", (40, 30, 29, 28, 25, 11, 8, 5, 1)),
+            ("append", (40, 25, 20, 15, 1)),
+        ):
+            label = f"{report['style']}/{report['mode']}/{name}"
+            fade_pixels += check_fade(actual[name], expected[PAIRS[name]], label, distances)
         for name, position in INPUT.items():
             assert actual[name]["snapshot"]["scrollTop"] == position, f"Native input regression: {name}"
             input_phases += 1
     return {"browser_comparisons": comparisons, "compared_boxes": boxes,
             "button_comparisons": button_comparisons, "button_compared_boxes": button_boxes,
-            "native_input_phases": input_phases, "native_motion_completions": len(reports)}
+            "fade_pixels": fade_pixels, "pending_pixels": pending_pixels,
+            "native_input_phases": input_phases,
+            "native_motion_completions": len(reports)}
 
 
 def main():
@@ -121,7 +166,7 @@ def main():
         files += sorted(p for p in (ROOT / "src/message_scroller").rglob("*.rs") if p.name != "tests.rs" and not p.name.endswith("_tests.rs"))
         files += [ROOT / "examples/message_scroller.rs", ROOT / "examples/message_scroller/capture.rs", ROOT / "examples/support/message_scroller_fixture.rs"]
         document = {"full_component_parity": False,
-                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full raster, bottom fade, horizontal overflow, pending paint and long transcript performance remain open.",
+                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Full raster, horizontal overflow and long transcript performance remain open.",
                     "source_fixture_sha256": sha(SOURCE), "button_fixture_sha256": sha(BUTTON_SOURCE),
                     "native_sources": {p.relative_to(ROOT).as_posix(): sha(p) for p in files},
                     "comparison": result, "reports": reports}
