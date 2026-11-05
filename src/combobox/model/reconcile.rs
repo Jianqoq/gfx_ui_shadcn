@@ -46,7 +46,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             let previous = self.0.last_value.replace(Some(selection_revision));
             if previous != Some(selection_revision)
                 && !selection.multiple()
-                && !self.0.input_inside_popup.get()
+                && !self.0.input_inside_popup.get_val()
             {
                 let label = match &selection {
                     ComboboxSelection::Single(Some(value)) => (state.label)(value),
@@ -68,8 +68,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 membership: self.0.membership.get(),
                 topology: ctx.tree.structure_generation(),
                 limit: state.limit.revision(),
+                query_changed_after_open: self.0.query_changed_after_open.get(),
             };
-            // Highlight/open/invalid changes have no effect on Source's memoized filter inputs.
+            // Search-session state affects Source's filter bypass; virtual highlight/paint do not.
             // Preserve the derived collection and labels until an actual input revision changes.
             if self.0.filtered_at.get() != Some(inputs) {
                 let selected_text = selection
@@ -87,18 +88,21 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     ComboboxSelection::Single(Some(value)) => (state.label)(value),
                     _ => String::new(),
                 };
-                let show_all = !selection.multiple()
+                let query = search_text(&query);
+                let show_all = !self.0.query_changed_after_open.get()
+                    && !selection.multiple()
                     && !selected_label.is_empty()
                     && selected_label.encode_utf16().count() == query.encode_utf16().count()
-                    && config.filter.contains(&selected_label, &query);
-                let filter = config.filter.prepare(&query);
+                    && config.filter.contains(&selected_label, query);
+                let filter_query = if show_all { "" } else { query };
+                let filter = config.filter.prepare(filter_query);
                 let filtered: Vec<_> = catalog
                     .into_iter()
                     .filter(|value| {
                         if let Some(custom) = &state.filter {
-                            custom(value, &query)
+                            custom(value, filter_query)
                         } else {
-                            show_all || filter.contains(&(state.label)(value))
+                            filter.contains(&(state.label)(value))
                         }
                     })
                     .take(state.limit.get_val().unwrap_or(usize::MAX))
@@ -139,11 +143,23 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 self.set_active(None, ComboboxChangeReason::None, None)?;
             }
             if !state.open.get_val() {
+                self.0.pending_navigation.set(None);
+                self.0.pending_enter.set(None);
                 self.set_active(None, ComboboxChangeReason::None, None)?;
             } else if let Some(last) = self.0.pending_navigation.take() {
                 let target = if last { nodes.last() } else { nodes.first() };
                 if let Some(target) = target {
                     self.set_active(Some(target.id()), ComboboxChangeReason::Keyboard, None)?;
+                    if let Some(pending) = self.0.pending_enter.take()
+                        && self.valid(pending.generation)
+                        && state.open.get_val()
+                        && state.open.revision() == pending.open
+                        && state.value.revision() == pending.selection
+                        && state.input_value.revision() == pending.query
+                        && self.0.active.get_val() == Some(target.id())
+                    {
+                        target.choose(Some(pending.source))?;
+                    }
                 } else {
                     self.0.pending_navigation.set(Some(last));
                 }

@@ -1,4 +1,5 @@
 //! One retained portal surface: query edits change native rows, never recreate the popup owner.
+mod lifecycle;
 use super::{ComboboxAnchor, ComboboxContext};
 pub use crate::anchored::{Align, AnchorRect, Position, Side};
 use crate::{
@@ -16,10 +17,11 @@ use gfx_ui::{
     macros::{WidgetTrace, component},
     prelude::*,
     props::{BorderRadius, RectShadow, RectShadowLayer},
-    scene::{event_ctx::DismissScopeOptions, scene_ctx::SceneCtx},
+    scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
     var::StateCell,
 };
+use lifecycle::Lifecycle;
 #[derive(Clone)]
 pub struct ComboboxContentProps {
     pub position: Position,
@@ -62,8 +64,9 @@ pub struct ComboboxContent<
     layout: AnchoredLayout,
     bindings: Bindings,
     data: Provider,
+    _children_host: Provider,
     context: Option<ComboboxContext<T>>,
-    had_open: bool,
+    lifecycle: Lifecycle,
     scale: StateCell<f32>,
     reference: Option<ComboboxAnchor>,
 }
@@ -71,11 +74,12 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     ComboboxContent<T, W>
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let mut inner = Surface::build(ctx)?;
+        let mut inner = Surface::<W>::build(ctx)?;
         let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let data = Provider::new(ctx, inner.popup.as_ref())?;
+        let children_host = Provider::children_host(ctx, inner.body.as_ref())?;
         inner
             .root
             .position(absolute())
@@ -97,8 +101,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             layout,
             bindings,
             data,
+            _children_host: children_host,
             context: None,
-            had_open: false,
+            lifecycle: Lifecycle::default(),
             scale: StateCell::new(ctx.scale_factor()),
             reference: None,
         }))
@@ -117,20 +122,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             let m = c.model()?;
             m.prepare(ctx)?;
             m.0.popup.set(Some(self.inner.popup.id()));
-            let open = m.0.view.open.get_val();
-            if open && !self.had_open {
-                let options = DismissScopeOptions {
-                    restore_focus: false,
-                    consume_outside_pointer: m.config()?.state.modal.get_val(),
-                    ..Default::default()
-                };
-                ctx.activate_dismiss_scope(self.inner.popup.id(), options);
-                ctx.set_dismiss_scope_pointer_targets(self.inner.popup.id(), m.0.input.get());
-            } else if !open && self.had_open {
-                ctx.deactivate_dismiss_scope(self.inner.popup.id());
-                m.complete_close()?;
-            }
-            self.had_open = open;
+            self.lifecycle.sync(ctx, self.inner.popup.id(), &m)?;
         }
         self.inner.before_compute_layout(ctx, visible)
     }
@@ -140,7 +132,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         } else {
             false
         };
-        Ok(self.layout.measure(ctx, self.inner.popup.as_ref())? || reference_changed)
+        let changed = self.layout.measure(ctx, self.inner.popup.as_ref())? || reference_changed;
+        if let Some(c) = &self.context {
+            c.model()?.flush_focus(ctx)?;
+        }
+        Ok(changed)
     }
     fn projected(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
         self.layout.project(self.inner.popup.as_ref());
@@ -176,6 +172,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(reference) = &props.anchor {
             reference.snapshot(ctx.tree)?;
         }
+        self.lifecycle.reset(ctx, self.inner.popup.id());
         self.bindings.clear();
         ctx.remove_events(self.inner.popup.id())?;
         // The source's data-chips rule depends on an explicit anchor prop, not chip state.
@@ -205,8 +202,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner
             .popup
             .color(b.value([t.dependency()], move || Brush::Solid(t.get_val().popover)))
-            .max_height(px(288.))
-            .semantic_role(SemanticRole::Generic);
+            .max_height(px(288.));
+        let semantics = self.inner.popup.semantics_handle();
+        b.watch(&m.0.input_inside_popup, move |inside| {
+            semantics.set_role(if inside {
+                SemanticRole::Dialog
+            } else {
+                SemanticRole::Generic
+            })
+        });
         let a = anchor.clone();
         let scale = self.scale.clone();
         self.inner
@@ -286,6 +290,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             let reason = match e.event.source {
                 gfx_ui::interaction::component_event::DismissSource::Escape => {
                     super::ComboboxChangeReason::EscapeKey
+                }
+                gfx_ui::interaction::component_event::DismissSource::FocusOut { .. } => {
+                    super::ComboboxChangeReason::FocusOut
                 }
                 _ => super::ComboboxChangeReason::OutsidePress,
             };

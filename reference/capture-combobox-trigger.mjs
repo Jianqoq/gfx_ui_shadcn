@@ -19,16 +19,32 @@ try{
  for(const style of ['nova','vega'])for(const mode of ['light','dark'])for(const kind of ['embedded','popup']){
   const page=await browser.newPage({viewport:{width:900,height:650}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`http://127.0.0.1:4209/combobox-trigger.html?style=${style}&mode=${mode}&kind=${kind}`);await page.getByTestId('trigger').waitFor();
-  const phases=[],record=async op=>{await settle(page);phases.push({op,state:await read(page)});};
+  const phases=[],record=async op=>{
+   await settle(page);const phase={op,state:await read(page)};
+   if(['keyboard-open','search-trimmed'].includes(op)){
+    const frame=`artifacts/browser-combobox-trigger-${style}-${mode}-${kind}-${op}.png`;
+    await page.screenshot({path:path.join(repo,frame)});
+    phase.frame=frame;phase.frameSha256=createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex');
+   }
+   phases.push(phase);
+  };
   const command=async name=>{await page.evaluate(name=>window.triggerCommand(name),name);await settle(page);};
   await record('initial');await page.getByTestId('trigger').focus();await record('focus-trigger');
   await page.keyboard.press('ArrowDown');await record('keyboard-open');
   await page.getByTestId('input').fill('bl');await record('filter');await page.keyboard.press('ArrowDown');await record('highlight-filtered');await page.keyboard.press('Enter');await record('select-blueberry');
-  await page.getByTestId('trigger').focus();await page.keyboard.press('ArrowUp');await record('keyboard-reopen');await page.keyboard.press('Escape');await record('escape');
-  await command('reset');await page.getByTestId('trigger').click();await record('pointer-open');await command('resize');await record('resize-open');await page.getByTestId('outside').click();await record('outside');
+  await page.getByTestId('trigger').focus();await page.keyboard.press('ArrowUp');await record('keyboard-reopen');await page.getByTestId('input').fill('Blueberry');await record('search-selected');await page.getByTestId('input').fill(' \uFEFFBlueberry \uFEFF');await record('search-trimmed');await page.keyboard.press('Escape');await record('escape');
+  await command('reset');await page.getByTestId('trigger').click();await record('pointer-open');if(kind==='popup'){await page.getByTestId('trigger').click();await record('pointer-close');await page.getByTestId('trigger').click();await record('pointer-reopen');}await command('resize');await record('resize-open');await page.getByTestId('outside').click();await record('outside');
   await command('reset');await command('own-disabled');await record('own-disabled');
   await command('reset');await command('readonly');await page.getByTestId('trigger').click();await record('readonly-click');
   await command('reset');await command('disabled');await record('disabled');
+  if(kind==='embedded'){
+   await page.getByTestId('input').focus();await page.keyboard.insertText('Ap');await record('disabled-type');
+   await command('reset');await page.getByTestId('input').fill('bl');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+   await command('disabled');await page.getByTestId('input').fill('');await record('disabled-clear');
+  }
+  await command('reset');await page.getByTestId('trigger').focus();await page.keyboard.press('ArrowDown');await record('tab-open');
+  await page.keyboard.press('Tab');await record('tab-out');
+  await command('reset');await page.getByTestId('trigger').focus();await page.keyboard.press('b');await record('typeahead-disabled-label');await page.keyboard.press('b');await record('typeahead-cycle');await page.keyboard.press('ArrowDown');await page.keyboard.press('Escape');await page.getByTestId('trigger').focus();await page.keyboard.press('a');await record('typeahead-after-reopen');
   const state=op=>phases.find(phase=>phase.op===op).state;
   const expect=(condition,message)=>{if(!condition)throw Error(`${style}/${mode}/${kind}: ${message}`);};
   expect(state('keyboard-open').open&&state('keyboard-open').focused==='input','ArrowDown must open and focus the editor');
@@ -37,6 +53,17 @@ try{
   expect(state('own-disabled').trigger.disabled,'local Trigger disability must reach the native button');
   expect(!state('readonly-click').open,'read-only Trigger must not open');
   expect(state('disabled').trigger.disabled,'Root disability must reach the Trigger');
+  expect(state('search-selected').options.length===(kind==='popup'?1:3),'an unchanged selection label may bypass, while a typed popup search must filter');
+  expect(state('typeahead-disabled-label').value==='Banana'&&!state('typeahead-disabled-label').open,'Source closed typeahead matches supplied labels independently of option disability');
+  expect(state('typeahead-cycle').value==='Blueberry'&&!state('typeahead-cycle').open,'Source repeated-key session must cycle labels');
+  expect(state('search-trimmed').options.length===1,'Source search trims ECMAScript whitespace including BOM');
+  expect(state('typeahead-after-reopen').value==='Apple','opening the popup must reset the closed typeahead string');
+  expect(!state('tab-out').open&&state('tab-out').focused==='outside'&&state('tab-out').events.at(-1)?.[2]==='focus-out','Tab must close with focus-out and preserve the outside focus');
+  if(kind==='embedded'){
+   expect(!state('disabled').input.disabled,'styled render must retain its explicit native disabled=false');
+   expect(state('disabled-type').query==='Ap'&&!state('disabled-type').open,'disabled Root must still accept an enabled rendered editor query without opening');
+   expect(state('disabled-clear').value===null&&state('disabled-clear').query===''&&!state('disabled-clear').open,'enabled rendered editor must retain Source clearing callbacks');
+  }
   if(errors.length)throw Error(errors.join('; '));
   const frame=`artifacts/browser-combobox-trigger-${style}-${mode}-${kind}.png`;await page.screenshot({path:path.join(repo,frame)});
   reports.push({style,mode,kind,phases,frame,frameSha256:createHash('sha256').update(await fs.readFile(path.join(repo,frame))).digest('hex')});await page.close();console.log(`${style}/${mode}/${kind}: ${phases.length} trigger states`);

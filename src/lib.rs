@@ -75,3 +75,5 @@ mod scoped;
 #[cfg(test)]
 #[path = "../tests/support/frames.rs"]
 mod test_frames;
+
+mod typeahead;

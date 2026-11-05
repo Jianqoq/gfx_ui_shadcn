@@ -28,5 +28,13 @@
   ],
   "full_component_parity": false,
   "scope": "single/selected final states, real virtual focus and value/query/open events; no multi-chip or timing claim",
-  "native_binary_sha256": "5cd3d584e399d488ed04fe11b0bad7a6ba4b556ae570e01d994e9561fa76e1c9"
+  "native_binary_sha256": "e6a4fdb604526ae86341dc521363b472809a36a35bef0a4309637af835570d6a",
+  "release_verification": {
+    "passed": 857,
+    "ignored": 3,
+    "suites": 81,
+    "library_tests": 424,
+    "fmt": true,
+    "strict_all_target_clippy": true
+  }
 }

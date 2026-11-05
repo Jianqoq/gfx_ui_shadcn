@@ -224,7 +224,9 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             .semantics_handle()
             .set_accessibility_activation_focus(m.input_target());
         let option = n.clone();
-        self.root.on_hovered(ctx, move |_| option.hover(true));
+        // Source highlights on actual pointer movement, not layout-generated enter events
+        // when opening or filtering places a new option under a stationary pointer.
+        self.root.on_mouse_move(ctx, move |_| option.hover(true));
         let option = n.clone();
         self.root.on_hovered_out(ctx, move |_| option.hover(false));
         self.node = Some(n);

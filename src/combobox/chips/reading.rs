@@ -34,6 +34,16 @@ impl<T: Clone + PartialEq + 'static> Reading<T> {
         self.current.replace(current);
         Ok(())
     }
+    pub fn contains(&self, ctx: &BuildContext, target: ElementId) -> bool {
+        let current = self.current.borrow().clone();
+        current
+            .and_then(|chips| chips.inner().ok())
+            .is_some_and(|chips| {
+                ctx.tree
+                    .node(target)
+                    .is_ok_and(|node| node.ancestors().any(|node| node.id() == chips.id))
+            })
+    }
     pub fn key(&self, event: &crate::text_field::TextKeyInput<'_>) -> anyhow::Result<bool> {
         let current = self.current.borrow().clone();
         current.map_or(Ok(false), |chips| {

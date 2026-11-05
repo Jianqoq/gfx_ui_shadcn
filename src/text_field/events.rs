@@ -70,7 +70,8 @@ pub(super) fn install(
         {
             return Ok(());
         }
-        let consumed = edit.intercept_key(&e.event.logical_key, modifiers)?;
+        let key = e.event.logical_key.clone();
+        let consumed = edit.intercept_key(&mut e.build_context()?, &key, modifiers)?;
         if !edit.active.get_val() || edit.state.disabled.get_val() {
             return Ok(());
         }

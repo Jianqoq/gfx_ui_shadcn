@@ -43,6 +43,7 @@ pub(crate) struct Structure {
     pub invalid: bool,
     pub focused: bool,
     pub combobox: bool,
+    pub combobox_direct: bool,
     pub focus_within: bool,
     pub group_disabled: bool,
     pub textarea: bool,
@@ -85,6 +86,10 @@ impl PartFamily for Family {
             }
             if entry.kind == Kind::Group {
                 let f = facts.get_mut(&id).unwrap();
+                f.combobox_direct = data.matches(ctx, id, "slot", "input-group")
+                    && data.source_parent(ctx, id)?.is_some_and(|parent| {
+                        data.matches(ctx, parent, "slot", "combobox-content")
+                    });
                 for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
                     f.combobox |= data.matches(ctx, ancestor.id(), "slot", "combobox-content");
                 }

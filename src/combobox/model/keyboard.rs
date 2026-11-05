@@ -1,6 +1,14 @@
 //! Virtual focus never moves the actual editable input into an option.
 use super::*;
 use gfx_ui::input::{Key, NamedKey};
+#[derive(Clone, Copy)]
+pub(super) struct PendingEnter {
+    pub generation: u64,
+    pub query: u64,
+    pub selection: u64,
+    pub open: u64,
+    pub source: gfx_ui::interaction::component_event::ActivationSource,
+}
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn key(&self, event: crate::text_field::TextKeyInput<'_>) -> anyhow::Result<bool> {
         let c = self.config()?;
@@ -30,6 +38,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 }
                 let nodes = self.members();
                 if nodes.is_empty() {
+                    if !self.0.filtered.get_ref().is_empty() {
+                        self.0.pending_navigation.set(Some(last));
+                        self.invalidate();
+                    }
                     return Ok(true);
                 }
                 let index = self
@@ -61,6 +73,19 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 Ok(true)
             }
             NamedKey::Enter if c.state.open.get_val() => {
+                if self.0.pending_navigation.get().is_some()
+                    && !self.0.filtered.get_ref().is_empty()
+                {
+                    self.0.pending_enter.set(source.map(|source| PendingEnter {
+                        generation: self.generation(),
+                        query: c.state.input_value.revision(),
+                        selection: c.state.value.revision(),
+                        open: c.state.open.revision(),
+                        source,
+                    }));
+                    self.invalidate();
+                    return Ok(true);
+                }
                 if let Some(node) = self.active_node() {
                     node.choose(source)?;
                     return Ok(true);

@@ -1,8 +1,11 @@
 //! One native session owns query/selection proposals and virtual list navigation.
 mod actions;
+mod focus;
 mod keyboard;
 mod node;
+mod query;
 mod reconcile;
+use query::search_text;
 #[cfg(test)]
 mod tests;
 use super::state::*;
@@ -23,6 +26,7 @@ use std::{
 pub(super) struct View {
     pub open: StateCell<bool>,
     pub disabled: StateCell<bool>,
+    pub retired: StateCell<bool>,
     pub multiple: StateCell<bool>,
     pub text: State<String>,
     pub has_value: StateCell<bool>,
@@ -44,6 +48,7 @@ struct FilterInputs {
     membership: u64,
     topology: u64,
     limit: u64,
+    query_changed_after_open: bool,
 }
 pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     alive: Cell<bool>,
@@ -67,9 +72,17 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub list: Cell<Option<ElementId>>,
     pub popup: Cell<Option<ElementId>>,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
-    pub input_inside_popup: Cell<bool>,
+    pub input_inside_popup: StateCell<bool>,
+    pub trigger: Cell<Option<ElementId>>,
+    pub trigger_anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    pub input_anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    pub input_visible: Cell<bool>,
+    focus: RefCell<Option<focus::Intent>>,
+    pub materialize: Cell<bool>,
     pending_navigation: Cell<Option<bool>>,
+    pending_enter: Cell<Option<keyboard::PendingEnter>>,
     query_changed: Cell<bool>,
+    query_changed_after_open: Cell<bool>,
     opening: Cell<bool>,
     pending_editor: Cell<bool>,
     last_value: Cell<Option<u64>>,
@@ -151,9 +164,17 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             list: Cell::new(None),
             popup: Cell::new(None),
             anchor: StateCell::new(None),
-            input_inside_popup: Cell::new(false),
+            input_inside_popup: StateCell::new(true),
+            trigger: Cell::new(None),
+            trigger_anchor: StateCell::new(None),
+            input_anchor: StateCell::new(None),
+            input_visible: Cell::new(false),
+            focus: RefCell::new(None),
+            materialize: Cell::new(false),
             pending_navigation: Cell::new(None),
+            pending_enter: Cell::new(None),
             query_changed: Cell::new(false),
+            query_changed_after_open: Cell::new(false),
             opening: Cell::new(false),
             pending_editor: Cell::new(false),
             last_value: Cell::new(None),
@@ -230,7 +251,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.last_value.set(Some(state.value.revision()));
         self.0.active.set(None);
         self.0.pending_navigation.set(None);
+        self.0.pending_enter.set(None);
         self.0.pending_editor.set(false);
+        self.0.query_changed_after_open.set(false);
         let generation = self.generation();
         let watch = self.context();
         let observer = state.value.watch(move || {
@@ -268,8 +291,18 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.bindings.on_retire(move || drop(observer));
         }
         macro_rules! watch {($($field:ident),*)=>{$(let c=self.context();self.0.bindings.watch(&state.$field,move|_|{if let Ok(m)=c.model(){m.invalidate();}});)*}}
+        let c = self.context();
+        self.0.bindings.watch(&state.open, move |open| {
+            if let Ok(model) = c.model() {
+                // Observe authoritative close boundaries, including close/reopen before a frame.
+                if !open {
+                    model.0.pending_navigation.set(None);
+                    model.0.pending_enter.set(None);
+                }
+                model.invalidate();
+            }
+        });
         watch!(
-            open,
             disabled,
             read_only,
             required,
@@ -299,8 +332,15 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.anchor.set(None);
         self.0.input.set(None);
         self.0.editor.take();
+        self.0.trigger.set(None);
+        self.0.trigger_anchor.set(None);
+        self.0.input_anchor.set(None);
+        self.0.focus.take();
+        self.0.pending_navigation.set(None);
+        self.0.pending_enter.set(None);
         self.0.view.open.set(false);
         self.0.view.disabled.set(true);
+        self.0.view.retired.set(true);
     }
     fn registered_members(&self) -> Vec<Node<T>> {
         let nodes = self.0.nodes.borrow();

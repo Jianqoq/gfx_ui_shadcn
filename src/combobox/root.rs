@@ -51,7 +51,7 @@ impl<T: Clone + PartialEq + 'static> Combobox<T> {
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let m = self.model.as_ref().unwrap();
         m.prepare(ctx)?;
-        if m.0.view.open.get_val()
+        if (m.0.view.open.get_val() || m.0.materialize.get())
             && self.mount.get() == Mount::Empty
             && let Some(factory) = self.factory.borrow().clone()
         {

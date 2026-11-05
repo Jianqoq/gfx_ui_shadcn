@@ -129,3 +129,57 @@ fn render_presence_follows_current_ancestry_and_cannot_be_overridden_by_alias_at
         );
     });
 }
+
+#[test]
+fn source_parent_skips_only_assembly_hosts_and_restores_authored_empty_elements_and_retirement() {
+    #[gfx_ui::macros::component(hierarchy:root {host {child}})]
+    struct Host {
+        #[child]
+        root: gfx_ui::elements::Rect,
+        #[child]
+        host: gfx_ui::elements::Rect,
+        #[child]
+        child: gfx_ui::elements::Rect,
+    }
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let host = Host::build(ctx).unwrap();
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&host.root.get_base().get_redraw_signal()),
+        );
+        let transparent = Provider::children_host(ctx, host.host.as_ref()).unwrap();
+        assert_eq!(
+            reading.source_parent(ctx, host.child.id()).unwrap(),
+            Some(host.root.id())
+        );
+        let authored = Provider::new(ctx, host.host.as_ref()).unwrap();
+        authored
+            .bind(ctx, &gfx_ui::var::State::new(Attributes::default()))
+            .unwrap();
+        assert_eq!(
+            reading.source_parent(ctx, host.child.id()).unwrap(),
+            Some(host.host.id()),
+            "an authored element need not have a data-slot"
+        );
+        drop(authored);
+        assert_eq!(
+            reading.source_parent(ctx, host.child.id()).unwrap(),
+            Some(host.root.id())
+        );
+        drop(transparent);
+        assert_eq!(
+            reading.source_parent(ctx, host.child.id()).unwrap(),
+            Some(host.host.id())
+        );
+        gfx_ui::testing::with_build_context(|other| {
+            let foreign = Host::build(other).unwrap();
+            assert!(
+                reading
+                    .source_parent(other, foreign.child.id())
+                    .unwrap()
+                    .is_none()
+            );
+        });
+    });
+}

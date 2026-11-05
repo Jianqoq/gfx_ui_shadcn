@@ -33,3 +33,6 @@ mod form;
 #[cfg(test)]
 mod tests;
 pub use form::ComboboxFormSnapshot;
+
+mod trigger;
+pub use trigger::{ComboboxTrigger, ComboboxTriggerProps};

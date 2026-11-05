@@ -1,10 +1,10 @@
 # Combobox native checkpoint
 
-The full pinned component has 16 public exports. Fifteen now have native counterparts:
+The full pinned component has 16 public exports, all now with native counterparts:
 Combobox, Input, Content, List, Item, Group, Label, Empty, Separator, Value, the Collection
 fragment controller, Chips, Chip, bare ChipsInput and the anchor-ref hook (`use_combobox_anchor`
-in Rust). Value supports function rendering into an existing host. Standalone Trigger and the
-remaining full-fidelity gates are unfinished. This is not full Combobox parity or a completed App migration.
+in Rust), plus the standalone Trigger. Value supports function rendering into an existing host.
+The remaining full-fidelity gates are unfinished. This is not full Combobox parity or a completed App migration.
 
 ## Native ownership and editing
 
@@ -151,7 +151,7 @@ frame hashes accompany the corrected dark-mode evidence.
 
 ## Remaining full-component work
 
-- Standalone Trigger export; full multi-chip forms/render/motion integration remains unfinished.
+- Full multi-chip forms, unrestricted render composition and motion integration remain unfinished.
 - Group-label association, arbitrary source render composition and non-selection modes.
 - Native form registration/reset, inherited FieldSet cases and implicit submission counts;
   current form_snapshot only projects the selected values and required validity.
@@ -238,7 +238,7 @@ stays LTR while DirectionProvider changes keyboard policy, matching the official
 
 This is reduced-motion evidence for those specific contracts. Broad raster/style overrides,
 forms, arbitrary render content, native assistive actions and full motion are not verified.
-Standalone Trigger is still required; neither this component nor the registry is complete.
+The standalone Trigger checkpoint below adds that native export; neither this component nor the registry is complete.
 
 ![Native multi-chip narrow flow](screenshots/native-combobox-chips-nova-light-ltr-narrow-wrap.png)
 
@@ -256,7 +256,7 @@ to establish component parity.
 
 ## Source standalone Trigger acceptance
 
-`reference/capture-combobox-trigger.mjs` records eight actual Source scenes and 112 states:
+`reference/capture-combobox-trigger.mjs` records eight actual Source scenes and 184 states:
 Nova/Vega, light/dark and an input outside or inside the popup. It covers programmatic trigger
 focus, Arrow-key opening, filtering/selection, reopening/Escape, pointer opening, live anchor
 resize, outside dismissal, local Trigger disability and Root read-only/disabled states.
@@ -265,5 +265,61 @@ and availability behavior. Source/controller files and screenshots carry SHA-256
 
 Input placement changes Trigger accessibility: an external editable input keeps the Trigger
 out of Tab order with a listbox popup, while popup-input composition uses a combobox Trigger
-in Tab order with a dialog popup. Native standalone Trigger and those composition/focus cases
-remain unimplemented; these are Source acceptance requirements, not native completion evidence.
+in Tab order with a dialog popup. The native counterpart implements these roles, actual controls
+targets and focus policies; the scoped comparison below does not establish whole-component parity.
+
+
+## Native standalone Trigger and ordered editing
+
+`ComboboxTrigger<T, W>` owns an unstyled native button, arbitrary caller content and the pinned
+16px disclosure vector. `configure_value` supplies the ordinary value/placeholder content;
+`root_mut` and `body_mut` expose authored styling/composition. The Trigger does not add Button
+recipes absent from Source. Its initial popup-input role changes when an actual external editor
+registers. Default geometry resolves that real Trigger or editor; explicit anchors stay independent.
+Keyboard opening waits for the real editor to commit. Escape/selection restore the popup Trigger;
+outside/Tab dismissal preserve the newer outside focus. A native non-modal portal scope projects
+Tab order after the Trigger without reparenting layout or imposing a focus trap. External editor
+blur also recognizes its popup, Trigger and Chips peers. Scope policy updates and retirement are
+separate from geometry preparation, and closed scopes never retain a restoration callback.
+
+Failed-first native regressions and real-window comparisons found and repaired these root causes:
+
+- Pure native assembly hosts obscured Source direct-child selectors. A weak data reading skips only
+  explicitly marked assembly hosts; an authored provider, even with empty attributes, remains an
+  element. Popup Input Groups receive Source margins, height and colors without affecting nested
+  authored groups. Overriding `data-slot` also changes the selector.
+- CSS-like hiding retained omitted trigger/clear buttons in structural selectors, including an
+  incorrect negative addon margin. Existing render-null presence now distinguishes conditional
+  absence from a mounted hidden part. No fixed width offset compensates for the mistake.
+- The styled Source input explicitly renders `disabled=false` by default. It can still publish a
+  query/clear under disabled Root, while Root rejects opening or choosing. Native
+  `ComboboxInputProps::disabled` follows this override independently of Root; bare ChipsInput
+  inherits primitive disability. A distinct retirement source disables either retained editor.
+- Selection-label bypass ends when the user types a search; it is not a placement condition.
+  The persistent search-session flag is a filter memoization input and resets on close completion.
+  Custom filters receive the same effective query as the default filter. ECMAScript trimming,
+  including BOM and excluding NEL, affects filtering without rewriting editor text.
+- Trigger reconfiguration recursively removed caller-owned child handlers. It now retires only
+  its own event root. Closed typeahead shares the pinned matcher with Select, includes supplied
+  disabled labels as Source does, and resets on opening. Enter/Space/pointer activation keep their
+  distinct timing without double toggling.
+- Layout-generated hover highlighted an option appearing under a stationary mouse. Native option
+  highlighting now follows actual pointer movement. `TextKeyHandler` receives live BuildContext
+  plus the immutable key snapshot so composite input policy settles current filtering before
+  navigation. Navigation/Enter can wait for actual rows; a newer edit, close, reconfiguration,
+  disable or retirement cannot execute obsolete confirmation. Pending confirmation holds query,
+  selection and open-state revisions; external close/reopen or newer external publications supersede
+  it even when no frame has run between updates.
+
+The final Trigger matrix covers eight Nova/Vega light/dark windows with external and popup inputs:
+184 states and 564 boxes, zero geometry error. It compares actual editor focus, popup/controls roles,
+option selection/highlight/disability, source value/query/open callback order, root/local availability,
+searches, pointer toggles, resize, Tab dismissal and closed typeahead. Source/controller, frame,
+reference and exact native executable hashes are retained in
+[the comparison witness](combobox-trigger-comparison.json). This is reduced-motion acceptance;
+full form integration, arbitrary render composition, broader modal/inline behavior, fractional DPI,
+raster/system colors and native platform assistive operations still require verification.
+
+![Native popup input](screenshots/native-combobox-trigger-nova-light-popup-keyboard-open.png)
+
+![Official popup input](screenshots/browser-combobox-trigger-nova-light-popup-keyboard-open.png)

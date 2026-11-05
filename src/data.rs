@@ -86,6 +86,7 @@ struct Entry {
     generation: Cell<u64>,
     values: RefCell<Attributes>,
     present: Cell<Option<bool>>,
+    children_host: Cell<bool>,
     source: RefCell<Option<State<Attributes>>>,
     index: Weak<Index>,
     bindings: Bindings,
@@ -181,6 +182,7 @@ impl Provider {
             generation: Cell::new(0),
             values: RefCell::default(),
             present: Cell::new(None),
+            children_host: Cell::new(false),
             source: RefCell::default(),
             index: reading.0,
             bindings: Bindings::default(),
@@ -198,6 +200,19 @@ impl Provider {
             .insert(token, Rc::downgrade(&entry));
         index.changed();
         Ok(Self(entry))
+    }
+    /// Native assembly hosts have no Source element. Authored/component providers on the
+    /// same root keep it opaque, including DataAttributes with an empty attribute map.
+    pub(crate) fn children_host(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+    ) -> anyhow::Result<Self> {
+        let provider = Self::new(ctx, root)?;
+        provider.0.children_host.set(true);
+        if let Some(index) = provider.0.index.upgrade() {
+            index.changed();
+        }
+        Ok(provider)
     }
     pub fn bind(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
         let entry = &self.0;
@@ -217,6 +232,37 @@ impl Reading {
     pub fn new(ctx: &mut BuildContext, redraw: Weak<Cell<bool>>) -> Self {
         let scope = ctx.tree.scope().clone();
         Self(ctx.window_shared(|| Index::new(scope, redraw)))
+    }
+    pub(crate) fn source_parent(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+    ) -> gfx_ui::errors::Result<Option<ElementId>> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Ok(None);
+        };
+        for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
+            let flags = index.entries.borrow().get(&ancestor.id()).map(|owners| {
+                owners
+                    .values()
+                    .filter_map(Weak::upgrade)
+                    .filter(|e| e.alive.get())
+                    .fold((false, false), |(host, element), e| {
+                        (
+                            host || e.children_host.get(),
+                            element || !e.children_host.get(),
+                        )
+                    })
+            });
+            if flags != Some((true, false)) {
+                return Ok(Some(ancestor.id()));
+            }
+        }
+        Ok(None)
     }
     pub fn is_mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
         self.0.upgrade().is_some_and(|index| index.mounted(ctx, id))

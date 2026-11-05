@@ -52,7 +52,9 @@ pub struct TextKeyInput<'a> {
     pub value: &'a str,
     pub selection: gfx_ui::elements::TextSelection,
 }
-pub type TextKeyHandler = Rc<dyn Fn(TextKeyInput<'_>) -> anyhow::Result<bool>>;
+/// The live context lets composite controls settle current data before keyboard policy runs.
+pub type TextKeyHandler =
+    Rc<dyn Fn(&mut gfx_ui::build::BuildContext, TextKeyInput<'_>) -> anyhow::Result<bool>>;
 
 #[derive(Clone, Default)]
 pub struct TextFieldEvents {

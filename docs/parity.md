@@ -924,9 +924,9 @@ popup/scroll/pointer, motion and platform/system-color acceptance remain. See [N
 
 ## Combobox native checkpoint
 
-[Combobox](combobox.md) has fifteen of the sixteen pinned source exports: Root, Input,
-Content, List, Item, Group, Label, Empty, Separator, Value, Collection, Chips, Chip, bare
-ChipsInput and `use_combobox_anchor`. Standalone Trigger and the full form/composition/
+[Combobox](combobox.md) has native counterparts for all sixteen pinned source exports: Root,
+Trigger, Input, Content, List, Item, Group, Label, Empty, Separator, Value, Collection, Chips,
+Chip, bare ChipsInput and `use_combobox_anchor`. The full form/composition/
 assistive/motion/raster gates remain open. The inventory is 44 in_progress, 20 pending and
 zero verified; all 64 components, App migration and legacy retirement remain required.
 
@@ -953,6 +953,11 @@ and highlight callbacks cannot overwrite newer selection. Matching Input lifetim
 its default focus/geometry reference, including for bare ChipsInput. Root and component scope
 are validated before mutation or application serializers run. No gfx_components code is used.
 
-Standalone Trigger has eight Source-only scenes and 112 states for external versus popup input
-placement, role/Tab policy, focus, selection, dismissal, resize and availability. Its native
-implementation and comparison remain required. The full component is still in_progress.
+Standalone Trigger adds eight actual Source/native windows, 184 states and 564 boxes with zero
+geometry error. Keyboard/pointer opening, input/controls roles, selection, highlighted options,
+callback order, availability, live resize, Tab focus-out and typeahead agree. Failed-first tests
+cover source-parent selectors, conditional absence, native disabled overrides, search-session
+filtering, caller handler lifetime and navigation before current rows have committed. The shared
+text key callback receives live BuildContext to settle data before navigation. All four scoped
+Combobox matrices were rerun from the final native executables: 32 windows, 464 states and 1,668
+boxes. Full component/raster/forms/motion/assistive parity remains open; the entry is in_progress.

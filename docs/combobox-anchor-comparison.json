@@ -6,5 +6,13 @@
   "failures": [],
   "full_component_parity": false,
   "scope": "explicit committed geometry refs and bare ChipsInput; open/resize/fractional transform/reset; geometry, source theme colors and native label ink, not full raster/motion parity",
-  "native_binary_sha256": "a59b5fe5d4b296fc1dee6cdd763f00f32ff09bd3f6b77ea9d1407328474bccd9"
+  "native_binary_sha256": "1b1b815bbd048e5912f677b1c2d85a836e47d4f1902ea79d28d5e98f4d28c0b2",
+  "release_verification": {
+    "passed": 857,
+    "ignored": 3,
+    "suites": 81,
+    "library_tests": 424,
+    "fmt": true,
+    "strict_all_target_clippy": true
+  }
 }

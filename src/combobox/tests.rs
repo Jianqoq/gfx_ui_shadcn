@@ -166,8 +166,17 @@ fn rejected_foreign_input_rebinding_keeps_existing_disabled_bindings() {
         a.owner
             .configure(ctx, &state, Default::default(), None, Some("en-US"))
             .unwrap();
+        let own_disabled = StateCell::new(false);
         a.input
-            .configure(ctx, &theme, &a.owner.context(), Default::default())
+            .configure(
+                ctx,
+                &theme,
+                &a.owner.context(),
+                ComboboxInputProps {
+                    disabled: Some(&own_disabled),
+                    ..Default::default()
+                },
+            )
             .unwrap();
         a.input.editor_mut().automation_id("owned-input");
         with_build_context(|other| {
@@ -189,6 +198,7 @@ fn rejected_foreign_input_rebinding_keeps_existing_disabled_bindings() {
             );
         });
         state.disabled.set(true);
+        own_disabled.set(true);
         let snapshot = crate::test_frames::idle(a.as_mut(), ctx, (900., 650.)).unwrap();
         assert!(
             snapshot
@@ -547,5 +557,58 @@ fn removing_an_editor_clears_the_roots_focus_and_positioning_references() {
             "an unmounted editor must not remain the active focus target"
         );
         assert!(model.0.anchor.get_val().is_none());
+    });
+}
+
+#[test]
+fn source_render_disabled_override_keeps_the_styled_editor_enabled_under_a_disabled_root() {
+    with_build_context(|ctx| {
+        let (mut host, state) = mounted_host(ctx);
+        host.input.editor_mut().automation_id("styled-input");
+        state.disabled.set(true);
+        let snapshot = crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        assert!(
+            !snapshot
+                .unique_node_by_automation_id("styled-input")
+                .unwrap()
+                .disabled,
+            "the official styled Input render supplies disabled=false independently of Root"
+        );
+        let own_disabled = StateCell::new(true);
+        host.input
+            .configure(
+                ctx,
+                &crate::theme::Theme::default(),
+                &host.owner.context(),
+                ComboboxInputProps {
+                    disabled: Some(&own_disabled),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        let snapshot = crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        assert!(
+            snapshot
+                .unique_node_by_automation_id("styled-input")
+                .unwrap()
+                .disabled
+        );
+        own_disabled.set(false);
+        let snapshot = crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        assert!(
+            !snapshot
+                .unique_node_by_automation_id("styled-input")
+                .unwrap()
+                .disabled
+        );
+        host.owner.context().model().unwrap().retire();
+        let snapshot = crate::test_frames::idle(host.input.as_mut(), ctx, (900., 650.)).unwrap();
+        assert!(
+            snapshot
+                .unique_node_by_automation_id("styled-input")
+                .unwrap()
+                .disabled,
+            "Root retirement must disable even a rendered input with its own false override"
+        );
     });
 }

@@ -10,20 +10,28 @@ use gfx_ui::{
     semantics::{SemanticPopup, SemanticRole},
 };
 use std::rc::Rc;
+pub(super) struct EditorProps<'a> {
+    pub input: InputProps<'a>,
+    /// A styled render may override the primitive's native disabled property.
+    pub disabled: Option<&'a gfx_ui::var::StateCell<bool>>,
+}
 pub(super) fn configure<T: Clone + PartialEq + 'static>(
     ctx: &mut BuildContext,
     input: &mut Box<Input>,
     theme: &Theme,
     context: &ComboboxContext<T>,
-    props: InputProps<'_>,
+    props: EditorProps<'_>,
     bindings: &Bindings,
     chips: &super::chips::reading::Reading<T>,
 ) -> gfx_ui::errors::Result<()> {
     let model = context.model()?;
     model.validate_part(ctx, input.as_ref())?;
     let state = model.config()?.state;
-    let disabled = state.disabled.clone();
-    let retired = model.0.view.disabled.clone();
+    let disabled = props
+        .disabled
+        .cloned()
+        .unwrap_or_else(|| state.disabled.clone());
+    let retired = model.0.view.retired.clone();
     let disabled = bindings.cell([disabled.dependency(), retired.dependency()], move || {
         disabled.get_val() || retired.get_val()
     });
@@ -42,7 +50,7 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
         ctx,
         theme,
         &input_state,
-        props,
+        props.input,
         InputEvents {
             on_change: Some(Rc::new(move |event| {
                 let Ok(model) = c.model() else {
@@ -54,11 +62,18 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
                 }
                 Ok(())
             })),
-            on_key_down: Some(Rc::new(move |event| {
-                if reading.key(&event)? {
+            on_key_down: Some(Rc::new(move |ctx, event| {
+                let Ok(model) = key.model() else {
+                    return Ok(true);
+                };
+                let generation = model.generation();
+                // A second native event may arrive before a frame. Settle current filtering
+                // before navigating; otherwise ArrowDown/Enter can choose an old visible row.
+                model.prepare(ctx)?;
+                if !model.valid(generation) || reading.key(&event)? {
                     return Ok(true);
                 }
-                key.model().map_or(Ok(false), |model| model.key(event))
+                model.key(event)
             })),
             ..Default::default()
         },
@@ -77,6 +92,41 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
             && let Some(Some(target)) = reading.focus(event.focused_element())?
         {
             event.request_focus(target);
+        }
+        Ok(())
+    });
+    let c = context.clone();
+    let id = input.id();
+    let peers = chips.clone();
+    input.root.root.on_blurred(ctx, move |event| {
+        let Ok(model) = c.model() else {
+            return Ok(());
+        };
+        if model.0.input.get() != Some(id)
+            || model.0.input_inside_popup.get_val()
+            || !model.config()?.state.open.get_val()
+        {
+            return Ok(());
+        }
+        let Some(next) = event.focused_element() else {
+            return Ok(());
+        };
+        let internal = {
+            let ctx = event.build_context()?;
+            peers.contains(&ctx, next)
+                || ctx.tree.node(next).is_ok_and(|node| {
+                    node.ancestors().any(|node| {
+                        [
+                            model.0.input.get(),
+                            model.0.trigger.get(),
+                            model.0.popup.get(),
+                        ]
+                        .contains(&Some(node.id()))
+                    })
+                })
+        };
+        if !internal {
+            model.request_open(false, ComboboxChangeReason::FocusOut, None)?;
         }
         Ok(())
     });
@@ -104,6 +154,15 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
     let model = context.model()?;
     model.validate_part(ctx, input)?;
     let id = input.id();
+    let inside = ctx
+        .tree
+        .node(id)?
+        .ancestors()
+        .any(|n| Some(n.id()) == model.0.popup.get());
+    if model.0.input_inside_popup.get_val() != inside {
+        model.0.input_inside_popup.set(inside);
+        model.invalidate();
+    }
     model.0.input.set(Some(id));
     model.0.editor.replace(Some((id, input.root.editor_ref())));
     let context = context.clone();
@@ -115,7 +174,9 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
             // only this registration also protects a newer editor from older cleanup.
             model.0.input.set(None);
             model.0.editor.take();
-            model.0.anchor.set_if_changed(None);
+            model.0.input_anchor.set_if_changed(None);
+            model.0.input_visible.set(false);
+            model.publish_anchor();
         }
     });
     Ok(())
@@ -138,6 +199,8 @@ pub(super) fn measure<T: Clone + PartialEq + 'static>(
                 height: bounds.height(),
             }
         });
-        model.0.anchor.set_if_changed(anchor);
+        model.0.input_anchor.set_if_changed(anchor);
+        model.0.input_visible.set(visible);
+        model.publish_anchor();
     }
 }

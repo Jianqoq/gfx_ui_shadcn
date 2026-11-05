@@ -130,6 +130,9 @@ fn main() {
         chip.configure(ctx,&theme,&chips.context(),Default::default()).unwrap();
         chip.content.text("Apple".to_owned());
         assert_ne!(chip.remove_button().id(),chip.id());
+        let mut trigger=widgets::combobox::ComboboxTrigger::<String>::build(ctx).unwrap();
+        trigger.configure_value(ctx,&theme,&context,Default::default(),"Choose fruit").unwrap();
+        assert_ne!(trigger.id(),chips.id());
         let mut bare=widgets::combobox::ComboboxChipsInput::<String>::build(ctx).unwrap();
         bare.configure(ctx,&theme,&context,widgets::input::InputProps {accessible_name:"Fruit",placeholder:""}).unwrap();
         Dialog::<()>::build(ctx).unwrap()

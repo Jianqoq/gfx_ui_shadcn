@@ -181,3 +181,53 @@ fn named_group_data_selectors_match_any_ancestor_not_only_the_nearest_group() {
         );
     });
 }
+
+#[test]
+fn combobox_popup_direct_child_rules_respect_authored_wrappers_and_slot_overrides() {
+    with_build_context(|ctx| {
+        let content = Rect::build(ctx).unwrap();
+        let host = Rect::build(ctx).unwrap();
+        let group = Rect::build(ctx).unwrap();
+        let part = Part::new(ctx, group.as_ref(), Kind::Group).unwrap();
+        let content_data = Provider::new(ctx, content.as_ref()).unwrap();
+        content_data
+            .bind(
+                ctx,
+                &State::new(Attributes::default().with("slot", "combobox-content")),
+            )
+            .unwrap();
+        let group_data = Provider::new(ctx, group.as_ref()).unwrap();
+        let slot = State::new(Attributes::default().with("slot", "input-group"));
+        group_data.bind(ctx, &slot).unwrap();
+        let _assembly = Provider::children_host(ctx, host.as_ref()).unwrap();
+        ctx.tree.set_children(content.id(), &[host.id()]).unwrap();
+        ctx.tree.set_children(host.id(), &[group.id()]).unwrap();
+        part.prepare(ctx).unwrap();
+        assert!(part.facts().get_val().combobox_direct);
+        let authored = Provider::new(ctx, host.as_ref()).unwrap();
+        part.prepare(ctx).unwrap();
+        assert!(
+            !part.facts().get_val().combobox_direct,
+            "an authored wrapper, even without attributes, prevents a direct-child match"
+        );
+        assert!(
+            part.facts().get_val().combobox,
+            "the independent ancestor focus selector still applies"
+        );
+        drop(authored);
+        part.prepare(ctx).unwrap();
+        assert!(part.facts().get_val().combobox_direct);
+        slot.set(Attributes::default().with("slot", "custom-group"));
+        part.prepare(ctx).unwrap();
+        assert!(
+            !part.facts().get_val().combobox_direct,
+            "caller data-slot overrides participate in the selector"
+        );
+        slot.set(Attributes::default().with("slot", "input-group"));
+        part.prepare(ctx).unwrap();
+        assert!(part.facts().get_val().combobox_direct);
+        drop(content_data);
+        part.prepare(ctx).unwrap();
+        assert!(!part.facts().get_val().combobox_direct);
+    });
+}

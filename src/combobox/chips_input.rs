@@ -60,7 +60,10 @@ impl<T: Clone + PartialEq + 'static> ComboboxChipsInput<T> {
             &mut self.inner,
             theme,
             context,
-            props,
+            super::editor::EditorProps {
+                input: props,
+                disabled: None,
+            },
             &self.bindings,
             &self.chips,
         )?;

@@ -97,6 +97,8 @@ fn single_and_multiple_selection_query_close_and_clear_follow_the_browser_oracle
         with_build_context(|ctx| {
             let mut host = Host::build(ctx).unwrap();
             let m = Model::new(ctx, host.root.as_ref()).unwrap();
+            // These oracle phases contain an external editor; an unmounted Source Root defaults to popup input.
+            m.0.input_inside_popup.set(false);
             let state = if multiple {
                 ComboboxState::multiple_values(vec!["Apple".to_owned()])
             } else {
@@ -211,6 +213,8 @@ fn external_selection_publication_updates_single_query_without_opening_the_popup
     with_build_context(|ctx| {
         let mut host = Host::build(ctx).unwrap();
         let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        // These oracle phases contain an external editor; an unmounted Source Root defaults to popup input.
+        m.0.input_inside_popup.set(false);
         let state = ComboboxState::new(None::<String>);
         m.configure(ctx, &state, Default::default(), None, Some("en-US"))
             .unwrap();
@@ -495,4 +499,263 @@ fn chip_delete_cannot_overwrite_selection_published_from_the_highlight_callback(
         );
         assert_eq!(state.value.get_ref().values(), &["Café".to_owned()]);
     });
+}
+
+#[test]
+fn source_render_disabled_override_accepts_editor_queries_and_clear_without_opening() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        model.0.input_inside_popup.set(false);
+        let state = ComboboxState::new(Some("Blueberry".to_owned()));
+        let events = Rc::new(RefCell::new(Vec::new()));
+        let query_events = events.clone();
+        let value_events = events.clone();
+        model
+            .configure(
+                ctx,
+                &state,
+                ComboboxEvents {
+                    on_input_value_change: Some(Rc::new(move |event| {
+                        query_events.borrow_mut().push(('i', event.reason));
+                        Ok(())
+                    })),
+                    on_value_change: Some(Rc::new(move |event| {
+                        value_events.borrow_mut().push(('v', event.reason));
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+                None,
+                Some("en-US"),
+            )
+            .unwrap();
+        let _nodes = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        events.borrow_mut().clear();
+        state.disabled.set(true);
+        assert!(
+            type_query(&model, "Ap").unwrap(),
+            "native editor availability is resolved by the render boundary, not Root query policy"
+        );
+        assert!(!state.open.get_val());
+        assert!(state.selected(&"Blueberry".into()));
+        assert!(type_query(&model, "").unwrap());
+        assert!(state.value.get_ref().is_empty());
+        assert!(!state.open.get_val());
+        assert_eq!(
+            &*events.borrow(),
+            &[
+                ('i', ComboboxChangeReason::InputChange),
+                ('i', ComboboxChangeReason::InputChange),
+                ('v', ComboboxChangeReason::InputClear),
+                ('i', ComboboxChangeReason::InputClear),
+            ]
+        );
+    });
+}
+
+#[test]
+fn typed_selected_label_search_ends_the_bypass_in_both_input_placements() {
+    for inside in [false, true] {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let model = Model::new(ctx, host.root.as_ref()).unwrap();
+            model.0.input_inside_popup.set(inside);
+            let state = ComboboxState::new(Some("Blueberry".to_owned()));
+            model
+                .configure(ctx, &state, Default::default(), None, Some("en-US"))
+                .unwrap();
+            let _nodes = nodes(ctx, &mut host, &model);
+            model.prepare(ctx).unwrap();
+            assert_eq!(
+                model.0.filtered.get_ref().len(),
+                3,
+                "initial selection text is not a typed search, including with a popup input"
+            );
+            type_query(&model, "Blue").unwrap();
+            type_query(&model, "Blueberry").unwrap();
+            model.prepare(ctx).unwrap();
+            assert_eq!(
+                model.0.filtered.get_ref().as_slice(),
+                ["Blueberry"],
+                "typing the selected label must filter in either placement"
+            );
+            for space in [' ', '\u{00a0}', '\u{feff}', '\u{2003}'] {
+                let raw = format!("{space}Blueberry{space}");
+                type_query(&model, &raw).unwrap();
+                model.prepare(ctx).unwrap();
+                assert_eq!(model.0.filtered.get_ref().as_slice(), ["Blueberry"]);
+                assert_eq!(
+                    &*state.input_value.get_ref(),
+                    &raw,
+                    "trim the filter query, never the native editor text"
+                );
+            }
+            model
+                .request_open(false, ComboboxChangeReason::EscapeKey, None)
+                .unwrap();
+            model.complete_close().unwrap();
+            model.prepare(ctx).unwrap();
+            assert_eq!(
+                model.0.filtered.get_ref().len(),
+                3,
+                "close completion resets the search session even with unchanged selected text"
+            );
+        });
+    }
+}
+
+#[test]
+fn custom_filter_receives_the_effective_source_query() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let queries = Rc::new(RefCell::new(Vec::new()));
+        let observed = queries.clone();
+        let state =
+            ComboboxState::new(Some("Blueberry".to_owned())).with_filter(move |_, query| {
+                observed.borrow_mut().push(query.to_owned());
+                true
+            });
+        model
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        let _nodes = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        assert!(!queries.borrow().is_empty());
+        assert!(
+            queries.borrow().iter().all(String::is_empty),
+            "Source passes the bypass query to custom filters as well as the default filter"
+        );
+        queries.borrow_mut().clear();
+        type_query(&model, " bl ").unwrap();
+        model.prepare(ctx).unwrap();
+        assert!(!queries.borrow().is_empty());
+        assert!(queries.borrow().iter().all(|query| query == "bl"));
+    });
+}
+#[test]
+fn filter_query_trims_ecmascript_whitespace_without_changing_editor_state() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = ComboboxState::new(None::<String>);
+        model
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        let _nodes = nodes(ctx, &mut host, &model);
+        for space in [' ', '\u{00a0}', '\u{feff}', '\u{2003}'] {
+            let raw = format!("{space}Apple{space}");
+            type_query(&model, &raw).unwrap();
+            model.prepare(ctx).unwrap();
+            assert_eq!(model.0.filtered.get_ref().as_slice(), ["Apple"]);
+            assert_eq!(&*state.input_value.get_ref(), &raw);
+        }
+        type_query(&model, "\u{0085}Apple\u{0085}").unwrap();
+        model.prepare(ctx).unwrap();
+        assert!(
+            model.0.filtered.get_ref().is_empty(),
+            "ECMAScript does not trim NEL, unlike Rust str::trim"
+        );
+    });
+}
+
+#[test]
+fn navigation_and_enter_wait_for_real_rows_in_the_latest_filtered_collection() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        model.0.input_inside_popup.set(false);
+        let state = ComboboxState::new(None::<String>);
+        let items = State::new(vec![
+            "Apple".to_owned(),
+            "Banana".to_owned(),
+            "Blueberry".to_owned(),
+        ]);
+        model
+            .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))
+            .unwrap();
+        model.prepare(ctx).unwrap();
+        type_query(&model, "bl").unwrap();
+        model.prepare(ctx).unwrap();
+        assert!(key(&model, NamedKey::ArrowDown, false));
+        assert!(
+            key(&model, NamedKey::Enter, false),
+            "Enter belongs to pending navigation while real native rows commit"
+        );
+        let _nodes = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        assert!(state.selected(&"Blueberry".into()));
+        assert!(!state.open.get_val());
+    });
+}
+
+#[test]
+fn a_newer_edit_or_session_change_cancels_pending_option_confirmation() {
+    for change in [
+        "edit",
+        "close",
+        "external-close-reopen",
+        "external-query",
+        "external-selection",
+        "reconfigure",
+        "disable",
+        "retire",
+    ] {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let model = Model::new(ctx, host.root.as_ref()).unwrap();
+            let state = ComboboxState::new(None::<String>);
+            let items = State::new(vec!["Apple".to_owned(), "Blueberry".to_owned()]);
+            model
+                .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))
+                .unwrap();
+            model.prepare(ctx).unwrap();
+            type_query(&model, "bl").unwrap();
+            model.prepare(ctx).unwrap();
+            key(&model, NamedKey::ArrowDown, false);
+            key(&model, NamedKey::Enter, false);
+            assert!(model.0.pending_enter.get().is_some());
+            match change {
+                "edit" => {
+                    type_query(&model, "ap").unwrap();
+                }
+                "close" => {
+                    model
+                        .request_open(false, ComboboxChangeReason::EscapeKey, None)
+                        .unwrap();
+                }
+                "external-query" => state.input_value.set("ap".into()),
+                "external-selection" => state
+                    .value
+                    .set(ComboboxSelection::Single(Some("Apple".into()))),
+                "external-close-reopen" => {
+                    state.open.set(false);
+                    state.open.set(true);
+                }
+                "reconfigure" => {
+                    model
+                        .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))
+                        .unwrap();
+                }
+                "disable" => state.disabled.set(true),
+                "retire" => model.retire(),
+                _ => unreachable!(),
+            }
+            if change != "retire" {
+                let _nodes = nodes(ctx, &mut host, &model);
+                model.prepare(ctx).unwrap();
+            }
+            if change == "external-selection" {
+                assert!(state.selected(&"Apple".into()), "newer selection must win");
+            } else {
+                assert!(
+                    state.value.get_ref().is_empty(),
+                    "obsolete confirmation after {change}"
+                );
+            }
+            assert!(model.0.pending_enter.get().is_none());
+        });
+    }
 }

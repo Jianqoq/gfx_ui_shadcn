@@ -4,7 +4,7 @@
   "sources": {
     "reference/combobox-trigger.html": "1fea1cadd2be43fa800bea7b88b3576e6874fb63ceb937de45b89a281b943747",
     "reference/combobox-trigger.tsx": "2c360d2c3a42e5aa0fb52c6606d1226f87f553bb87de37c24a9c800547c6758c",
-    "reference/capture-combobox-trigger.mjs": "e7e3b7e77406d33c409f73d7304b491754139a11fe2fd71c150c0d9d4421f676",
+    "reference/capture-combobox-trigger.mjs": "4fed6cd189be7d16956de2ef1b774db9ba3311147ba708a98b364c89a24dc46d",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "upstream/base/combobox.tsx": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
@@ -255,7 +255,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-light-embedded-keyboard-open.png",
+          "frameSha256": "134baa5e1570e607f0ee46347005feaaae256510461ae0d456d4af39e9c4c49c"
         },
         {
           "op": "filter",
@@ -701,6 +703,291 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 62,
+                "width": 298,
+                "height": 92
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 66,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 94,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 122,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 62,
+                "width": 298,
+                "height": 36
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 66,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-light-embedded-search-trimmed.png",
+          "frameSha256": "30cfb9d30e9bc33c8fa600cd755bcb1550d404cc5c2ee675d73fe245f5dca40c"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -742,9 +1029,19 @@
                 "list-navigation"
               ],
               [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
               ]
             ],
             "focused": "input",
@@ -1258,10 +1555,579 @@
             "popup": null,
             "options": []
           }
+        },
+        {
+          "op": "disabled-type",
+          "state": {
+            "value": null,
+            "query": "Ap",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "Ap",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Ap"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "disabled-clear",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-change"
+              ],
+              [
+                "value",
+                null,
+                "input-clear"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 62,
+                "width": 298,
+                "height": 92
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 66,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 94,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 122,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "Banana",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Banana"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "Apple",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ],
+              [
+                "input",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Apple",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Apple"
+            },
+            "popup": null,
+            "options": []
+          }
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-light-embedded.png",
-      "frameSha256": "1507ffa5f35189ffd4a9b8c1566e2a5704294345399d2687c8a52925f50462f9"
+      "frameSha256": "4857e7bda1c6aa79e358a1a43630b3b1df3dee70df1dcc312aa8146ea69c1aa4"
     },
     {
       "style": "nova",
@@ -1462,7 +2328,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-light-popup-keyboard-open.png",
+          "frameSha256": "e1e50777650e4bd4815c2cc4e5a2df2596b77b632f5c3cb87913a62f919d2d43"
         },
         {
           "op": "filter",
@@ -1891,6 +2759,277 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 72
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 72
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-light-popup-search-trimmed.png",
+          "frameSha256": "c3a86fd23688ee3e5b2b4c2631dadf75085ec9fa1c640beac3f2b43129055706"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -1932,9 +3071,24 @@
                 "list-navigation"
               ],
               [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
               ]
             ],
             "focused": "trigger",
@@ -2088,6 +3242,188 @@
           }
         },
         {
+          "op": "pointer-close",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "pointer-reopen",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
+              [
+                "open",
+                true,
+                "trigger-press"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_h_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 128
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 130,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 158,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
           "op": "resize-open",
           "state": {
             "value": null,
@@ -2098,6 +3434,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -2131,7 +3477,7 @@
               "value": ""
             },
             "input": {
-              "id": "base-ui-_r_d_",
+              "id": "base-ui-_r_h_",
               "box": {
                 "x": 29,
                 "y": 66,
@@ -2224,6 +3570,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -2357,6 +3713,326 @@
               "hasPopup": "dialog",
               "controls": null,
               "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_l_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 128
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 130,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 158,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Apple",
               "value": ""
             },
             "input": null,
@@ -2366,7 +4042,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-light-popup.png",
-      "frameSha256": "85ac17dd8ef5e87a05deb76f51bad7fb884cd6a0e1255f6b2654e18d9df92b34"
+      "frameSha256": "a6f62854618dfad2bb23eb3b16e7515448d5191c24ed25b2a936e624193e7190"
     },
     {
       "style": "nova",
@@ -2601,7 +4277,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-dark-embedded-keyboard-open.png",
+          "frameSha256": "13b4ab704ce365722d0e65e62b8d7e4968002959f9bd0c0888cfadead4cb66ac"
         },
         {
           "op": "filter",
@@ -3047,6 +4725,291 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 62,
+                "width": 298,
+                "height": 92
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 66,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 94,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 122,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 62,
+                "width": 298,
+                "height": 36
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 66,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-dark-embedded-search-trimmed.png",
+          "frameSha256": "4ac4adb384783dec9d88a427ea70b901746943d0dcd300237c0204453830438e"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -3088,9 +5051,19 @@
                 "list-navigation"
               ],
               [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
               ]
             ],
             "focused": "input",
@@ -3604,10 +5577,579 @@
             "popup": null,
             "options": []
           }
+        },
+        {
+          "op": "disabled-type",
+          "state": {
+            "value": null,
+            "query": "Ap",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "Ap",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Ap"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "disabled-clear",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-change"
+              ],
+              [
+                "value",
+                null,
+                "input-clear"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 62,
+                "width": 298,
+                "height": 92
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 66,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 94,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 122,
+                  "width": 290,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "Banana",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Banana"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "Apple",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ],
+              [
+                "input",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 64,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Apple",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Apple"
+            },
+            "popup": null,
+            "options": []
+          }
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-dark-embedded.png",
-      "frameSha256": "dec9c9be816deb8c683ae4c198d40fd7f4de8f07a9478d5e3266a1adf26ceb77"
+      "frameSha256": "d4e50ea6f91e775d28eaba7cf5d815c718a4345bb788749ced3838b81aedd802"
     },
     {
       "style": "nova",
@@ -3808,7 +6350,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-dark-popup-keyboard-open.png",
+          "frameSha256": "cc13adb3841cf389aaec31e15a3cf38c0b724ed38dad5b51371833ac5b84ff38"
         },
         {
           "op": "filter",
@@ -4237,6 +6781,277 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 72
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 72
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-nova-dark-popup-search-trimmed.png",
+          "frameSha256": "34ea11397e34525276f733497fbe4c8d37cde607eec4eb02b28da0786c9e6fe2"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -4278,9 +7093,24 @@
                 "list-navigation"
               ],
               [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
               ]
             ],
             "focused": "trigger",
@@ -4434,6 +7264,188 @@
           }
         },
         {
+          "op": "pointer-close",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "pointer-reopen",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
+              [
+                "open",
+                true,
+                "trigger-press"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_h_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 128
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 130,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 158,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
           "op": "resize-open",
           "state": {
             "value": null,
@@ -4444,6 +7456,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -4477,7 +7499,7 @@
               "value": ""
             },
             "input": {
-              "id": "base-ui-_r_d_",
+              "id": "base-ui-_r_h_",
               "box": {
                 "x": 29,
                 "y": 66,
@@ -4570,6 +7592,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -4703,6 +7735,326 @@
               "hasPopup": "dialog",
               "controls": null,
               "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_l_",
+              "box": {
+                "x": 29,
+                "y": 66,
+                "width": 290,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 128
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 130,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 158,
+                  "width": 300,
+                  "height": 28
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Apple",
               "value": ""
             },
             "input": null,
@@ -4712,7 +8064,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-dark-popup.png",
-      "frameSha256": "e0e0a9c865bb2e86e12caaf71774d8f40c4f1aef213bb2961ece8b6513a4115c"
+      "frameSha256": "56cd553b9bf6c9e01e093d6410a49889653fb3f19c6e4439245fb0e8255eb8cb"
     },
     {
       "style": "vega",
@@ -4947,7 +8299,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-light-embedded-keyboard-open.png",
+          "frameSha256": "0f16aab48433954e1d0e4416cd0b3563df08f0f66f31ff9c2918e801736885ac"
         },
         {
           "op": "filter",
@@ -5393,6 +8747,291 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 66,
+                "width": 298,
+                "height": 104
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 70,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 102,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 134,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 66,
+                "width": 298,
+                "height": 40
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 70,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-light-embedded-search-trimmed.png",
+          "frameSha256": "19090c4465126515a70e30ba73d5ef157211a60b94c2af7e8e768a87d936c9ad"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -5434,9 +9073,19 @@
                 "list-navigation"
               ],
               [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
               ]
             ],
             "focused": "input",
@@ -5950,10 +9599,579 @@
             "popup": null,
             "options": []
           }
+        },
+        {
+          "op": "disabled-type",
+          "state": {
+            "value": null,
+            "query": "Ap",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "Ap",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Ap"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "disabled-clear",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-change"
+              ],
+              [
+                "value",
+                null,
+                "input-clear"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 66,
+                "width": 298,
+                "height": 104
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 70,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 102,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 134,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "Banana",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Banana"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "Apple",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ],
+              [
+                "input",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Apple",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Apple"
+            },
+            "popup": null,
+            "options": []
+          }
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-light-embedded.png",
-      "frameSha256": "7dee126954bc6e12ff60c9791389c6da89fad91a3b1584fd6cd9cfdd221f37a9"
+      "frameSha256": "f1e659327c46d8b534144732829155d2de678b747f112182b1d83883752c9e94"
     },
     {
       "style": "vega",
@@ -6154,7 +10372,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-light-popup-keyboard-open.png",
+          "frameSha256": "5f922eeea47410d2e8770cdc20229be0e395cc74e660bc546ef231d11c4fda43"
         },
         {
           "op": "filter",
@@ -6583,6 +10803,277 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 76
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 76
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-light-popup-search-trimmed.png",
+          "frameSha256": "9c1df440e70bc3badbdfb7a297f8d40d84a3089cfaf3f5d9c616c4cb8737ace9"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -6624,9 +11115,24 @@
                 "list-navigation"
               ],
               [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
               ]
             ],
             "focused": "trigger",
@@ -6780,6 +11286,188 @@
           }
         },
         {
+          "op": "pointer-close",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "pointer-reopen",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
+              [
+                "open",
+                true,
+                "trigger-press"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_h_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 140
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 166,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
           "op": "resize-open",
           "state": {
             "value": null,
@@ -6790,6 +11478,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -6823,7 +11521,7 @@
               "value": ""
             },
             "input": {
-              "id": "base-ui-_r_d_",
+              "id": "base-ui-_r_h_",
               "box": {
                 "x": 29,
                 "y": 64,
@@ -6916,6 +11614,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -7049,6 +11757,326 @@
               "hasPopup": "dialog",
               "controls": null,
               "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_l_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 140
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 166,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Apple",
               "value": ""
             },
             "input": null,
@@ -7058,7 +12086,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-light-popup.png",
-      "frameSha256": "85ac17dd8ef5e87a05deb76f51bad7fb884cd6a0e1255f6b2654e18d9df92b34"
+      "frameSha256": "a6f62854618dfad2bb23eb3b16e7515448d5191c24ed25b2a936e624193e7190"
     },
     {
       "style": "vega",
@@ -7293,7 +12321,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-dark-embedded-keyboard-open.png",
+          "frameSha256": "20e95feba145e35feec5ace1a42a7665ca21f46b3b53e7e1b477a52f85a6888e"
         },
         {
           "op": "filter",
@@ -7739,6 +12769,291 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 66,
+                "width": 298,
+                "height": 104
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 70,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 102,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 134,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 66,
+                "width": 298,
+                "height": 40
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 70,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-dark-embedded-search-trimmed.png",
+          "frameSha256": "f88253bb489e5ff08a9da95d44b7055a5c5ad68de55cace13e7b37f4a42f2d9b"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -7780,9 +13095,19 @@
                 "list-navigation"
               ],
               [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
               ]
             ],
             "focused": "input",
@@ -8296,10 +13621,579 @@
             "popup": null,
             "options": []
           }
+        },
+        {
+          "op": "disabled-type",
+          "state": {
+            "value": null,
+            "query": "Ap",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "Ap",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Ap"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "disabled-clear",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-change"
+              ],
+              [
+                "value",
+                null,
+                "input-clear"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": true,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "",
+              "box": {
+                "x": 25,
+                "y": 66,
+                "width": 298,
+                "height": 104
+              },
+              "role": "presentation",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 70,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 29,
+                  "y": 102,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 134,
+                  "width": 290,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": ""
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "Banana",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Banana"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "Apple",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "input",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ],
+              [
+                "input",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "Apple",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 25,
+                "y": 24,
+                "width": 270,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "listbox",
+              "controls": null,
+              "text": "",
+              "value": "Apple"
+            },
+            "popup": null,
+            "options": []
+          }
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-dark-embedded.png",
-      "frameSha256": "d5d47f7c848357d81fda5a18bf7c3f01f15ae75e7e0777efc44813ff956b42da"
+      "frameSha256": "11ecf2dc03543b3ae60a6f872ffa090e0bae5ad023cc5e0034974da7ec864d77"
     },
     {
       "style": "vega",
@@ -8500,7 +14394,9 @@
                 "highlighted": false
               }
             ]
-          }
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-dark-popup-keyboard-open.png",
+          "frameSha256": "d2ecd03f579c471f8c7d8223cf200378460ba143f49638e02be78f8061cf6cca"
         },
         {
           "op": "filter",
@@ -8929,6 +14825,277 @@
           }
         },
         {
+          "op": "search-selected",
+          "state": {
+            "value": "Blueberry",
+            "query": "Blueberry",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": "Blueberry"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 76
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "search-trimmed",
+          "state": {
+            "value": "Blueberry",
+            "query": " ﻿Blueberry ﻿",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "bl",
+                "input-change"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "item-press"
+              ],
+              [
+                "open",
+                false,
+                "item-press"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_9_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": " ﻿Blueberry ﻿"
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 76
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "Blueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "true",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          },
+          "frame": "artifacts/browser-combobox-trigger-vega-dark-popup-search-trimmed.png",
+          "frameSha256": "e26e1f6404a19f028a426892aa6a5a390ba18173db59e3a77cb14af4cb3e0653"
+        },
+        {
           "op": "escape",
           "state": {
             "value": "Blueberry",
@@ -8970,9 +15137,24 @@
                 "list-navigation"
               ],
               [
+                "input",
+                "Blueberry",
+                "input-change"
+              ],
+              [
+                "input",
+                " ﻿Blueberry ﻿",
+                "input-change"
+              ],
+              [
                 "open",
                 false,
                 "escape-key"
+              ],
+              [
+                "input",
+                "",
+                "input-clear"
               ]
             ],
             "focused": "trigger",
@@ -9126,6 +15308,188 @@
           }
         },
         {
+          "op": "pointer-close",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "pointer-reopen",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
+              [
+                "open",
+                true,
+                "trigger-press"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_h_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 140
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 166,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
           "op": "resize-open",
           "state": {
             "value": null,
@@ -9136,6 +15500,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -9169,7 +15543,7 @@
               "value": ""
             },
             "input": {
-              "id": "base-ui-_r_d_",
+              "id": "base-ui-_r_h_",
               "box": {
                 "x": 29,
                 "y": 64,
@@ -9262,6 +15636,16 @@
             "ownDisabled": false,
             "width": 360,
             "events": [
+              [
+                "open",
+                true,
+                "trigger-press"
+              ],
+              [
+                "open",
+                false,
+                "trigger-press"
+              ],
               [
                 "open",
                 true,
@@ -9401,10 +15785,330 @@
             "popup": null,
             "options": []
           }
+        },
+        {
+          "op": "tab-open",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ]
+            ],
+            "focused": "input",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "base-ui-_r_0_-popup",
+                  "slot": "combobox-content",
+                  "name": "content",
+                  "role": "dialog"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "dialog",
+              "controls": "base-ui-_r_0_-popup",
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": {
+              "id": "base-ui-_r_l_",
+              "box": {
+                "x": 29,
+                "y": 64,
+                "width": 290,
+                "height": 36
+              },
+              "role": "combobox",
+              "controlTargets": [
+                {
+                  "id": "_r_1_",
+                  "slot": "combobox-list",
+                  "name": null,
+                  "role": "listbox"
+                }
+              ],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "true",
+              "hasPopup": "listbox",
+              "controls": "_r_1_",
+              "text": "",
+              "value": ""
+            },
+            "popup": {
+              "id": "base-ui-_r_0_-popup",
+              "box": {
+                "x": 24,
+                "y": 62,
+                "width": 308,
+                "height": 140
+              },
+              "role": "dialog",
+              "controlTargets": [],
+              "tabIndex": -1,
+              "disabled": false,
+              "expanded": null,
+              "hasPopup": null,
+              "controls": null,
+              "text": "AppleBananaBlueberry",
+              "value": null
+            },
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 102,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": "true",
+                "highlighted": false
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 166,
+                  "width": 300,
+                  "height": 32
+                },
+                "selected": "false",
+                "disabled": null,
+                "highlighted": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "tab-out",
+          "state": {
+            "value": null,
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "focus-out"
+              ]
+            ],
+            "focused": "outside",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Choose fruit",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-disabled-label",
+          "state": {
+            "value": "Banana",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Banana",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-cycle",
+          "state": {
+            "value": "Blueberry",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Blueberry",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
+        },
+        {
+          "op": "typeahead-after-reopen",
+          "state": {
+            "value": "Apple",
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "ownDisabled": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                "Banana",
+                "none"
+              ],
+              [
+                "value",
+                "Blueberry",
+                "none"
+              ],
+              [
+                "open",
+                true,
+                "list-navigation"
+              ],
+              [
+                "open",
+                false,
+                "escape-key"
+              ],
+              [
+                "value",
+                "Apple",
+                "none"
+              ]
+            ],
+            "focused": "trigger",
+            "trigger": {
+              "id": "base-ui-_r_0_",
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "combobox",
+              "controlTargets": [],
+              "tabIndex": 0,
+              "disabled": false,
+              "expanded": "false",
+              "hasPopup": "dialog",
+              "controls": null,
+              "text": "Apple",
+              "value": ""
+            },
+            "input": null,
+            "popup": null,
+            "options": []
+          }
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-dark-popup.png",
-      "frameSha256": "e0e0a9c865bb2e86e12caaf71774d8f40c4f1aef213bb2961ece8b6513a4115c"
+      "frameSha256": "56cd553b9bf6c9e01e093d6410a49889653fb3f19c6e4439245fb0e8255eb8cb"
     }
   ]
 }

@@ -72,13 +72,25 @@ impl InputGroup {
                 if f.textarea || f.block_start || f.block_end {
                     taffy::Dimension::auto()
                 } else {
-                    taffy::Dimension::length(if style.get_val() == Style::Nova {
-                        32.0
-                    } else {
-                        36.0
-                    })
+                    taffy::Dimension::length(
+                        if f.combobox_direct || style.get_val() == Style::Nova {
+                            32.0
+                        } else {
+                            36.0
+                        },
+                    )
                 }
             }));
+        // These are the pinned content > input-group rules, not ancestor-wide offsets.
+        let f = facts.clone();
+        let margin = b.cell([f.dependency()], move || {
+            taffy::LengthPercentageAuto::length(if f.get_val().combobox_direct { 4. } else { 0. })
+        });
+        self.root
+            .margin_left(&margin)
+            .margin_right(&margin)
+            .margin_top(&margin)
+            .margin_bottom(px(0.));
         let f = facts.clone();
         let style = theme.style.clone();
         self.root
@@ -129,15 +141,16 @@ impl InputGroup {
             },
         ));
         let style = theme.style.clone();
+        let f = facts.clone();
         self.root.surface_mut().shadow(
-            &b.cell([style.dependency()], move || {
-                RectShadow::new(0.0, 1.0, 1.0)
-                    .outer()
-                    .strength(if style.get_val() == Style::Vega {
+            &b.cell([style.dependency(), f.dependency()], move || {
+                RectShadow::new(0.0, 1.0, 1.0).outer().strength(
+                    if style.get_val() == Style::Vega && !f.get_val().combobox_direct {
                         1.0
                     } else {
                         0.0
-                    })
+                    },
+                )
             }),
             Color::rgba(0, 0, 0, 0.05),
         );
@@ -150,7 +163,7 @@ fn palette(t: Tokens, style: Style, f: Structure) -> ControlColors {
     ControlColors {
         background: if f.disabled && style == Style::Nova {
             alpha(t.input, if dark { 0.8 } else { 0.5 })
-        } else if dark {
+        } else if dark || f.combobox_direct {
             alpha(t.input, 0.3)
         } else {
             Color::TRANSPARENT
@@ -164,6 +177,8 @@ fn palette(t: Tokens, style: Style, f: Structure) -> ControlColors {
             // The installed ancestor rule has lower specificity than the descendant rules.
             // Native default parent borders use the shared theme border token.
             t.border
+        } else if f.combobox_direct {
+            alpha(t.input, 0.3)
         } else {
             t.input
         },

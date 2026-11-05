@@ -21,6 +21,8 @@ pub struct ComboboxInputProps<'a> {
     pub placeholder: &'a str,
     pub show_trigger: bool,
     pub show_clear: bool,
+    /// Like the pinned styled render, native disabled defaults to false rather than Root disabled.
+    pub disabled: Option<&'a gfx_ui::var::StateCell<bool>>,
 }
 impl Default for ComboboxInputProps<'_> {
     fn default() -> Self {
@@ -29,6 +31,7 @@ impl Default for ComboboxInputProps<'_> {
             placeholder: "",
             show_trigger: true,
             show_clear: false,
+            disabled: None,
         }
     }
 }
@@ -56,7 +59,7 @@ pub struct ComboboxInput<T: Clone + PartialEq + 'static = String> {
     published: bool,
     visible: bool,
 }
-const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
+pub(super) const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
 pub(super) const CLOSE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>"#;
 impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
     pub fn editor_mut(&mut self) -> &mut InputGroupInput {
@@ -102,7 +105,8 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
             && let Some(c) = &self.context
             && let Ok(m) = c.model()
         {
-            m.0.anchor.set_if_changed(None);
+            m.0.input_anchor.set_if_changed(None);
+            m.publish_anchor();
         }
         Ok(self.visible)
     }
@@ -136,14 +140,18 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         let state = model.config()?.state;
         self.bindings.clear();
         self.inner.root.configure(ctx, theme)?;
+        self.inner.root.width(gfx_ui::lib::taffy::Dimension::auto());
         super::editor::configure(
             ctx,
             &mut self.inner.input.root,
             theme,
             context,
-            crate::input::InputProps {
-                accessible_name: props.accessible_name,
-                placeholder: props.placeholder,
+            super::editor::EditorProps {
+                input: crate::input::InputProps {
+                    accessible_name: props.accessible_name,
+                    placeholder: props.placeholder,
+                },
+                disabled: Some(&props.disabled.cloned().unwrap_or_default()),
             },
             &self.bindings,
             &self.chips,
@@ -248,6 +256,21 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
                     gfx_ui::lib::taffy::Display::None
                 }
             }));
+        // Source conditionals omit these elements entirely. CSS hiding alone would leave
+        // an absent button in the addon's direct-child selector and retain its negative margin.
+        let trigger_presence = crate::data::Presence::new(
+            ctx,
+            self.inner.trigger.as_ref(),
+            &gfx_ui::var::StateCell::new(props.show_trigger),
+        )?;
+        self.bindings.on_retire(move || drop(trigger_presence));
+        let has = model.0.view.has_value.clone();
+        let clear_present = self.bindings.cell([has.dependency()], move || {
+            props.show_clear && has.get_val()
+        });
+        let clear_presence =
+            crate::data::Presence::new(ctx, self.inner.clear.as_ref(), clear_present.as_state())?;
+        self.bindings.on_retire(move || drop(clear_presence));
         // Source group-has observes a mounted clear part, not the showClear declaration.
         let has = model.0.view.has_value.clone();
         self.inner

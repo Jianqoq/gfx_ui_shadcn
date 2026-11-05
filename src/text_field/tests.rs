@@ -208,7 +208,7 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
             text.editing_handle(),
             Mode::SingleLine,
             TextFieldEvents {
-                on_key_down: Some(Rc::new(move |event| {
+                on_key_down: Some(Rc::new(move |_, event| {
                     log.borrow_mut().push((
                         event.value.to_owned(),
                         event.composing,
@@ -227,6 +227,7 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
         assert!(
             model
                 .intercept_key(
+                    ctx,
                     &gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Enter),
                     Default::default()
                 )
@@ -238,6 +239,7 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
         assert!(
             !model
                 .intercept_key(
+                    ctx,
                     &gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::ArrowDown),
                     Default::default()
                 )

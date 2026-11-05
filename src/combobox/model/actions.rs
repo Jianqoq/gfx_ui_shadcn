@@ -50,10 +50,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             ComboboxSelection::Single(Some(v)) => (c.state.label)(v),
             _ => String::new(),
         };
+        // An enabled rendered editor may clear selection under a disabled Root. Choosing an
+        // option still requires Root availability; Source onChange owns this input-clear path.
         if !self.current(token)
             || !propose(&next, reason, source, c.events.on_value_change.as_ref())?
             || !self.current(token)
-            || !c.state.available()
+            || (!c.state.available() && reason != ComboboxChangeReason::InputClear)
         {
             return Ok(false);
         }
@@ -63,7 +65,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if !c.state.controlled_value && c.state.value.revision() == revision {
             c.state.value.set_if_changed(next.clone());
         }
-        if !next.multiple() && !self.0.input_inside_popup.get() {
+        if !next.multiple() && !self.0.input_inside_popup.get_val() {
             self.query(label, reason, source, token)?;
         }
         self.invalidate();
@@ -96,7 +98,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if !next
             && c.state.multiple()
             && !c.state.input_value.get_ref().is_empty()
-            && (!self.0.input_inside_popup.get() || c.state.inline.get_val())
+            && (!self.0.input_inside_popup.get_val() || c.state.inline.get_val())
         {
             self.query(
                 String::new(),
@@ -115,6 +117,19 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.opening.set(true);
         } else {
             self.set_active(None, ComboboxChangeReason::None, source)?;
+            if self.current(token)
+                && self.0.input_inside_popup.get_val()
+                && !matches!(
+                    reason,
+                    ComboboxChangeReason::OutsidePress | ComboboxChangeReason::FocusOut
+                )
+            {
+                self.queue_focus(
+                    false,
+                    self.0.input.get(),
+                    !matches!(source, Some(ActivationSource::Pointer { .. })),
+                );
+            }
         }
         self.invalidate();
         Ok(self.current(token))
@@ -132,9 +147,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn editor_input(&self, next: &str) -> anyhow::Result<bool> {
         let c = self.config()?;
-        if !c.state.available() {
-            return Ok(false);
-        }
+        // The native render owns physical editing availability. Source onChange accepts
+        // its query even when Root is disabled; Root policy still prevents opening/choosing.
         let token = self.begin();
         let revision = c.state.input_value.revision();
         if !propose(
@@ -169,7 +183,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     fn input_policy(&self, next: &str, token: (u64, u64)) -> anyhow::Result<bool> {
         let c = self.config()?;
-        self.0.query_changed.set(!next.trim().is_empty());
+        // A newer edit supersedes a key intent waiting on rows from the previous query.
+        self.0.pending_navigation.set(None);
+        self.0.pending_enter.set(None);
+        let has_query = !search_text(next).is_empty();
+        self.0.query_changed.set(has_query);
+        if has_query {
+            self.0.query_changed_after_open.set(true);
+        }
         if next.is_empty() && !c.state.multiple() && !c.state.value.get_ref().is_empty() {
             self.value(
                 ComboboxSelection::Single(None),
@@ -184,10 +205,22 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if c.state.auto_highlight.get_val() == AutoHighlight::Never {
             self.set_active(None, ComboboxChangeReason::Keyboard, None)?;
         }
-        if !next.trim().is_empty() {
+        if has_query {
             self.open(true, ComboboxChangeReason::InputChange, None, token)?;
         }
         Ok(self.current(token))
+    }
+    pub fn typeahead_choose(&self, value: T) -> anyhow::Result<bool> {
+        let state = self.config()?.state;
+        if !state.available() || state.multiple() || state.open.get_val() {
+            return Ok(false);
+        }
+        self.value(
+            ComboboxSelection::Single(Some(value)),
+            ComboboxChangeReason::None,
+            None,
+            self.begin(),
+        )
     }
     pub fn choose(&self, item: T, source: Option<ActivationSource>) -> anyhow::Result<bool> {
         let c = self.config()?;
@@ -195,7 +228,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(false);
         }
         let token = self.begin();
-        let was_filtering = !c.state.input_value.get_ref().trim().is_empty();
+        let was_filtering = !search_text(&c.state.input_value.get_ref()).is_empty();
         let multiple = c.state.multiple();
         let next = c.state.next_selection(item);
         if !self.current(token)
@@ -205,7 +238,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         if multiple {
             if was_filtering {
-                if self.0.input_inside_popup.get() {
+                if self.0.input_inside_popup.get_val() {
                     self.query(
                         String::new(),
                         ComboboxChangeReason::InputClear,
@@ -288,8 +321,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if c.state.open.get_val() {
             return Ok(());
         }
+        if self.0.query_changed_after_open.replace(false) {
+            self.invalidate();
+        }
         let token = self.begin();
-        let text = if c.state.multiple() || self.0.input_inside_popup.get() {
+        let text = if c.state.multiple() || self.0.input_inside_popup.get_val() {
             String::new()
         } else {
             c.state.display_value()
