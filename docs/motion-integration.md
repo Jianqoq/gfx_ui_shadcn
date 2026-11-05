@@ -94,14 +94,8 @@ Right, final release, cancellation and failed hit geometry clearing the prior ta
 regressions cover duplicate/Other events, snapshots, callback errors/panics, copied dispatches,
 owner/window lifetime and disabled-owner cleanup. The published input commit passes 1,414 Core
 Release tests including doctests (one existing ignore), formatting and strict all-target Release
-Clippy. This is a shared input seam for Slider and Motion while_tap. Slider's adapter and its
-complete paint/interaction acceptance remain in progress.
-
-The paint oracle also exposed a separate bounds issue: under disabled Control opacity, the
-native visual reports hover=true, pressed=true and ring width 3, yet its outside pixels remain
-background. The tagged one-shot diagnosis is saved in artifacts/slider-press-debug.log and the
-probe has been removed from source. Investigate opacity/effect bounds rather than forcing
-component layout or expanding its semantic bounds to hide the clipping.
+Clippy. This is a shared input seam for Slider and Motion while_tap. Slider's adapter and its paint/interaction acceptance are maintained by the component port;
+Motion preserves this input seam.
 
 The input follow-up `2fe48ec3709d995431abbbb61cbadfea28329c0e` coalesces hover refresh
 after uncaptured move/wheel handlers change hit geometry. Primary draggable capture retains its
@@ -145,7 +139,7 @@ PointerEvents inheritance/Auto overrides and physical portal hit boundaries. It
 changes no animation interfaces. The input work remains isolated from the separate
 Motion worktree and uses an ordinary published Git pin, without path overrides.
 
-The Motion work confirms an unpublished BrushTrack::with_interpolator hook taking
+Core also exposes a BrushTrack::with_interpolator hook taking
 `fn(&Brush, &Brush, f64) -> Result<Brush, BrushInterpolationError>`. Explicit CSS
 premultiplied OKLab interpolation must remain selected by the CSS adapter rather
 than being replaced by Motion's default color algorithm. Local progress/easing
@@ -168,3 +162,19 @@ published as one sparse layout placement and clearing either preserves the other
 retain the default fast path. This is a renderer projection into official Taffy, not a Taffy fork,
 coordinate compensation, hostless wrapper or Motion API change. Marker line slots are cleared
 when that variant stops generating boxes.
+
+## Migration validation
+
+The published renderer pin includes Motion execution and all cooperating Core commits through
+`756415e7`, including Attachment's dashed borders. All867 release tests pass (432 library tests,
+component integrations and CLI tests), with3 pre-existing official-Taffy ignores. The CLI test
+installs every available component into an independent workspace and compiles/runs that consumer
+with warnings denied. Pinned source-oracle files are hash checked before the component suites;
+prepared reference/node_modules and reference/generated files are development inputs, never
+installed Rust implementation or runtime dependencies.
+
+Paused seeks use the shared frame to publish once, retain failed output for retry and become
+idle after acceptance. Native bindings preserve pause state; terminal seek completion occurs
+when resumed. Accordion and loading tests use these public controls rather than editing retired
+private clock fields. The application/navigation integration separately verifies initial endpoint
+coherence, live font changes and window/owner teardown.

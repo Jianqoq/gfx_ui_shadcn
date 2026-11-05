@@ -303,7 +303,14 @@ fn main() -> anyhow::Result<()> {
                                 b.height.ceil() as u32,
                             ))
                             .await?;
-                        let darkest = capture.rgba8().chunks_exact(4).map(|p| p[0]).min().unwrap();
+                        let darkest = capture
+                            .rgba8()
+                            .as_chunks::<4>()
+                            .0
+                            .iter()
+                            .map(|p| p[0])
+                            .min()
+                            .unwrap();
                         anyhow::ensure!(
                             darkest > 90,
                             "{id} lost group opacity: darkest red channel {darkest}"
