@@ -260,3 +260,15 @@ controls still consume the authored metadata. The four-theme source/native matri
 covers 36 states, 108 real pointer attempts and four actual Tab/Enter sequences,
 with zero differences. See [Field metadata](field-metadata.md) for root cause,
 source hashes, regressions, evidence and the separate Label fidelity gates.
+
+
+## FieldLabel native availability and wrapped focus — 2026-11-04
+
+The named Field metadata selector no longer disables FieldLabel's generic root.
+Independent controls keep pointer, Tab and activation behavior, and native flags
+and actual FieldSet ancestry still govern disabled controls. Wrapped labels also
+retain the source's focus border/ring around an enabled descendant when Field
+metadata is disabled. The 12-scene official/native matrix, failed-first regressions,
+108 states, 216 pointer attempts and eight focus-paint samples are documented in
+[FieldLabel metadata and focus](field-label.md). Generic Label pointer-events-none
+and complete component fidelity remain open.

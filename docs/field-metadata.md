@@ -43,10 +43,9 @@ native input suppression. The fixture never substitutes booleans for real input.
 The durable evidence and selected settled frames are in
 [screenshots/field-metadata.json](screenshots/field-metadata.json). The scope excludes
 full raster equality, Field geometry and Label pointer-events-none behavior. Label
-and FieldLabel still need separate acceptance. The pinned generated FieldLabel
-recipe uses group-data-[disabled=true]/field:opacity-50, but does not add a
-pointer-events rule for that named Field group: its current root availability gate
-must also be removed and tested. The standalone Label's generic disabled-group
-selector really does use pointer-events-none; that path needs pointer-only/focus
-acceptance, including physical portals and explicit child pointer overrides. No component is promoted to
+and FieldLabel have distinct rules. The subsequent [FieldLabel checkpoint](field-label.md)
+removes its incorrect root gate and verifies native focus/actions and wrapped focus
+paint. The standalone Label's generic disabled-group selector really does use
+pointer-events-none; that path still needs pointer-only/focus acceptance, including
+physical portals and explicit child pointer overrides. No component is promoted to
 verified, and this checkpoint does not claim completion of the whole port or App migration.

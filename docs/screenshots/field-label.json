@@ -1,0 +1,54 @@
+{
+  "native_scenes": 12,
+  "native_states": 108,
+  "native_pointer_attempts": 216,
+  "native_keyboard_sequences": 12,
+  "source_scenes": 12,
+  "full_matrix_complete": true,
+  "differences": [],
+  "focus_paint_differences": [],
+  "focus_paint_samples": 8,
+  "reference_sha256": "68451265c4fe191dd95ca9a28b414ea3af9cff3a9a1b6374f28527069ec01ad3",
+  "full_component_parity": false,
+  "scope": [
+    "direct/content/wrapped FieldLabel",
+    "Field metadata vs own native disability",
+    "native FieldSet ancestry",
+    "label association, nested interactive control and Tab/Enter",
+    "wrapped focus border and ring under disabled metadata"
+  ],
+  "not_compared": [
+    "full raster equality",
+    "wrapper geometry",
+    "generic Label pointer-events-none"
+  ],
+  "native_binary_sha256": "71809359368c3959018b04406aa94b3f67de1a558abfa5a7b6ab186fe2dbf762",
+  "selected_settled_frames": [
+    {
+      "path": "native-field-label-nova-light-wrapped.png",
+      "sha256": "f814698ad899d6ce32fbef9dff83fe28be02116ca2bdc1c3ad08d756d437fad8"
+    },
+    {
+      "path": "browser-field-label-nova-light-wrapped.png",
+      "sha256": "f6cd540f20185382474ba52b2b17fcd2f452cc016a1bc552f0a8f537f8cf5b30"
+    },
+    {
+      "path": "native-field-label-vega-dark-wrapped.png",
+      "sha256": "8bdf2a7e3d8ec47ae4eb7c6dae6fe4b7bc3eec7da6f420638c6ba561e649c223"
+    },
+    {
+      "path": "browser-field-label-vega-dark-wrapped.png",
+      "sha256": "d4df0a5931593645aed0fbf228c97c3c96b578f5e1641bf0bd6a854ebd394b96"
+    }
+  ],
+  "verification": {
+    "release_passed": 779,
+    "failed": 0,
+    "existing_ignored": 3,
+    "suites": 78,
+    "format_check_passed": true,
+    "strict_release_workspace_all_target_clippy_passed": true
+  },
+  "component_status_promotions": 0,
+  "core_rev": "afb0c35829ab23f19416a9b568af40c612235b04"
+}

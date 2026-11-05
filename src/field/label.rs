@@ -159,14 +159,9 @@ impl FieldLabel {
             hover.set_if_changed(false);
             Ok(())
         });
-        let available = self.root.interaction_handle();
-        let hover = hovered.clone();
-        self.bindings.watch(&disabled, move |value| {
-            available.set_enabled(!value);
-            if value {
-                hover.set_if_changed(false);
-            }
-        });
+        // The named Field disabled selector changes opacity, not pointer or keyboard
+        // availability. Keep physical hover/focus and caller-owned root state intact;
+        // actual native controls resolve their own disabled flags and FieldSet scope.
         self.link.install(ctx, self.root.as_mut());
         let t = theme.tokens.clone();
         let s = theme.style.clone();
@@ -197,7 +192,9 @@ impl FieldLabel {
             move || {
                 let tokens = t.get_val();
                 let dark = tokens.mode == Mode::Dark;
-                let focused = focus.get_val() && !off.get_val();
+                // The source's has-[:focus-visible] rule is independent of Field metadata.
+                // An enabled descendant still owns its focus border/ring in a faded field.
+                let focused = focus.get_val();
                 let background = if !wrapped {
                     Color::TRANSPARENT
                 } else if hover.get_val() && !off.get_val() {
