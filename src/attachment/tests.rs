@@ -1,0 +1,357 @@
+use super::*;
+use crate::{
+    data::{Attributes, Reading},
+    theme::{FONT_INTER, Theme},
+};
+use gfx_ui::{
+    build::Widget,
+    elements::{Rect, Text},
+    layout::StyleExt,
+    macros::component,
+    prelude::*,
+    testing::{settled_semantic_snapshot, with_build_context},
+    var::State,
+};
+#[component(hierarchy:root {attachment {media content {title {name} description {details}} actions {action} trigger}})]
+struct Scene {
+    #[child]
+    root: Rect,
+    #[child]
+    attachment: Attachment,
+    #[child]
+    media: AttachmentMedia,
+    #[child]
+    content: AttachmentContent,
+    #[child]
+    title: AttachmentTitle,
+    #[child]
+    name: Text,
+    #[child]
+    description: AttachmentDescription,
+    #[child]
+    details: Text,
+    #[child]
+    actions: AttachmentActions,
+    #[child]
+    action: AttachmentAction,
+    #[child]
+    trigger: AttachmentTrigger,
+}
+const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18"/></svg>"#;
+fn setup(s: &mut Scene, c: &mut BuildContext, p: AttachmentProps<'_>) {
+    c.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+    let theme = Theme::default();
+    s.root
+        .width(px(400.))
+        .height(px(350.))
+        .align_items(align_start());
+    theme.provide_text_style(c, s.root.id()).unwrap();
+    s.attachment.configure(c, &theme, p).unwrap();
+    s.media
+        .configure(
+            c,
+            &theme,
+            AttachmentMediaProps {
+                icon: Some(ICON),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    s.content.configure(c, &theme).unwrap();
+    s.title.configure(c, &theme).unwrap();
+    s.description.configure(c, &theme).unwrap();
+    s.actions.configure(c, &theme).unwrap();
+    s.name.text("Report.pdf".to_owned());
+    s.details.text("2.4 MB".to_owned());
+    s.action
+        .configure(
+            c,
+            &theme,
+            AttachmentActionProps {
+                label: "Remove",
+                ..Default::default()
+            },
+            crate::button::ButtonEvents::default(),
+        )
+        .unwrap();
+    s.trigger
+        .configure(
+            c,
+            AttachmentTriggerProps {
+                accessible_name: "Open report",
+                ..Default::default()
+            },
+            crate::button::ButtonEvents::default(),
+        )
+        .unwrap();
+}
+#[test]
+fn changing_size_orientation_and_state_keeps_native_part_identity_and_metadata() {
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        let size = StateCell::new(AttachmentSize::Default);
+        let orientation = StateCell::new(AttachmentOrientation::Horizontal);
+        let state = StateCell::new(AttachmentState::Done);
+        setup(
+            &mut s,
+            c,
+            AttachmentProps {
+                size_source: Some(&size),
+                orientation_source: Some(&orientation),
+                state_source: Some(&state),
+                ..Default::default()
+            },
+        );
+        let ids = (s.attachment.id(), s.media.id(), s.title.id());
+        let r = Reading::new(
+            c,
+            std::rc::Rc::downgrade(&s.root.get_base().get_redraw_signal()),
+        );
+        for (z, o, st, w) in [
+            (
+                AttachmentSize::Default,
+                AttachmentOrientation::Horizontal,
+                AttachmentState::Done,
+                40.,
+            ),
+            (
+                AttachmentSize::Xs,
+                AttachmentOrientation::Horizontal,
+                AttachmentState::Error,
+                28.,
+            ),
+            (
+                AttachmentSize::Sm,
+                AttachmentOrientation::Vertical,
+                AttachmentState::Processing,
+                0.,
+            ),
+            (
+                AttachmentSize::Xs,
+                AttachmentOrientation::Vertical,
+                AttachmentState::Done,
+                28.,
+            ),
+        ] {
+            size.set(z);
+            orientation.set(o);
+            state.set(st);
+            let snapshot = settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+            assert_eq!(ids, (s.attachment.id(), s.media.id(), s.title.id()));
+            assert!(r.matches(c, s.attachment.id(), "state", st.as_str()));
+            if w > 0. {
+                assert_eq!(s.media.get_base().get_size().0, w);
+            } else {
+                assert_eq!(s.attachment.get_base().get_size().0, 120.);
+            }
+            if z == AttachmentSize::Xs {
+                // Source's extra-small SVG rule wins over the vertical 24px group rule.
+                assert_eq!(s.media.glyph.get_base().get_size(), (14., 14.));
+            }
+            let trigger = snapshot
+                .nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("Open report"))
+                .unwrap();
+            assert!(trigger.focusable && trigger.invokable);
+            assert!(
+                snapshot
+                    .nodes
+                    .iter()
+                    .any(|n| n.name.as_deref() == Some("Remove"))
+            );
+        }
+    });
+}
+#[test]
+fn author_data_overrides_change_named_group_rules_without_replacing_the_root_recipe() {
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        setup(&mut s, c, AttachmentProps::default());
+        let attrs = State::new(
+            Attributes::default()
+                .with("size", "xs")
+                .with("state", "error"),
+        );
+        let alias = data::Provider::new(c, s.attachment.as_ref()).unwrap();
+        alias.bind(c, &attrs).unwrap();
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!(s.media.get_base().get_size().0, 28.);
+        let f = s.media.part.as_ref().unwrap().facts().get_val();
+        assert!(f.xs && f.error);
+        assert!(
+            s.attachment
+                .part
+                .as_ref()
+                .unwrap()
+                .facts()
+                .get_val()
+                .content
+        );
+        attrs.set(Attributes::default());
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!(s.media.get_base().get_size().0, 40.);
+    });
+}
+#[test]
+fn root_reconfiguration_retires_old_size_sources_without_remounting_media() {
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        let old = StateCell::new(AttachmentSize::Xs);
+        setup(
+            &mut s,
+            c,
+            AttachmentProps {
+                size_source: Some(&old),
+                ..Default::default()
+            },
+        );
+        s.attachment
+            .configure(c, &Theme::default(), AttachmentProps::default())
+            .unwrap();
+        old.set(AttachmentSize::Sm);
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!(s.media.get_base().get_size().0, 40.);
+        assert!(s.media.part.as_ref().unwrap().facts().get_val().opaque);
+    });
+}
+
+#[test]
+fn a_higher_actions_layer_receives_hits_without_changing_static_part_order() {
+    use gfx_ui::hit_test::result::BoxHitTestResult;
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        setup(&mut s, c, AttachmentProps::default());
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        let order: Vec<_> = c
+            .tree
+            .node(s.attachment.id())
+            .unwrap()
+            .child_ids()
+            .collect();
+        let b = s.action.get_base().world_bounds();
+        let mut hit = BoxHitTestResult::default();
+        assert!(
+            s.hit_test(
+                &mut hit,
+                ((b.x0 + b.x1) as f32 / 2., (b.y0 + b.y1) as f32 / 2.),
+                None
+            )
+            .unwrap()
+        );
+        assert!(hit.entries().iter().any(|e| e.target == s.action.id()));
+        assert!(
+            !hit.entries().iter().any(|e| e.target == s.trigger.id()),
+            "transparent open button must stay below actions"
+        );
+        assert_eq!(
+            order,
+            c.tree
+                .node(s.attachment.id())
+                .unwrap()
+                .child_ids()
+                .collect::<Vec<_>>()
+        );
+    });
+}
+#[component(hierarchy:root {group})]
+struct GroupScene {
+    #[child]
+    root: Rect,
+    #[child]
+    group: AttachmentGroup,
+}
+#[test]
+fn group_scrolls_real_retained_children_clamps_resizes_and_rejects_invalid_input() {
+    with_build_context(|c| {
+        let mut s = GroupScene::build(c).unwrap();
+        s.root
+            .width(px(400.))
+            .height(px(160.))
+            .align_items(align_start());
+        s.group.configure(c).unwrap();
+        s.group.width(px(220.));
+        for _ in 0..3 {
+            s.group
+                .inner
+                .content
+                .handle()
+                .push_with::<Attachment, _>(|a, c| {
+                    a.configure(c, &Theme::default(), AttachmentProps::default())?;
+                    a.width(px(200.)).height(px(40.));
+                    Ok(())
+                })
+                .unwrap();
+        }
+        crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
+        assert_eq!(s.group.max_scroll_offset(), 404.);
+        let ids: Vec<_> = c
+            .tree
+            .node(s.group.inner.content.id())
+            .unwrap()
+            .child_ids()
+            .collect();
+        s.group.scroll_to(150.).unwrap();
+        crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
+        assert_eq!(s.group.scroll_offset(), 150.);
+        assert_eq!(
+            ids,
+            c.tree
+                .node(s.group.inner.content.id())
+                .unwrap()
+                .child_ids()
+                .collect::<Vec<_>>()
+        );
+        assert!(s.group.scroll_to(f32::NAN).is_err());
+        assert!(s.group.scroll_to(f32::INFINITY).is_err());
+        assert_eq!(s.group.scroll_offset(), 150.);
+        s.group.scroll_to(f32::MAX).unwrap();
+        assert_eq!(s.group.scroll_offset(), 404.);
+        s.group.width(px(400.));
+        crate::test_frames::idle(s.as_mut(), c, (400., 160.)).unwrap();
+        assert_eq!(s.group.scroll_offset(), 224.);
+        s.group.scroll_to(-1.).unwrap();
+        assert_eq!(s.group.scroll_offset(), 0.);
+    });
+}
+#[test]
+fn trigger_reconfiguration_retires_old_disabled_inputs_and_keeps_native_activation() {
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        setup(&mut s, c, AttachmentProps::default());
+        let old = StateCell::new(false);
+        s.trigger
+            .configure(
+                c,
+                AttachmentTriggerProps {
+                    accessible_name: "Open report",
+                    disabled: Some(&old),
+                },
+                crate::button::ButtonEvents::default(),
+            )
+            .unwrap();
+        old.set(true);
+        assert!(!s.trigger.get_base().is_enabled());
+        s.trigger
+            .configure(
+                c,
+                AttachmentTriggerProps {
+                    accessible_name: "Open report",
+                    ..Default::default()
+                },
+                crate::button::ButtonEvents::default(),
+            )
+            .unwrap();
+        old.set(false);
+        old.set(true);
+        let snap = settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert!(s.trigger.get_base().is_enabled());
+        assert!(
+            snap.nodes
+                .iter()
+                .find(|n| n.name.as_deref() == Some("Open report"))
+                .unwrap()
+                .invokable
+        );
+    });
+}

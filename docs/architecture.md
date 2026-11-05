@@ -1047,3 +1047,11 @@ adds physical delta to signed scrollLeft. Only the viewport applies final CSS bo
 input commits at the fallible preparation barrier, preserving vertical position while clamping the
 previous signed horizontal coordinate. See scroll-area-direction.md for source-backed regressions,
 actual window evidence and remaining full-component gates.
+
+
+Attachment now supplies nine independent native parts with reactive source recipes and cached
+ancestry/data selectors. Its transparent Trigger and Actions use native sibling paint layers,
+so a covering open button cannot intercept a higher action while Tab/layout order stays intact.
+Group scrolling changes only the retained child view transform. Actual Source geometry and
+native pointer/keyboard acceptance are independent from remaining dashed/shimmer/mask/snap gates;
+see [Attachment](attachment.md). The component remains in progress.

@@ -7,6 +7,7 @@ mod anchored_panel;
 mod anchored_view;
 mod animation_cycle;
 pub mod aspect_ratio;
+pub mod attachment;
 pub mod avatar;
 pub mod badge;
 mod bindings;

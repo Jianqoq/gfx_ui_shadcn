@@ -116,3 +116,8 @@ Nova/Vega light/dark geometry and pointer/Space acceptance is recorded; full par
 including standalone Trigger, retained chip rows, collections and weak geometry references.
 The Trigger has actual Source/native focus, keyboard, callback and layout acceptance; full
 component parity, forms, unrestricted composition, motion and platform assistive actions remain open.
+
+
+[Attachment](docs/attachment.md) has all nine independent native parts and a Source/native
+layout and activation acceptance scene. Dashed idle borders, title shimmer and scroll snap/fade
+remain unverified implementation work; Attachment and the full port remain in progress.

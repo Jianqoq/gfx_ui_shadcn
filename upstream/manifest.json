@@ -221,10 +221,18 @@
         "AttachmentTitle",
         "AttachmentTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/attachment.rs",
+      "semantic_tests": [
+        "src/attachment/tests.rs",
+        "tests/attachment.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/attachment-native-nova-light.png",
+        "docs/screenshots/attachment-native-nova-dark.png",
+        "docs/screenshots/attachment-native-vega-light.png",
+        "docs/screenshots/attachment-native-vega-dark.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
