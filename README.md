@@ -100,3 +100,7 @@ Native HTML select selectedness, native parts and explicit remaining fidelity ga
 [Native Select](docs/native-select.md). This is separate from the Base UI composite Select.
 
 Native typed Scroll Area, overlay ScrollBar parts and actual browser/native acceptance: [Scroll Area](docs/scroll-area.md).
+
+[Marker](docs/marker.md) has three native composable parts and its variant recipe, including true
+generated separator boxes, inherited content typography and direct-child link styling. Its actual
+Nova/Vega light/dark geometry and pointer/Space acceptance is recorded; full parity remains open.

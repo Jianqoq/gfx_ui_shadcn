@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.80",
+  "browser": "156.0.8078.82",
   "sources": {
     "tests/fixtures/input-group-cases.json": "23532daa9331aca83307848fea88ccd6ec8a87a3eab1b2dc0ed73fce3c746961",
     "upstream/base/input-group.tsx": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
@@ -10,7 +10,7 @@
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/input-groups.tsx": "0a1bb0816daddb4ed34431796ed03986347d49cee7c10a6127d47d73c6a9b41a",
     "reference/capture-input-groups.mjs": "0432d84931b88238112899ef33bfbfe17470e99d1f74868be57890283fdd1232",
-    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476"
   },

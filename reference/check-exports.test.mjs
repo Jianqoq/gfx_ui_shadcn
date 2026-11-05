@@ -13,3 +13,16 @@ test("direct runtime declarations and default exports are not silently lost",()=
 test("unresolved star exports fail instead of declaring an empty public contract",()=>{
   assert.throws(()=>runtimeSurface('export * from "optional";'),/Star exports/);
 });
+
+
+test("reference generation covers every pinned component and public runtime export",async()=>{
+  const fs=await import("node:fs/promises");
+  const root=new URL("../",import.meta.url);
+  const manifest=JSON.parse(await fs.readFile(new URL("upstream/manifest.json",root),"utf8"));
+  for(const component of manifest.components){
+    for(const style of ["nova","vega","components"]){
+      const generated=await fs.readFile(new URL(`reference/generated/${style}/${component.name}.tsx`,root),"utf8");
+      assert.deepEqual(runtimeSurface(generated).exports,[...component.exports].sort(),`${style}/${component.name}`);
+    }
+  }
+});

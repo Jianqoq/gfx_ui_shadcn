@@ -1,0 +1,298 @@
+use super::*;
+use crate::{
+    data::{Attributes, DataAttributes, Reading},
+    theme::Theme,
+};
+use gfx_ui::build::Widget;
+use gfx_ui::{
+    elements::Rect,
+    layout::StyleExt,
+    macros::component,
+    prelude::*,
+    semantics::SemanticRole,
+    testing::{settled_semantic_snapshot, with_build_context},
+};
+#[component(hierarchy:root {marker {icon content}})]
+struct Scene {
+    #[child]
+    root: Rect,
+    #[child]
+    marker: Marker,
+    #[child]
+    icon: MarkerIcon,
+    #[child]
+    content: MarkerContent,
+}
+const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18"/></svg>"#;
+fn configure(
+    scene: &mut Scene,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    variant: &StateCell<MarkerVariant>,
+) {
+    scene
+        .root
+        .width(px(120.))
+        .height(px(100.))
+        .flex_direction(flex_column());
+    scene
+        .marker
+        .configure(
+            ctx,
+            theme,
+            MarkerProps {
+                variant_source: Some(variant),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    scene.icon.configure(ctx, Some(SVG)).unwrap();
+    scene
+        .icon
+        .glyph
+        .semantic_role(SemanticRole::Image)
+        .accessible_name("Hidden icon");
+    scene.content.configure(ctx).unwrap();
+    scene
+        .content
+        .root
+        .handle()
+        .push_with::<Rect, _>(|r, _| {
+            r.width(px(20.)).height(px(20.));
+            Ok(())
+        })
+        .unwrap();
+}
+#[test]
+fn marker_variants_use_real_generated_flex_lines_and_preserve_part_identity() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let theme = Theme::default();
+        let variant = StateCell::new(MarkerVariant::Default);
+        configure(&mut scene, ctx, &theme, &variant);
+        let ids = (scene.marker.id(), scene.icon.id(), scene.content.id());
+        let reading = Reading::new(
+            ctx,
+            std::rc::Rc::downgrade(&scene.root.get_base().get_redraw_signal()),
+        );
+        for (value, height, content_x) in [
+            (MarkerVariant::Default, 20., 24.),
+            (MarkerVariant::Separator, 20., 62.),
+            (MarkerVariant::Border, 29., 24.),
+            (MarkerVariant::Default, 20., 24.),
+        ] {
+            variant.set(value);
+            let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (120., 100.)).unwrap();
+            assert_eq!(scene.marker.get_base().get_size(), (120., height));
+            assert_eq!(scene.content.get_base().get_global_pos().0, content_x);
+            assert_eq!(
+                ids,
+                (scene.marker.id(), scene.icon.id(), scene.content.id())
+            );
+            assert!(reading.matches(ctx, scene.marker.id(), "slot", "marker"));
+            assert!(reading.matches(ctx, scene.marker.id(), "variant", value.as_str()));
+            assert!(reading.matches(ctx, scene.content.id(), "slot", "marker-content"));
+            assert!(
+                snapshot
+                    .nodes
+                    .iter()
+                    .all(|n| n.name.as_deref() != Some("Hidden icon"))
+            );
+            if value == MarkerVariant::Separator {
+                assert_eq!(scene.marker.before.get_base().get_size(), (26., 1.));
+                assert_eq!(scene.marker.after.get_base().get_size(), (26., 1.));
+                assert_eq!(scene.marker.before.get_base().get_global_pos(), (0., 9.5));
+            }
+        }
+    });
+}
+#[test]
+fn marker_content_group_selectors_match_outer_groups_and_native_data_overrides() {
+    #[component(hierarchy:root {outer {inner {content}}})]
+    struct Nested {
+        #[child]
+        root: Rect,
+        #[child]
+        outer: DataAttributes<Marker>,
+        #[child]
+        inner: Marker,
+        #[child]
+        content: MarkerContent,
+    }
+    with_build_context(|ctx| {
+        let mut scene = Nested::build(ctx).unwrap();
+        let theme = Theme::default();
+        scene.root.width(px(120.)).height(px(100.));
+        scene
+            .outer
+            .root
+            .configure(
+                ctx,
+                &theme,
+                MarkerProps {
+                    variant: MarkerVariant::Separator,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene
+            .inner
+            .configure(ctx, &theme, MarkerProps::default())
+            .unwrap();
+        scene.content.configure(ctx).unwrap();
+        scene.content.width(px(300.)).height(px(20.));
+        settled_semantic_snapshot(scene.as_mut(), ctx, (120., 100.)).unwrap();
+        assert_eq!(
+            scene.content.get_base().get_size().0,
+            300.,
+            "an inner default group must not reset the outer separator selector"
+        );
+        let override_data = State::new(Attributes::default().with("variant", "default"));
+        scene.outer.configure(ctx, &override_data).unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (120., 100.)).unwrap();
+        assert_eq!(
+            scene.content.get_base().get_size().0,
+            120.,
+            "the source selector reads the actual data attribute, not only the root's class variant"
+        );
+    });
+}
+#[test]
+fn marker_bindings_reconfigure_retire_and_reject_foreign_owners_without_mutating_callers() {
+    with_build_context(|ctx| {
+        let mut marker = Marker::build(ctx).unwrap();
+        let theme = Theme::default();
+        marker
+            .root
+            .handle()
+            .push_with::<Rect, _>(|r, _| {
+                r.width(px(20.)).height(px(20.));
+                Ok(())
+            })
+            .unwrap();
+        let old = StateCell::new(MarkerVariant::Default);
+        let current = StateCell::new(MarkerVariant::Border);
+        marker
+            .configure(
+                ctx,
+                &theme,
+                MarkerProps {
+                    variant_source: Some(&old),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        marker
+            .configure(
+                ctx,
+                &theme,
+                MarkerProps {
+                    variant_source: Some(&current),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        old.set(MarkerVariant::Separator);
+        settled_semantic_snapshot(marker.as_mut(), ctx, (120., 100.)).unwrap();
+        assert_eq!(marker.get_base().get_size().1, 29.);
+        with_build_context(|foreign| {
+            assert!(
+                marker
+                    .configure(foreign, &theme, MarkerProps::default())
+                    .is_err()
+            );
+        });
+        current.set(MarkerVariant::Default);
+        settled_semantic_snapshot(marker.as_mut(), ctx, (120., 100.)).unwrap();
+        assert_eq!(marker.get_base().get_size().1, 20.);
+        let redraw = marker.get_base().get_redraw_signal();
+        ctx.remove(marker.id()).unwrap();
+        redraw.set(false);
+        current.set(MarkerVariant::Separator);
+        assert!(!redraw.get());
+    });
+}
+#[test]
+fn marker_icon_hides_custom_semantic_content_and_rejects_invalid_svg_atomically() {
+    with_build_context(|ctx| {
+        let mut icon = MarkerIcon::build(ctx).unwrap();
+        icon.configure(ctx, Some(SVG)).unwrap();
+        icon.root
+            .handle()
+            .push_with::<Rect, _>(|r, _| {
+                r.width(px(8.))
+                    .height(px(8.))
+                    .semantic_role(SemanticRole::Image)
+                    .accessible_name("Custom hidden image");
+                Ok(())
+            })
+            .unwrap();
+        assert!(icon.configure(ctx, Some("<svg")).is_err());
+        assert!(icon.glyph.is_visible());
+        let snapshot = settled_semantic_snapshot(icon.as_mut(), ctx, (120., 100.)).unwrap();
+        assert!(
+            snapshot
+                .nodes
+                .iter()
+                .all(|n| n.name.as_deref() != Some("Custom hidden image"))
+        );
+        assert_eq!(icon.get_base().get_size(), (16., 16.));
+    });
+}
+
+#[test]
+fn retained_marker_content_link_context_survives_reconfiguration_until_owner_retirement() {
+    #[component(hierarchy:root {link})]
+    struct Retained {
+        #[child]
+        root: MarkerContent,
+        #[child]
+        link: crate::prose::TextLink,
+    }
+    with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let mut scene = Retained::build(ctx).unwrap();
+        let theme = Theme::default();
+        scene.root.configure(ctx).unwrap();
+        let context = scene.root.prose().unwrap();
+        scene
+            .link
+            .configure(
+                ctx,
+                &theme,
+                Some(&context),
+                crate::prose::TextLinkProps {
+                    label: "Retained details",
+                    href: Some("#details"),
+                    ..Default::default()
+                },
+                crate::prose::TextLinkEvents::new(|_, _| Ok(())),
+            )
+            .unwrap();
+        scene.link.automation_id("retained-link");
+        settled_semantic_snapshot(scene.as_mut(), ctx, (300., 100.)).unwrap();
+        let identity = scene.link.id();
+        scene.root.configure(ctx).unwrap();
+        assert!(
+            context.is_alive(),
+            "reconfiguring the same Content must not retire its children's shared link recipe"
+        );
+        let snapshot = settled_semantic_snapshot(scene.as_mut(), ctx, (300., 100.)).unwrap();
+        assert_eq!(scene.link.id(), identity);
+        assert_eq!(
+            snapshot
+                .unique_node_by_automation_id("retained-link")
+                .unwrap()
+                .url
+                .as_deref(),
+            Some("#details")
+        );
+        ctx.remove(scene.id()).unwrap();
+        assert!(
+            !context.is_alive(),
+            "retained links must not keep a removed Content provider alive"
+        );
+    });
+}

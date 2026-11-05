@@ -1160,10 +1160,23 @@
         "MarkerIcon",
         "markerVariants"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/marker.rs",
+      "semantic_tests": [
+        "src/marker/tests.rs",
+        "tests/marker.rs",
+        "src/prose/inline/body/tests.rs"
+      ],
+      "visual_captures": [
+        "artifacts/browser-marker-nova-light-default.png",
+        "artifacts/browser-marker-nova-dark-default.png",
+        "artifacts/browser-marker-vega-light-default.png",
+        "artifacts/browser-marker-vega-dark-default.png",
+        "artifacts/native-marker-nova-light-default.png",
+        "artifacts/native-marker-nova-dark-default.png",
+        "artifacts/native-marker-vega-light-default.png",
+        "artifacts/native-marker-vega-dark-default.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": [
         "markerVariants"
       ]

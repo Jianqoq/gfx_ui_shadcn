@@ -411,3 +411,18 @@ release run; `artifacts/cosmic-text-rtl-width.patch` contains the candidate diff
 `artifacts/scroll-area-text-direction-decision.json` records the official-dependency decision and
 isolated stash references. The exact minimal reproduction and actual output are included above
 so the issue material remains useful even if ignored local artifacts are later removed.
+
+
+## Reference recorder stability remains an acceptance gate
+
+During the full-registry reference refresh, one Nova/light RTL/CSS-context combination produced
+0px track/wheel/drag offsets while native examples compiled concurrently. An isolated recapture
+of all 32 direction scenes / 352 states agreed exactly with the prior recorded behavior; only
+the browser patch version and generator input hash changed. The committed refreshed oracle uses
+that actual isolated measurement, not edited coordinates or synthetic expected state.
+
+The cause of the load-sensitive recorder variation is not yet proven. The current recorder's
+two animation frames plus a 100ms delay are not proof that all Base UI measurement/pointer state
+has settled. This remains a Scroll Area acceptance task, separate from the documented Cosmic Text
+RTL glyph issue. Native scrolling is not changed to match the transient sample, and Scroll Area
+remains in_progress. Source hash integrity alone does not establish interaction determinism.

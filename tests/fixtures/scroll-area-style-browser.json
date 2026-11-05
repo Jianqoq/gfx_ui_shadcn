@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.80",
+  "browser": "156.0.8078.82",
   "sources": {
     "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
@@ -8,7 +8,7 @@
     "reference/scroll-area-style.html": "81abd63d170fdff4ae137fadc00d7c4dd8809fdc5cb086cb92ddcc7e2391d007",
     "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
     "reference/capture-scroll-area-style.mjs": "5237f84a41962f2771cbff63ad59baa8db43a32548c0bb1bee5b395417525732",
-    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
     "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",

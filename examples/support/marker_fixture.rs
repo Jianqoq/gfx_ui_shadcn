@@ -1,0 +1,449 @@
+//! Actual Marker parts, retained geometry and native custom-root activation.
+use gfx_ui_shadcn::{
+    gfx_ui::{
+        build::{BuildContext, Widget},
+        elements::{DynChildren, GeometryHandle, Rect},
+        layout::StyleExt,
+        macros::component,
+        prelude::*,
+        semantics::SemanticRole,
+        var::{State, StateCell},
+    },
+    marker::{Marker, MarkerContent, MarkerIcon, MarkerProps, MarkerVariant},
+    prose::{InlineContent, InlineLink, InlineNode, InlineText, TextLinkEvents},
+    theme::Theme,
+};
+use serde_json::{Value, json};
+use std::{cell::RefCell, rc::Rc};
+const SVG: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>"#;
+type NamedGeometry = Rc<RefCell<Vec<(String, GeometryHandle)>>>;
+#[derive(Clone)]
+pub struct Fixture {
+    pub variant: StateCell<MarkerVariant>,
+    pub presses: StateCell<u32>,
+    boxes: NamedGeometry,
+    lines: NamedGeometry,
+}
+impl Default for Fixture {
+    fn default() -> Self {
+        Self {
+            variant: StateCell::new(MarkerVariant::Separator),
+            presses: StateCell::new(0),
+            boxes: Default::default(),
+            lines: Default::default(),
+        }
+    }
+}
+impl Fixture {
+    fn record(
+        &self,
+        ctx: &mut BuildContext,
+        name: &str,
+        widget: &mut impl StyleExt,
+    ) -> anyhow::Result<()> {
+        widget.automation_id(name);
+        self.boxes
+            .borrow_mut()
+            .push((name.to_owned(), widget.geometry_handle(ctx)?));
+        Ok(())
+    }
+    fn lines(&self, ctx: &mut BuildContext, name: &str, marker: &mut Marker) -> anyhow::Result<()> {
+        for (side, line) in [("before", &mut marker.before), ("after", &mut marker.after)] {
+            self.lines
+                .borrow_mut()
+                .push((format!("{name}-{side}"), line.geometry_handle(ctx)?));
+        }
+        Ok(())
+    }
+    pub fn apply(&self, variant: MarkerVariant) {
+        self.variant.set(variant);
+    }
+    pub fn read(&self, ctx: &BuildContext) -> anyhow::Result<Value> {
+        let read = |readers: &NamedGeometry, required: bool| -> anyhow::Result<Vec<Value>> {
+            readers
+                .borrow()
+                .iter()
+                .map(|(name, reader)| {
+                    let Some(g) = reader.snapshot(ctx.tree)? else {
+                        anyhow::ensure!(!required, "Missing committed Marker geometry for {name}");
+                        return Ok(json!({"name":name,"box":null}));
+                    };
+                    let b = g.transform.transform_rect_bbox(g.border_box);
+                    Ok(json!({"name":name,"x":b.x0,"y":b.y0,"width":b.width(),"height":b.height()}))
+                })
+                .collect()
+        };
+        Ok(
+            json!({"boxes":read(&self.boxes,true)?,"lines":read(&self.lines,false)?,"state":{"variant":self.variant.get_val().as_str(),"presses":self.presses.get_val()}}),
+        )
+    }
+}
+fn text(
+    content: &mut MarkerContent,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    nodes: Vec<InlineNode>,
+) -> anyhow::Result<()> {
+    content.configure(ctx)?;
+    let t = theme.clone();
+    let scope = content.prose();
+    content
+        .root
+        .handle()
+        .push_with::<InlineText, _>(move |text, ctx| {
+            text.configure(
+                ctx,
+                &t,
+                scope.as_ref(),
+                InlineContent::new(nodes)?,
+                TextLinkEvents::new(|_, _| Ok(())),
+            )?;
+            Ok(())
+        })?;
+    Ok(())
+}
+#[component(hierarchy:root {icon content})]
+struct ExampleMarker {
+    #[child]
+    root: Marker,
+    #[child]
+    icon: MarkerIcon,
+    #[child]
+    content: MarkerContent,
+}
+impl ExampleMarker {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        f: &Fixture,
+        variant: MarkerVariant,
+        width: u32,
+        kind: &str,
+    ) -> anyhow::Result<()> {
+        let name = format!("{}-{width}-{kind}", variant.as_str());
+        self.root.configure(
+            ctx,
+            theme,
+            MarkerProps {
+                variant,
+                ..Default::default()
+            },
+        )?;
+        if kind == "icon" {
+            self.icon.configure(ctx, Some(SVG))?;
+            self.icon
+                .glyph
+                .semantic_role(SemanticRole::Image)
+                .accessible_name("Decorative marker icon");
+            f.record(ctx, &format!("{name}-icon"), self.icon.as_mut())?;
+        } else {
+            self.icon
+                .display(gfx_ui_shadcn::gfx_ui::lib::taffy::Display::None);
+        }
+        text(
+            &mut self.content,
+            ctx,
+            theme,
+            vec![InlineNode::text(match kind {
+                "wrap" => "An update is available for this workspace.",
+                "word" => "abcdefghijklmnopqrstuvwxyz0123456789abcdefghij",
+                _ => "New messages",
+            })],
+        )?;
+        f.record(ctx, &name, self.root.as_mut())?;
+        f.lines(ctx, &name, self.root.as_mut())?;
+        f.record(ctx, &format!("{name}-content"), self.content.as_mut())?;
+        Ok(())
+    }
+}
+#[component(hierarchy:root {wide narrow})]
+struct Row {
+    #[child]
+    root: Rect,
+    #[child]
+    wide: DynChildren,
+    #[child]
+    narrow: DynChildren,
+}
+impl Row {
+    fn configure(
+        &mut self,
+        _ctx: &mut BuildContext,
+        theme: &Theme,
+        f: &Fixture,
+        variant: MarkerVariant,
+    ) -> anyhow::Result<()> {
+        self.root
+            .color(gfx_ui_shadcn::gfx_ui::Color::TRANSPARENT)
+            .gap(px(24.))
+            .align_items(align_start());
+        for (column, width) in [(&mut self.wide, 320), (&mut self.narrow, 112)] {
+            column
+                .width(px(width as f32))
+                .flex_direction(flex_column())
+                .gap(px(12.));
+            column
+                .surface_mut()
+                .color(gfx_ui_shadcn::gfx_ui::Color::TRANSPARENT);
+            for kind in ["plain", "icon", "wrap", "word"] {
+                let t = theme.clone();
+                let f = f.clone();
+                column
+                    .handle()
+                    .push_with::<ExampleMarker, _>(move |m, ctx| {
+                        m.configure(ctx, &t, &f, variant, width, kind)?;
+                        Ok(())
+                    })?;
+            }
+        }
+        Ok(())
+    }
+}
+#[component(hierarchy:root {content})]
+struct Plain {
+    #[child]
+    root: Marker,
+    #[child]
+    content: MarkerContent,
+}
+impl Plain {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        f: &Fixture,
+        name: &str,
+        variant: MarkerVariant,
+        nodes: Vec<InlineNode>,
+    ) -> anyhow::Result<()> {
+        self.root.configure(
+            ctx,
+            theme,
+            MarkerProps {
+                variant,
+                ..Default::default()
+            },
+        )?;
+        self.root.width(px(320.));
+        text(&mut self.content, ctx, theme, nodes)?;
+        f.record(ctx, name, self.root.as_mut())?;
+        f.lines(ctx, name, self.root.as_mut())?;
+        f.record(ctx, &format!("{name}-content"), self.content.as_mut())?;
+        Ok(())
+    }
+}
+#[component(hierarchy:root {inner {content}})]
+struct Nested {
+    #[child]
+    root: Marker,
+    #[child]
+    inner: Marker,
+    #[child]
+    content: MarkerContent,
+}
+#[component(hierarchy:root {page {rows live {live_icon live_content} links button standalone outer}})]
+pub struct Case {
+    #[child]
+    pub root: Rect,
+    #[child]
+    page: Rect,
+    #[child]
+    rows: DynChildren,
+    #[child]
+    live: Marker,
+    #[child]
+    live_icon: MarkerIcon,
+    #[child]
+    live_content: MarkerContent,
+    #[child]
+    links: Plain,
+    #[child]
+    button: Plain,
+    #[child]
+    standalone: MarkerContent,
+    #[child]
+    outer: Nested,
+    #[default(Fixture::default())]
+    pub fixture: Fixture,
+    #[default(State::new(String::new()))]
+    readout: State<String>,
+}
+impl Case {
+    pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
+        self.root
+            .width(pct(100.))
+            .height(pct(100.))
+            .flex_direction(flex_column())
+            .color(gfx_ui_shadcn::gfx_ui::Color::WHITE)
+            .automation_id("marker-case")
+            .semantic_value(&self.readout);
+        self.page
+            .width(px(900.))
+            .min_height(px(1000.))
+            .pad(px(24.))
+            .gap(px(20.))
+            .flex_direction(flex_column())
+            .color(theme.tokens.get_val().background);
+        ctx.provide_text_style(
+            self.root.id(),
+            gfx_ui_shadcn::gfx_ui::text::TextStyle {
+                font_size: Some(14.),
+                line_height: Some(20.),
+                ..Default::default()
+            },
+        )?;
+        theme.provide_text_style(ctx, self.page.id())?;
+        self.rows.flex_direction(flex_column()).gap(px(20.));
+        self.rows
+            .surface_mut()
+            .color(gfx_ui_shadcn::gfx_ui::Color::TRANSPARENT);
+        for variant in [
+            MarkerVariant::Default,
+            MarkerVariant::Separator,
+            MarkerVariant::Border,
+        ] {
+            let t = theme.clone();
+            let f = self.fixture.clone();
+            self.rows.handle().push_with::<Row, _>(move |row, ctx| {
+                row.configure(ctx, &t, &f, variant)?;
+                Ok(())
+            })?;
+        }
+        self.live.configure(
+            ctx,
+            theme,
+            MarkerProps {
+                variant_source: Some(&self.fixture.variant),
+                ..Default::default()
+            },
+        )?;
+        self.live.width(px(320.));
+        self.live_icon.configure(ctx, Some(SVG))?;
+        self.live_icon
+            .glyph
+            .semantic_role(SemanticRole::Image)
+            .accessible_name("Decorative marker icon");
+        text(
+            &mut self.live_content,
+            ctx,
+            theme,
+            vec![InlineNode::text("Live marker")],
+        )?;
+        self.fixture.record(ctx, "live", self.live.as_mut())?;
+        self.fixture.lines(ctx, "live", self.live.as_mut())?;
+        self.fixture
+            .record(ctx, "live-icon", self.live_icon.as_mut())?;
+        self.fixture
+            .record(ctx, "live-content", self.live_content.as_mut())?;
+        self.links.configure(
+            ctx,
+            theme,
+            &self.fixture,
+            "links",
+            MarkerVariant::Separator,
+            vec![
+                InlineNode::text("Read "),
+                InlineNode::Link(InlineLink {
+                    id: "details-link".into(),
+                    href: Some("#details".into()),
+                    accessible_name: None,
+                    children: vec![InlineNode::text("the details")],
+                }),
+            ],
+        )?;
+        self.button.configure(
+            ctx,
+            theme,
+            &self.fixture,
+            "button",
+            MarkerVariant::Border,
+            vec![InlineNode::text("Interactive marker")],
+        )?;
+        self.button
+            .root
+            .semantic_role(SemanticRole::Button)
+            .accessible_name("Interactive marker");
+        self.button
+            .root
+            .cursor_icon(gfx_ui_shadcn::gfx_ui::input::CursorIcon::Default);
+        let presses = self.fixture.presses.clone();
+        self.button.root.on_activated(ctx, move |_| {
+            presses.set(presses.get_val() + 1);
+            Ok(())
+        });
+        text(
+            &mut self.standalone,
+            ctx,
+            theme,
+            vec![InlineNode::text(
+                "Standalone content without a Marker ancestor.",
+            )],
+        )?;
+        self.standalone.width(px(112.));
+        self.fixture
+            .record(ctx, "standalone", self.standalone.as_mut())?;
+        self.outer.root.configure(
+            ctx,
+            theme,
+            MarkerProps {
+                variant: MarkerVariant::Separator,
+                ..Default::default()
+            },
+        )?;
+        self.outer.root.width(px(320.));
+        self.outer
+            .inner
+            .configure(ctx, theme, MarkerProps::default())?;
+        text(
+            &mut self.outer.content,
+            ctx,
+            theme,
+            vec![InlineNode::text("Nested marker")],
+        )?;
+        self.fixture
+            .record(ctx, "outer", self.outer.root.as_mut())?;
+        self.fixture.lines(ctx, "outer", self.outer.root.as_mut())?;
+        self.fixture
+            .record(ctx, "nested", self.outer.inner.as_mut())?;
+        self.fixture
+            .lines(ctx, "nested", self.outer.inner.as_mut())?;
+        self.fixture
+            .record(ctx, "nested-content", self.outer.content.as_mut())?;
+        let mut commands = Vec::new();
+        for variant in [
+            MarkerVariant::Default,
+            MarkerVariant::Separator,
+            MarkerVariant::Border,
+        ] {
+            let f = self.fixture.clone();
+            commands.push(gfx_ui_shadcn::gfx_ui::Command::new(
+                format!("marker.{}", variant.as_str()),
+                "Change Marker variant",
+                move |_| {
+                    f.apply(variant);
+                    Ok(())
+                },
+            ));
+        }
+        let (f, readout) = (self.fixture.clone(), self.readout.clone());
+        commands.push(gfx_ui_shadcn::gfx_ui::Command::new(
+            "marker.read",
+            "Read Marker",
+            move |event| {
+                let ctx = event.build_context()?;
+                readout.set_if_changed(f.read(&ctx)?.to_string());
+                Ok(())
+            },
+        ));
+        let id = self.id();
+        self.root.on_mounted(ctx, move |event| {
+            let mut ctx = event.build_context()?;
+            for command in &commands {
+                ctx.register_command(id, command)?;
+            }
+            Ok(())
+        });
+        Ok(())
+    }
+}

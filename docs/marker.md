@@ -1,0 +1,97 @@
+# Marker
+
+Pinned source: shadcn/ui Base `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
+`upstream/base/marker.tsx`, including `Marker`, `MarkerIcon`, `MarkerContent` and `markerVariants`.
+Native implementation uses gfx_ui primitives directly. It neither reads nor wraps gfx_components.
+The entry is **in_progress**; the complete registry, App migration and old-library retirement remain
+required. Browser source installation is an acceptance tool only, not the implementation runtime.
+
+## Native composition
+
+`Marker::configure(ctx, theme, MarkerProps)` declares the default, separator or border variant.
+`variant_source` supports retained reactive changes. Root is an ordinary `DynChildren` surface:
+caller children, native semantics and activation callbacks remain caller-owned. Source slot and
+variant data participate in the common native data cascade; reconfiguration retires old bindings.
+Foreign owner/window rejection happens before mutating current declarations.
+
+Root owns source 14px/20px, muted foreground and left alignment, while family/weight remain
+inherited. Root has full width, 16px minimum height, center alignment and an 8px gap. Border adds
+only the source 1px bottom border and 8px bottom padding. Nova and Vega share this recipe.
+
+Separator uses real generated flex boxes, exposed as `before`/`after` for native styling. Published
+Core `eddf6e52c9565fd1fc32ee20d407ae3c7f10d0ac` projects their layout slots around arbitrary
+authored children. It preserves numeric order and authored semantic/Tab/paint traversal without
+changing official Taffy or compensating computed coordinates. Lines flex from zero basis, are 1px
+high, use theme border color and retain the source 4px inner margins. Hidden variants release
+slots and display no line boxes. They never become accessibility or pointer targets.
+
+`MarkerIcon` is 16px square and does not shrink. Its ordinary SVG convenience child inherits
+currentColor. The entire icon subtree is excluded from accessibility, including custom semantic
+children, matching aria-hidden. This does not disable caller input. Invalid SVG configuration is
+rejected atomically before replacing the previous icon.
+
+`MarkerContent` preserves min-width:0 and break-word wrapping. Any actual named Marker ancestor
+with data-variant=separator supplies flex-none and center alignment; an intervening default Marker
+does not reset that selector. Native data overrides affect selectors independently of variant
+classes. Browser and native edge cases agree: a 300px content inside a 120px nested group shrinks
+to 120px after overriding the outer data variant, not 96px, because the inner root retains its
+source automatic minimum width. No component-local min-width correction is introduced.
+
+Content's `prose()` supplies the source direct-child link rule: 3px underline offset and foreground
+on hover. Direct ancestry is independent of underline/color choice. The common Prose recipe was
+split along those axes so Item metadata retains its existing 4px/primary rule. Grouped deeper
+anchors do not accidentally acquire the direct-child style.
+
+## Evidence
+
+`reference/capture-marker.mjs` executes the pinned official install transform and real browser
+components. It captures Nova/Vega, light/dark, wide/narrow columns, all variants, icons, wrapped
+phrases, long words, a standalone Content, nested groups and a caller-rendered button. Actual
+pointer and Space activation count twice; decorative SVG descendants expose no image nodes.
+
+`tools/capture_marker.py --exe <release marker binary>` runs the matching native windows.
+`tools/compare_marker.py` verifies input hashes, complete/nonduplicate scenes, live phase order,
+actual committed geometry, generated line widths/heights, activation, semantic exclusion and
+line paint samples. Current matrix: 4 scenes, 16 states, 1,040 part boxes, 336 generated lines,
+8 paint samples; no differences beyond CSS quantization (maximum 0.013671875px).
+
+The independent scene must supply its browser body's 14px/20px font context. An initial native
+fixture inherited default 16px/24px for standalone Content and wrapped into a different height.
+The fixture now declares the same host context; the component continues to inherit normally.
+A regression tests that distinction rather than forcing Root typography on standalone Content.
+
+`tests/marker.rs` verifies source hashes/coverage and retained real compositions. Internal semantic
+and edge tests cover slot/data identity, all generated variants, ancestor overrides, retired and
+replaced bindings, foreign context rejection, arbitrary icon semantics and atomic invalid SVG.
+The Prose test independently covers direct-only 3px/foreground versus Item 4px/primary.
+
+A focused regression first reproduced a retained-child lifetime bug: Content configure replaced
+its Prose provider and invalidated the weak context already held by a native TextLink. Content now
+creates that provider once at node initialization, like ItemDescription. Reconfiguration retains
+its identity; actual node/window retirement releases it. This fixes the ownership root cause,
+not a paint refresh workaround. The regression covers both reconfiguration and actual removal.
+
+Reference generation now derives all 64 names from the pinned registry rather than a partial,
+manually maintained list. This removes an unnecessary generator edit for every newly implemented
+component. The affected official browser oracles are rerun; their source hashes are not simply
+rewritten to silence stale-input failures.
+
+## Remaining acceptance
+
+Arbitrary custom render hosts, standalone inline-formatting combinations, all data/class override
+precedence, additional physical DPI and full raster/UA focus-outline fidelity remain unverified.
+The geometry/interaction checkpoint does not waive those gates or certify full component parity.
+There is no Marker animation in the pinned source; this change does not invent one.
+
+
+## Final checkpoint validation
+
+The release workspace run passes 791 tests across 80 suites, with three pre-existing ignored
+checks and no failures. It includes installing every available component's owned source into an
+independent Cargo workspace, compiling it with warnings denied and running its native semantics.
+Formatting and strict all-target release Clippy pass. Eight reference-generator/source-integrity
+tests and the full 64-component/387-export source check pass. All 30 browser source fixtures have
+valid input hashes after actual recaptures in dependency order. The native Marker matrix is rerun
+against the final release binary after those checks; its comparison and representative native and
+browser images are saved under docs/screenshots. These are checkpoint results, not full registry
+or App replacement acceptance.

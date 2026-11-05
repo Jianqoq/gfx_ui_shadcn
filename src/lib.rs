@@ -34,6 +34,7 @@ mod interaction;
 pub mod item;
 pub mod kbd;
 pub mod label;
+pub mod marker;
 mod motion;
 mod native_alias;
 pub mod native_select;

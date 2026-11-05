@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.80",
+  "browser": "156.0.8078.82",
   "sources": {
     "upstream/base/slider.tsx": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712",
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
@@ -17,7 +17,7 @@
     "reference/slider-paint.tsx": "22a6e9413811bb9b2f18b82d457f6cdaeafb0183bfe0d482cbb972bef0088386",
     "reference/capture-slider-paint.mjs": "6827e527be6c01ef7733d3967a52a166da87ef59a5bf36e7a8adf1011157ec19",
     "reference/generate-slider.mjs": "0978ca2aef13c2d440bc12c0c023d267dec936f81134e8f5f08ad4f457ac5f7a",
-    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",

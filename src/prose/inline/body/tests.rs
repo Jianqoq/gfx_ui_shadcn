@@ -96,7 +96,7 @@ fn paint_state_and_presentation_motion_reuse_glyphs_and_project_native_link_boun
         settled_semantic_snapshot(body.as_mut(), ctx, (400., 400.)).unwrap();
         assert_eq!(
             body.recipe.get_val(),
-            Some(crate::prose::context::LinkRecipe::Descendants)
+            Some(crate::prose::context::LinkRecipe::default())
         );
         let before: Vec<_> = body
             .text
@@ -181,7 +181,7 @@ fn item_description_uses_its_direct_link_recipe_and_preserves_nested_anchor_stru
         settled_semantic_snapshot(body.as_mut(), ctx, (300., 200.)).unwrap();
         assert_eq!(
             body.recipe.get_val(),
-            Some(crate::prose::context::LinkRecipe::Direct)
+            Some(crate::prose::context::LinkRecipe::direct(4, true))
         );
         assert!(body.anchors[0].spec.as_ref().unwrap().direct);
         assert!(!body.anchors[1].spec.as_ref().unwrap().direct);
@@ -213,5 +213,48 @@ fn placeholder_text_keeps_the_selection_cursor_without_becoming_a_tab_stop() {
             body.anchors[0].get_base().get_cursor(),
             Some(gfx_ui::input::CursorIcon::Text)
         );
+    });
+}
+
+#[test]
+fn marker_content_links_have_direct_ancestry_without_item_hover_color_or_offset() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut marker = crate::marker::MarkerContent::build(ctx).unwrap();
+        marker.configure(ctx).unwrap();
+        marker.width(px(210.));
+        let mut body = InlineBody::build(ctx).unwrap();
+        ctx.add_child(marker.id(), body.id()).unwrap();
+        body.configure(
+            ctx,
+            &theme,
+            marker.prose(),
+            InlineContent::new([
+                InlineNode::Link(InlineLink {
+                    id: "direct".into(),
+                    href: Some("#direct".into()),
+                    accessible_name: None,
+                    children: vec![InlineNode::text("direct")],
+                }),
+                InlineNode::Group(vec![InlineNode::Link(InlineLink {
+                    id: "nested".into(),
+                    href: Some("#nested".into()),
+                    accessible_name: None,
+                    children: vec![InlineNode::text("nested")],
+                })]),
+            ])
+            .unwrap(),
+            TextLinkEvents::default(),
+            body.id(),
+        )
+        .unwrap();
+        settled_semantic_snapshot(body.as_mut(), ctx, (300., 200.)).unwrap();
+        let recipe = body.recipe.get_val().unwrap();
+        assert!(recipe.accepts(body.anchors[0].spec.as_ref().unwrap().direct));
+        assert!(!recipe.accepts(body.anchors[1].spec.as_ref().unwrap().direct));
+        // Direct-child ancestry and visual recipe are independent: Marker uses the inherited
+        // foreground/3px offset, while Item metadata uses primary/4px.
+        assert_eq!(recipe.offset(), 3.);
+        assert!(!recipe.primary_hover());
     });
 }

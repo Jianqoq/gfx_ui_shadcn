@@ -9,7 +9,7 @@
     "reference/slider.html": "63920300737a7ac570a9a0707e440a6a58c449db82ebcf4d4df368c001d993de",
     "reference/generate-slider.mjs": "0978ca2aef13c2d440bc12c0c023d267dec936f81134e8f5f08ad4f457ac5f7a",
     "reference/capture-slider.mjs": "52a1b1fcaf655b3f4d564e67da09cf692acfec71a1507f0a11df5fb797cef2ae",
-    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
     "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
@@ -32,7 +32,7 @@
     "reference/node_modules/@base-ui/react/slider/utils/validateMinimumDistance.mjs": "4636226fce9280e3fc58c7adaccdac9d06ea3ddbeb7124092f6b0835e2eba23a",
     "reference/node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs": "4a5ead4fa62a727d1383362e0c1428896c6e6fd5760a5a71b1be3c7bd6422430",
     "reference/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs": "fc12714595653d9d034e7be16ec791de2b16fc4b734c0feaaaaa4fb797bc42d9",
-    "tests/fixtures/slider-browser.json": "20fb326d1ce4791603ceaa633bd0bc7a6a1337ece5364bbc2dc87d8c49bf84ba",
+    "tests/fixtures/slider-browser.json": "d8d0dca2b382cb49977a0750bbd110056bfa1beac2e3d8cc22eed172f6b95ab9",
     "reference/capture-slider-window.mjs": "023741ef073e7494618b41a8b020d0c08e4be8673e85a5da5e2f1a2300769fe1",
     "tests/fixtures/slider-form-cases.json": "e73a243114f882841005fa9c84cab327772775682f58959c0a039db51b1aae2b",
     "reference/slider-form.html": "bc38b3a087df7b43a6bb103199494a5ed771a7f4321c099535f52461e71fb206",
@@ -3320,7 +3320,7 @@
           "width": 320,
           "height": 233.25
         },
-        "frameSha256": "d58300adb172a20921097193cdaf02cbf000413949344f034561c09ff3745873"
+        "frameSha256": "bc16a9476b4549f80ddb3335d767a83718ed77c2b1c18167b8ef44afc5fc0317"
       }
     },
     {

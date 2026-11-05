@@ -299,3 +299,17 @@ shared path fitter now keeps the correct extent through positive/negative intege
 without modifying text metrics. See the [primary layout rounding rule](https://chromium.googlesource.com/chromium/src/+/96b04b8744c3300c980cd87bc41cc3444d463fb0/third_party/blink/renderer/platform/geometry/layout_unit.h).
 [Actual outline-only comparison](screenshots/item-inline-outline-comparison.png) 路
 [Actual text and focus comparison](screenshots/item-inline-focus-comparison.png).
+
+
+## Container-specific direct anchor recipes
+
+Direct-child matching does not determine the visual recipe by itself. MarkerContent applies a
+3px underline offset and foreground hover to direct anchors; ItemDescription retains 4px and
+primary hover. The shared context stores ancestry, offset and hover target independently. Nested
+inline groups preserve actual anchor ancestry instead of flattening them into direct matches.
+
+A context provider belongs to the content node's lifetime. Reconfiguring the same node must retain
+that provider so already mounted TextLink/InlineText descendants keep their weak recipe. Native
+node/window removal retires it; neither a copied weak context nor a retained child may keep it
+active after removal. Marker follows the existing ItemDescription initialization pattern. See
+[Marker](marker.md) for the regression that first failed on premature provider replacement.

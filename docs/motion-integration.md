@@ -9,7 +9,7 @@ published separately and consumed through an ordinary Git revision.
 The dependency direction can remain `gfx_ui -> gfx_motion`; the independent motion crate
 must not depend on UI or OS types. A `Motion<W>` adapter belongs in the UI layer. Do not
 introduce a `#[motion]` attribute. Native nodes retain identity and window-local ownership.
-The private port currently pins published Core `e0c7dd027c223ba82e3da9f78ef7bb9e8b978f0c`;
+The private port currently pins published Core `eddf6e52c9565fd1fc32ee20d407ae3c7f10d0ac`;
 new APIs require a published commit before updating that ordinary Git dependency.
 
 Required integration semantics:
@@ -154,3 +154,14 @@ scene reconciliation; it does not change primitive paint-dirty bits or Motion
 interfaces. Native hit implementations use BoxHitTestResult::add_for_input so
 explicitly Auto disabled cursor surfaces retain geometry without re-enabling
 input. These shared changes are in e0c7dd02 after the 83d5b702 pointer foundation.
+
+
+## Generated layout slots
+
+Marker consumes the published `codex/generated-layout-slots` Core commit above. Native generated
+before/after boxes use `LayoutSlot::{Before,Content,After}` within each ordinary CSS numeric order;
+authored children, semantic order, Tab order and paint traversal remain unchanged. Both fields are
+published as one sparse layout placement and clearing either preserves the other. Ordinary nodes
+retain the default fast path. This is a renderer projection into official Taffy, not a Taffy fork,
+coordinate compensation, hostless wrapper or Motion API change. Marker line slots are cleared
+when that variant stops generating boxes.

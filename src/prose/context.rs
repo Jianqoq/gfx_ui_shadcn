@@ -8,21 +8,40 @@ use std::{
     cell::Cell,
     rc::{Rc, Weak},
 };
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub(crate) enum LinkRecipe {
-    #[default]
-    Descendants,
-    Direct,
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct LinkRecipe {
+    direct: bool,
+    offset: u8,
+    primary_hover: bool,
 }
-impl LinkRecipe {
-    pub fn offset(self) -> f32 {
-        match self {
-            Self::Descendants => 3.,
-            Self::Direct => 4.,
+impl Default for LinkRecipe {
+    fn default() -> Self {
+        Self {
+            direct: false,
+            offset: 3,
+            primary_hover: false,
         }
     }
+}
+impl LinkRecipe {
+    pub const fn direct(offset: u8, primary_hover: bool) -> Self {
+        Self {
+            direct: true,
+            offset,
+            primary_hover,
+        }
+    }
+    pub fn offset(self) -> f32 {
+        f32::from(self.offset)
+    }
     pub fn accepts(self, direct: bool) -> bool {
-        self == Self::Descendants || direct
+        !self.direct || direct
+    }
+    pub fn is_direct(self) -> bool {
+        self.direct
+    }
+    pub fn primary_hover(self) -> bool {
+        self.primary_hover
     }
 }
 struct Inner {
@@ -57,11 +76,25 @@ impl ProseScope {
         owner: ElementId,
         paragraph_spacing: f32,
     ) -> anyhow::Result<Self> {
-        Self::with_links(ctx, owner, paragraph_spacing, LinkRecipe::Descendants, None)
+        Self::with_links(ctx, owner, paragraph_spacing, LinkRecipe::default(), None)
     }
     pub fn direct_links(ctx: &mut BuildContext, owner: &mut impl StyleExt) -> anyhow::Result<Self> {
+        Self::direct_links_with_style(ctx, owner, 4, true)
+    }
+    pub fn direct_links_with_style(
+        ctx: &mut BuildContext,
+        owner: &mut impl StyleExt,
+        offset: u8,
+        primary_hover: bool,
+    ) -> anyhow::Result<Self> {
         let viewport = owner.geometry_handle(ctx)?;
-        Self::with_links(ctx, owner.id(), 0., LinkRecipe::Direct, Some(viewport))
+        Self::with_links(
+            ctx,
+            owner.id(),
+            0.,
+            LinkRecipe::direct(offset, primary_hover),
+            Some(viewport),
+        )
     }
     fn with_links(
         ctx: &mut BuildContext,
@@ -143,7 +176,7 @@ impl ProseContext {
         let Some(scope) = self.descendant_scope(ctx, id)? else {
             return Ok(None);
         };
-        if scope.links == LinkRecipe::Direct && ctx.tree.parent(id)? != Some(scope.owner) {
+        if scope.links.is_direct() && ctx.tree.parent(id)? != Some(scope.owner) {
             return Ok(None);
         }
         Ok(Some(scope.links))

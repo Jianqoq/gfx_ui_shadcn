@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.80",
+  "browser": "156.0.8078.82",
   "sources": {
     "upstream/base/input-group.tsx": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
@@ -7,7 +7,7 @@
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/input-group-parts.tsx": "9bb4d083d7d8a0c99dc43b5c04cb78c70f5ef9af657ab535ad1bb5f47b081a23",
     "reference/capture-input-group-parts.mjs": "778395f8df0ee97b95350c317c4faac9ef5c5922275dee6a0b5a8b9127a7d6bd",
-    "reference/generate.mjs": "59bb17152fd3789c2849d21a6259ed8b10817abce5de7b4343d007ed7df21aee",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476"
   },

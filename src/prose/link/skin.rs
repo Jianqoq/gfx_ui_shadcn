@@ -62,13 +62,11 @@ impl TextLink {
                 ],
                 move || TextStyle {
                     color: (scoped.get_val() && state.get_val().hovered).then(|| {
-                        Brush::Solid(
-                            if recipe.get_val() == crate::prose::context::LinkRecipe::Direct {
-                                tokens.get_val().primary
-                            } else {
-                                tokens.get_val().foreground
-                            },
-                        )
+                        Brush::Solid(if recipe.get_val().primary_hover() {
+                            tokens.get_val().primary
+                        } else {
+                            tokens.get_val().foreground
+                        })
                     }),
                     ..Default::default()
                 },

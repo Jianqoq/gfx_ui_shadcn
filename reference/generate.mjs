@@ -6,7 +6,10 @@ import { Project } from "ts-morph";
 import {registryBaseCss} from "./registry-base.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const generated = path.join(import.meta.dirname,"generated");
-const names = ["input-group", "native-select", "item", "select", "avatar", "table", "hover-card", "tooltip", "bubble", "tabs", "breadcrumb", "popover", "alert-dialog", "sheet", "collapsible", "empty", "accordion", "dialog", "radio-group", "direction", "pagination", "toggle", "toggle-group", "alert", "button", "button-group", "card", "badge", "checkbox", "switch", "progress", "separator", "label", "kbd", "skeleton", "input", "textarea", "field", "aspect-ratio", "spinner"];
+// Generate the entire pinned registry: adding a native component must not change the
+// reference transform or invalidate unrelated source captures just to extend a name list.
+const manifest=JSON.parse(await fs.readFile(path.join(root,"upstream/manifest.json"),"utf8"));
+const names=manifest.components.map(component=>component.name);
 await fs.mkdir(generated,{recursive:true});
 // Use the pinned official install transform. Scoped cn-* CSS has a different cascade from the
 // published utility classes and incorrectly overrides group borders and consumer className.
@@ -26,7 +29,6 @@ async function styledSource(source,styleMap) {
   await transformStyleMap({sourceFile,styleMap});
   return sourceFile.getFullText().replaceAll("@/registry/bases/base/ui/","./");
 }
-const manifest=JSON.parse(await fs.readFile(path.join(root,"upstream/manifest.json"),"utf8"));
 for (const style of ["nova","vega"]) {
   const map=createStyleMap(await fs.readFile(path.join(root,`upstream/styles/${style}.css`),"utf8"));
   await fs.mkdir(path.join(generated,style),{recursive:true});

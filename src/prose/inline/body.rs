@@ -90,7 +90,7 @@ impl InlineBody {
                 TextSpanPaint {
                     metadata: *metadata,
                     color: recipe.filter(|_| state.get_val().hovered).map(|recipe| {
-                        if recipe == LinkRecipe::Direct {
+                        if recipe.primary_hover() {
                             tokens.get_val().primary
                         } else {
                             tokens.get_val().foreground
