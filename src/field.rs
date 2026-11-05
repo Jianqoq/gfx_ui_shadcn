@@ -35,6 +35,7 @@ pub enum ControlKind {
 }
 #[derive(Clone, Default)]
 pub struct FieldState {
+    /// Styling metadata; only controls explicitly bound to FieldContext share this flag.
     pub disabled: StateCell<bool>,
     pub invalid: StateCell<bool>,
 }
@@ -57,6 +58,7 @@ pub struct FieldContext {
     pub foreground: StateCell<Color>,
 }
 impl FieldContext {
+    /// Explicitly author a text control from this field, including its disabled/invalid flags.
     pub fn text_state(&self, value: impl Into<String>) -> TextFieldState {
         TextFieldState {
             disabled: self.disabled.clone(),
@@ -64,6 +66,7 @@ impl FieldContext {
             ..TextFieldState::new(value)
         }
     }
+    /// Explicitly author a checkable control from this field; unrelated children stay independent.
     pub fn checkable_state(&self, checked: bool) -> CheckableState {
         CheckableState {
             disabled: self.disabled.clone(),

@@ -171,12 +171,12 @@ through every state; an extra regression reads immediately before another frame.
 The fixture's button click log and opacity are browser evidence, not yet a complete
 72-state actual-window native interaction/pixel comparison.
 
-Whole-subtree gates in FieldSet/Field/FieldLabel still await the remaining native
-participants, including hidden checkable inputs. Those gates incorrectly disable
-a span/div descendant. NativeSelect now also participates; its independent matrix
-and complete-inline-opacity fix are documented in native-select.md. Physical label/track
-behavior, portal ancestry boundaries and the complete native Field acceptance
-matrix remain open. This checkpoint does not promote any component to verified.
+The subsequent native-control and portal checkpoints removed FieldSet's generic
+subtree gate. Field now also publishes styling metadata without disabling its root;
+see [Field metadata](field-metadata.md) for the independent source/native matrix.
+NativeSelect's scope and complete-inline-opacity evidence are in native-select.md.
+Label/FieldLabel pointer-only behavior and the complete native Field acceptance
+matrix remain open. These checkpoints do not promote a component to verified.
 
 
 This checkpoint passes 736 workspace Release tests (3 existing ignores across 69
@@ -250,3 +250,13 @@ its entire generic content: native adapters govern native input participation,
 while ordinary span/div controls keep source focus and pointer behavior. See
 [portal and FieldSet scopes](portal-fieldset.md) for the root causes, independent
 source/native matrix, Dialog carrier hit correction and remaining Field/Label gates.
+
+
+## Field styling metadata — 2026-11-04
+
+Field no longer uses its data-disabled flag to disable the entire root. Independent
+controls and nested Fields retain their own availability; explicit context-bound
+controls still consume the authored metadata. The four-theme source/native matrix
+covers 36 states, 108 real pointer attempts and four actual Tab/Enter sequences,
+with zero differences. See [Field metadata](field-metadata.md) for root cause,
+source hashes, regressions, evidence and the separate Label fidelity gates.

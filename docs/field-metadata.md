@@ -1,0 +1,52 @@
+# Field metadata and native control availability
+
+The official Field is a div with role=group and data-disabled styling metadata.
+It is not an HTML fieldset or an inert container. Disabling its entire native root
+incorrectly removed independent descendants from pointer targeting, Tab traversal
+and accessibility activation. The failure also affected a nested, explicitly
+non-disabled Field. A second regression showed that Field configuration overwrote
+a caller's explicit root availability even when its metadata was false.
+
+Field now only publishes its metadata context. It never calls set_enabled on its
+root. Input/Button and other actual native control adapters continue resolving
+physical FieldSet ancestry themselves. Arbitrary span/div controls remain usable
+inside a disabled native FieldSet, as the browser requires. This fixes the root
+cause rather than special-casing individual children.
+
+FieldContext::text_state and checkable_state remain explicit conveniences: a caller
+who uses them authors disabled/invalid flags on that particular control. Unrelated
+controls and nested Fields do not implicitly consume the context. FieldProps::fieldset
+remains an explicit context composition; it does not replace native scope resolution.
+Reconfiguration detaches old metadata sources, preserves the retained context and
+node identity, and does not overwrite a caller's independent set_enabled choice.
+
+## Evidence
+
+The independent reference/field-metadata.tsx scene uses unchanged, pinned official
+Field, FieldSet, Input and Button wrappers. Nova/Vega and light/dark yield four
+scenes with nine state transitions each. Six controls cover independent Input and
+Button, a span control, an explicitly metadata-bound Input, and nested Input/Button.
+It records actual browser focus, effective disability and real mouse/Tab/Enter
+outcomes. Source files and the reference dependency lock are SHA-256 verified.
+
+The shared native fixture runs those same transitions through actual components.
+Three permanent Release regressions verify source coverage/hashes, all 216 control
+states, retained identity, explicit root availability and metadata source replacement.
+The first two behavioral regressions failed before the production change.
+
+The newly built field_metadata example also repeats every scene in actual Windows
+windows: 36 states, 108 raw pointer attempts (including disabled targets), and four
+Tab/Enter sequences. There are zero differences. Raw pointer input is intentional:
+a semantic click helper rejects disabled targets before dispatch, so it cannot prove
+native input suppression. The fixture never substitutes booleans for real input.
+
+The durable evidence and selected settled frames are in
+[screenshots/field-metadata.json](screenshots/field-metadata.json). The scope excludes
+full raster equality, Field geometry and Label pointer-events-none behavior. Label
+and FieldLabel still need separate acceptance. The pinned generated FieldLabel
+recipe uses group-data-[disabled=true]/field:opacity-50, but does not add a
+pointer-events rule for that named Field group: its current root availability gate
+must also be removed and tested. The standalone Label's generic disabled-group
+selector really does use pointer-events-none; that path needs pointer-only/focus
+acceptance, including physical portals and explicit child pointer overrides. No component is promoted to
+verified, and this checkpoint does not claim completion of the whole port or App migration.

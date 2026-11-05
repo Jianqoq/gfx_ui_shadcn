@@ -32,9 +32,11 @@ hidden-input adapters resolve their actual native scope themselves. Existing ree
 publication guards remain: a descendant observer can reverse/rebind the parent without
 publishing an obsolete context value. No authored control flag is overwritten.
 
-This removes FieldSet's obsolete generic gate. Field and Label group pointer suppression
-are separate source CSS rules and still require their own pointer-only/focus acceptance;
-this change does not silently remove those gates or claim that those parts are verified.
+This removes FieldSet's obsolete generic gate. The subsequent [Field metadata](field-metadata.md)
+checkpoint also removes Field's incorrect root gate: its data-disabled flag is styling
+metadata, not native disability. Label/FieldLabel group pointer suppression is a separate
+source CSS rule and still requires pointer-only/focus acceptance. These checkpoints do
+not claim that the full Field/Label parts are verified.
 
 ## Dialog viewport carrier hit boundary
 

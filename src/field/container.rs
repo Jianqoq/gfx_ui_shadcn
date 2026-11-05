@@ -217,10 +217,11 @@ impl Field {
                 local.get_val() || parent.get_val()
             });
         let output = self.context.disabled.clone();
-        let enabled = self.root.interaction_handle();
+        // Field is a div with data-disabled styling, not a native disabled container.
+        // Only explicitly context-bound controls consume this authored flag; arbitrary
+        // descendants keep their own availability and actual FieldSet ancestry.
         self.bindings.watch(combined.as_state(), move |disabled| {
-            output.set_if_changed(disabled);
-            enabled.set_enabled(!disabled)
+            output.set_if_changed(disabled)
         });
         let output = self.context.invalid.clone();
         self.bindings

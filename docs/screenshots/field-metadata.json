@@ -1,0 +1,44 @@
+{
+  "native_scenes": 4,
+  "native_states": 36,
+  "native_pointer_attempts": 108,
+  "native_keyboard_sequences": 4,
+  "source_scenes": 4,
+  "full_matrix_complete": true,
+  "differences": [],
+  "reference_sha256": "d260ed6597a474841c367a5cdd67cd503a4bc49b54db4e06617f0a740a21b756",
+  "full_component_parity": false,
+  "scope": [
+    "Field data-disabled styling metadata",
+    "independent and nested controls",
+    "explicit context-bound input",
+    "actual FieldSet native ancestry",
+    "actual pointer/Tab/Enter"
+  ],
+  "not_compared": [
+    "Label pointer-events-none",
+    "full raster equality",
+    "Field geometry"
+  ],
+  "native_binary_sha256": "fc092905c22fb778cdb3bbd330d8dc2294897421b6b371d9489756593bb2a342",
+  "selected_settled_frames": [
+    {
+      "path": "native-field-metadata-nova-light-default.png",
+      "sha256": "f0c9034bdfab44ce4d4fbaffe72855839243ebf09fcaf9dfa48db28f1f319964"
+    },
+    {
+      "path": "native-field-metadata-vega-dark-default.png",
+      "sha256": "206a7bcedb0ee18913aeb1c9c83755a739db759a223c420bc843932feef3333d"
+    }
+  ],
+  "verification": {
+    "release_passed": 776,
+    "failed": 0,
+    "existing_ignored": 3,
+    "suites": 77,
+    "format_check_passed": true,
+    "strict_release_workspace_all_target_clippy_passed": true
+  },
+  "component_status_promotions": 0,
+  "core_rev": "afb0c35829ab23f19416a9b568af40c612235b04"
+}
