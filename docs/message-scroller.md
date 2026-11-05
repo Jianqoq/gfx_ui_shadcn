@@ -140,3 +140,94 @@ separate dynamic batches can adopt an earlier Content and reject a later one in 
 phase. One pending scalar slot discarded the accepted earlier ref when cleanup removed the
 later failed ref. Keeping per-element queued refs preserves that earlier adoption and still lets
 the last accepted ref win. This is a lifecycle/commit fix, not a layout or timing workaround.
+
+
+## Native viewport checkpoint
+
+The native Viewport now composes the existing Core ScrollBarY with an ordinary intrinsic Content
+and a private Source-transparent frame. Core alone owns wheel sensitivity, thumb drag, physical
+clamping and exact logical positions. Scrolling updates that frame's scene transform, not its
+Taffy layout or message contents. The client paint/hit clip excludes the stable 10px gutter;
+portal traversal remains separate. Geometry comes from committed native boxes and actual overflow,
+including the generated tail only after ordinary layout has installed it.
+
+Natural row/viewport size changes and direct child-list changes are distinct controller inputs.
+Passive attribute observation does not invent a resize or re-arm following after a no-scroll user
+gesture. Tail changes defer their scroll request until the actual overflow is remeasured. Commands
+never clamp against a guessed height. Context transfer clears the previous viewport geometry and
+window/owner identities still guard stale refs.
+
+Failed-first native regressions and actual-window input exposed three integration roots:
+
+- Keyboard defaults were absent. Home/End, arrows, page keys and Space now use the same source user
+  intent boundary; descendants retain their own editing keys. Wheel and semantic scroll intent
+  cancel movement before the existing Core handler applies its delta exactly once.
+- Core positions its rail against the complete parent extent, independently from authored Taffy
+  insets. Passing only the gutter width drew the thumb at the leading edge. Passing the real full
+  viewport width fixes both paint and hit geometry. Metric changes also reproject the child scene
+  in the same frame even when the offset stays zero; this does not run another layout algorithm.
+- Root omitted the pending-scroll attribute even though Viewport/provider exposed it. Both parts
+  now publish the same source lifetime, with a regression for initial and settled empty content.
+
+Native Motion owns smooth movement and the exact source 180ms autoscrolling flag. The browser leaves
+smooth movement duration to the user agent, so the native platform policy uses 300ms CSS ease.
+User input cancels the accepted track; Instant policy snaps to its accepted target, including when
+changed mid-flight. This introduces no component-local clock. Autoscrolling makes the native thumb
+transparent without changing its input extent.
+
+Release semantic tests exercise real native overflow, default end position, explicit row jumps,
+prepend preservation, no-follow append, streaming growth, tail-before-clamp ordering, trailing rail
+placement, zero-offset resize projection, context transfer and Instant/motion behavior.
+`examples/message_scroller.rs` is the actual Windows window/input checkpoint. Its captured native
+geometry is compared to seven matching phases of the immutable browser fixture in each of Nova/Vega
+and light/dark. Extra wheel/Home/End phases exercise real native event routing.
+`tools/compare_message_scroller_viewports.py` checks original PNG hashes and explicit scope; this is
+not a full-component approval. The archived results are in `message-scroller-viewport-native.json`.
+
+Floating Button, full reactive public hook equivalents, bottom fade, horizontal overflow and
+pending-paint visibility still need completion and native acceptance. Message Scroller remains
+pending and is not installed by the source CLI. The 64-component full port and App migration are
+still incomplete.
+
+
+Reapplying a Viewport with the same provider now distinguishes provider identity from live theme
+source identity. A failed-first native test showed that the early return ignored a replacement
+Instant policy. Unchanged sources remain a no-op; replacing visual sources rebinds only those
+subscriptions and preserves controller layout, anchor handling and scroll history. A genuinely
+new provider retires held requests and measurements from the previous context.
+
+Actual thumb gestures also exposed a Core root: first-move recognition coordinates were used
+instead of the retained pointer-down coordinates. The independent renderer fix is published as
+`18b716b305bcdcfce47dae6f5fc67894b5e3c52a` on `codex/scrollbar-press-origin`; this crate pins
+that immutable revision in both dependency declaration and lockfile. Both axes now produce the
+same distance for the same gesture regardless of recognition event spacing. Core's actual drag
+algorithm regression failed before the fix; its 1,645 release unit/integration tests, four doc
+tests, format and strict Clippy passed afterward. No component offset compensation was added.
+
+Large-transcript scan/allocation acceptance remains open in addition to the remaining parts.
+This viewport checkpoint does not approve the whole component's performance or visual parity.
+
+
+A further failed-first real-window scenario started an actual smooth track, observed an
+intermediate presented position, then dragged the native thumb back to the top. The old track
+continued to its end afterward. Scrollbar thumb/rail pointer-down now cancels accepted movement
+and releases reading intent, matching native browser gesture interruption. Wheel/semantic intent
+is also observed on scrollbar chrome, whose own handler may consume the entire delta before it
+reaches the viewport ancestor. Core still applies the one physical delta; the observer only
+cancels movement. The permanent window scenario covers full thumb travel, mid-motion interruption
+and presented smooth completion.
+
+
+### Verified checkpoint evidence
+
+On the final locked renderer revision, the component library's 906 release unit/integration tests
+passed (five existing, documented upstream layout ignores), with doc tests, format and strict
+all-target Clippy clean. Four actual Windows captures produced 56 original PNGs. The differential
+check passes 28 matching official browser states and 324 boxes; separate real native input phases
+cover wheel, Home/End, full thumb travel and mid-Motion interruption, with four presented smooth
+completions. Each run records an observed intermediate Motion position, final binary SHA-256,
+original PNG SHA-256 and the relevant native source/dependency fingerprints.
+
+These numbers prove the documented viewport checkpoint only. They do not promote Message Scroller
+or the full library to verified. The source inventory remains 46 in progress, 18 pending and zero
+fully verified; App replacement and legacy component retirement still require the complete port.

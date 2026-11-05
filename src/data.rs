@@ -290,6 +290,22 @@ impl Reading {
                 .any(|entry| entry.alive.get() && entry.values.borrow().get(key).is_some())
         })
     }
+    /// Read one effective data-* value for measured native behavior. Empty and absent values
+    /// remain distinct; reading does not create a watcher or retain the source widget.
+    pub fn value(&self, ctx: &BuildContext, id: ElementId, key: &str) -> Option<String> {
+        let index = self.0.upgrade()?;
+        if !index.mounted(ctx, id) {
+            return None;
+        }
+        index.entries.borrow().get(&id).and_then(|owners| {
+            owners
+                .values()
+                .rev()
+                .filter_map(Weak::upgrade)
+                .filter(|entry| entry.alive.get())
+                .find_map(|entry| entry.values.borrow().get(key).map(str::to_owned))
+        })
+    }
     pub fn matches(&self, ctx: &BuildContext, id: ElementId, key: &str, value: &str) -> bool {
         let Some(index) = self.0.upgrade() else {
             return false;

@@ -5,7 +5,7 @@ use crate::{bindings::Bindings, data, owner::Owner};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect},
+    elements::{DynChildren, GeometryHandle, Rect},
     ids::ElementId,
     layout::{LayoutSlot, StyleExt},
     macros::component,
@@ -18,8 +18,22 @@ use std::{
     rc::{Rc, Weak},
 };
 
+struct GeometryLifetime {
+    seen: Rc<RefCell<Vec<Weak<Inner>>>>,
+    id: ElementId,
+}
+impl Drop for GeometryLifetime {
+    fn drop(&mut self) {
+        for inner in self.seen.borrow().iter().filter_map(Weak::upgrade) {
+            inner.geometries.borrow_mut().remove(&self.id);
+            inner.targets.borrow_mut().remove(&self.id);
+        }
+    }
+}
 struct Part {
     id: ElementId,
+    geometry: GeometryHandle,
+    seen: Rc<RefCell<Vec<Weak<Inner>>>>,
     owner: Owner,
     provider: Option<MessageScrollerProvider>,
     attributes: State<data::Attributes>,
@@ -29,9 +43,19 @@ struct Part {
 impl Part {
     fn new(
         ctx: &mut BuildContext,
-        root: &impl Widget,
+        root: &mut impl StyleExt,
         slot: &'static str,
     ) -> gfx_ui::errors::Result<Self> {
+        let geometry = root.geometry_handle(ctx)?;
+        let seen = Rc::new(RefCell::new(Vec::new()));
+        let lifetime = GeometryLifetime {
+            seen: seen.clone(),
+            id: root.id(),
+        };
+        ctx.on_unmount(root.id(), move |_| {
+            drop(lifetime);
+            Ok(())
+        })?;
         let attributes = State::new(data::Attributes::default().with("slot", slot));
         let data = data::Provider::new(ctx, root)?;
         data.bind(ctx, &attributes)?;
@@ -39,6 +63,8 @@ impl Part {
         bindings.attach(ctx, root.id())?;
         Ok(Self {
             id: root.id(),
+            geometry,
+            seen,
             owner: Owner::new(ctx, root, "Message Scroller part")?,
             provider: None,
             attributes,
@@ -62,6 +88,15 @@ impl Part {
             return Ok(false);
         }
         self.bindings.clear();
+        provider
+            .0
+            .geometries
+            .borrow_mut()
+            .insert(self.id, self.geometry.clone());
+        let weak = provider.downgrade();
+        if !self.seen.borrow().iter().any(|old| old.ptr_eq(&weak)) {
+            self.seen.borrow_mut().push(weak);
+        }
         self.provider = Some(provider.clone());
         Ok(true)
     }
@@ -103,7 +138,7 @@ impl MessageScroller {
             .clip_children(true)
             .surface_mut()
             .color(Color::TRANSPARENT);
-        self.part = Some(Part::new(ctx, self.root.as_ref(), "message-scroller")?);
+        self.part = Some(Part::new(ctx, self.root.as_mut(), "message-scroller")?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -124,19 +159,39 @@ impl MessageScroller {
             return Ok(());
         }
         let attributes = part.attributes.clone();
-        part.bindings.watch(&provider.0.edges, move |edges| {
-            let mut attrs = data::Attributes::default().with("slot", "message-scroller");
-            let value = match (edges.start, edges.end) {
-                (true, true) => Some("start end"),
-                (true, false) => Some("start"),
-                (false, true) => Some("end"),
-                (false, false) => None,
-            };
-            if let Some(value) = value {
-                attrs = attrs.with("scrollable", value);
-            }
-            attributes.set_if_changed(attrs);
-        });
+        let edges = provider.0.edges.clone();
+        let scrolling = provider.0.autoscrolling.clone();
+        let pending = provider.0.pending_default.clone();
+        // Root and Viewport expose the same source pending-scroll lifetime; omitting the
+        // Root flag made caller selectors disagree before the opening effect was installed.
+        let state = part.bindings.cell(
+            [
+                edges.dependency(),
+                scrolling.dependency(),
+                pending.dependency(),
+            ],
+            move || (edges.get_val(), scrolling.get_val(), pending.get_val()),
+        );
+        part.bindings
+            .watch(state.as_state(), move |(edges, autoscrolling, pending)| {
+                let mut attrs = data::Attributes::default().with("slot", "message-scroller");
+                let value = match (edges.start, edges.end) {
+                    (true, true) => Some("start end"),
+                    (true, false) => Some("start"),
+                    (false, true) => Some("end"),
+                    (false, false) => None,
+                };
+                if let Some(value) = value {
+                    attrs = attrs.with("scrollable", value);
+                }
+                if autoscrolling {
+                    attrs = attrs.with("autoscrolling", "");
+                }
+                if pending {
+                    attrs = attrs.with("pending-scroll", "");
+                }
+                attributes.set_if_changed(attrs);
+            });
         Ok(())
     }
 }
@@ -186,7 +241,7 @@ impl MessageScrollerContent {
             .color(Color::TRANSPARENT);
         self.part = Some(Part::new(
             ctx,
-            self.root.as_ref(),
+            self.root.as_mut(),
             "message-scroller-content",
         )?);
         let binding = Rc::new(RefCell::new(None));
@@ -222,6 +277,30 @@ impl MessageScrollerContent {
             MessageScrollerProvider(old).detach_content(self.id());
         }
         provider.bind_content(ctx, self.id(), self.spacer.id())?;
+        let part = self.part.as_ref().unwrap();
+        let tail = provider.0.tail.clone();
+        self.spacer
+            .height(&part.bindings.cell([tail.dependency()], move || {
+                gfx_ui::lib::taffy::Dimension::length(tail.get_val().0)
+            }));
+        let tail = provider.0.tail.clone();
+        self.spacer
+            .display(&part.bindings.cell([tail.dependency()], move || {
+                if tail.get_val().0 > 0. {
+                    gfx_ui::lib::taffy::Display::Flex
+                } else {
+                    gfx_ui::lib::taffy::Display::None
+                }
+            }));
+        let tail = provider.0.tail.clone();
+        self.spacer
+            .margin_top(&part.bindings.cell([tail.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentageAuto::length(if tail.get_val().0 > 0. {
+                    -tail.get_val().1
+                } else {
+                    0.
+                })
+            }));
         *binding.borrow_mut() = Some(provider.downgrade());
         Ok(())
     }
@@ -305,7 +384,7 @@ impl MessageScrollerItem {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.root.min_width(px(0.)).flex_shrink(0.);
         self.root.surface_mut().color(Color::TRANSPARENT);
-        self.part = Some(Part::new(ctx, self.root.as_ref(), "message-scroller-item")?);
+        self.part = Some(Part::new(ctx, self.root.as_mut(), "message-scroller-item")?);
         let registration = Rc::new(RefCell::new(Registration {
             key: self.id(),
             alive: true,

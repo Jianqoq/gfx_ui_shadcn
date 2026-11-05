@@ -454,3 +454,37 @@ fn a_later_failed_content_batch_keeps_an_earlier_adopted_content_reference() {
         assert_eq!(provider.0.content.get(), created.get());
     });
 }
+
+#[test]
+fn root_pending_attribute_tracks_the_same_initial_scroll_state_as_the_viewport() {
+    with_build_context(|ctx| {
+        let mut root = MessageScroller::build(ctx).unwrap();
+        let provider =
+            MessageScrollerProvider::new(ctx, root.as_ref(), Options::default()).unwrap();
+        root.apply(ctx, &provider).unwrap();
+        let reading =
+            crate::data::Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));
+        assert!(reading.matches(ctx, root.id(), "pending-scroll", ""));
+        provider
+            .0
+            .model
+            .borrow_mut()
+            .reconcile(
+                Layout {
+                    viewport_height: 100.,
+                    scroll_height: 100.,
+                    scroll_top: 0.,
+                    padding: BlockPadding::default(),
+                    spacer_mounted: true,
+                    row_gap: 0.,
+                    rows: vec![],
+                },
+                Change::Content,
+                true,
+                |_| None,
+            )
+            .unwrap();
+        provider.publish();
+        assert!(!reading.matches(ctx, root.id(), "pending-scroll", ""));
+    });
+}

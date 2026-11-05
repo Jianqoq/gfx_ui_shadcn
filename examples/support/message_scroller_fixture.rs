@@ -1,0 +1,241 @@
+//! Caller-authored native transcript and real-window geometry/input acceptance commands.
+use gfx_ui_shadcn::{
+    gfx_ui::{
+        self,
+        build::{BuildContext, Widget},
+        elements::{DynChildrenHandle, GeometryHandle, Rect, Text},
+        layout::StyleExt,
+        lib::taffy::Dimension,
+        macros::component,
+        prelude::*,
+        props::{BorderRadius, BorderWidths},
+        var::{State, StateCell},
+    },
+    message_scroller::*,
+    theme::Theme,
+};
+use serde_json::{Value, json};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
+type Boxes = Rc<RefCell<Vec<(String, GeometryHandle)>>>;
+fn record(
+    ctx: &mut BuildContext,
+    boxes: &Boxes,
+    name: &str,
+    widget: &mut impl StyleExt,
+) -> anyhow::Result<()> {
+    boxes
+        .borrow_mut()
+        .push((name.to_owned(), widget.geometry_handle(ctx)?));
+    Ok(())
+}
+#[derive(Clone)]
+struct Rows {
+    handle: DynChildrenHandle,
+    provider: MessageScrollerProvider,
+    theme: Theme,
+    boxes: Boxes,
+}
+impl Rows {
+    fn insert(
+        &self,
+        index: Option<usize>,
+        name: String,
+        height: StateCell<Dimension>,
+        anchor: bool,
+    ) -> anyhow::Result<()> {
+        let (provider, theme, boxes) = (
+            self.provider.clone(),
+            self.theme.clone(),
+            self.boxes.clone(),
+        );
+        let setup = move |item: &mut Box<MessageScrollerItem>, ctx: &mut BuildContext| {
+            item.apply(
+                ctx,
+                &provider,
+                MessageScrollerItemProps {
+                    message_id: Some(name.clone()),
+                    scroll_anchor: anchor,
+                },
+            )?;
+            item.root.height(&height).pad(px(12.));
+            let tokens = theme.tokens.get_val();
+            item.root
+                .surface_mut()
+                .color(tokens.muted)
+                .border_widths(BorderWidths::all(1.))
+                .border_color(tokens.border)
+                .border_radius(BorderRadius::all(8.));
+            record(ctx, &boxes, &format!("row-{name}"), item.as_mut())?;
+            item.root
+                .handle()
+                .push_with::<Text, _>(move |text, _| {
+                    text.text(name);
+                    Ok(())
+                })
+                .map_err(|error| anyhow::anyhow!(error))?;
+            Ok(())
+        };
+        if let Some(index) = index {
+            self.handle
+                .insert_with::<MessageScrollerItem, _>(index, setup)?;
+        } else {
+            self.handle.push_with::<MessageScrollerItem, _>(setup)?;
+        }
+        Ok(())
+    }
+}
+#[component(hierarchy:root {scroller {viewport}})]
+pub struct Scene {
+    #[child]
+    pub root: Rect,
+    #[child]
+    scroller: MessageScroller,
+    #[child]
+    viewport: MessageScrollerViewport,
+    #[default(State::new(String::new()))]
+    readout: State<String>,
+}
+impl Scene {
+    pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
+        self.root
+            .width(px(900.))
+            .height(px(650.))
+            .pad(px(24.))
+            .display(flex())
+            .flex_direction(flex_column())
+            .color(theme.tokens.get_val().background)
+            .automation_id("scroller-scene")
+            .semantic_value(&self.readout);
+        theme.provide_text_style(ctx, self.root.id())?;
+        let provider =
+            MessageScrollerProvider::new(ctx, self.scroller.root.as_ref(), Options::default())?;
+        self.scroller.apply(ctx, &provider)?;
+        let height = StateCell::new(Dimension::length(240.));
+        self.scroller.width(px(520.)).height(&height);
+        self.viewport.apply(ctx, theme, &provider)?;
+        self.viewport.inner.root.automation_id("scroller-viewport");
+        let content = self.viewport.content_mut();
+        content.apply(ctx, &provider)?;
+        content.root.pad(px(12.)).gap(px(8.));
+        let handle = content.root.handle();
+        let boxes: Boxes = Default::default();
+        record(ctx, &boxes, "content", content)?;
+        record(ctx, &boxes, "root", self.scroller.as_mut())?;
+        record(ctx, &boxes, "viewport", self.viewport.as_mut())?;
+        record(ctx, &boxes, "rail", self.viewport.inner.rail.as_mut())?;
+        let rows = Rows {
+            handle,
+            provider: provider.clone(),
+            theme: theme.clone(),
+            boxes: boxes.clone(),
+        };
+        for index in 1..=8 {
+            rows.insert(
+                None,
+                format!("m{index}"),
+                StateCell::new(Dimension::length(64.)),
+                index == 3 || index == 7,
+            )?;
+        }
+        let mut commands = Vec::new();
+        for name in ["start", "end", "middle", "nearest", "smooth-end", "unknown"] {
+            let provider = provider.clone();
+            commands.push(gfx_ui::Command::new(
+                format!("scroller.{name}"),
+                "Native scroller command",
+                move |_| {
+                    match name {
+                        "start" => {
+                            provider.scroll_to_start(Behavior::Instant)?;
+                        }
+                        "end" => {
+                            provider.scroll_to_end(Behavior::Instant)?;
+                        }
+                        "smooth-end" => {
+                            provider.scroll_to_end(Behavior::Smooth)?;
+                        }
+                        _ => {
+                            provider.scroll_to_message(
+                                if name == "unknown" { "missing" } else { "m3" },
+                                ScrollOptions {
+                                    align: if name == "nearest" {
+                                        geometry::ScrollAlign::Nearest
+                                    } else {
+                                        geometry::ScrollAlign::Start
+                                    },
+                                    behavior: Behavior::Instant,
+                                    ..Default::default()
+                                },
+                            )?;
+                        }
+                    }
+                    Ok(())
+                },
+            ));
+        }
+        let serial = Rc::new(Cell::new(9));
+        for name in ["prepend", "append", "append-anchor"] {
+            let (rows, serial) = (rows.clone(), serial.clone());
+            commands.push(gfx_ui::Command::new(
+                format!("scroller.{name}"),
+                "Change native transcript",
+                move |_| {
+                    let (index, id, size) = if name == "prepend" {
+                        (Some(0), "older".to_owned(), 48.)
+                    } else {
+                        let n = serial.get();
+                        serial.set(n + 1);
+                        (None, format!("m{n}"), 64.)
+                    };
+                    rows.insert(
+                        index,
+                        id,
+                        StateCell::new(Dimension::length(size)),
+                        name == "append-anchor",
+                    )
+                },
+            ));
+        }
+        commands.push(gfx_ui::Command::new(
+            "scroller.resize",
+            "Resize native transcript",
+            move |_| {
+                height.set(Dimension::length(320.));
+                Ok(())
+            },
+        ));
+        let reading = Rc::new(provider.visibility()?);
+        let readout = self.readout.clone();
+        let control = self.viewport.inner.rail.controller();
+        commands.push(gfx_ui::Command::new("scroller.read","Read actual native scroller",move |e| {
+            let ctx=e.build_context()?;
+            let mut measured=Vec::new();
+            for (name,handle) in boxes.borrow().iter() {
+                if let Some(g)=handle.snapshot(ctx.tree)? {
+                    let b=g.transform.transform_rect_bbox(g.border_box);
+                    measured.push(json!({"name":name,"x":b.x0,"y":b.y0,"width":b.width(),"height":b.height()}));
+                }
+            }
+            let visible=reading.snapshot()?;
+            let edges=provider.scrollable()?;
+            let result:Value=json!({"scrollTop":control.logical_offset(),
+                "scrollHeight":control.max_offset()+control.viewport_extent(),"clientHeight":control.viewport_extent(),
+                "scrollable":{"start":edges.start,"end":edges.end},
+                "visibility":{"currentAnchorId":visible.current_anchor_id,"visibleMessageIds":visible.visible_message_ids},
+                "boxes":measured});
+            readout.set_if_changed(result.to_string());Ok(())
+        }));
+        let owner = self.id();
+        self.root.on_mounted(ctx, move |e| {
+            let mut ctx = e.build_context()?;
+            for command in &commands {
+                ctx.register_command(owner, command)?;
+            }
+            Ok(())
+        });
+        Ok(())
+    }
+}

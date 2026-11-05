@@ -183,3 +183,35 @@ fn source_parent_skips_only_assembly_hosts_and_restores_authored_empty_elements_
         });
     });
 }
+
+#[test]
+fn effective_value_reads_preserve_live_priority_empty_absence_and_window_identity() {
+    with_build_context(|ctx| {
+        let node = DataAttributes::<DataAttributes<Rect>>::build(ctx).unwrap();
+        let inner = State::new(Attributes::default().with("message-id", "inner"));
+        let outer = State::new(Attributes::default().with("message-id", "outer"));
+        node.root.configure(ctx, &inner).unwrap();
+        node.configure(ctx, &outer).unwrap();
+        let reading = Reading::new(ctx, Rc::downgrade(&node.get_base().get_redraw_signal()));
+        assert_eq!(
+            reading.value(ctx, node.id(), "message-id").as_deref(),
+            Some("outer")
+        );
+        outer.set(Attributes::default().with("message-id", ""));
+        assert_eq!(
+            reading.value(ctx, node.id(), "message-id").as_deref(),
+            Some("")
+        );
+        outer.set(Attributes::default());
+        assert_eq!(
+            reading.value(ctx, node.id(), "message-id").as_deref(),
+            Some("inner")
+        );
+        assert_eq!(reading.value(ctx, node.id(), "absent"), None);
+        with_build_context(|foreign| {
+            assert_eq!(reading.value(foreign, node.id(), "message-id"), None)
+        });
+        ctx.remove(node.id()).unwrap();
+        assert_eq!(reading.value(ctx, node.id(), "message-id"), None);
+    });
+}

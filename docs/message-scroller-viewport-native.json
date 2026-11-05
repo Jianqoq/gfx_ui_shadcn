@@ -1,0 +1,6255 @@
+{
+  "full_component_parity": false,
+  "scope": "Native viewport geometry, scrolling, prepend, edge/visibility state and actual wheel/Home/End/thumb input and Motion interruption. Floating Button, bottom fade, horizontal overflow, pending-paint policy and full public subscriptions remain unaccepted.",
+  "source_fixture_sha256": "4b1b4706cf723778990e6cd72ba72f32d4abf0023c96b248212b1c4dfffe6e99",
+  "native_sources": {
+    "Cargo.toml": "70baf327d6897775af1cb47794fc96d548113b66dd48d10e8fd3b21e434b9ee9",
+    "Cargo.lock": "5da5b883ffad496116e06e45d39cc3bef07ce856595b0a7b50f12851808be91f",
+    "src/theme.rs": "a937b13402d3965ae246facd510f25f6aaa97902ca9acf4b7276c7daae6f9f02",
+    "src/message_scroller.rs": "165c307b62c74044f452c508966d7b1a2d3549ff95278a964865c5a7233f2461",
+    "src/data.rs": "3b94391aeabf9dc04506e69c39f037a86a4b4b3962b7517fdda475e30934f68e",
+    "src/bindings.rs": "24bb974e8f35edf67b9ca6c24ed533aded6862619fd2771a848e1229092c3ea0",
+    "src/native_alias.rs": "ec75670e611a0671c97573f3597b96b8d78809d613026a168f87f5679745f4b5",
+    "src/message_scroller/controller.rs": "9ba3d37c81990b763c9f7e3c11815a4acaed779265bdddc9ddbf3dcea7f0e4e3",
+    "src/message_scroller/geometry.rs": "2d1d68e60b19f4048d353c11f4bd6a2516084d7e3f07571e69f48eb43014403a",
+    "src/message_scroller/parts.rs": "e6718e7b08f3bec9719b579a5c84ef0a01f938cdff82e3c2c771f17009a47b04",
+    "src/message_scroller/provider.rs": "5f38468ecc64d7e9fb9dab92b6b27eb6329a6895f0dcc7c27c08c74867a3af78",
+    "src/message_scroller/types.rs": "3107c64f7f8b22daa39a07b417de525bc579814c941ad6a131e762e4678bfe5e",
+    "src/message_scroller/viewport/body.rs": "8eff02a684e8ac9a2785dd8b47588294cbd41c19929afc99321302f3d88d26c5",
+    "src/message_scroller/viewport/input.rs": "aafb91e109d4eaf27111791c953979779a51bbb4040c080255901b65d100feaf",
+    "src/message_scroller/viewport/measure.rs": "630ef327430f537f68723439e2574359b8793ce6055f03ca2a781df9f5941b7e",
+    "src/message_scroller/viewport/motion.rs": "8d61bc2039912541ac5b04b8b8a59219558e0e9ec971cf788a3a6bdc169bd272",
+    "src/message_scroller/viewport.rs": "960ea59432c23dd2a7c91fe55ded819f5e4f7640202a384ea7efd5d1166ff1fb",
+    "examples/message_scroller.rs": "4c8bfb8f5cb56653dd28d70ccf8e39412cf3c3683716697b7e6f8c5bbcb07591",
+    "examples/message_scroller/capture.rs": "41e42f605b178a28f10bdb18638ddd1cb9236773b9bb30aff28d9401bd508fec",
+    "examples/support/message_scroller_fixture.rs": "0c3acd32deb79cf29d8009d37293d323ce08cfae432bff4b3fe37ba663217daf"
+  },
+  "comparison": {
+    "browser_comparisons": 28,
+    "compared_boxes": 324,
+    "native_input_phases": 20,
+    "native_motion_completions": 4
+  },
+  "reports": [
+    {
+      "binary_sha256": "2fb4b3319d6914e4d311813fb0ee1e63e76bf17c09ff4d97813aaf15aa14b0e2",
+      "capture_completed": true,
+      "full_component_parity": false,
+      "interrupted_at": 14.259521484375,
+      "mode": "light",
+      "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-default.png",
+          "name": "default",
+          "sha256": "c1dc3cd454b2b833584f66f82ab2387086704c75744b48d0c00dfc82349a683f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -328.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 352.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-start.png",
+          "name": "start",
+          "sha256": "c286ce36f8887b706514d0373717b36af85baf4f706eb4f648a4f643ded07ead",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3",
+                "m4"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-middle.png",
+          "name": "middle",
+          "sha256": "25afda9aaec6b94c3af503d25c424a5de976a2ff8400f84e61216e848837b648",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-nearest.png",
+          "name": "nearest",
+          "sha256": "25afda9aaec6b94c3af503d25c424a5de976a2ff8400f84e61216e848837b648",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-prepend.png",
+          "name": "prepend",
+          "sha256": "25afda9aaec6b94c3af503d25c424a5de976a2ff8400f84e61216e848837b648",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -176.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -164.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 200.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-end.png",
+          "name": "end",
+          "sha256": "c1dc3cd454b2b833584f66f82ab2387086704c75744b48d0c00dfc82349a683f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-append.png",
+          "name": "append",
+          "sha256": "7366ea55f4d946ce486cf5186b1149c9aff3ab217acdbd2924ac0454a37265b9",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 260.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-wheel-up.png",
+          "name": "wheel-up",
+          "sha256": "8d44388e54bc52cff86d6447e4475663f41368856a16ba09f0a5ae7674931fbb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -264.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -196.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -124.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -52.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 20.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 288.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m5",
+                "m6",
+                "m7"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-keyboard-home.png",
+          "name": "keyboard-home",
+          "sha256": "da3c76372d9d590cbfdbc1cb85660d00b6a76eb14f71f8f838c298ab16a0d479",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-keyboard-end.png",
+          "name": "keyboard-end",
+          "sha256": "f065726b27818380db40b51c505ffcfdb31796aa5890cf5f2c33294ad9ffd306",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-before-thumb.png",
+          "name": "before-thumb",
+          "sha256": "da3c76372d9d590cbfdbc1cb85660d00b6a76eb14f71f8f838c298ab16a0d479",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-thumb-end.png",
+          "name": "thumb-end",
+          "sha256": "f065726b27818380db40b51c505ffcfdb31796aa5890cf5f2c33294ad9ffd306",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-thumb-interrupted.png",
+          "name": "thumb-interrupted",
+          "sha256": "da3c76372d9d590cbfdbc1cb85660d00b6a76eb14f71f8f838c298ab16a0d479",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-light-smooth-end.png",
+          "name": "smooth-end",
+          "sha256": "f065726b27818380db40b51c505ffcfdb31796aa5890cf5f2c33294ad9ffd306",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        }
+      ],
+      "style": "nova"
+    },
+    {
+      "binary_sha256": "2fb4b3319d6914e4d311813fb0ee1e63e76bf17c09ff4d97813aaf15aa14b0e2",
+      "capture_completed": true,
+      "full_component_parity": false,
+      "interrupted_at": 0.002240313682705164,
+      "mode": "dark",
+      "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-default.png",
+          "name": "default",
+          "sha256": "7d7929653aba4b4113b8f3c41cd6bc08539905fcacf2851268dd7aaa12bf726f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -328.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 352.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-start.png",
+          "name": "start",
+          "sha256": "40ae195d4ae64d3c227afc189314b2ca699614d667b9096a9ccf3010e5945b47",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3",
+                "m4"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-middle.png",
+          "name": "middle",
+          "sha256": "a0803c0e6adedcdbf601bf361abb69241f94c521d71d39b32cb10b5944945b29",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-nearest.png",
+          "name": "nearest",
+          "sha256": "a0803c0e6adedcdbf601bf361abb69241f94c521d71d39b32cb10b5944945b29",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-prepend.png",
+          "name": "prepend",
+          "sha256": "a0803c0e6adedcdbf601bf361abb69241f94c521d71d39b32cb10b5944945b29",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -176.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -164.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 200.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-end.png",
+          "name": "end",
+          "sha256": "7d7929653aba4b4113b8f3c41cd6bc08539905fcacf2851268dd7aaa12bf726f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-append.png",
+          "name": "append",
+          "sha256": "c804da6c5dba7a8c6e5b199861ba46191bacb6d8aa54525ba9f3d279c5802f79",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 260.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-wheel-up.png",
+          "name": "wheel-up",
+          "sha256": "1c8e0bbaed74908d03dc14a503e5eec77099fe38f963f2d34e58af9b46850a30",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -264.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -196.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -124.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -52.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 20.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 288.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m5",
+                "m6",
+                "m7"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-keyboard-home.png",
+          "name": "keyboard-home",
+          "sha256": "2bc3321c98c91adeada886d8a40ff8f54b55163b1a2463bf686fbb3b14bb9edb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-keyboard-end.png",
+          "name": "keyboard-end",
+          "sha256": "7a31dbb33a9ec4dece5d43ea84490fcd537da3505f1af0dc744d5e25a44fc65f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-before-thumb.png",
+          "name": "before-thumb",
+          "sha256": "2bc3321c98c91adeada886d8a40ff8f54b55163b1a2463bf686fbb3b14bb9edb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-thumb-end.png",
+          "name": "thumb-end",
+          "sha256": "7a31dbb33a9ec4dece5d43ea84490fcd537da3505f1af0dc744d5e25a44fc65f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-thumb-interrupted.png",
+          "name": "thumb-interrupted",
+          "sha256": "2bc3321c98c91adeada886d8a40ff8f54b55163b1a2463bf686fbb3b14bb9edb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-nova-dark-smooth-end.png",
+          "name": "smooth-end",
+          "sha256": "7a31dbb33a9ec4dece5d43ea84490fcd537da3505f1af0dc744d5e25a44fc65f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        }
+      ],
+      "style": "nova"
+    },
+    {
+      "binary_sha256": "2fb4b3319d6914e4d311813fb0ee1e63e76bf17c09ff4d97813aaf15aa14b0e2",
+      "capture_completed": true,
+      "full_component_parity": false,
+      "interrupted_at": 14.960587501525879,
+      "mode": "light",
+      "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-default.png",
+          "name": "default",
+          "sha256": "c1dc3cd454b2b833584f66f82ab2387086704c75744b48d0c00dfc82349a683f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -328.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 352.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-start.png",
+          "name": "start",
+          "sha256": "c286ce36f8887b706514d0373717b36af85baf4f706eb4f648a4f643ded07ead",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3",
+                "m4"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-middle.png",
+          "name": "middle",
+          "sha256": "25afda9aaec6b94c3af503d25c424a5de976a2ff8400f84e61216e848837b648",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-nearest.png",
+          "name": "nearest",
+          "sha256": "25afda9aaec6b94c3af503d25c424a5de976a2ff8400f84e61216e848837b648",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-prepend.png",
+          "name": "prepend",
+          "sha256": "25afda9aaec6b94c3af503d25c424a5de976a2ff8400f84e61216e848837b648",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -176.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -164.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 200.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-end.png",
+          "name": "end",
+          "sha256": "c1dc3cd454b2b833584f66f82ab2387086704c75744b48d0c00dfc82349a683f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-append.png",
+          "name": "append",
+          "sha256": "7366ea55f4d946ce486cf5186b1149c9aff3ab217acdbd2924ac0454a37265b9",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 260.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-wheel-up.png",
+          "name": "wheel-up",
+          "sha256": "8d44388e54bc52cff86d6447e4475663f41368856a16ba09f0a5ae7674931fbb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -264.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -196.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -124.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -52.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 20.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 288.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m5",
+                "m6",
+                "m7"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-keyboard-home.png",
+          "name": "keyboard-home",
+          "sha256": "da3c76372d9d590cbfdbc1cb85660d00b6a76eb14f71f8f838c298ab16a0d479",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-keyboard-end.png",
+          "name": "keyboard-end",
+          "sha256": "f065726b27818380db40b51c505ffcfdb31796aa5890cf5f2c33294ad9ffd306",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-before-thumb.png",
+          "name": "before-thumb",
+          "sha256": "da3c76372d9d590cbfdbc1cb85660d00b6a76eb14f71f8f838c298ab16a0d479",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-thumb-end.png",
+          "name": "thumb-end",
+          "sha256": "f065726b27818380db40b51c505ffcfdb31796aa5890cf5f2c33294ad9ffd306",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-thumb-interrupted.png",
+          "name": "thumb-interrupted",
+          "sha256": "da3c76372d9d590cbfdbc1cb85660d00b6a76eb14f71f8f838c298ab16a0d479",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-light-smooth-end.png",
+          "name": "smooth-end",
+          "sha256": "f065726b27818380db40b51c505ffcfdb31796aa5890cf5f2c33294ad9ffd306",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        }
+      ],
+      "style": "vega"
+    },
+    {
+      "binary_sha256": "2fb4b3319d6914e4d311813fb0ee1e63e76bf17c09ff4d97813aaf15aa14b0e2",
+      "capture_completed": true,
+      "full_component_parity": false,
+      "interrupted_at": 14.398224830627441,
+      "mode": "dark",
+      "phases": [
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-default.png",
+          "name": "default",
+          "sha256": "7d7929653aba4b4113b8f3c41cd6bc08539905fcacf2851268dd7aaa12bf726f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -328.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 352.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-start.png",
+          "name": "start",
+          "sha256": "40ae195d4ae64d3c227afc189314b2ca699614d667b9096a9ccf3010e5945b47",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 468.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 540.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3",
+                "m4"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-middle.png",
+          "name": "middle",
+          "sha256": "a0803c0e6adedcdbf601bf361abb69241f94c521d71d39b32cb10b5944945b29",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-nearest.png",
+          "name": "nearest",
+          "sha256": "a0803c0e6adedcdbf601bf361abb69241f94c521d71d39b32cb10b5944945b29",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 592.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -120.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 592.0,
+            "scrollTop": 144.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-prepend.png",
+          "name": "prepend",
+          "sha256": "a0803c0e6adedcdbf601bf361abb69241f94c521d71d39b32cb10b5944945b29",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -176.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 108.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 180.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 324.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 396.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -164.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 200.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m3",
+                "m4",
+                "m5",
+                "m6"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-end.png",
+          "name": "end",
+          "sha256": "7d7929653aba4b4113b8f3c41cd6bc08539905fcacf2851268dd7aaa12bf726f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 648.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 648.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-append.png",
+          "name": "append",
+          "sha256": "c804da6c5dba7a8c6e5b199861ba46191bacb6d8aa54525ba9f3d279c5802f79",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -384.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -372.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 260.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 408.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-wheel-up.png",
+          "name": "wheel-up",
+          "sha256": "1c8e0bbaed74908d03dc14a503e5eec77099fe38f963f2d34e58af9b46850a30",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -264.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -196.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -124.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -52.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 20.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -252.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 288.0,
+            "scrollable": {
+              "end": true,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m5",
+                "m6",
+                "m7"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-keyboard-home.png",
+          "name": "keyboard-home",
+          "sha256": "2bc3321c98c91adeada886d8a40ff8f54b55163b1a2463bf686fbb3b14bb9edb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-keyboard-end.png",
+          "name": "keyboard-end",
+          "sha256": "7a31dbb33a9ec4dece5d43ea84490fcd537da3505f1af0dc744d5e25a44fc65f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-before-thumb.png",
+          "name": "before-thumb",
+          "sha256": "2bc3321c98c91adeada886d8a40ff8f54b55163b1a2463bf686fbb3b14bb9edb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-thumb-end.png",
+          "name": "thumb-end",
+          "sha256": "7a31dbb33a9ec4dece5d43ea84490fcd537da3505f1af0dc744d5e25a44fc65f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-thumb-interrupted.png",
+          "name": "thumb-interrupted",
+          "sha256": "2bc3321c98c91adeada886d8a40ff8f54b55163b1a2463bf686fbb3b14bb9edb",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 92.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 164.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 236.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 308.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 380.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 452.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 524.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 596.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 36.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 668.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 0.0,
+            "scrollable": {
+              "end": true,
+              "start": false
+            },
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2",
+                "m3"
+              ]
+            }
+          }
+        },
+        {
+          "frame": "docs/screenshots/native-message-scroller-vega-dark-smooth-end.png",
+          "name": "smooth-end",
+          "sha256": "7a31dbb33a9ec4dece5d43ea84490fcd537da3505f1af0dc744d5e25a44fc65f",
+          "snapshot": {
+            "boxes": [
+              {
+                "height": 720.0,
+                "name": "content",
+                "width": 510.0,
+                "x": 24.0,
+                "y": -456.0
+              },
+              {
+                "height": 240.0,
+                "name": "root",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 240.0,
+                "name": "viewport",
+                "width": 520.0,
+                "x": 24.0,
+                "y": 24.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m1",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -388.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m2",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -316.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m3",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -244.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m4",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -172.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m5",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -100.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m6",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -28.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m7",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 44.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m8",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 116.0
+              },
+              {
+                "height": 48.0,
+                "name": "row-older",
+                "width": 486.0,
+                "x": 36.0,
+                "y": -444.0
+              },
+              {
+                "height": 64.0,
+                "name": "row-m9",
+                "width": 486.0,
+                "x": 36.0,
+                "y": 188.0
+              }
+            ],
+            "clientHeight": 240.0,
+            "scrollHeight": 720.0,
+            "scrollTop": 480.0,
+            "scrollable": {
+              "end": false,
+              "start": true
+            },
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m7",
+                "m8",
+                "m9"
+              ]
+            }
+          }
+        }
+      ],
+      "style": "vega"
+    }
+  ]
+}

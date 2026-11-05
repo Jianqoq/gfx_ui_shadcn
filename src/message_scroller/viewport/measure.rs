@@ -1,0 +1,238 @@
+//! Real native measurements. Natural transcript geometry excludes generated tail space;
+//! physical overflow is read only after that space has participated in ordinary layout.
+use super::*;
+use crate::message_scroller::{
+    Change,
+    geometry::{BlockPadding, Layout, Row},
+};
+use gfx_ui::lib::taffy::style::CompactLength;
+fn contains(ctx: &BuildContext, parent: ElementId, child: ElementId) -> anyhow::Result<bool> {
+    Ok(ctx
+        .tree
+        .node(child)?
+        .ancestors()
+        .any(|node| node.id() == parent))
+}
+fn row<C: Widget + StyleExt + 'static>(
+    v: &MessageScrollerViewport<C>,
+    provider: &MessageScrollerProvider,
+    ctx: &BuildContext,
+    id: ElementId,
+    viewport_top: f64,
+    offset: f64,
+) -> anyhow::Result<Row<ElementId>> {
+    let source = provider.0.geometries.borrow().get(&id).cloned();
+    let geometry = source
+        .as_ref()
+        .map(|source| source.snapshot(ctx.tree))
+        .transpose()?
+        .flatten();
+    let (top, height) = if let Some(geometry) = geometry {
+        let rect = geometry.transform.transform_rect_bbox(geometry.border_box);
+        (rect.y0 - viewport_top + offset, rect.height())
+    } else if !ctx.tree.node(id)?.is_visible() {
+        // DOM display:none has an empty world rect, but remains a direct child.
+        (offset - viewport_top, 0.)
+    } else {
+        // Unwrapped native children are ordinary Source elements too. Item wrappers opt in
+        // to full transformed geometry; this fallback uses their existing computed layout.
+        let mut top = 0.;
+        for node in ctx.tree.node(id)?.ancestors() {
+            if node.id() == v.id() {
+                break;
+            }
+            top += f64::from(node.layout().location.y);
+        }
+        (top, f64::from(ctx.tree.layout(id)?.size.height))
+    };
+    Ok(Row {
+        key: id,
+        message_id: v.reading.value(ctx, id, "message-id"),
+        scroll_anchor: v.reading.matches(ctx, id, "scroll-anchor", "true"),
+        top,
+        height,
+    })
+}
+fn same_children(a: &Layout<ElementId>, b: &Layout<ElementId>) -> bool {
+    a.rows.len() == b.rows.len() && a.rows.iter().zip(&b.rows).all(|(a, b)| a.key == b.key)
+}
+fn same_natural_geometry(a: &Layout<ElementId>, b: &Layout<ElementId>) -> bool {
+    a.viewport_height == b.viewport_height
+        && a.padding == b.padding
+        && a.row_gap == b.row_gap
+        && a.rows
+            .iter()
+            .zip(&b.rows)
+            .all(|(a, b)| a.top == b.top && a.height == b.height)
+}
+pub(super) fn update<C: Widget + StyleExt + 'static>(
+    v: &mut MessageScrollerViewport<C>,
+    ctx: &mut SceneCtx,
+) -> gfx_ui::errors::Result<bool> {
+    let provider = v.provider.as_ref().unwrap().clone();
+    {
+        let build = ctx.build_context();
+        provider.validate(&build)?;
+        if !provider.can_publish(&build)? {
+            return Ok(false);
+        }
+        provider.commit_registrations(&build)?;
+    }
+    let Some(content) = provider.0.content.get().filter(|id| ctx.tree.has_node(*id)) else {
+        provider.clear_viewport(v.id());
+        return Ok(false);
+    };
+    if !contains(&ctx.build_context(), v.id(), content)? {
+        return Ok(false);
+    }
+    let Some(viewport) = v.geometry.snapshot(ctx.tree)? else {
+        return Ok(false);
+    };
+    let world = viewport.transform.transform_rect_bbox(viewport.border_box);
+    let root = *ctx.tree.layout(v.id())?;
+    let width = (viewport.padding_box.width() - f64::from(GUTTER)).max(0.);
+    let height = viewport.padding_box.height();
+    let rect = gfx_ui::lib::peniko::kurbo::Rect::new(
+        viewport.padding_box.x0,
+        viewport.padding_box.y0,
+        viewport.padding_box.x0 + width,
+        viewport.padding_box.y1,
+    );
+    if let Some(inverse) = v.inner.root.get_base().inverse_world_transform() {
+        v.inner.body.clip.set(Some(ClientClip {
+            rect,
+            transform: viewport.transform,
+            inverse,
+        }));
+    }
+    let before = v.inner.rail.controller().logical_offset();
+    let rendered = f64::from(v.position.get_val());
+    let old_position = provider
+        .0
+        .model
+        .borrow()
+        .layout()
+        .map(|layout| layout.scroll_top);
+    let scroll_height = (f64::from(root.scrollable_overflow_rect.bottom - root.border.top))
+        .ceil()
+        .max(height);
+    let content_layout = *ctx.tree.layout(content)?;
+    let padding = BlockPadding {
+        start: content_layout.padding.top.into(),
+        end: content_layout.padding.bottom.into(),
+    };
+    let gap = ctx.tree.node(content)?.style().gap.height.into_raw();
+    let row_gap = if gap.tag() == CompactLength::LENGTH_TAG {
+        f64::from(gap.value())
+    } else if gap.tag() == CompactLength::PERCENT_TAG {
+        f64::from(gap.value()) * f64::from(content_layout.size.height)
+    } else {
+        return Err(anyhow::anyhow!("opaque calc gap needs its native owner resolver").into());
+    };
+    let (rows, targets) = {
+        let build = ctx.build_context();
+        let mut rows = Vec::new();
+        for id in build.tree.node(content)?.child_ids() {
+            if Some(id) != provider.0.spacer.get() && v.reading.is_mounted(&build, id) {
+                rows.push(row(v, &provider, &build, id, world.y0, rendered)?);
+            }
+        }
+        let ids: Vec<_> = provider.0.geometries.borrow().keys().copied().collect();
+        let mut targets = std::collections::HashMap::new();
+        for id in ids {
+            if build.tree.has_node(id)
+                && contains(&build, content, id)?
+                && v.reading.is_mounted(&build, id)
+            {
+                targets.insert(id, row(v, &provider, &build, id, world.y0, rendered)?);
+            }
+        }
+        (rows, targets)
+    };
+    *provider.0.targets.borrow_mut() = targets;
+    let control = v.inner.rail.controller();
+    let metrics_changed = v.last_width != Some(width)
+        || control.viewport_extent() != height as f32
+        || control.max_offset() + control.viewport_extent() != scroll_height as f32;
+    // Core projects its own rail at the parent's trailing edge. Its rail size is the full
+    // outer viewport, not the thin gutter width; CSS insets do not position this primitive.
+    v.inner.rail.set_metrics(
+        (width as f32, height as f32),
+        (width as f32, scroll_height as f32),
+        Some((viewport.padding_box.width() as f32, height as f32)),
+    )?;
+    let layout = Layout {
+        viewport_height: height,
+        scroll_height,
+        scroll_top: f64::from(v.inner.rail.controller().logical_offset()),
+        padding,
+        spacer_mounted: provider
+            .0
+            .spacer
+            .get()
+            .is_some_and(|id| ctx.tree.has_node(id)),
+        row_gap,
+        rows,
+    };
+    layout.validate()?;
+    let kind = {
+        let model = provider.0.model.borrow();
+        match model.layout() {
+            None => Some(Change::Content),
+            Some(previous)
+                if v.last_content != Some(content) || !same_children(previous, &layout) =>
+            {
+                Some(Change::Content)
+            }
+            Some(previous)
+                if v.last_width != Some(width) || !same_natural_geometry(previous, &layout) =>
+            {
+                Some(Change::Resize)
+            }
+            _ => None,
+        }
+    };
+    provider.0.active_viewport.set(Some(v.id()));
+    let request = {
+        let targets = provider.0.targets.borrow();
+        let mut model = provider.0.model.borrow_mut();
+        let generated = if let Some(kind) = kind {
+            model.reconcile(layout, kind, v.preserve_prepend, |key| {
+                targets.get(key).cloned()
+            })?
+        } else {
+            model.observe_layout(layout)?;
+            None
+        };
+        model
+            .flush_pending(|key| targets.get(key).cloned())?
+            .or(generated)
+    };
+    v.last_content = Some(content);
+    v.last_width = Some(width);
+    let request = request
+        .or_else(|| v.held_request.take())
+        .or_else(|| provider.0.requested.take());
+    let tail = provider.0.model.borrow().tail_height() as f32;
+    let changed = provider.0.tail.get_val() != (tail, row_gap as f32);
+    provider.0.tail.set_if_changed((tail, row_gap as f32));
+    if changed {
+        v.held_request = request;
+        ctx.request_redraw();
+        return Ok(false);
+    }
+    let has_request = request.is_some();
+    if let Some(request) = request {
+        v.apply_request(request, &provider)?;
+    }
+    let current = v.inner.rail.controller().logical_offset();
+    if has_request || old_position != Some(f64::from(current)) {
+        provider.0.model.borrow_mut().sync_scroll(
+            f64::from(current),
+            scroll_height,
+            provider.0.autoscrolling.get_val(),
+        )?;
+    }
+    provider.publish();
+    Ok(metrics_changed || before != current || v.position.get_val() != before)
+}

@@ -16,3 +16,6 @@ pub use provider::{MessageScrollerProvider, MessageScrollerVisibility};
 
 #[cfg(test)]
 mod native_tests;
+
+mod viewport;
+pub use viewport::MessageScrollerViewport;

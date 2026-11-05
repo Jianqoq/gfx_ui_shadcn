@@ -1,0 +1,372 @@
+//! Physical Source viewport: Core ScrollBar owns wheel/drag/clamping; native Motion owns time.
+mod body;
+mod input;
+mod measure;
+mod motion;
+use super::{
+    MessageScrollerContent, MessageScrollerProvider, geometry::SCROLL_POSITION_EPSILON,
+    provider::Inner, types::*,
+};
+use crate::{
+    bindings::Bindings,
+    data,
+    native_alias::native_alias,
+    theme::{Theme, alpha},
+};
+use body::{Body, ClientClip};
+use gfx_ui::{
+    Color,
+    build::{BuildContext, Widget},
+    elements::{GeometryHandle, Rect, ScrollBarY},
+    ids::ElementId,
+    layout::StyleExt,
+    lib::{
+        peniko::kurbo::Affine,
+        taffy::{Display, Overflow},
+    },
+    macros::{WidgetTrace, component},
+    prelude::*,
+    scene::scene_ctx::SceneCtx,
+    semantics::SemanticRole,
+    var::{State, StateCell},
+};
+use motion::ScrollMotion;
+use std::{
+    cell::RefCell,
+    rc::{Rc, Weak},
+};
+pub(super) type Link = Rc<RefCell<Option<Weak<Inner>>>>;
+const GUTTER: f32 = 10.;
+#[component(hierarchy:root {body rail})]
+pub struct Surface<C: Widget + StyleExt + 'static> {
+    #[child]
+    pub root: Rect,
+    #[child]
+    pub body: Body<C>,
+    #[child]
+    pub rail: ScrollBarY,
+}
+#[derive(WidgetTrace)]
+pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrollerContent> {
+    #[widget_trace]
+    pub inner: Box<Surface<C>>,
+    provider: Option<MessageScrollerProvider>,
+    link: Link,
+    _bindings: Bindings,
+    configuration: Bindings,
+    _data: data::Provider,
+    attributes: State<data::Attributes>,
+    reading: data::Reading,
+    geometry: GeometryHandle,
+    position: StateCell<f32>,
+    hovered: StateCell<bool>,
+    pointer: gfx_ui::interaction::PointerObserver,
+    buttons: gfx_ui::interaction::PointerButtonObserver,
+    scrolling: ScrollMotion,
+    theme: Option<Theme>,
+    held_request: Option<ScrollRequest>,
+    last_content: Option<ElementId>,
+    last_width: Option<f64>,
+    preserve_prepend: bool,
+}
+struct Lifetime {
+    link: Link,
+    id: ElementId,
+    motion: ScrollMotion,
+}
+impl Drop for Lifetime {
+    fn drop(&mut self) {
+        self.motion.retire();
+        if let Some(inner) = self
+            .link
+            .borrow_mut()
+            .take()
+            .and_then(|weak| weak.upgrade())
+        {
+            MessageScrollerProvider(inner).clear_viewport(self.id);
+        }
+    }
+}
+fn build<C: Widget + StyleExt + 'static>(
+    ctx: &mut BuildContext,
+) -> gfx_ui::errors::Result<Box<MessageScrollerViewport<C>>> {
+    ctx.construct(|ctx| {
+        let mut inner = Surface::build(ctx)?;
+        inner
+            .root
+            .display(Display::Block)
+            .width(pct(100.))
+            .height(pct(100.))
+            .min_width(px(0.))
+            .min_height(px(0.))
+            .overflow_x(Overflow::Hidden)
+            .overflow_y(Overflow::Scroll)
+            .scrollbar_width(GUTTER)
+            .clip_children(true)
+            .semantic_role(SemanticRole::Region)
+            .accessible_name("Messages")
+            .color(Color::TRANSPARENT);
+        let handle = inner.root.interaction_handle();
+        handle.set_focus_target(true);
+        handle.set_tab_stop(true);
+        inner
+            .rail
+            .thickness(GUTTER)
+            .show_endpoints(false)
+            .min_thumb(20.);
+        inner.rail.background.color(Color::TRANSPARENT);
+        let geometry = inner.root.geometry_handle(ctx)?;
+        let data = data::Provider::new(ctx, inner.root.as_ref())?;
+        let attributes =
+            State::new(data::Attributes::default().with("slot", "message-scroller-viewport"));
+        data.bind(ctx, &attributes)?;
+        let _host = data::Provider::children_host(ctx, inner.body.inner.root.as_ref())?;
+        let bindings = Bindings::default();
+        bindings.attach(ctx, inner.id())?;
+        let configuration = Bindings::default();
+        configuration.attach(ctx, inner.id())?;
+        let position = StateCell::new(0.);
+        let output = position.clone();
+        let watch = inner.rail.controller().watch_logical_offset(move |offset| {
+            output.set_if_changed(offset);
+        });
+        bindings.on_retire(move || drop(watch));
+        let offset = position.clone();
+        inner
+            .body
+            .inner
+            .root
+            .translate(&bindings.cell([offset.dependency()], move || {
+                Affine::translate((0., -f64::from(offset.get_val())))
+            }));
+        let link = Rc::new(RefCell::new(None));
+        let scrolling = ScrollMotion::new(ctx, inner.id(), inner.rail.controller(), link.clone())?;
+        let lifetime = Lifetime {
+            link: link.clone(),
+            id: inner.id(),
+            motion: scrolling.clone(),
+        };
+        ctx.on_unmount(inner.id(), move |_| {
+            drop(lifetime);
+            Ok(())
+        })?;
+        let hovered = StateCell::new(false);
+        inner.rail.visible(&hovered);
+        let hover = hovered.clone();
+        let root_id = inner.id();
+        let pointer = ctx.pointer_observer(root_id, move |event| {
+            hover.set_if_changed(event.is_within(root_id));
+            Ok(())
+        })?;
+        let buttons = input::install(
+            ctx,
+            inner.root.as_mut(),
+            inner.rail.as_mut(),
+            &link,
+            &scrolling,
+        )?;
+        let reading = data::Reading::new(
+            ctx,
+            Rc::downgrade(&inner.root.get_base().get_redraw_signal()),
+        );
+        Ok(Box::new(MessageScrollerViewport {
+            inner,
+            provider: None,
+            link,
+            _bindings: bindings,
+            configuration,
+            _data: data,
+            attributes,
+            reading,
+            geometry,
+            position,
+            hovered,
+            pointer,
+            buttons,
+            scrolling,
+            theme: None,
+            held_request: None,
+            last_content: None,
+            last_width: None,
+            preserve_prepend: true,
+        }))
+    })
+}
+fn before<C: Widget + StyleExt + 'static>(
+    v: &mut MessageScrollerViewport<C>,
+    ctx: &mut BuildContext,
+    visible: bool,
+) -> gfx_ui::errors::Result<bool> {
+    v.provider
+        .as_ref()
+        .ok_or_else(|| anyhow::anyhow!("MessageScrollerViewport requires a provider"))?
+        .validate(ctx)?;
+    v.pointer.set_enabled(visible);
+    v.buttons.set_enabled(visible);
+    if !visible {
+        v.hovered.set_if_changed(false);
+    }
+    v.inner.before_compute_layout(ctx, visible)
+}
+fn hit<C: Widget + StyleExt + 'static>(
+    v: &MessageScrollerViewport<C>,
+    out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+    point: (f32, f32),
+    clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+) -> gfx_ui::errors::Result<bool> {
+    v.inner.hit_test(out, point, clip)
+}
+fn after<C: Widget + StyleExt + 'static>(
+    v: &mut MessageScrollerViewport<C>,
+    ctx: &mut SceneCtx,
+) -> gfx_ui::errors::Result<bool> {
+    measure::update(v, ctx)
+}
+native_alias!([<C:Widget+StyleExt+'static>] MessageScrollerViewport<C> => Surface<C>,build:build,before:before,hit:hit,after:after);
+impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
+    pub fn content_mut(&mut self) -> &mut C {
+        self.inner.body.inner.content.as_mut()
+    }
+    pub fn content(&self) -> &C {
+        self.inner.body.inner.content.as_ref()
+    }
+    pub fn position(&self) -> f32 {
+        self.inner.rail.controller().logical_offset()
+    }
+    pub fn client_size(&self) -> (f32, f32) {
+        (
+            self.last_width.unwrap_or(0.) as f32,
+            self.inner.rail.controller().viewport_extent(),
+        )
+    }
+    pub fn preserve_scroll_on_prepend(&mut self, preserve: bool) -> &mut Self {
+        self.preserve_prepend = preserve;
+        self
+    }
+    pub fn apply(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        provider: &MessageScrollerProvider,
+    ) -> gfx_ui::errors::Result<()> {
+        ctx.validate_owner(self.id())?;
+        provider.validate(ctx)?;
+        let same_provider = self
+            .provider
+            .as_ref()
+            .is_some_and(|current| Rc::ptr_eq(&current.0, &provider.0));
+        let same_theme = self.theme.as_ref().is_some_and(|current| {
+            Rc::ptr_eq(&current.tokens.get(), &theme.tokens.get())
+                && Rc::ptr_eq(&current.motion.get(), &theme.motion.get())
+        });
+        if same_provider && same_theme {
+            return Ok(());
+        }
+        // Provider identity governs scroll history, not visual configuration. A new live
+        // Theme must be rebound even when the caller keeps the same transcript provider.
+        if !same_provider {
+            if let Some(old) = self.provider.take() {
+                old.clear_viewport(self.id());
+            }
+            self.scrolling.cancel_movement();
+            self.held_request = None;
+            self.last_content = None;
+            self.last_width = None;
+            *self.link.borrow_mut() = Some(provider.downgrade());
+        }
+        self.configuration.clear();
+        self.theme = Some(theme.clone());
+        let animation = self.scrolling.clone();
+        self.configuration.watch(&theme.motion, move |policy| {
+            if policy.normalized() == gfx_ui::motion::MotionPolicy::Instant {
+                animation
+                    .finish_movement()
+                    .expect("native scroll targets are finite and controller-clamped");
+            }
+        });
+        let theme = theme.tokens.clone();
+        let auto = provider.0.autoscrolling.clone();
+        self.inner.rail.thumb.color(&self.configuration.cell(
+            [theme.dependency(), auto.dependency()],
+            move || {
+                if auto.get_val() {
+                    Color::TRANSPARENT
+                } else {
+                    alpha(theme.get_val().muted_foreground, 0.5)
+                }
+            },
+        ));
+        let edges = provider.0.edges.clone();
+        let auto = provider.0.autoscrolling.clone();
+        let pending = provider.0.pending_default.clone();
+        let flags = self.configuration.cell(
+            [edges.dependency(), auto.dependency(), pending.dependency()],
+            move || (edges.get_val(), auto.get_val(), pending.get_val()),
+        );
+        let attributes = self.attributes.clone();
+        self.configuration
+            .watch(flags.as_state(), move |(edges, auto, pending)| {
+                let mut attrs =
+                    data::Attributes::default().with("slot", "message-scroller-viewport");
+                let value = match (edges.start, edges.end) {
+                    (true, true) => Some("start end"),
+                    (true, false) => Some("start"),
+                    (false, true) => Some("end"),
+                    _ => None,
+                };
+                if let Some(value) = value {
+                    attrs = attrs.with("scrollable", value);
+                }
+                if auto {
+                    attrs = attrs.with("autoscrolling", "");
+                }
+                if pending {
+                    attrs = attrs.with("pending-scroll", "");
+                }
+                attributes.set_if_changed(attrs);
+            });
+        self.provider = Some(provider.clone());
+        self.inner.root.get_base().request_redraw();
+        Ok(())
+    }
+    fn apply_request(
+        &mut self,
+        request: ScrollRequest,
+        provider: &MessageScrollerProvider,
+    ) -> anyhow::Result<bool> {
+        let control = self.inner.rail.controller();
+        let current = control.logical_offset();
+        let target = match request.target {
+            Target::Start => 0.,
+            Target::End => control.max_offset(),
+            Target::Position(value) => value.clamp(0., f64::from(control.max_offset())) as f32,
+        };
+        if (f64::from(target) - f64::from(current)).abs() <= SCROLL_POSITION_EPSILON {
+            self.scrolling.cancel_movement();
+            return control.set_offset(target);
+        }
+        if request.mark_autoscrolling {
+            provider.0.autoscrolling.set_if_changed(true);
+            self.scrolling.mark_autoscrolling()?;
+        }
+        if request.behavior == Behavior::Smooth
+            && self
+                .theme
+                .as_ref()
+                .unwrap()
+                .motion
+                .get_val()
+                .duration()
+                .is_some()
+        {
+            self.scrolling.scroll(current, target)?;
+            Ok(false)
+        } else {
+            self.scrolling.cancel_movement();
+            control.set_offset(target)
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

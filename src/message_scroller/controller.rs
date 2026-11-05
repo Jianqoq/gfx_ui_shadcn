@@ -211,6 +211,19 @@ impl<K: Clone + Eq + Hash> Controller<K> {
         }
         Ok(request)
     }
+    /// Refresh passive measurements without inventing a child-list or resize event. Reading
+    /// data attributes must not re-arm follow after a deliberate gesture that did not scroll.
+    pub fn observe_layout(&mut self, layout: Layout<K>) -> anyhow::Result<()> {
+        layout.validate()?;
+        self.layout = Some(layout);
+        Ok(())
+    }
+    /// Losing the physical viewport invalidates geometry, not the queued async message command
+    /// or the provider's opening/mode history. Native commands reject until a viewport returns.
+    pub fn clear_layout(&mut self) {
+        self.layout = None;
+        self.prepend = None;
+    }
     /// Called after every actual native scroll (including a clamped/no-op request).
     /// The physical extent must be read after installing tail space: retaining its old value
     /// produces a stale maximum for the next command. This fixes that native integration root

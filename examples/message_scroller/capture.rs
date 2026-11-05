@@ -1,0 +1,101 @@
+use gfx_ui_shadcn::gfx_ui::{
+    automation::UiAutomation,
+    input::{Key, NamedKey},
+    semantics::AutomationValue,
+};
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::time::Duration;
+async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    read_now(ui).await
+}
+async fn read_now(ui: &UiAutomation) -> anyhow::Result<Value> {
+    ui.invoke_command("scroller.read").await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let node = snapshot
+        .unique_node_by_automation_id("scroller-scene")
+        .ok_or_else(|| anyhow::anyhow!("Missing scroller scene"))?;
+    let Some(AutomationValue::Text(value)) = &node.value else {
+        anyhow::bail!("Missing scroller readout")
+    };
+    Ok(serde_json::from_str(value)?)
+}
+async fn phase(
+    ui: &UiAutomation,
+    name: &str,
+    expected: f64,
+    phases: &mut Vec<Value>,
+) -> anyhow::Result<()> {
+    let (style, mode) = super::choice();
+    let snapshot = read(ui).await?;
+    anyhow::ensure!(
+        (snapshot["scrollTop"].as_f64().unwrap() - expected).abs() < 0.01,
+        "{name}: expected {expected}, actual {snapshot}"
+    );
+    let frame = format!("artifacts/native-message-scroller-{style}-{mode}-{name}.png");
+    ui.screenshot_full().await?.save(&frame)?;
+    let sha256 = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+    phases.push(json!({"name":name,"snapshot":snapshot,"frame":frame,"sha256":sha256}));
+    Ok(())
+}
+pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    let (style, mode) = super::choice();
+    ui.wait_for_id("scroller-scene").visible().await?;
+    ui.move_mouse((890., 640.)).await?;
+    let mut phases = Vec::new();
+    phase(&ui, "default", 352., &mut phases).await?;
+    for (name, position) in [
+        ("start", 0.),
+        ("middle", 144.),
+        ("nearest", 144.),
+        ("prepend", 200.),
+        ("end", 408.),
+        ("append", 408.),
+    ] {
+        ui.invoke_command(format!("scroller.{name}")).await?;
+        phase(&ui, name, position, &mut phases).await?;
+    }
+    // These are real native event routes, not a call to the component's model.
+    ui.move_mouse((200., 150.)).await?;
+    ui.scroll(0., 3.).await?;
+    phase(&ui, "wheel-up", 288., &mut phases).await?;
+    ui.find_by_id("scroller-viewport").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Home)).await?;
+    phase(&ui, "keyboard-home", 0., &mut phases).await?;
+    ui.press_key(Key::Named(NamedKey::End)).await?;
+    phase(&ui, "keyboard-end", 480., &mut phases).await?;
+    ui.invoke_command("scroller.start").await?;
+    phase(&ui, "before-thumb", 0., &mut phases).await?;
+    ui.move_mouse((539., 64.)).await?;
+    ui.drag((539., 64.), (539., 224.), 8).await?;
+    phase(&ui, "thumb-end", 480., &mut phases).await?;
+    ui.invoke_command("scroller.start").await?;
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    ui.invoke_command("scroller.smooth-end").await?;
+    let mut progress = None;
+    for _ in 0..32 {
+        ui.render_frame().await?;
+        let snapshot = read_now(&ui).await?;
+        let top = snapshot["scrollTop"].as_f64().unwrap();
+        if top > 0. && top < 480. {
+            progress = Some(top);
+            break;
+        }
+    }
+    let progress = progress
+        .ok_or_else(|| anyhow::anyhow!("No intermediate native Motion frame was presented"))?;
+    let center = 24. + progress as f32 / 3. + 40.;
+    ui.drag((539., center), (539., 24.), 8).await?;
+    phase(&ui, "thumb-interrupted", 0., &mut phases).await?;
+    ui.invoke_command("scroller.smooth-end").await?;
+    phase(&ui, "smooth-end", 480., &mut phases).await?;
+    std::fs::write(
+        format!("artifacts/native-message-scroller-{style}-{mode}.json"),
+        serde_json::to_string_pretty(&json!({
+            "style":style,"mode":mode,"phases":phases,"interrupted_at":progress,"capture_completed":true,"full_component_parity":false,
+            "binary_sha256":format!("{:x}",Sha256::digest(std::fs::read(std::env::current_exe()?)?))
+        }))?,
+    )?;
+    Ok(())
+}

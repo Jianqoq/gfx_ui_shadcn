@@ -7,6 +7,7 @@ use super::{
 use crate::owner::Owner;
 use gfx_ui::{
     build::{BuildContext, Widget},
+    elements::GeometryHandle,
     ids::ElementId,
     var::{State, StateCell},
 };
@@ -25,6 +26,10 @@ pub(super) struct Inner {
     pub alive: Cell<bool>,
     pub model: RefCell<Controller<ElementId>>,
     pub targets: RefCell<HashMap<ElementId, Row<ElementId>>>,
+    pub geometries: RefCell<HashMap<ElementId, GeometryHandle>>,
+    pub active_viewport: Cell<Option<ElementId>>,
+    pub tail: StateCell<(f32, f32)>,
+    pub autoscrolling: StateCell<bool>,
     pub requested: Cell<Option<ScrollRequest>>,
     pub edges: StateCell<Scrollable>,
     pub pending_default: StateCell<bool>,
@@ -45,6 +50,8 @@ impl Drop for Lifetime {
         self.0.pending_items.borrow_mut().clear();
         self.0.pending_content.borrow_mut().clear();
         self.0.targets.borrow_mut().clear();
+        self.0.geometries.borrow_mut().clear();
+        self.0.active_viewport.set(None);
         self.0.visibility.set(Visibility::default());
     }
 }
@@ -68,6 +75,10 @@ impl MessageScrollerProvider {
             alive: Cell::new(true),
             model: RefCell::new(model),
             targets: RefCell::default(),
+            geometries: RefCell::default(),
+            active_viewport: Cell::new(None),
+            tail: StateCell::new((0., 0.)),
+            autoscrolling: StateCell::new(false),
             requested: Cell::new(None),
             edges: StateCell::default(),
             pending_default,
@@ -270,6 +281,25 @@ impl MessageScrollerProvider {
             }
         }
         Ok(())
+    }
+    pub(super) fn can_publish(&self, ctx: &BuildContext) -> anyhow::Result<bool> {
+        self.validate(ctx)?;
+        Ok(ctx.validate_owner(self.0.owner_id).is_ok())
+    }
+    pub(super) fn clear_viewport(&self, id: ElementId) {
+        if self.0.active_viewport.get() == Some(id) {
+            self.0.active_viewport.set(None);
+            self.0.model.borrow_mut().clear_layout();
+            self.0.targets.borrow_mut().clear();
+            self.0.requested.set(None);
+            self.0.tail.set_if_changed((0., 0.));
+            self.0.autoscrolling.set_if_changed(false);
+            self.publish();
+        }
+    }
+    pub(super) fn user_scroll_intent(&self) {
+        self.0.model.borrow_mut().user_scroll_intent();
+        self.0.requested.set(None);
     }
     pub(super) fn downgrade(&self) -> Weak<Inner> {
         Rc::downgrade(&self.0)

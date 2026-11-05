@@ -600,3 +600,29 @@ fn native_scroll_sync_must_not_keep_the_pre_spacer_scroll_extent() {
     assert_eq!(model.layout().unwrap().scroll_height, 608.);
     assert_eq!(model.layout().unwrap().maximum_scroll_top(), 408.);
 }
+
+#[test]
+fn passive_attribute_observation_does_not_rearm_follow_or_fire_a_resize_command() {
+    let mut model = Controller::new(Options {
+        auto_scroll: true,
+        ..Default::default()
+    })
+    .unwrap();
+    update(
+        &mut model,
+        frame(vec![row(1, 12., 400., false)], 0.),
+        Change::Content,
+    );
+    model.user_scroll_intent();
+    let mut observed = model.layout().unwrap().clone();
+    observed.rows[0].message_id = Some("renamed".into());
+    model.observe_layout(observed).unwrap();
+    assert_eq!(model.mode(), Mode::FreeScrolling);
+    assert_eq!(
+        model.layout().unwrap().rows[0].message_id.as_deref(),
+        Some("renamed")
+    );
+    model.clear_layout();
+    assert!(model.scroll_to_start(Behavior::Instant).is_none());
+    assert!(model.scroll_to_end(Behavior::Instant).is_none());
+}
