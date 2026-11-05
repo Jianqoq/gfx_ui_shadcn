@@ -2450,12 +2450,31 @@
     "upstream/build/transform-style-map.ts": "b262a052592eef9d1d3761a8230c1dc68fcdf360415de291d6a3fb9258db4e26",
     "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
-    "upstream/LICENSE.base-ui": "07fc1b39d69d14bc7d40482a628f47226258eb01265db68ae684944b916beb2a"
+    "upstream/LICENSE.base-ui": "07fc1b39d69d14bc7d40482a628f47226258eb01265db68ae684944b916beb2a",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/README.md": "7a85eb61ad48b470e36099771c5e85e09bf05d867e74567eb34d36ad2b3decfd",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/types.ts": "9a7b9d83f92ca275ac8008a54e261fe0ad2800961c478ed67f73e1cc5379fd5f",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/index.ts": "82255cb7633049d1471dddaa8806264a349394ee2d7b9f1594e7269993fed510",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/geometry.ts": "52a11fc0ece219f48e8388a3c6226c52b27e8157d4611b1eae07a3a5c222e035",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/stores.ts": "21e790031cedcfb4ff0c90ece0aefc9303bddac1bd7ab87d6bb0ca16129df15d",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/components.tsx": "90868cf6011c9532064b39f40f5da804cb2bcfac49215ce515ce6613bb7c0670",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/PERFORMANCE.md": "e73084c90369aca91b64f8c5a28e16ac3c0ddc745fc327908c156b4a4227d8fd",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/use-message-scroller-commands.ts": "6ee8c7afee27689114a37e41ca134f365d3aeaeb5958e751bb507b7bf3a1f315",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/use-message-scroller-controller.ts": "af5d68bb4b0d87336cab78947cc0f0638e72f5acf4ba4d6b3a7f947d76a883f8",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/use-message-scroller-refs.ts": "595a267fe6de1c92bddd1381709115e439c6ee2c16cd7663690eef4cdb9c594a",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/utils.ts": "b2979c481307eec66110ce30910ea92a649edc012a0a007b2f38846a6f05a373",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/geometry.test.ts": "d96490790e1b55a7b4b0520cf61364f9ec61c2bb4b8742466ff39361f0afdbe3",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/message-scroller.test.tsx": "4ae31265b04900b14c538a24ad1bbdec4bd435d5448a6eadd861ffeb0e355e31",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/message-scroller.browser.test.tsx": "4aacfb0ea7635c0e02b9ffaf0b3802f34ca7dbd00410ab7179c689e701a3f078",
+    "upstream/shadcn-react-0.3.1/src/use-render/index.ts": "f864ce3a3e42ee84be9383fde817472bff593040ef4221e97c723217bf701c60",
+    "upstream/shadcn-react-0.3.1/src/message-scroller/message-scroller.perf.browser.test.tsx": "11800f94c55f3ece102cd74b33bf5b9e60ba251980c76d9c8cfe45d32eed1a36",
+    "upstream/shadcn-react-0.3.1/package.json": "9d4301659c89dd61b655b8fffca3c7bb83cb631bf51fa47fdd27b74dcc260b09",
+    "upstream/shadcn-react-0.3.1/manifest.json": "8be4f5b6759dcc7ec04f4fe3e16e1417d1498fc773be07a9e6bebf14125a6aea"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",
     "react": "19.2.3",
-    "lucide-react": "0.474.0"
+    "lucide-react": "0.474.0",
+    "@shadcn/react": "0.3.1"
   },
   "reference_packages": {
     "shadcn": {

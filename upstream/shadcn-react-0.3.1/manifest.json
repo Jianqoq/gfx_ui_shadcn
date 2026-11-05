@@ -1,0 +1,95 @@
+{
+  "repository": "https://github.com/shadcn-ui/ui",
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "package": "@shadcn/react",
+  "version": "0.3.1",
+  "license": "../LICENSE.shadcn",
+  "purpose": "Immutable development reference for native ports; not a browser or React runtime dependency.",
+  "files": {
+    "src/message-scroller/README.md": {
+      "source": "packages/react/src/message-scroller/README.md",
+      "git_blob": "70a60a4658ef5fcab8e1eea6876a7f4aa317188b",
+      "sha256": "7a85eb61ad48b470e36099771c5e85e09bf05d867e74567eb34d36ad2b3decfd"
+    },
+    "src/message-scroller/types.ts": {
+      "source": "packages/react/src/message-scroller/types.ts",
+      "git_blob": "7959990d925c01ef30d025c9235210453fbcfec4",
+      "sha256": "9a7b9d83f92ca275ac8008a54e261fe0ad2800961c478ed67f73e1cc5379fd5f"
+    },
+    "src/message-scroller/index.ts": {
+      "source": "packages/react/src/message-scroller/index.ts",
+      "git_blob": "66391058f4f02feeeedd581b76684588c51aa9c8",
+      "sha256": "82255cb7633049d1471dddaa8806264a349394ee2d7b9f1594e7269993fed510"
+    },
+    "src/message-scroller/geometry.ts": {
+      "source": "packages/react/src/message-scroller/geometry.ts",
+      "git_blob": "c3137f68e659c9640d45f377f82c2c63ddd80e2e",
+      "sha256": "52a11fc0ece219f48e8388a3c6226c52b27e8157d4611b1eae07a3a5c222e035"
+    },
+    "src/message-scroller/stores.ts": {
+      "source": "packages/react/src/message-scroller/stores.ts",
+      "git_blob": "7d670b5800537bd3ed0c09339f2274a795631401",
+      "sha256": "21e790031cedcfb4ff0c90ece0aefc9303bddac1bd7ab87d6bb0ca16129df15d"
+    },
+    "src/message-scroller/components.tsx": {
+      "source": "packages/react/src/message-scroller/components.tsx",
+      "git_blob": "5174d9c55b799077c6a38fe59854af411bef64ef",
+      "sha256": "90868cf6011c9532064b39f40f5da804cb2bcfac49215ce515ce6613bb7c0670"
+    },
+    "src/message-scroller/PERFORMANCE.md": {
+      "source": "packages/react/src/message-scroller/PERFORMANCE.md",
+      "git_blob": "ce3308571da25066d7ae19d8f206627ef36958ef",
+      "sha256": "e73084c90369aca91b64f8c5a28e16ac3c0ddc745fc327908c156b4a4227d8fd"
+    },
+    "src/message-scroller/use-message-scroller-commands.ts": {
+      "source": "packages/react/src/message-scroller/use-message-scroller-commands.ts",
+      "git_blob": "468e0a7466ab221fcccd9d27576519a5dc00c193",
+      "sha256": "6ee8c7afee27689114a37e41ca134f365d3aeaeb5958e751bb507b7bf3a1f315"
+    },
+    "src/message-scroller/use-message-scroller-controller.ts": {
+      "source": "packages/react/src/message-scroller/use-message-scroller-controller.ts",
+      "git_blob": "d5656235ee71c0931af58ca9fb606d2102cf111c",
+      "sha256": "af5d68bb4b0d87336cab78947cc0f0638e72f5acf4ba4d6b3a7f947d76a883f8"
+    },
+    "src/message-scroller/use-message-scroller-refs.ts": {
+      "source": "packages/react/src/message-scroller/use-message-scroller-refs.ts",
+      "git_blob": "79f16a54b758753ca199d0b46645f8c1c56a7584",
+      "sha256": "595a267fe6de1c92bddd1381709115e439c6ee2c16cd7663690eef4cdb9c594a"
+    },
+    "src/message-scroller/utils.ts": {
+      "source": "packages/react/src/message-scroller/utils.ts",
+      "git_blob": "6396aecb1cf6a37f1089d998dd66628023077414",
+      "sha256": "b2979c481307eec66110ce30910ea92a649edc012a0a007b2f38846a6f05a373"
+    },
+    "src/message-scroller/geometry.test.ts": {
+      "source": "packages/react/src/message-scroller/geometry.test.ts",
+      "git_blob": "c0698b2f3b1fb8dffaf53e54665a81ff39b2b28d",
+      "sha256": "d96490790e1b55a7b4b0520cf61364f9ec61c2bb4b8742466ff39361f0afdbe3"
+    },
+    "src/message-scroller/message-scroller.test.tsx": {
+      "source": "packages/react/src/message-scroller/message-scroller.test.tsx",
+      "git_blob": "6c07f477f5a1f0d8c1f8ec8e388a0f2a2b5eb6e6",
+      "sha256": "4ae31265b04900b14c538a24ad1bbdec4bd435d5448a6eadd861ffeb0e355e31"
+    },
+    "src/message-scroller/message-scroller.browser.test.tsx": {
+      "source": "packages/react/src/message-scroller/message-scroller.browser.test.tsx",
+      "git_blob": "184efa6f2ad628f60452d75ff0102a7e3e330aea",
+      "sha256": "4aacfb0ea7635c0e02b9ffaf0b3802f34ca7dbd00410ab7179c689e701a3f078"
+    },
+    "src/use-render/index.ts": {
+      "source": "packages/react/src/use-render/index.ts",
+      "git_blob": "8bc41ae61cc41db71b2b673682d9451bf5e489ec",
+      "sha256": "f864ce3a3e42ee84be9383fde817472bff593040ef4221e97c723217bf701c60"
+    },
+    "src/message-scroller/message-scroller.perf.browser.test.tsx": {
+      "source": "packages/react/src/message-scroller/message-scroller.perf.browser.test.tsx",
+      "git_blob": "7b220f6dfc7609116777e541fb09f25c179c6f41",
+      "sha256": "11800f94c55f3ece102cd74b33bf5b9e60ba251980c76d9c8cfe45d32eed1a36"
+    },
+    "package.json": {
+      "source": "packages/react/package.json",
+      "git_blob": "0eac4369d8bb3a2aadd9b091aa718f3324e9acd2",
+      "sha256": "9d4301659c89dd61b655b8fffca3c7bb83cb631bf51fa47fdd27b74dcc260b09"
+    }
+  }
+}
