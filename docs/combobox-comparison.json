@@ -28,5 +28,5 @@
   ],
   "full_component_parity": false,
   "scope": "single/selected final states, real virtual focus and value/query/open events; no multi-chip or timing claim",
-  "native_binary_sha256": "dec7362bfcf036215f73ae26d75bc766cf32457f92aa0aa1eb75dc5fbbe1fab1"
+  "native_binary_sha256": "26f9978a20e691555368fdae9cf67e3fb33b509df9af31d502ea8e7bc3ff17e3"
 }

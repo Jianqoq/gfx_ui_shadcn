@@ -251,7 +251,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
 | code-block | pending |  | 0 | 0 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
-| combobox | in_progress | src/combobox.rs | 8 | 13 |
+| combobox | in_progress | src/combobox.rs | 10 | 22 |
 | command | pending |  | 0 | 0 |
 | context-menu | pending |  | 0 | 0 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
@@ -939,3 +939,29 @@ foreign-window rebinding and preserving navigation without refiltering.
 The inventory is 44 in_progress, 20 pending and zero verified. Six Combobox exports and the
 remaining composition/form/motion gates are still required; this is not full component parity
 or App migration. [Scoped comparison](combobox-comparison.json) records uncovered scenes.
+
+## Native Combobox fragments and geometry references
+
+Collection and function-child Value now render directly into the existing host, preserving
+retained rows, indices and unrelated suffix children. Current payloads reach selection after
+keyed updates. Native lifetime, rejected-candidate and reentry tests cover transactional publication
+and cleanup. The actual single/selected fixture uses this Collection implementation and still
+matches all 136 states and 320 boxes.
+
+The native anchor hook observes weak committed geometry. It validates real source ownership and
+publishes attachments after structural commit. Explicit anchor width now follows Source's
+anchor-prop rule. Actual Nova/Vega light/dark open/resize/fractional-move/reset captures cover
+16 states and 96 boxes, at most 0.00313px geometry error, and visibly painted native option text.
+[Anchor evidence](combobox-anchor-comparison.json) has the exact scope.
+
+Combobox now has twelve native source exports. Chips, Chip, ChipsInput and standalone Trigger
+remain required, along with the full form/composition/motion/reference gates in [Combobox](combobox.md).
+The registry remains 44 in_progress, 20 pending and zero verified. Full port and App migration
+remain unfinished.
+
+The fragment/reference checkpoint passes 826 Release tests across 80 suites (three existing
+ignores), strict all-target Release Clippy and formatting. The browser Portal environment
+now inherits document-level source theme tokens, checked by a failing-first computed-color
+regression. Refreshed native captures cover 152 states and 416 boxes across both matrices;
+explicit anchors additionally compare measured source popover/highlight colors and native
+label ink. This evidence remains scoped, not full-component verification.

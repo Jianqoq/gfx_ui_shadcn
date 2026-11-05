@@ -53,6 +53,42 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
         )?);
         self.bindings.attach(ctx, self.id())
     }
+    /// Bind a function-child Collection row, retaining current payloads after keyed updates.
+    pub fn configure_collection_item(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &ComboboxContext<T>,
+        item: super::ComboboxCollectionItem<T>,
+        disabled: Option<&StateCell<bool>>,
+    ) -> gfx_ui::errors::Result<()> {
+        // Reject foreign parts before invoking application serializers.
+        self.owner.as_ref().unwrap().validate(ctx)?;
+        context.model()?.validate(ctx)?;
+        let value = item.value.get_ref().clone();
+        let label = (context.state()?.label)(&value);
+        self.configure(
+            ctx,
+            theme,
+            context,
+            ComboboxItemProps {
+                value,
+                label: &label,
+                disabled,
+            },
+        )?;
+        self.node.as_ref().unwrap().bind_value(&item.value);
+        let value = item.value.clone();
+        let c = context.clone();
+        let label = self.bindings.value([value.dependency()], move || {
+            let value = value.get_ref().clone();
+            c.state()
+                .map_or_else(|_| String::new(), |state| (state.label)(&value))
+        });
+        self.root.accessible_name(&label);
+        self.label.text(label);
+        Ok(())
+    }
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,

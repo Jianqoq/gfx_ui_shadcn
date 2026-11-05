@@ -1,3 +1,4 @@
+import {installDocumentTheme} from './document-theme';
 import * as React from 'react';
 import {createRoot} from 'react-dom/client';
 import {Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty,ComboboxChips,ComboboxChip,ComboboxChipsInput,ComboboxValue} from './generated/components/combobox';
@@ -8,6 +9,7 @@ const q=new URLSearchParams(location.search),style=q.get('style')??'nova',mode=q
 const vars=THEMES.find(t=>t.name==='neutral')!.cssVars![mode];
 const theme=Object.fromEntries(Object.entries(vars).map(([k,v])=>[`--${k}`,v]));
 const items=['Apple','Banana','Blueberry','Café','Äpfel','東京都'];
+installDocumentTheme(style,mode);
 function Scene(){
  const [value,setValue]=React.useState<any>(multiple?['Apple']:kind==='selected'?'Apple':null),[disabled,setDisabled]=React.useState(false),[readOnly,setReadOnly]=React.useState(false),[events,setEvents]=React.useState<any[]>([]);
  const anchor=React.useRef<HTMLDivElement>(null);

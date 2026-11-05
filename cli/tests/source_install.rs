@@ -114,6 +114,16 @@ fn main() {
         let state = widgets::combobox::ComboboxState::new(Some("Apple".to_owned()));
         combo.configure(ctx, &state, Default::default(), None, Some("en-US")).unwrap();
         assert_eq!(&*combo.context().state().unwrap().input_value.get_ref(), "Apple");
+        let mut options=gfx_ui::elements::DynChildren::build(ctx).unwrap();
+        let mut values=gfx_ui::elements::DynChildren::build(ctx).unwrap();
+        let context=combo.context();
+        let _options=widgets::combobox::ComboboxCollection::mount::<gfx_ui::elements::Rect>(ctx,&mut options,&context,|row,_,data| {
+            row.semantic_value(&data.value);Ok(())
+        }).unwrap();
+        let _values=widgets::combobox::ComboboxValue::render::<_,gfx_ui::elements::Rect>(ctx,&mut values,&context,|row,_,data| {
+            row.semantic_value(&data.value);Ok(())
+        }).unwrap();
+        let anchor=widgets::combobox::use_combobox_anchor();anchor.bind(ctx,card.as_mut()).unwrap();
         Dialog::<()>::build(ctx).unwrap()
     });
     assert!(popup.context().state().is_err(), "a retained widget cannot retain a destroyed consumer window");

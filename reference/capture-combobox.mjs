@@ -1,3 +1,4 @@
+import {readPortalTheme} from './portal-theme.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -7,12 +8,12 @@ import {chromium} from 'playwright-core';
 const root=import.meta.dirname,repo=path.resolve(root,'..');
 const server=await createServer({root,configFile:path.join(root,'vite.config.mjs'),server:{port:4199,strictPort:true},optimizeDeps:{include:['@base-ui/react']}});let browser;
 async function settle(page){await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await Promise.allSettled(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished));});}
-async function read(page){return page.evaluate(()=>{
+async function read(page){const portalTheme=await readPortalTheme(page);const value=await page.evaluate(()=>{
  const input=document.querySelector('[data-testid=input]'),active=input.getAttribute('aria-activedescendant'),popup=document.querySelector('[data-testid=content]');
  const box=e=>{const b=e.getBoundingClientRect();return{x:b.x,y:b.y,width:b.width,height:b.height};};
  return {...JSON.parse(document.querySelector('[data-testid=state]').textContent),input:input.value,role:input.getAttribute('role'),expanded:input.getAttribute('aria-expanded'),active:active?document.getElementById(active)?.getAttribute('data-testid')??null:null,focused:document.activeElement?.getAttribute('data-testid')??null,popup:popup?box(popup):null,
  options:[...document.querySelectorAll('[role=option]')].map(e=>({name:e.getAttribute('data-testid'),text:e.textContent,selected:e.getAttribute('aria-selected'),disabled:e.getAttribute('aria-disabled'),highlighted:e.hasAttribute('data-highlighted'),box:box(e)})),empty:document.querySelector('[data-testid=empty]')?.getBoundingClientRect().height??0};
-});}
+});return {...value,portalTheme};}
 try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const reports=[];
  for(const style of ['nova','vega'])for(const mode of ['light','dark'])for(const name of ['single','selected','multiple']){
@@ -31,7 +32,7 @@ try{
  }
  const page=await browser.newPage();await page.goto('http://127.0.0.1:4199/combobox.html');const cases=JSON.parse(await fs.readFile(path.join(repo,'tests/fixtures/combobox-filter-cases.json'),'utf8'));
  const filtering=await page.evaluate(cases=>window.readComboboxFilters(cases),cases);await page.close();
- const paths=['upstream/base/combobox.tsx','upstream/base/input-group.tsx','upstream/base/button.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/combobox.html','reference/combobox.tsx','reference/capture-combobox.mjs','reference/icons.tsx','reference/cn.ts','reference/package-lock.json','reference/vite.config.mjs','reference/generated/reference.css','tests/fixtures/combobox-filter-cases.json','assets/Inter.ttf',
+ const paths=['reference/document-theme.ts','reference/portal-theme.mjs','upstream/base/combobox.tsx','upstream/base/input-group.tsx','upstream/base/button.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/combobox.html','reference/combobox.tsx','reference/capture-combobox.mjs','reference/icons.tsx','reference/cn.ts','reference/package-lock.json','reference/vite.config.mjs','reference/generated/reference.css','tests/fixtures/combobox-filter-cases.json','assets/Inter.ttf',
  ...['root/ComboboxRoot.mjs','root/AriaCombobox.mjs','input/ComboboxInput.mjs','item/ComboboxItem.mjs','root/utils/index.mjs','root/utils/useFilter.mjs','chip/ComboboxChip.mjs','chip-remove/ComboboxChipRemove.mjs','clear/ComboboxClear.mjs','store.mjs'].map(p=>'reference/node_modules/@base-ui/react/combobox/'+p),'reference/node_modules/@base-ui/react/internals/filter.mjs','reference/node_modules/@base-ui/react/utils/useAnchorPositioning.mjs'];
  const sources=Object.fromEntries(await Promise.all(paths.map(async f=>[f,createHash('sha256').update(await fs.readFile(path.join(repo,f))).digest('hex')])));
  await fs.writeFile(path.join(repo,'tests/fixtures/combobox-browser.json'),JSON.stringify({browser:await browser.version(),sources,reports,filtering},null,2)+'\n');console.log(`${reports.length} official scenes; ${filtering.length} locale filters`);

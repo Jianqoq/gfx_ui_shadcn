@@ -21,6 +21,8 @@ pub struct Body {
     pub empty: ComboboxEmpty,
     #[child]
     pub list: ComboboxList,
+    #[default(None)]
+    collection: Option<ComboboxCollection>,
 }
 #[component(hierarchy:root {owner input outside disable readonly})]
 pub struct Case {
@@ -134,28 +136,25 @@ impl Case {
                 body.empty.automation_id("empty");
                 body.list.configure(ctx, &t, c)?;
                 body.list.automation_id("list");
-                for value in ["Apple", "Banana", "Blueberry", "Café", "Äpfel", "東京都"] {
-                    let c = c.clone();
-                    let t = t.clone();
-                    body.list
-                        .body_mut()
-                        .handle()
-                        .push_with::<ComboboxItem, _>(move |item, ctx| {
-                            item.configure(
-                                ctx,
-                                &t,
-                                &c,
-                                ComboboxItemProps {
-                                    value: value.to_owned(),
-                                    label: value,
-                                    disabled: Some(&StateCell::new(value == "Banana")),
-                                },
-                            )?;
-                            item.automation_id(format!("item-{value}"));
-                            Ok(())
-                        })
-                        .map_err(anyhow::Error::from)?;
-                }
+                let c = c.clone();
+                let t = t.clone();
+                body.collection = Some(ComboboxCollection::mount::<ComboboxItem>(
+                    ctx,
+                    body.list.body_mut(),
+                    &c.clone(),
+                    move |item, ctx, data| {
+                        let value = data.value.get_ref().clone();
+                        item.configure_collection_item(
+                            ctx,
+                            &t,
+                            &c,
+                            data,
+                            Some(&StateCell::new(value == "Banana")),
+                        )?;
+                        item.automation_id(format!("item-{value}"));
+                        Ok(())
+                    },
+                )?);
                 Ok(())
             },
         )?;

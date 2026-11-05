@@ -1,9 +1,10 @@
 # Combobox native checkpoint
 
-The full pinned component has 16 public exports. This checkpoint implements ten native
-parts: Combobox, Input, Content, List, Item, Group, Label, Empty, Separator and Value.
-It also provides typed selection/query/open proposals, default locale search and selection
-submission projection. It is not full Combobox parity or a completed App migration.
+The full pinned component has 16 public exports. Twelve now have native counterparts:
+Combobox, Input, Content, List, Item, Group, Label, Empty, Separator, Value, the Collection
+fragment controller and the anchor-ref hook (`use_combobox_anchor` in Rust). Value also supports
+function rendering into an existing host. Chips, Chip, ChipsInput and standalone Trigger remain
+unfinished. This is not full Combobox parity or a completed App migration.
 
 ## Native ownership and editing
 
@@ -91,22 +92,66 @@ strings are valid Unicode, only the sliced boundaries can be broken. The native 
 rejects broken boundaries before collation, fixing the recorded emoji/replacement-character
 false match without special cases for any locale, word or fixture label.
 
+## Native fragments and references
+
+Collection inserts rows directly into an existing DynChildren host, without an extra layout
+box. It owns the leading dynamic range and preserves unrelated dynamic suffix children and
+ordinary authored children. Candidate factories follow the renderer's candidate-only setup
+contract. Bind CollectionItem.value and CollectionItem.index in the row renderer; reordering
+preserves the native widget, while updated payloads remain current. ComboboxItem's
+configure_collection_item provides those value/label bindings for normal options.
+ComboboxValue::render applies the same native fragment lifecycle to selected values, not query text.
+
+Structural commits publish retained values only after success. A rejected candidate leaves old
+rows and values untouched and does not retry endlessly for an unchanged source. Dropping an owner
+while candidates are queued cleans up the eventual result. Failed-first regressions found that
+clearing the commit gate before publishing values let newer row data be overwritten by the
+remaining old publication. The gate now covers both steps. Native scene identity is checked
+before attaching a foreign host or invoking application serializers; numeric node IDs are not
+proof of window ownership.
+
+The native ref holds a weak geometry reader. Binding is published on an owner-scoped real frame
+after structural commit, so a rejected candidate cannot steal an existing reference. Request
+sequence is compared with successfully committed bindings, not abandoned newer requests.
+Repeated binding to the same live owner reuses its request. Explicit virtual rectangles remain
+reactive; a successful element attachment retires the previous virtual observer. Pure data
+snapshots never run layout or text shaping. Foreign readers and invalid virtual bounds fail.
+
+An explicit anchor controls Source's data-chips width rule, even when no chips are present.
+A native failed-first regression recorded 428px instead of the correct 400px. The popup now uses
+the explicit anchor width, while default editable-input positioning retains its 28px addition.
+Unpositioned content stays transparent, following the pinned useAnchorPositioning implementation.
+
+Actual Nova/Vega light/dark explicit-reference acceptance covers 16 states and 96 boxes:
+open, resize, fractional transform and reset. It also requires painted native option text.
+The anchor comparison also checks popup/background and highlighted-option colors against actual
+browser-resolved RGBA values, plus native painted label ink. This evidence does not verify all
+motion, hidden-anchor or reference-replacement cases.
+
 ## Release verification
 
-This checkpoint passes 812 Release tests across 80 suites (three existing ignores),
-formatting and strict all-target Release Clippy. The source installer compiles and executes
-all 44 available native entries in an independent Cargo workspace, including constructing
-Combobox from copied source and loading its ICU search asset. The pinned gfx_ui controlled-popup
-fix separately passes 1,429 Release tests, formatting and strict all-target Release Clippy.
-The final rebuilt native executable passes the scoped 8-scene comparison again.
+The fragment/reference checkpoint passed 826 Release tests across 80 suites (three existing
+ignores), formatting and strict all-target Release Clippy. Its 395 library tests were rerun
+after correcting the browser theme environment. Both real-window capture matrices were then
+rebuilt and rerun against the refreshed source oracle: eight single/selected scenes and four
+explicit-reference scenes, totaling 152 states and 416 measured boxes. The maximum anchor
+geometry error is 0.00313px; the ordinary matrix has zero geometry error.
+
+A failed browser regression found that styling only the page container left Base UI Portal
+content outside the inherited theme. Both reference fixtures now install the exact source
+theme at document level and assert resolved popup foreground/background values. This repairs
+the comparison environment; it is not a native rendering workaround. Default pinned compiled
+reference styles resolve to an opaque popover with no backdrop filter. Corrected dark-mode
+screenshots and source hashes are retained with this checkpoint.
 
 ## Remaining full-component work
 
-- Collection, Chips, Chip, ChipsInput, standalone Trigger and useComboboxAnchor exports.
+- Chips, Chip, ChipsInput and standalone Trigger exports.
 - Group-label association, arbitrary source render composition and non-selection modes.
 - Native form registration/reset, inherited FieldSet cases and implicit submission counts;
   current form_snapshot only projects the selected values and required validity.
 - Full input-inside-popup/modal/inline focus, dismissal, portal and lifetime cases.
+  Expanded hidden/pending/replaced-element reference cases, fractional-DPI and full raster coverage.
   Virtual accessibility focus policy has frame/semantic tests; native platform assistive
   focus requests remain unverified. Programmatic focus automation is a different operation.
 - Available-height sizing, automatic active-option scroll reveal and broad overflow cases.

@@ -672,7 +672,9 @@
         "src/anchored/tests.rs",
         "src/text_field/tests.rs",
         "cli/src/registry.rs",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "src/retained_collection/tests.rs",
+        "src/combobox/anchor.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-combobox-nova-light-selected.png",
@@ -687,7 +689,16 @@
         "docs/screenshots/browser-combobox-vega-dark-selected.png",
         "docs/screenshots/native-combobox-vega-dark-selected.png",
         "docs/screenshots/native-combobox-vega-dark-selected-filtered.png",
-        "docs/combobox-comparison.json"
+        "docs/combobox-comparison.json",
+        "docs/screenshots/native-combobox-anchor-nova-light-reset.png",
+        "docs/screenshots/browser-combobox-anchor-nova-light.png",
+        "docs/screenshots/native-combobox-anchor-nova-dark-reset.png",
+        "docs/screenshots/browser-combobox-anchor-nova-dark.png",
+        "docs/screenshots/native-combobox-anchor-vega-light-reset.png",
+        "docs/screenshots/browser-combobox-anchor-vega-light.png",
+        "docs/screenshots/native-combobox-anchor-vega-dark-reset.png",
+        "docs/screenshots/browser-combobox-anchor-vega-dark.png",
+        "docs/combobox-anchor-comparison.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

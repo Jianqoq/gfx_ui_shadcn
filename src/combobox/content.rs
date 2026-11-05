@@ -1,5 +1,5 @@
 //! One retained portal surface: query edits change native rows, never recreate the popup owner.
-use super::ComboboxContext;
+use super::{ComboboxAnchor, ComboboxContext};
 pub use crate::anchored::{Align, AnchorRect, Position, Side};
 use crate::{
     anchored_view::{AnchoredContentProps, AnchoredLayout},
@@ -23,7 +23,7 @@ use gfx_ui::{
 #[derive(Clone)]
 pub struct ComboboxContentProps {
     pub position: Position,
-    pub anchor: Option<StateCell<Option<AnchorRect>>>,
+    pub anchor: Option<ComboboxAnchor>,
     pub viewport: Option<StateCell<(f32, f32)>>,
 }
 impl Default for ComboboxContentProps {
@@ -65,6 +65,7 @@ pub struct ComboboxContent<
     context: Option<ComboboxContext<T>>,
     had_open: bool,
     scale: StateCell<f32>,
+    reference: Option<ComboboxAnchor>,
 }
 impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
     ComboboxContent<T, W>
@@ -99,6 +100,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             context: None,
             had_open: false,
             scale: StateCell::new(ctx.scale_factor()),
+            reference: None,
         }))
     }
     fn prepare_content(
@@ -107,6 +109,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
         self.scale.set_if_changed(ctx.scale_factor());
+        if let Some(reference) = &self.reference {
+            reference.refresh(ctx.tree)?;
+        }
         self.layout.prepare(ctx)?;
         if let Some(c) = &self.context {
             let m = c.model()?;
@@ -130,7 +135,12 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner.before_compute_layout(ctx, visible)
     }
     fn measured(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
-        self.layout.measure(ctx, self.inner.popup.as_ref())
+        let reference_changed = if let Some(reference) = &self.reference {
+            reference.refresh(ctx.tree)?
+        } else {
+            false
+        };
+        Ok(self.layout.measure(ctx, self.inner.popup.as_ref())? || reference_changed)
     }
     fn projected(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
         self.layout.project(self.inner.popup.as_ref());
@@ -163,9 +173,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.layout.prepare(ctx)?;
         let m = context.model()?;
         m.validate(ctx)?;
+        if let Some(reference) = &props.anchor {
+            reference.snapshot(ctx.tree)?;
+        }
         self.bindings.clear();
         ctx.remove_events(self.inner.popup.id())?;
-        let anchor = props.anchor.unwrap_or_else(|| m.0.anchor.clone());
+        // The source's data-chips rule depends on an explicit anchor prop, not chip state.
+        let chips = props.anchor.is_some();
+        let anchor = props
+            .anchor
+            .as_ref()
+            .map_or_else(|| m.0.anchor.clone(), ComboboxAnchor::source);
+        self.reference = props.anchor;
         let b = &self.bindings;
         self.layout.configure(
             ctx,
@@ -190,7 +209,6 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .semantic_role(SemanticRole::Generic);
         let a = anchor.clone();
         let scale = self.scale.clone();
-        let chips = m.0.chips.get();
         self.inner
             .popup
             .width(&b.cell([a.dependency(), scale.dependency()], move || {
@@ -227,6 +245,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 ),
             ]);
         let open = m.0.view.open.clone();
+        let ready = anchor.clone();
+        // Source useAnchorPositioning keeps unpositioned content transparent.
+        self.inner
+            .popup
+            .opacity(&b.cell([ready.dependency()], move || {
+                if ready.get_val().is_some() { 1. } else { 0. }
+            }));
         self.inner.popup.visible(&open);
         let semantics = self.inner.popup.semantics_handle();
         let interaction = self.inner.popup.interaction_handle();

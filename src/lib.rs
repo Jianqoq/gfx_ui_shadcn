@@ -48,6 +48,7 @@ mod popup_parts;
 pub mod progress;
 pub mod prose;
 pub mod radio_group;
+mod retained_collection;
 pub mod scroll_area;
 pub mod select;
 mod selection;

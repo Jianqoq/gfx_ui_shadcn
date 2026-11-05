@@ -60,6 +60,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     filtered_at: Cell<Option<FilterInputs>>,
     pub view: View,
     pub filtered: State<Vec<T>>,
+    pub selected_values: State<Vec<T>>,
     pub active: StateCell<Option<ElementId>>,
     pub input: Cell<Option<ElementId>>,
     pub list: Cell<Option<ElementId>>,
@@ -140,6 +141,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             filtered_at: Cell::new(None),
             view: View::default(),
             filtered: State::new(Vec::new()),
+            selected_values: State::new(Vec::new()),
             active: StateCell::new(None),
             input: Cell::new(None),
             list: Cell::new(None),
@@ -170,6 +172,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         anyhow::ensure!(
             self.0.alive.get() && ctx.tree.has_node(self.0.owner),
             "Combobox has retired"
+        );
+        Ok(())
+    }
+    pub fn validate_part(&self, ctx: &BuildContext, part: &impl Widget) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        // Root IDs are only unique inside one window. A newly attached host has no
+        // pre-existing Owner lease, so validate the actual native scene identity as well.
+        anyhow::ensure!(
+            Rc::ptr_eq(&self.0.redraw, &part.get_base().get_redraw_signal()),
+            "Combobox part belongs to another window"
         );
         Ok(())
     }
@@ -277,6 +289,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         self.0.bindings.clear();
         self.0.configuration.take();
+        self.0.filtered.set(Vec::new());
+        self.0.selected_values.set(Vec::new());
         self.0.nodes.borrow_mut().clear();
         self.0.active.set(None);
         self.0.anchor.set(None);

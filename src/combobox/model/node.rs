@@ -68,6 +68,19 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         model.invalidate();
         Ok(node)
     }
+    pub fn bind_value(&self, source: &State<T>) {
+        let weak = Rc::downgrade(&self.0);
+        let value = source.clone();
+        let watch = source.watch(move || {
+            if let Some(node) = weak.upgrade().filter(|n| n.alive.get()) {
+                node.value.replace(Some(value.get_ref().clone()));
+                if let Ok(model) = node.context.model() {
+                    model.invalidate();
+                }
+            }
+        });
+        self.0.bindings.on_retire(move || drop(watch));
+    }
     pub fn id(&self) -> ElementId {
         self.0.id
     }

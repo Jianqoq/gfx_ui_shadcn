@@ -7,6 +7,8 @@ pub use state::{
     ComboboxFilterFn, ComboboxHighlightDetails, ComboboxHighlightHandler, ComboboxSelection,
     ComboboxState, ComboboxText,
 };
+mod anchor;
+pub use anchor::{ComboboxAnchor, use_combobox_anchor};
 mod content;
 mod input;
 mod item;
@@ -20,6 +22,8 @@ mod parts;
 pub use crate::text_filter::{FilterQuery as ComboboxFilterQuery, StringFilter as ComboboxFilter};
 pub use list::ComboboxList;
 pub use parts::{ComboboxEmpty, ComboboxGroup, ComboboxLabel, ComboboxSeparator, ComboboxValue};
+mod collection;
+pub use collection::{ComboboxCollection, ComboboxCollectionItem};
 mod form;
 #[cfg(test)]
 mod tests;

@@ -283,3 +283,251 @@ fn native_virtual_highlight_exposes_the_controlled_popup_and_omits_filtered_out_
         assert_eq!(options, ["Blueberry"]);
     });
 }
+
+#[test]
+fn fragment_collection_rejects_a_foreign_host_even_when_numeric_root_ids_match() {
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        host.owner
+            .configure(
+                ctx,
+                &ComboboxState::new(None::<String>),
+                Default::default(),
+                None,
+                Some("en-US"),
+            )
+            .unwrap();
+        with_build_context(|other| {
+            let mut foreign = gfx_ui::elements::DynChildren::build(other).unwrap();
+            assert_eq!(host.id(), foreign.id());
+            assert!(
+                ComboboxCollection::mount::<Rect>(
+                    ctx,
+                    &mut foreign,
+                    &host.owner.context(),
+                    |_, _, _| Ok(())
+                )
+                .is_err()
+            );
+        });
+    });
+}
+
+#[test]
+fn rejected_foreign_collection_item_does_not_call_application_label_code() {
+    use std::{cell::Cell, rc::Rc};
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let calls = Rc::new(Cell::new(0));
+        let count = calls.clone();
+        let state = ComboboxState::with_serializers(
+            ComboboxSelection::Single(None::<String>),
+            move |v| {
+                count.set(count.get() + 1);
+                v.clone()
+            },
+            Clone::clone,
+        );
+        host.owner
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        with_build_context(|other| {
+            let mut foreign = ComboboxItem::<String>::build(other).unwrap();
+            let result = foreign.configure_collection_item(
+                ctx,
+                &Default::default(),
+                &host.owner.context(),
+                ComboboxCollectionItem {
+                    value: gfx_ui::var::State::new("Apple".into()),
+                    index: StateCell::new(0),
+                },
+                None,
+            );
+            assert!(result.is_err());
+            assert_eq!(calls.get(), 0);
+        });
+    });
+}
+#[test]
+fn an_explicit_anchor_uses_anchor_width_without_the_default_input_addition() {
+    with_build_context(|ctx| {
+        let (mut host, _) = mounted_host(ctx);
+        let theme = crate::theme::Theme::default();
+        let t = theme.clone();
+        host.owner
+            .set_content::<Body, _>(
+                ctx,
+                &theme,
+                ComboboxContentProps {
+                    anchor: Some(ComboboxAnchor::from_rect(&StateCell::new(Some(
+                        AnchorRect {
+                            x: 24.,
+                            y: 24.,
+                            width: 400.,
+                            height: 40.,
+                        },
+                    )))),
+                    ..Default::default()
+                },
+                move |content, ctx, c| {
+                    let body = content.body_mut();
+                    body.list.configure(ctx, &t, c)?;
+                    Ok(())
+                },
+            )
+            .unwrap();
+        let context = host.owner.context();
+        context.open().unwrap();
+        crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        let popup = context.model().unwrap().0.popup.get().unwrap();
+        assert_eq!(ctx.tree.layout(popup).unwrap().size.width, 400.);
+    });
+}
+#[component(hierarchy:root {list})]
+struct CollectionBody {
+    #[child]
+    root: Rect,
+    #[child]
+    list: ComboboxList,
+    #[default(None)]
+    collection: Option<ComboboxCollection>,
+}
+#[test]
+fn retained_native_items_choose_the_updated_payload_after_a_keyed_catalog_update() {
+    with_build_context(|ctx| {
+        let (mut host, _) = mounted_host(ctx);
+        let theme = crate::theme::Theme::default();
+        let t = theme.clone();
+        let state =
+            ComboboxState::new(None::<String>).with_comparison(|a, b| a.eq_ignore_ascii_case(b));
+        let items = gfx_ui::var::State::new(vec!["Apple".to_owned()]);
+        host.owner
+            .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))
+            .unwrap();
+        let context = host.owner.context();
+        host.input
+            .configure(ctx, &theme, &context, Default::default())
+            .unwrap();
+        host.owner
+            .set_content::<CollectionBody, _>(
+                ctx,
+                &theme,
+                Default::default(),
+                move |content, ctx, c| {
+                    let body = content.body_mut();
+                    body.list.configure(ctx, &t, c)?;
+                    let t = t.clone();
+                    let c = c.clone();
+                    body.collection = Some(ComboboxCollection::mount::<ComboboxItem>(
+                        ctx,
+                        body.list.body_mut(),
+                        &c.clone(),
+                        move |row, ctx, item| {
+                            row.configure_collection_item(ctx, &t, &c, item, None)?;
+                            row.automation_id("retained-option");
+                            Ok(())
+                        },
+                    )?);
+                    Ok(())
+                },
+            )
+            .unwrap();
+        context.open().unwrap();
+        let before = crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        let id = before
+            .unique_node_by_automation_id("retained-option")
+            .unwrap()
+            .id;
+        items.set(vec!["APPLE".into()]);
+        let after = crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        let row = after
+            .unique_node_by_automation_id("retained-option")
+            .unwrap();
+        assert_eq!(row.id, id);
+        assert_eq!(row.name.as_deref(), Some("APPLE"));
+        let model = context.model().unwrap();
+        assert_eq!(model.members().len(), 1);
+        model.members()[0].choose(None).unwrap();
+        assert_eq!(
+            *state.value.get_ref(),
+            ComboboxSelection::Single(Some("APPLE".into()))
+        );
+    });
+}
+
+#[component(hierarchy:root {owner values})]
+struct ValuesHost {
+    #[child]
+    root: Rect,
+    #[child]
+    owner: Combobox,
+    #[child]
+    values: gfx_ui::elements::DynChildren,
+}
+#[test]
+fn function_value_projects_only_selection_and_retains_reordered_native_nodes() {
+    with_build_context(|ctx| {
+        let mut host = ValuesHost::build(ctx).unwrap();
+        host.root.width(px(500.)).height(px(400.));
+        let state =
+            ComboboxState::multiple_values(vec!["Apple".to_owned(), "Blueberry".to_owned()]);
+        host.owner
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        let _values = ComboboxValue::render::<_, Rect>(
+            ctx,
+            &mut host.values,
+            &host.owner.context(),
+            |row, _, data| {
+                row.automation_id(format!("value-{}", data.value.get_ref()));
+                Ok(())
+            },
+        )
+        .unwrap();
+        let before = crate::test_frames::idle(host.as_mut(), ctx, (500., 400.)).unwrap();
+        let apple = before
+            .unique_node_by_automation_id("value-Apple")
+            .unwrap()
+            .id;
+        let blue = before
+            .unique_node_by_automation_id("value-Blueberry")
+            .unwrap()
+            .id;
+        state.input_value.set("unselected query".into());
+        state.value.set(ComboboxSelection::Multiple(vec![
+            "Blueberry".into(),
+            "Apple".into(),
+        ]));
+        let after = crate::test_frames::idle(host.as_mut(), ctx, (500., 400.)).unwrap();
+        let nodes: Vec<_> = after
+            .nodes
+            .iter()
+            .filter(|n| {
+                n.automation_id
+                    .as_deref()
+                    .is_some_and(|id| id.starts_with("value-"))
+            })
+            .map(|n| n.id)
+            .collect();
+        assert_eq!(nodes, [blue, apple]);
+        state
+            .value
+            .set(ComboboxSelection::Multiple(vec!["Apple".into()]));
+        let after = crate::test_frames::idle(host.as_mut(), ctx, (500., 400.)).unwrap();
+        assert_eq!(
+            after
+                .unique_node_by_automation_id("value-Apple")
+                .unwrap()
+                .id,
+            apple
+        );
+        assert!(
+            after
+                .unique_node_by_automation_id("value-Blueberry")
+                .is_none()
+        );
+        host.owner.context().model().unwrap().retire();
+        crate::test_frames::idle(host.values.as_mut(), ctx, (500., 400.)).unwrap();
+        assert!(host.values.is_empty());
+    });
+}

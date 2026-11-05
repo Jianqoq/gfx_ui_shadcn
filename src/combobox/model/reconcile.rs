@@ -36,6 +36,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             let state = &config.state;
             let selection_revision = state.value.revision();
             let selection = state.value.get_ref().clone();
+            self.0
+                .selected_values
+                .set_if_changed(selection.values().to_vec());
+            if !self.valid(generation) || self.0.epoch.get() != stamp.2 {
+                continue;
+            }
             let query = state.input_value.get_ref().clone();
             let previous = self.0.last_value.replace(Some(selection_revision));
             if previous != Some(selection_revision)

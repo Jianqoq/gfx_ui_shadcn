@@ -1,6 +1,8 @@
 {
   "browser": "156.0.8078.82",
   "sources": {
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/portal-theme.mjs": "c7565cad1d410a760c887664bb2e53421a06590e6a6df852af9efb4efb6a5319",
     "upstream/base/combobox.tsx": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc",
     "upstream/base/input-group.tsx": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
@@ -9,8 +11,8 @@
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/combobox.html": "faad827d6d42328d54a05d56a682e8f2f1d8c31a64408d709e4604e8e46c227c",
-    "reference/combobox.tsx": "35902a7698d5cd785c10399091b9ab5b0419d51a402b401f839210e020c93743",
-    "reference/capture-combobox.mjs": "052d843b4b85ad3184751cd731e30e7d30e246600babbe703ffb7d6515891a18",
+    "reference/combobox.tsx": "4c1f2b259305a4b494c95628af748e623a116095c42af4959f579f2118cbac79",
+    "reference/capture-combobox.mjs": "38360d8c594be797557ccc5c573dd26719807934ce323c145c235f1f4a5dfac8",
     "reference/icons.tsx": "f13b61265680e8fd916b30b6408bebcc1086ae21236b062c27b348a28fc0c839",
     "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
@@ -52,7 +54,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -160,7 +163,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -268,7 +283,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -376,7 +411,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -484,7 +539,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -592,7 +667,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -621,7 +716,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -679,7 +775,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -737,7 +845,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -791,7 +919,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -860,7 +989,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -944,7 +1074,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -1033,7 +1175,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -1137,7 +1280,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -1241,7 +1385,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -1345,7 +1490,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -1449,7 +1595,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -1476,7 +1623,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -1584,7 +1732,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -1692,7 +1860,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -1800,7 +1988,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -1908,7 +2116,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -2016,7 +2244,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -2045,7 +2293,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2103,7 +2352,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -2161,7 +2422,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -2215,7 +2496,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2284,7 +2566,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2368,7 +2651,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -2457,7 +2752,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2561,7 +2857,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2665,7 +2962,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2769,7 +3067,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -2873,7 +3172,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -2902,7 +3202,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -3012,7 +3313,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -3122,7 +3443,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -3232,7 +3573,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -3342,7 +3703,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -3452,7 +3833,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -3483,7 +3884,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -3543,7 +3945,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -3603,7 +4017,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -3663,7 +4097,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -3729,7 +4164,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -3810,7 +4246,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -3896,7 +4344,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -3990,7 +4439,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -4084,7 +4534,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -4178,7 +4629,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -4272,7 +4724,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -4299,7 +4752,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -4407,7 +4861,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -4515,7 +4981,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -4623,7 +5109,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -4731,7 +5237,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -4839,7 +5365,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -4868,7 +5414,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -4926,7 +5473,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -4984,7 +5543,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -5038,7 +5617,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5107,7 +5687,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5191,7 +5772,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -5280,7 +5873,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5384,7 +5978,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5488,7 +6083,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5592,7 +6188,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5696,7 +6293,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -5723,7 +6321,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -5831,7 +6430,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -5939,7 +6558,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -6047,7 +6686,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -6155,7 +6814,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -6263,7 +6942,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -6292,7 +6991,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -6350,7 +7050,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -6408,7 +7120,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -6462,7 +7194,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -6531,7 +7264,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -6615,7 +7349,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -6704,7 +7450,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -6808,7 +7555,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -6912,7 +7660,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -7016,7 +7765,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -7120,7 +7870,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -7149,7 +7900,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -7259,7 +8011,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -7369,7 +8141,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -7479,7 +8271,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -7589,7 +8401,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -7699,7 +8531,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -7730,7 +8582,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -7790,7 +8643,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -7850,7 +8715,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -7910,7 +8795,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -7976,7 +8862,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -8057,7 +8944,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -8143,7 +9042,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -8237,7 +9137,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -8331,7 +9232,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -8425,7 +9327,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -8519,7 +9422,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -8546,7 +9450,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -8654,7 +9559,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -8762,7 +9679,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -8870,7 +9807,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -8978,7 +9935,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -9086,7 +10063,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -9115,7 +10112,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9173,7 +10171,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -9231,7 +10241,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -9285,7 +10315,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9354,7 +10385,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9438,7 +10470,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -9527,7 +10571,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9631,7 +10676,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9735,7 +10781,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9839,7 +10886,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -9943,7 +10991,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -9970,7 +11019,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -10078,7 +11128,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -10186,7 +11256,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -10294,7 +11384,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -10402,7 +11512,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -10510,7 +11640,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -10539,7 +11689,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -10597,7 +11748,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -10655,7 +11818,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -10709,7 +11892,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -10778,7 +11962,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -10862,7 +12047,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -10951,7 +12148,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -11055,7 +12253,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -11159,7 +12358,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -11263,7 +12463,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -11367,7 +12568,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -11396,7 +12598,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -11506,7 +12709,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -11616,7 +12839,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -11726,7 +12969,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -11836,7 +13099,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -11946,7 +13229,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -11977,7 +13280,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12037,7 +13341,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -12097,7 +13413,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -12157,7 +13493,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12223,7 +13560,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12304,7 +13642,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -12390,7 +13740,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12484,7 +13835,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12578,7 +13930,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12672,7 +14025,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12766,7 +14120,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -12793,7 +14148,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -12901,7 +14257,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -13009,7 +14377,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -13117,7 +14505,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -13225,7 +14633,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -13333,7 +14761,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -13362,7 +14810,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -13420,7 +14869,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -13478,7 +14939,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -13532,7 +15013,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -13601,7 +15083,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -13685,7 +15168,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -13774,7 +15269,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -13878,7 +15374,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -13982,7 +15479,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -14086,7 +15584,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -14190,7 +15689,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -14217,7 +15717,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -14325,7 +15826,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -14433,7 +15954,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -14541,7 +16082,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -14649,7 +16210,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -14757,7 +16338,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -14786,7 +16387,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -14844,7 +16446,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -14902,7 +16516,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -14956,7 +16590,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15025,7 +16660,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15109,7 +16745,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -15198,7 +16846,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15302,7 +16951,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15406,7 +17056,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15510,7 +17161,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15614,7 +17266,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
@@ -15643,7 +17296,8 @@
             "focused": null,
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -15753,7 +17407,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -15863,7 +17537,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -15973,7 +17667,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -16083,7 +17797,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -16193,7 +17927,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Banana",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -16224,7 +17978,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -16284,7 +18039,19 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -16344,7 +18111,27 @@
                 }
               }
             ],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Blueberry",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
           }
         },
         {
@@ -16404,7 +18191,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -16470,7 +18258,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -16551,7 +18340,19 @@
               "height": 36
             },
             "options": [],
-            "empty": 36
+            "empty": 36,
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": null
+            }
           }
         },
         {
@@ -16637,7 +18438,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -16731,7 +18533,8 @@
             "focused": "input",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -16825,7 +18628,8 @@
             "focused": "outside",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -16919,7 +18723,8 @@
             "focused": "disable",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         },
         {
@@ -17013,7 +18818,8 @@
             "focused": "readonly",
             "popup": null,
             "options": [],
-            "empty": 0
+            "empty": 0,
+            "portalTheme": null
           }
         }
       ],
