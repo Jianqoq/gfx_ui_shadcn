@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from attachment_pixels import compare_idle
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tests/fixtures/attachment-browser.json"
@@ -20,7 +21,7 @@ def compare(paths, complete):
             raise ValueError(f"Changed Source input: {name}")
     reference = sha256(SOURCE)
     cases = {(r["style"], r["mode"]): r for r in source["reports"]}
-    seen, differences, frames = set(), [], []
+    seen, differences, frames, pixels = set(), [], [], []
     maximum, count, states = 0., 0, 0
     for path in paths:
         native = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -52,6 +53,19 @@ def compare(paths, complete):
                         differences.append({"case": key, "phase": actual["name"], "part": name,
                                             "field": field, "native": box[field],
                                             "source": expected_boxes[name][field]})
+        if native.get("stateFrames", {}).keys() != browser.get("stateFrames", {}).keys():
+            raise ValueError("Missing native state frame")
+        for state, source in browser["stateFrames"].items():
+            actual = native["stateFrames"][state]
+            for frame in (source, actual):
+                if sha256(ROOT / frame["frame"]) != frame["sha256"]:
+                    raise ValueError("State frame changed after capture")
+            snapshot = next(p["snapshot"] for p in browser["phases"] if p["name"] == state)
+            measurements, failures = compare_idle(ROOT, actual["frame"], source["frame"], snapshot)
+            pixels.append({"case": key, "state": state, "measurements": measurements})
+            differences.extend({"case": key, "phase": state, **f} for f in failures)
+            frames.append({"case": key, "state": state, "native": actual["frame"], "native_sha256": actual["sha256"],
+                           "source": source["frame"], "source_sha256": source["sha256"]})
         native_frame, source_frame = ROOT / native["frame"], ROOT / browser["frame"]
         if sha256(source_frame) != browser["frameSha256"]:
             raise ValueError(f"Changed Source frame: {source_frame}")
@@ -63,7 +77,7 @@ def compare(paths, complete):
         raise ValueError("Incomplete native matrix")
     return {"windows": len(seen), "states": states, "boxes": count,
             "maximum_geometry_error_px": maximum, "differences": differences,
-            "frames": frames, "full_component_parity": False}
+            "frames": frames, "idle_pixels": pixels, "full_component_parity": False}
 
 
 if __name__ == "__main__":

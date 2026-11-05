@@ -230,7 +230,15 @@
         "docs/screenshots/attachment-native-nova-light.png",
         "docs/screenshots/attachment-native-nova-dark.png",
         "docs/screenshots/attachment-native-vega-light.png",
-        "docs/screenshots/attachment-native-vega-dark.png"
+        "docs/screenshots/attachment-native-vega-dark.png",
+        "artifacts/browser-attachment-idle-nova-light.png",
+        "artifacts/browser-attachment-idle-nova-dark.png",
+        "artifacts/browser-attachment-idle-vega-light.png",
+        "artifacts/browser-attachment-idle-vega-dark.png",
+        "artifacts/native-attachment-idle-nova-light.png",
+        "artifacts/native-attachment-idle-nova-dark.png",
+        "artifacts/native-attachment-idle-vega-light.png",
+        "artifacts/native-attachment-idle-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -1091,7 +1099,7 @@
         "InputGroupText",
         "InputGroupTextarea"
       ],
-      "native_module": null,
+      "native_module": "src/input_group.rs",
       "semantic_tests": [
         "tests/input_group_button.rs",
         "src/input_group/tests.rs",
@@ -1356,7 +1364,7 @@
         "NativeSelectOptGroup",
         "NativeSelectOption"
       ],
-      "native_module": null,
+      "native_module": "src/native_select.rs",
       "semantic_tests": [
         "src/native_select/selection/tests.rs",
         "src/native_select/model/tests.rs",
@@ -1604,7 +1612,7 @@
         "ScrollArea",
         "ScrollBar"
       ],
-      "native_module": null,
+      "native_module": "src/scroll_area.rs",
       "semantic_tests": [
         "tests/scroll_area.rs",
         "tests/scroll_area_style.rs",
@@ -1660,7 +1668,7 @@
         "SelectTrigger",
         "SelectValue"
       ],
-      "native_module": null,
+      "native_module": "src/select.rs",
       "semantic_tests": [
         "src/select/state.rs",
         "src/select/model/tests.rs",
@@ -2081,7 +2089,7 @@
       "exports": [
         "Slider"
       ],
-      "native_module": null,
+      "native_module": "src/slider.rs",
       "semantic_tests": [
         "src/slider/math/tests.rs",
         "src/slider/model/tests.rs",

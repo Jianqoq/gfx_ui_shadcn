@@ -20,6 +20,10 @@ upload, persistence and navigation logic. No browser runtime or legacy component
   native Enter/Space/pointer button with disabled fieldset ancestry, and paints at layer 10.
   Actions paint and hit at layer 20. This fixes the observed transparent-trigger interception
   at its native presentation root, without reordering layout, focus or semantics.
+- The effective root `data-state=idle` uses a native dashed Rect border; all other states
+  restore the solid border. Live state, author data overrides and reconfiguration preserve
+  layout, semantic identity and caller children. This closes the missing decoration at the
+  shared renderer seam; no component-specific line drawing or size compensation is used.
 - Focus-within uses a 1px outside ring. Root descendant pointer ancestry drives the source's
   conditional muted hover background. Neither changes layout.
 - Group moves retained content through a native view transform. Horizontal wheel/semantic
@@ -46,8 +50,8 @@ hover transition before screenshots. The native/source reports never claim full 
 
 ## Remaining acceptance gates
 
-Attachment stays `in_progress`. The source's idle dashed outline, uploading/processing title
-shimmer, group scroll snapping and fading mask still need native implementation and acceptance.
+Attachment stays `in_progress`. Uploading/processing title shimmer, group scroll snapping
+and fading mask still need native implementation and acceptance.
 Arbitrary render replacements/HTML element selectors, arbitrary inherited font-size overrides,
 ready-image object-cover/decode/error semantics and caller-supplied SVG sizing remain further
 composition gates. These are required before full component verification. The blue media in
@@ -55,16 +59,25 @@ the acceptance scene is a paint/opacity fixture, not proof of an image-loading i
 RTL/keyboard scrolling, color-transition timing, non-reduced motion, assistive technology and physical DPI also remain
 explicit gates. Passing the baseline layout/activation matrix does not satisfy them.
 
-### Validated baseline checkpoint
+### Validated layout, interaction and idle-border checkpoint
 
-The actual-window matrix in [attachment-comparison.json](attachment-comparison.json) passed:
-4 native windows, 32 live states and 2,816 committed boxes, with a maximum geometry difference
-of 0px. Physical action/open clicks, Space activation and disabled-click suppression match the
-Source event sequence. All four Source/native final frames are archived with SHA-256 hashes.
-The report retains the exact executable fingerprint and native-source hashes.
+The actual-window matrix in [attachment-comparison.json](attachment-comparison.json) retains
+4 native windows, 32 live states and 2,816 committed boxes. The maximum geometry difference is
+0px. Physical action/open clicks, Space activation and disabled-click suppression match the
+Source event sequence. Four extra actual idle frames compare 40 non-scrolling root outlines
+in Nova/Vega light/dark: contrast and dash-gap checks reject a fallback solid border. Group-item
+fade masks remain a separate open gate. All 16 Source/native final/idle frames are archived with
+SHA-256 hashes, the exact executable fingerprint and current native-source hashes.
 
-The release workspace passed 865 tests (3 existing ignores, 82 suites), including the independent
-source-install consumer; focused regressions, formatting and strict all-target Clippy passed.
-The native peer-layer foundation is renderer `69c3c2abe3897a561700a4432e7188a6a19b4998`
-(1,453 Core/macro release tests, 1 existing ignore; strict Clippy and formatting passed).
-This is baseline evidence; the remaining gates above still prevent full component verification.
+The dashed-border foundation is renderer `756415e76f5ce8dae1ddbe3d314ea17ac134b997`.
+Its complete release suite passed 1,465 tests (1 existing ignore), formatting and strict
+all-target Clippy. Its separate real-window matrix covers 32 actual CSS/native boxes, 111 edge
+profiles and zero-width-side leakage. The primitive's default solid SDF path remains unchanged.
+The component's state/data/rebinding regressions first failed with a solid Idle border, then
+passed after the effective-root selector was bound to the paint-only primitive. This evidence
+closes the idle-border gate; the remaining gates above still prevent full component verification.
+
+The component checkpoint passed 867 release tests (3 existing ignores, 82 suites), including
+external source installation, plus formatting and strict all-target Clippy. Two inventory
+regressions prevent implemented modules or the published parity table from silently losing
+their manifest references. The full 64-component completion gate remains intentionally open.

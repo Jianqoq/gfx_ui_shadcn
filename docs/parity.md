@@ -229,15 +229,20 @@ part of the full native/browser parity review.
 6. Complete the replacement/retirement review and verify the whole manifest with tools/audit.py --complete.
 
 The following current inventory mirrors `upstream/manifest.json`; detailed gaps below remain
-part of the full completion target. Evidence counts include image and metric/interaction files.
+part of the full completion target. Test references identify Rust test functions or files
+containing semantic/edge regressions; evidence counts include image and metric/interaction files.
+The inventory regression checks also compare the real module paths and this table to the
+manifest: previously five implemented entries had no module reference and Attachment remained
+listed as pending here. This fixes missing bookkeeping validation, without promoting any
+component to verified parity.
 
-| Component | Native status | Native module | Test files | Evidence files |
+| Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
 | accordion | in_progress | src/accordion.rs | 7 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 1 | 8 |
 | aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
-| attachment | pending |  | 0 | 0 |
+| attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 0 | 2 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
@@ -251,7 +256,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
 | code-block | pending |  | 0 | 0 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
-| combobox | in_progress | src/combobox.rs | 10 | 22 |
+| combobox | in_progress | src/combobox.rs | 17 | 72 |
 | command | pending |  | 0 | 0 |
 | context-menu | pending |  | 0 | 0 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
@@ -261,7 +266,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | empty | in_progress | src/empty.rs | 6 | 6 |
 | field | in_progress | src/field.rs | 7 | 12 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
-| input-group | in_progress |  | 7 | 2 |
+| input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | pending |  | 0 | 0 |
 | input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
@@ -271,7 +276,7 @@ part of the full completion target. Evidence counts include image and metric/int
 | menubar | pending |  | 0 | 0 |
 | message-scroller | pending |  | 0 | 0 |
 | message | pending |  | 0 | 0 |
-| native-select | in_progress |  | 14 | 34 |
+| native-select | in_progress | src/native_select.rs | 14 | 34 |
 | navigation-menu | pending |  | 0 | 0 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
@@ -279,13 +284,13 @@ part of the full completion target. Evidence counts include image and metric/int
 | questionnaire | pending |  | 0 | 0 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | pending |  | 0 | 0 |
-| scroll-area | in_progress |  | 12 | 20 |
-| select | in_progress |  | 22 | 188 |
+| scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
+| select | in_progress | src/select.rs | 22 | 188 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | pending |  | 0 | 0 |
 | skeleton | in_progress | src/skeleton.rs | 1 | 2 |
-| slider | in_progress |  | 4 | 0 |
+| slider | in_progress | src/slider.rs | 4 | 0 |
 | sonner | pending |  | 0 | 0 |
 | spinner | in_progress | src/spinner.rs | 1 | 2 |
 | switch | in_progress | src/switch.rs | 3 | 3 |

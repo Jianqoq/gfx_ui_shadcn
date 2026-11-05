@@ -355,3 +355,97 @@ fn trigger_reconfiguration_retires_old_disabled_inputs_and_keeps_native_activati
         );
     });
 }
+
+#[test]
+fn idle_outline_tracks_live_state_without_changing_layout_or_part_identity() {
+    use gfx_ui::props::BorderStyle;
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        let state = StateCell::new(AttachmentState::Done);
+        setup(
+            &mut s,
+            c,
+            AttachmentProps {
+                state_source: Some(&state),
+                ..Default::default()
+            },
+        );
+        let before = settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        let ids = (
+            s.attachment.id(),
+            s.media.id(),
+            s.trigger.id(),
+            s.action.id(),
+        );
+        for value in [
+            AttachmentState::Idle,
+            AttachmentState::Uploading,
+            AttachmentState::Processing,
+            AttachmentState::Error,
+            AttachmentState::Done,
+            AttachmentState::Idle,
+        ] {
+            state.set(value);
+            let after = settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+            assert_eq!(
+                s.attachment.root.surface_mut().get_border_style(),
+                if value == AttachmentState::Idle {
+                    BorderStyle::Dashed
+                } else {
+                    BorderStyle::Solid
+                }
+            );
+            assert_eq!(before.nodes, after.nodes);
+            assert_eq!(
+                ids,
+                (
+                    s.attachment.id(),
+                    s.media.id(),
+                    s.trigger.id(),
+                    s.action.id()
+                )
+            );
+        }
+    });
+}
+#[test]
+fn idle_data_override_and_rebinding_do_not_leave_a_stale_dashed_outline() {
+    use gfx_ui::props::BorderStyle;
+    with_build_context(|c| {
+        let mut s = Scene::build(c).unwrap();
+        let old = StateCell::new(AttachmentState::Idle);
+        setup(
+            &mut s,
+            c,
+            AttachmentProps {
+                state_source: Some(&old),
+                ..Default::default()
+            },
+        );
+        let attrs = State::new(Attributes::default().with("state", "done"));
+        let alias = data::Provider::new(c, s.attachment.as_ref()).unwrap();
+        alias.bind(c, &attrs).unwrap();
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!(
+            s.attachment.root.surface_mut().get_border_style(),
+            BorderStyle::Solid
+        );
+        attrs.set(Attributes::default().with("state", "idle"));
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!(
+            s.attachment.root.surface_mut().get_border_style(),
+            BorderStyle::Dashed
+        );
+        attrs.set(Attributes::default());
+        s.attachment
+            .configure(c, &Theme::default(), AttachmentProps::default())
+            .unwrap();
+        old.set(AttachmentState::Done);
+        old.set(AttachmentState::Idle);
+        settled_semantic_snapshot(s.as_mut(), c, (400., 350.)).unwrap();
+        assert_eq!(
+            s.attachment.root.surface_mut().get_border_style(),
+            BorderStyle::Solid
+        );
+    });
+}
