@@ -1,15 +1,17 @@
 {
-  "native_scenarios": [
+  "native_scenarios": 2,
+  "runs": [
     {
       "style": "nova",
-      "passed": true
+      "exit_code": 0
     },
     {
       "style": "vega",
-      "passed": true
+      "exit_code": 0
     }
   ],
-  "native_binary_sha256": "3f2d7268c87626383f309cec46e13d1eb3119e39b67338e6393698e76d3d1aa7",
-  "capture_completed": true,
-  "core_rev": "83d5b702f9f02bdb72b048ef85b47bf3739ff826"
+  "controller": "examples/labels.rs",
+  "controller_sha256": "c0aa6744d914a0f06c05d918ef812474d57a361ea23df3666ba52c241a8e27cb",
+  "native_binary_sha256": "68bec3854ca49dc809ab842a26036744d21bdba1575ea4d9fd7d5d08b915a45a",
+  "full_component_parity": false
 }

@@ -152,6 +152,9 @@ impl Button {
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
+        // HTML buttons have a UA default cursor even inside a peer-disabled Label.
+        // Store that declaration so ancestors never override an enabled nested button.
+        self.root.cursor_icon(gfx_ui::input::CursorIcon::Default);
         // Button is a native button. Inherited :disabled must drive its actual activation,
         // focus, opacity and InputGroup state; the ancestor hit gate is not sufficient.
         let disabled = self

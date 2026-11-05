@@ -284,3 +284,11 @@ four Tab/Enter sequences and eight physical opacity samples. The original wrong
 keyboard assertion was corrected and failed before the implementation fix. See
 [Label pointer targeting](label-pointer.md) for root cause, source hashes, native
 evidence and the remaining full-component fidelity gates.
+
+
+Label/Button cursors are element declarations, not parent mouse-move overrides.
+Peer disability changes the Label declaration while an enabled nested Button keeps
+its own arrow. Peer changes request a frame independently of opacity, and rejected
+Button configuration leaves an authored cursor intact. The extended browser/native
+[Label cursor matrix](label-pointer.md#cursor-declarations-and-stationary-updates)
+includes stationary changes and disabled Auto cursor geometry without reactivation.

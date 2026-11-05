@@ -16,7 +16,7 @@ function Scene(){
  React.useLayoutEffect(()=>{(window as any).updateLabelPointer=(patch:any)=>setState(old=>({...old,...patch}));},[]);
  const themeClass=`style-${style}${mode==='dark'?' dark':''}`;
  const swatch=(name:string)=><span data-testid={name} style={{display:'block',flexShrink:0,width:16,height:16,background:'#000'}}/>;
- return <main className={themeClass} style={{...theme,width:700,minHeight:600,padding:24,display:'flex',flexDirection:'column',gap:20,background:'var(--background)',color:'var(--foreground)'}}>
+ return <main className={themeClass} style={{...theme,width:700,minHeight:600,padding:24,display:'flex',flexDirection:'column',gap:20,background:'var(--background)',color:'var(--foreground)',cursor:'crosshair'}}>
   <Input id="target" data-testid="target" aria-label="External input" disabled={state.own} style={{width:320}}/>
   <div className="group" data-disabled={state.group} style={{width:320}}><Label data-testid="group-label" htmlFor="target" style={{flexDirection:'column',alignItems:'stretch'}}>
    <span data-testid="caption">Group label</span>{swatch('group-swatch')}
@@ -28,7 +28,7 @@ function Scene(){
   </Label></div>
   <div style={{width:320,display:'flex',flexDirection:'column',gap:8}}>
    <Input className="peer" data-testid="peer-input" aria-label="Peer input" disabled={state.peer}/>
-   <Label data-testid="peer-label"><Button data-testid="peer" disabled={state.own} onClick={action('peer')}>Peer action</Button></Label>
+   <Label data-testid="peer-label"><span data-testid="peer-caption">Peer label</span><Button data-testid="peer" disabled={state.own} onClick={action('peer')}>Peer action</Button></Label>
   </div>
   <output data-testid="state" style={{display:'none'}}>{JSON.stringify({state,presses})}</output>
  </main>;

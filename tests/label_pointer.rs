@@ -107,6 +107,23 @@ fn label_pointer_oracle_has_all_themes_operations_and_unchanged_official_sources
             fixture::OPERATIONS
         );
         assert_eq!(r["keyboard"]["state"]["focused"], "plain");
+        for phase in r["phases"].as_array().unwrap() {
+            assert_eq!(
+                phase["cursors"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|c| c["name"].as_str().unwrap())
+                    .collect::<Vec<_>>(),
+                ["caption", "plain", "override", "peer-caption", "peer"]
+            );
+        }
+        assert_eq!(
+            r["stationary"],
+            serde_json::json!([
+                {"peer":false,"cursor":"Default"},{"peer":true,"cursor":"NotAllowed"},{"peer":false,"cursor":"Default"}
+            ])
+        );
     }
     for style in ["nova", "vega"] {
         for mode in ["light", "dark"] {

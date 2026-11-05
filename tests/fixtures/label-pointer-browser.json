@@ -16,8 +16,8 @@
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
     "reference/label-pointer.html": "d9d94e52a63a6d127f1dc08284736192a9fcecf14b77c47955f38a6360071df7",
-    "reference/label-pointer.tsx": "706334075ac33b934ca973728cb618cff132d8fc9341841118f8dc7d587381f3",
-    "reference/capture-label-pointer.mjs": "c5ea8e6ecab3cce378cd095ebc7397b331011071e0a919c066785cfb69bc7904"
+    "reference/label-pointer.tsx": "78f3372ca2c77559fb5058464b76f986d6bda6fc5a692c384b198a3af1f5d159",
+    "reference/capture-label-pointer.mjs": "25ca5df4f04ebebd3447fbf76e2934a7db631fbcdacd97f64d8bb8eb9db9d7ad"
   },
   "reports": [
     {
@@ -73,7 +73,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "group-enabled",
@@ -123,7 +145,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "peer-disabled",
@@ -173,7 +217,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "own-disabled",
@@ -223,7 +289,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "group-disabled",
@@ -273,7 +361,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "own-enabled",
@@ -323,7 +433,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-inherit",
@@ -373,7 +505,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-auto",
@@ -423,7 +577,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "restored",
@@ -473,7 +649,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         }
       ],
       "keyboard": {
@@ -539,8 +737,22 @@
             "height": 16
           }
         },
-        "frameSha256": "2d5b6b4b9cba028235b4fb59d21cdc37b14cb652415162dec38917ca3d06c07f"
-      }
+        "frameSha256": "2870c4ddd9bdb5a24ebf3d219109002f43950e2f7dfb3dca4ba3bcc0f046a4f7"
+      },
+      "stationary": [
+        {
+          "peer": false,
+          "cursor": "Default"
+        },
+        {
+          "peer": true,
+          "cursor": "NotAllowed"
+        },
+        {
+          "peer": false,
+          "cursor": "Default"
+        }
+      ]
     },
     {
       "style": "nova",
@@ -595,7 +807,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "group-enabled",
@@ -645,7 +879,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "peer-disabled",
@@ -695,7 +951,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "own-disabled",
@@ -745,7 +1023,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "group-disabled",
@@ -795,7 +1095,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "own-enabled",
@@ -845,7 +1167,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-inherit",
@@ -895,7 +1239,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-auto",
@@ -945,7 +1311,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "restored",
@@ -995,7 +1383,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         }
       ],
       "keyboard": {
@@ -1061,8 +1471,22 @@
             "height": 16
           }
         },
-        "frameSha256": "25bf6d4011a893ef2feacde076daf485ae71a62c0ac7ebec4c506abf44254195"
-      }
+        "frameSha256": "8fb5e569608d7670eb215a3ccfcccd340dc518c10ae828ff93975c03cedd7ec2"
+      },
+      "stationary": [
+        {
+          "peer": false,
+          "cursor": "Default"
+        },
+        {
+          "peer": true,
+          "cursor": "NotAllowed"
+        },
+        {
+          "peer": false,
+          "cursor": "Default"
+        }
+      ]
     },
     {
       "style": "vega",
@@ -1117,7 +1541,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "group-enabled",
@@ -1167,7 +1613,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "peer-disabled",
@@ -1217,7 +1685,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "own-disabled",
@@ -1267,7 +1757,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "group-disabled",
@@ -1317,7 +1829,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "own-enabled",
@@ -1367,7 +1901,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-inherit",
@@ -1417,7 +1973,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-auto",
@@ -1467,7 +2045,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "restored",
@@ -1517,7 +2117,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         }
       ],
       "keyboard": {
@@ -1583,8 +2205,22 @@
             "height": 16
           }
         },
-        "frameSha256": "e4ed001e513f5cf0057f86961025e315d0a0c6e625121f65a77574299e33fe6f"
-      }
+        "frameSha256": "6c44cdb71e8cbbc9a11e680798b0b0382acd4f76bb31de2937e4847d6179049e"
+      },
+      "stationary": [
+        {
+          "peer": false,
+          "cursor": "Default"
+        },
+        {
+          "peer": true,
+          "cursor": "NotAllowed"
+        },
+        {
+          "peer": false,
+          "cursor": "Default"
+        }
+      ]
     },
     {
       "style": "vega",
@@ -1639,7 +2275,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "group-enabled",
@@ -1689,7 +2347,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "peer-disabled",
@@ -1739,7 +2419,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "own-disabled",
@@ -1789,7 +2491,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "plain",
+              "cursor": "Default"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "group-disabled",
@@ -1839,7 +2563,29 @@
                 "focusable": false
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "NotAllowed"
+            }
+          ]
         },
         {
           "op": "own-enabled",
@@ -1889,7 +2635,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-inherit",
@@ -1939,7 +2707,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "override-auto",
@@ -1989,7 +2779,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "NotAllowed"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         },
         {
           "op": "restored",
@@ -2039,7 +2851,29 @@
                 "focusable": true
               }
             ]
-          }
+          },
+          "cursors": [
+            {
+              "name": "caption",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "plain",
+              "cursor": "Crosshair"
+            },
+            {
+              "name": "override",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer-caption",
+              "cursor": "Default"
+            },
+            {
+              "name": "peer",
+              "cursor": "Default"
+            }
+          ]
         }
       ],
       "keyboard": {
@@ -2105,8 +2939,22 @@
             "height": 16
           }
         },
-        "frameSha256": "40292ac368d8eae5ce585bcba9b82178f4311c2562aedd24f8407c53b96937b4"
-      }
+        "frameSha256": "6ca86630dde2fcd1d18905e621ee684a61017d551b25d6e4aa15a8ea7cb27187"
+      },
+      "stationary": [
+        {
+          "peer": false,
+          "cursor": "Default"
+        },
+        {
+          "peer": true,
+          "cursor": "NotAllowed"
+        },
+        {
+          "peer": false,
+          "cursor": "Default"
+        }
+      ]
     }
   ]
 }

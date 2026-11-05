@@ -3,59 +3,25 @@
   "native_states": 36,
   "native_pointer_attempts": 144,
   "native_keyboard_sequences": 4,
+  "native_cursor_observations": 192,
   "source_scenes": 4,
   "full_matrix_complete": true,
   "differences": [],
   "paint_differences": [],
   "paint_samples": 8,
-  "reference_sha256": "8ac0609fcc40333d5a7da566daeb454272fb9fcb76db14b3b191cd7ae2f58569",
+  "reference_sha256": "acbf6f25447d241eaf0823056d36e742325f900caf2c47a6f95f95fc7d15cfd1",
   "full_component_parity": false,
   "scope": [
     "pointer-only Label groups",
     "explicit Auto/Inherited child overrides",
     "native disability and peer selectors",
     "physical portal pointer and opacity domains",
-    "actual pointer/Tab/Enter"
+    "actual pointer/Tab/Enter",
+    "hit-target cursor declarations and stationary peer changes"
   ],
   "not_compared": [
     "full raster equality",
-    "cursor inheritance",
     "arbitrary custom Label content"
   ],
-  "native_binary_sha256": "2fafdd80eaedf0fa86232a752ee3fed8594339543b443d0ac1d3057c0ec7f277",
-  "selected_settled_frames": [
-    {
-      "path": "native-label-pointer-nova-light-default.png",
-      "sha256": "4a0a3ab5e770e09ba53e4add9c2a2166e2cbd183c36274db6805bfba403f915a"
-    },
-    {
-      "path": "browser-label-pointer-nova-light-default.png",
-      "sha256": "2d5b6b4b9cba028235b4fb59d21cdc37b14cb652415162dec38917ca3d06c07f"
-    },
-    {
-      "path": "native-label-pointer-vega-dark-default.png",
-      "sha256": "4cdb9d9c1e2480d99d94dddca329dd23168e08aaef7419a5db4decb91c02df40"
-    },
-    {
-      "path": "browser-label-pointer-vega-dark-default.png",
-      "sha256": "40292ac368d8eae5ce585bcba9b82178f4311c2562aedd24f8407c53b96937b4"
-    }
-  ],
-  "verification": {
-    "release_passed": 782,
-    "failed": 0,
-    "existing_ignored": 3,
-    "suites": 79,
-    "format_check_passed": true,
-    "strict_release_workspace_all_target_clippy_passed": true
-  },
-  "core_verification": {
-    "release_passed": 1438,
-    "existing_ignored": 1,
-    "suites": 34,
-    "focused_semantic_and_edge_tests": 9,
-    "format_and_strict_release_clippy_passed": true
-  },
-  "component_status_promotions": 0,
-  "core_rev": "83d5b702f9f02bdb72b048ef85b47bf3739ff826"
+  "native_binary_sha256": "07b4f8717109bc97d064473313837e9cc19ab4ff84dc3fbce14cba86ca15a14b"
 }

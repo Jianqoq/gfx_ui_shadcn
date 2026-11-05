@@ -22,6 +22,5 @@
     "wrapper geometry",
     "generic Label pointer-events-none"
   ],
-  "native_binary_sha256": "26c7cdc4ecd5e0d2877057e524e7f533bb286eab11b9182d894dbfb92fead2e7",
-  "core_rev": "83d5b702f9f02bdb72b048ef85b47bf3739ff826"
+  "native_binary_sha256": "c40296703a987e0aac1bb7bdcafc0a5d321b1b768864945cba04d5563dfe5030"
 }

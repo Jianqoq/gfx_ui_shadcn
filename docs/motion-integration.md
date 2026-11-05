@@ -9,7 +9,7 @@ published separately and consumed through an ordinary Git revision.
 The dependency direction can remain `gfx_ui -> gfx_motion`; the independent motion crate
 must not depend on UI or OS types. A `Motion<W>` adapter belongs in the UI layer. Do not
 introduce a `#[motion]` attribute. Native nodes retain identity and window-local ownership.
-The private port currently pins published Core `83d5b702f9f02bdb72b048ef85b47bf3739ff826`;
+The private port currently pins published Core `e0c7dd027c223ba82e3da9f78ef7bb9e8b978f0c`;
 new APIs require a published commit before updating that ordinary Git dependency.
 
 Required integration semantics:
@@ -136,7 +136,7 @@ the formal ordinary Git dependency remains unchanged until a release SHA exists.
 
 ## Pointer-only inheritance and CSS interpolation contract — 2026-11-04
 
-Published Core `83d5b702f9f02bdb72b048ef85b47bf3739ff826` adds independent
+Published Core `e0c7dd027c223ba82e3da9f78ef7bb9e8b978f0c` adds independent
 PointerEvents inheritance/Auto overrides and physical portal hit boundaries. It
 changes no animation interfaces. The input work remains isolated from the separate
 Motion worktree and uses an ordinary published Git pin, without path overrides.
@@ -147,3 +147,10 @@ premultiplied OKLab interpolation must remain selected by the CSS adapter rather
 than being replaced by Motion's default color algorithm. Local progress/easing
 stays f64 and retargeting retains the selected mixer. This is an agreed interface,
 not a claim that the new Motion runtime has been published or integrated yet.
+
+The formal Core pin also includes cursor/availability/pointer-policy invalidation
+through CommonFlag::POINTER_DIRTY (common dirty bit 4). This is metadata-only
+scene reconciliation; it does not change primitive paint-dirty bits or Motion
+interfaces. Native hit implementations use BoxHitTestResult::add_for_input so
+explicitly Auto disabled cursor surfaces retain geometry without re-enabling
+input. These shared changes are in e0c7dd02 after the 83d5b702 pointer foundation.

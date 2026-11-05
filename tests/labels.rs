@@ -438,3 +438,119 @@ fn label_pointer_binding_preserves_authored_availability_and_discards_old_groups
         assert_eq!(label.pointer_events(), PointerEvents::Inherit);
     });
 }
+
+#[test]
+fn label_cursor_tracks_peer_disability_without_bubbling_mouse_move_over_children() {
+    use gfx_ui_shadcn::gfx_ui::{input::CursorIcon, testing::settled_semantic_snapshot};
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut label = Label::build(ctx).unwrap();
+        let mut button = Button::build(ctx).unwrap();
+        button
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Action",
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        assert_eq!(
+            button.root.get_base().get_cursor(),
+            Some(CursorIcon::Default)
+        );
+        button.root.cursor_icon(CursorIcon::Crosshair);
+        assert!(
+            button
+                .configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label: "Action",
+                        leading_icon: Some("<svg"),
+                        ..Default::default()
+                    },
+                    ButtonEvents::default()
+                )
+                .is_err()
+        );
+        assert_eq!(
+            button.root.get_base().get_cursor(),
+            Some(CursorIcon::Crosshair),
+            "rejected button configuration must preserve caller-authored cursor state"
+        );
+        let group = StateCell::new(true);
+        let old = StateCell::new(false);
+        label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Label",
+                    group_disabled: Some(&group),
+                    peer_disabled: Some(&old),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        let assert_cursor = |label: &mut Box<Label>,
+                             ctx: &mut gfx_ui_shadcn::gfx_ui::build::BuildContext,
+                             expected| {
+            settled_semantic_snapshot(label.as_mut(), ctx, (200., 60.)).unwrap();
+            assert_eq!(label.root.get_base().get_cursor(), Some(expected));
+        };
+        // The browser UA gives label/button an explicit default cursor. A disabled peer
+        // changes only the label declaration; child declarations keep normal precedence.
+        assert_cursor(&mut label, ctx, CursorIcon::Default);
+        let redraw = label.root.get_base().get_redraw_signal();
+        redraw.set(false);
+        old.set(true);
+        assert!(
+            redraw.get(),
+            "peer changes must redraw even while group opacity remains 0.5"
+        );
+        assert_cursor(&mut label, ctx, CursorIcon::NotAllowed);
+        let current = StateCell::new(false);
+        label
+            .configure(
+                ctx,
+                &theme,
+                LabelProps {
+                    text: "Label",
+                    peer_disabled: Some(&current),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        assert_cursor(&mut label, ctx, CursorIcon::Default);
+        old.set(false);
+        old.set(true);
+        assert_cursor(&mut label, ctx, CursorIcon::Default);
+        current.set(true);
+        assert_cursor(&mut label, ctx, CursorIcon::NotAllowed);
+        assert!(
+            label
+                .configure(
+                    ctx,
+                    &theme,
+                    LabelProps {
+                        target: Some(label.id()),
+                        ..Default::default()
+                    }
+                )
+                .is_err()
+        );
+        current.set(false);
+        assert_cursor(&mut label, ctx, CursorIcon::Default);
+        ctx.remove(label.id()).unwrap();
+        redraw.set(false);
+        current.set(true);
+        old.set(false);
+        assert!(
+            !redraw.get(),
+            "removed labels must retire their peer cursor subscription"
+        );
+    });
+}

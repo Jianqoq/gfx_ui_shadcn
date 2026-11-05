@@ -31,7 +31,7 @@ pub struct LabelProps<'a> {
     pub peer_disabled: Option<&'a StateCell<bool>>,
     pub has_custom_content: bool,
 }
-#[component(hierarchy:root {surface {text content}}, initialize:initialize)]
+#[component(hierarchy:root {surface {text content}}, initialize:initialize, prepare:prepare)]
 pub struct Label {
     #[child]
     pub root: Rect,
@@ -46,11 +46,32 @@ pub struct Label {
     bindings: Bindings,
     #[default(LabelLink::default())]
     link: LabelLink,
+    #[default(StateCell::new(false))]
+    peer_disabled: StateCell<bool>,
+    #[default(None)]
+    applied_peer_disabled: Option<bool>,
 }
 impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.link.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.prepare_cursor();
+        Ok(())
+    }
+    fn prepare_cursor(&mut self) {
+        let disabled = self.peer_disabled.get_val();
+        if self.applied_peer_disabled != Some(disabled) {
+            // Declare the cursor on the element, not in a bubbling mouse handler:
+            // descendant controls must retain their own UA-equivalent cursor declaration.
+            self.root.cursor_icon(if disabled {
+                CursorIcon::NotAllowed
+            } else {
+                CursorIcon::Default
+            });
+            self.applied_peer_disabled = Some(disabled);
+        }
     }
     pub fn link(&self) -> LabelLink {
         self.link.clone()
@@ -120,15 +141,13 @@ impl Label {
                 PointerEvents::Inherit
             });
         });
-        // A disabled peer changes this label's cursor; only a disabled group suppresses pointer events.
-        self.root.on_mouse_move(ctx, move |event| {
-            event.set_cursor_icon(if peer.get_val() {
-                CursorIcon::NotAllowed
-            } else {
-                CursorIcon::Default
-            });
-            Ok(())
-        });
+        self.peer_disabled = peer.clone();
+        self.applied_peer_disabled = None;
+        self.prepare_cursor();
+        // The group may already keep opacity at 0.5, so cursor updates must request
+        // their own frame rather than relying on an opacity value changing.
+        let redraw = self.root.get_base().get_redraw_signal();
+        self.bindings.watch(&peer, move |_| redraw.set(true));
         self.link.install(ctx, self.root.as_mut());
         Ok(())
     }

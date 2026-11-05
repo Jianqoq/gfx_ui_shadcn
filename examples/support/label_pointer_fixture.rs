@@ -5,6 +5,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, InteractionHandle, Widget},
         elements::Rect,
+        input::CursorIcon,
         interaction::PointerEvents,
         layout::StyleExt,
         macros::component,
@@ -36,6 +37,7 @@ pub struct Fixture {
     pub own: StateCell<bool>,
     pub overrides: StateCell<bool>,
     presses: StateCell<[u32; 4]>,
+    cursor: StateCell<CursorIcon>,
     controls: Readings,
 }
 impl Default for Fixture {
@@ -46,6 +48,7 @@ impl Default for Fixture {
             own: StateCell::new(false),
             overrides: StateCell::new(true),
             presses: StateCell::new([0; 4]),
+            cursor: StateCell::new(CursorIcon::Default),
             controls: Default::default(),
         }
     }
@@ -108,7 +111,7 @@ impl Fixture {
                 .map(|(_, handle)| json!({"name":name,"disabled":!handle.is_enabled()}))
         })
         .collect::<Vec<_>>();
-        json!({"state":{"group":self.group.get_val(),"peer":self.peer.get_val(),"own":self.own.get_val(),"override":self.overrides.get_val()},"presses":{"plain":counts[0],"override":counts[1],"peer":counts[2],"portal":counts[3]},"controls":controls})
+        json!({"cursor":format!("{:?}",self.cursor.get_val()),"state":{"group":self.group.get_val(),"peer":self.peer.get_val(),"own":self.own.get_val(),"override":self.overrides.get_val()},"presses":{"plain":counts[0],"override":counts[1],"peer":counts[2],"portal":counts[3]},"controls":controls})
     }
 }
 fn input(
@@ -243,6 +246,7 @@ impl Case {
             .color(theme.tokens.get_val().background)
             .automation_id("label-pointer-case")
             .semantic_value(&self.text);
+        self.root.cursor_icon(CursorIcon::Crosshair);
         theme.provide_text_style(ctx, self.id())?;
         input(&mut self.target, ctx, theme, &self.fixture, "target")?;
         self.target.width(px(320.));
@@ -258,6 +262,7 @@ impl Case {
                 ..Default::default()
             },
         )?;
+        self.label.text.automation_id("caption");
         self.label.width(pct(100.)).flex_direction(flex_column());
         self.label
             .surface
@@ -313,11 +318,13 @@ impl Case {
             ctx,
             theme,
             LabelProps {
+                text: "Peer label",
                 peer_disabled: Some(&self.fixture.peer),
                 has_custom_content: true,
                 ..Default::default()
             },
         )?;
+        self.peer_label.text.automation_id("peer-caption");
         let (t, f, link) = (theme.clone(), self.fixture.clone(), self.peer_label.link());
         self.peer_label
             .content
@@ -340,7 +347,8 @@ impl Case {
         commands.push(gfx_ui_shadcn::gfx_ui::Command::new(
             "label-pointer.read",
             "Read Label",
-            move |_| {
+            move |event| {
+                f.cursor.set(event.scene.get_current_cursor());
                 text.set_if_changed(f.read().to_string());
                 Ok(())
             },
