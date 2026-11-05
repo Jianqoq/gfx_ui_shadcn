@@ -79,15 +79,6 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     Ok(false)
                 }
             }
-            NamedKey::Backspace if self.0.chips.get() && event.value.is_empty() => {
-                let snapshot = c.state.value.get_ref().clone();
-                let count = snapshot.values().len();
-                if count > 0 {
-                    self.remove_at(count - 1, ComboboxChangeReason::None, source)?;
-                    return Ok(true);
-                }
-                Ok(false)
-            }
             _ => Ok(false),
         }
     }

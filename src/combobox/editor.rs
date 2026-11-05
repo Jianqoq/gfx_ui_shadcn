@@ -17,6 +17,7 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
     context: &ComboboxContext<T>,
     props: InputProps<'_>,
     bindings: &Bindings,
+    chips: &super::chips::reading::Reading<T>,
 ) -> gfx_ui::errors::Result<()> {
     let model = context.model()?;
     model.validate_part(ctx, input.as_ref())?;
@@ -36,6 +37,7 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
     };
     let c = context.clone();
     let key = context.clone();
+    let reading = chips.clone();
     input.configure(
         ctx,
         theme,
@@ -53,6 +55,9 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
                 Ok(())
             })),
             on_key_down: Some(Rc::new(move |event| {
+                if reading.key(&event)? {
+                    return Ok(true);
+                }
                 key.model().map_or(Ok(false), |model| model.key(event))
             })),
             ..Default::default()
@@ -66,6 +71,15 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
         .semantic_expanded(&model.0.view.open)
         .semantic_controls(model.control_targets())
         .semantic_active_descendant(model.active_descendant());
+    let reading = chips.clone();
+    input.root.root.on_keyboard_input(ctx, move |event, _| {
+        if event.event.state == gfx_ui::input::ElementState::Pressed
+            && let Some(Some(target)) = reading.focus(event.focused_element())?
+        {
+            event.request_focus(target);
+        }
+        Ok(())
+    });
     let c = context.clone();
     input
         .root
@@ -84,13 +98,14 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
 pub(super) fn register<T: Clone + PartialEq + 'static>(
     ctx: &BuildContext,
     context: &ComboboxContext<T>,
-    input: &impl Widget,
+    input: &Input,
     bindings: &Bindings,
 ) -> anyhow::Result<()> {
     let model = context.model()?;
     model.validate_part(ctx, input)?;
     let id = input.id();
     model.0.input.set(Some(id));
+    model.0.editor.replace(Some((id, input.root.editor_ref())));
     let context = context.clone();
     bindings.on_retire(move || {
         if let Ok(model) = context.model()
@@ -99,6 +114,7 @@ pub(super) fn register<T: Clone + PartialEq + 'static>(
             // Root cause: a stored numeric editor ID outlived its native owner. Clearing
             // only this registration also protects a newer editor from older cleanup.
             model.0.input.set(None);
+            model.0.editor.take();
             model.0.anchor.set_if_changed(None);
         }
     });

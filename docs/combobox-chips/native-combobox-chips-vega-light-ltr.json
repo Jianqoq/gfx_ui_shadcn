@@ -1,0 +1,1047 @@
+{
+  "direction": "ltr",
+  "full_component_parity": false,
+  "mode": "light",
+  "phases": [
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-initial.png",
+      "frame_sha256": "388d717f6ab496ab8c72a259d8d03dfab518e57d8078cd979a7e68e84a413587",
+      "op": "initial",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": null,
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-focus-input.png",
+      "frame_sha256": "014a7f3e29d03fa93383085f79383b4e9331dc5a60226f0e325317873385f46c",
+      "op": "focus-input",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-previous-last.png",
+      "frame_sha256": "615b65aa97110d6ea3330accc8d049bf2cbc805a47864a8a839433373188c429",
+      "op": "previous-last",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": "chip-Blueberry",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-previous-first.png",
+      "frame_sha256": "615b65aa97110d6ea3330accc8d049bf2cbc805a47864a8a839433373188c429",
+      "op": "previous-first",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": "chip-Apple",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-next-last.png",
+      "frame_sha256": "615b65aa97110d6ea3330accc8d049bf2cbc805a47864a8a839433373188c429",
+      "op": "next-last",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": "chip-Blueberry",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-delete-last-chip.png",
+      "frame_sha256": "e081cb7a8773188c7a245d0b480685e160d26827db8def9280bd37fcee07db9e",
+      "op": "delete-last-chip",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [
+          [
+            "value",
+            [
+              "Apple"
+            ],
+            "none"
+          ]
+        ],
+        "focused": "chip-Apple",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 196.583984375,
+            "x": 100.416015625,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-return-to-input.png",
+      "frame_sha256": "e6b878edaab710fb1aa1d5c6dc8c4650529536b7342291e8ae41c7a80b3ccde9",
+      "op": "return-to-input",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [
+          [
+            "value",
+            [
+              "Apple"
+            ],
+            "none"
+          ]
+        ],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 196.583984375,
+            "x": 100.416015625,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-empty-backspace.png",
+      "frame_sha256": "8f3e1de25662408f5d1d51062bd540bbc7e3c46b72b2a0b3ca67f0c35fd58055",
+      "op": "empty-backspace",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": null
+        },
+        "disabled": false,
+        "events": [
+          [
+            "value",
+            [
+              "Apple"
+            ],
+            "none"
+          ],
+          [
+            "value",
+            [],
+            "none"
+          ]
+        ],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 258.0,
+            "x": 35.0,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [],
+        "values": [],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-character-handoff.png",
+      "frame_sha256": "b2896aff1587a71116fb02ac8c8be5301fd4ae60f3872d12f806f534b9863378",
+      "op": "character-handoff",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [
+          [
+            "input",
+            "q",
+            "input-change"
+          ],
+          [
+            "open",
+            true,
+            "input-change"
+          ]
+        ],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": "q"
+        },
+        "open": true,
+        "query": "q",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-pointer-remove-first.png",
+      "frame_sha256": "cfaa3e42fdfc2743488df530371f4f598e01da6745a95b85422adb634e5079e5",
+      "op": "pointer-remove-first",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [
+          [
+            "value",
+            [
+              "Blueberry"
+            ],
+            "chip-remove-press"
+          ]
+        ],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 173.837890625,
+            "x": 123.162109375,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 93.162109375,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-cancelled-remove.png",
+      "frame_sha256": "2e273d21b83cafbd91a5d51510ec65e0bdf5b459892cf701655a79c0db3a6878",
+      "op": "cancelled-remove",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [
+          [
+            "value",
+            [
+              "Blueberry"
+            ],
+            "chip-remove-press"
+          ]
+        ],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": true,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-readonly-backspace.png",
+      "frame_sha256": "6a2bc2749e2cabe8d1b7b132938fcc6cc779ec7c510c47c4fb052a1d1c56e5b3",
+      "op": "readonly-backspace",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": "input",
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": false,
+          "readOnly": true,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": true,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-disabled.png",
+      "frame_sha256": "c1b3902156796d3ecfd76bd8e26d3be294c552ee6f66ed63454c0ab8608e8295",
+      "op": "disabled",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 36.0,
+            "width": 280.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": true,
+        "events": [],
+        "focused": null,
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 104.421875,
+            "x": 192.578125,
+            "y": 32.0
+          },
+          "disabled": true,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 100.416015625,
+              "y": 31.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 162.578125,
+                "y": 30.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 280
+      }
+    },
+    {
+      "frame": "artifacts/native-combobox-chips-vega-light-ltr-narrow-wrap.png",
+      "frame_sha256": "d97713ccc783e1cfbaf90af33203ed605426c36681597355962a7c44adbc8e66",
+      "op": "narrow-wrap",
+      "state": {
+        "chips": {
+          "box": {
+            "height": 90.0,
+            "width": 140.0,
+            "x": 24.0,
+            "y": 24.0
+          },
+          "role": "toolbar"
+        },
+        "disabled": false,
+        "events": [],
+        "focused": null,
+        "input": {
+          "box": {
+            "height": 20.0,
+            "width": 126.0,
+            "x": 31.0,
+            "y": 87.0
+          },
+          "disabled": false,
+          "readOnly": false,
+          "value": ""
+        },
+        "open": false,
+        "query": "",
+        "readOnly": false,
+        "value": [
+          "Apple",
+          "Blueberry"
+        ],
+        "values": [
+          {
+            "box": {
+              "height": 22.0,
+              "width": 63.416015625,
+              "x": 31.0,
+              "y": 31.0
+            },
+            "name": "chip-Apple",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 70.416015625,
+                "y": 30.0
+              }
+            },
+            "text": "Apple"
+          },
+          {
+            "box": {
+              "height": 22.0,
+              "width": 86.162109375,
+              "x": 31.0,
+              "y": 59.0
+            },
+            "name": "chip-Blueberry",
+            "remove": {
+              "box": {
+                "height": 24.0,
+                "width": 24.0,
+                "x": 93.162109375,
+                "y": 58.0
+              }
+            },
+            "text": "Blueberry"
+          }
+        ],
+        "veto": false,
+        "width": 140
+      }
+    }
+  ],
+  "reduced_motion": true,
+  "reference_sha256": "400e6412f3a3a29214f707028c29aa4762e90bf8872132be1a53ac0d5889ca8e",
+  "style": "vega"
+}

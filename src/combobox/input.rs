@@ -50,13 +50,14 @@ pub struct ComboboxInput<T: Clone + PartialEq + 'static = String> {
     #[widget_trace]
     inner: Box<InputSurface>,
     bindings: Bindings,
+    chips: super::chips::reading::Reading<T>,
     owner: crate::owner::Owner,
     context: Option<ComboboxContext<T>>,
     published: bool,
     visible: bool,
 }
 const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
-const CLOSE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>"#;
+pub(super) const CLOSE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>"#;
 impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
     pub fn editor_mut(&mut self) -> &mut InputGroupInput {
         self.inner.input.as_mut()
@@ -67,11 +68,13 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = InputSurface::build(ctx)?;
         let owner = crate::owner::Owner::new(ctx, inner.root.as_ref(), "Combobox Input")?;
+        let chips = super::chips::reading::Reading::new(ctx, inner.input.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
             bindings,
+            chips,
             owner,
             context: None,
             published: false,
@@ -87,8 +90,9 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
             && let Ok(m) = c.model()
         {
             m.validate(ctx)?;
+            self.chips.prepare(ctx, c)?;
             if !self.published {
-                super::editor::register(ctx, c, self.inner.input.as_ref(), &self.bindings)?;
+                super::editor::register(ctx, c, self.inner.input.root.as_ref(), &self.bindings)?;
                 self.published = true;
             }
             m.prepare(ctx)?;
@@ -142,6 +146,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
                 placeholder: props.placeholder,
             },
             &self.bindings,
+            &self.chips,
         )?;
         self.inner.addon.configure(
             ctx,

@@ -1,0 +1,29 @@
+{
+  "scenes": 8,
+  "states": 112,
+  "boxes": 592,
+  "max_geometry_error": 0.015625,
+  "failures": [],
+  "full_component_parity": false,
+  "scope": "Source controlled chip values, callbacks, keyboard/pointer focus, RTL behavior, disabled bare editor contrast and native layout; reduced motion, not full raster/forms parity",
+  "native_binary_sha256": "e1865ebd8dbf5c53d7fd575f7e9b2df50fe2fcefcdb7bf26f27f7c09c5f7a487",
+  "reference_sha256": "400e6412f3a3a29214f707028c29aa4762e90bf8872132be1a53ac0d5889ca8e",
+  "release_verification": {
+    "passed": 844,
+    "ignored": 3,
+    "suites": 80,
+    "library_tests": 412,
+    "fmt": true,
+    "strict_all_target_clippy": true
+  },
+  "native_reports": [
+    "docs/combobox-chips/native-combobox-chips-nova-light-ltr.json",
+    "docs/combobox-chips/native-combobox-chips-nova-light-rtl.json",
+    "docs/combobox-chips/native-combobox-chips-nova-dark-ltr.json",
+    "docs/combobox-chips/native-combobox-chips-nova-dark-rtl.json",
+    "docs/combobox-chips/native-combobox-chips-vega-light-ltr.json",
+    "docs/combobox-chips/native-combobox-chips-vega-light-rtl.json",
+    "docs/combobox-chips/native-combobox-chips-vega-dark-ltr.json",
+    "docs/combobox-chips/native-combobox-chips-vega-dark-rtl.json"
+  ]
+}

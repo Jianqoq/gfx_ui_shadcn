@@ -112,5 +112,6 @@ Native typed Scroll Area, overlay ScrollBar parts and actual browser/native acce
 generated separator boxes, inherited content typography and direct-child link styling. Its actual
 Nova/Vega light/dark geometry and pointer/Space acceptance is recorded; full parity remains open.
 
-[Combobox](docs/combobox.md) currently has thirteen native source exports, including fragment
-collections, weak geometry refs and bare ChipsInput. Three exports and full parity remain unfinished.
+[Combobox](docs/combobox.md) currently has fifteen native source exports, including retained
+chip rows, native chip keyboard/focus, collections, weak geometry refs and bare ChipsInput.
+Standalone Trigger and full parity remain unfinished.

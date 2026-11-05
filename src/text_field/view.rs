@@ -102,6 +102,10 @@ pub struct TextControl {
     pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
 impl TextControl {
+    /// Weak ownership prevents composite key handoff from retaining an unmounted editor.
+    pub(crate) fn editor_ref(&self) -> std::rc::Weak<Editor> {
+        self.current.borrow().clone()
+    }
     pub(crate) fn set_group_item(&mut self, item: ButtonGroupItem) {
         self.group = Some(item);
     }
@@ -470,7 +474,11 @@ impl TextControl {
         let disabled = state.disabled.clone();
         self.surface
             .opacity(&self.bindings.cell([disabled.dependency()], move || {
-                if disabled.get_val() { 0.5 } else { 1.0 }
+                if disabled.get_val() && !unstyled {
+                    0.5
+                } else {
+                    1.0
+                }
             }));
         self.ring
             .color(Color::TRANSPARENT)

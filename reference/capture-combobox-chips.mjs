@@ -10,10 +10,11 @@ async function settle(page){await page.evaluate(async()=>{await document.fonts.r
 async function read(page){return page.evaluate(()=>{
  const box=element=>{const b=element.getBoundingClientRect();return{x:b.x,y:b.y,width:b.width,height:b.height};};
  const input=document.querySelector('[data-testid=input]'),chips=document.querySelector('[data-testid=chips]');
+ const paint=element=>{const s=getComputedStyle(element);return{background:s.backgroundColor,color:s.color,opacity:s.opacity,borderColor:s.borderColor,borderRadius:s.borderRadius,borderWidth:s.borderWidth,shadow:s.boxShadow,outline:s.outline,outlineOffset:s.outlineOffset,fontSize:s.fontSize,lineHeight:s.lineHeight,fontWeight:s.fontWeight,padding:s.padding,gap:s.gap};};
  return {...JSON.parse(document.querySelector('[data-testid=state]').textContent),focused:document.activeElement?.getAttribute('data-testid')??document.activeElement?.getAttribute('data-slot')??null,
-  chips:{box:box(chips),role:chips.getAttribute('role'),padding:getComputedStyle(chips).padding},
-  input:{box:box(input),value:input.value,disabled:input.disabled,readOnly:input.readOnly,selectionStart:input.selectionStart,selectionEnd:input.selectionEnd},
-  values:[...document.querySelectorAll('[data-slot=combobox-chip]')].map(element=>({name:element.getAttribute('data-testid'),box:box(element),text:element.textContent,removeDisabled:element.querySelector('button')?.disabled??null}))};
+  chips:{box:box(chips),role:chips.getAttribute('role'),padding:getComputedStyle(chips).padding,paint:paint(chips)},
+  input:{box:box(input),paint:paint(input),value:input.value,disabled:input.disabled,readOnly:input.readOnly,selectionStart:input.selectionStart,selectionEnd:input.selectionEnd},
+  values:[...document.querySelectorAll('[data-slot=combobox-chip]')].map(element=>({name:element.getAttribute('data-testid'),box:box(element),paint:paint(element),remove:element.querySelector('button')?{box:box(element.querySelector('button')),paint:paint(element.querySelector('button'))}:null,text:element.textContent,removeDisabled:element.querySelector('button')?.disabled??null}))};
  });}
 try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const reports=[];

@@ -6,5 +6,5 @@
   "failures": [],
   "full_component_parity": false,
   "scope": "explicit committed geometry refs and bare ChipsInput; open/resize/fractional transform/reset; geometry, source theme colors and native label ink, not full raster/motion parity",
-  "native_binary_sha256": "c5b89341bb5e521c6f60613a25c95ac945f432aa45f091dc0570e55b741c50be"
+  "native_binary_sha256": "a59b5fe5d4b296fc1dee6cdd763f00f32ff09bd3f6b77ea9d1407328474bccd9"
 }

@@ -924,42 +924,35 @@ popup/scroll/pointer, motion and platform/system-color acceptance remain. See [N
 
 ## Combobox native checkpoint
 
-[Combobox](combobox.md) has thirteen of the sixteen pinned source exports: Root, Input,
-Content, List, Item, Group, Label, Empty, Separator, Value, Collection, bare ChipsInput and
-`use_combobox_anchor`. Chips, Chip and standalone Trigger remain required, along with the
-full form/composition/motion/reference gates. The inventory remains 44 in_progress, 20 pending
-and zero verified; full port and App migration are unfinished.
+[Combobox](combobox.md) has fifteen of the sixteen pinned source exports: Root, Input,
+Content, List, Item, Group, Label, Empty, Separator, Value, Collection, Chips, Chip, bare
+ChipsInput and `use_combobox_anchor`. Standalone Trigger and the full form/composition/
+assistive/motion/raster gates remain open. The inventory is 44 in_progress, 20 pending and
+zero verified; all 64 components, App migration and legacy retirement remain required.
 
-The native single/selected comparison covers eight Nova/Vega light/dark scenes, 136 states
-and 320 boxes with zero geometry error. Focus, visible options, callback order and selected,
-query/open state match those records. Pointer selection retains the input. Virtual assistive
-focus policy is frame-tested; platform assistive requests remain unverified.
-[Scoped comparison](combobox-comparison.json) explicitly records uncovered multiple-chip scenes.
+The original single/selected native comparison covers eight Nova/Vega light/dark scenes,
+136 states and 320 boxes with zero geometry error. The explicit geometry-anchor matrix adds
+eight actual styled/bare-input windows, 32 states and 192 boxes (maximum delta 0.00313px).
+Those scoped checks cover value/query/open state, callback order, focus, source popup colors,
+painted label ink and moving/resized/fractional anchors. They do not establish full raster
+or component parity. Native assistive option selection is still unverified.
 
-Collection and function-child Value render directly into an existing host, retaining current
-payloads, indices, row identities and unrelated suffix children. Candidate rejection, reentry
-and lifetime tests cover atomic publication and cleanup. The native anchor hook weakly observes
-committed geometry and publishes its attachment after structural commit.
+The Chips/Chip checkpoint adds eight real native windows, 112 states and 592 measured boxes
+(maximum delta 0.015625px). Controlled Source values/query/open callbacks, keyboard and pointer
+focus, deletion veto, RTL keys, availability and wrapping agree. Failed-first native checks
+exposed first-character loss during deferred focus and unintended opacity on disabled bare
+Input. The fixes use the real editor transaction and source style policy, preserving undo.
+A regression prevents Root retirement during an application callback from scheduling obsolete
+focus. Native Toolbar publication has gfx_ui platform mapping tests. Selected-fragment focus
+barriers wait on actual committed native rows instead of guessing a number of frames. Weak
+editor ownership cannot retain removed input parts, and dead fragment barriers are pruned.
 
-The explicit-reference matrix covers both styled Input and bare ChipsInput: eight windows,
-32 states and 192 boxes, at most 0.00313px geometry error. It also checks actual source popup
-and highlight colors and visibly painted native labels. The browser Portal environment has
-document-level source theme tokens, guarded by a failing-first computed-color regression.
-[Anchor evidence](combobox-anchor-comparison.json) records this scope without a full raster or
-motion claim. Combined native evidence covers 168 states and 512 measured boxes.
+Collection and function-child Value remain layout-free native fragments; retained rows publish
+reactive payloads and indices only after successful native structure commits. Reentrant value
+and highlight callbacks cannot overwrite newer selection. Matching Input lifetime also owns
+its default focus/geometry reference, including for bare ChipsInput. Root and component scope
+are validated before mutation or application serializers run. No gfx_components code is used.
 
-Both input parts use one native editor-policy adapter, preserving text selection, IME and undo.
-Failed-first regressions fix dangling focus/anchor references after editor removal and missing
-default positioning for the bare input. ChipRemove now preserves an unrelated option highlight;
-keyboard deletion deliberately clears it. The current checkpoint passes 836 Release tests across 80 suites (three existing ignores),
-including the copied-source consumer; formatting and strict all-target Release Clippy pass.
-The library subset contains 404 tests. See the [component requirements](combobox.md).
-
-A separate actual browser multi-chip fixture records eight scenes and 112 controlled states:
-LTR/RTL navigation, deletion focus, typed-character handoff, pointer removal, veto, availability
-and narrow wrapping. This is Source evidence only; native Chips and Chip comparisons are still
-outstanding. These scoped checks do not establish full component parity.
-
-Standalone Trigger also has eight Source-only scenes and 112 states for external versus popup
-input placement, accessibility role/Tab-order, focus, selection, dismissal, resize and disability.
-Native implementation and comparison remain required; this does not increase the native export count.
+Standalone Trigger has eight Source-only scenes and 112 states for external versus popup input
+placement, role/Tab policy, focus, selection, dismissal, resize and availability. Its native
+implementation and comparison remain required. The full component is still in_progress.

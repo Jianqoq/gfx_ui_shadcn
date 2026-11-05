@@ -40,6 +40,39 @@ struct Inner<T: Clone + PartialEq + 'static> {
     report: Rc<dyn Fn(anyhow::Error)>,
 }
 pub(crate) struct RetainedCollection<T: Clone + PartialEq + 'static>(Rc<Inner<T>>);
+/// Read-only commit barrier for consumers that must focus newly projected native rows.
+#[derive(Clone)]
+pub(crate) struct Projection<T: Clone + PartialEq + 'static>(Weak<Inner<T>>);
+impl<T: Clone + PartialEq + 'static> Projection<T> {
+    pub(crate) fn is_live(&self) -> bool {
+        self.0.upgrade().is_some_and(|inner| inner.alive.get())
+    }
+    pub(crate) fn ready(&self, expected: &[T]) -> Option<bool> {
+        let inner = self.0.upgrade().filter(|inner| inner.alive.get())?;
+        if inner.pending.get() || inner.planning.get() {
+            return Some(false);
+        }
+        let revision = inner.source.revision();
+        let source = inner.source.get_ref().clone();
+        let rows = inner.rows.borrow().clone();
+        let committed: Vec<_> = rows
+            .iter()
+            .map(|row| row.item.value.get_ref().clone())
+            .collect();
+        Some(
+            source == expected
+                && committed == expected
+                && inner.attempted.get() == Some(revision)
+                && inner.source.revision() == revision,
+        )
+    }
+}
+impl<T: Clone + PartialEq + 'static> RetainedCollection<T> {
+    pub(crate) fn projection(&self) -> Projection<T> {
+        Projection(Rc::downgrade(&self.0))
+    }
+}
+
 struct Lease<T: Clone + PartialEq + 'static>(Weak<Inner<T>>);
 impl<T: Clone + PartialEq + 'static> Drop for Lease<T> {
     fn drop(&mut self) {

@@ -675,7 +675,8 @@
         "cli/tests/source_install.rs",
         "src/retained_collection/tests.rs",
         "src/combobox/anchor.rs",
-        "src/combobox/chips_input/tests.rs"
+        "src/combobox/chips_input/tests.rs",
+        "src/combobox/chips/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-combobox-nova-light-selected.png",
@@ -707,7 +708,16 @@
         "docs/screenshots/browser-combobox-anchor-vega-light-bare.png",
         "docs/screenshots/native-combobox-anchor-vega-light-bare-reset.png",
         "docs/screenshots/browser-combobox-anchor-vega-dark-bare.png",
-        "docs/screenshots/native-combobox-anchor-vega-dark-bare-reset.png"
+        "docs/screenshots/native-combobox-anchor-vega-dark-bare-reset.png",
+        "docs/screenshots/native-combobox-chips-nova-light-ltr-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-nova-light-rtl-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-nova-dark-ltr-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-nova-dark-rtl-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-vega-light-ltr-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-vega-light-rtl-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-vega-dark-ltr-narrow-wrap.png",
+        "docs/screenshots/native-combobox-chips-vega-dark-rtl-narrow-wrap.png",
+        "docs/combobox-chips-comparison.json"
       ],
       "status": "in_progress",
       "recipe_exports": []

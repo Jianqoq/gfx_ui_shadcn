@@ -63,10 +63,10 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub selected_values: State<Vec<T>>,
     pub active: StateCell<Option<ElementId>>,
     pub input: Cell<Option<ElementId>>,
+    pub editor: RefCell<Option<(ElementId, Weak<crate::text_field::Editor>)>>,
     pub list: Cell<Option<ElementId>>,
     pub popup: Cell<Option<ElementId>>,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
-    pub chips: Cell<bool>,
     pub input_inside_popup: Cell<bool>,
     pending_navigation: Cell<Option<bool>>,
     query_changed: Cell<bool>,
@@ -89,6 +89,9 @@ impl<T: Clone + PartialEq + 'static> Clone for ComboboxContext<T> {
     }
 }
 impl<T: Clone + PartialEq + 'static> ComboboxContext<T> {
+    pub(super) fn same_owner(&self, other: &Self) -> bool {
+        self.0.ptr_eq(&other.0)
+    }
     pub(super) fn model(&self) -> anyhow::Result<Model<T>> {
         self.0
             .upgrade()
@@ -144,10 +147,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             selected_values: State::new(Vec::new()),
             active: StateCell::new(None),
             input: Cell::new(None),
+            editor: RefCell::new(None),
             list: Cell::new(None),
             popup: Cell::new(None),
             anchor: StateCell::new(None),
-            chips: Cell::new(false),
             input_inside_popup: Cell::new(false),
             pending_navigation: Cell::new(None),
             query_changed: Cell::new(false),
@@ -294,6 +297,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.nodes.borrow_mut().clear();
         self.0.active.set(None);
         self.0.anchor.set(None);
+        self.0.input.set(None);
+        self.0.editor.take();
         self.0.view.open.set(false);
         self.0.view.disabled.set(true);
     }
@@ -351,6 +356,20 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             )?;
         }
         Ok(())
+    }
+    /// A chip receives the native key before its requested focus transfer is dispatched.
+    /// Insert through the actual editor transaction: publishing query State directly loses undo.
+    pub fn insert_editor_text(&self, text: &str) -> anyhow::Result<bool> {
+        if !self.config()?.state.available() {
+            return Ok(false);
+        }
+        let current = self.0.editor.borrow().clone();
+        let editor = current
+            .filter(|(id, _)| Some(*id) == self.0.input.get())
+            .and_then(|(_, e)| e.upgrade());
+        editor.map_or(Ok(false), |editor| {
+            editor.insert(text, crate::text_field::TextChangeReason::Input)
+        })
     }
     pub fn input_target(&self) -> gfx_ui::semantics::SemanticTarget {
         let c = self.context();

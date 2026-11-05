@@ -69,6 +69,24 @@ impl ComboboxValue {
     ) -> gfx_ui::errors::Result<ComboboxCollection<T>> {
         let model = context.model()?;
         model.validate_part(ctx, host)?;
-        ComboboxCollection::from_source(ctx, host, context, model.0.selected_values.clone(), render)
+        let chips = super::chips::nearest::<T>(ctx, host.id())?;
+        if let Some(chips) = &chips
+            && !chips.root()?.same_owner(context)
+        {
+            return Err(
+                anyhow::anyhow!("Value and Chips belong to different Combobox roots").into(),
+            );
+        }
+        let collection = ComboboxCollection::from_source(
+            ctx,
+            host,
+            context,
+            model.0.selected_values.clone(),
+            render,
+        )?;
+        if let Some(chips) = chips {
+            chips.track(collection._content.projection())?;
+        }
+        Ok(collection)
     }
 }

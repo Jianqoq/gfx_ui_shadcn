@@ -1,16 +1,17 @@
 # Combobox native checkpoint
 
-The full pinned component has 16 public exports. Thirteen now have native counterparts:
+The full pinned component has 16 public exports. Fifteen now have native counterparts:
 Combobox, Input, Content, List, Item, Group, Label, Empty, Separator, Value, the Collection
-fragment controller, bare ChipsInput and the anchor-ref hook (`use_combobox_anchor` in Rust).
-Value also supports function rendering into an existing host. Chips, Chip and standalone Trigger
-remain unfinished. This is not full Combobox parity or a completed App migration.
+fragment controller, Chips, Chip, bare ChipsInput and the anchor-ref hook (`use_combobox_anchor`
+in Rust). Value supports function rendering into an existing host. Standalone Trigger and the
+remaining full-fidelity gates are unfinished. This is not full Combobox parity or a completed App migration.
 
 ## Native ownership and editing
 
 The logical Root owns one retained popup factory. Input uses the native Input Group and
-shared Input editor. Actual keyboard focus remains on the editor; an active-descendant
-reference identifies the highlighted option. The input uses EditableComboBox so text/IME shortcut classification stays active. Options use preserving-focus activation: pointer selection and assistive focus retain the input owner, while assistive virtual focus does not select a value. Filtered-out retained rows are excluded from native semantics.
+shared Input editor. Popup option navigation retains actual keyboard focus on the editor; an active-descendant
+reference identifies the highlighted option. Multiselect chip navigation deliberately moves
+native focus among the rendered chips and back to that same editor. The input uses EditableComboBox so text/IME shortcut classification stays active. Options use preserving-focus activation: pointer selection and assistive focus retain the input owner, while assistive virtual focus does not select a value. Filtered-out retained rows are excluded from native semantics.
 Disabled options remain keyboard-navigable but reject selection and pointer hover.
 Home/End retain caret semantics. IME composition does not select options. Enter with an
 active option is consumed; Enter without one closes the popup and leaves submission to
@@ -130,15 +131,15 @@ motion, hidden-anchor or reference-replacement cases.
 
 ## Release verification
 
-The current checkpoint passes 836 Release tests across 80 suites (three existing ignores),
+The current checkpoint passes 844 Release tests across 80 suites (three existing ignores),
 including independent installation of copied component source and execution of that consumer.
-Its 404 library tests include the failed-first highlight and native editor-reference regressions.
+Its 412 library tests include the failed-first highlight and native editor-reference regressions.
 Formatting and strict all-target Release Clippy pass. Windows verification uses an explicit
 DXC path for the independently compiled consumer, as described in the repository README.
 
-The actual native matrices cover eight single/selected scenes and eight styled/bare explicit-
-reference scenes: 168 states and 512 measured boxes. Maximum anchor geometry error is 0.00313px;
-the ordinary matrix has zero geometry error. Executable SHA-256 values identify the exact native
+The actual native matrices cover 24 windows: eight single/selected, eight styled/bare anchors
+and eight Chips/Chip scenes, totaling 280 states and 1,104 measured boxes. Maximum anchor
+geometry error is 0.00313px, chip geometry error is 0.015625px and the ordinary matrix is exact. Executable SHA-256 values identify the exact native
 programs used for those captures. These checks remain scoped rather than full component parity.
 
 A failed browser regression found that styling only the page container left Base UI Portal
@@ -150,7 +151,7 @@ frame hashes accompany the corrected dark-mode evidence.
 
 ## Remaining full-component work
 
-- Chips, Chip and standalone Trigger exports; full multi-chip integration remains unfinished.
+- Standalone Trigger export; full multi-chip forms/render/motion integration remains unfinished.
 - Group-label association, arbitrary source render composition and non-selection modes.
 - Native form registration/reset, inherited FieldSet cases and implicit submission counts;
   current form_snapshot only projects the selected values and required validity.
@@ -194,24 +195,52 @@ These 168 states and 512 boxes are scoped evidence, not full multiple-chip or mo
 
 ![Official bare input](screenshots/browser-combobox-anchor-vega-dark-bare.png)
 
-## Source multi-chip acceptance
+## Native multi-chip ownership, input and layout
 
-`reference/capture-combobox-chips.mjs` now records eight actual browser scenes and 112
-states for the next multi-chip implementation: Nova/Vega, light/dark and LTR/RTL keyboard
-context. The fixture deliberately uses controlled value/query/open callbacks. Keyboard
-context changes navigation keys without changing the surrounding CSS writing direction.
-This is Source evidence only; it does not implement or verify native Chips or Chip.
+`ComboboxChips` aliases its real wrapping native container. `ComboboxChip<T, W>` accepts
+ordinary native content; the default Text content has `configure_collection_item` for
+retained `ComboboxValue::render` fragments. Chips expose their removal button for authored
+attributes. An Input must be an unrelated dynamic suffix when sharing the fragment's host:
+static authored children precede the dynamic range, while Value owns the leading dynamic rows.
+No extra Value/Collection/Chips wrapper is introduced to force fixture geometry.
 
-Observed Source behavior includes focus moving from the input start to the final chip,
-left/right chip navigation, Delete moving focus to the remaining chip, Enter returning to
-the input, empty Backspace removing the last value, pointer removal returning input focus,
-vetoed removals preserving selection, and read-only/disabled behavior. Typing while a chip
-is focused both returns focus to the input and preserves the first typed character. An empty
-selection removes the Chips toolbar role. At 140px width the real chip/input flow wraps to
-80px in Nova; native layout must reproduce its source rules rather than hard-code this box.
+Each Chips container owns its rendered chip order. Inputs resolve their actual nearest Chips,
+so an Input elsewhere in the same Root does not accidentally delete selected values. Root
+selection and popup option highlight remain separate. Actual `data-slot=combobox-chip`
+descendants drive padding, independently of selected value count and keyboard registration.
 
-The source/controller files and reference screenshots have SHA-256 evidence. Native chip
-keyboard, pointer, lifecycle, availability and wrap comparisons remain outstanding.
+A delete focus intent waits for the selected-value fragment's actual native commit, then
+addresses the retained row at its new rendered index. No guessed frame delay is used. A newer
+focus owner cancels an old intent; callback retirement/reconfiguration of Root or Chips cannot
+schedule focus from a superseded transaction. Component and editor references are weak and
+node-owned. Retired fragment barriers are removed when a new projection is registered.
+
+The source's Chips role is Toolbar only while multiple selection is nonempty. gfx_ui supplies
+that real platform role separately from focusability and activation. Soft Root disabled/read-only
+state does not apply a native `:disabled` opacity to div chips or their focusable removal buttons;
+actual fieldset disability remains separate. Bare ChipsInput owns no disabled opacity utility.
+The initial native capture exposed the styled editor incorrectly dimming bare input text. The
+native raster regression requires its normal and disabled placeholder contrast to match.
+
+Typing while a chip owns focus requests Input focus and feeds that event's committed text into
+the actual native editor transaction. A failing real-window comparison exposed the first
+character being lost while deferred focus still named the chip. Publishing query State directly
+would erase undo history; the fix holds a weak reference to the current editor and uses its
+normal insertion/proposal/history path. Undo and retirement have focused semantic tests. Named
+keys, absent committed text and modified shortcuts do not invent text input.
+
+`reference/capture-combobox-chips.mjs` and the native `combobox_chips` window cover eight real
+Nova/Vega, light/dark and LTR/RTL scenes: 112 states and 592 geometry comparisons, maximum delta
+0.015625 logical pixels. The 14 phases include chip navigation, Delete, Enter, empty Backspace,
+first-character handoff, pointer removal, veto, read-only/disabled state and narrow wrapping.
+Source value/query/open callbacks, native focus, roles and row flow agree. Browser CSS direction
+stays LTR while DirectionProvider changes keyboard policy, matching the official hook.
+
+This is reduced-motion evidence for those specific contracts. Broad raster/style overrides,
+forms, arbitrary render content, native assistive actions and full motion are not verified.
+Standalone Trigger is still required; neither this component nor the registry is complete.
+
+![Native multi-chip narrow flow](screenshots/native-combobox-chips-nova-light-ltr-narrow-wrap.png)
 
 ![Official multi-chip narrow flow](screenshots/browser-combobox-chips-nova-light-ltr.png)
 

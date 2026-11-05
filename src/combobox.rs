@@ -9,7 +9,9 @@ pub use state::{
 };
 mod anchor;
 pub use anchor::{ComboboxAnchor, use_combobox_anchor};
+mod chips;
 mod chips_input;
+pub use chips::{ComboboxChip, ComboboxChipProps, ComboboxChips, ComboboxChipsContext};
 mod content;
 mod editor;
 mod input;
