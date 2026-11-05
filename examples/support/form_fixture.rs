@@ -296,9 +296,7 @@ pub fn populate(
         .flex_direction(flex_column())
         .align_items(align_start());
     let theme = Theme::new(Mode::Light, style);
-    theme
-        .motion
-        .set(gfx_ui::animation::VisualTransition::Instant);
+    theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
     let variant = std::env::var("SHADCN_FORM").unwrap_or_else(|_| "basic".into());
     root.handle()
         .push_with::<Case, _>(move |case, ctx| case.configure(ctx, &theme, &variant, command_owner))

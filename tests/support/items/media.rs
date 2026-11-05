@@ -27,7 +27,7 @@ fn image_outside_the_image_variant_keeps_its_natural_dimensions() {
         let theme = Theme::default();
         theme
             .motion
-            .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+            .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
         picture
             .root
             .configure(ctx, &theme, ItemProps::default(), ItemEvents::default())

@@ -10,7 +10,7 @@ use std::rc::Rc;
 fn a_committed_but_skipped_reservation_cannot_become_an_open_uninitialized_body() {
     with_build_context(|ctx| {
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let mut root = Accordion::build(ctx).unwrap();
         let state = AccordionState::new(vec!["entry".into()]);
         root.configure(ctx, &state, AccordionEvents::default())

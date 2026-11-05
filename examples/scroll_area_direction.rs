@@ -126,9 +126,7 @@ impl WidgetInit for Scene {
                 Style::Nova
             },
         );
-        theme
-            .motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         self.root
             .display(Display::Block)
             .width(pct(100.))

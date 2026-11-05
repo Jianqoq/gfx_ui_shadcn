@@ -24,7 +24,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
     let theme = Theme::new(Mode::Light, style);
     theme
         .motion
-        .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+        .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
     root.surface_mut().color(theme.tokens.get_val().background);
     root.handle()
         .push_with::<Harness, _>(move |h, ctx| {

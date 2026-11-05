@@ -1,7 +1,7 @@
 use gfx_ui_shadcn::{
     gfx_ui::{
-        animation::VisualTransition,
         build::Widget,
+        motion::MotionPolicy,
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
     },
@@ -18,7 +18,7 @@ fn official_sizes_icons_and_outline_borders_determine_native_intrinsic_width() {
     with_build_context(|ctx| {
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let mut toggle = Toggle::build(ctx).unwrap();
         let state = ToggleState::default();
         for (style, size, height, width) in [
@@ -70,7 +70,7 @@ fn real_inter_label_and_marker_geometry_match_the_official_installed_recipe() {
     with_build_context(|ctx| {
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let state = ToggleState::default();
         let mut toggle = Toggle::build(ctx).unwrap();
         for (style, props, width) in [
@@ -141,7 +141,7 @@ fn real_inter_label_and_marker_geometry_match_the_official_installed_recipe() {
 fn live_pressed_disabled_invalid_and_source_replacement_preserve_toggle_identity() {
     with_build_context(|ctx| {
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let state = ToggleState::default();
         let mut toggle = Toggle::build(ctx).unwrap();
         toggle
@@ -182,7 +182,7 @@ fn live_pressed_disabled_invalid_and_source_replacement_preserve_toggle_identity
         assert!(!node.invokable && !node.focusable);
         assert_eq!(node.pressed, Some(true));
         let next_theme = Theme::default();
-        next_theme.motion.set(VisualTransition::Instant);
+        next_theme.motion.set(MotionPolicy::Instant);
         let next = ToggleState::default();
         toggle
             .configure(
@@ -217,7 +217,7 @@ fn live_pressed_disabled_invalid_and_source_replacement_preserve_toggle_identity
 fn malformed_icon_replacement_keeps_the_old_live_state_and_handlers() {
     with_build_context(|ctx| {
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let state = ToggleState::default();
         let mut toggle = Toggle::build(ctx).unwrap();
         toggle

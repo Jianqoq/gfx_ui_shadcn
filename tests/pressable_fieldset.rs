@@ -41,7 +41,7 @@ fn source_matrix_preserves_authored_aria_disabled_focus_and_native_fieldset_boun
             );
             theme
                 .motion
-                .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
             let mut scene = fixture::Case::build(ctx).unwrap();
             scene
                 .configure(ctx, &theme, report["name"].as_str().unwrap())

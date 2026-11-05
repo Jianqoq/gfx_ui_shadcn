@@ -5,8 +5,8 @@ use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     form::{FieldProps, Form, FormEvents, FormProps},
     gfx_ui::{
-        animation::VisualTransition, build::Widget, elements::Text, layout::StyleExt,
-        macros::component, prelude::*, testing::semantic_snapshot, var::StateCell,
+        build::Widget, elements::Text, layout::StyleExt, macros::component, motion::MotionPolicy,
+        prelude::*, testing::semantic_snapshot, var::StateCell,
     },
     input::{Input, InputEvents, InputProps, InputState},
     input_group::{
@@ -43,7 +43,7 @@ fn grouped_controls_share_native_input_semantics_and_reactive_values_without_ext
     for style in [Style::Nova, Style::Vega] {
         with_build_context(|ctx| {
             let theme = Theme::new(Mode::Light, style);
-            theme.motion.set(VisualTransition::Instant);
+            theme.motion.set(MotionPolicy::Instant);
             let mut scene = Scene::build(ctx).unwrap();
             scene
                 .root

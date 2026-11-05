@@ -59,9 +59,7 @@ fn reason(reason: ComboboxChangeReason) -> &'static str {
 }
 impl Case {
     pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
-        theme
-            .motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         self.root
             .flex_direction(flex_column())
             .align_items(align_start())

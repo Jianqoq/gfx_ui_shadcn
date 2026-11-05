@@ -2,10 +2,10 @@
 use crate::{bindings::Bindings, motion, tabs::TabsVariant, theme::alpha};
 use gfx_ui::{
     Color,
-    animation::VisualTransition,
     build::BuildContext,
     elements::Rect,
     ids::ElementId,
+    motion::MotionPolicy,
     props::{RectShadow, RectShadowLayer},
     var::StateCell,
 };
@@ -28,7 +28,7 @@ pub(in crate::tabs) fn bind(
     surface: &mut Rect,
     selected: &StateCell<bool>,
     variant: &StateCell<TabsVariant>,
-    policy: &StateCell<VisualTransition>,
+    policy: &StateCell<MotionPolicy>,
 ) {
     let selected = selected.clone();
     let variant = variant.clone();

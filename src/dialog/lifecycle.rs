@@ -1,15 +1,14 @@
 //! One native timeline and one real dynamic slot per Root; exit never leaves a hidden form cache.
 use super::{DialogChangeReason, DialogContext, model::Model};
 use gfx_ui::{
-    animation::{
-        PropertyAnimationTrigger, VisualTransition,
-        easing::{ease, linear},
-        property::Keyframe,
-    },
     build::BuildContext,
     elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
     ids::ElementId,
     interaction::component_event::ActivationSource,
+    motion::{
+        Ease, MotionPolicy,
+        binding::{NumberMotion, property::Keyframe},
+    },
 };
 use std::{
     cell::{Cell, RefCell},
@@ -43,7 +42,7 @@ pub(super) struct Lifecycle {
     pub overlay_progress: gfx_ui::var::StateCell<f32>,
     pub show_close: gfx_ui::var::StateCell<bool>,
     pub present: gfx_ui::var::StateCell<bool>,
-    pub animation: RefCell<Option<PropertyAnimationTrigger>>,
+    pub animation: RefCell<Option<NumberMotion>>,
     animation_serial: Cell<u64>,
     animation_done: Cell<Option<u64>>,
     completion: Cell<Option<bool>>,
@@ -94,8 +93,8 @@ impl<P: Clone + 'static> Model<P> {
         let weak = self.context();
         let done = self.context();
         let (id, trigger) = ctx
-            .animation_manager
-            .builder(owner, Duration::from_millis(100))
+            .motion_manager
+            .binding(owner, Duration::from_millis(100))
             .property(
                 [
                     Keyframe {
@@ -122,7 +121,7 @@ impl<P: Clone + 'static> Model<P> {
                 }
             })
             .build_with_trigger();
-        ctx.animation_manager.pause_animation(id);
+        ctx.motion_manager.pause_animation(id);
         self.0.lifecycle.animation.replace(Some(trigger));
     }
     fn sample_progress(&self, value: f32) {
@@ -149,7 +148,7 @@ impl<P: Clone + 'static> Model<P> {
         });
         let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
         self.sample_progress(from);
-        if self.0.theme.motion.get_val() == VisualTransition::Instant
+        if self.0.theme.motion.get_val() == MotionPolicy::Instant
             || (self.0.kind.get() == super::PopupKind::Tooltip
                 && (self.0.passive.instant.get()
                     || (!open && l.reason.get() == DialogChangeReason::None)))
@@ -162,9 +161,9 @@ impl<P: Clone + 'static> Model<P> {
         } else if let Some(track) = l.animation.borrow().as_ref() {
             track.animate(
                 if self.0.presentation.get_val().is_sheet() {
-                    linear
+                    Ease::Linear
                 } else {
-                    ease
+                    crate::motion::CSS_EASE
                 },
                 self.0.presentation.get_val().duration(),
                 Duration::ZERO,

@@ -17,7 +17,7 @@ fn with_case(
         let theme = Theme::default();
         theme
             .motion
-            .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+            .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
         theme.provide_text_style(ctx, case.id()).unwrap();
         case.configure(
             ctx,

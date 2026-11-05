@@ -30,7 +30,7 @@ fn native_item_parts_match_the_installed_source_layouts() {
             let theme = Theme::new(mode, style);
             theme
                 .motion
-                .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
             let mut root = DynChildren::build(ctx).unwrap();
             root.width(px(760.))
                 .height(px(540.))

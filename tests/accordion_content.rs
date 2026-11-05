@@ -2,12 +2,12 @@
 use gfx_ui_shadcn::{
     accordion::*,
     gfx_ui::{
-        animation::VisualTransition,
         build::{BuildContext, Widget},
         elements::{Rect, Text},
         layout::StyleExt,
         lib::taffy::Display,
         macros::component,
+        motion::MotionPolicy,
         prelude::*,
         semantics::{AutomationSnapshot, SemanticRole},
         testing::{layout_node_count, settled_semantic_snapshot, with_build_context},
@@ -38,7 +38,7 @@ impl Fixture {
         let state = AccordionState::new(if open { vec!["entry".into()] } else { vec![] });
         state.keep_mounted.set(retained);
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let mut owner = Accordion::build(ctx).unwrap();
         owner
             .configure(ctx, &state, AccordionEvents::default())
@@ -211,9 +211,7 @@ fn closed_default_does_not_construct_and_hidden_until_found_retains_then_reveals
         assert_eq!(f.removals.get(), 0);
         f.theme
             .motion
-            .set(VisualTransition::Animated(std::time::Duration::from_secs(
-                1,
-            )));
+            .set(MotionPolicy::Animated(std::time::Duration::from_secs(1)));
         assert!(f.entry.content.panel.context().reveal().unwrap());
         f.frame(ctx);
         assert_eq!(
@@ -322,24 +320,26 @@ fn a_search_reveal_can_be_canceled_and_does_not_toggle_an_already_open_item() {
 }
 
 fn sample_panel(f: &mut Fixture, ctx: &mut BuildContext, milliseconds: u64) -> f32 {
-    use std::time::{Duration, Instant};
-    ctx.animation_manager.update_animations().unwrap();
+    use std::time::Duration;
+    ctx.motion_manager.update_animations().unwrap();
     let ids = ctx
-        .animation_manager
+        .motion_manager
         .get_component_animations(&f.entry.content.panel.id());
     assert_eq!(ids.len(), 1, "a panel must reuse its one authored track");
     let id = ids[0];
     {
-        let mut track = ctx.animation_manager.get_mut(id).unwrap();
+        let mut track = ctx.motion_manager.get_mut(id).unwrap();
         assert_eq!(track.duration, Duration::from_millis(200));
         assert_eq!(track.delay, Duration::ZERO);
-        // Freeze wall-clock contribution while sampling the real native timeline at an exact
-        // elapsed offset. Instant::elapsed saturates at zero for a future start, so OS scheduling
-        // cannot turn a 100ms midpoint check into an accidental completion on a loaded machine.
-        track.start_time = Some(Instant::now() + Duration::from_secs(60));
-        track.paused_elapsed = Duration::from_millis(milliseconds);
+        // Pause/seek exercises the real Motion clock while making midpoint sampling independent
+        // of OS scheduling. A terminal seek resumes so completion still occurs in a normal frame.
+        track.pause();
+        track.seek(Duration::from_millis(milliseconds));
+        if milliseconds >= 200 {
+            track.resume();
+        }
     }
-    ctx.animation_manager.update_animations().unwrap();
+    ctx.motion_manager.update_animations().unwrap();
     f.frame(ctx);
     f.entry.content.panel.get_base().world_bounds().height() as f32
 }
@@ -348,9 +348,11 @@ fn native_keyframes_use_the_full_curve_on_reversal_and_never_reconstruct_during_
     with_build_context(|ctx| {
         let mut f = Fixture::new(ctx, false, false);
         f.frame(ctx);
-        f.theme.motion.set(VisualTransition::Animated(
-            std::time::Duration::from_millis(800),
-        ));
+        f.theme
+            .motion
+            .set(MotionPolicy::Animated(std::time::Duration::from_millis(
+                800,
+            )));
         f.state.value.set(vec!["entry".into()]);
         f.frame(ctx);
         assert_eq!(
@@ -405,9 +407,11 @@ fn native_keyframes_use_the_full_curve_on_reversal_and_never_reconstruct_during_
 fn an_initially_open_panel_skips_motion_but_its_first_close_still_animates() {
     with_build_context(|ctx| {
         let mut f = Fixture::new(ctx, true, false);
-        f.theme.motion.set(VisualTransition::Animated(
-            std::time::Duration::from_millis(800),
-        ));
+        f.theme
+            .motion
+            .set(MotionPolicy::Animated(std::time::Duration::from_millis(
+                800,
+            )));
         f.frame(ctx);
         assert_eq!(
             f.entry.content.panel.context().status(),
@@ -499,16 +503,18 @@ fn resized_wrapped_content_updates_the_natural_height_without_restarting_motion(
                 Ok(())
             }).unwrap();
         f.frame(ctx);
-        f.theme.motion.set(VisualTransition::Animated(
-            std::time::Duration::from_millis(150),
-        ));
+        f.theme
+            .motion
+            .set(MotionPolicy::Animated(std::time::Duration::from_millis(
+                150,
+            )));
         f.state.value.set(vec!["entry".into()]);
         f.frame(ctx);
         let wide = sample_panel(&mut f, ctx, 100);
         let id = ctx
-            .animation_manager
+            .motion_manager
             .get_component_animations(&f.entry.content.panel.id())[0];
-        let started = ctx.animation_manager.get(id).unwrap().start_time;
+        let progress = ctx.motion_manager.get(id).unwrap().progress();
         for _ in 0..3 {
             settled_semantic_snapshot(&mut *f.entry, ctx, (180.0, 320.0)).unwrap();
         }
@@ -517,7 +523,7 @@ fn resized_wrapped_content_updates_the_natural_height_without_restarting_motion(
             narrow > wide + 10.0,
             "wrapped height did not grow: {wide} -> {narrow}"
         );
-        assert_eq!(ctx.animation_manager.get(id).unwrap().start_time, started);
+        assert_eq!(ctx.motion_manager.get(id).unwrap().progress(), progress);
         assert_eq!(
             f.entry.content.panel.context().status(),
             AccordionContentStatus::Entering
@@ -534,9 +540,11 @@ fn controlled_search_reveal_waits_for_publication_and_skips_only_that_open_anima
         f._owner
             .configure(ctx, &controlled, AccordionEvents::default())
             .unwrap();
-        f.theme.motion.set(VisualTransition::Animated(
-            std::time::Duration::from_millis(150),
-        ));
+        f.theme
+            .motion
+            .set(MotionPolicy::Animated(std::time::Duration::from_millis(
+                150,
+            )));
         f.frame(ctx);
         assert!(f.entry.content.panel.context().reveal().unwrap());
         assert!(controlled.value.get_ref().is_empty());
@@ -597,9 +605,11 @@ fn item_state_hides_only_after_the_actual_panel_exit_for_retained_and_default_bo
     with_build_context(|ctx| {
         for retained in [false, true] {
             let mut f = Fixture::new(ctx, true, retained);
-            f.theme.motion.set(VisualTransition::Animated(
-                std::time::Duration::from_millis(150),
-            ));
+            f.theme
+                .motion
+                .set(MotionPolicy::Animated(std::time::Duration::from_millis(
+                    150,
+                )));
             f.frame(ctx);
             let state = f.entry.context().view_state().unwrap();
             assert_eq!(

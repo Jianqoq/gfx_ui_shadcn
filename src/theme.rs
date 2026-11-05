@@ -138,7 +138,7 @@ impl Default for Tokens {
 pub struct Theme {
     pub tokens: StateCell<Tokens>,
     pub style: StateCell<Style>,
-    pub motion: StateCell<gfx_ui::animation::VisualTransition>,
+    pub motion: StateCell<gfx_ui::motion::MotionPolicy>,
 }
 impl Default for Theme {
     fn default() -> Self {
@@ -150,7 +150,7 @@ impl Theme {
         Self {
             tokens: StateCell::new(Tokens::neutral(mode)),
             style: StateCell::new(style),
-            motion: StateCell::new(gfx_ui::animation::VisualTransition::Animated(
+            motion: StateCell::new(gfx_ui::motion::MotionPolicy::Animated(
                 std::time::Duration::from_millis(150),
             )),
         }

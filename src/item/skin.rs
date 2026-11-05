@@ -359,10 +359,8 @@ pub(super) fn item(
     let transition = theme.motion.clone();
     let transition = b.cell([transition.dependency()], move || {
         match transition.get_val() {
-            gfx_ui::animation::VisualTransition::Instant => {
-                gfx_ui::animation::VisualTransition::Instant
-            }
-            _ => gfx_ui::animation::VisualTransition::Animated(Duration::from_millis(100)),
+            gfx_ui::motion::MotionPolicy::Instant => gfx_ui::motion::MotionPolicy::Instant,
+            _ => gfx_ui::motion::MotionPolicy::Animated(Duration::from_millis(100)),
         }
     });
     let paint = crate::motion::bind(ctx, root.id(), b, colors.as_state(), transition.as_state());

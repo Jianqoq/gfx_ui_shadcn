@@ -165,7 +165,7 @@ mod tests {
         Accordion, AccordionEvents, AccordionItem, AccordionItemEvents, AccordionItemProps,
         AccordionState,
     };
-    use gfx_ui::{animation::VisualTransition, testing::with_build_context};
+    use gfx_ui::{motion::MotionPolicy, testing::with_build_context};
     #[test]
     fn focus_palette_uses_the_source_transition_and_instant_policy_cancels_it() {
         with_build_context(|ctx| {
@@ -194,16 +194,16 @@ mod tests {
                     },
                 )
                 .unwrap();
-            ctx.animation_manager.update_animations().unwrap();
-            assert!(!ctx.animation_manager.has_running_animations());
+            ctx.motion_manager.update_animations().unwrap();
+            assert!(!ctx.motion_manager.has_running_animations());
             trigger.view.control.focused.set(true);
             assert!(
-                ctx.animation_manager.has_running_animations(),
+                ctx.motion_manager.has_running_animations(),
                 "focus border/ring skipped the source transition-all timing"
             );
-            theme.motion.set(VisualTransition::Instant);
-            ctx.animation_manager.update_animations().unwrap();
-            assert!(!ctx.animation_manager.has_running_animations());
+            theme.motion.set(MotionPolicy::Instant);
+            ctx.motion_manager.update_animations().unwrap();
+            assert!(!ctx.motion_manager.has_running_animations());
         });
     }
 }

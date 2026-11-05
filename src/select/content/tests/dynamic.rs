@@ -25,7 +25,7 @@ fn with_menu(
         let mut host = Host::build(ctx).unwrap();
         host.width(px(760.)).height(px(360.));
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let state = SelectState::new(Some("0".to_owned()));
         host.select
             .configure(ctx, &state, SelectEvents::default())

@@ -956,9 +956,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gfx_motion"
+version = "0.1.0"
+source = "git+https://github.com/Jianqoq/gfx_motion.git?rev=4fd2b96044c350e190d556e9028595333d7ca301#4fd2b96044c350e190d556e9028595333d7ca301"
+
+[[package]]
 name = "gfx_ui"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=69c3c2abe3897a561700a4432e7188a6a19b4998#69c3c2abe3897a561700a4432e7188a6a19b4998"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=21bcf60945d7a659d5dbf3dd2e165a56ddb195ac#21bcf60945d7a659d5dbf3dd2e165a56ddb195ac"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -974,6 +979,7 @@ dependencies = [
  "cursor-icon",
  "dpi",
  "fxhash",
+ "gfx_motion",
  "glam",
  "hex_color",
  "image",
@@ -1459,7 +1465,7 @@ dependencies = [
 [[package]]
 name = "macros"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=69c3c2abe3897a561700a4432e7188a6a19b4998#69c3c2abe3897a561700a4432e7188a6a19b4998"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=21bcf60945d7a659d5dbf3dd2e165a56ddb195ac#21bcf60945d7a659d5dbf3dd2e165a56ddb195ac"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2697,7 +2703,7 @@ dependencies = [
 [[package]]
 name = "tileink"
 version = "0.1.2"
-source = "git+https://github.com/Jianqoq/tileink.git?rev=7660d7a6c900b8bcd1668e92f274acda7fea63ff#7660d7a6c900b8bcd1668e92f274acda7fea63ff"
+source = "git+https://github.com/Jianqoq/tileink.git?rev=d534fb31d7f6f6eabb5c4f69905ae8ff544db2fa#d534fb31d7f6f6eabb5c4f69905ae8ff544db2fa"
 dependencies = [
  "ash",
  "block2 0.6.2",

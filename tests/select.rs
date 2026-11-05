@@ -152,7 +152,7 @@ fn retained_popup_matches_real_browser_alignment_and_becomes_inert_after_close()
                     let theme = Theme::new(Mode::Light, style);
                     theme
                         .motion
-                        .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                        .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
                     case.configure(
                         ctx,
                         &theme,
@@ -247,7 +247,7 @@ fn actual_native_long_lists_and_viewport_collisions_match_the_browser_matrix() {
                     let theme = Theme::new(Mode::Light, style);
                     theme
                         .motion
-                        .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                        .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
                     case.configure(ctx, &theme, &spec, "light")?;
                     case.position(absolute()).inset_left(px(x)).inset_top(px(y));
                     case.select.context().open()?;

@@ -269,9 +269,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
         .unwrap()
         .clone();
     let theme = Theme::new(Mode::Light, style);
-    theme
-        .motion
-        .set(gfx_ui::animation::VisualTransition::Instant);
+    theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
     let command_owner = root.id();
     root.handle()
         .push_with::<Case, _>(move |case, ctx| {

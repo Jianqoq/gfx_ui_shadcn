@@ -1,8 +1,8 @@
 use gfx_ui_shadcn::{
     gfx_ui::{
-        animation::VisualTransition,
         build::Widget,
         elements::DynMutationOutcome,
+        motion::MotionPolicy,
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
         var::StateCell,
@@ -47,7 +47,7 @@ fn group_value_controls_real_pressed_buttons_and_overrides_child_size_without_re
     with_build_context(|ctx| {
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let mut group = ToggleGroup::build(ctx).unwrap();
         let state = ToggleGroupState::default();
         state.value.set(vec!["B".into()]);

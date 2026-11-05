@@ -43,7 +43,7 @@ fn field_label_metadata_preserves_native_control_focus_and_disability() {
             );
             theme
                 .motion
-                .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
             let mut scene = fixture::Case::build(ctx).unwrap();
             scene
                 .configure(ctx, &theme, report["name"].as_str().unwrap())

@@ -43,7 +43,7 @@ fn field_metadata_does_not_disable_independent_or_nested_controls() {
             );
             theme
                 .motion
-                .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+                .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
             let mut scene = fixture::Case::build(ctx).unwrap();
             scene.configure(ctx, &theme).unwrap();
             let mut ids = None;

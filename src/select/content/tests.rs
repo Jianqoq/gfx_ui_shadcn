@@ -24,7 +24,7 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
         let mut host = Host::build(ctx).unwrap();
         host.width(px(760.)).height(px(640.));
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let state = SelectState::new(Some("apple".to_owned()));
         host.select
             .configure(ctx, &state, SelectEvents::default())
@@ -84,7 +84,7 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
         assert!(opened.as_coeffs()[4] > 50.);
         theme
             .motion
-            .set(VisualTransition::Animated(Duration::from_millis(100)));
+            .set(MotionPolicy::Animated(Duration::from_millis(100)));
         state.open.set(false);
         frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
         assert_eq!(
@@ -97,7 +97,7 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
             opened,
             "exit paint must not jump to the neutral owner's origin"
         );
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
         assert_eq!(progress.get_val(), 0.);
     });
@@ -114,7 +114,7 @@ fn a_truly_empty_popup_finishes_layout_and_does_not_reinitialize_on_refill() {
         let mut host = Host::build(ctx).unwrap();
         host.width(px(760.)).height(px(360.));
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let state = SelectState::new(None::<String>);
         host.select
             .configure(ctx, &state, SelectEvents::default())

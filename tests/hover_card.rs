@@ -4,11 +4,11 @@ mod frames;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
-        animation::VisualTransition,
         build::{BuildContext, Widget},
         elements::{Rect, Text},
         layout::StyleExt,
         macros::component,
+        motion::MotionPolicy,
         prelude::*,
         semantics::SemanticRole,
         testing::with_build_context,
@@ -34,7 +34,7 @@ fn configure(
     calls: Rc<Cell<usize>>,
 ) -> gfx_ui::errors::Result<()> {
     let theme = Theme::default();
-    theme.motion.set(VisualTransition::Instant);
+    theme.motion.set(MotionPolicy::Instant);
     scene.root.width(px(960.0)).height(px(720.0));
     scene.card.configure::<Text, _>(
         ctx,
@@ -131,7 +131,7 @@ fn a_retained_open_card_updates_root_geometry_without_recreating_the_authored_bo
         let body = before.unique_node_by_automation_id("body").unwrap().id;
         let popup = before.unique_node_by_automation_id("popup").unwrap().bounds;
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         scene
             .card
             .configure::<Text, _>(

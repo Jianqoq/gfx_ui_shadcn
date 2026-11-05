@@ -211,9 +211,9 @@ fn multiple_bottom_captions_reserve_independent_space_and_keep_authored_order() 
 #[test]
 fn replacing_selected_sources_retires_the_old_color_binding_without_adding_actions() {
     with_build_context(|ctx| {
-        use gfx_ui_shadcn::gfx_ui::animation::VisualTransition;
+        use gfx_ui_shadcn::gfx_ui::motion::MotionPolicy;
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         let a = TableRowState::default();
         let b = TableRowState::default();
         let mut row = TableRow::build(ctx).unwrap();

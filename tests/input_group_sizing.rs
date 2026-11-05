@@ -4,11 +4,11 @@ mod font_context;
 use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     gfx_ui::{
-        animation::VisualTransition,
         build::Widget,
         elements::{Rect, Text},
         layout::StyleExt,
         macros::component,
+        motion::MotionPolicy,
         prelude::*,
         testing::settled_semantic_snapshot,
         var::StateCell,
@@ -46,7 +46,7 @@ fn control_case(width: f32, normal: f32, style: Style) {
             // Match a real mounted window: viewport is known before the editor is configured.
             settled_semantic_snapshot(scene.as_mut(), ctx, (width, 540.0)).unwrap();
             let theme = Theme::new(Mode::Light, style);
-            theme.motion.set(VisualTransition::Instant);
+            theme.motion.set(MotionPolicy::Instant);
             scene.group.configure(ctx, &theme).unwrap();
             scene.group.width(px(320.0));
             scene

@@ -9,12 +9,12 @@ use super::{
 use crate::{bindings::Bindings, owner::Owner, theme::Theme};
 use gfx_ui::{
     Color,
-    animation::VisualTransition,
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynChildren, Rect},
     layout::StyleExt,
     lib::taffy::Overflow,
     macros::{WidgetTrace, component},
+    motion::MotionPolicy,
     prelude::*,
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
@@ -260,10 +260,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             });
         let motion = theme.motion.clone();
         let policy = self.bindings.cell([motion.dependency()], move || {
-            if aligned || motion.get_val() == VisualTransition::Instant {
-                VisualTransition::Instant
+            if aligned || motion.get_val() == MotionPolicy::Instant {
+                MotionPolicy::Instant
             } else {
-                VisualTransition::Animated(Duration::from_millis(100))
+                MotionPolicy::Animated(Duration::from_millis(100))
             }
         });
         self.progress = crate::motion::bind_with_easing(
@@ -272,7 +272,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             &self.bindings,
             target.as_state(),
             policy.as_state(),
-            crate::motion::css_ease,
+            crate::motion::CSS_EASE,
         );
         let l = Rc::downgrade(&lifecycle);
         self.bindings.watch(&self.progress, move |p| {

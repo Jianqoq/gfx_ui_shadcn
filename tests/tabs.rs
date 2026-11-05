@@ -5,8 +5,8 @@ mod fixture;
 mod frames;
 use gfx_ui_shadcn::{
     gfx_ui::{
-        animation::VisualTransition,
         build::Widget,
+        motion::MotionPolicy,
         semantics::SemanticRole,
         testing::with_build_context,
         var::{State, StateCell},
@@ -17,7 +17,7 @@ use gfx_ui_shadcn::{
 use std::{cell::RefCell, rc::Rc};
 fn theme() -> Theme {
     let t = Theme::default();
-    t.motion.set(VisualTransition::Instant);
+    t.motion.set(MotionPolicy::Instant);
     t
 }
 #[test]

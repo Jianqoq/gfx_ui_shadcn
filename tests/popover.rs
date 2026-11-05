@@ -347,9 +347,7 @@ fn retained_popover_reconfiguration_updates_host_geometry_without_replacing_the_
         let mut scene = RetainedScene::build(ctx).unwrap();
         let state = PopoverState::new(true);
         let theme = Theme::default();
-        theme
-            .motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         scene.root.width(px(900.0)).height(px(700.0));
         scene
             .popup

@@ -1,5 +1,5 @@
 use gfx_ui_shadcn::{
-    gfx_ui::animation::VisualTransition,
+    gfx_ui::motion::MotionPolicy,
     gfx_ui::{
         build::Widget,
         elements::{Rect, Text},
@@ -91,7 +91,7 @@ fn all_group_button_sizes_match_official_source_intrinsic_dimensions() {
             with_build_context(|ctx| {
                 ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
                 let theme = Theme::new(Mode::Light, style);
-                theme.motion.set(VisualTransition::Instant);
+                theme.motion.set(MotionPolicy::Instant);
                 let mut scene = ButtonScene::build(ctx).unwrap();
                 scene
                     .root

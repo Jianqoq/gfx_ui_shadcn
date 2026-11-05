@@ -43,9 +43,7 @@ pub struct Case {
 }
 impl Case {
     pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<()> {
-        theme
-            .motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         self.root
             .width(pct(100.))
             .height(pct(100.))

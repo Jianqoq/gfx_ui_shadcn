@@ -3,12 +3,12 @@ use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps},
     gfx_ui::{
         self,
-        animation::VisualTransition,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
         layout::StyleExt,
         macros::{app, component},
+        motion::MotionPolicy,
         prelude::*,
         text::TextWeight,
         var::StateCell,
@@ -42,7 +42,7 @@ impl Panel {
         &mut self,
         ctx: &mut BuildContext,
         mode: Mode,
-        motion: &StateCell<VisualTransition>,
+        motion: &StateCell<MotionPolicy>,
         visible: &StateCell<bool>,
         prefix: &str,
     ) -> anyhow::Result<()> {
@@ -114,7 +114,7 @@ struct Loading {
 impl WidgetInit for Loading {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
-        let motion = StateCell::new(VisualTransition::Animated(Duration::from_millis(150)));
+        let motion = StateCell::new(MotionPolicy::Animated(Duration::from_millis(150)));
         let visible = StateCell::new(true);
         self.root
             .color(gfx_ui::Color::WHITE)
@@ -157,9 +157,9 @@ impl WidgetInit for Loading {
             },
             ButtonEvents::new(move |_| {
                 motion.set(if motion.get_val().duration().is_some() {
-                    VisualTransition::Instant
+                    MotionPolicy::Instant
                 } else {
-                    VisualTransition::Animated(Duration::from_millis(150))
+                    MotionPolicy::Animated(Duration::from_millis(150))
                 });
                 Ok(())
             }),

@@ -184,7 +184,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
         let theme = Theme::new(mode, style);
         theme
             .motion
-            .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+            .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
         let cases = cases.clone();
         root.handle()
             .push_with::<DynChildren, _>(move |column, ctx| {

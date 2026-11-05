@@ -4,11 +4,11 @@ mod frames;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
-        animation::VisualTransition,
         build::{BuildContext, Widget},
         elements::{Rect, Text},
         layout::StyleExt,
         macros::component,
+        motion::MotionPolicy,
         prelude::*,
         testing::with_build_context,
         var::StateCell,
@@ -37,7 +37,7 @@ fn configure(
     events: TooltipEvents,
 ) -> gfx_ui::errors::Result<()> {
     let theme = Theme::default();
-    theme.motion.set(VisualTransition::Instant);
+    theme.motion.set(MotionPolicy::Instant);
     scene.root.width(px(640.0)).height(px(480.0));
     scene.tip.configure::<Text, _>(
         ctx,
@@ -118,7 +118,7 @@ fn untriggered_factories_are_lazy_and_live_anchor_updates_keep_the_authored_body
         let count = Rc::new(Cell::new(0));
         let seen = count.clone();
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         scene.root.width(px(640.0)).height(px(480.0));
         scene
             .tip
@@ -281,7 +281,7 @@ fn nonhoverable_tooltip_portals_keep_their_text_and_focus_semantics_without_inte
         let state = TooltipState::new(true);
         let no_hover = StateCell::new(false);
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         configure(scene.as_mut(), ctx, &state, TooltipEvents::default()).unwrap();
         scene
             .tip
@@ -418,7 +418,7 @@ fn retained_tooltip_roots_rebind_position_and_optional_viewport_without_recreati
         let count = Rc::new(Cell::new(0));
         let calls = count.clone();
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         scene
             .tip
             .configure::<Text, _>(

@@ -28,7 +28,7 @@ fn gap(ctx: &mut BuildContext, attributes: Attributes) -> f32 {
     let theme = Theme::default();
     theme
         .motion
-        .set(gfx_ui_shadcn::gfx_ui::animation::VisualTransition::Instant);
+        .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
     group.root.configure(ctx, &theme).unwrap();
     group.root.width(px(480.));
     group

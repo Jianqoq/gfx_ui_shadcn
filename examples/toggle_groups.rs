@@ -4,13 +4,13 @@ use gfx_ui_shadcn::{
     checkable::ChangeDecision,
     gfx_ui::{
         self,
-        animation::VisualTransition,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
         input::{Key, NamedKey},
         layout::StyleExt,
         macros::{app, component},
+        motion::MotionPolicy,
         prelude::*,
         semantics::SemanticRole,
         text::TextWeight,
@@ -140,7 +140,7 @@ impl Panel {
         prefix: &str,
     ) -> anyhow::Result<()> {
         self.theme.tokens.set(Tokens::neutral(mode));
-        self.theme.motion.set(VisualTransition::Instant);
+        self.theme.motion.set(MotionPolicy::Instant);
         if std::env::var_os("SHADCN_VEGA").is_some() {
             self.theme.style.set(Style::Vega)
         }

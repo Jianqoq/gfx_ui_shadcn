@@ -126,9 +126,7 @@ impl Panel {
         style: Style,
     ) -> anyhow::Result<()> {
         let theme = Theme::new(mode, style);
-        theme
-            .motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
+        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         self.root
             .width(pct(50.0))
             .height(pct(100.0))

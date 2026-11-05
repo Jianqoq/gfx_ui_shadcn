@@ -1,10 +1,13 @@
 //! Physical mounting and source CSS keyframes are independent of the logical Item value.
 use super::{AccordionContentStatus, model::Model};
 use gfx_ui::{
-    animation::{PropertyAnimationTrigger, VisualTransition, property::Keyframe},
     build::BuildContext,
     elements::DynMutationOutcome,
     lib::taffy::Dimension,
+    motion::{
+        Ease, MotionPolicy,
+        binding::{NumberMotion, property::Keyframe},
+    },
     var::StateCell,
 };
 use std::{
@@ -22,7 +25,7 @@ pub(super) struct Lifecycle {
     pub visible: StateCell<bool>,
     pub height: StateCell<Dimension>,
     pub progress: Cell<f32>,
-    pub animation: RefCell<Option<PropertyAnimationTrigger>>,
+    pub animation: RefCell<Option<NumberMotion>>,
     epoch: Cell<u64>,
     sampled_epoch: Cell<u64>,
     completed: Cell<Option<u64>>,
@@ -57,8 +60,8 @@ impl Model {
         let weak = self.context();
         let done = self.context();
         let (id, trigger) = ctx
-            .animation_manager
-            .builder(self.0.owner, Duration::from_millis(200))
+            .motion_manager
+            .binding(self.0.owner, Duration::from_millis(200))
             .property(
                 [
                     Keyframe {
@@ -90,7 +93,7 @@ impl Model {
                 }
             })
             .build_with_trigger();
-        ctx.animation_manager.pause_animation(id);
+        ctx.motion_manager.pause_animation(id);
         self.0.lifecycle.animation.replace(Some(trigger));
     }
     fn cancel(&self) {
@@ -125,7 +128,7 @@ impl Model {
         // paths must consume the same first-open/search flags; otherwise initially open panels
         // accidentally start a keyframe from the measurement path before the next prepare.
         let skip = l.initial_open.replace(false) | l.skip_open.replace(false);
-        if self.0.theme.motion.get_val() == VisualTransition::Instant || skip {
+        if self.0.theme.motion.get_val() == MotionPolicy::Instant || skip {
             self.open_idle();
         } else if l.natural.get().is_some() {
             self.start(true);
@@ -150,7 +153,7 @@ impl Model {
         self.apply_height();
         if let Some(track) = l.animation.borrow().as_ref() {
             track.animate(
-                |time| crate::motion::ease(time, 0.0, 0.58),
+                Ease::CubicBezier(0.0, 0.0, 0.58, 1.0),
                 Duration::from_millis(200),
                 Duration::ZERO,
                 [
@@ -228,7 +231,7 @@ impl Model {
         if !l.observed.replace(true) {
             l.initial_open.set(reading.open);
         }
-        let instant = self.0.theme.motion.get_val() == VisualTransition::Instant;
+        let instant = self.0.theme.motion.get_val() == MotionPolicy::Instant;
         match l.phase.get() {
             AccordionContentStatus::Failed => {
                 if !reading.open {

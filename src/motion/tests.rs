@@ -12,7 +12,7 @@ fn timing_curve_matches_css_and_is_monotonic() {
 #[test]
 fn retargeting_starts_from_current_paint_and_shortens_a_reversal() {
     let track = Track::new(0.0f32);
-    let policy = VisualTransition::Animated(Duration::from_millis(100));
+    let policy = MotionPolicy::Animated(Duration::from_millis(100));
     assert_eq!(
         track.retarget(10.0, policy),
         Some(Duration::from_millis(100))
@@ -23,7 +23,7 @@ fn retargeting_starts_from_current_paint_and_shortens_a_reversal() {
     assert_eq!(track.value.get_val(), 5.0);
     track.sample(1.0);
     assert_eq!(track.value.get_val(), 0.0);
-    assert_eq!(track.retarget(20.0, VisualTransition::Instant), None);
+    assert_eq!(track.retarget(20.0, MotionPolicy::Instant), None);
     assert_eq!(track.value.get_val(), 20.0);
 }
 #[test]
@@ -48,13 +48,13 @@ fn reactive_instant_mode_and_retirement_cancel_pending_motion() {
         let root = Rect::build(ctx).unwrap();
         let scope = Bindings::default();
         let source = StateCell::new(0.0f32);
-        let policy = StateCell::new(VisualTransition::Animated(Duration::from_millis(100)));
+        let policy = StateCell::new(MotionPolicy::Animated(Duration::from_millis(100)));
         let output = bind(ctx, root.id(), &scope, &source, &policy);
         source.set(10.0);
         assert_eq!(output.get_val(), 0.0);
-        policy.set(VisualTransition::Instant);
+        policy.set(MotionPolicy::Instant);
         assert_eq!(output.get_val(), 10.0);
-        ctx.animation_manager.update_animations().unwrap();
+        ctx.motion_manager.update_animations().unwrap();
         assert_eq!(output.get_val(), 10.0);
         scope.clear();
         source.set(20.0);
@@ -96,4 +96,66 @@ fn colors_match_the_actual_pinned_breadcrumb_browser_transition_curves() {
             }
         }
     }
+}
+
+#[test]
+fn native_motion_uses_authored_css_retargets_displayed_paint_and_reuses_its_owner_slot() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let scope = Bindings::default();
+        let source = StateCell::new(0.0_f32);
+        let policy = StateCell::new(MotionPolicy::Animated(Duration::from_millis(100)));
+        let output = bind(ctx, root.id(), &scope, &source, &policy);
+        source.set(10.);
+        ctx.motion_manager.update_animations().unwrap();
+        let ids = ctx.motion_manager.get_component_animations(&root.id());
+        assert_eq!(ids.len(), 1);
+        let id = ids[0];
+        assert_eq!(ctx.motion_manager.get(id).unwrap().easing, STANDARD);
+        ctx.motion_manager.pause_animation(id);
+        ctx.motion_manager
+            .get_mut(id)
+            .unwrap()
+            .seek(Duration::from_millis(50));
+        ctx.motion_manager.update_animations().unwrap();
+        let displayed = output.get_val();
+        assert!((displayed - 7.755_613).abs() < 0.000_1);
+        source.set(0.);
+        assert_eq!(output.get_val(), displayed);
+        ctx.motion_manager.update_animations().unwrap();
+        let duration = ctx.motion_manager.get(id).unwrap().duration;
+        assert!((duration.as_secs_f64() - f64::from(displayed) / 100.).abs() < 0.000_01);
+        ctx.motion_manager.get_mut(id).unwrap().seek(duration);
+        ctx.motion_manager.update_animations().unwrap();
+        assert_eq!(output.get_val(), 0.);
+        assert!(!ctx.motion_manager.has_running_animations());
+        assert_eq!(ctx.motion_manager.get_component_animations(&root.id()), ids);
+    });
+}
+
+#[test]
+fn native_owner_removal_cancels_running_motion_and_detaches_reactive_retargets() {
+    with_build_context(|ctx| {
+        let root = Rect::build(ctx).unwrap();
+        let scope = Bindings::default();
+        scope.attach(ctx, root.id()).unwrap();
+        let source = StateCell::new(0.0_f32);
+        let policy = StateCell::new(MotionPolicy::Animated(Duration::from_millis(100)));
+        let output = bind(ctx, root.id(), &scope, &source, &policy);
+        source.set(10.);
+        ctx.motion_manager.update_animations().unwrap();
+        assert!(ctx.motion_manager.has_running_animations());
+        ctx.remove(root.id()).unwrap();
+        let last = output.get_val();
+        policy.set(MotionPolicy::Instant);
+        source.set(20.);
+        ctx.motion_manager.update_animations().unwrap();
+        assert_eq!(output.get_val(), last);
+        assert!(
+            ctx.motion_manager
+                .get_component_animations(&root.id())
+                .is_empty()
+        );
+        assert!(!ctx.motion_manager.has_running_animations());
+    });
 }

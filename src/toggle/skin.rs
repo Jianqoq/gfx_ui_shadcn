@@ -9,11 +9,11 @@ use crate::{
 };
 use gfx_ui::{
     Brush, Color,
-    animation::VisualTransition,
     build::{BuildContext, Widget},
     elements::SvgDocument,
     layout::StyleExt,
     lib::taffy::Dimension,
+    motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow},
     semantics::SemanticRole,
@@ -298,7 +298,7 @@ impl Toggle {
             self.bindings
                 .cell([policy.dependency(), style.dependency()], move || {
                     if style.get_val() == Style::Vega {
-                        VisualTransition::Instant
+                        MotionPolicy::Instant
                     } else {
                         policy.get_val()
                     }

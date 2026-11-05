@@ -402,11 +402,8 @@ impl WidgetInit for Groups {
         let light = Theme::default();
         let dark = Theme::default();
         dark.set_mode(Mode::Dark);
-        light
-            .motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
-        dark.motion
-            .set(gfx_ui::animation::VisualTransition::Instant);
+        light.motion.set(gfx_ui::motion::MotionPolicy::Instant);
+        dark.motion.set(gfx_ui::motion::MotionPolicy::Instant);
         if std::env::var_os("SHADCN_VEGA").is_some() {
             light.style.set(Style::Vega);
             dark.style.set(Style::Vega);

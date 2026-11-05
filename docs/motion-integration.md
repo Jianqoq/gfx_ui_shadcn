@@ -9,8 +9,8 @@ published separately and consumed through an ordinary Git revision.
 The dependency direction can remain `gfx_ui -> gfx_motion`; the independent motion crate
 must not depend on UI or OS types. A `Motion<W>` adapter belongs in the UI layer. Do not
 introduce a `#[motion]` attribute. Native nodes retain identity and window-local ownership.
-The private port currently pins published Core `eddf6e52c9565fd1fc32ee20d407ae3c7f10d0ac`;
-new APIs require a published commit before updating that ordinary Git dependency.
+The exact published Core revision is declared in `Cargo.toml`; no local path override is
+required. Core depends on a separately pinned, independent `gfx_motion` repository.
 
 Required integration semantics:
 
@@ -36,20 +36,25 @@ Motion builds should use a separate target directory to avoid shared Cargo artif
 
 ## Motion driver migration
 
-The component library will use Motion through ordinary native Rust APIs. The current
-`src/motion.rs` is a CSS-transition adapter over the pinned Core timeline; it is not
-an integration with the new `gfx_motion` runtime yet. Replace its driver after the
-native API is published, then update the ordinary Core Git pin and rerun acceptance.
-Component CSS rules remain the authority for durations, timing functions, reversal
-shortening, displayed-value retargeting and premultiplied OKLab color interpolation.
+All animation execution now uses `gfx_ui::motion` and its `binding` API, backed by the
+independent `gfx_motion` crate. This replaces the retired Core animation module in shared
+transitions, decorative cycles and Dialog/Accordion retained exits. `Theme.motion` uses
+`MotionPolicy`; owner-scoped `NumberMotion` controls reuse one binding and submit commands
+to the native window frame phase. No component clock or alternate easing solver remains.
 
-The migration includes the shared transition adapter, repeating decorative cycles,
-and Dialog/Accordion exit retention. It needs reusable owner-scoped controls,
-cancellation, repeat policy and isolated completion notifications. Preserve existing
-animation behavior while replacing the driver; do not introduce component timers or
-parallel animation runtimes. `Theme.motion` policy and native automation's presented
-completion barrier must migrate with the bindings rather than becoming stale shims.
+Authored CSS curves are explicit `Ease::CubicBezier` values. Tailwind's standard curve is
+(.4,0,.2,1); CSS ease is (.25,.1,.25,1); Accordion uses (0,0,.58,1). The shared transition
+adapter retains CSS reversal shortening, displayed-value retargeting and premultiplied
+OKLab interpolation. Sheet popup and overlay keep their distinct durations. Repeating
+cycles stop with visibility/reduced-motion policy, reconfigure without allocating another
+binding, and retire with the real owner. Dialog/Accordion completion remains isolated to
+the accepted transition and participates in the same presented-completion/idle barrier.
 
+This fixes the driver dependency at its source; old animation interfaces and polynomial
+aliases are not retained. Regression/semantic tests exercise real native binding output,
+CSS reversal duration, completion scheduling, owner removal, repeated cycles, instant
+mode, browser color oracles and popup/Accordion lifecycle semantics. Source-installed
+components use the same bundled implementation and exact published renderer revision.
 
 ## Published pointer buttons integration
 
@@ -130,8 +135,7 @@ The independent Motion work confirms support for explicit f64 parameters through
 `Ease::Custom(fn(f64) -> f64)`. The shadcn CSS adapter must pass its pinned CSS
 curves explicitly; generic Motion EaseInOut is not a replacement for the authored
 Tailwind curve. No legacy easing functions or old polynomial aliases are a
-correctness/compatibility reference. The new interface is still unpublished and
-the formal ordinary Git dependency remains unchanged until a release SHA exists.
+correctness/compatibility reference. These interfaces are published and used by the native transition adapter.
 
 
 ## Pointer-only inheritance and CSS interpolation contract — 2026-11-04
@@ -145,8 +149,7 @@ The Motion work confirms an unpublished BrushTrack::with_interpolator hook takin
 `fn(&Brush, &Brush, f64) -> Result<Brush, BrushInterpolationError>`. Explicit CSS
 premultiplied OKLab interpolation must remain selected by the CSS adapter rather
 than being replaced by Motion's default color algorithm. Local progress/easing
-stays f64 and retargeting retains the selected mixer. This is an agreed interface,
-not a claim that the new Motion runtime has been published or integrated yet.
+stays f64 and retargeting retains the selected mixer. The transition adapter selects premultiplied OKLab explicitly and executes on Motion.
 
 The formal Core pin also includes cursor/availability/pointer-policy invalidation
 through CommonFlag::POINTER_DIRTY (common dirty bit 4). This is metadata-only

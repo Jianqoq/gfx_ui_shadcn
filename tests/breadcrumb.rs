@@ -178,7 +178,7 @@ fn a_retained_page_cannot_be_reconfigured_in_another_window_or_after_removal() {
 fn an_inherited_parent_color_can_change_without_reconfiguring_links_or_decorations() {
     use gfx_ui_shadcn::gfx_ui::{
         Brush, Color,
-        animation::VisualTransition,
+        motion::MotionPolicy,
         text::{TextColorScope, TextStyle},
         var::State,
     };
@@ -186,7 +186,7 @@ fn an_inherited_parent_color_can_change_without_reconfiguring_links_or_decoratio
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
         let mut scene = fixture::Scene::build(ctx).unwrap();
         let theme = Theme::default();
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         scene.configure(ctx, &theme).unwrap();
         let color = State::new(TextStyle {
             color: Some(Brush::Solid(Color::rgb(180, 35, 24))),

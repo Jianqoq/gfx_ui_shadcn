@@ -6,49 +6,30 @@ use crate::{
 };
 use gfx_ui::{
     Color,
-    animation::{VisualTransition, property::Keyframe},
     build::BuildContext,
     ids::ElementId,
+    motion::{Ease, MotionPolicy, binding::property::Keyframe},
     var::StateCell,
 };
 use std::{cell::Cell, rc::Rc, time::Duration};
 
-/// Tailwind's default cubic-bezier(.4, 0, .2, 1), solved in time rather than treating x as its parameter.
+/// Authored CSS curves, executed by Motion's f64 easing implementation.
+pub(crate) const STANDARD: Ease = Ease::CubicBezier(0.4, 0.0, 0.2, 1.0);
+pub(crate) const CSS_EASE: Ease = Ease::CubicBezier(0.25, 0.1, 0.25, 1.0);
 pub(crate) fn standard(time: f32) -> f32 {
-    ease(time, 0.4, 0.2)
+    sample_curve(STANDARD, time)
 }
-
-/// Cubic timing with horizontal endpoint tangents and the supplied x control points.
 pub(crate) fn ease(time: f32, first: f64, second: f64) -> f32 {
-    cubic_bezier(time, first, 0.0, second, 1.0)
+    sample_curve(Ease::CubicBezier(first, 0.0, second, 1.0), time)
 }
-/// CSS animation's default `ease`, distinct from Tailwind's color-transition curve.
+#[cfg(test)]
 pub(crate) fn css_ease(time: f32) -> f32 {
-    cubic_bezier(time, 0.25, 0.1, 0.25, 1.0)
+    sample_curve(CSS_EASE, time)
 }
-fn cubic_bezier(time: f32, first: f64, first_y: f64, second: f64, second_y: f64) -> f32 {
-    if !time.is_finite() {
-        return time;
-    }
-    if time <= 0.0 {
-        return 0.0;
-    }
-    if time >= 1.0 {
-        return 1.0;
-    }
-    let time = f64::from(time);
-    let (mut lo, mut hi) = (0.0_f64, 1.0_f64);
-    for _ in 0..24 {
-        let u = (lo + hi) * 0.5;
-        let x = 3.0 * first * (1.0 - u).powi(2) * u + 3.0 * second * (1.0 - u) * u * u + u * u * u;
-        if x < time {
-            lo = u;
-        } else {
-            hi = u;
-        }
-    }
-    let u = (lo + hi) * 0.5;
-    (3.0 * (1.0 - u).powi(2) * u * first_y + 3.0 * (1.0 - u) * u * u * second_y + u * u * u) as f32
+fn sample_curve(curve: Ease, time: f32) -> f32 {
+    curve
+        .sample(f64::from(time))
+        .expect("finite CSS progress and valid authored curve") as f32
 }
 
 pub(crate) trait Value: Copy + PartialEq + 'static {
@@ -149,7 +130,7 @@ impl<T: Value> Track<T> {
         self.value
             .set_if_changed(T::sample(self.ramp.get(), progress));
     }
-    fn retarget(&self, next: T, transition: VisualTransition) -> Option<Duration> {
+    fn retarget(&self, next: T, transition: MotionPolicy) -> Option<Duration> {
         let current = self.value.get_val();
         let factor = if next == self.adjusted_start.get() {
             (self.progress.get() * self.factor.get() + 1.0 - self.factor.get())
@@ -185,23 +166,23 @@ pub(crate) fn bind<T: Value>(
     owner: ElementId,
     scope: &Bindings,
     source: &StateCell<T>,
-    transition: &StateCell<VisualTransition>,
+    transition: &StateCell<MotionPolicy>,
 ) -> StateCell<T> {
-    bind_with_easing(ctx, owner, scope, source, transition, standard)
+    bind_with_easing(ctx, owner, scope, source, transition, STANDARD)
 }
 pub(crate) fn bind_with_easing<T: Value>(
     ctx: &mut BuildContext,
     owner: ElementId,
     scope: &Bindings,
     source: &StateCell<T>,
-    transition: &StateCell<VisualTransition>,
-    easing: fn(f32) -> f32,
+    transition: &StateCell<MotionPolicy>,
+    easing: Ease,
 ) -> StateCell<T> {
     let track = Rc::new(Track::new(source.get_val()));
     let frame = track.clone();
     let (id, trigger) = ctx
-        .animation_manager
-        .builder(owner, Duration::ZERO)
+        .motion_manager
+        .binding(owner, Duration::ZERO)
         .property(
             [
                 Keyframe {
@@ -217,7 +198,7 @@ pub(crate) fn bind_with_easing<T: Value>(
         )
         .build_with_trigger();
     // Reactive motion can be enabled later; the reusable slot stays paused until a target changes.
-    ctx.animation_manager.pause_animation(id);
+    ctx.motion_manager.pause_animation(id);
     let inputs = scope.cell([source.dependency(), transition.dependency()], {
         let source = source.clone();
         let transition = transition.clone();

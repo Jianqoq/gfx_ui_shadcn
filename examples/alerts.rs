@@ -6,12 +6,12 @@ use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
     gfx_ui::{
         self,
-        animation::VisualTransition,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{DynSlot, Rect, Text},
         layout::StyleExt,
         macros::{app, component},
+        motion::MotionPolicy,
         prelude::*,
         text::TextWeight,
     },
@@ -127,7 +127,7 @@ impl Panel {
     ) -> anyhow::Result<()> {
         let theme = Theme::default();
         theme.set_mode(mode);
-        theme.motion.set(VisualTransition::Instant);
+        theme.motion.set(MotionPolicy::Instant);
         if std::env::var_os("SHADCN_VEGA").is_some() {
             theme.style.set(Style::Vega);
         }
