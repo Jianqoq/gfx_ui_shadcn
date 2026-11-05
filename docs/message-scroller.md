@@ -196,10 +196,10 @@ Instant policy. Unchanged sources remain a no-op; replacing visual sources rebin
 subscriptions and preserves controller layout, anchor handling and scroll history. A genuinely
 new provider retires held requests and measurements from the previous context.
 
-Actual thumb gestures also exposed a Core root: first-move recognition coordinates were used
-instead of the retained pointer-down coordinates. The independent renderer fix is published as
-`18b716b305bcdcfce47dae6f5fc67894b5e3c52a` on `codex/scrollbar-press-origin`; this crate pins
-that immutable revision in both dependency declaration and lockfile. Both axes now produce the
+Actual thumb gestures showed that the renderer started measuring the drag on the first move.
+Commit `18b716b305bcdcfce47dae6f5fc67894b5e3c52a` fixes the origin at pointer-down. The dependency
+and lockfile pin renderer merge `b46929979e46bb45311b1b13ca3f9bec1d9d4a8c`, which includes that fix
+and the Motion parity fixes from `78aaea93`. Both axes now produce the
 same distance for the same gesture regardless of recognition event spacing. Core's actual drag
 algorithm regression failed before the fix; its 1,645 release unit/integration tests, four doc
 tests, format and strict Clippy passed afterward. No component offset compensation was added.
