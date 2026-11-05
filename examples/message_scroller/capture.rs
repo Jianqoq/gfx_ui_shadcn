@@ -1,6 +1,6 @@
 use gfx_ui_shadcn::gfx_ui::{
     automation::UiAutomation,
-    input::{Key, NamedKey},
+    input::{Key, MouseButton, NamedKey},
     semantics::AutomationValue,
 };
 use serde_json::{Value, json};
@@ -45,6 +45,52 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.move_mouse((890., 640.)).await?;
     let mut phases = Vec::new();
     phase(&ui, "default", 352., &mut phases).await?;
+    ui.move_mouse((284., 54.)).await?;
+    phase(&ui, "button-hover", 352., &mut phases).await?;
+    ui.mouse_down(MouseButton::Left).await?;
+    phase(&ui, "button-pressed", 352., &mut phases).await?;
+    ui.mouse_up(MouseButton::Left).await?;
+    ui.render_frame().await?;
+    let pressed_snapshot = ui.semantics_snapshot().await?;
+    anyhow::ensure!(
+        pressed_snapshot
+            .unique_node_by_automation_id("scroller-button-start")
+            .is_none(),
+        "Exiting Start remained in the accessibility tree"
+    );
+    phase(&ui, "button-clicked", 0., &mut phases).await?;
+    ui.move_mouse((890., 640.)).await?;
+    ui.find_by_id("scroller-viewport").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    anyhow::ensure!(
+        ui.find_by_id("scroller-button-end")
+            .await?
+            .is_focused()
+            .await?,
+        "Tab skipped active End"
+    );
+    phase(&ui, "button-keyboard", 0., &mut phases).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    phase(&ui, "button-space", 352., &mut phases).await?;
+    anyhow::ensure!(
+        ui.semantics_snapshot()
+            .await?
+            .unique_node_by_automation_id("scroller-button-end")
+            .is_none(),
+        "Exiting End remained in the accessibility tree"
+    );
+    ui.invoke_command("scroller.veto").await?;
+    ui.click((284., 54.), MouseButton::Left).await?;
+    phase(&ui, "button-veto", 352., &mut phases).await?;
+    anyhow::ensure!(
+        ui.find_by_id("scroller-button-start")
+            .await?
+            .is_focused()
+            .await?,
+        "Veto cleared focus"
+    );
+    ui.invoke_command("scroller.veto").await?;
+    ui.move_mouse((890., 640.)).await?;
     for (name, position) in [
         ("start", 0.),
         ("middle", 144.),

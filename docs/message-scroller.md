@@ -1,6 +1,8 @@
 # Message Scroller native port
 
-Status: pending. Pinning behavior sources does not constitute a native implementation.
+The native Provider, Root, Viewport, Content, Item and Button are available in the crate.
+The source installer inventory still lists Message Scroller as pending while its remaining
+viewport behavior and acceptance work are open.
 
 The Base registry wrapper imports @shadcn/react/message-scroller. The package at the same
 immutable registry commit is @shadcn/react 0.3.1. Its exact Message Scroller implementation,
@@ -28,7 +30,7 @@ source/reference artifacts; Rust production code will not load React, JavaScript
 - Check geometry, IDs and state transitions before relying on pictures. Final acceptance also
   needs real input, scrollbar/overflow, prepend/streaming, native pixel and accessibility review.
 
-The component remains pending until its working native parts and semantic/native evidence exist.
+Full acceptance requires the parts, their behavior and the native evidence together.
 
 ## Actual browser oracle
 
@@ -184,10 +186,8 @@ and light/dark. Extra wheel/Home/End phases exercise real native event routing.
 `tools/compare_message_scroller_viewports.py` checks original PNG hashes and explicit scope; this is
 not a full-component approval. The archived results are in `message-scroller-viewport-native.json`.
 
-Floating Button, full reactive public hook equivalents, bottom fade, horizontal overflow and
-pending-paint visibility still need completion and native acceptance. Message Scroller remains
-pending and is not installed by the source CLI. The 64-component full port and App migration are
-still incomplete.
+This viewport checkpoint preceded the floating Button and reactive subscriptions below.
+Bottom fade, horizontal overflow and pending-paint visibility remain open.
 
 
 Reapplying a Viewport with the same provider now distinguishes provider identity from live theme
@@ -228,6 +228,53 @@ cover wheel, Home/End, full thumb travel and mid-Motion interruption, with four 
 completions. Each run records an observed intermediate Motion position, final binary SHA-256,
 original PNG SHA-256 and the relevant native source/dependency fingerprints.
 
-These numbers prove the documented viewport checkpoint only. They do not promote Message Scroller
-or the full library to verified. The source inventory remains 46 in progress, 18 pending and zero
-fully verified; App replacement and legacy component retirement still require the complete port.
+These numbers describe the earlier viewport run. The report now includes the floating Button
+checkpoint below. The source inventory remains at 46 in progress, 18 pending and zero fully
+verified. App replacement and legacy component retirement still require the complete port.
+
+
+## Floating Button and reactive subscriptions
+
+The native MessageScrollerButton places its caller-owned view in an absolute centering frame.
+The frame is transparent to Source parent selectors. The view owns its native hit, focus,
+accessibility and data attributes. The built-in view reuses Button metrics, focus and variant
+recipes with the scroller's background, hover and border tokens. Start and End default to the
+same glyph with Start rotated around its measured icon box. They scroll smoothly by default.
+
+The shared native Motion tracks run the Source opacity, scale and vertical offset transitions.
+Entry uses 200ms cubic-bezier(0.23, 1, 0.32, 1) and exit uses 400ms
+cubic-bezier(0.7, 0, 0.84, 0). A separate offset contribution preserves the 1px press shift.
+A frame-size measurement sets the transform center. The transformed scene uses the already
+laid-out geometry. The theme's Instant policy applies the targets immediately.
+
+Once its edge becomes inactive, the view leaves the hit and accessibility trees and Tab order
+immediately. Its exit can still paint. The activation callback can veto the default scroll and
+retain focus. Custom native views can use render_state and wire activation to their own action.
+
+Provider watch_scrollable and watch_visibility publish the current snapshot and later changes.
+Their leases retire when dropped or when the native consumer unmounts. Visibility has an opt-in
+reader whose lifetime governs geometry scans. Subscribers receive a snapshot after the provider's
+model borrow ends, so application callbacks can reenter the component.
+
+Two failed-first native tests identified lifetime roots. Dropping the private frame's data provider
+too early removed the metadata that identifies the frame as Source-transparent. The Viewport and
+Button now retain those registrations for the life of the frame. A separately owned Button also
+retained an active edge after its Provider unmounted. Provider retirement now clears edge and
+visibility publication and rejects obsolete activation. The tests cover both real native layout
+and separate native owner removal.
+
+The browser button oracle records actual Nova/Vega light/dark geometry and computed styles for
+default, hover, press, click, Tab and Space. The native window capture matches the six phase
+positions and both button and glyph rectangles. The native scenario also checks immediate removal
+from the accessibility tree, Tab focus, Space activation and click veto. The scripts and frozen
+evidence are [browser capture](../reference/capture-message-scroller-button.mjs),
+[button oracle](../tests/fixtures/message-scroller-button-browser.json) and
+[native comparison](message-scroller-viewport-native.json).
+
+The final run passed 910 release tests with five existing upstream-layout ignores, plus format
+and strict all-target Clippy. Four real windows produced 80 original PNGs. The viewport comparison
+covers 28 states and 380 rectangles. The floating-button comparison covers 24 states and 96
+button and glyph rectangles.
+
+Bottom fade, horizontal overflow, pending-paint visibility, long-transcript performance and
+broader visual and interaction acceptance remain open. Source installation remains pending.

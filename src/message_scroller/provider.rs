@@ -52,7 +52,10 @@ impl Drop for Lifetime {
         self.0.targets.borrow_mut().clear();
         self.0.geometries.borrow_mut().clear();
         self.0.active_viewport.set(None);
-        self.0.visibility.set(Visibility::default());
+        // Independently owned controls can outlive this provider. Clear edge availability
+        // so their focus and hit policies retire together with the command source.
+        self.0.edges.set_if_changed(Scrollable::default());
+        self.0.visibility.set_if_changed(Visibility::default());
     }
 }
 #[derive(Clone)]

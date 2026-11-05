@@ -41,7 +41,7 @@ impl Control {
                 !s.disabled && (self.pointer_pressed.get_val() || self.space_pressed.get_val())
         });
     }
-    fn cancel_press(&self) {
+    pub fn cancel_press(&self) {
         self.pointer_pressed.set_if_changed(false);
         self.space_pressed.set_if_changed(false);
         self.refresh_press();

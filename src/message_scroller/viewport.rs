@@ -55,6 +55,7 @@ pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrol
     _bindings: Bindings,
     configuration: Bindings,
     _data: data::Provider,
+    _host: data::Provider,
     attributes: State<data::Attributes>,
     reading: data::Reading,
     geometry: GeometryHandle,
@@ -120,7 +121,7 @@ fn build<C: Widget + StyleExt + 'static>(
         let attributes =
             State::new(data::Attributes::default().with("slot", "message-scroller-viewport"));
         data.bind(ctx, &attributes)?;
-        let _host = data::Provider::children_host(ctx, inner.body.inner.root.as_ref())?;
+        let host = data::Provider::children_host(ctx, inner.body.inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let configuration = Bindings::default();
@@ -176,6 +177,7 @@ fn build<C: Widget + StyleExt + 'static>(
             _bindings: bindings,
             configuration,
             _data: data,
+            _host: host,
             attributes,
             reading,
             geometry,

@@ -6,8 +6,8 @@ use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember, ring_radius},
     interaction::Control,
     motion,
-    style::button_colors,
-    theme::{FONT_FAMILY, Theme},
+    style::{ControlColors, Interaction, button_colors},
+    theme::{FONT_FAMILY, Theme, Tokens},
 };
 use gfx_ui::{
     Brush, Color,
@@ -41,6 +41,7 @@ pub struct ButtonProps<'a> {
     pub accessible_name: Option<&'a str>,
     pub has_popup: bool,
 }
+pub(crate) type ButtonPalette = fn(Tokens, Interaction, bool, ControlColors) -> ControlColors;
 pub type ButtonHandler = Rc<dyn Fn(&mut EventCtx<Activated>) -> anyhow::Result<()>>;
 #[derive(Default)]
 pub struct ButtonEvents {
@@ -105,6 +106,23 @@ impl Button {
         props: ButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_with_palette(ctx, theme, props, events, None)
+            .map(|_| ())
+    }
+
+    /// A composed button supplies its CSS palette and owns the outer press transform.
+    pub(crate) fn configure_with_palette(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonProps<'_>,
+        events: ButtonEvents,
+        palette: Option<ButtonPalette>,
+    ) -> gfx_ui::errors::Result<Control> {
+        let map_colors = move |tokens, variant, state, expanded, invalid| {
+            let colors = button_colors(tokens, variant, state, expanded, invalid);
+            palette.map_or(colors, |map| map(tokens, state, invalid, colors))
+        };
         if props.label.trim().is_empty()
             && props.accessible_name.is_none_or(|s| s.trim().is_empty())
         {
@@ -126,7 +144,7 @@ impl Button {
             .variant_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.variant));
-        let initial = button_colors(
+        let initial = map_colors(
             theme.tokens.get_val(),
             variant_source.get_val(),
             self.control.state.get_val(),
@@ -208,7 +226,7 @@ impl Button {
                 expanded.dependency(),
             ],
             move || {
-                button_colors(
+                map_colors(
                     tokens.get_val(),
                     variant.get_val(),
                     state.get_val(),
@@ -217,13 +235,17 @@ impl Button {
                 )
             },
         );
-        let colors = motion::bind(
-            ctx,
-            self.id(),
-            &self.bindings,
-            target.as_state(),
-            &theme.motion,
-        );
+        let colors = if palette.is_some() {
+            target.as_state().clone()
+        } else {
+            motion::bind(
+                ctx,
+                self.id(),
+                &self.bindings,
+                target.as_state(),
+                &theme.motion,
+            )
+        };
         let paint = |pick: fn(crate::style::ControlColors) -> Color| {
             let p = colors.clone();
             self.bindings
@@ -402,26 +424,31 @@ impl Button {
             &theme.motion,
         );
         self.surface.opacity(&opacity);
-        let state = self.control.state.clone();
-        let has_popup = props.has_popup;
-        let shift = self.bindings.cell([state.dependency()], move || {
-            if state.get_val().pressed && !state.get_val().disabled && !has_popup {
-                1.0
-            } else {
-                0.0
-            }
-        });
-        let shift = motion::bind(
-            ctx,
-            self.id(),
-            &self.bindings,
-            shift.as_state(),
-            &theme.motion,
-        );
-        self.root
-            .translate(&self.bindings.cell([shift.dependency()], move || {
-                gfx_ui::lib::peniko::kurbo::Affine::translate((0.0, f64::from(shift.get_val())))
-            }));
+        if palette.is_some() {
+            self.root
+                .translate(gfx_ui::lib::peniko::kurbo::Affine::IDENTITY);
+        } else {
+            let state = self.control.state.clone();
+            let has_popup = props.has_popup;
+            let shift = self.bindings.cell([state.dependency()], move || {
+                if state.get_val().pressed && !state.get_val().disabled && !has_popup {
+                    1.0
+                } else {
+                    0.0
+                }
+            });
+            let shift = motion::bind(
+                ctx,
+                self.id(),
+                &self.bindings,
+                shift.as_state(),
+                &theme.motion,
+            );
+            self.root
+                .translate(&self.bindings.cell([shift.dependency()], move || {
+                    gfx_ui::lib::peniko::kurbo::Affine::translate((0.0, f64::from(shift.get_val())))
+                }));
+        }
         self.root
             .semantic_role(SemanticRole::Button)
             .accessible_name(props.accessible_name.unwrap_or(props.label))
@@ -443,7 +470,7 @@ impl Button {
                 state.focused && !state.disabled
             });
         }
-        Ok(())
+        Ok(self.control.clone())
     }
 }
 impl ButtonGroupMember for Button {

@@ -19,3 +19,12 @@ mod native_tests;
 
 mod viewport;
 pub use viewport::MessageScrollerViewport;
+
+mod subscriptions;
+pub use subscriptions::MessageScrollerSubscription;
+
+mod button;
+pub use button::{
+    MessageScrollerButton, MessageScrollerButtonDirection, MessageScrollerButtonHandler,
+    MessageScrollerButtonProps, MessageScrollerButtonState,
+};

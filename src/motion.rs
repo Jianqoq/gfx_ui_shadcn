@@ -178,7 +178,22 @@ pub(crate) fn bind_with_easing<T: Value>(
     transition: &StateCell<MotionPolicy>,
     easing: Ease,
 ) -> StateCell<T> {
-    let track = Rc::new(Track::new(source.get_val()));
+    let inputs = scope.cell([source.dependency(), transition.dependency()], {
+        let source = source.clone();
+        let transition = transition.clone();
+        move || (source.get_val(), transition.get_val(), easing)
+    });
+    bind_target(ctx, owner, scope, inputs.as_state())
+}
+
+/// The target selects its authored easing and timing atomically with its value.
+pub(crate) fn bind_target<T: Value>(
+    ctx: &mut BuildContext,
+    owner: ElementId,
+    scope: &Bindings,
+    source: &StateCell<(T, MotionPolicy, Ease)>,
+) -> StateCell<T> {
+    let track = Rc::new(Track::new(source.get_val().0));
     let frame = track.clone();
     let (id, trigger) = ctx
         .motion_manager
@@ -199,14 +214,9 @@ pub(crate) fn bind_with_easing<T: Value>(
         .build_with_trigger();
     // Reactive motion can be enabled later; the reusable slot stays paused until a target changes.
     ctx.motion_manager.pause_animation(id);
-    let inputs = scope.cell([source.dependency(), transition.dependency()], {
-        let source = source.clone();
-        let transition = transition.clone();
-        move || (source.get_val(), transition.get_val())
-    });
     let output = track.value.clone();
     let watcher = trigger.clone();
-    scope.watch(inputs.as_state(), move |(next, policy)| {
+    scope.watch(source, move |(next, policy, easing)| {
         if let Some(duration) = track.retarget(next, policy) {
             watcher.animate(
                 easing,

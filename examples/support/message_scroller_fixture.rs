@@ -87,7 +87,7 @@ impl Rows {
         Ok(())
     }
 }
-#[component(hierarchy:root {scroller {viewport}})]
+#[component(hierarchy:root {scroller {viewport start end}})]
 pub struct Scene {
     #[child]
     pub root: Rect,
@@ -95,6 +95,10 @@ pub struct Scene {
     scroller: MessageScroller,
     #[child]
     viewport: MessageScrollerViewport,
+    #[child]
+    start: MessageScrollerButton,
+    #[child]
+    end: MessageScrollerButton,
     #[default(State::new(String::new()))]
     readout: State<String>,
 }
@@ -117,6 +121,37 @@ impl Scene {
         self.scroller.width(px(520.)).height(&height);
         self.viewport.apply(ctx, theme, &provider)?;
         self.viewport.inner.root.automation_id("scroller-viewport");
+        let veto = StateCell::new(false);
+        let allow = veto.clone();
+        self.start.configure(
+            ctx,
+            theme,
+            &provider,
+            MessageScrollerButtonProps {
+                direction: MessageScrollerButtonDirection::Start,
+                behavior: Behavior::Instant,
+                ..Default::default()
+            },
+            Some(Rc::new(move |_| Ok(!allow.get_val()))),
+        )?;
+        self.end.configure(
+            ctx,
+            theme,
+            &provider,
+            MessageScrollerButtonProps {
+                behavior: Behavior::Instant,
+                ..Default::default()
+            },
+            None,
+        )?;
+        self.start
+            .view_mut()
+            .root
+            .automation_id("scroller-button-start");
+        self.end
+            .view_mut()
+            .root
+            .automation_id("scroller-button-end");
         let content = self.viewport.content_mut();
         content.apply(ctx, &provider)?;
         content.root.pad(px(12.)).gap(px(8.));
@@ -126,6 +161,20 @@ impl Scene {
         record(ctx, &boxes, "root", self.scroller.as_mut())?;
         record(ctx, &boxes, "viewport", self.viewport.as_mut())?;
         record(ctx, &boxes, "rail", self.viewport.inner.rail.as_mut())?;
+        record(ctx, &boxes, "button-start", self.start.view_mut())?;
+        record(ctx, &boxes, "button-end", self.end.view_mut())?;
+        record(
+            ctx,
+            &boxes,
+            "button-start-glyph",
+            self.start.view_mut().leading.as_mut(),
+        )?;
+        record(
+            ctx,
+            &boxes,
+            "button-end-glyph",
+            self.end.view_mut().leading.as_mut(),
+        )?;
         let rows = Rows {
             handle,
             provider: provider.clone(),
@@ -140,7 +189,14 @@ impl Scene {
                 index == 3 || index == 7,
             )?;
         }
-        let mut commands = Vec::new();
+        let mut commands = vec![gfx_ui::Command::new(
+            "scroller.veto",
+            "Toggle Start action veto",
+            move |_| {
+                veto.set(!veto.get_val());
+                Ok(())
+            },
+        )];
         for name in ["start", "end", "middle", "nearest", "smooth-end", "unknown"] {
             let provider = provider.clone();
             commands.push(gfx_ui::Command::new(
