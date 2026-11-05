@@ -54,3 +54,50 @@ The native foundation must preserve that role without substituting atomic Status
 all 72 original PNGs. tests/fixtures/message-scroller-browser.json is the full numeric oracle;
 reference/capture-message-scroller.mjs and tools/check_message_scroller_source.py reproduce
 and verify it. This evidence remains Source-only and does not change the native pending status.
+
+## Native behavior foundation (parts still pending)
+
+The native geometry and controller are independent Rust modules, not JavaScript execution or
+layout replacements. Geometry consumes real measured direct-child boxes in source order.
+Element keys are native identity; optional data-message-id values do not collapse duplicates,
+anonymous rows, or replacement elements. Registered nested message targets can be resolved
+separately without changing direct-child prepend/append classification.
+
+The controller keeps the source's four modes and branch precedence: explicit queued jump,
+first content/opening, prepend restoration, appended anchor, same-count anchor change, then
+following. Resize is a separate input: growth of an existing reply must not masquerade as an
+added anchored turn. A positive tail-to-zero transition alone hands an anchor back to following;
+a tall turn that started with zero tail stays anchored. User input releases the held turn.
+Raw edge geometry controls follow release; the published End edge is masked while following
+so streamed chunks do not strobe the floating End button. Half-pixel tolerance is retained.
+
+Effects carry a native Start/End/Position request and source scroll behavior. The native adapter
+must install tail space before the physical viewport clamps the request, report actual scroll
+positions afterward, and execute temporal behavior through gfx_ui Motion. The controller owns
+no timers, clocks, render loop, layout engine, or animation sampler. Visibility work remains a
+separate opt-in query, never an unconditional per-frame transcript walk.
+
+Semantic/edge tests cover asynchronous target precedence, stale unregister, nested targets,
+prepend preservation/native anchoring no-op, single/batched turn anchors, interruption, tail
+handoff, changed opening, fractional drift, invalid-update atomicity, and all source alignments.
+A separate test replays the exact authored browser command sequence against all four actual
+browser windows (72 states). Only the captured intrinsic content/viewport bounds enter as
+measurements; expected positions, spacer sizes, edge flags, and visibility are assertions.
+
+This is not native visual acceptance. Root, Viewport, Content, Item, Button, provider lifetime,
+Motion wiring, real native input, and image/interaction comparison still need integration.
+The registry therefore remains pending and this entry is not offered by the source installer.
+
+The scroll synchronization API also receives the measured physical scroll extent, after the
+adapter installs tail space. A failed-first regression caught a 472px old extent being retained
+when the native viewport actually became 608px. Passing only the new offset would leave a stale
+maximum for later jumps. The fix replaces the measured extent atomically with the offset rather
+than deriving or guessing platform overflow; tests use the public synchronization API.
+
+Native integration must retain logical subpixel positions for intent/epsilon decisions. The
+current low-level ScrollController offset/watch_offset are painted, floored values, so they are
+not an adequate logical-position input to this controller. Verify a precise framework access
+path before wiring the viewport; do not compensate by rounding geometry or changing the epsilon.
+Publish initial pending-scroll visibility only after the native scroll effect is actually
+installed, with tail-space layout settled before clamping. Native window tests must catch
+initial flashes, resize/scrollbar interaction, and interruption during Motion playback.

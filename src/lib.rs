@@ -38,6 +38,7 @@ pub mod kbd;
 pub mod label;
 pub mod marker;
 pub mod message;
+pub mod message_scroller;
 mod motion;
 mod native_alias;
 pub mod native_select;
