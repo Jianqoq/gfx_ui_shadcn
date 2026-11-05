@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "example": "dialogs",
+      "style": "nova",
+      "mode": "light",
+      "kind": "modal",
+      "native_binary_sha256": "3fc6b83b2e9a2ef2c10f2660e0936fc2f900297c299a8af671f8d2196c2cc3ab",
+      "native_scenario_passed": true
+    },
+    {
+      "example": "dialogs",
+      "style": "nova",
+      "mode": "light",
+      "kind": "nonmodal",
+      "native_binary_sha256": "3fc6b83b2e9a2ef2c10f2660e0936fc2f900297c299a8af671f8d2196c2cc3ab",
+      "native_scenario_passed": true
+    },
+    {
+      "example": "dialogs",
+      "style": "vega",
+      "mode": "dark",
+      "kind": "modal",
+      "native_binary_sha256": "3fc6b83b2e9a2ef2c10f2660e0936fc2f900297c299a8af671f8d2196c2cc3ab",
+      "native_scenario_passed": true
+    },
+    {
+      "example": "dialogs",
+      "style": "vega",
+      "mode": "dark",
+      "kind": "nonmodal",
+      "native_binary_sha256": "3fc6b83b2e9a2ef2c10f2660e0936fc2f900297c299a8af671f8d2196c2cc3ab",
+      "native_scenario_passed": true
+    },
+    {
+      "example": "alert_dialogs",
+      "style": "nova",
+      "mode": "light",
+      "kind": "default",
+      "native_binary_sha256": "5258030c9901a50e150ac77195ca9365548a379a34f25b63b7601954201b51cd",
+      "native_scenario_passed": true
+    },
+    {
+      "example": "alert_dialogs",
+      "style": "vega",
+      "mode": "dark",
+      "kind": "default",
+      "native_binary_sha256": "5258030c9901a50e150ac77195ca9365548a379a34f25b63b7601954201b51cd",
+      "native_scenario_passed": true
+    }
+  ],
+  "full_component_parity": false
+}

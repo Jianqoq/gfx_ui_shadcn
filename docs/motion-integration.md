@@ -122,3 +122,13 @@ and transforms supply their own damage; group output/cache domains must retain
 all actual paint through consecutive alpha updates. Animation integration must
 preserve this contract and must not replace it with per-leaf alpha or layout-box
 masking.
+
+## Confirmed explicit easing migration contract — 2026-11-04
+
+The independent Motion work confirms support for explicit f64 parameters through
+`gfx_ui::motion::Ease::CubicBezier(0.4, 0.0, 0.2, 1.0)` and
+`Ease::Custom(fn(f64) -> f64)`. The shadcn CSS adapter must pass its pinned CSS
+curves explicitly; generic Motion EaseInOut is not a replacement for the authored
+Tailwind curve. No legacy easing functions or old polynomial aliases are a
+correctness/compatibility reference. The new interface is still unpublished and
+the formal ordinary Git dependency remains unchanged until a release SHA exists.

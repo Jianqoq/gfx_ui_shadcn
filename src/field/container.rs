@@ -104,7 +104,6 @@ impl FieldSet {
             });
         let output = self.context.disabled.clone();
         let descendants = self.availability.as_ref().unwrap().descendants();
-        let available = self.content.interaction_handle();
         let current = combined.as_state().clone();
         let source = current.clone();
         let active = Rc::new(Cell::new(true));
@@ -113,7 +112,8 @@ impl FieldSet {
         self.bindings.watch(&source, move |value| {
             // Descendant signals can reverse/rebind this fieldset while propagation is running.
             // Publish only the still-current value, after input state, with no later stale writes.
-            available.set_enabled(!value);
+            // HTML FieldSet disables native controls, not arbitrary span/div descendants.
+            // Native readers resolve this scope; actual portals establish their own boundary.
             descendants.set_if_changed(crate::fieldset::Disabled(value));
             if active.get() && current.get_val() == value {
                 output.set_if_changed(value);

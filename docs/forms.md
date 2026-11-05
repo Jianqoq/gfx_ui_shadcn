@@ -240,3 +240,13 @@ separate from inherited native disability. Toggle/ToggleGroup also commit accept
 callbacks that synchronously disable Item or Root; lifetime/cancellation checks
 remain separate. See [native pressable scopes](native-pressables-fieldset.md) for
 the independent oracle, regressions, actual-window matrix and remaining gates.
+
+## Default portal physical ancestry and FieldSet content — 2026-11-04
+
+Dialog, Popover, HoverCard and Tooltip now reset inherited native FieldSet scope
+at their actual window-level surfaces while retaining logical direction. Nested
+FieldSets inside popup content still apply normally. FieldSet no longer disables
+its entire generic content: native adapters govern native input participation,
+while ordinary span/div controls keep source focus and pointer behavior. See
+[portal and FieldSet scopes](portal-fieldset.md) for the root causes, independent
+source/native matrix, Dialog carrier hit correction and remaining Field/Label gates.

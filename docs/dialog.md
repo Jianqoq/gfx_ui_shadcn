@@ -165,3 +165,11 @@ Default DialogButton actions now resolve their own native FieldSet ancestry, as
 actions composed through Button already did. This does not make the logical Dialog
 Root disabled or complete the separate physical portal-boundary audit. See
 [native pressable scopes](native-pressables-fieldset.md) for scope and focus evidence.
+
+## Physical portal scope and content-only pointer targeting — 2026-11-04
+
+The default DialogPortal severs HTML FieldSet ancestry while retaining logical
+contexts. Its viewport carrier positions and renders the content but no longer
+acts as an implicit full-window pointer surface. Actual content, nested portals
+and explicit backdrops determine hits. See [portal scopes](portal-fieldset.md)
+for failed-first hit regressions, native input ownership and current acceptance limits.

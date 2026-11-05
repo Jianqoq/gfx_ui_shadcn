@@ -111,3 +111,8 @@ The existing closed Select baseline was also rebuilt and repeated in Nova/Vega:
 Its [separate regression record](screenshots/select-fieldset-baseline.json)
 identifies the executable and artifacts; it does not replace Popup/interaction or
 full raster acceptance.
+
+The subsequent [portal/FieldSet checkpoint](portal-fieldset.md) extends physical
+boundaries to the other existing default popup containers and removes the generic
+FieldSet content gate. Field/Label pointer-only rules and the remaining visual
+acceptance are still open; this does not promote Select to fully verified.

@@ -286,7 +286,7 @@ fn published_disability_observers_see_current_input_participation() {
 }
 
 #[test]
-fn reversing_disability_from_its_public_observer_keeps_inputs_and_gate_coherent() {
+fn reversing_disability_from_its_public_observer_keeps_inputs_and_scope_coherent() {
     with_build_context(|ctx| {
         let theme = Theme::default();
         let disabled = StateCell::new(false);

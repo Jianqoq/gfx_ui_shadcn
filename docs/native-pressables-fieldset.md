@@ -77,3 +77,7 @@ tests pass (three existing ignores across 75 suites), with formatting and strict
 workspace/all-target Release Clippy. The existing Nova/Vega Toggle and ToggleGroup
 real-window pointer/keyboard scenarios also pass unchanged; see the
 [ordinary toggle regression record](screenshots/pressable-fieldset-toggle-regression.json).
+
+The subsequent [portal/FieldSet checkpoint](portal-fieldset.md) covers default
+Dialog, Popover, HoverCard and Tooltip physical boundaries and removes the old
+whole-FieldSet content gate. Field/Label pointer-only rules remain separate work.

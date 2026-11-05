@@ -1,4 +1,4 @@
-use crate::bindings::Bindings;
+use crate::{bindings::Bindings, native_alias::native_alias};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -8,14 +8,14 @@ use gfx_ui::{
         peniko::kurbo::Affine,
         taffy::{Dimension, Overflow},
     },
-    macros::component,
+    macros::{WidgetTrace, component},
     prelude::*,
     var::StateCell,
 };
 
-/// Window-level painting/hit testing with unchanged real tree ownership.
-#[component(hierarchy:root {surface {content}},initialize:initialize)]
-pub struct DialogPortal<W: Widget + StyleExt + 'static = DynChildren> {
+#[doc(hidden)]
+#[component(hierarchy:root {surface {content}},initialize:initialize,prepare:prepare)]
+pub struct DialogPortalView<W: Widget + StyleExt + 'static> {
     #[child]
     pub root: Rect,
     #[child]
@@ -30,9 +30,12 @@ pub struct DialogPortal<W: Widget + StyleExt + 'static = DynChildren> {
     placement: StateCell<Affine>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    fieldset: Option<crate::fieldset::Portal>,
 }
-impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
+impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.fieldset = Some(crate::fieldset::Portal::new(ctx, self.surface.as_ref())?);
         self.bindings.attach(ctx, self.id())?;
         self.root
             .color(Color::TRANSPARENT)
@@ -76,9 +79,10 @@ impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
         });
         Ok(())
     }
-    /// Omit the source to follow the native window. Explicit logical extents support embedding and
-    /// offscreen rendering; replacing/removing that source releases its old observers.
-    pub fn configure_viewport(&mut self, source: Option<&StateCell<(f32, f32)>>) {
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.fieldset.as_ref().unwrap().prepare(ctx)
+    }
+    fn configure_viewport(&mut self, source: Option<&StateCell<(f32, f32)>>) {
         self.bindings.clear();
         let viewport = source.cloned().unwrap_or_else(|| self.viewport.clone());
         let size = viewport.clone();
@@ -91,10 +95,76 @@ impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
                 Dimension::length(viewport.get_val().1)
             }));
     }
-    pub(crate) fn viewport_source(&self) -> StateCell<(f32, f32)> {
-        self.viewport.clone()
+}
+/// Window-level painting with pointer targeting restricted to actual content. The viewport
+/// carrier only establishes coordinates; it must not cover unrelated page controls.
+#[derive(WidgetTrace)]
+pub struct DialogPortal<W: Widget + StyleExt + 'static = DynChildren> {
+    #[widget_trace]
+    inner: Box<DialogPortalView<W>>,
+}
+impl<W: Widget + StyleExt + 'static> std::ops::Deref for DialogPortal<W> {
+    type Target = DialogPortalView<W>;
+    fn deref(&self) -> &Self::Target {
+        &self.inner
     }
 }
+impl<W: Widget + StyleExt + 'static> std::ops::DerefMut for DialogPortal<W> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.inner
+    }
+}
+impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
+    fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
+        Ok(Box::new(Self {
+            inner: DialogPortalView::build(ctx)?,
+        }))
+    }
+    fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.inner.before_compute_layout(ctx, visible)
+    }
+    fn hit(
+        &self,
+        hits: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        point: (f32, f32),
+        clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+    ) -> gfx_ui::errors::Result<bool> {
+        self.inner.hit_test(hits, point, clip)
+    }
+    fn hit_portals(
+        &self,
+        hits: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        point: (f32, f32),
+    ) -> gfx_ui::errors::Result<bool> {
+        if hits.ignores_subtree(self.id())
+            || hits.ignores_subtree(self.inner.surface.id())
+            || !self.inner.root.interaction_handle().is_enabled()
+            || !self.inner.surface.interaction_handle().is_enabled()
+            || !self.inner.root.get_visible().is_visible()
+            || !self.inner.surface.get_visible().is_visible()
+        {
+            return Ok(false);
+        }
+        // Keep the original rendering/transform boundary, but give only real descendants a hit.
+        // Nested portals precede ordinary content; explicit backdrops participate as content.
+        let hit = self.inner.content.hit_test_portals(hits, point)?
+            || self.inner.content.hit_test(hits, point, None)?;
+        if hit {
+            self.inner.surface.hit_test(hits, point, None)?;
+            self.inner.root.hit_test(hits, point, None)?;
+        }
+        Ok(hit)
+    }
+    /// Omit the source to follow the native window. Explicit logical extents support embedding and
+    /// offscreen rendering; replacing/removing that source releases its old observers.
+    pub fn configure_viewport(&mut self, source: Option<&StateCell<(f32, f32)>>) {
+        self.inner.configure_viewport(source)
+    }
+    pub(crate) fn viewport_source(&self) -> StateCell<(f32, f32)> {
+        self.inner.viewport.clone()
+    }
+}
+native_alias!([<W:Widget+StyleExt+'static>] DialogPortal<W> => DialogPortalView<W>,build:Self::construct,before:Self::before,hit:Self::hit,portal_hit:Self::hit_portals);
 impl DialogPortal<DynChildren> {
     pub fn handle(&self) -> DynChildrenHandle {
         self.content.handle()

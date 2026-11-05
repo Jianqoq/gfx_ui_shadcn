@@ -245,7 +245,7 @@ fn group_and_content_spacing_follow_styles_and_reconfiguration_without_remountin
     });
 }
 #[test]
-fn fieldset_disables_its_content_while_the_first_legend_remains_operable() {
+fn fieldset_native_disability_spares_the_first_legend() {
     with_build_context(|ctx| {
         let theme = Theme::default();
         let disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(false);

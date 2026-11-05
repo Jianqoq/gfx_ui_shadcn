@@ -67,6 +67,7 @@ pub struct TooltipContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[widget_trace]
     pub inner: Box<TooltipSurface<W>>,
     layout: AnchoredLayout,
+    fieldset: crate::fieldset::Portal,
     arrow_origin: StateCell<(f32, f32)>,
     pointer_events: StateCell<bool>,
 }
@@ -74,6 +75,7 @@ fn build<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<TooltipContent<W>>> {
     let mut inner = TooltipSurface::build(ctx)?;
+    let fieldset = crate::fieldset::Portal::new(ctx, inner.popup.as_ref())?;
     let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
     inner
         .root
@@ -103,6 +105,7 @@ fn build<W: Widget + StyleExt + 'static>(
     Ok(Box::new(TooltipContent {
         inner,
         layout,
+        fieldset,
         arrow_origin: StateCell::new((0.0, 0.0)),
         pointer_events: StateCell::new(true),
     }))
@@ -112,6 +115,7 @@ fn before<W: Widget + StyleExt + 'static>(
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
+    value.fieldset.prepare(ctx)?;
     value.layout.prepare(ctx)?;
     value.inner.before_compute_layout(ctx, visible)
 }

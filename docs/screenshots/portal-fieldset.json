@@ -1,0 +1,48 @@
+{
+  "native_scenes": 16,
+  "native_states": 160,
+  "native_actions": 64,
+  "native_control_readings": 2240,
+  "source_scenes": 16,
+  "full_matrix_complete": true,
+  "differences": [],
+  "recorded_scope_differences": 0,
+  "reference_sha256": "74809689c80d646be92baaf97eee2ff31111e004e995211a1e426a3d5c8e33f5",
+  "full_component_parity": false,
+  "scope": [
+    "actual Dialog/Popover/HoverCard/Tooltip portal scopes",
+    "nested native FieldSet and first legend",
+    "authored native disability",
+    "logical direction remains inherited",
+    "span/checkbox interaction inside a disabled FieldSet",
+    "actual portal button pointer input"
+  ],
+  "not_compared": [
+    "full raster equality",
+    "wrapper geometry",
+    "custom portal containers",
+    "Field/Label pointer-inert groups"
+  ],
+  "native_binary_sha256": "3cf19ab337ad8932a904f35f08a3671bd18aef64e46af0642faa9f24c4c81f7b",
+  "checks": {
+    "release_passed": 773,
+    "failed": 0,
+    "existing_ignored": 3,
+    "suites": 76,
+    "format_check_passed": true,
+    "strict_release_workspace_all_target_clippy_passed": true
+  },
+  "selected_settled_frames": [
+    {
+      "path": "native-portal-fieldset-nova-light-dialog.png",
+      "sha256": "554ffb433ac6895149adfe4c2314eed7944b7cfdc8d7b1279e5a77420ba7a71d"
+    },
+    {
+      "path": "native-portal-fieldset-vega-dark-tooltip.png",
+      "sha256": "508481e0d2d8ae350922524d9dce3d0b64b62ef189c8b8e728721d93e4dc7a3f"
+    }
+  ],
+  "component_status_promotions": 0,
+  "core_rev": "afb0c35829ab23f19416a9b568af40c612235b04",
+  "motion_driver_migrated": false
+}

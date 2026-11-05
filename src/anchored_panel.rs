@@ -84,16 +84,19 @@ pub struct AnchoredPanel<W: Widget + StyleExt + 'static, R: PanelRecipe> {
     #[widget_trace]
     pub inner: Box<AnchoredSurface<W>>,
     layout: crate::anchored_view::AnchoredLayout,
+    fieldset: crate::fieldset::Portal,
     recipe: PhantomData<R>,
 }
 fn build<W: Widget + StyleExt + 'static, R: PanelRecipe>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<AnchoredPanel<W, R>>> {
     let mut inner = AnchoredSurface::build(ctx)?;
+    let fieldset = crate::fieldset::Portal::new(ctx, inner.popup.as_ref())?;
     let layout = crate::anchored_view::AnchoredLayout::new(ctx, inner.root.as_mut())?;
     let mut result = Box::new(AnchoredPanel {
         inner,
         layout,
+        fieldset,
         recipe: PhantomData,
     });
     result
@@ -121,6 +124,7 @@ fn before<W: Widget + StyleExt + 'static, R: PanelRecipe>(
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
+    value.fieldset.prepare(ctx)?;
     value.layout.prepare(ctx)?;
     value.inner.before_compute_layout(ctx, visible)
 }
