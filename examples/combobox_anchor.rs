@@ -12,6 +12,12 @@ use gfx_ui_shadcn::{
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
+fn bare() -> bool {
+    std::env::var_os("SHADCN_ANCHOR_BARE").is_some()
+}
+fn suffix() -> &'static str {
+    if bare() { "-bare" } else { "" }
+}
 fn choice() -> (String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),

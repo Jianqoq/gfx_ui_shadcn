@@ -1,0 +1,7220 @@
+{
+  "browser": "156.0.8078.82",
+  "scope": "controlled multi-chip keyboard, pointer, veto, availability and wrapping; Source evidence only",
+  "sources": {
+    "reference/combobox-chips.html": "c1d2df76d0e8108b2d39f1e1beb7c4811ba8c7f8dfd59138394b5b8ad905f00c",
+    "reference/combobox-chips.tsx": "de35d2e2269fcd7b5b5c5abea5d7e49457acd608f8d8ca5d8153ddd2d010dac2",
+    "reference/capture-combobox-chips.mjs": "3350c42ef4efd96088995f7f98b90f44528114889b577f61dcb6450fc4379496",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "upstream/base/combobox.tsx": "214523dfe45facff2d8ddf4e07fe048a963278431bea997387fd5d21466e19fc",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "reference/node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs": "4a5ead4fa62a727d1383362e0c1428896c6e6fd5760a5a71b1be3c7bd6422430",
+    "reference/node_modules/@base-ui/react/internals/direction-context/DirectionContext.mjs": "fc12714595653d9d034e7be16ec791de2b16fc4b734c0feaaaaa4fb797bc42d9",
+    "reference/node_modules/@base-ui/react/combobox/chips/ComboboxChips.mjs": "4baa885ee21e0340cd959ffb597a40a5026d08a1d5c80490627c2b396463dd84",
+    "reference/node_modules/@base-ui/react/combobox/chip/ComboboxChip.mjs": "3b15978397960b49b1f99e70a876b9875a970ad8bbdbc1c50443b781c28770ee",
+    "reference/node_modules/@base-ui/react/combobox/chip-remove/ComboboxChipRemove.mjs": "9962393f889ec96f3d18b6ae5f7165b3720664f2195850c8ffde3d4ac7769195",
+    "reference/node_modules/@base-ui/react/combobox/input/ComboboxInput.mjs": "0ed409de5e8b2c128e0f26df0fb40e0019aa278b33c181acbfe42456d3df42cc",
+    "reference/node_modules/@base-ui/react/combobox/root/ComboboxRoot.mjs": "620ea0d8cf9a729911875a89284133507efa66260204025c225962c35e165f8e",
+    "reference/node_modules/@base-ui/react/combobox/store.mjs": "8b5a9c13aafacdb556b70e5d004d2995f139e36b526786029b6399ce98bcff45"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "ltr",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "padding": "4px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 30,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 119.171875,
+                "y": 30,
+                "width": 179.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 80
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 29,
+                "y": 79,
+                "width": 130,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 54,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-nova-light-ltr.png",
+      "frameSha256": "a4a130ac45fa9236c84317d3f725b3481eb03fe7d7c78a179215329f1c58496d"
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "padding": "4px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 30,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 119.171875,
+                "y": 30,
+                "width": 179.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 80
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 29,
+                "y": 79,
+                "width": 130,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 54,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-nova-light-rtl.png",
+      "frameSha256": "a4a130ac45fa9236c84317d3f725b3481eb03fe7d7c78a179215329f1c58496d"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "ltr",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "padding": "4px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 30,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 119.171875,
+                "y": 30,
+                "width": 179.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 80
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 29,
+                "y": 79,
+                "width": 130,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 54,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-nova-dark-ltr.png",
+      "frameSha256": "2e43792fe84f2e0a07b68e3662cfed18060d33b2c02d99f2095a9780f76b0ad4"
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 96.421875,
+                "y": 30,
+                "width": 202.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": null,
+              "padding": "4px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 30,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 119.171875,
+                "y": 30,
+                "width": 179.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 32
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 186.59375,
+                "y": 30,
+                "width": 112.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29.5,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 96.421875,
+                  "y": 29.5,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 80
+              },
+              "role": "toolbar",
+              "padding": "4px"
+            },
+            "input": {
+              "box": {
+                "x": 29,
+                "y": 79,
+                "width": 130,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 29,
+                  "y": 29,
+                  "width": 63.421875,
+                  "height": 21
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 29,
+                  "y": 54,
+                  "width": 86.171875,
+                  "height": 21
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-nova-dark-rtl.png",
+      "frameSha256": "2e43792fe84f2e0a07b68e3662cfed18060d33b2c02d99f2095a9780f76b0ad4"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "ltr",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": null,
+              "padding": "6px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 32,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 123.171875,
+                "y": 32,
+                "width": 173.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 90
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 31,
+                "y": 87,
+                "width": 126,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 59,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-vega-light-ltr.png",
+      "frameSha256": "feb2e4c56ddb8cb90c5aa979168d8aa7e7430df12f824ae28629fc01744774c0"
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": null,
+              "padding": "6px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 32,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 123.171875,
+                "y": 32,
+                "width": 173.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 90
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 31,
+                "y": 87,
+                "width": 126,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 59,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-vega-light-rtl.png",
+      "frameSha256": "feb2e4c56ddb8cb90c5aa979168d8aa7e7430df12f824ae28629fc01744774c0"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "ltr",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": null,
+              "padding": "6px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 32,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 123.171875,
+                "y": 32,
+                "width": 173.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 90
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 31,
+                "y": 87,
+                "width": 126,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 59,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-vega-dark-ltr.png",
+      "frameSha256": "debabbd80319360f5ee97c749031d598c6d7b02a83a993b8694bf9da238c0e4a"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus-input",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "previous-first",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "next-last",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "chip-Blueberry",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "delete-last-chip",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "chip-Apple",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "return-to-input",
+          "state": {
+            "value": [
+              "Apple"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 100.421875,
+                "y": 32,
+                "width": 196.578125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "empty-backspace",
+          "state": {
+            "value": [],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Apple"
+                ],
+                "none"
+              ],
+              [
+                "value",
+                [],
+                "none"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": null,
+              "padding": "6px 10px"
+            },
+            "input": {
+              "box": {
+                "x": 35,
+                "y": 32,
+                "width": 258,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": []
+          }
+        },
+        {
+          "op": "character-handoff",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "q",
+            "open": true,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "input",
+                "q",
+                "input-change"
+              ],
+              [
+                "open",
+                true,
+                "input-change"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "q",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 1,
+              "selectionEnd": 1
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "pointer-remove-first",
+          "state": {
+            "value": [
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 123.171875,
+                "y": 32,
+                "width": 173.828125,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancelled-remove",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": true,
+            "width": 280,
+            "events": [
+              [
+                "value",
+                [
+                  "Blueberry"
+                ],
+                "chip-remove-press"
+              ]
+            ],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "readonly-backspace",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": true,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": "input",
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": true,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "disabled",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": true,
+            "readOnly": false,
+            "veto": false,
+            "width": 280,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 280,
+                "height": 36
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 192.59375,
+                "y": 32,
+                "width": 104.40625,
+                "height": 20
+              },
+              "value": "",
+              "disabled": true,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 100.421875,
+                  "y": 31,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "narrow-wrap",
+          "state": {
+            "value": [
+              "Apple",
+              "Blueberry"
+            ],
+            "query": "",
+            "open": false,
+            "disabled": false,
+            "readOnly": false,
+            "veto": false,
+            "width": 140,
+            "events": [],
+            "focused": null,
+            "chips": {
+              "box": {
+                "x": 24,
+                "y": 24,
+                "width": 140,
+                "height": 90
+              },
+              "role": "toolbar",
+              "padding": "6px"
+            },
+            "input": {
+              "box": {
+                "x": 31,
+                "y": 87,
+                "width": 126,
+                "height": 20
+              },
+              "value": "",
+              "disabled": false,
+              "readOnly": false,
+              "selectionStart": 0,
+              "selectionEnd": 0
+            },
+            "values": [
+              {
+                "name": "chip-Apple",
+                "box": {
+                  "x": 31,
+                  "y": 31,
+                  "width": 63.421875,
+                  "height": 22
+                },
+                "text": "Apple",
+                "removeDisabled": false
+              },
+              {
+                "name": "chip-Blueberry",
+                "box": {
+                  "x": 31,
+                  "y": 59,
+                  "width": 86.171875,
+                  "height": 22
+                },
+                "text": "Blueberry",
+                "removeDisabled": false
+              }
+            ]
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-chips-vega-dark-rtl.png",
+      "frameSha256": "debabbd80319360f5ee97c749031d598c6d7b02a83a993b8694bf9da238c0e4a"
+    }
+  ]
+}

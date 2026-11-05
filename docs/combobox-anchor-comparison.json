@@ -1,10 +1,10 @@
 {
-  "scenes": 4,
-  "states": 16,
-  "boxes": 96,
+  "scenes": 8,
+  "states": 32,
+  "boxes": 192,
   "max_geometry_error": 0.0031280517578125,
   "failures": [],
   "full_component_parity": false,
-  "scope": "explicit committed geometry refs; open/resize/fractional transform/reset; geometry, source theme colors and native label ink, not full raster/motion parity",
-  "native_binary_sha256": "2bf67d276a00bae28698c9e209606e590c6cfd43e05f3a33c330b9494fe727a8"
+  "scope": "explicit committed geometry refs and bare ChipsInput; open/resize/fractional transform/reset; geometry, source theme colors and native label ink, not full raster/motion parity",
+  "native_binary_sha256": "c5b89341bb5e521c6f60613a25c95ac945f432aa45f091dc0570e55b741c50be"
 }

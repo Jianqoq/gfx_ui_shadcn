@@ -321,3 +321,178 @@ fn selected_highlight_waits_for_items_when_the_list_mounts_before_its_children()
         );
     });
 }
+
+#[test]
+fn chip_remove_preserves_a_different_highlight_and_clears_only_the_removed_option() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state =
+            ComboboxState::multiple_values(vec!["Apple".to_owned(), "Blueberry".to_owned()]);
+        model
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        let rows = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        model
+            .set_active(Some(rows[2].id()), ComboboxChangeReason::Keyboard, None)
+            .unwrap();
+        assert!(
+            model
+                .remove_at(0, ComboboxChangeReason::ChipRemove, None)
+                .unwrap()
+        );
+        assert_eq!(state.value.get_ref().values(), &["Blueberry".to_owned()]);
+        assert_eq!(
+            model.0.active.get_val(),
+            Some(rows[2].id()),
+            "removing Apple must not erase the Blueberry highlight"
+        );
+        assert!(
+            model
+                .remove_at(0, ComboboxChangeReason::ChipRemove, None)
+                .unwrap()
+        );
+        assert!(model.0.active.get_val().is_none());
+    });
+}
+
+#[test]
+fn keyboard_chip_deletion_clears_highlight_and_respects_read_only_and_cancelled_selection() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state =
+            ComboboxState::multiple_values(vec!["Apple".to_owned(), "Blueberry".to_owned()]);
+        let cancel = Rc::new(Cell::new(false));
+        let cancelled = cancel.clone();
+        model
+            .configure(
+                ctx,
+                &state,
+                ComboboxEvents {
+                    on_value_change: Some(Rc::new(move |event| {
+                        if cancelled.get() {
+                            event.cancel();
+                        }
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+                None,
+                Some("en-US"),
+            )
+            .unwrap();
+        let rows = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        model
+            .set_active(Some(rows[2].id()), ComboboxChangeReason::Keyboard, None)
+            .unwrap();
+        state.read_only.set(true);
+        assert!(
+            !model
+                .remove_at(0, ComboboxChangeReason::ChipRemove, None)
+                .unwrap()
+        );
+        assert_eq!(model.0.active.get_val(), Some(rows[2].id()));
+        state.read_only.set(false);
+        cancel.set(true);
+        assert!(
+            !model
+                .remove_at(0, ComboboxChangeReason::None, None)
+                .unwrap()
+        );
+        assert_eq!(state.value.get_ref().values().len(), 2);
+        assert!(model.0.active.get_val().is_none());
+        cancel.set(false);
+        assert!(
+            model
+                .remove_at(0, ComboboxChangeReason::None, None)
+                .unwrap()
+        );
+        assert_eq!(state.value.get_ref().values(), &["Blueberry".to_owned()]);
+        assert!(
+            !model
+                .remove_at(4, ComboboxChangeReason::ChipRemove, None)
+                .unwrap()
+        );
+    });
+}
+
+#[test]
+fn chip_remove_cannot_overwrite_selection_published_from_the_comparison_callback() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state =
+            ComboboxState::multiple_values(vec!["Apple".to_owned(), "Blueberry".to_owned()]);
+        let selection = state.value.clone();
+        let publish = Rc::new(Cell::new(false));
+        let armed = publish.clone();
+        let state = state.with_comparison(move |left, right| {
+            if armed.replace(false) {
+                selection.set(ComboboxSelection::Multiple(vec!["Café".to_owned()]));
+            }
+            left == right
+        });
+        model
+            .configure(ctx, &state, Default::default(), None, Some("en-US"))
+            .unwrap();
+        let rows = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        model
+            .set_active(Some(rows[2].id()), ComboboxChangeReason::Keyboard, None)
+            .unwrap();
+        publish.set(true);
+        assert!(
+            !model
+                .remove_at(0, ComboboxChangeReason::ChipRemove, None)
+                .unwrap(),
+            "a newer explicit selection supersedes the old removal"
+        );
+        assert_eq!(state.value.get_ref().values(), &["Café".to_owned()]);
+    });
+}
+
+#[test]
+fn chip_delete_cannot_overwrite_selection_published_from_the_highlight_callback() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state =
+            ComboboxState::multiple_values(vec!["Apple".to_owned(), "Blueberry".to_owned()]);
+        let selection = state.value.clone();
+        let publish = Rc::new(Cell::new(false));
+        let armed = publish.clone();
+        model
+            .configure(
+                ctx,
+                &state,
+                ComboboxEvents {
+                    on_item_highlighted: Some(Rc::new(move |_, _| {
+                        if armed.replace(false) {
+                            selection.set(ComboboxSelection::Multiple(vec!["Café".to_owned()]));
+                        }
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+                None,
+                Some("en-US"),
+            )
+            .unwrap();
+        let rows = nodes(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        model
+            .set_active(Some(rows[2].id()), ComboboxChangeReason::Keyboard, None)
+            .unwrap();
+        publish.set(true);
+        assert!(
+            !model
+                .remove_at(0, ComboboxChangeReason::None, None)
+                .unwrap(),
+            "highlight callbacks may supersede an old deletion too"
+        );
+        assert_eq!(state.value.get_ref().values(), &["Café".to_owned()]);
+    });
+}

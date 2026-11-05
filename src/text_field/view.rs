@@ -89,6 +89,9 @@ pub struct TextControl {
     pub(super) window: Option<gfx_ui::layout::LayoutTreeScope>,
     #[default(false)]
     pub(crate) input_group: bool,
+    // Composite inputs own their surrounding border/ring and use an unstyled native editor.
+    #[default(false)]
+    pub(crate) unstyled: bool,
     #[default(None)]
     availability: Option<crate::fieldset::Reading>,
     #[default(None)]
@@ -169,10 +172,17 @@ impl TextControl {
             Ok(())
         });
         // Both source styles use text-base md:text-sm. Vega does not force a larger font.
+        let unstyled = self.unstyled;
         let font = self.bindings.cell([narrow.dependency()], move || {
-            if narrow.get_val() { 16.0 } else { 14.0 }
+            if !unstyled && narrow.get_val() {
+                16.0
+            } else {
+                14.0
+            }
         });
-        let line = if mode == Mode::Multiline {
+        let line = if unstyled {
+            Some(self.bindings.cell([], || 20.0))
+        } else if mode == Mode::Multiline {
             let f = font.clone();
             Some(self.bindings.cell([f.dependency()], move || {
                 if f.get_val() == 16.0 { 24.0 } else { 20.0 }
@@ -223,48 +233,56 @@ impl TextControl {
             .pad_right(px(10.0))
             .pad_top(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
             .pad_bottom(px(if mode == Mode::SingleLine { 4.0 } else { 8.0 }))
-            .border_widths(BorderWidths::all(if self.input_group { 0.0 } else { 1.0 }));
-        let facts = self.part.as_ref().unwrap().facts();
-        let f = facts.clone();
-        self.surface
-            .pad_left(&self.bindings.cell([f.dependency()], move || {
-                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().inline_start {
-                    6.0
-                } else {
-                    10.0
-                })
+            .border_widths(BorderWidths::all(if self.input_group || unstyled {
+                0.0
+            } else {
+                1.0
             }));
-        let f = facts.clone();
-        self.surface
-            .pad_right(&self.bindings.cell([f.dependency()], move || {
-                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().inline_end {
-                    6.0
-                } else {
-                    10.0
-                })
-            }));
-        let f = facts.clone();
-        self.surface
-            .pad_top(&self.bindings.cell([f.dependency()], move || {
-                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_end {
-                    12.0
-                } else if mode == Mode::SingleLine {
-                    4.0
-                } else {
-                    8.0
-                })
-            }));
-        let f = facts.clone();
-        self.surface
-            .pad_bottom(&self.bindings.cell([f.dependency()], move || {
-                gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_start {
-                    12.0
-                } else if mode == Mode::SingleLine {
-                    4.0
-                } else {
-                    8.0
-                })
-            }));
+        if unstyled {
+            self.surface.pad(px(0.0));
+        } else {
+            let facts = self.part.as_ref().unwrap().facts();
+            let f = facts.clone();
+            self.surface
+                .pad_left(&self.bindings.cell([f.dependency()], move || {
+                    gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().inline_start {
+                        6.0
+                    } else {
+                        10.0
+                    })
+                }));
+            let f = facts.clone();
+            self.surface
+                .pad_right(&self.bindings.cell([f.dependency()], move || {
+                    gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().inline_end {
+                        6.0
+                    } else {
+                        10.0
+                    })
+                }));
+            let f = facts.clone();
+            self.surface
+                .pad_top(&self.bindings.cell([f.dependency()], move || {
+                    gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_end {
+                        12.0
+                    } else if mode == Mode::SingleLine {
+                        4.0
+                    } else {
+                        8.0
+                    })
+                }));
+            let f = facts.clone();
+            self.surface
+                .pad_bottom(&self.bindings.cell([f.dependency()], move || {
+                    gfx_ui::lib::taffy::LengthPercentage::length(if f.get_val().block_start {
+                        12.0
+                    } else if mode == Mode::SingleLine {
+                        4.0
+                    } else {
+                        8.0
+                    })
+                }));
+        }
         self.viewport
             .color(Color::TRANSPARENT)
             .width(pct(100.0))
@@ -365,7 +383,7 @@ impl TextControl {
         let disabled = state.disabled.clone();
         let invalid = state.invalid.clone();
         let focus = model.focused.clone();
-        let grouped = self.input_group;
+        let grouped = self.input_group || unstyled;
         let target = self.bindings.cell(
             [
                 tokens.dependency(),

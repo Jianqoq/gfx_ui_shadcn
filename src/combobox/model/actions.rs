@@ -253,6 +253,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(false);
         }
         let token = self.begin();
+        let revision = c.state.value.revision();
         let snapshot = c.state.value.get_ref().clone();
         let ComboboxSelection::Multiple(mut values) = snapshot else {
             return Ok(false);
@@ -260,8 +261,26 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if index >= values.len() {
             return Ok(false);
         }
-        values.remove(index);
-        self.set_active(None, ComboboxChangeReason::None, source)?;
+        let removed = values.remove(index);
+        // Source ChipRemove preserves an unrelated option highlight. Keyboard deletion
+        // deliberately clears it; sharing unconditional clearing lost that distinction.
+        let clear_active = reason != ComboboxChangeReason::ChipRemove
+            || self
+                .active_node()
+                .and_then(|node| node.value())
+                .is_some_and(|value| (c.state.equal)(&value, &removed));
+        // User equality/highlight callbacks may publish a new selection without starting
+        // another command. Hold the snapshot revision across both callback boundaries.
+        let current = || self.current(token) && c.state.value.revision() == revision;
+        if !current() {
+            return Ok(false);
+        }
+        if clear_active {
+            self.set_active(None, ComboboxChangeReason::None, source)?;
+        }
+        if !current() {
+            return Ok(false);
+        }
         self.value(ComboboxSelection::Multiple(values), reason, source, token)
     }
     pub fn complete_close(&self) -> anyhow::Result<()> {

@@ -42,3 +42,50 @@ fn entire_official_registry_is_pinned_and_hash_verified() {
     let manifest = include_str!("../Cargo.toml");
     assert!(!manifest.contains("gfx_components"));
 }
+
+#[test]
+fn registry_semantic_evidence_resolves_to_real_native_sources() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let manifest: serde_json::Value =
+        serde_json::from_str(include_str!("../upstream/manifest.json")).unwrap();
+    let mut directories = vec![
+        root.join("src"),
+        root.join("tests"),
+        root.join("cli/src"),
+        root.join("cli/tests"),
+    ];
+    let mut functions = std::collections::BTreeMap::<String, usize>::new();
+    while let Some(directory) = directories.pop() {
+        for entry in std::fs::read_dir(directory).unwrap() {
+            let entry = entry.unwrap();
+            let path = entry.path();
+            if entry.file_type().unwrap().is_dir() {
+                directories.push(path);
+            } else if path.extension().is_some_and(|extension| extension == "rs") {
+                let source = std::fs::read_to_string(path).unwrap();
+                for line in source.lines() {
+                    if let Some(signature) = line.trim_start().strip_prefix("fn ") {
+                        let name = signature.split(['(', '<', ' ']).next().unwrap();
+                        *functions.entry(name.to_owned()).or_default() += 1;
+                    }
+                }
+            }
+        }
+    }
+    // Root cause: renamed checkable regressions remained listed as completion evidence.
+    // A file reference must exist; a named function must resolve without ambiguity.
+    let mut unresolved = Vec::new();
+    for component in manifest["components"].as_array().unwrap() {
+        for reference in component["semantic_tests"].as_array().unwrap() {
+            let reference = reference.as_str().unwrap();
+            if !root.join(reference).is_file() && functions.get(reference) != Some(&1) {
+                unresolved.push(format!("{}: {reference}", component["name"]));
+            }
+        }
+    }
+    assert!(
+        unresolved.is_empty(),
+        "unresolved semantic evidence: {}",
+        unresolved.join("; ")
+    );
+}

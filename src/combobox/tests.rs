@@ -531,3 +531,21 @@ fn function_value_projects_only_selection_and_retains_reordered_native_nodes() {
         assert!(host.values.is_empty());
     });
 }
+
+#[test]
+fn removing_an_editor_clears_the_roots_focus_and_positioning_references() {
+    with_build_context(|ctx| {
+        let (mut host, _) = mounted_host(ctx);
+        let context = host.owner.context();
+        crate::test_frames::idle(host.as_mut(), ctx, (900., 650.)).unwrap();
+        let model = context.model().unwrap();
+        assert!(model.0.input.get().is_some());
+        assert!(model.0.anchor.get_val().is_some());
+        host.input.drop_widget(ctx).unwrap();
+        assert!(
+            model.0.input.get().is_none(),
+            "an unmounted editor must not remain the active focus target"
+        );
+        assert!(model.0.anchor.get_val().is_none());
+    });
+}

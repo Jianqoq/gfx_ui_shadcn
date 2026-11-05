@@ -7,20 +7,23 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/combobox-anchor.html": "309782065b0c5f3997a9cdeb44be4e382723ac503fc51efd9c669504ff037c31",
-    "reference/combobox-anchor.tsx": "74abe9f47adb69e257879738c1c7217842276cf89c453965508bcd7c80b72700",
-    "reference/capture-combobox-anchor.mjs": "f1ff2f3e71d9a15085af9e9a0e38798a2d3e4edc58ecfee1f2738111cdb0e17f",
+    "reference/combobox-anchor.tsx": "c5fc1b4001cde7bfd69bfd9f404f1d8fad61bb7d2ecde490703daf59b523f2f9",
+    "reference/capture-combobox-anchor.mjs": "720a53c99ad7901f20819fa242fa128d449aa11a02a4ecfba423365945750e35",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
     "reference/node_modules/@base-ui/react/combobox/positioner/ComboboxPositioner.mjs": "390a2da0208f54bd3f25143acdb996de4dbb10b3e8a9cae18280b665f78d5f76",
+    "reference/node_modules/@base-ui/react/combobox/input/ComboboxInput.mjs": "0ed409de5e8b2c128e0f26df0fb40e0019aa278b33c181acbfe42456d3df42cc",
+    "reference/node_modules/@base-ui/react/combobox/root/ComboboxRoot.mjs": "620ea0d8cf9a729911875a89284133507efa66260204025c225962c35e165f8e",
     "reference/node_modules/@base-ui/react/utils/useAnchorPositioning.mjs": "db276d62a26ca7cfff515230fb67cc5a5cf11a221aa45fa2947f8a258d7c6c0e"
   },
   "reports": [
     {
       "style": "nova",
       "mode": "light",
+      "kind": "input",
       "phases": [
         {
           "op": "open",
@@ -324,7 +327,313 @@
     },
     {
       "style": "nova",
+      "mode": "light",
+      "kind": "bare",
+      "phases": [
+        {
+          "op": "open",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 162,
+                  "width": 312,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "resize",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 114,
+              "width": 360,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 118,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 146,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 174,
+                  "width": 352,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "state": {
+            "anchor": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 96,
+              "y": 131,
+              "width": 360,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 100,
+                  "y": 135,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 100,
+                  "y": 163,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 100,
+                  "y": 191,
+                  "width": 352,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "reset",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 162,
+                  "width": 312,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-anchor-nova-light-bare.png",
+      "frameSha256": "f722e33c2dda8f7c1c8bf67ebde577f68d5a16fe9e5d41339089df0cb4b4478c"
+    },
+    {
+      "style": "nova",
       "mode": "dark",
+      "kind": "input",
       "phases": [
         {
           "op": "open",
@@ -627,8 +936,314 @@
       "frameSha256": "a14736d2f574b63346f0f137c6bee09923ce24c238caf540d719ab242b8b0599"
     },
     {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "bare",
+      "phases": [
+        {
+          "op": "open",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 162,
+                  "width": 312,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "resize",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 114,
+              "width": 360,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 118,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 146,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 174,
+                  "width": 352,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "state": {
+            "anchor": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 96,
+              "y": 131,
+              "width": 360,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 100,
+                  "y": 135,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 100,
+                  "y": 163,
+                  "width": 352,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 100,
+                  "y": 191,
+                  "width": 352,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "reset",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 92
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 134,
+                  "width": 312,
+                  "height": 28
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 162,
+                  "width": 312,
+                  "height": 28
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-anchor-nova-dark-bare.png",
+      "frameSha256": "b5f5a9fd7fb4e390457087eda5095bc984d1690e7dd231c05cf711a3e67e1398"
+    },
+    {
       "style": "vega",
       "mode": "light",
+      "kind": "input",
       "phases": [
         {
           "op": "open",
@@ -932,7 +1547,313 @@
     },
     {
       "style": "vega",
+      "mode": "light",
+      "kind": "bare",
+      "phases": [
+        {
+          "op": "open",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 138,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 170,
+                  "width": 312,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "resize",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 114,
+              "width": 360,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 118,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 150,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 182,
+                  "width": 352,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "state": {
+            "anchor": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 96,
+              "y": 131,
+              "width": 360,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 100,
+                  "y": 135,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 100,
+                  "y": 167,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 100,
+                  "y": 199,
+                  "width": 352,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "reset",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 138,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 170,
+                  "width": 312,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.145 0 0)",
+              "background": "oklch(1 0 0)",
+              "backgroundRgba": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  245,
+                  245,
+                  245,
+                  255
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-anchor-vega-light-bare.png",
+      "frameSha256": "0c729d70dc3532bc008f98f30ce0514e5fc5fd2b33bf5a2700278c7df1e71f14"
+    },
+    {
+      "style": "vega",
       "mode": "dark",
+      "kind": "input",
       "phases": [
         {
           "op": "open",
@@ -1233,6 +2154,311 @@
       ],
       "frame": "artifacts/browser-combobox-anchor-vega-dark.png",
       "frameSha256": "745e129ba11a0ba68087648157bcb66978c2b1e37601aa684076505250ee12d6"
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "bare",
+      "phases": [
+        {
+          "op": "open",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 138,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 170,
+                  "width": 312,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "resize",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 114,
+              "width": 360,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 118,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 150,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 182,
+                  "width": 352,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "move",
+          "state": {
+            "anchor": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 360,
+              "height": 84
+            },
+            "input": {
+              "x": 96.25,
+              "y": 40.5,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 96,
+              "y": 131,
+              "width": 360,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 100,
+                  "y": 135,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 100,
+                  "y": 167,
+                  "width": 352,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 100,
+                  "y": 199,
+                  "width": 352,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op": "reset",
+          "state": {
+            "anchor": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 72
+            },
+            "input": {
+              "x": 24,
+              "y": 24,
+              "width": 280,
+              "height": 20
+            },
+            "popup": {
+              "x": 24,
+              "y": 102,
+              "width": 320,
+              "height": 104
+            },
+            "expanded": "true",
+            "opacity": "1",
+            "options": [
+              {
+                "name": "item-Apple",
+                "box": {
+                  "x": 28,
+                  "y": 106,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Banana",
+                "box": {
+                  "x": 28,
+                  "y": 138,
+                  "width": 312,
+                  "height": 32
+                }
+              },
+              {
+                "name": "item-Blueberry",
+                "box": {
+                  "x": 28,
+                  "y": 170,
+                  "width": 312,
+                  "height": 32
+                }
+              }
+            ],
+            "portalTheme": {
+              "foreground": "oklch(0.985 0 0)",
+              "background": "oklch(0.205 0 0)",
+              "backgroundRgba": [
+                23,
+                23,
+                23,
+                255
+              ],
+              "backdrop": "none",
+              "highlight": {
+                "name": "item-Apple",
+                "backgroundRgba": [
+                  38,
+                  38,
+                  38,
+                  255
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "frame": "artifacts/browser-combobox-anchor-vega-dark-bare.png",
+      "frameSha256": "4f31ea266c6a40261c4aafa61c9968d7cc26a4c0ca61a4c7ae90666e81328bd8"
     }
   ]
 }

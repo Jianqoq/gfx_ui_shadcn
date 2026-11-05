@@ -922,46 +922,44 @@ These are limited acceptance scopes, not full Native Select or registry verifica
 installation remains gated while normal listbox line metrics, inline wrapper baseline, complete
 popup/scroll/pointer, motion and platform/system-color acceptance remain. See [Native Select](native-select.md).
 
-## Combobox single-selection checkpoint
+## Combobox native checkpoint
 
-[Combobox](combobox.md) now has ten native parts, locale-aware default search, cancelable
-selection/query/open proposals and retained popup ownership. The actual Nova/Vega light/dark
-single/selected comparison covers 8 scenes, 136 states and 320 boxes with zero geometry error;
-focus, visible semantic options, callback order and value/query/open state match those records.
-Native pointer selection retains the input. Virtual assistive focus policy is frame-tested;
-platform assistive requests, multi-chip input and source motion remain unverified.
+[Combobox](combobox.md) has thirteen of the sixteen pinned source exports: Root, Input,
+Content, List, Item, Group, Label, Empty, Separator, Value, Collection, bare ChipsInput and
+`use_combobox_anchor`. Chips, Chip and standalone Trigger remain required, along with the
+full form/composition/motion/reference gates. The inventory remains 44 in_progress, 20 pending
+and zero verified; full port and App migration are unfinished.
 
-A failed-first root fix in gfx_ui permits a focused editable controller to publish its active
-row in an explicitly controlled composite popup, as required by ARIA 1.2. Native regressions
-also cover deferred selected highlight, filtered semantic exclusion, editor-owned undo,
-foreign-window rebinding and preserving navigation without refiltering.
+The native single/selected comparison covers eight Nova/Vega light/dark scenes, 136 states
+and 320 boxes with zero geometry error. Focus, visible options, callback order and selected,
+query/open state match those records. Pointer selection retains the input. Virtual assistive
+focus policy is frame-tested; platform assistive requests remain unverified.
+[Scoped comparison](combobox-comparison.json) explicitly records uncovered multiple-chip scenes.
 
-The inventory is 44 in_progress, 20 pending and zero verified. Six Combobox exports and the
-remaining composition/form/motion gates are still required; this is not full component parity
-or App migration. [Scoped comparison](combobox-comparison.json) records uncovered scenes.
+Collection and function-child Value render directly into an existing host, retaining current
+payloads, indices, row identities and unrelated suffix children. Candidate rejection, reentry
+and lifetime tests cover atomic publication and cleanup. The native anchor hook weakly observes
+committed geometry and publishes its attachment after structural commit.
 
-## Native Combobox fragments and geometry references
+The explicit-reference matrix covers both styled Input and bare ChipsInput: eight windows,
+32 states and 192 boxes, at most 0.00313px geometry error. It also checks actual source popup
+and highlight colors and visibly painted native labels. The browser Portal environment has
+document-level source theme tokens, guarded by a failing-first computed-color regression.
+[Anchor evidence](combobox-anchor-comparison.json) records this scope without a full raster or
+motion claim. Combined native evidence covers 168 states and 512 measured boxes.
 
-Collection and function-child Value now render directly into the existing host, preserving
-retained rows, indices and unrelated suffix children. Current payloads reach selection after
-keyed updates. Native lifetime, rejected-candidate and reentry tests cover transactional publication
-and cleanup. The actual single/selected fixture uses this Collection implementation and still
-matches all 136 states and 320 boxes.
+Both input parts use one native editor-policy adapter, preserving text selection, IME and undo.
+Failed-first regressions fix dangling focus/anchor references after editor removal and missing
+default positioning for the bare input. ChipRemove now preserves an unrelated option highlight;
+keyboard deletion deliberately clears it. The current checkpoint passes 836 Release tests across 80 suites (three existing ignores),
+including the copied-source consumer; formatting and strict all-target Release Clippy pass.
+The library subset contains 404 tests. See the [component requirements](combobox.md).
 
-The native anchor hook observes weak committed geometry. It validates real source ownership and
-publishes attachments after structural commit. Explicit anchor width now follows Source's
-anchor-prop rule. Actual Nova/Vega light/dark open/resize/fractional-move/reset captures cover
-16 states and 96 boxes, at most 0.00313px geometry error, and visibly painted native option text.
-[Anchor evidence](combobox-anchor-comparison.json) has the exact scope.
+A separate actual browser multi-chip fixture records eight scenes and 112 controlled states:
+LTR/RTL navigation, deletion focus, typed-character handoff, pointer removal, veto, availability
+and narrow wrapping. This is Source evidence only; native Chips and Chip comparisons are still
+outstanding. These scoped checks do not establish full component parity.
 
-Combobox now has twelve native source exports. Chips, Chip, ChipsInput and standalone Trigger
-remain required, along with the full form/composition/motion/reference gates in [Combobox](combobox.md).
-The registry remains 44 in_progress, 20 pending and zero verified. Full port and App migration
-remain unfinished.
-
-The fragment/reference checkpoint passes 826 Release tests across 80 suites (three existing
-ignores), strict all-target Release Clippy and formatting. The browser Portal environment
-now inherits document-level source theme tokens, checked by a failing-first computed-color
-regression. Refreshed native captures cover 152 states and 416 boxes across both matrices;
-explicit anchors additionally compare measured source popover/highlight colors and native
-label ink. This evidence remains scoped, not full-component verification.
+Standalone Trigger also has eight Source-only scenes and 112 states for external versus popup
+input placement, accessibility role/Tab-order, focus, selection, dismissal, resize and disability.
+Native implementation and comparison remain required; this does not increase the native export count.

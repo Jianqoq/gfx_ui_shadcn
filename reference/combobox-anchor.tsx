@@ -1,10 +1,10 @@
 import {installDocumentTheme} from './document-theme';
 import * as React from 'react';
 import {createRoot} from 'react-dom/client';
-import {Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,useComboboxAnchor} from './generated/components/combobox';
+import {Combobox,ComboboxInput,ComboboxChipsInput,ComboboxContent,ComboboxList,ComboboxItem,useComboboxAnchor} from './generated/components/combobox';
 import {THEMES} from '../upstream/themes';
 import './generated/reference.css';
-const query=new URLSearchParams(location.search),style=query.get('style')??'nova',mode=query.get('mode')??'light';
+const query=new URLSearchParams(location.search),style=query.get('style')??'nova',mode=query.get('mode')??'light',bare=query.get('kind')==='bare';
 const vars=THEMES.find(t=>t.name==='neutral')!.cssVars![mode];
 const theme=Object.fromEntries(Object.entries(vars).map(([k,v])=>[`--${k}`,v]));
 const items=['Apple','Banana','Blueberry'];
@@ -18,7 +18,7 @@ function Scene(){
  return <main className={`style-${style}${mode==='dark'?' dark':''}`} style={{...theme,width:900,height:650,padding:24,background:'var(--background)',color:'var(--foreground)',fontSize:14,lineHeight:'20px'}}>
   <Combobox items={items} defaultValue='Apple'>
    <div ref={anchor} data-testid='anchor' style={{width:size[0],height:size[1],transform:`translate(${offset[0]}px,${offset[1]}px)`}}>
-    <div style={{width:280}}><ComboboxInput aria-label='Fruit' data-testid='input'/></div>
+    <div style={{width:280,display:bare?'flex':undefined}}>{bare?<ComboboxChipsInput aria-label='Fruit' data-testid='input'/>:<ComboboxInput aria-label='Fruit' data-testid='input'/>}</div>
    </div>
    <ComboboxContent anchor={anchor} data-testid='content'><ComboboxList>{(item:string)=><ComboboxItem key={item} value={item} disabled={item==='Banana'} data-testid={`item-${item}`}>{item}</ComboboxItem>}</ComboboxList></ComboboxContent>
   </Combobox>

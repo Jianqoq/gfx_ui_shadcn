@@ -124,6 +124,8 @@ fn main() {
             row.semantic_value(&data.value);Ok(())
         }).unwrap();
         let anchor=widgets::combobox::use_combobox_anchor();anchor.bind(ctx,card.as_mut()).unwrap();
+        let mut bare=widgets::combobox::ComboboxChipsInput::<String>::build(ctx).unwrap();
+        bare.configure(ctx,&theme,&context,widgets::input::InputProps {accessible_name:"Fruit",placeholder:""}).unwrap();
         Dialog::<()>::build(ctx).unwrap()
     });
     assert!(popup.context().state().is_err(), "a retained widget cannot retain a destroyed consumer window");

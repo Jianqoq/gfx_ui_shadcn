@@ -21,7 +21,7 @@ pub struct Body {
     #[default(None)]
     collection: Option<ComboboxCollection>,
 }
-#[component(hierarchy:root {owner anchor {input}})]
+#[component(hierarchy:root {owner anchor {input bare_input}})]
 pub struct Case {
     #[child]
     pub root: Rect,
@@ -32,6 +32,8 @@ pub struct Case {
     pub anchor: Rect,
     #[child]
     pub input: ComboboxInput,
+    #[child]
+    pub bare_input: ComboboxChipsInput,
     #[default(StateCell::new(Dimension::length(320.)))]
     width: StateCell<Dimension>,
     #[default(StateCell::new(Dimension::length(72.)))]
@@ -75,17 +77,39 @@ impl Case {
         self.owner
             .configure(ctx, &state, Default::default(), Some(&items), Some("en-US"))?;
         let context = self.owner.context();
-        self.input.configure(
-            ctx,
-            theme,
-            &context,
-            ComboboxInputProps {
-                accessible_name: "Fruit",
-                ..Default::default()
-            },
-        )?;
-        self.input.width(px(280.));
-        self.input.editor_mut().automation_id("input");
+        if super::bare() {
+            self.input.display(gfx_ui::lib::taffy::Display::None);
+            self.anchor
+                .flex_direction(flex_row())
+                .align_items(align_flex_start());
+            self.bare_input.configure(
+                ctx,
+                theme,
+                &context,
+                gfx_ui_shadcn::input::InputProps {
+                    accessible_name: "Fruit",
+                    placeholder: "",
+                },
+            )?;
+            self.bare_input
+                .width(px(280.))
+                .flex_grow(0.0)
+                .flex_basis(gfx_ui::lib::taffy::Dimension::auto())
+                .automation_id("input");
+        } else {
+            self.bare_input.display(gfx_ui::lib::taffy::Display::None);
+            self.input.configure(
+                ctx,
+                theme,
+                &context,
+                ComboboxInputProps {
+                    accessible_name: "Fruit",
+                    ..Default::default()
+                },
+            )?;
+            self.input.width(px(280.));
+            self.input.editor_mut().automation_id("input");
+        }
         let t = theme.clone();
         self.owner.set_content::<Body, _>(
             ctx,

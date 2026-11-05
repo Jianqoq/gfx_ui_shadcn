@@ -2,7 +2,6 @@
 use super::{ComboboxChangeReason, ComboboxContext};
 use crate::{
     bindings::Bindings,
-    input::{InputEvents, InputProps, InputState},
     input_group::{
         InputGroup, InputGroupAddon, InputGroupAddonEvents, InputGroupAddonProps, InputGroupAlign,
         InputGroupButton, InputGroupButtonProps, InputGroupButtonSize, InputGroupInput,
@@ -15,9 +14,7 @@ use gfx_ui::{
     macros::{WidgetTrace, component},
     prelude::*,
     scene::scene_ctx::SceneCtx,
-    semantics::{SemanticPopup, SemanticRole},
 };
-use std::rc::Rc;
 #[derive(Clone, Copy)]
 pub struct ComboboxInputProps<'a> {
     pub accessible_name: &'a str,
@@ -91,7 +88,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         {
             m.validate(ctx)?;
             if !self.published {
-                m.0.input.set(Some(self.inner.input.id()));
+                super::editor::register(ctx, c, self.inner.input.as_ref(), &self.bindings)?;
                 self.published = true;
             }
             m.prepare(ctx)?;
@@ -106,18 +103,11 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         Ok(self.visible)
     }
     fn measured(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
-        if self.visible
-            && let Some(c) = &self.context
-            && let Ok(m) = c.model()
-        {
-            let b = self.inner.input.get_base().world_bounds();
-            m.0.anchor.set_if_changed(Some(crate::anchored::AnchorRect {
-                x: b.x0,
-                y: b.y0,
-                width: b.width(),
-                height: b.height(),
-            }));
-        }
+        super::editor::measure(
+            self.context.as_ref(),
+            self.inner.input.as_ref(),
+            self.visible,
+        );
         Ok(false)
     }
     fn hit(
@@ -142,70 +132,17 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         let state = model.config()?.state;
         self.bindings.clear();
         self.inner.root.configure(ctx, theme)?;
-        let source_disabled = state.disabled.clone();
-        let retired = model.0.view.disabled.clone();
-        let editor_disabled = self.bindings.cell(
-            [source_disabled.dependency(), retired.dependency()],
-            move || source_disabled.get_val() || retired.get_val(),
-        );
-        let input = InputState {
-            value: state.input_value.clone(),
-            default_value: state.input_value.clone(),
-            disabled: editor_disabled.as_state().clone(),
-            read_only: state.read_only.clone(),
-            required: state.required.clone(),
-            invalid: state.invalid.clone(),
-        };
-        let c = context.clone();
-        let key = context.clone();
-        self.inner.input.configure(
+        super::editor::configure(
             ctx,
+            &mut self.inner.input.root,
             theme,
-            &input,
-            InputProps {
+            context,
+            crate::input::InputProps {
                 accessible_name: props.accessible_name,
                 placeholder: props.placeholder,
             },
-            InputEvents {
-                on_change: Some(Rc::new(move |e| {
-                    let Ok(model) = c.model() else {
-                        e.cancel();
-                        return Ok(());
-                    };
-                    if !model.editor_input(e.value)? {
-                        e.cancel();
-                    }
-                    Ok(())
-                })),
-                on_key_down: Some(Rc::new(move |event| {
-                    key.model().map_or(Ok(false), |m| m.key(event))
-                })),
-                ..Default::default()
-            },
+            &self.bindings,
         )?;
-        self.inner
-            .input
-            .root
-            .root
-            .root
-            .semantic_role(SemanticRole::EditableComboBox)
-            .semantic_has_popup(SemanticPopup::ListBox)
-            .semantic_expanded(&model.0.view.open)
-            .semantic_controls(model.control_targets())
-            .semantic_active_descendant(model.active_descendant());
-        let c = context.clone();
-        self.inner.input.root.root.root.on_clicked(
-            ctx,
-            gfx_ui::input::MouseButton::Left,
-            move |_| {
-                let m = c.model()?;
-                let s = m.config()?.state;
-                if s.open_on_input_click.get_val() {
-                    m.request_open(true, ComboboxChangeReason::InputPress, None)?;
-                }
-                Ok(())
-            },
-        );
         self.inner.addon.configure(
             ctx,
             theme,

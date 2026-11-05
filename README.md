@@ -31,6 +31,13 @@ gfx_ui is pinned to a Git commit, so no sibling checkout is required. Enable the
 `--features metal` on macOS). Release tests are required. Run `python tools/audit.py` to inspect
 the upstream inventory; `--complete` additionally enforces the full-port completion gate.
 
+For Windows DX12 checks, set `TILEINK_NATIVE_DXC_PATH` to the absolute path of your installed
+DXC compiler (or install it in Tileink's standard user cache). The source-installer acceptance
+compiles an independent consumer in an isolated target directory, so it cannot rely on a DXC
+binary discovered only through this project's target directory. Keep the compiler environment
+consistent across builds, Clippy and tests to avoid unnecessary dependency recompilation.
+
+
 
 The current [Dialog checkpoint](docs/dialog.md) includes real native Root/Trigger/Close factories
 and teardown; examples/dialogs.rs runs the actual interaction acceptance. Remaining component and
@@ -105,5 +112,5 @@ Native typed Scroll Area, overlay ScrollBar parts and actual browser/native acce
 generated separator boxes, inherited content typography and direct-child link styling. Its actual
 Nova/Vega light/dark geometry and pointer/Space acceptance is recorded; full parity remains open.
 
-[Combobox](docs/combobox.md) currently has twelve native source exports, including fragment
-collections and weak geometry refs. Four exports and full parity remain unfinished.
+[Combobox](docs/combobox.md) currently has thirteen native source exports, including fragment
+collections, weak geometry refs and bare ChipsInput. Three exports and full parity remain unfinished.

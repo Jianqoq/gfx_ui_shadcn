@@ -1,10 +1,10 @@
 # Combobox native checkpoint
 
-The full pinned component has 16 public exports. Twelve now have native counterparts:
+The full pinned component has 16 public exports. Thirteen now have native counterparts:
 Combobox, Input, Content, List, Item, Group, Label, Empty, Separator, Value, the Collection
-fragment controller and the anchor-ref hook (`use_combobox_anchor` in Rust). Value also supports
-function rendering into an existing host. Chips, Chip, ChipsInput and standalone Trigger remain
-unfinished. This is not full Combobox parity or a completed App migration.
+fragment controller, bare ChipsInput and the anchor-ref hook (`use_combobox_anchor` in Rust).
+Value also supports function rendering into an existing host. Chips, Chip and standalone Trigger
+remain unfinished. This is not full Combobox parity or a completed App migration.
 
 ## Native ownership and editing
 
@@ -130,23 +130,27 @@ motion, hidden-anchor or reference-replacement cases.
 
 ## Release verification
 
-The fragment/reference checkpoint passed 826 Release tests across 80 suites (three existing
-ignores), formatting and strict all-target Release Clippy. Its 395 library tests were rerun
-after correcting the browser theme environment. Both real-window capture matrices were then
-rebuilt and rerun against the refreshed source oracle: eight single/selected scenes and four
-explicit-reference scenes, totaling 152 states and 416 measured boxes. The maximum anchor
-geometry error is 0.00313px; the ordinary matrix has zero geometry error.
+The current checkpoint passes 836 Release tests across 80 suites (three existing ignores),
+including independent installation of copied component source and execution of that consumer.
+Its 404 library tests include the failed-first highlight and native editor-reference regressions.
+Formatting and strict all-target Release Clippy pass. Windows verification uses an explicit
+DXC path for the independently compiled consumer, as described in the repository README.
+
+The actual native matrices cover eight single/selected scenes and eight styled/bare explicit-
+reference scenes: 168 states and 512 measured boxes. Maximum anchor geometry error is 0.00313px;
+the ordinary matrix has zero geometry error. Executable SHA-256 values identify the exact native
+programs used for those captures. These checks remain scoped rather than full component parity.
 
 A failed browser regression found that styling only the page container left Base UI Portal
-content outside the inherited theme. Both reference fixtures now install the exact source
-theme at document level and assert resolved popup foreground/background values. This repairs
-the comparison environment; it is not a native rendering workaround. Default pinned compiled
-reference styles resolve to an opaque popover with no backdrop filter. Corrected dark-mode
-screenshots and source hashes are retained with this checkpoint.
+content outside the inherited theme. Both reference fixtures install the exact source theme
+at document level and assert resolved popup foreground/background values. This repairs the
+comparison environment; it is not a native rendering workaround. Default pinned compiled
+reference styles resolve to an opaque popover with no backdrop filter. Source and browser
+frame hashes accompany the corrected dark-mode evidence.
 
 ## Remaining full-component work
 
-- Chips, Chip, ChipsInput and standalone Trigger exports.
+- Chips, Chip and standalone Trigger exports; full multi-chip integration remains unfinished.
 - Group-label association, arbitrary source render composition and non-selection modes.
 - Native form registration/reset, inherited FieldSet cases and implicit submission counts;
   current form_snapshot only projects the selected values and required validity.
@@ -161,3 +165,76 @@ screenshots and source hashes are retained with this checkpoint.
 - Configurable collator options beyond the default pinned filter contract.
 
 These remain requirements of the original all-component port, not accepted exceptions.
+
+## Bare ChipsInput and shared editor policy
+
+ChipsInput aliases the same native Input root without an extra layout node. The composite owns
+its external chrome, so the editor has no border, padding or focus ring. The pinned default
+is 14px text with 20px line height, a 64px minimum width and flex: 1 with a percentage basis.
+Regular Input retains its responsive 16px/14px rule and original control skin. Both wrappers
+use one Combobox editing-policy adapter, retaining native text selection, IME and undo history.
+
+Default input focus/positioning references now have the editor's actual native lifetime.
+Failed-first regressions found that a removed editor remained the Root's focus target and
+that the new bare editor had no default anchor. Shared registration cleanup removes only the
+current matching reference, protecting a newer editor from older cleanup. Both wrappers
+publish geometry only while they are the current editor. This is a root-cause lifetime fix.
+
+Source ChipRemove clears the option highlight only when it names the removed value. Keyboard
+chip deletion deliberately clears it unconditionally. A failed-first regression caught the
+old shared deletion path clearing a different option's highlight; deletion now preserves that
+Source distinction, including read-only, cancelled-proposal and out-of-range cases.
+
+The explicit-anchor matrix now includes both styled Input and bare ChipsInput: eight real
+Nova/Vega light/dark native windows, 32 states and 192 boxes, maximum geometry error 0.00313px.
+The original single/selected interaction matrix still matches 136 states and 320 boxes exactly.
+These 168 states and 512 boxes are scoped evidence, not full multiple-chip or motion parity.
+
+![Native bare input](screenshots/native-combobox-anchor-vega-dark-bare-reset.png)
+
+![Official bare input](screenshots/browser-combobox-anchor-vega-dark-bare.png)
+
+## Source multi-chip acceptance
+
+`reference/capture-combobox-chips.mjs` now records eight actual browser scenes and 112
+states for the next multi-chip implementation: Nova/Vega, light/dark and LTR/RTL keyboard
+context. The fixture deliberately uses controlled value/query/open callbacks. Keyboard
+context changes navigation keys without changing the surrounding CSS writing direction.
+This is Source evidence only; it does not implement or verify native Chips or Chip.
+
+Observed Source behavior includes focus moving from the input start to the final chip,
+left/right chip navigation, Delete moving focus to the remaining chip, Enter returning to
+the input, empty Backspace removing the last value, pointer removal returning input focus,
+vetoed removals preserving selection, and read-only/disabled behavior. Typing while a chip
+is focused both returns focus to the input and preserves the first typed character. An empty
+selection removes the Chips toolbar role. At 140px width the real chip/input flow wraps to
+80px in Nova; native layout must reproduce its source rules rather than hard-code this box.
+
+The source/controller files and reference screenshots have SHA-256 evidence. Native chip
+keyboard, pointer, lifecycle, availability and wrap comparisons remain outstanding.
+
+![Official multi-chip narrow flow](screenshots/browser-combobox-chips-nova-light-ltr.png)
+
+Deletion also holds the selected-value revision across custom equality and highlight callbacks.
+Failed-first regressions show that an application publication inside either callback can
+supersede a deletion without starting another Root command; command tokens alone were
+insufficient. The old removal now yields to that newer selection at both callback boundaries.
+
+The registry evidence regression resolves referenced native files and unambiguous function
+names. It caught two stale renamed checkable-test references, now connected to the actual
+unavailable-root/cancellation/error regression. A manifest label alone remains insufficient
+to establish component parity.
+
+## Source standalone Trigger acceptance
+
+`reference/capture-combobox-trigger.mjs` records eight actual Source scenes and 112 states:
+Nova/Vega, light/dark and an input outside or inside the popup. It covers programmatic trigger
+focus, Arrow-key opening, filtering/selection, reopening/Escape, pointer opening, live anchor
+resize, outside dismissal, local Trigger disability and Root read-only/disabled states.
+Source assertions require real editor focus on keyboard opening, selection commit, dismissal
+and availability behavior. Source/controller files and screenshots carry SHA-256 records.
+
+Input placement changes Trigger accessibility: an external editable input keeps the Trigger
+out of Tab order with a listbox popup, while popup-input composition uses a combobox Trigger
+in Tab order with a dialog popup. Native standalone Trigger and those composition/focus cases
+remain unimplemented; these are Source acceptance requirements, not native completion evidence.

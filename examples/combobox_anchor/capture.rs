@@ -29,6 +29,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_until_idle(Duration::from_secs(4)).await?;
     ui.find_by_id("input").await?.click().await?;
     let (style, mode) = super::choice();
+    let suffix = super::suffix();
     let mut phases = Vec::new();
     for op in ["open", "resize", "move", "reset"] {
         if op != "open" {
@@ -36,14 +37,14 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         }
         ui.wait_until_idle(Duration::from_secs(4)).await?;
         let state = read(&ui.semantics_snapshot().await?)?;
-        let frame = format!("artifacts/native-combobox-anchor-{style}-{mode}-{op}.png");
+        let frame = format!("artifacts/native-combobox-anchor-{style}-{mode}{suffix}-{op}.png");
         ui.screenshot_full().await?.save(&frame)?;
         phases.push(serde_json::json!({"op":op,"state":state,"frame":frame}));
     }
     std::fs::write(
-        format!("artifacts/native-combobox-anchor-{style}-{mode}.json"),
+        format!("artifacts/native-combobox-anchor-{style}-{mode}{suffix}.json"),
         serde_json::to_string_pretty(
-            &serde_json::json!({"style":style,"mode":mode,"phases":phases,"reduced_motion":true,"full_component_parity":false,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/combobox-anchor-browser.json")?))}),
+            &serde_json::json!({"style":style,"mode":mode,"kind":if super::bare(){"bare"}else{"input"},"phases":phases,"reduced_motion":true,"full_component_parity":false,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/combobox-anchor-browser.json")?))}),
         )?,
     )?;
     Ok(())
