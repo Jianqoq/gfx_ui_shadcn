@@ -6,3 +6,13 @@ pub mod controller;
 pub mod geometry;
 mod types;
 pub use types::*;
+
+mod parts;
+mod provider;
+pub use parts::{
+    MessageScroller, MessageScrollerContent, MessageScrollerItem, MessageScrollerItemProps,
+};
+pub use provider::{MessageScrollerProvider, MessageScrollerVisibility};
+
+#[cfg(test)]
+mod native_tests;

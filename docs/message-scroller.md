@@ -101,3 +101,42 @@ path before wiring the viewport; do not compensate by rounding geometry or chang
 Publish initial pending-scroll visibility only after the native scroll effect is actually
 installed, with tail-space layout settled before clamping. Native window tests must catch
 initial flashes, resize/scrollbar interaction, and interruption during Motion playback.
+
+## Native part integration in progress
+
+The native headless Provider and caller-owned Root, Content and Item now exist. Root clips its
+normal children; Content has intrinsic column height, a full-height minimum and the native
+non-atomic Log role. Its generated LayoutSlot::After spacer remains after dynamically inserted
+rows without altering authored order/ownership. Item preserves optional ids, explicit anchor
+attributes, zero minimum width and nonshrinking row layout. No avatar/message content is invented.
+
+Provider handles are window-scoped and reject foreign contexts or actual owner retirement.
+Row ref registration follows element identity and the source's last registration winner.
+Reapplying identical props does not re-register an old row; stale cleanup cannot delete a newer
+row with the same text id. An element moved between providers retains weak lifetime records so
+actual unmount can retire its handled-anchor identity in every provider that saw it.
+
+Failed-first native regressions caught premature publication from rejected dynamic candidates,
+old content refs replacing newer refs, same-id reconfiguration stealing the current winner, and
+a reactive subscriber re-entering while the model was still borrowed. The fixes stage candidate
+refs until the framework's after_prepare hook sees adopted children, guard identity during cleanup,
+skip unchanged bindings, and snapshot/drop the model borrow before notifying. A generation guard
+lets nested newer publication win the remaining state fields. These fix the ownership/publication
+roots rather than restoring guessed snapshots after failure.
+
+Nested native mutations submitted inside a candidate setup become eligible on the next safe
+mutation phase. Tests explicitly drive those two real semantic frames; the settled semantic helper
+only retries layout invalidation and is not a drain-all mutation/event loop. Part integration uses
+the existing framework hooks and preserves this boundary.
+
+These are native semantic/layout tests, not GPU or input acceptance. Viewport scrolling/physical
+metrics, Motion execution, the floating Button parts and the full public hook surface remain
+unfinished. The component stays pending until the complete native composition and actual-window
+comparison exist. The renderer dependency now includes native Log semantics and precise logical
+scroll position observation; Taffy/Cosmic remain their official dependencies.
+
+Content refs also use an ordered pending queue. Another failed-first native test showed that
+separate dynamic batches can adopt an earlier Content and reject a later one in the same safe
+phase. One pending scalar slot discarded the accepted earlier ref when cleanup removed the
+later failed ref. Keeping per-element queued refs preserves that earlier adoption and still lets
+the last accepted ref win. This is a lifecycle/commit fix, not a layout or timing workaround.
