@@ -81,6 +81,8 @@ pub(super) struct Model {
     pub dialog: DialogContext,
     pub direction: StateCell<Direction>,
     pub behavior: Cell<Behavior>,
+    pub context_style: Cell<bool>,
+    pub disabled: StateCell<bool>,
     pub parent: RefCell<Option<DropdownMenuContext>>,
     active_child: RefCell<Option<DropdownMenuContext>>,
     pub entry: Cell<Option<EntryFocus>>,
@@ -101,6 +103,41 @@ impl DropdownMenuContext {
             .ok_or_else(|| anyhow::anyhow!("Dropdown menu has retired"))?;
         model.dialog.validate_window(ctx)?;
         Ok(model)
+    }
+    pub(crate) fn validate_context_trigger(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        let model = self.validate(ctx)?;
+        anyhow::ensure!(
+            model.dialog.is_context_menu_root(),
+            "ContextMenuTrigger requires a configured ContextMenu root"
+        );
+        Ok(())
+    }
+    pub(crate) fn context_trigger_enabled(&self) -> bool {
+        self.model()
+            .is_some_and(|model| model.context_trigger_enabled())
+    }
+    pub(crate) fn invoke_context_at(
+        &self,
+        anchor: super::AnchorRect,
+        trigger: ElementId,
+        source: ActivationSource,
+    ) -> anyhow::Result<bool> {
+        let Some(model) = self.model().filter(|model| model.context_trigger_enabled()) else {
+            return Ok(false);
+        };
+        model.dialog.set_context_menu_anchor(anchor)?;
+        let accepted = model.dialog.request_change(
+            true,
+            DialogChangeReason::TriggerPress,
+            Some(trigger),
+            Some(source),
+        )?;
+        // An outside press and its matching release can reanchor a retained popup. The
+        // exiting child must not return focus to its old row instead of the new popup.
+        if accepted && model.dialog.is_open() {
+            model.entry.set(Some(EntryFocus::Popup));
+        }
+        Ok(accepted)
     }
     pub fn state(&self) -> anyhow::Result<DropdownMenuState> {
         self.model()
@@ -137,6 +174,8 @@ impl Model {
             dialog,
             direction,
             behavior: Cell::new(Behavior::default()),
+            context_style: Cell::new(false),
+            disabled: StateCell::new(false),
             parent: RefCell::default(),
             active_child: RefCell::default(),
             entry: Cell::new(None),
@@ -144,6 +183,9 @@ impl Model {
             rows: RefCell::default(),
             typeahead: RefCell::default(),
         })
+    }
+    fn context_trigger_enabled(&self) -> bool {
+        !self.disabled.get_val() && self.dialog.is_context_menu_root()
     }
     pub fn context(self: &Rc<Self>) -> DropdownMenuContext {
         DropdownMenuContext(Rc::downgrade(self))
@@ -281,7 +323,10 @@ impl Model {
         modifiers: ModifiersState,
         active: Option<ElementId>,
     ) -> anyhow::Result<()> {
-        if e.event.state != ElementState::Pressed || !self.dialog.is_open() {
+        if e.event.state != ElementState::Pressed
+            || !self.dialog.is_open()
+            || self.disabled.get_val()
+        {
             return Ok(());
         }
         let key = e.event.logical_key.clone();

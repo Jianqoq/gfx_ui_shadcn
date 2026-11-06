@@ -13,13 +13,14 @@ pub(crate) enum PopupKind {
     Dialog,
     Popover,
     Menu,
+    ContextMenu,
     Submenu,
     Tooltip,
     HoverCard,
 }
 impl PopupKind {
     pub(super) fn menu(self) -> bool {
-        matches!(self, Self::Menu | Self::Submenu)
+        matches!(self, Self::Menu | Self::ContextMenu | Self::Submenu)
     }
     pub(super) fn passive(self) -> bool {
         matches!(self, Self::Tooltip | Self::HoverCard)

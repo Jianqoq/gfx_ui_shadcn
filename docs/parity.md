@@ -260,7 +260,7 @@ component to verified parity.
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 17 | 72 |
 | command | pending |  | 0 | 0 |
-| context-menu | pending |  | 0 | 0 |
+| context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
 | direction | in_progress | src/direction.rs | 2 | 24 |
 | drawer | pending |  | 0 | 0 |
@@ -999,3 +999,7 @@ verified. See [Input OTP](input-otp.md) for the verified scope and remaining gap
 Dropdown Menu has native root and submenu composition, window-scoped keyboard and pointer
 navigation, and the default Nova and Vega recipes. See [Dropdown Menu](dropdown-menu.md) for
 browser and Windows interaction evidence and open fidelity gaps.
+
+Context Menu uses a root-owned virtual pointer anchor and shares the native menu parts with
+Dropdown Menu. See [Context Menu](context-menu.md) for the Windows and browser evidence,
+including focus containment and placement at the window edges.

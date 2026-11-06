@@ -151,6 +151,23 @@ impl<P: Clone + 'static> DialogContext<P> {
     ) -> anyhow::Result<bool> {
         self.model()?.request(open, reason, trigger, None, source)
     }
+    pub(crate) fn is_context_menu_root(&self) -> bool {
+        self.0.upgrade().is_some_and(|model| {
+            model.alive.get() && model.kind.get() == super::PopupKind::ContextMenu
+        })
+    }
+    pub(crate) fn set_context_menu_anchor(
+        &self,
+        anchor: crate::anchored::AnchorRect,
+    ) -> anyhow::Result<()> {
+        let model = self.model()?;
+        anyhow::ensure!(
+            model.0.kind.get() == super::PopupKind::ContextMenu,
+            "Virtual point requires a context menu"
+        );
+        model.0.anchor.set_if_changed(Some(anchor));
+        Ok(())
+    }
     pub(crate) fn register_action_trigger(
         &self,
         ctx: &BuildContext,
@@ -274,6 +291,16 @@ impl<P: Clone + 'static> Model<P> {
         self.invalidate();
     }
     pub fn publish_anchor(&self) {
+        if self.0.kind.get() == super::PopupKind::ContextMenu {
+            // Base stores its virtual reference on the root. Changing or retiring a trigger
+            // neither moves the open menu nor invalidates its point.
+            if self.0.anchor.get_val().is_none() {
+                self.0
+                    .anchor
+                    .set(Some(crate::anchored::AnchorRect::default()));
+            }
+            return;
+        }
         let id = self.state().trigger.get_val();
         let value = id.and_then(|id| {
             self.0
@@ -420,7 +447,9 @@ impl<P: Clone + 'static> Model<P> {
         self.live_scope_options()
     }
     pub fn effective_modal(&self) -> super::DialogModal {
-        if self.0.presentation.get_val().is_alert() {
+        if self.0.presentation.get_val().is_alert()
+            || self.0.kind.get() == super::PopupKind::ContextMenu
+        {
             super::DialogModal::Modal
         } else if self.0.kind.get() == super::PopupKind::Submenu {
             super::DialogModal::NonModal
@@ -474,6 +503,9 @@ impl<P: Clone + 'static> Model<P> {
             options.dismiss_on_focus_out =
                 !options.trap_focus && !self.pointer_dismissal_disabled();
         }
+        if self.0.kind.get() == super::PopupKind::ContextMenu {
+            options.block_background_pointer = true;
+        }
         options
     }
     pub fn final_focus_target(
@@ -483,7 +515,13 @@ impl<P: Clone + 'static> Model<P> {
         inside: bool,
     ) -> gfx_ui::scene::focus_scope::FocusScopeReturnFocus {
         let policy = self.0.props.borrow().final_focus.clone();
-        policy.final_target(&self.focus_context(popup, focused), inside)
+        let mut context = self.focus_context(popup, focused);
+        if self.0.kind.get() == super::PopupKind::ContextMenu {
+            // The virtual reference is not a DOM-style trigger. Return to the previously
+            // focused widget, which can be distinct from the authored pointer area.
+            context.trigger = None;
+        }
+        policy.final_target(&context, inside)
     }
     pub fn associate(&self) {
         let handle = self.0.popup_semantics.borrow().clone();

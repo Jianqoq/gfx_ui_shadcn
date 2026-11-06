@@ -1,8 +1,8 @@
 use super::{AnchorRect, DropdownMenuContext, DropdownMenuStatus, Placement, Position, Side};
 use crate::{
-    anchored,
+    anchored::Collision,
     anchored_view::{AnchoredContentProps, AnchoredLayout},
-    dialog::{DialogChangeReason, DialogContext, PopupSurface, SurfaceSources},
+    dialog::{DialogContext, PopupSurface, SurfaceSources},
     direction::Direction,
     native_alias::native_alias,
     style::Style,
@@ -33,9 +33,19 @@ use std::{cell::Cell, rc::Rc};
 pub(crate) struct SurfaceConfig {
     pub menu: DropdownMenuContext,
     pub nested: bool,
+    pub context_style: bool,
     pub position: StateCell<Position>,
     pub viewport: StateCell<Option<(f32, f32)>>,
     pub layout_direction: StateCell<Direction>,
+}
+impl SurfaceConfig {
+    fn collision(&self) -> Collision {
+        match (self.context_style, self.nested) {
+            (true, true) => Collision::Popup,
+            (true, false) => Collision::ContextMenu,
+            (false, _) => Collision::Dropdown,
+        }
+    }
 }
 
 #[component(hierarchy:root {popup {viewport {scroller {body}}}})]
@@ -96,6 +106,7 @@ struct Fit {
     position: Position,
     direction: Direction,
     flow: Direction,
+    collision: Collision,
 }
 impl Fit {
     fn height(self) -> anyhow::Result<f32> {
@@ -106,16 +117,22 @@ impl Fit {
             position,
             direction,
             flow,
+            collision,
         } = self;
-        let placement = anchored::resolve_dropdown(
-            anchor,
-            (natural.0.into(), natural.1.into()),
-            (viewport.0.into(), viewport.1.into()),
-            position,
-            direction,
-            flow,
-        )?
-        .placement;
+        if collision == Collision::ContextMenu {
+            let bias = if position.side.vertical() { 1.0 } else { 0.0 };
+            return Ok((viewport.1 - 10.0 - bias).max(0.0));
+        }
+        let placement = collision
+            .resolve_without_arrow(
+                anchor,
+                (natural.0.into(), natural.1.into()),
+                (viewport.0.into(), viewport.1.into()),
+                position,
+                direction,
+                flow,
+            )?
+            .placement;
         let height = match placement.side {
             Side::Top => anchor.y - position.side_offset - 5.0,
             Side::Bottom => {
@@ -147,7 +164,7 @@ pub type DropdownMenuSubContent<C = DynChildren> = DropdownMenuContent<C>;
 impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
     fn build_content(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let mut inner = Surface::<C>::build(ctx)?;
-        let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?.with_dropdown_collision();
+        let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
         let scroll = Rc::new(Scroll::default());
         let max_height = StateCell::new(LengthPercentageAuto::auto());
         inner
@@ -251,6 +268,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
                 position: config.position.get_val(),
                 direction: self.layout.direction().get_val(),
                 flow: config.layout_direction.get_val(),
+                collision: config.collision(),
             };
             if self.fit != Some(fit) {
                 self.max_height
@@ -341,6 +359,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
         sources: SurfaceSources<'_>,
         config: &SurfaceConfig,
     ) -> gfx_ui::errors::Result<()> {
+        self.layout.set_collision(config.collision());
         self.layout.configure(
             ctx,
             self.inner.root.as_mut(),
@@ -364,8 +383,10 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
         self.anchor = Some(sources.anchor.clone());
         let popup = &mut self.inner.popup;
         let nested = config.nested;
-        if nested {
-            popup.width(Dimension::auto()).min_width(px(96.0));
+        if config.context_style || nested {
+            popup
+                .width(Dimension::auto())
+                .min_width(px(if config.context_style { 144.0 } else { 96.0 }));
         } else {
             let anchor = sources.anchor.clone();
             popup.width(&b.cell([anchor.dependency()], move || {
@@ -466,12 +487,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
                     current = Some(parent);
                 }
                 if let Some(model) = outside {
-                    model.dialog.request_change(
-                        false,
-                        DialogChangeReason::OutsidePress,
-                        None,
-                        None,
-                    )?;
+                    model.dialog.dismiss_from_event(event)?;
                 }
                 Ok(())
             });
@@ -492,6 +508,40 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
 mod tests {
     use super::*;
     #[test]
+    fn submenu_height_tracks_the_selected_fallback_axis() {
+        let fit = Fit {
+            anchor: AnchorRect {
+                x: 94.0,
+                y: 80.0,
+                width: 12.0,
+                height: 32.0,
+            },
+            viewport: (200.0, 300.0),
+            natural: (144.0, 128.0),
+            position: Position {
+                side: Side::Right,
+                align: crate::anchored::Align::Start,
+                side_offset: 0.0,
+                align_offset: 4.0,
+            },
+            direction: Direction::Ltr,
+            flow: Direction::Ltr,
+            collision: Collision::Popup,
+        };
+        // Neither side fits horizontally. A context submenu can fall below the row.
+        assert_eq!(fit.height().unwrap(), 183.0);
+        assert_eq!(
+            Fit {
+                collision: Collision::Dropdown,
+                ..fit
+            }
+            .height()
+            .unwrap(),
+            290.0
+        );
+    }
+
+    #[test]
     fn tall_content_uses_the_usable_side_and_focus_reveal_clamps_to_the_scrollport() {
         let fit = Fit {
             anchor: AnchorRect {
@@ -505,6 +555,7 @@ mod tests {
             position: Position::default(),
             direction: Direction::Ltr,
             flow: Direction::Ltr,
+            collision: Collision::Dropdown,
         };
         assert_eq!(fit.height().unwrap(), 141.0);
         let scroll = Scroll::default();

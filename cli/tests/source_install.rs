@@ -68,8 +68,11 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     ));
     success(installed(root, &["add", "-p", "app", "message-scroller"]));
     success(installed(root, &["add", "-p", "app", "input-otp"]));
-    success(installed(root, &["add", "-p", "app", "dropdown-menu"]));
+    assert!(!app.join("src/widgets/dropdown_menu/model.rs").exists());
+    success(installed(root, &["add", "-p", "app", "context-menu"]));
+    assert!(app.join("src/widgets/context_menu/trigger.rs").is_file());
     assert!(app.join("src/widgets/dropdown_menu/model.rs").is_file());
+    success(installed(root, &["add", "-p", "app", "dropdown-menu"]));
     assert!(app.join("src/widgets/input_otp/edit.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-Input-OTP.txt").is_file());
     assert!(
@@ -104,6 +107,7 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
+use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
@@ -159,6 +163,13 @@ fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
+        let mut context_menu = ContextMenu::build(ctx).unwrap();
+        let state = ContextMenuState::default();
+        context_menu.configure::<Rect,_>(ctx, &theme, &state, Default::default(), Default::default(), |_, _, _| Ok(())).unwrap();
+        let mut region = ContextMenuTrigger::<Rect>::build(ctx).unwrap();
+        region.configure(ctx, &context_menu.context(), Default::default()).unwrap();
+        assert!(region.open_at((30.0, 60.0)).unwrap());
+        assert!(context_menu.context().is_open());
         let mut button = Button::build(ctx).unwrap();
         button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton).unwrap();
         assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 26.0));

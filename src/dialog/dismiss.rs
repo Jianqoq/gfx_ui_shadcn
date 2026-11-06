@@ -1,9 +1,56 @@
-//! Anchored popovers dismiss without taking ownership of the outside control's real click.
-use super::{DialogStatus, PopupKind, model::Model};
+//! Native input dismissal and pointer boundaries for anchored surfaces.
+use super::{DialogChangeReason, DialogContext, DialogStatus, PopupKind, model::Model};
 use gfx_ui::{
     build::BuildContext,
-    scene::event_ctx::{DismissPointerEvent, DismissScopeOptions},
+    interaction::component_event::DismissRequested,
+    scene::{
+        event_ctx::{DismissPointerEvent, DismissScopeOptions, EventCtx},
+        focus_scope::FocusScopeReturnFocus,
+    },
+    var::batch,
 };
+
+impl<P: Clone + 'static> DialogContext<P> {
+    pub(crate) fn dismiss_from_event(
+        &self,
+        event: &mut EventCtx<DismissRequested>,
+    ) -> anyhow::Result<()> {
+        let model = self.model()?;
+        let Some(reason) = model.dismiss_reason(event.event.source, event.focused_element()) else {
+            return Ok(());
+        };
+        if model.0.kind.get() != PopupKind::ContextMenu
+            || reason != DialogChangeReason::OutsidePress
+        {
+            return model.request_dismiss(reason);
+        }
+
+        // Descendant close observers need the committed reason. Complete the parent's
+        // dismissal transaction before delivering notifications about its open state.
+        batch(|| model.request_dismiss(reason))?;
+        let lifecycle = &model.0.lifecycle;
+        if !model.effective_open()
+            && let Some(popup) = lifecycle.popup.get()
+        {
+            // When an outside press closes the root, its matching release can open a
+            // new menu before another frame. Release the scope while preserving return focus.
+            event.suspend_focus_scope(popup, FocusScopeReturnFocus::None);
+            event.deactivate_dismiss_scope(popup);
+            lifecycle.scope_options.take();
+            lifecycle.dismiss_options.take();
+        }
+        Ok(())
+    }
+
+    pub(crate) fn close_reason(&self) -> DialogChangeReason {
+        self.model()
+            .ok()
+            .filter(|model| !model.effective_open())
+            .map_or(DialogChangeReason::None, |model| {
+                model.0.lifecycle.reason.get()
+            })
+    }
+}
 impl<P: Clone + 'static> Model<P> {
     pub(super) fn request_dismiss(&self, reason: super::DialogChangeReason) -> anyhow::Result<()> {
         if !self.state().open.get_val() {
@@ -41,8 +88,10 @@ impl<P: Clone + 'static> Model<P> {
         }
         let options = DismissScopeOptions {
             dismiss_on_outside_pointer: !self.pointer_dismissal_disabled(),
-            consume_outside_pointer: self.0.kind.get() == PopupKind::Menu
-                && self.effective_modal() == super::DialogModal::Modal,
+            consume_outside_pointer: matches!(
+                self.0.kind.get(),
+                PopupKind::Menu | PopupKind::ContextMenu
+            ) && self.effective_modal() == super::DialogModal::Modal,
             restore_focus: false,
             outside_pointer_event: if self.0.kind.get().passive()
                 || self.0.kind.get().menu()
@@ -67,7 +116,8 @@ impl<P: Clone + 'static> Model<P> {
                     .borrow()
                     .iter()
                     .filter(|(id, trigger)| {
-                        !trigger.disabled.get_val()
+                        self.0.kind.get() != PopupKind::ContextMenu
+                            && !trigger.disabled.get_val()
                             && (!(modal || self.0.kind.get() == PopupKind::Tooltip)
                                 || Some(**id) == active)
                     })

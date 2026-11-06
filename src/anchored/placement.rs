@@ -158,6 +158,13 @@ fn overflow(
     }
     [o[main], o[cross], o[(cross + 2) % 4]]
 }
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) enum Collision {
+    #[default]
+    Popup,
+    Dropdown,
+    ContextMenu,
+}
 struct ResolveInput {
     anchor: AnchorRect,
     size: (f64, f64),
@@ -166,7 +173,7 @@ struct ResolveInput {
     direction: Direction,
     flow: Direction,
     arrow: ArrowGeometry,
-    dropdown: bool,
+    collision: Collision,
 }
 pub(crate) fn resolve_arrow(
     a: AnchorRect,
@@ -185,10 +192,9 @@ pub(crate) fn resolve_arrow(
         direction,
         flow,
         arrow: geometry,
-        dropdown: false,
+        collision: Collision::Popup,
     })
 }
-/// Base dropdowns keep their requested axis and scroll; regular popups may flip to another axis.
 pub(crate) fn resolve_dropdown(
     a: AnchorRect,
     s: (f64, f64),
@@ -197,19 +203,32 @@ pub(crate) fn resolve_dropdown(
     direction: Direction,
     flow: Direction,
 ) -> Result<ArrowPlacement, GeometryError> {
-    resolve(ResolveInput {
-        anchor: a,
-        size: s,
-        viewport: v,
-        position: p,
-        direction,
-        flow,
-        arrow: ArrowGeometry {
-            size: (0., 0.),
-            client: (s.0.round(), s.1.round()),
-        },
-        dropdown: true,
-    })
+    Collision::Dropdown.resolve_without_arrow(a, s, v, p, direction, flow)
+}
+impl Collision {
+    pub(crate) fn resolve_without_arrow(
+        self,
+        a: AnchorRect,
+        s: (f64, f64),
+        v: (f64, f64),
+        p: Position,
+        direction: Direction,
+        flow: Direction,
+    ) -> Result<ArrowPlacement, GeometryError> {
+        resolve(ResolveInput {
+            anchor: a,
+            size: s,
+            viewport: v,
+            position: p,
+            direction,
+            flow,
+            arrow: ArrowGeometry {
+                size: (0., 0.),
+                client: (s.0.round(), s.1.round()),
+            },
+            collision: self,
+        })
+    }
 }
 fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
     let ResolveInput {
@@ -220,7 +239,7 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         direction,
         flow,
         arrow: geometry,
-        dropdown,
+        collision,
     } = input;
     let inputs = [
         a.x,
@@ -269,7 +288,15 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
     };
     let mut candidates = Vec::with_capacity(8);
     candidates.push(initial);
-    if p.align == Align::Center {
+    let context_menu = collision == Collision::ContextMenu;
+    if context_menu {
+        if p.align != Align::Center {
+            candidates.push(Candidate {
+                align: p.align.opposite(),
+                ..initial
+            });
+        }
+    } else if p.align == Align::Center {
         candidates.push(Candidate {
             side: initial.side.opposite(),
             ..initial
@@ -300,7 +327,7 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         [Side::Bottom, Side::Top]
     };
     // Select/Menu/Combobox use DROPDOWN_COLLISION_AVOIDANCE, whose fallback axis is none.
-    let fallback = &fallback[..if dropdown { 0 } else { 2 }];
+    let fallback = &fallback[..if collision == Collision::Popup { 2 } else { 0 }];
     for &side in fallback {
         candidates.push(Candidate {
             side,
@@ -323,18 +350,28 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         Side::Right => pad[3] += 1.0,
         _ => {}
     }
+    let fit = |candidate, (x, y)| {
+        if context_menu {
+            (
+                clamp(pad[3], x, v.0 - pad[1] - s.0),
+                clamp(pad[0], y, v.1 - pad[2] - s.1),
+            )
+        } else {
+            shift(a, s, v, candidate, p, pad, (x, y))
+        }
+    };
     let flip_pad = pad.map(|n| n + 1.0);
     let before = p.align == Align::Center;
     let mut tested = Vec::with_capacity(8);
     let mut selected = initial;
     for (index, &candidate) in candidates.iter().enumerate() {
         let raw = coordinates(a, s, candidate, p, rtl);
-        let point = if before {
-            shift(a, s, v, candidate, p, pad, raw)
-        } else {
-            raw
-        };
-        let over = overflow(a, s, v, candidate, rtl, flip_pad, point);
+        let point = if before { fit(candidate, raw) } else { raw };
+        let mut over = overflow(a, s, v, candidate, rtl, flip_pad, point);
+        if context_menu {
+            // Base disables main-axis flip for a cursor anchor. Alignment can still flip.
+            over[0] = 0.0;
+        }
         if !point.0.is_finite() || !point.1.is_finite() || over.iter().any(|n| !n.is_finite()) {
             return Err(GeometryError::Overflow);
         }
@@ -371,15 +408,8 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         };
         break;
     }
-    let (mut x, mut y) = shift(
-        a,
-        s,
-        v,
-        selected,
-        p,
-        pad,
-        coordinates(a, s, selected, p, rtl),
-    );
+    let raw = coordinates(a, s, selected, p, rtl);
+    let (mut x, mut y) = fit(selected, raw);
     // Client boxes can be integer CSS pixels while the measured floating rect stays fractional.
     let vertical = selected.side.vertical();
     let actual_length = if vertical { s.0 } else { s.1 };
@@ -395,7 +425,8 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         geometry.size.1
     };
     let anchor_length = if vertical { a.width } else { a.height };
-    let min_padding = 5.0_f64.min(length / 2.0 - arrow_length / 2.0 - 1.0);
+    let padding: f64 = if context_menu { 0.0 } else { 5.0 };
+    let min_padding = padding.min(length / 2.0 - arrow_length / 2.0 - 1.0);
     let max = length - arrow_length - min_padding;
     let center_at = |x: f64, y: f64| {
         let origin = if vertical {
@@ -421,7 +452,7 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         } else {
             y += delta;
         }
-        (x, y) = shift(a, s, v, selected, p, pad, (x, y));
+        (x, y) = fit(selected, (x, y));
         arrow = clamp(min_padding, center_at(x, y), max);
     }
     let arrow_center = arrow + arrow_length / 2.0;
@@ -431,6 +462,11 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
         Side::Left => (s.0 + p.side_offset, arrow_center),
         Side::Right => (-p.side_offset, arrow_center),
         _ => unreachable!(),
+    };
+    let origin = if context_menu && vertical && (raw.1 - y).abs() > p.side_offset {
+        (arrow_center, a.y + a.height / 2.0 - y)
+    } else {
+        origin
     };
     if ![x, y, origin.0, origin.1].iter().all(|n| n.is_finite()) {
         return Err(GeometryError::Overflow);
@@ -443,11 +479,15 @@ fn resolve(input: ResolveInput) -> Result<ArrowPlacement, GeometryError> {
             side: selected.side,
             align: selected.align,
             origin,
-            anchor_hidden: a.x + a.width <= 0.0
-                || a.y + a.height <= 0.0
-                || a.x >= v.0
-                || a.y >= v.1
-                || (a.width == 0.0 && a.height == 0.0 && a.x == 0.0 && a.y == 0.0),
+            anchor_hidden: if context_menu {
+                a.x + a.width < 0.0 || a.y + a.height < 0.0 || a.x > v.0 || a.y > v.1
+            } else {
+                a.x + a.width <= 0.0
+                    || a.y + a.height <= 0.0
+                    || a.x >= v.0
+                    || a.y >= v.1
+                    || (a.width == 0.0 && a.height == 0.0 && a.x == 0.0 && a.y == 0.0)
+            },
         },
     })
 }

@@ -196,9 +196,20 @@ impl DropdownMenuItem {
         self.bindings.clear();
         let id = self.id();
         let disabled = props.disabled.cloned().unwrap_or_default();
+        let effective_disabled = if model.context_style.get() {
+            let (own, root) = (disabled.clone(), model.disabled.clone());
+            self.bindings
+                .cell([own.dependency(), root.dependency()], move || {
+                    own.get_val() || root.get_val()
+                })
+                .as_state()
+                .clone()
+        } else {
+            disabled.clone()
+        };
         let expanded = StateCell::new(false);
         let interaction = self.root.interaction_handle();
-        self.bindings.watch(&disabled, move |disabled| {
+        self.bindings.watch(&effective_disabled, move |disabled| {
             interaction.set_pointer_events(if disabled {
                 gfx_ui::interaction::PointerEvents::None
             } else {
@@ -208,14 +219,14 @@ impl DropdownMenuItem {
         self.root
             .semantic_role(kind.role())
             .accessible_name(props.label.to_owned())
-            .semantic_disabled(&disabled)
+            .semantic_disabled(&effective_disabled)
             .activation_keys(gfx_ui::interaction::ActivationKeys::EnterAndSpace);
         if let Some(checked) = kind.checked() {
             self.root.semantic_checked(checked);
             self.indicator.data(CHECK)?;
         }
         let child = if let Kind::Submenu { child, hover } = &kind {
-            self.bind_submenu(ctx, child, *hover, &disabled, &expanded)?;
+            self.bind_submenu(ctx, child, *hover, &effective_disabled, &expanded)?;
             Some(child.clone())
         } else {
             None
@@ -228,6 +239,7 @@ impl DropdownMenuItem {
             &disabled,
             &expanded,
             &model.direction,
+            model.context_style.get(),
         )?;
         model.register(
             Row {
@@ -239,13 +251,22 @@ impl DropdownMenuItem {
             &self.bindings,
         );
         let focused = self.focused.clone();
+        let interaction = self.root.interaction_handle();
+        let context_style = model.context_style.get();
         self.root.on_focused(ctx, move |_| {
             focused.set_if_changed(true);
+            if context_style {
+                interaction.set_tab_stop(true);
+            }
             Ok(())
         });
         let focused = self.focused.clone();
+        let interaction = self.root.interaction_handle();
         self.root.on_blurred(ctx, move |_| {
             focused.set_if_changed(false);
+            if context_style {
+                interaction.set_tab_stop(false);
+            }
             Ok(())
         });
         let owner = menu.clone();
@@ -254,6 +275,7 @@ impl DropdownMenuItem {
             if !unavailable.get_val()
                 && let Some(model) = owner.model()
                 && model.dialog.is_open()
+                && !model.disabled.get_val()
                 && model.behavior.get().highlight_on_hover
                 && !e.is_focused(id)
             {
@@ -276,7 +298,7 @@ impl DropdownMenuItem {
             let Some(model) = menu.model() else {
                 return Ok(());
             };
-            if disabled.get_val() || !model.dialog.is_open() {
+            if disabled.get_val() || model.disabled.get_val() || !model.dialog.is_open() {
                 return Ok(());
             }
             if let Some(handler) = &events.on_activate
@@ -284,7 +306,7 @@ impl DropdownMenuItem {
             {
                 return Ok(());
             }
-            if disabled.get_val() || !model.dialog.is_open() {
+            if disabled.get_val() || model.disabled.get_val() || !model.dialog.is_open() {
                 return Ok(());
             }
             if let Some(child) = child.as_ref().and_then(DropdownMenuContext::model) {

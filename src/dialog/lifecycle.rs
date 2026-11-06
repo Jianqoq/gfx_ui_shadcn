@@ -51,7 +51,7 @@ pub(super) struct Lifecycle {
     opened: Cell<bool>,
     pub reason: Cell<DialogChangeReason>,
     pub source: Cell<Option<ActivationSource>>,
-    scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
+    pub(super) scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
 }
 impl Default for Lifecycle {
     fn default() -> Self {

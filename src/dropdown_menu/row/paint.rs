@@ -28,18 +28,27 @@ impl DropdownMenuItem {
         disabled: &StateCell<bool>,
         expanded: &StateCell<bool>,
         direction: &StateCell<Direction>,
+        context_style: bool,
     ) -> gfx_ui::errors::Result<()> {
         let b = &self.bindings;
-        let (focused, expanded) = (self.focused.clone(), expanded.clone());
-        let active = b.cell([focused.dependency(), expanded.dependency()], move || {
-            focused.get_val() || expanded.get_val()
-        });
+        // The Context wrapper has no data-popup-open color rule for its trigger.
+        // A keyboard-opened submenu therefore clears its parent's accent on blur.
+        let active = if context_style {
+            self.focused.clone()
+        } else {
+            let (focused, expanded) = (self.focused.clone(), expanded.clone());
+            b.cell([focused.dependency(), expanded.dependency()], move || {
+                focused.get_val() || expanded.get_val()
+            })
+            .as_state()
+            .clone()
+        };
         let destructive = props.variant == DropdownMenuItemVariant::Destructive;
         let shortcut = self.shortcut.as_ref().unwrap().value();
         b.watch(&self.focused, move |focused| {
             shortcut.set_if_changed(ShortcutHighlight(focused))
         });
-        let (tokens, highlight) = (theme.tokens.clone(), active.as_state().clone());
+        let (tokens, highlight) = (theme.tokens.clone(), active.clone());
         self.root.color(
             b.value([tokens.dependency(), highlight.dependency()], move || {
                 let tokens = tokens.get_val();
@@ -113,9 +122,20 @@ impl DropdownMenuItem {
             })
         });
         let style = theme.style.clone();
-        let inset = props.inset;
+        let inset = props.inset && !(context_style && kind.checked().is_some());
+        let vega_context_sub = context_style && matches!(kind, Kind::Submenu { .. });
+        let gap_style = theme.style.clone();
+        let gap = b.cell([gap_style.dependency()], move || {
+            LengthPercentage::length(if gap_style.get_val() == Style::Nova {
+                6.0
+            } else if vega_context_sub {
+                0.0
+            } else {
+                8.0
+            })
+        });
         self.root
-            .gap(&horizontal)
+            .gap(&gap)
             .pad_top(&vertical)
             .pad_bottom(&vertical)
             .pad_left(&b.cell([style.dependency()], move || {

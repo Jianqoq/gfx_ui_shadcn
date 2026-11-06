@@ -63,6 +63,12 @@ impl DropdownMenuProps<'_> {
     }
 }
 
+enum MenuOwner<'a> {
+    Dropdown,
+    Context(&'a StateCell<bool>),
+    Submenu(&'a DropdownMenuContext),
+}
+
 /// The owner is independent of its trigger. A popup body is built for each actual mount.
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct DropdownMenu {
@@ -126,8 +132,47 @@ impl DropdownMenu {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
-        self.configure_menu(ctx, theme, state, props, events, None, factory)
+        self.configure_menu(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            MenuOwner::Dropdown,
+            factory,
+        )
     }
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn configure_context<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &DropdownMenuState,
+        props: DropdownMenuProps<'_>,
+        events: DropdownMenuEvents,
+        disabled: &StateCell<bool>,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        C: Widget + StyleExt + WidgetTraceNode + 'static,
+        F: for<'a> Fn(
+                &mut Box<DropdownMenuContent<C>>,
+                &mut BuildContext<'a>,
+                &DropdownMenuContext,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
+        self.configure_menu(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            MenuOwner::Context(disabled),
+            factory,
+        )
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn configure_menu<C, F>(
         &mut self,
@@ -136,7 +181,7 @@ impl DropdownMenu {
         state: &DropdownMenuState,
         props: DropdownMenuProps<'_>,
         events: DropdownMenuEvents,
-        parent: Option<&DropdownMenuContext>,
+        owner: MenuOwner<'_>,
         factory: F,
     ) -> gfx_ui::errors::Result<()>
     where
@@ -149,7 +194,20 @@ impl DropdownMenu {
             + 'static,
     {
         let model = self.context().validate(ctx)?;
+        let parent = match owner {
+            MenuOwner::Submenu(parent) => Some(parent),
+            _ => None,
+        };
         let parent_model = parent.map(|p| p.validate(ctx)).transpose()?;
+        let context_style = matches!(owner, MenuOwner::Context(_))
+            || parent_model
+                .as_ref()
+                .is_some_and(|parent| parent.context_style.get());
+        let disabled = match owner {
+            MenuOwner::Context(disabled) => Some(disabled.clone()),
+            MenuOwner::Submenu(_) => parent_model.as_ref().map(|parent| parent.disabled.clone()),
+            MenuOwner::Dropdown => None,
+        };
         let inputs = self.inputs.as_ref().unwrap();
         inputs.configure(
             ctx,
@@ -163,6 +221,7 @@ impl DropdownMenu {
             highlight_on_hover: props.highlight_item_on_hover,
         });
         model.parent.replace(parent.cloned());
+        model.context_style.set(context_style);
         let nested = parent.is_some();
         let focus = model.context();
         let initial_focus = DropdownMenuFocus::Resolve(Rc::new(move |event| {
@@ -173,11 +232,13 @@ impl DropdownMenu {
             if let Some(model) = focus.model()
                 && model.entry.get().is_none()
             {
-                model.entry.set(Some(if keyboard {
-                    EntryFocus::First
-                } else {
-                    EntryFocus::Popup
-                }));
+                model
+                    .entry
+                    .set(Some(if keyboard && (nested || !context_style) {
+                        EntryFocus::First
+                    } else {
+                        EntryFocus::Popup
+                    }));
             }
             DialogFocusTarget::Target(event.popup)
         }));
@@ -186,6 +247,22 @@ impl DropdownMenu {
         let open_change = events.on_open_change;
         let events = DropdownMenuEvents {
             on_open_change: Some(Rc::new(move |open, event| {
+                if context_style
+                    && event_menu
+                        .model()
+                        .is_some_and(|menu| menu.disabled.get_val())
+                    && matches!(
+                        event.reason,
+                        DialogChangeReason::TriggerPress
+                            | DialogChangeReason::TriggerHover
+                            | DialogChangeReason::ListNavigation
+                            | DialogChangeReason::EscapeKey
+                            | DialogChangeReason::OutsidePress
+                    )
+                {
+                    event.cancel();
+                    return Ok(());
+                }
                 // Native mounts settle on a frame boundary. Escape belongs to the innermost
                 // logically open menu even if the child has not acquired its focus scope yet.
                 if !open
@@ -221,6 +298,8 @@ impl DropdownMenu {
                 presentation: Presentation::Dialog,
                 behavior: if nested {
                     PopupKind::Submenu
+                } else if context_style {
+                    PopupKind::ContextMenu
                 } else {
                     PopupKind::Menu
                 },
@@ -228,6 +307,7 @@ impl DropdownMenu {
                 host: SurfaceConfig {
                     menu: model.context(),
                     nested,
+                    context_style,
                     position: inputs.position.clone(),
                     viewport: inputs.viewport.clone(),
                     layout_direction: inputs.layout_direction.clone(),
@@ -237,6 +317,13 @@ impl DropdownMenu {
             move |content, ctx, _| factory(content, ctx, &menu),
         )?;
         self.bindings.clear();
+        if let Some(disabled) = disabled {
+            let output = model.disabled.clone();
+            self.bindings
+                .watch(&disabled, move |value| output.set_if_changed(value));
+        } else {
+            model.disabled.set_if_changed(false);
+        }
         let menu = model.context();
         let reporter = ctx.error_reporter();
         self.bindings.watch(&state.open, move |open| {
@@ -259,21 +346,24 @@ impl DropdownMenu {
         if let Some(parent) = parent_model {
             let child = model.context();
             let reporter = ctx.error_reporter();
-            self.bindings
-                .watch(&parent.dialog.state()?.open, move |open| {
-                    if !open
-                        && child.is_open()
-                        && let Some(child) = child.model()
-                        && let Err(error) = child.dialog.request_change(
-                            false,
-                            DialogChangeReason::ItemPress,
-                            None,
-                            None,
-                        )
+            let parent = parent.dialog.clone();
+            self.bindings.watch(&parent.state()?.open, move |open| {
+                if !open
+                    && child.is_open()
+                    && let Some(child) = child.model()
+                {
+                    let reason = if context_style
+                        && parent.close_reason() == DialogChangeReason::OutsidePress
                     {
+                        DialogChangeReason::OutsidePress
+                    } else {
+                        DialogChangeReason::ItemPress
+                    };
+                    if let Err(error) = child.dialog.request_change(false, reason, None, None) {
                         reporter.report(error);
                     }
-                });
+                }
+            });
         }
         Ok(())
     }
@@ -309,7 +399,14 @@ impl DropdownMenuSub {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
-        self.root
-            .configure_menu(ctx, theme, state, props, events, Some(parent), factory)
+        self.root.configure_menu(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            MenuOwner::Submenu(parent),
+            factory,
+        )
     }
 }

@@ -3,7 +3,7 @@ mod inputs;
 pub(crate) use inputs::AnchoredInputs;
 
 use crate::{
-    anchored::{self, AnchorRect, ArrowGeometry, Placement, Position, Side},
+    anchored::{self, AnchorRect, ArrowGeometry, Collision, Placement, Position, Side},
     bindings::Bindings,
     direction::{DirectionReading, use_direction},
     owner::Owner,
@@ -39,7 +39,7 @@ impl<'a> AnchoredContentProps<'a> {
 }
 
 pub(crate) struct AnchoredLayout {
-    dropdown: bool,
+    collision: Collision,
     pub bindings: Bindings,
     owner: Owner,
     direction: DirectionReading,
@@ -65,7 +65,7 @@ impl AnchoredLayout {
             Ok(())
         });
         Ok(Self {
-            dropdown: false,
+            collision: Collision::Popup,
             bindings,
             owner,
             direction,
@@ -79,9 +79,8 @@ impl AnchoredLayout {
             bounds: StateCell::new(None),
         })
     }
-    pub fn with_dropdown_collision(mut self) -> Self {
-        self.dropdown = true;
-        self
+    pub fn set_collision(&mut self, collision: Collision) {
+        self.collision = collision;
     }
     pub fn size(&self) -> StateCell<(f32, f32)> {
         self.size.clone()
@@ -171,7 +170,7 @@ impl AnchoredLayout {
             .layout_direction
             .cloned()
             .unwrap_or_else(|| StateCell::new(crate::direction::Direction::Ltr));
-        let dropdown = self.dropdown;
+        let collision = self.collision;
         let reading = b.cell(
             [
                 a.dependency(),
@@ -184,28 +183,27 @@ impl AnchoredLayout {
             move || {
                 a.get_val()
                     .map(|a| {
-                        let s = s.get_val();
-                        let v = v.get_val();
-                        if dropdown {
-                            return anchored::resolve_dropdown(
-                                a,
-                                (s.0.into(), s.1.into()),
-                                (v.0.into(), v.1.into()),
-                                p.get_val(),
-                                d.get_val(),
-                                flow.get_val(),
+                        let (width, height) = s.get_val();
+                        let (viewport_width, viewport_height) = v.get_val();
+                        let size = (width.into(), height.into());
+                        let viewport = (viewport_width.into(), viewport_height.into());
+                        let (position, direction, flow) =
+                            (p.get_val(), d.get_val(), flow.get_val());
+                        if collision != Collision::Popup {
+                            return collision.resolve_without_arrow(
+                                a, size, viewport, position, direction, flow,
                             );
                         }
                         anchored::resolve_arrow(
                             a,
-                            (s.0.into(), s.1.into()),
-                            (v.0.into(), v.1.into()),
-                            p.get_val(),
-                            d.get_val(),
-                            flow.get_val(),
+                            size,
+                            viewport,
+                            position,
+                            direction,
+                            flow,
                             ArrowGeometry {
                                 size: arrow_size,
-                                client: (f64::from(s.0).round(), f64::from(s.1).round()),
+                                client: (f64::from(width).round(), f64::from(height).round()),
                             },
                         )
                     })
