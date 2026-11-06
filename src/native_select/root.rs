@@ -187,6 +187,31 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         self.install_scroll_events(ctx);
         skin::apply(self, ctx, theme, props)
     }
+    /// Calendar owns the caption surface. The native input and popup still handle interaction.
+    pub(crate) fn use_embedded_trigger(&mut self) -> StateCell<crate::style::Interaction> {
+        self.inner
+            .root
+            .position(absolute())
+            .inset_top(px(0.))
+            .inset_left(px(0.))
+            .width(pct(100.))
+            .height(pct(100.));
+        self.inner
+            .surface
+            .height(pct(100.))
+            .color(Color::TRANSPARENT)
+            .border_widths(BorderWidths::all(0.))
+            .shadow(
+                gfx_ui::props::RectShadow::new(0., 0., 0.)
+                    .outer()
+                    .strength(0.),
+                Color::TRANSPARENT,
+            );
+        self.inner.value_clip.visible(false);
+        self.inner.arrow.visible(false);
+        self.inner.ring.visible(false);
+        self.interaction.state.clone()
+    }
     fn prepare(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
         // DynChildren commits nested optgroup options while preparing descendants. Applying a
         // default before that commit falsely selected an outside fallback and lost the default.

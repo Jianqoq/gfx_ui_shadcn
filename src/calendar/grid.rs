@@ -1,0 +1,347 @@
+//! Retained months, week rows and day slots. Navigation updates their source dates in place.
+mod cell;
+
+use super::{
+    CalendarContext, CalendarDate as Date, CalendarLabel, CalendarMode, CalendarNavigationLayout,
+    caption::Caption,
+    dates::{self, Month},
+    model::Config,
+    root::{configure_nav, row},
+};
+use crate::{
+    bindings::Bindings,
+    button::Button,
+    style::Style,
+    theme::{FONT_FAMILY, Theme},
+};
+use cell::DayCell;
+use gfx_ui::{
+    Brush,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect, Text},
+    layout::StyleExt,
+    lib::taffy::{Dimension, Display, FlexDirection, LengthPercentage},
+    macros::component,
+    prelude::*,
+    semantics::SemanticRole,
+    text::{TextAlign, TextWeight, TextWrap},
+    var::{DerivedCell, State},
+};
+use std::rc::Rc;
+
+pub(super) struct MonthView {
+    pub index: usize,
+    pub month: State<Month>,
+    pub config: Rc<Config>,
+    pub calendar: CalendarContext,
+    pub theme: Theme,
+}
+impl MonthView {
+    pub fn date(&self) -> Date {
+        self.month.get_ref().date.unwrap_or(self.config.today)
+    }
+    pub fn direction(&self) -> FlexDirection {
+        row(self.config.props.direction)
+    }
+    pub fn dimension(
+        &self,
+        b: &Bindings,
+        f: impl Fn(f32) -> f32 + 'static,
+    ) -> DerivedCell<Dimension> {
+        let style = self.theme.style.clone();
+        b.cell([style.dependency()], move || {
+            Dimension::length(f(cell_size(style.get_val())))
+        })
+    }
+    pub fn length(
+        &self,
+        b: &Bindings,
+        f: impl Fn(f32) -> f32 + 'static,
+    ) -> DerivedCell<LengthPercentage> {
+        let style = self.theme.style.clone();
+        b.cell([style.dependency()], move || {
+            LengthPercentage::length(f(cell_size(style.get_val())))
+        })
+    }
+}
+fn cell_size(style: Style) -> f32 {
+    if style == Style::Nova { 28. } else { 32. }
+}
+
+#[component(hierarchy:root {previous caption next grid {head weeks}},initialize:initialize)]
+pub(super) struct MonthWidget {
+    #[child]
+    root: Rect,
+    #[child]
+    previous: Button,
+    #[child]
+    caption: Caption,
+    #[child]
+    next: Button,
+    #[child]
+    grid: Rect,
+    #[child]
+    head: DynChildren,
+    #[child]
+    weeks: DynChildren,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl MonthWidget {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        view: &Rc<MonthView>,
+    ) -> gfx_ui::errors::Result<()> {
+        let b = &self.bindings;
+        let props = &view.config.props;
+        let week_number = props.show_week_number;
+        let columns = if week_number { 8. } else { 7. };
+        let width = view.dimension(b, move |cell| cell * columns);
+        let m = view.month.clone();
+        let visible = b.cell([m.dependency()], move || m.get_ref().date.is_some());
+        let v = visible.clone();
+        self.root
+            .flex_direction(flex_column())
+            .align_items(align_stretch())
+            .flex_shrink(0.)
+            .gap(px(16.))
+            .display(&b.cell([v.dependency()], move || display(v.get_val())))
+            .visible(&visible)
+            .automation_id(format!("month-{}", view.index))
+            .semantic_role(SemanticRole::Group);
+        if view.config.interactive() {
+            self.root.width(&width);
+        } else {
+            self.root.width(Dimension::max_content());
+        }
+        let around =
+            props.nav_layout == CalendarNavigationLayout::AroundCaption && !props.hide_navigation;
+        let model = view.calendar.model()?;
+        for (button, next) in [(&mut self.previous, false), (&mut self.next, true)] {
+            let show = around && view.index == if next { props.number_of_months - 1 } else { 0 };
+            button
+                .root
+                .display(display(show))
+                .visible(show)
+                .align_self(Some(align_start()));
+            if show {
+                configure_nav(button, ctx, b, &view.theme, &model, &view.config, next)?;
+            }
+        }
+        self.caption.configure(ctx, view)?;
+        let v = view.clone();
+        let name = b.value([view.month.dependency()], move || {
+            v.config.props.locale.caption(v.date())
+        });
+        self.grid
+            .width(pct(100.))
+            .flex_direction(flex_column())
+            .semantic_role(SemanticRole::Grid)
+            .automation_id(format!("month-{}.grid", view.index))
+            .accessible_name(&name)
+            .semantic_multiselectable(matches!(
+                props.mode,
+                CalendarMode::Multiple { .. } | CalendarMode::Range { .. }
+            ));
+        self.head
+            .width(pct(100.))
+            .height(px(20.))
+            .flex_shrink(0.)
+            .flex_direction(view.direction())
+            .display(display(!props.hide_weekdays))
+            .visible(!props.hide_weekdays)
+            .automation_id(format!("month-{}.weekdays", view.index))
+            .semantic_role(SemanticRole::Row);
+        self.weeks.width(pct(100.)).flex_direction(flex_column());
+        if !props.hide_weekdays {
+            let head = self.head.handle();
+            let mut batch = head.batch();
+            let rules = dates::week_rules(props);
+            for column in 0..(columns as usize) {
+                let number = week_number && column == 0;
+                let weekday = rules.starts_on.wrapping_add(if week_number {
+                    column.saturating_sub(1)
+                } else {
+                    column
+                } as i8);
+                let v = view.clone();
+                batch
+                    .push_with::<Heading, _>(move |text, _| {
+                        text.configure(&v, column, number, weekday);
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::new)?;
+            }
+            head.submit(batch).map_err(anyhow::Error::new)?;
+        }
+        let weeks = self.weeks.handle();
+        let mut batch = weeks.batch();
+        for row in 0..6 {
+            let v = view.clone();
+            batch
+                .push_with::<WeekRow, _>(move |week, ctx| week.configure(ctx, &v, row))
+                .map_err(anyhow::Error::new)?;
+        }
+        weeks.submit(batch).map_err(anyhow::Error::new)?;
+        Ok(())
+    }
+}
+
+#[component(hierarchy:root,initialize:initialize)]
+struct Heading {
+    #[child]
+    root: Text,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl Heading {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    fn configure(
+        &mut self,
+        view: &MonthView,
+        column: usize,
+        number: bool,
+        weekday: super::CalendarWeekday,
+    ) {
+        let b = &self.bindings;
+        let locale = &view.config.props.locale;
+        muted_text(&mut self.root, b, &view.theme);
+        self.root
+            .semantic_role(SemanticRole::ColumnHeader)
+            .automation_id(format!("month-{}.weekday-{column}", view.index));
+        if number {
+            let width = view.dimension(b, |cell| cell);
+            self.root
+                .width(&width)
+                .flex_shrink(0.)
+                .accessible_name(locale.control_label(CalendarLabel::WeekNumber));
+        } else {
+            self.root
+                .flex_grow(1.)
+                .flex_basis(px(0.))
+                .min_width(px(0.))
+                .accessible_name(locale.weekday(weekday, false))
+                .text(locale.weekday(weekday, true));
+        }
+    }
+}
+
+#[component(hierarchy:root {number {label} cells},initialize:initialize)]
+struct WeekRow {
+    #[child]
+    root: Rect,
+    #[child]
+    number: Rect,
+    #[child]
+    label: Text,
+    #[child]
+    cells: DynChildren,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+impl WeekRow {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    fn configure(
+        &mut self,
+        _ctx: &mut BuildContext,
+        view: &Rc<MonthView>,
+        row: usize,
+    ) -> gfx_ui::errors::Result<()> {
+        let b = &self.bindings;
+        let week_number = view.config.props.show_week_number;
+        let m = view.month.clone();
+        let visible = b.cell([m.dependency()], move || {
+            m.get_ref().weeks.get(row).is_some()
+        });
+        let v = visible.clone();
+        self.root
+            .width(pct(100.))
+            .margin_top(px(8.))
+            .flex_direction(view.direction())
+            .align_items(align_start())
+            .display(&b.cell([v.dependency()], move || display(v.get_val())))
+            .visible(&visible)
+            .semantic_role(SemanticRole::Row)
+            .automation_id(format!("month-{}.week-{row}", view.index));
+        let size = view.dimension(b, |cell| cell);
+        self.number
+            .display(display(week_number))
+            .visible(week_number)
+            .width(&size)
+            .height(&size)
+            .flex_shrink(0.)
+            .justify_content(justify_center())
+            .align_items(align_center())
+            .automation_id(format!("month-{}.week-{row}.number", view.index))
+            .semantic_role(SemanticRole::RowHeader);
+        if week_number {
+            let m = view.month.clone();
+            let n = b.cell([m.dependency()], move || {
+                m.get_ref().weeks.get(row).map(|week| week.number)
+            });
+            let source = n.clone();
+            let locale = view.config.props.locale.clone();
+            self.number
+                .accessible_name(&b.value([n.dependency()], move || {
+                    source
+                        .get_val()
+                        .map(|week| locale.week_label(week))
+                        .unwrap_or_default()
+                }));
+            let locale = view.config.props.locale.clone();
+            self.label.text(b.value([n.dependency()], move || {
+                n.get_val()
+                    .map(|week| locale.week(week))
+                    .unwrap_or_default()
+            }));
+            muted_text(&mut self.label, b, &view.theme);
+            self.label.exclude_from_semantics();
+        }
+        self.cells
+            .flex_basis(px(0.))
+            .flex_grow(1.)
+            .min_width(px(0.))
+            .flex_direction(view.direction())
+            .align_items(align_start());
+        let host = self.cells.handle();
+        let mut batch = host.batch();
+        for column in 0..7 {
+            let v = view.clone();
+            batch
+                .push_with::<DayCell, _>(move |cell, ctx| cell.configure(ctx, &v, row, column))
+                .map_err(anyhow::Error::new)?;
+        }
+        host.submit(batch).map_err(anyhow::Error::new)?;
+        Ok(())
+    }
+}
+
+fn muted_text(text: &mut Text, b: &Bindings, theme: &Theme) {
+    let t = theme.tokens.clone();
+    text.family(FONT_FAMILY)
+        .font_size(12.8)
+        .line_height(20.)
+        .weight(TextWeight::NORMAL)
+        .align(TextAlign::Center)
+        .color(b.value([t.dependency()], move || {
+            Brush::Solid(t.get_val().muted_foreground)
+        }));
+    text.wrap(TextWrap::None);
+}
+
+fn display(visible: bool) -> Display {
+    if visible {
+        Display::Flex
+    } else {
+        Display::None
+    }
+}

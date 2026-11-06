@@ -76,6 +76,15 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     );
     assert!(app.join("src/widgets/hover_corridor.rs").is_file());
     assert!(!app.join("src/widgets/dialog.rs").exists());
+    success(installed(root, &["add", "-p", "app", "calendar"]));
+    assert!(app.join("src/widgets/calendar/model/focus.rs").is_file());
+    assert!(app.join("src/widgets/native_select/root.rs").is_file());
+    assert!(
+        app.join("src/widgets/assets/MIT-React-Day-Picker.txt")
+            .is_file()
+    );
+    assert!(!app.join("src/widgets/calendar/tests.rs").exists());
+    assert!(!app.join("src/widgets/dialog.rs").exists());
     success(installed(root, &["add", "-p", "app", "command"]));
     assert!(app.join("src/widgets/command/score.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-cmdk.txt").is_file());
@@ -126,10 +135,12 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(!root.join("untouched/src/widgets").exists());
     let manifest = fs::read_to_string(app.join("Cargo.toml")).unwrap();
     assert!(!manifest.contains("gfx_ui_shadcn"));
+    assert!(manifest.contains("jiff"));
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
 use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
+use widgets::calendar::{Calendar, CalendarDate, CalendarMode, CalendarProps, CalendarSelection, CalendarState};
 use widgets::command::{Command, CommandInput, CommandItem, CommandItemProps, CommandList, CommandState};
 use widgets::menubar::{Menubar, MenubarMenu, MenubarState};
 use widgets::navigation_menu::{NavigationMenu, NavigationMenuState};
@@ -226,6 +237,19 @@ fn main() {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let date: CalendarDate = "2025-10-20".parse().unwrap();
+        let state = CalendarState::new(date);
+        calendar.configure(ctx, &theme, &state, CalendarProps { today: Some(date),
+            mode: CalendarMode::Single { required: false }, ..Default::default() },
+            Default::default()).unwrap();
+        // Month, week and day slots each commit their owned children.
+        assert!((0..8).any(|_| {
+            settled_semantic_snapshot(calendar.as_mut(), ctx, (440., 420.)).unwrap()
+                .unique_node_by_automation_id("month-0.day-2025-10-20").is_some()
+        }));
+        assert!(calendar.context().select_date(date).unwrap());
+        assert_eq!(calendar.context().snapshot().unwrap().selected, CalendarSelection::Single(date));
         let mut split = NativeSplit::build(ctx).unwrap();
         split.left.configure(ctx, ResizablePanelProps {
             id: Some("left".into()), default_size: Some(PanelLength::Percent(35.)), ..Default::default()

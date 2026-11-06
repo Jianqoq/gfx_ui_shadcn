@@ -1,0 +1,217 @@
+//! Native Calendar and CalendarDayButton, composed from the pinned Base wrapper.
+mod caption;
+mod dates;
+mod day;
+mod grid;
+mod locale;
+mod model;
+mod root;
+mod selection;
+
+pub use day::{CalendarDayButton, CalendarDayButtonProps};
+pub use jiff::{
+    civil::{Date as CalendarDate, Weekday as CalendarWeekday},
+    tz::TimeZone as CalendarTimeZone,
+};
+pub use locale::{CalendarLabel, CalendarLocale, EnglishCalendarLocale};
+pub use model::{CalendarContext, CalendarSnapshot};
+pub use root::Calendar;
+pub use selection::{CalendarMatcher, CalendarMode, CalendarRange, CalendarSelection};
+
+use crate::{button::ButtonVariant, direction::Direction};
+use gfx_ui::var::{State, StateCell};
+use std::rc::Rc;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum CalendarCaption {
+    #[default]
+    Label,
+    Dropdown,
+    DropdownMonths,
+    DropdownYears,
+}
+impl CalendarCaption {
+    fn months(self) -> bool {
+        matches!(self, Self::Dropdown | Self::DropdownMonths)
+    }
+    fn years(self) -> bool {
+        matches!(self, Self::Dropdown | Self::DropdownYears)
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum CalendarNavigationLayout {
+    #[default]
+    BeforeCaption,
+    AfterCaption,
+    AroundCaption,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CalendarWeekRules {
+    pub starts_on: CalendarWeekday,
+    /// The day in January that must belong to the first numbered week.
+    pub first_week_contains: u8,
+}
+impl Default for CalendarWeekRules {
+    fn default() -> Self {
+        Self {
+            starts_on: CalendarWeekday::Sunday,
+            first_week_contains: 1,
+        }
+    }
+}
+
+#[derive(Clone)]
+pub struct CalendarProps {
+    pub mode: CalendarMode,
+    pub today: Option<CalendarDate>,
+    pub time_zone: Option<CalendarTimeZone>,
+    pub start_month: Option<CalendarDate>,
+    pub end_month: Option<CalendarDate>,
+    pub number_of_months: usize,
+    pub paged_navigation: bool,
+    pub reverse_months: bool,
+    pub fixed_weeks: bool,
+    pub show_outside_days: bool,
+    pub show_week_number: bool,
+    pub hide_weekdays: bool,
+    pub hide_navigation: bool,
+    pub disable_navigation: bool,
+    pub caption_layout: CalendarCaption,
+    pub nav_layout: CalendarNavigationLayout,
+    pub button_variant: ButtonVariant,
+    pub auto_focus: bool,
+    pub iso_week: bool,
+    pub broadcast_calendar: bool,
+    pub week_rules: Option<CalendarWeekRules>,
+    pub direction: Direction,
+    pub disabled: Vec<CalendarMatcher>,
+    pub hidden: Vec<CalendarMatcher>,
+    pub locale: Rc<dyn CalendarLocale>,
+    pub accessible_name: Option<String>,
+    pub footer: Option<String>,
+}
+impl Default for CalendarProps {
+    fn default() -> Self {
+        Self {
+            mode: CalendarMode::None,
+            today: None,
+            time_zone: None,
+            start_month: None,
+            end_month: None,
+            number_of_months: 1,
+            paged_navigation: false,
+            reverse_months: false,
+            fixed_weeks: false,
+            show_outside_days: true,
+            show_week_number: false,
+            hide_weekdays: false,
+            hide_navigation: false,
+            disable_navigation: false,
+            caption_layout: CalendarCaption::Label,
+            nav_layout: CalendarNavigationLayout::BeforeCaption,
+            button_variant: ButtonVariant::Ghost,
+            auto_focus: false,
+            iso_week: false,
+            broadcast_calendar: false,
+            week_rules: None,
+            direction: Direction::Ltr,
+            disabled: Vec::new(),
+            hidden: Vec::new(),
+            locale: Rc::new(EnglishCalendarLocale),
+            accessible_name: None,
+            footer: None,
+        }
+    }
+}
+
+/// Calendar dates are civil days. Use today_in to convert an instant for a chosen exchange zone.
+pub fn today_in(time_zone: Option<&CalendarTimeZone>) -> CalendarDate {
+    time_zone.map_or_else(
+        || jiff::Zoned::now().date(),
+        |zone| jiff::Timestamp::now().to_zoned(zone.clone()).date(),
+    )
+}
+
+#[derive(Clone)]
+pub struct CalendarState {
+    pub month: StateCell<CalendarDate>,
+    pub selected: State<CalendarSelection>,
+    month_controlled: bool,
+    selection_controlled: bool,
+    use_today: bool,
+}
+impl CalendarState {
+    pub fn new(default_month: CalendarDate) -> Self {
+        Self {
+            month: StateCell::new(default_month.first_of_month()),
+            selected: State::new(CalendarSelection::None),
+            month_controlled: false,
+            selection_controlled: false,
+            use_today: false,
+        }
+    }
+    pub fn with_selection(self, selected: CalendarSelection) -> Self {
+        self.selected.set(selected);
+        self
+    }
+    pub fn controlled_month(mut self, month: StateCell<CalendarDate>) -> Self {
+        self.month = month;
+        self.month_controlled = true;
+        self
+    }
+    pub fn controlled_selection(mut self, selection: State<CalendarSelection>) -> Self {
+        self.selected = selection;
+        self.selection_controlled = true;
+        self
+    }
+}
+impl Default for CalendarState {
+    fn default() -> Self {
+        Self {
+            use_today: true,
+            ..Self::new(today_in(None))
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CalendarDayModifiers {
+    pub today: bool,
+    pub outside: bool,
+    pub disabled: bool,
+    pub hidden: bool,
+    pub selected: bool,
+    pub focused: bool,
+    pub range_start: bool,
+    pub range_middle: bool,
+    pub range_end: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CalendarDay {
+    pub date: CalendarDate,
+    pub display_month: CalendarDate,
+    pub modifiers: CalendarDayModifiers,
+}
+
+pub type CalendarDayHandler = Rc<dyn Fn(CalendarDay) -> anyhow::Result<()>>;
+pub type CalendarSelectHandler = Rc<dyn Fn(&CalendarSelection, CalendarDay) -> anyhow::Result<()>>;
+pub type CalendarMonthHandler = Rc<dyn Fn(CalendarDate) -> anyhow::Result<()>>;
+
+#[derive(Clone, Default)]
+pub struct CalendarEvents {
+    pub on_select: Option<CalendarSelectHandler>,
+    pub on_month_change: Option<CalendarMonthHandler>,
+    pub on_previous: Option<CalendarMonthHandler>,
+    pub on_next: Option<CalendarMonthHandler>,
+    pub on_day_click: Option<CalendarDayHandler>,
+    pub on_day_focus: Option<CalendarDayHandler>,
+    pub on_day_blur: Option<CalendarDayHandler>,
+    pub on_day_enter: Option<CalendarDayHandler>,
+    pub on_day_leave: Option<CalendarDayHandler>,
+}
+
+#[cfg(test)]
+mod tests;

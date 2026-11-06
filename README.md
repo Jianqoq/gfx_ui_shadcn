@@ -121,3 +121,5 @@ component parity, forms, unrestricted composition, motion and platform assistive
 [Attachment](docs/attachment.md) has all nine independent native parts and a Source/native
 layout and activation acceptance scene. Dashed idle borders, title shimmer and scroll snap/fade
 remain unverified implementation work; Attachment and the full port remain in progress.
+
+[Calendar](docs/calendar.md) covers native date selection, month navigation and browser comparison.

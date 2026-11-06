@@ -15,6 +15,7 @@ pub mod breadcrumb;
 pub mod bubble;
 pub mod button;
 pub mod button_group;
+pub mod calendar;
 pub mod card;
 pub mod checkable;
 pub mod checkbox;

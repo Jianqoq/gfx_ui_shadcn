@@ -251,7 +251,7 @@ component to verified parity.
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 9 | 16 |
-| calendar | pending |  | 0 | 0 |
+| calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 10 | 20 |
 | carousel | pending |  | 0 | 0 |
 | chart | pending |  | 0 | 0 |
@@ -1026,3 +1026,10 @@ virtual highlight, action callbacks and the modal focus handoff have dedicated t
 The Windows DX12 and Chromium matrix covers inline palettes, controlled filters,
 long-list navigation and CommandDialog in Nova and Vega, light and dark.
 See [Command](command.md) for the retained ordering and open parity cases.
+
+## Native Calendar
+
+Calendar and CalendarDayButton use retained civil-date grids, native Button and NativeSelect.
+The Windows and Chromium reference runs cover selection modes, keyboard focus, bounded navigation,
+responsive month flow, RTL and actual dropdown options. The current coverage and differences
+are recorded in [Calendar](calendar.md). The calendar entry remains `in_progress`.
