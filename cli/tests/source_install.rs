@@ -92,6 +92,10 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
             .is_file()
     );
     assert!(!app.join("src/widgets/carousel/tests.rs").exists());
+    success(installed(root, &["add", "-p", "app", "code-block"]));
+    assert!(app.join("src/widgets/code_block/content/body.rs").is_file());
+    assert!(app.join("src/widgets/scroll_area/bar/thin.rs").is_file());
+    assert!(!app.join("src/widgets/code_block/tests.rs").exists());
     success(installed(root, &["add", "-p", "app", "command"]));
     assert!(app.join("src/widgets/command/score.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-cmdk.txt").is_file());

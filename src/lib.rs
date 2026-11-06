@@ -20,6 +20,7 @@ pub mod card;
 pub mod carousel;
 pub mod checkable;
 pub mod checkbox;
+pub mod code_block;
 pub mod collapsible;
 pub mod combobox;
 pub mod command;

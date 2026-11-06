@@ -1,0 +1,128 @@
+use super::{
+    document::{Document, NativeText},
+    *,
+};
+
+#[test]
+fn numbered_text_retains_interior_blank_lines_and_strips_one_terminal_newline() {
+    let source = CodeBlockSource::from("first\n\nlast\n\n");
+    let document = Document::compile(
+        &source,
+        CodeBlockContentOptions {
+            line_numbers: true,
+            start_line: -1,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    let NativeText::Plain(text) = document.text else {
+        panic!("expected one plain buffer")
+    };
+    assert_eq!(text, "first\n\nlast\n");
+    assert_eq!(
+        document
+            .rows
+            .iter()
+            .filter_map(|row| row.number)
+            .collect::<Vec<_>>(),
+        [-1, 0, 1, 2]
+    );
+}
+
+#[test]
+fn wrapping_and_start_line_updates_keep_the_same_selectable_document() {
+    use crate::{test_frames::idle, theme::Theme};
+    use gfx_ui::{build::Widget, layout::StyleExt, prelude::*, testing::with_build_context};
+
+    with_build_context(|ctx| {
+        let mut content = CodeBlockContent::build(ctx).unwrap();
+        let first = "    a_very_long_unbroken_name_that_needs_more_than_one_line";
+        let source = vec![
+            CodeBlockLine::new(first).with_variant(CodeBlockLineVariant::Removed),
+            CodeBlockLine::new(""),
+            CodeBlockLine::new("    Ok(())").with_variant(CodeBlockLineVariant::Added),
+        ];
+        let expected = format!("{first}\n\n    Ok(())");
+        let state = CodeBlockContentState::new(
+            source,
+            CodeBlockContentOptions {
+                line_numbers: true,
+                start_line: 98,
+                ..Default::default()
+            },
+        );
+        content
+            .configure(ctx, &Theme::default(), &state, "Code output")
+            .unwrap();
+        content.width(px(220.)).height(px(200.));
+        let snapshot = idle(content.as_mut(), ctx, (300., 250.)).unwrap();
+        let before = content.scroll().snapshot().unwrap();
+        assert!(before.maximum().0 > 0.);
+        assert_eq!(before.viewport.1, 190.);
+        assert!(
+            snapshot
+                .nodes
+                .iter()
+                .all(|node| !matches!(node.name.as_deref(), Some("98" | "99" | "100" | "+" | "−")))
+        );
+        let selection = content.selection();
+        selection.select_all();
+        assert_eq!(
+            selection.selected_text().as_deref(),
+            Some(expected.as_str())
+        );
+
+        state.options.set(CodeBlockContentOptions {
+            line_numbers: true,
+            wrap: true,
+            start_line: 1998,
+            ..Default::default()
+        });
+        idle(content.as_mut(), ctx, (300., 250.)).unwrap();
+        let after = content.scroll().snapshot().unwrap();
+        assert!(after.maximum().0 < 0.01);
+        assert_eq!(after.viewport.1, 200.);
+        assert_eq!(
+            selection.selected_text().as_deref(),
+            Some(expected.as_str())
+        );
+    });
+}
+
+#[test]
+fn replacing_the_document_can_release_two_mutually_dependent_gutters() {
+    use crate::{test_frames::idle, theme::Theme};
+    use gfx_ui::{build::Widget, layout::StyleExt, prelude::*, testing::with_build_context};
+
+    with_build_context(|ctx| {
+        let mut content = CodeBlockContent::build(ctx).unwrap();
+        let state = CodeBlockContentState::new("a".repeat(70) + "\na\na\na\na", Default::default());
+        content
+            .configure(ctx, &Theme::default(), &state, "Code output")
+            .unwrap();
+        content.width(px(220.)).height(px(97.));
+        idle(content.as_mut(), ctx, (320., 250.)).unwrap();
+        let line = "abcdefghijklmnopqrstuvwxy";
+        let width = content
+            .inner
+            .content()
+            .inner
+            .text
+            .measure_text_size(line, ctx.font_system)
+            .0
+            + 29.;
+        content.width(px(width));
+        idle(content.as_mut(), ctx, (320., 250.)).unwrap();
+        assert_eq!(
+            content.scroll().snapshot().unwrap().has_overflow(),
+            (true, true)
+        );
+        state
+            .source
+            .set(CodeBlockSource::from(format!("{line}\nx\nx")));
+        idle(content.as_mut(), ctx, (320., 250.)).unwrap();
+        let view = content.scroll().snapshot().unwrap();
+        assert_eq!(view.has_overflow(), (false, false));
+        assert_eq!(view.viewport, (width, 97.));
+    });
+}

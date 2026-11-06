@@ -37,6 +37,12 @@ Nova/Vega comparison covers grouped and vertical layout, RTL looping, resize, an
 fallback. Touch, broader gesture timing, and web RTL installer rewrites remain open.
 [Carousel checkpoint](carousel.md)
 
+## Code Block
+
+Native preformatted text shares one selection buffer across plain and styled lines. The
+Nova/Vega comparison covers wrap, scrolling, copied text, numbered diff lines and RTL chrome.
+[Code Block checkpoint](code-block.md)
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -263,7 +269,7 @@ component to verified parity.
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | pending |  | 0 | 0 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
-| code-block | pending |  | 0 | 0 |
+| code-block | in_progress | src/code_block.rs | 4 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 17 | 72 |
 | command | in_progress | src/command.rs | 6 | 64 |

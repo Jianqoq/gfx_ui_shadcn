@@ -651,10 +651,24 @@
         "CodeBlockLine",
         "CodeBlockTitle"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/code_block.rs",
+      "semantic_tests": [
+        "src/code_block/tests.rs",
+        "examples/code_block/capture.rs",
+        "cli/tests/source_install.rs",
+        "tools/compare_code_block.py"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-code-block-nova-light-diff-wrapped.png",
+        "docs/screenshots/browser-code-block-nova-light-diff-wrapped.png",
+        "docs/screenshots/native-code-block-nova-light-plain-copied.png",
+        "docs/screenshots/browser-code-block-nova-light-plain-copied.png",
+        "docs/screenshots/native-code-block-vega-dark-vertical-end-y.png",
+        "docs/screenshots/browser-code-block-vega-dark-vertical-end-y.png",
+        "docs/screenshots/native-code-block-vega-light-rtl-initial.png",
+        "docs/screenshots/browser-code-block-vega-light-rtl-initial.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

@@ -1,0 +1,125 @@
+"""Compare native Code Block with the pinned shadcn browser fixtures."""
+import argparse
+import json
+import shutil
+
+from compare_dropdown_menu import ARTIFACTS, BOX_FIELDS, ROOT, load, sha
+from png_pixels import read_png
+
+KINDS = ("plain", "sectioned", "diff", "vertical", "rtl", "empty")
+BOX_EPSILON = 0.06
+SCROLL_EPSILON = 0.51
+
+
+def compare_box(web, native, context, fields=BOX_FIELDS):
+    error = max(abs(web[field] - native[field]) for field in fields)
+    assert error <= BOX_EPSILON, (*context, web, native, error)
+    return error
+
+
+def compare_scene(scene, native):
+    key = "-".join(scene[field] for field in ("style", "mode", "kind"))
+    shots = []
+    checked = 0
+    largest = 0.
+    scroll_delta = 0.
+    summary = []
+    for web, own in zip(scene["phases"], native, strict=True):
+        phase = web["phase"]
+        assert phase == own["phase"], (key, phase, own["phase"])
+        a, b = web["state"], own["state"]
+        for field in ("wrap", "numbered", "focus", "copy", "selected"):
+            assert a.get(field) == b[field], (key, phase, field, a.get(field), b[field])
+        for field in ("scroll", "maximum"):
+            delta = max(abs(x - y) for x, y in zip(a[field], b[field], strict=True))
+            assert delta <= SCROLL_EPSILON, (key, phase, field, a[field], b[field])
+            scroll_delta = max(scroll_delta, delta)
+        for name, box in a["nodes"].items():
+            if name == "code":
+                # The DOM grid fills the content width even if its only text line is narrow.
+                # The native Source Text's measured line positions are independent of that fill.
+                box = a["rows"][0]["text"] if a["rows"] else box
+                fields = ("x", "y")
+                n = b["nodes"]["source"]
+                # CSSOM reports rounded scroll positions. Measure text layout in
+                # document coordinates and test the independent scroll difference above.
+                box = {**box, "x": box["x"] + a["scroll"][0], "y": box["y"] + a["scroll"][1]}
+                n = {**n, "x": n["x"] + b["scroll"][0], "y": n["y"] + b["scroll"][1]}
+                if not a["rows"]:
+                    fields += ("height",)
+            else:
+                n, fields = b["nodes"][name], BOX_FIELDS
+            largest = max(largest, compare_box(box, n, (key, phase, name), fields))
+            checked += 1
+        view = a["nodes"]["content"]
+        client = [view["width"] - a["scrollbar"][0], view["height"] - a["scrollbar"][1]]
+        assert max(abs(x-y) for x,y in zip(client, b["viewport"])) <= BOX_EPSILON, (key, phase, client, b["viewport"])
+        summary.append({"phase": phase, "focus": b["focus"], "copy": b["copy"], "selection": b["selected"],
+                        "scroll": b["scroll"], "maximum": b["maximum"], "viewport": b["viewport"]})
+        web_image = ARTIFACTS / f"browser-code-block-{key}-{phase}.png"
+        native_image = ARTIFACTS / f"native-code-block-{key}-{phase}.png"
+        if web_image.exists():
+            shots.append((phase, a, web_image, native_image))
+    return ({"scene": key, "states": summary, "compared_bounds": checked,
+             "maximum_geometry_delta_px": round(largest, 6), "maximum_scroll_delta_px": round(scroll_delta, 6)}, shots)
+
+
+def capture(phase, state, paths, freeze):
+    root = state["nodes"]["block"]
+    view = state["nodes"]["content"]
+    points = [(518, 388), (round(root["x"] + 22), round(root["y"] + 4))]
+    if state["rows"] and any(r["variant"] != "default" for r in state["rows"]):
+        points.extend((round(view["x"] + 2), round(r["box"]["y"] + 4))
+                      for r in state["rows"] if r["variant"] != "default")
+    colors = []
+    for path in paths:
+        size, pixel = read_png(path)
+        assert size == (520, 390), (path, size)
+        colors.append([pixel(*p)[:3] for p in points])
+        if freeze:
+            shutil.copyfile(path, ROOT / "docs/screenshots" / path.name)
+    delta = max(abs(a-b) for web, native in zip(*colors) for a,b in zip(web,native))
+    assert delta <= 4, (paths[0].name, phase, points, colors, delta)
+    return {"phase": phase, "sample_points": points, "maximum_color_channel_delta": delta,
+            "sha256": {p.name: sha(p) for p in paths}}
+
+
+def main(freeze):
+    reference = load(ARTIFACTS / "browser-code-block.json")
+    expected = {(style, mode, kind) for style in ("nova", "vega")
+                for mode in ("light", "dark") for kind in KINDS}
+    reports, images = [], []
+    for scene in reference["scenes"]:
+        key = (scene["style"], scene["mode"], scene["kind"])
+        expected.remove(key)
+        report, shots = compare_scene(scene, load(ARTIFACTS / ("native-code-block-" + "-".join(key) + ".json")))
+        reports.append(report)
+        images.extend(capture(phase, state, (web, native), freeze) for phase, state, web, native in shots)
+    assert not expected, expected
+    max_geometry = max(r["maximum_geometry_delta_px"] for r in reports)
+    max_scroll = max(r["maximum_scroll_delta_px"] for r in reports)
+    max_color = max(r["maximum_color_channel_delta"] for r in images)
+    print(f'{len(reports)} scenes, {sum(len(r["states"]) for r in reports)} states, '
+          f'{sum(r["compared_bounds"] for r in reports)} bounds, {len(images)} image pairs; '
+          f'geometry {max_geometry} px, scroll {max_scroll} px, sampled RGB {max_color}')
+    if freeze:
+        paths = [p.relative_to(ROOT).as_posix() for prefix in ("src/code_block", "examples/code_block")
+                 for p in (ROOT / prefix).rglob("*.rs")]
+        paths += [
+            "src/code_block.rs", "src/scroll_area/area.rs", "src/scroll_area/bar.rs", "src/scroll_area/bar/thin.rs",
+            "src/scroll_area/bar/layout.rs", "src/scroll_area/bar/tests.rs",
+            "src/button.rs", "src/button/appearance.rs", "Cargo.lock", "examples/code_block.rs",
+            "reference/code-block.html", "reference/code-block.tsx", "reference/capture-code-block.mjs",
+            "reference/package-lock.json", "upstream/base/code-block.tsx", "upstream/styles/nova.css",
+            "upstream/styles/vega.css", "upstream/build/shadcn-tailwind-4.23.0.css", "tools/compare_code_block.py",
+        ]
+        output = {"browser": reference["browser"], "scenes": reports, "screenshots": images,
+                  "sources": {p: sha(ROOT / p) for p in sorted(paths)}}
+        (ROOT / "docs/code-block-native.json").write_text(
+            json.dumps(output, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--freeze", action="store_true")
+    main(parser.parse_args().freeze)

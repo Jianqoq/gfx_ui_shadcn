@@ -67,6 +67,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     bindings: Bindings,
     focused: StateCell<bool>,
     viewport_focusable: StateCell<bool>,
+    viewport_tab_stop: StateCell<Option<bool>>,
     attributes: [Part; 2],
     pointer: gfx_ui::interaction::PointerObserver,
 }
@@ -160,13 +161,22 @@ fn build<C: Widget + StyleExt + 'static>(
             }));
         let handle = inner.viewport.interaction_handle();
         let viewport_focusable = StateCell::new(true);
+        let viewport_tab_stop = StateCell::new(None);
+        let tab_stop = viewport_tab_stop.clone();
         let focusable = viewport_focusable.clone();
         let s = context.0.snapshot.clone();
-        let focus = bindings.cell([focusable.dependency(), s.dependency()], move || {
-            let (x, y) = s.get_val().has_overflow();
-            let enabled = focusable.get_val();
-            (enabled, enabled && (x || y))
-        });
+        let focus = bindings.cell(
+            [
+                focusable.dependency(),
+                s.dependency(),
+                tab_stop.dependency(),
+            ],
+            move || {
+                let (x, y) = s.get_val().has_overflow();
+                let enabled = focusable.get_val();
+                (enabled, enabled && tab_stop.get_val().unwrap_or(x || y))
+            },
+        );
         bindings.watch(focus.as_state(), move |(enabled, tab_stop)| {
             handle.set_focus_target(enabled);
             handle.set_tab_stop(tab_stop);
@@ -189,6 +199,7 @@ fn build<C: Widget + StyleExt + 'static>(
             bindings: configuration,
             focused,
             viewport_focusable,
+            viewport_tab_stop,
             attributes,
             pointer,
         }))
@@ -266,6 +277,13 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
     // Composite listboxes provide their own keyboard target while keeping viewport scrolling.
     pub(crate) fn set_viewport_focusable(&self, focusable: bool) {
         self.viewport_focusable.set_if_changed(focusable);
+    }
+
+    pub(crate) fn set_viewport_tab_stop(&self, tab_stop: Option<bool>) {
+        self.viewport_tab_stop.set_if_changed(tab_stop);
+    }
+    pub(crate) fn focus_visible_source(&self) -> StateCell<bool> {
+        self.focused.clone()
     }
 
     pub fn context(&self) -> ScrollAreaContext {
