@@ -145,3 +145,59 @@ fn invalid_application_layout_is_rejected_before_replacing_the_dialog_state() {
         }
     });
 }
+
+#[test]
+fn movable_popup_paints_at_the_clamped_position_without_moving_the_centered_layout() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let viewport = StateCell::new((960.0, 720.0));
+        let remembered = StateCell::new(Some((350.0, 250.0)));
+        let mut content: Box<DialogContent<Rect>> = DialogContent::build(ctx).unwrap();
+        let popup_id = content.popup_id();
+        let movement = Movement::new(popup_id, remembered.clone());
+        content
+            .configure_placement(
+                ctx,
+                &theme,
+                DialogContentProps {
+                    show_close_button: false,
+                    viewport: Some(&viewport),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+                &StateCell::new(Presentation::Dialog),
+                (
+                    DialogLayout {
+                        max_width: Some(440.0),
+                        padding: Some(0.0),
+                    },
+                    Some(&movement),
+                ),
+            )
+            .unwrap();
+        content.root.content.body.height(px(360.0));
+        for (viewport_size, (x, y)) in [
+            ((960.0, 720.0), (350.0, 250.0)),
+            ((520.0, 480.0), (80.0, 120.0)),
+            ((520.0, 300.0), (80.0, 0.0)),
+            ((960.0, 720.0), (350.0, 250.0)),
+        ] {
+            viewport.set(viewport_size);
+            settled_semantic_snapshot(content.as_mut(), ctx, viewport_size).unwrap();
+            // The renderer publishes this measurement from on_layout_update in a native window.
+            content
+                .popup_size
+                .set_if_changed(ctx.tree.size(popup_id).unwrap());
+            settled_semantic_snapshot(content.as_mut(), ctx, viewport_size).unwrap();
+            let popup = content.root.content.popup.get_base().world_bounds();
+            assert_eq!((popup.x0, popup.y0), (x, y));
+            let position = ctx.tree.layout(popup_id).unwrap().location;
+            assert_eq!(position.x, (viewport_size.0 - popup.width() as f32) * 0.5);
+            assert_eq!(remembered.get_val(), Some((350.0, 250.0)));
+        }
+        remembered.set(None);
+        settled_semantic_snapshot(content.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let popup = content.root.content.popup.get_base().world_bounds();
+        assert_eq!((popup.x0, popup.y0), (260.0, 180.0));
+    });
+}

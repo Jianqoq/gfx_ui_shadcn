@@ -9,7 +9,7 @@ use gfx_ui::{
     layout::StyleExt,
     macros::component,
     prelude::*,
-    var::batch,
+    var::{StateCell, batch},
 };
 use std::rc::Rc;
 
@@ -148,7 +148,53 @@ impl<P: Clone + 'static> Dialog<P> {
             ctx,
             theme,
             state,
-            (props, super::Presentation::Dialog, layout),
+            (
+                props,
+                super::Presentation::Dialog,
+                super::CenteredConfiguration {
+                    layout,
+                    ..Default::default()
+                },
+            ),
+            events,
+            factory,
+        )
+    }
+    /// Configure a dialog that remembers a viewport-local top-left position after a drag.
+    ///
+    /// A value of `None` centers the popup. Register a title widget through the body factory's
+    /// [DialogContext::register_drag_handle] to let the user move it.
+    pub fn configure_movable<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &DialogState<P>,
+        (props, layout, position): (DialogProps, DialogLayout, StateCell<Option<(f32, f32)>>),
+        events: DialogEvents<P>,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
+        F: for<'a> Fn(
+                &mut Box<C>,
+                &mut BuildContext<'a>,
+                &DialogContext<P>,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
+        layout.validate()?;
+        self.configure_presentation(
+            ctx,
+            theme,
+            state,
+            (
+                props,
+                super::Presentation::Dialog,
+                super::CenteredConfiguration {
+                    layout,
+                    position: Some(position),
+                },
+            ),
             events,
             factory,
         )
@@ -161,7 +207,11 @@ impl<P: Clone + 'static> Dialog<P> {
         ctx: &mut BuildContext,
         theme: &Theme,
         state: &DialogState<P>,
-        (props, presentation, layout): (DialogProps, super::Presentation, DialogLayout),
+        (props, presentation, host): (
+            DialogProps,
+            super::Presentation,
+            super::CenteredConfiguration,
+        ),
         events: DialogEvents<P>,
         factory: F,
     ) -> gfx_ui::errors::Result<()>
@@ -183,7 +233,7 @@ impl<P: Clone + 'static> Dialog<P> {
                 presentation,
                 behavior: super::PopupKind::Dialog,
                 passive: None,
-                host: layout,
+                host,
             },
             events,
             move |content, ctx, context| factory(&mut content.root.content.body, ctx, context),

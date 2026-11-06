@@ -230,6 +230,9 @@ impl<P: Clone + 'static> Model<P> {
         self.0.dismiss_dirty.set(true);
         let state = self.state();
         let open = self.effective_open();
+        if !open {
+            self.cancel_movement();
+        }
         let active = state.trigger.get_val();
         if self.0.kind.get().passive() && open {
             self.0.passive.reference.set(active);
@@ -554,6 +557,7 @@ impl<P: Clone + 'static> Model<P> {
         self.retire_hover();
         self.retire_passive();
         self.0.alive.set(false);
+        self.clear_movement();
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));

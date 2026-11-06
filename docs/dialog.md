@@ -21,6 +21,20 @@ The next mounted popup can use a finite positive maximum width and finite nonneg
 logical pixels. The width cap follows the viewport width minus 32px, with a lower bound of zero.
 Horizontal padding fits the available width. Zero padding lets the body place dividers edge to edge.
 
+`Dialog::configure_movable` takes the same layout and an application-owned
+`StateCell<Option<(f32, f32)>>` for the preferred viewport-local top-left position in logical pixels.
+Call `DialogContext::register_drag_handle` once in the body factory with a title region inside the
+popup. Keep buttons and other independent controls outside that handle. `None` centers a popup
+that fits. On a smaller viewport the displayed position is constrained to the available space.
+An oversized panel starts at the viewport edge on that axis to keep its title reachable.
+Resizing leaves the preference intact.
+
+Native pointer capture updates the placement during a drag and publishes a changed position once
+at successful release. Capture cancellation, a closing popup, or removal of the title discards
+the transient placement. The popup translates in its existing presentation scope so the backdrop
+stays viewport-sized and nested portals retain their native ordering. The existing entry/exit
+transform composes with the placement and uses the same Motion timeline.
+
 DialogContent, DialogHeader and DialogFooter accept typed static bodies as well as their default
 dynamic hosts. Static Footer rows implement the DialogFooterBody marker; dynamic hosts supply
 committed child order so an empty internal group never reserves an extra flex gap. A body can

@@ -1,5 +1,5 @@
 //! Layout and paint recipes for the same Base popup host; no behavior or extra layout root.
-use super::{DialogLayout, DialogSurface};
+use super::{DialogLayout, DialogSurface, Movement};
 use crate::{bindings::Bindings, dialog::Presentation, style::Style, theme::Theme};
 use gfx_ui::{
     Brush,
@@ -21,6 +21,7 @@ pub(super) struct Sources<'a> {
     pub progress: &'a StateCell<f32>,
     pub presentation: &'a StateCell<Presentation>,
     pub layout: DialogLayout,
+    pub movement: Option<&'a Movement>,
 }
 pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface: &mut DialogSurface<W>,
@@ -35,6 +36,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         progress,
         presentation,
         layout,
+        movement,
     } = sources;
     surface.close.position(absolute());
     let (style, p) = (theme.style.clone(), presentation.clone());
@@ -218,25 +220,44 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         .popup
         .pixel_snap_scope(&scope.cell([paint.dependency()], move || paint.get_val() == 1.0));
     let (paint, size, p) = (progress.clone(), size.clone(), presentation.clone());
-    surface.popup.translate(&scope.cell(
-        [paint.dependency(), size.dependency(), p.dependency()],
-        move || {
-            let remaining = f64::from(1.0 - paint.get_val());
-            match p.get_val() {
-                Presentation::Top => Affine::translate((0.0, -40.0 * remaining)),
-                Presentation::Bottom => Affine::translate((0.0, 40.0 * remaining)),
-                Presentation::Left => Affine::translate((-40.0 * remaining, 0.0)),
-                Presentation::Right => Affine::translate((40.0 * remaining, 0.0)),
-                Presentation::Dialog | Presentation::Alert { .. } | Presentation::Tooltip => {
-                    let scale = 0.95 + 0.05 * paint.get_val();
-                    let (w, h) = size.get_val();
-                    Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))
-                        * Affine::scale(f64::from(scale))
-                        * Affine::translate((-f64::from(w) * 0.5, -f64::from(h) * 0.5))
+    let movement_dependencies = movement.map(|movement| {
+        let [remembered, preview] = movement.dependencies();
+        [viewport.dependency(), remembered, preview]
+    });
+    let movement = movement.cloned();
+    let viewport = viewport.clone();
+    surface.popup.translate(
+        &scope.cell(
+            [paint.dependency(), size.dependency(), p.dependency()]
+                .into_iter()
+                .chain(movement_dependencies.into_iter().flatten()),
+            move || {
+                let remaining = f64::from(1.0 - paint.get_val());
+                let presentation = p.get_val();
+                let transform = match presentation {
+                    Presentation::Top => Affine::translate((0.0, -40.0 * remaining)),
+                    Presentation::Bottom => Affine::translate((0.0, 40.0 * remaining)),
+                    Presentation::Left => Affine::translate((-40.0 * remaining, 0.0)),
+                    Presentation::Right => Affine::translate((40.0 * remaining, 0.0)),
+                    Presentation::Dialog | Presentation::Alert { .. } | Presentation::Tooltip => {
+                        let scale = 0.95 + 0.05 * paint.get_val();
+                        let (w, h) = size.get_val();
+                        Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))
+                            * Affine::scale(f64::from(scale))
+                            * Affine::translate((-f64::from(w) * 0.5, -f64::from(h) * 0.5))
+                    }
+                };
+                if presentation == Presentation::Dialog
+                    && let Some(movement) = &movement
+                {
+                    Affine::translate(movement.offset(viewport.get_val(), size.get_val()))
+                        * transform
+                } else {
+                    transform
                 }
-            }
-        },
-    ));
+            },
+        ),
+    );
     let tokens = theme.tokens.clone();
     ctx.provide_text_style(
         surface.popup.id(),

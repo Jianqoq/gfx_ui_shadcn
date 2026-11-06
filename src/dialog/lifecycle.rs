@@ -1,5 +1,5 @@
 //! One native timeline and one real dynamic slot per Root; exit never leaves a hidden form cache.
-use super::{DialogChangeReason, DialogContext, model::Model};
+use super::{DialogChangeReason, DialogContext, model::Model, movement::Movement};
 use gfx_ui::{
     build::BuildContext,
     elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
@@ -34,6 +34,7 @@ pub(super) struct Lifecycle {
     pub phase: Cell<DialogStatus>,
     pub slot: RefCell<Option<DynSlotHandle>>,
     pub popup: Cell<Option<ElementId>>,
+    pub movement: RefCell<Option<Movement>>,
     pub scope_pending: Cell<bool>,
     pub dismiss_options: Cell<Option<gfx_ui::scene::event_ctx::DismissScopeOptions>>,
     pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
@@ -59,6 +60,7 @@ impl Default for Lifecycle {
             phase: Cell::new(DialogStatus::Closed),
             slot: RefCell::default(),
             popup: Cell::new(None),
+            movement: RefCell::default(),
             scope_pending: Cell::new(false),
             dismiss_options: Cell::new(None),
             initial_focus: Cell::new(
@@ -209,6 +211,7 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         l.popup.set(None);
+        self.clear_movement();
         l.dismiss_options.set(None);
         l.scope_options.set(None);
         self.0.popup_semantics.borrow_mut().take();
@@ -231,6 +234,7 @@ impl<P: Clone + 'static> Model<P> {
             .ok_or_else(|| anyhow::anyhow!("Dialog is not mounted"))?;
         let ticket = slot.clear()?;
         l.phase.set(DialogStatus::Removing);
+        self.cancel_movement();
         let serial = l.serial.get();
         let weak = self.context();
         ticket.on_complete(move |outcome| {
@@ -296,6 +300,7 @@ impl<P: Clone + 'static> Model<P> {
                     {
                         if matches!(outcome, DynMutationOutcome::Rejected { .. }) {
                             m.0.lifecycle.phase.set(DialogStatus::Failed);
+                            m.clear_movement();
                         }
                         m.invalidate();
                     }

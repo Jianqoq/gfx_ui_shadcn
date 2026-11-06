@@ -2,8 +2,10 @@
 mod content;
 mod surface;
 pub(crate) use surface::{
-    PassiveSources, PopupKind, PopupSurface, SurfaceConfiguration, SurfaceSources,
+    CenteredConfiguration, PassiveSources, PopupKind, PopupSurface, SurfaceConfiguration,
+    SurfaceSources,
 };
+mod movement;
 mod overlay;
 mod parts;
 mod portal;

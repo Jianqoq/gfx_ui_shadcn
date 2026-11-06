@@ -2,7 +2,7 @@ mod shadows;
 mod skin;
 #[cfg(test)]
 mod tests;
-use super::{DialogOverlay, DialogPortal};
+use super::{DialogOverlay, DialogPortal, movement::Movement};
 use crate::{
     bindings::Bindings,
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
@@ -146,6 +146,17 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
         presentation: &StateCell<super::Presentation>,
         layout: DialogLayout,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_placement(ctx, theme, props, close, presentation, (layout, None))
+    }
+    pub(super) fn configure_placement(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: DialogContentProps<'_>,
+        close: ButtonEvents,
+        presentation: &StateCell<super::Presentation>,
+        (layout, movement): (DialogLayout, Option<&Movement>),
+    ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         let progress = props
             .progress
@@ -208,6 +219,7 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
                 progress: &progress,
                 presentation,
                 layout,
+                movement,
             },
         )?;
         Ok(())

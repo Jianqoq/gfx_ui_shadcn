@@ -1,5 +1,5 @@
 //! Shared mount/focus lifecycle with separate centered and anchored surface adapters.
-use super::{DialogContext, DialogLayout, DialogProps, Presentation};
+use super::{DialogContext, DialogLayout, DialogProps, Presentation, movement::Movement};
 use crate::anchored::AnchorRect;
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -33,6 +33,11 @@ pub(crate) struct SurfaceConfiguration<C> {
     pub passive: Option<PassiveSources>,
     pub host: C,
 }
+#[derive(Clone, Default)]
+pub(crate) struct CenteredConfiguration {
+    pub layout: DialogLayout,
+    pub position: Option<StateCell<Option<(f32, f32)>>>,
+}
 pub(crate) struct SurfaceSources<'a> {
     pub progress: &'a StateCell<f32>,
     pub overlay_progress: &'a StateCell<f32>,
@@ -60,16 +65,20 @@ pub(crate) trait PopupSurface<P: Clone + 'static>:
 impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<P>
     for super::DialogContent<W>
 {
-    type Config = DialogLayout;
+    type Config = CenteredConfiguration;
     fn configure_surface(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,
         theme: &crate::theme::Theme,
         context: &DialogContext<P>,
         sources: SurfaceSources<'_>,
-        layout: &DialogLayout,
+        config: &CenteredConfiguration,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_presentation(
+        let movement = config
+            .position
+            .as_ref()
+            .map(|position| Movement::new(self.popup_id(), position.clone()));
+        self.configure_placement(
             ctx,
             theme,
             super::DialogContentProps {
@@ -80,8 +89,10 @@ impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> Popup
             },
             context.close_events(),
             sources.presentation,
-            *layout,
-        )
+            (config.layout, movement.as_ref()),
+        )?;
+        context.model()?.0.lifecycle.movement.replace(movement);
+        Ok(())
     }
     fn panel(&mut self) -> &mut Rect {
         &mut self.root.content.popup
