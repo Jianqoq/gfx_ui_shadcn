@@ -11,7 +11,9 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, HandlerScope, Widget},
+    elements::SvgDescendantStyle,
     ids::ElementId,
+    interaction::PointerEvents,
     lib::taffy::{Dimension, LengthPercentage, Overflow},
     motion::MotionPolicy,
     prelude::*,
@@ -145,6 +147,14 @@ impl Skin {
         if root.badge_surface_mut().id() != owner {
             return Err(anyhow::anyhow!("Badge surface must be the render root").into());
         }
+        ctx.provide_svg_descendant_style(
+            owner,
+            SvgDescendantStyle {
+                direct_size: Some([12.0, 12.0]),
+                direct_pointer_events: Some(PointerEvents::None),
+                inherit_current_color: true,
+            },
+        )?;
         let part = crate::part_index::Part::<Badges>::new(ctx, root, ())?;
         let attrs = data::Provider::new(ctx, root)?;
         let bindings = &part.bindings;

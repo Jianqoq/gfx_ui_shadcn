@@ -5,7 +5,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         Brush, Color,
         build::{BuildContext, Widget},
-        elements::{DynChildren, DynChildrenHandle, Rect, Text},
+        elements::{DynChildren, DynChildrenHandle, Rect, Svg, Text},
         input::CursorIcon,
         interaction::ActivationKeys,
         layout::StyleExt,
@@ -218,11 +218,33 @@ fn append_icon(
     id: &'static str,
     edge: BadgeIconEdge,
 ) -> anyhow::Result<()> {
-    parent.push_with::<BadgeIcon, _>(move |icon, ctx| {
-        icon.configure(ctx, ICON, edge)?;
-        icon.automation_id(id);
-        Ok(())
-    })?;
+    match edge {
+        BadgeIconEdge::Unmarked => {
+            parent.push_with::<Svg, _>(move |icon, _| {
+                icon.width(px(24.0)).height(px(16.0)).automation_id(id);
+                icon.data(ICON)?;
+                Ok(())
+            })?;
+        }
+        BadgeIconEdge::Start => {
+            parent.push_with::<DataAttributes<Svg>, _>(move |icon, ctx| {
+                icon.configure(
+                    ctx,
+                    &State::new(Attributes::default().with("icon", "inline-start")),
+                )?;
+                icon.root.automation_id(id);
+                icon.root.data(ICON)?;
+                Ok(())
+            })?;
+        }
+        BadgeIconEdge::End => {
+            parent.push_with::<BadgeIcon, _>(move |icon, ctx| {
+                icon.configure(ctx, ICON, edge)?;
+                icon.automation_id(id);
+                Ok(())
+            })?;
+        }
+    }
     Ok(())
 }
 

@@ -6,10 +6,11 @@ mod frames;
 
 use gfx_ui_shadcn::{
     badge::{Badge, BadgeProps, BadgeRender, BadgeRenderProps, BadgeVisualState, badge_variants},
+    data::DataAttributes,
     gfx_ui::{
         Color,
         build::Widget,
-        elements::{DynChildren, Rect},
+        elements::{DynChildren, Rect, Svg},
         layout::StyleExt,
         macros::component,
         prelude::*,
@@ -142,6 +143,77 @@ fn badge_render_reconfiguration_retires_inputs_without_replacing_its_host() {
                 .invalid,
             Some(true)
         );
+    });
+}
+
+#[component(hierarchy:root {badge {direct wrapper {nested}} outside})]
+struct SvgComposition {
+    #[child]
+    root: Rect,
+    #[child]
+    badge: BadgeRender<Rect>,
+    #[child]
+    direct: DataAttributes<Svg>,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    nested: Svg,
+    #[child]
+    outside: Svg,
+}
+
+#[test]
+fn direct_authored_svg_uses_badge_geometry_and_hit_policy() {
+    use gfx_ui_shadcn::gfx_ui::{hit_test::result::BoxHitTestResult, interaction::PointerEvents};
+
+    with_build_context(|ctx| {
+        let mut scene = SvgComposition::build(ctx).unwrap();
+        scene
+            .root
+            .width(px(160.0))
+            .height(px(40.0))
+            .align_items(align_start());
+        scene
+            .badge
+            .configure(ctx, &Theme::default(), BadgeRenderProps::default())
+            .unwrap();
+        for icon in [
+            scene.direct.root.as_mut(),
+            scene.nested.as_mut(),
+            scene.outside.as_mut(),
+        ] {
+            icon.width(px(24.0)).height(px(16.0));
+            icon.data(ICON).unwrap();
+        }
+        scene.nested.set_pointer_events(PointerEvents::Auto);
+        settled_semantic_snapshot(scene.as_mut(), ctx, (160.0, 40.0)).unwrap();
+        assert_eq!(ctx.tree.size(scene.direct.id()).unwrap(), (12.0, 12.0));
+        assert_eq!(ctx.tree.size(scene.nested.id()).unwrap(), (24.0, 16.0));
+        assert_eq!(ctx.tree.size(scene.outside.id()).unwrap(), (24.0, 16.0));
+
+        let target_at_svg_center =
+            |ctx: &gfx_ui_shadcn::gfx_ui::build::BuildContext, scene: &SvgComposition, id| {
+                let mut position = (6.0, 6.0);
+                for node in ctx.tree.node(id).unwrap().ancestors() {
+                    let location = node.layout().location;
+                    position.0 += location.x;
+                    position.1 += location.y;
+                }
+                let mut hit = BoxHitTestResult::new();
+                scene.hit_test(&mut hit, position, None).unwrap();
+                hit.entries().first().unwrap().target
+            };
+        let direct = scene.direct.id();
+        assert_eq!(
+            target_at_svg_center(ctx, scene.as_ref(), direct),
+            scene.badge.id()
+        );
+        let nested = scene.nested.id();
+        assert_eq!(target_at_svg_center(ctx, scene.as_ref(), nested), nested);
+
+        scene.direct.root.set_pointer_events(PointerEvents::Auto);
+        settled_semantic_snapshot(scene.as_mut(), ctx, (160.0, 40.0)).unwrap();
+        assert_eq!(target_at_svg_center(ctx, scene.as_ref(), direct), direct);
     });
 }
 

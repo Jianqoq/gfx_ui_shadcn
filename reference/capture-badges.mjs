@@ -26,6 +26,34 @@ async function settle(page) {
   });
 }
 
+async function verifySvgCascade(page) {
+  const result = await page.getByTestId("unmarked-icon").evaluate(icon => {
+    const read = () => {
+      const { x, y, width, height } = icon.getBoundingClientRect();
+      const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+      return { width, height, target: hit?.closest("[data-testid]")?.dataset.testid };
+    };
+    icon.style.width = "24px";
+    icon.style.height = "16px";
+    const direct = read();
+    icon.style.pointerEvents = "auto";
+    const explicit = read();
+    icon.style.removeProperty("pointer-events");
+    const wrapper = document.createElement("span");
+    icon.before(wrapper);
+    wrapper.append(icon);
+    const nested = read();
+    wrapper.replaceWith(icon);
+    icon.removeAttribute("style");
+    return { direct, explicit, nested };
+  });
+  assert.deepEqual(result, {
+    direct: { width: 12, height: 12, target: "unmarked" },
+    explicit: { width: 12, height: 12, target: "unmarked-icon" },
+    nested: { width: 24, height: 16, target: "unmarked-icon" },
+  });
+}
+
 async function read(page, locator) {
   return locator.evaluateAll(elements => {
     const canvas = document.createElement("canvas");
@@ -103,6 +131,7 @@ try {
     await page.goto(`http://127.0.0.1:4201/badges.html?style=${style}&mode=${mode}`);
     await page.waitForFunction(() => typeof window.switchBadgeState === "function");
     await settle(page);
+    await verifySvgCascade(page);
     const initial = await read(page, page.locator('[data-testid]:not([data-testid="state"])'));
     const entry = id => initial.find(row => row.id === id);
     for (const variant of variants) {

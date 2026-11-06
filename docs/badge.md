@@ -51,8 +51,14 @@ fit-content width and preserves the 20px border box, 4px gap, rounded clip,
 nonshrinking layout and unwrapped text. Caller-authored widths and ordinary
 text or layout declarations can override the local defaults.
 
-BadgeIcon applies the source's direct SVG sizing and pointer behavior. The
-actual SVG is the icon root. Its color follows currentColor. Author child
+A direct `Svg` child, including a root alias like `DataAttributes<Svg>`, gets
+the recipe's 12×12 size and defaults to pointer transparency. An explicit
+`PointerEvents::Auto` on the SVG can restore targeting. Nested SVGs keep
+their authored size and pointer behavior. All SVG descendants without a
+custom color follow the nearest native currentColor. Moving an SVG out of
+the Badge restores its authored layout and pointer defaults. `BadgeIcon`
+is a convenience alias for marking an edge. A raw SVG can use
+`DataAttributes<Svg>` to supply the same `icon` attribute. Author child
 order directly. The nearest layout direction controls that order. The pinned
 LTR install retains the source's physical left and right padding declarations
 when a caller sets RTL. Marked descendants also participate in the appropriate
@@ -87,7 +93,8 @@ layout, atomic icon failure, and retired-owner rejection.
 [Native live radius](screenshots/native-badges-nova-dark-live.png) ·
 [Chromium live radius](screenshots/browser-badges-nova-dark-live.png)
 
-The verification covers the default installed theme styles on Windows and the
-typed SVG and text styling entry points. Automatic decoration and direct-SVG
-style projection for arbitrary unwrapped native descendants and broader raster
-review remain open.
+The SVG fixture uses raw, attribute-aliased, and convenience SVG children.
+The native tests also verify nested sizes and real hit routing, including
+explicit pointer overrides. The verification covers the default installed
+theme styles on Windows. Automatic Link decoration for arbitrary native
+text descendants and broader raster review remain open.

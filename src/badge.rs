@@ -11,10 +11,8 @@ use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Svg, SvgDocument, Text},
-    interaction::PointerEvents,
     layout::StyleExt,
     macros::component,
-    prelude::*,
     text::TextUnderline,
     var::{State, StateCell},
 };
@@ -51,7 +49,6 @@ impl Badge {
         self.label
             .family(FONT_FAMILY)
             .underline(&self.skin.as_ref().unwrap().underline());
-        style_icon(ctx, self.icon.as_mut())?;
         self.icon.visible(false);
         let provider = data::Provider::new(ctx, self.icon.as_ref())?;
         provider.bind(ctx, &self.icon_attributes)?;
@@ -173,7 +170,7 @@ impl BadgeIconEdge {
     }
 }
 
-/// A direct native Badge SVG. The alias preserves its SVG root, with inherited currentColor.
+/// An SVG alias that supplies an optional Badge icon-edge marker on the actual SVG root.
 #[component(hierarchy:root,initialize:initialize)]
 pub struct BadgeIcon {
     #[child]
@@ -184,7 +181,6 @@ pub struct BadgeIcon {
 
 impl BadgeIcon {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        style_icon(ctx, self.root.as_mut())?;
         self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
         Ok(())
     }
@@ -203,11 +199,4 @@ impl BadgeIcon {
         self.root.document(document);
         Ok(())
     }
-}
-
-fn style_icon(ctx: &mut BuildContext, icon: &mut Svg) -> gfx_ui::errors::Result<()> {
-    icon.width(px(12.0)).height(px(12.0));
-    icon.set_pointer_events(PointerEvents::None);
-    icon.inherit_current_color(ctx)?;
-    Ok(())
 }
