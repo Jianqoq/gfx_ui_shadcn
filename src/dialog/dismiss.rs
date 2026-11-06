@@ -2,7 +2,7 @@
 use super::{DialogChangeReason, DialogContext, DialogStatus, PopupKind, model::Model};
 use gfx_ui::{
     build::BuildContext,
-    interaction::component_event::DismissRequested,
+    interaction::component_event::{DismissRequested, DismissSource},
     scene::{
         event_ctx::{DismissPointerEvent, DismissScopeOptions, EventCtx},
         focus_scope::FocusScopeReturnFocus,
@@ -16,12 +16,27 @@ impl<P: Clone + 'static> DialogContext<P> {
         event: &mut EventCtx<DismissRequested>,
     ) -> anyhow::Result<()> {
         let model = self.model()?;
+        let kind = model.0.kind.get();
+        if let PopupKind::MenuBar(bar) = kind
+            && matches!(event.event.source, DismissSource::FocusOut { .. })
+            && let Some(focused) = event.focused_element()
+            && (focused == bar
+                || event
+                    .build_context()?
+                    .tree
+                    .node(focused)
+                    .is_ok_and(|node| node.ancestors().any(|ancestor| ancestor.id() == bar)))
+        {
+            // Peer triggers are part of the same composite even while a popup owns focus.
+            return Ok(());
+        }
         let Some(reason) = model.dismiss_reason(event.event.source, event.focused_element()) else {
             return Ok(());
         };
-        if model.0.kind.get() != PopupKind::ContextMenu
-            || reason != DialogChangeReason::OutsidePress
-        {
+        if matches!(kind, PopupKind::MenuBar(_)) {
+            return batch(|| model.request_dismiss(reason));
+        }
+        if kind != PopupKind::ContextMenu || reason != DialogChangeReason::OutsidePress {
             return model.request_dismiss(reason);
         }
 
@@ -90,7 +105,7 @@ impl<P: Clone + 'static> Model<P> {
             dismiss_on_outside_pointer: !self.pointer_dismissal_disabled(),
             consume_outside_pointer: matches!(
                 self.0.kind.get(),
-                PopupKind::Menu | PopupKind::ContextMenu
+                PopupKind::Menu | PopupKind::MenuBar(_) | PopupKind::ContextMenu
             ) && self.effective_modal() == super::DialogModal::Modal,
             restore_focus: false,
             outside_pointer_event: if self.0.kind.get().passive()
@@ -109,19 +124,25 @@ impl<P: Clone + 'static> Model<P> {
             // Replace peers only on policy/ownership changes, not on motion or resize samples.
             let modal = self.effective_modal() == super::DialogModal::Modal;
             let active = self.state().trigger.get_val();
+            let bar = match self.0.kind.get() {
+                PopupKind::MenuBar(bar) => Some(bar),
+                _ => None,
+            };
             ctx.set_dismiss_scope_pointer_targets(
                 popup,
-                self.0
-                    .triggers
-                    .borrow()
-                    .iter()
-                    .filter(|(id, trigger)| {
-                        self.0.kind.get() != PopupKind::ContextMenu
-                            && !trigger.disabled.get_val()
-                            && (!(modal || self.0.kind.get() == PopupKind::Tooltip)
-                                || Some(**id) == active)
-                    })
-                    .map(|(id, _)| *id),
+                bar.into_iter().chain(
+                    self.0
+                        .triggers
+                        .borrow()
+                        .iter()
+                        .filter(|(id, trigger)| {
+                            self.0.kind.get() != PopupKind::ContextMenu
+                                && !trigger.disabled.get_val()
+                                && (!(modal || self.0.kind.get() == PopupKind::Tooltip)
+                                    || Some(**id) == active)
+                        })
+                        .map(|(id, _)| *id),
+                ),
             );
             l.dismiss_options.set(Some(options));
             self.0.dismiss_dirty.set(false);

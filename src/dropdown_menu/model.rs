@@ -1,4 +1,4 @@
-use super::{DropdownMenuState, DropdownMenuStatus};
+use super::{DropdownMenuState, DropdownMenuStatus, bar::MenubarContext};
 use crate::{
     bindings::Bindings,
     dialog::{DialogChangeReason, DialogContext},
@@ -9,7 +9,7 @@ use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
     input::{ElementState, Key, KeyInput, ModifiersState, NamedKey},
-    interaction::component_event::ActivationSource,
+    interaction::{WindowPointer, component_event::ActivationSource},
     scene::event_ctx::EventCtx,
     var::StateCell,
 };
@@ -44,6 +44,7 @@ pub(super) struct Row {
     pub label: String,
     pub disabled: StateCell<bool>,
     pub child: Option<DropdownMenuContext>,
+    pub drag_select: bool,
 }
 #[derive(Default)]
 struct Collection {
@@ -77,11 +78,19 @@ impl Collection {
         Ok(())
     }
 }
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) enum MenuRecipe {
+    #[default]
+    Dropdown,
+    Context,
+    Menubar,
+}
 pub(super) struct Model {
     pub dialog: DialogContext,
     pub direction: StateCell<Direction>,
     pub behavior: Cell<Behavior>,
-    pub context_style: Cell<bool>,
+    pub recipe: Cell<MenuRecipe>,
+    pub bar: RefCell<Option<MenubarContext>>,
     pub disabled: StateCell<bool>,
     pub parent: RefCell<Option<DropdownMenuContext>>,
     active_child: RefCell<Option<DropdownMenuContext>>,
@@ -139,6 +148,63 @@ impl DropdownMenuContext {
         }
         Ok(accepted)
     }
+    pub(crate) fn menubar_trigger(
+        &self,
+        ctx: &BuildContext,
+    ) -> anyhow::Result<(MenubarContext, DialogContext, StateCell<bool>)> {
+        let model = self.validate(ctx)?;
+        anyhow::ensure!(
+            model.parent.borrow().is_none(),
+            "A menubar trigger requires a top-level menu"
+        );
+        let bar = model
+            .bar
+            .borrow()
+            .clone()
+            .ok_or_else(|| anyhow::anyhow!("Configure MenubarMenu before its trigger"))?;
+        bar.validate(ctx)?;
+        Ok((bar, model.dialog.clone(), model.disabled.clone()))
+    }
+    pub(crate) fn activate_bar_trigger(
+        &self,
+        id: ElementId,
+        source: ActivationSource,
+        direction: Option<bool>,
+    ) -> anyhow::Result<bool> {
+        let Some(model) = self.model() else {
+            return Ok(false);
+        };
+        if let Some(first) = direction {
+            return model.open_at(
+                id,
+                if first {
+                    EntryFocus::First
+                } else {
+                    EntryFocus::Last
+                },
+            );
+        }
+        if model.dialog.is_open() && model.dialog.state()?.trigger.get_val() == Some(id) {
+            return gfx_ui::var::batch(|| {
+                model.dialog.request_change(
+                    false,
+                    DialogChangeReason::TriggerPress,
+                    Some(id),
+                    Some(source),
+                )
+            });
+        }
+        model.request_entry(
+            id,
+            if source == ActivationSource::Keyboard {
+                EntryFocus::First
+            } else {
+                EntryFocus::Popup
+            },
+            DialogChangeReason::TriggerPress,
+            Some(source),
+        )
+    }
     pub fn state(&self) -> anyhow::Result<DropdownMenuState> {
         self.model()
             .ok_or_else(|| anyhow::anyhow!("Dropdown menu has retired"))?
@@ -174,7 +240,8 @@ impl Model {
             dialog,
             direction,
             behavior: Cell::new(Behavior::default()),
-            context_style: Cell::new(false),
+            recipe: Cell::new(MenuRecipe::Dropdown),
+            bar: RefCell::default(),
             disabled: StateCell::new(false),
             parent: RefCell::default(),
             active_child: RefCell::default(),
@@ -255,12 +322,23 @@ impl Model {
             self.entry.set(Some(edge));
             return Ok(true);
         }
-        let accepted = self.dialog.request_change(
-            true,
+        self.request_entry(
+            trigger,
+            edge,
             DialogChangeReason::ListNavigation,
-            Some(trigger),
             Some(ActivationSource::Keyboard),
-        )?;
+        )
+    }
+    pub fn request_entry(
+        &self,
+        trigger: ElementId,
+        edge: EntryFocus,
+        reason: DialogChangeReason,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        let accepted = self
+            .dialog
+            .request_change(true, reason, Some(trigger), source)?;
         if accepted {
             self.entry.set(Some(edge));
         }
@@ -306,9 +384,32 @@ impl Model {
             let Some(parent) = parent else { break };
             root = parent;
         }
-        root.dialog
-            .request_change(false, DialogChangeReason::ItemPress, None, Some(source))?;
+        if root.recipe.get() == MenuRecipe::Menubar {
+            gfx_ui::var::batch(|| {
+                root.dialog
+                    .request_change(false, DialogChangeReason::ItemPress, None, Some(source))
+            })?;
+        } else {
+            root.dialog
+                .request_change(false, DialogChangeReason::ItemPress, None, Some(source))?;
+        }
         Ok(())
+    }
+    pub fn release_row(&self, pointer: WindowPointer<'_>) -> Option<ElementId> {
+        if !self.dialog.is_open() || self.disabled.get_val() {
+            return None;
+        }
+        if let Some(child) = self.active_child()
+            && let Some(row) = child.release_row(pointer)
+        {
+            return Some(row);
+        }
+        self.rows
+            .borrow()
+            .entries
+            .values()
+            .find(|row| row.drag_select && !row.disabled.get_val() && pointer.is_within(row.id))
+            .map(|row| row.id)
     }
     pub fn is_row(&self, id: ElementId) -> bool {
         self.rows.borrow().entries.contains_key(&id)
@@ -359,8 +460,9 @@ impl Model {
                 && let Some(child) = child.model()
             {
                 child.open_at(id, EntryFocus::First)?;
+                return Ok(());
             }
-            return Ok(());
+            return self.relay_bar_key(e, &key);
         }
         let target = match key {
             Key::Named(NamedKey::Home) => (!rows.order.is_empty()).then_some(0),
@@ -377,7 +479,7 @@ impl Model {
                 true,
                 self.behavior.get().loop_focus,
             ),
-            Key::Character(text)
+            Key::Character(ref text)
                 if !modifiers.control_key() && !modifiers.super_key() && !modifiers.alt_key() =>
             {
                 let mut chars = text.chars();
@@ -406,12 +508,25 @@ impl Model {
         drop(rows);
         if let Some(id) = target {
             e.request_focus(id);
+        } else if key == Key::Named(leave) {
+            self.relay_bar_key(e, &key)?;
+        }
+        Ok(())
+    }
+
+    fn relay_bar_key(&self, event: &mut EventCtx<KeyInput>, key: &Key) -> anyhow::Result<()> {
+        if self.parent.borrow().is_none()
+            && let Some(bar) = self.bar.borrow().as_ref().and_then(MenubarContext::model)
+            && let Some(trigger) = self.dialog.state()?.trigger.get_val()
+            && let Some(next) = bar.keyboard_target(&event.build_context()?, trigger, key, true)?
+        {
+            event.request_focus(next);
         }
         Ok(())
     }
 }
 
-fn step(len: usize, from: Option<usize>, forward: bool, wrap: bool) -> Option<usize> {
+pub(super) fn step(len: usize, from: Option<usize>, forward: bool, wrap: bool) -> Option<usize> {
     let last = len.checked_sub(1)?;
     match (from, forward) {
         (None, true) => Some(0),

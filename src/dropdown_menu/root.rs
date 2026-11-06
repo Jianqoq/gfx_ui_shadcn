@@ -1,7 +1,8 @@
 use super::{
     Align, DropdownMenuContent, DropdownMenuContext, DropdownMenuEvents, DropdownMenuFocus,
     DropdownMenuState, DropdownMenuSubContent, Position, Side,
-    model::{Behavior, EntryFocus, Model},
+    bar::MenubarContext,
+    model::{Behavior, EntryFocus, MenuRecipe, Model},
     surface::SurfaceConfig,
 };
 use crate::{
@@ -66,6 +67,7 @@ impl DropdownMenuProps<'_> {
 enum MenuOwner<'a> {
     Dropdown,
     Context(&'a StateCell<bool>),
+    Bar(&'a MenubarContext, Option<&'a StateCell<bool>>),
     Submenu(&'a DropdownMenuContext),
 }
 
@@ -174,6 +176,38 @@ impl DropdownMenu {
     }
 
     #[allow(clippy::too_many_arguments)]
+    pub(crate) fn configure_bar<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &DropdownMenuState,
+        props: DropdownMenuProps<'_>,
+        events: DropdownMenuEvents,
+        bar: &MenubarContext,
+        disabled: Option<&StateCell<bool>>,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        C: Widget + StyleExt + WidgetTraceNode + 'static,
+        F: for<'a> Fn(
+                &mut Box<DropdownMenuContent<C>>,
+                &mut BuildContext<'a>,
+                &DropdownMenuContext,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
+        self.configure_menu(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            MenuOwner::Bar(bar, disabled),
+            factory,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
     fn configure_menu<C, F>(
         &mut self,
         ctx: &mut BuildContext,
@@ -199,12 +233,23 @@ impl DropdownMenu {
             _ => None,
         };
         let parent_model = parent.map(|p| p.validate(ctx)).transpose()?;
-        let context_style = matches!(owner, MenuOwner::Context(_))
-            || parent_model
+        let recipe = match owner {
+            MenuOwner::Context(_) => MenuRecipe::Context,
+            MenuOwner::Bar(..) => MenuRecipe::Menubar,
+            _ => parent_model
                 .as_ref()
-                .is_some_and(|parent| parent.context_style.get());
+                .map_or(MenuRecipe::Dropdown, |parent| parent.recipe.get()),
+        };
+        let bar = match owner {
+            MenuOwner::Bar(bar, _) => Some(bar.clone()),
+            _ => parent_model
+                .as_ref()
+                .and_then(|parent| parent.bar.borrow().clone()),
+        };
+        let bar_model = bar.as_ref().map(|bar| bar.validate(ctx)).transpose()?;
         let disabled = match owner {
             MenuOwner::Context(disabled) => Some(disabled.clone()),
+            MenuOwner::Bar(_, disabled) => disabled.cloned(),
             MenuOwner::Submenu(_) => parent_model.as_ref().map(|parent| parent.disabled.clone()),
             MenuOwner::Dropdown => None,
         };
@@ -221,7 +266,8 @@ impl DropdownMenu {
             highlight_on_hover: props.highlight_item_on_hover,
         });
         model.parent.replace(parent.cloned());
-        model.context_style.set(context_style);
+        model.recipe.set(recipe);
+        model.bar.replace(bar.clone());
         let nested = parent.is_some();
         let focus = model.context();
         let initial_focus = DropdownMenuFocus::Resolve(Rc::new(move |event| {
@@ -232,13 +278,13 @@ impl DropdownMenu {
             if let Some(model) = focus.model()
                 && model.entry.get().is_none()
             {
-                model
-                    .entry
-                    .set(Some(if keyboard && (nested || !context_style) {
+                model.entry.set(Some(
+                    if keyboard && (nested || recipe != MenuRecipe::Context) {
                         EntryFocus::First
                     } else {
                         EntryFocus::Popup
-                    }));
+                    },
+                ));
             }
             DialogFocusTarget::Target(event.popup)
         }));
@@ -247,7 +293,7 @@ impl DropdownMenu {
         let open_change = events.on_open_change;
         let events = DropdownMenuEvents {
             on_open_change: Some(Rc::new(move |open, event| {
-                if context_style
+                if recipe != MenuRecipe::Dropdown
                     && event_menu
                         .model()
                         .is_some_and(|menu| menu.disabled.get_val())
@@ -285,10 +331,15 @@ impl DropdownMenu {
             })),
             on_open_change_complete: events.on_open_change_complete,
         };
+        let mut dialog_state = state.clone();
+        if let Some(bar) = &bar_model {
+            dialog_state.modal = bar.modal.clone();
+        }
+        let translucent = bar_model.as_ref().map(|bar| bar.translucent.clone());
         self.root.configure_surface::<DropdownMenuContent<C>, _>(
             ctx,
             theme,
-            state,
+            &dialog_state,
             SurfaceConfiguration {
                 props: DialogProps {
                     initial_focus,
@@ -298,8 +349,10 @@ impl DropdownMenu {
                 presentation: Presentation::Dialog,
                 behavior: if nested {
                     PopupKind::Submenu
-                } else if context_style {
+                } else if recipe == MenuRecipe::Context {
                     PopupKind::ContextMenu
+                } else if let Some(bar) = &bar_model {
+                    PopupKind::MenuBar(bar.id)
                 } else {
                     PopupKind::Menu
                 },
@@ -307,7 +360,8 @@ impl DropdownMenu {
                 host: SurfaceConfig {
                     menu: model.context(),
                     nested,
-                    context_style,
+                    recipe,
+                    translucent: translucent.clone(),
                     position: inputs.position.clone(),
                     viewport: inputs.viewport.clone(),
                     layout_direction: inputs.layout_direction.clone(),
@@ -316,6 +370,7 @@ impl DropdownMenu {
             events,
             move |content, ctx, _| factory(content, ctx, &menu),
         )?;
+        model.dialog.set_instant_source(translucent)?;
         self.bindings.clear();
         if let Some(disabled) = disabled {
             let output = model.disabled.clone();
@@ -336,9 +391,14 @@ impl DropdownMenu {
                     .borrow()
                     .as_ref()
                     .and_then(DropdownMenuContext::model);
-                if let Some(parent) = parent
-                    && let Err(error) = parent.child_open_changed(&model, open)
-                {
+                let result = if let Some(parent) = parent {
+                    parent.child_open_changed(&model, open)
+                } else if let Some(bar) = bar.as_ref().and_then(MenubarContext::model) {
+                    bar.open_changed(&model, open)
+                } else {
+                    Ok(())
+                };
+                if let Err(error) = result {
                     reporter.report(error);
                 }
             }
@@ -352,12 +412,14 @@ impl DropdownMenu {
                     && child.is_open()
                     && let Some(child) = child.model()
                 {
-                    let reason = if context_style
-                        && parent.close_reason() == DialogChangeReason::OutsidePress
-                    {
-                        DialogChangeReason::OutsidePress
-                    } else {
-                        DialogChangeReason::ItemPress
+                    let reason = match (recipe, parent.close_reason()) {
+                        (MenuRecipe::Context, DialogChangeReason::OutsidePress) => {
+                            DialogChangeReason::OutsidePress
+                        }
+                        (MenuRecipe::Menubar, reason) if reason != DialogChangeReason::None => {
+                            reason
+                        }
+                        _ => DialogChangeReason::ItemPress,
                     };
                     if let Err(error) = child.dialog.request_change(false, reason, None, None) {
                         reporter.report(error);

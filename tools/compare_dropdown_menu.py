@@ -90,11 +90,12 @@ def ink_extent(image, copy_box, shortcut_box):
     right = round(copy_box["x"] + copy_box["width"] - 4)
     top = round(shortcut_box["y"])
     bottom = round(shortcut_box["y"] + shortcut_box["height"])
-    background = pixel(right - 1, top)
-    ink = [
-        x for x in range(left, right)
-        if any(max(abs(a - b) for a, b in zip(pixel(x, y), background)) > 45 for y in range(top, bottom))
-    ]
+    ink = []
+    # The local color behind each column can differ across a translucent popup.
+    for x in range(left, right):
+        background = pixel(x, top)
+        if any(max(abs(a - b) for a, b in zip(pixel(x, y), background)) > 45 for y in range(top, bottom)):
+            ink.append(x)
     assert ink, image
     return min(ink), max(ink)
 

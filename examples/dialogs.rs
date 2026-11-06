@@ -349,6 +349,7 @@ fn reason(reason: DialogChangeReason) -> &'static str {
         DialogChangeReason::ImperativeAction => "imperative-action",
         DialogChangeReason::ListNavigation => "list-navigation",
         DialogChangeReason::SiblingOpen => "sibling-open",
+        DialogChangeReason::CancelOpen => "cancel-open",
         DialogChangeReason::ItemPress => "item-press",
         DialogChangeReason::None => "none",
     }

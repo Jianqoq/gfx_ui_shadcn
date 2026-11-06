@@ -196,7 +196,8 @@ impl DropdownMenuItem {
         self.bindings.clear();
         let id = self.id();
         let disabled = props.disabled.cloned().unwrap_or_default();
-        let effective_disabled = if model.context_style.get() {
+        let recipe = model.recipe.get();
+        let effective_disabled = if recipe != super::model::MenuRecipe::Dropdown {
             let (own, root) = (disabled.clone(), model.disabled.clone());
             self.bindings
                 .cell([own.dependency(), root.dependency()], move || {
@@ -239,7 +240,13 @@ impl DropdownMenuItem {
             &disabled,
             &expanded,
             &model.direction,
-            model.context_style.get(),
+            recipe,
+            model
+                .bar
+                .borrow()
+                .as_ref()
+                .and_then(super::bar::MenubarContext::model)
+                .map(|bar| bar.translucent.clone()),
         )?;
         model.register(
             Row {
@@ -247,12 +254,13 @@ impl DropdownMenuItem {
                 label: props.search_text.unwrap_or(props.label).to_owned(),
                 disabled: disabled.clone(),
                 child: child.clone(),
+                drag_select: matches!(kind, Kind::Item),
             },
             &self.bindings,
         );
         let focused = self.focused.clone();
         let interaction = self.root.interaction_handle();
-        let context_style = model.context_style.get();
+        let context_style = recipe == super::model::MenuRecipe::Context;
         self.root.on_focused(ctx, move |_| {
             focused.set_if_changed(true);
             if context_style {

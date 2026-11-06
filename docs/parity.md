@@ -275,7 +275,7 @@ component to verified parity.
 | kbd | in_progress | src/kbd.rs | 1 | 2 |
 | label | in_progress | src/label.rs | 3 | 6 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
-| menubar | pending |  | 0 | 0 |
+| menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
@@ -1003,3 +1003,6 @@ browser and Windows interaction evidence and open fidelity gaps.
 Context Menu uses a root-owned virtual pointer anchor and shares the native menu parts with
 Dropdown Menu. See [Context Menu](context-menu.md) for the Windows and browser evidence,
 including focus containment and placement at the window edges.
+
+Menubar coordinates sibling popup lifetimes and one roving tab stop. See [Menubar](menubar.md)
+for the Windows and browser comparison, including the optional translucent recipe.

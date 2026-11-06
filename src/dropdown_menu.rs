@@ -1,4 +1,5 @@
 //! Native dropdown menu from the pinned shadcn Base recipe.
+pub(crate) mod bar;
 mod model;
 mod parts;
 mod root;

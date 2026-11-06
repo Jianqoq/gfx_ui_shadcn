@@ -9,6 +9,7 @@ use gfx_ui::{
         Ease, MotionPolicy,
         binding::{NumberMotion, property::Keyframe},
     },
+    var::StateCell,
 };
 use std::{
     cell::{Cell, RefCell},
@@ -40,6 +41,7 @@ pub(super) struct Lifecycle {
     pub serial: Cell<u64>,
     pub progress: gfx_ui::var::StateCell<f32>,
     pub overlay_progress: gfx_ui::var::StateCell<f32>,
+    pub instant_source: RefCell<Option<gfx_ui::var::StateCell<bool>>>,
     pub show_close: gfx_ui::var::StateCell<bool>,
     pub present: gfx_ui::var::StateCell<bool>,
     pub animation: RefCell<Option<NumberMotion>>,
@@ -67,6 +69,7 @@ impl Default for Lifecycle {
             serial: Cell::new(0),
             progress: gfx_ui::var::StateCell::new(0.0),
             overlay_progress: gfx_ui::var::StateCell::new(0.0),
+            instant_source: RefCell::default(),
             show_close: gfx_ui::var::StateCell::new(true),
             present: gfx_ui::var::StateCell::new(false),
             animation: RefCell::default(),
@@ -149,6 +152,10 @@ impl<P: Clone + 'static> Model<P> {
         let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
         self.sample_progress(from);
         if self.0.theme.motion.get_val() == MotionPolicy::Instant
+            || l.instant_source
+                .borrow()
+                .as_ref()
+                .is_some_and(StateCell::get_val)
             || (self.0.kind.get() == super::PopupKind::Tooltip
                 && (self.0.passive.instant.get()
                     || (!open && l.reason.get() == DialogChangeReason::None)))

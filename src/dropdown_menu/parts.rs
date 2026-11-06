@@ -18,7 +18,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     scene::event_ctx::EventCtx,
-    semantics::SemanticRole,
+    semantics::{SemanticOrientation, SemanticRole},
     text::{TextWeight, TextWrap},
     var::State,
 };
@@ -340,7 +340,8 @@ impl DropdownMenuSeparator {
             .margin_right(px(-4.0))
             .margin_top(px(4.0))
             .margin_bottom(px(4.0))
-            .semantic_role(SemanticRole::Separator);
+            .semantic_role(SemanticRole::Separator)
+            .semantic_orientation(SemanticOrientation::Horizontal);
         Ok(())
     }
     pub fn configure(&mut self, theme: &Theme) {

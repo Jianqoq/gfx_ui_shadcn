@@ -19,6 +19,7 @@ pub enum DialogChangeReason {
     TriggerHover,
     ListNavigation,
     SiblingOpen,
+    CancelOpen,
     ItemPress,
     TriggerFocus,
     Disabled,

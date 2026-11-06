@@ -1,4 +1,7 @@
-use super::{AnchorRect, DropdownMenuContext, DropdownMenuStatus, Placement, Position, Side};
+use super::{
+    AnchorRect, DropdownMenuContext, DropdownMenuStatus, Placement, Position, Side,
+    model::MenuRecipe,
+};
 use crate::{
     anchored::Collision,
     anchored_view::{AnchoredContentProps, AnchoredLayout},
@@ -23,7 +26,7 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, RectShadow, RectShadowLayer},
     scene::scene_ctx::SceneCtx,
-    semantics::SemanticRole,
+    semantics::{SemanticOrientation, SemanticRole},
     text::TextStyle,
     var::StateCell,
 };
@@ -33,17 +36,18 @@ use std::{cell::Cell, rc::Rc};
 pub(crate) struct SurfaceConfig {
     pub menu: DropdownMenuContext,
     pub nested: bool,
-    pub context_style: bool,
+    pub(super) recipe: MenuRecipe,
+    pub translucent: Option<StateCell<bool>>,
     pub position: StateCell<Position>,
     pub viewport: StateCell<Option<(f32, f32)>>,
     pub layout_direction: StateCell<Direction>,
 }
 impl SurfaceConfig {
     fn collision(&self) -> Collision {
-        match (self.context_style, self.nested) {
-            (true, true) => Collision::Popup,
-            (true, false) => Collision::ContextMenu,
-            (false, _) => Collision::Dropdown,
+        match (self.recipe, self.nested) {
+            (MenuRecipe::Context | MenuRecipe::Menubar, true) => Collision::Popup,
+            (MenuRecipe::Context, false) => Collision::ContextMenu,
+            _ => Collision::Dropdown,
         }
     }
 }
@@ -184,7 +188,8 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             .inset_top(px(0.0))
             .flex_direction(flex_column())
             .translate(&layout.matrix())
-            .semantic_role(SemanticRole::Menu);
+            .semantic_role(SemanticRole::Menu)
+            .semantic_orientation(SemanticOrientation::Vertical);
         inner
             .viewport
             .flex_direction(flex_column())
@@ -383,24 +388,55 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
         self.anchor = Some(sources.anchor.clone());
         let popup = &mut self.inner.popup;
         let nested = config.nested;
-        if config.context_style || nested {
+        if config.recipe == MenuRecipe::Context || nested {
             popup
                 .width(Dimension::auto())
-                .min_width(px(if config.context_style { 144.0 } else { 96.0 }));
+                .min_width(px(match config.recipe {
+                    MenuRecipe::Dropdown => 96.0,
+                    MenuRecipe::Context => 144.0,
+                    MenuRecipe::Menubar => 128.0,
+                }));
         } else {
+            let minimum = if config.recipe == MenuRecipe::Menubar {
+                144.0
+            } else {
+                128.0
+            };
             let anchor = sources.anchor.clone();
             popup.width(&b.cell([anchor.dependency()], move || {
                 Dimension::length(
                     anchor
                         .get_val()
-                        .map_or(128.0, |a| a.width.max(128.0) as f32),
+                        .map_or(minimum, |a| (a.width as f32).max(minimum)),
                 )
             }));
         }
         let tokens = theme.tokens.clone();
-        popup.color(b.value([tokens.dependency()], move || {
-            Brush::Solid(tokens.get_val().popover)
-        }));
+        if let Some(translucent) = &config.translucent {
+            let blur = translucent.clone();
+            popup.backdrop_blur(&b.cell([blur.dependency()], move || {
+                if blur.get_val() { 40.0 } else { 0.0 }
+            }));
+            let saturation = translucent.clone();
+            popup.backdrop_saturation(&b.cell([saturation.dependency()], move || {
+                if saturation.get_val() { 1.5 } else { 1.0 }
+            }));
+            let translucent = translucent.clone();
+            popup.color(
+                b.value([tokens.dependency(), translucent.dependency()], move || {
+                    let color = tokens.get_val().popover;
+                    Brush::Solid(if translucent.get_val() {
+                        alpha(color, 0.7)
+                    } else {
+                        color
+                    })
+                }),
+            );
+        } else {
+            popup.color(b.value([tokens.dependency()], move || {
+                Brush::Solid(tokens.get_val().popover)
+            }));
+        }
         let (tokens, style) = (theme.tokens.clone(), theme.style.clone());
         let radius = b.cell([tokens.dependency(), style.dependency()], move || {
             BorderRadius::all(
@@ -476,6 +512,13 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
                     let Some(parent) = parent else { break };
                     let state = parent.dialog.state()?;
                     if parent.popup.get().is_some_and(|id| pointer.is_within(id))
+                        || (parent.parent.borrow().is_none()
+                            && parent
+                                .bar
+                                .borrow()
+                                .as_ref()
+                                .and_then(super::bar::MenubarContext::model)
+                                .is_some_and(|bar| pointer.is_within(bar.id)))
                         || state
                             .trigger
                             .get_val()

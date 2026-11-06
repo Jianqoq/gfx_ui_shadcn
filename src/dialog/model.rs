@@ -151,6 +151,15 @@ impl<P: Clone + 'static> DialogContext<P> {
     ) -> anyhow::Result<bool> {
         self.model()?.request(open, reason, trigger, None, source)
     }
+    pub(crate) fn set_instant_source(&self, source: Option<StateCell<bool>>) -> anyhow::Result<()> {
+        self.model()?.0.lifecycle.instant_source.replace(source);
+        Ok(())
+    }
+    pub(crate) fn change_reason(&self) -> DialogChangeReason {
+        self.model().map_or(DialogChangeReason::None, |model| {
+            model.0.lifecycle.reason.get()
+        })
+    }
     pub(crate) fn is_context_menu_root(&self) -> bool {
         self.0.upgrade().is_some_and(|model| {
             model.alive.get() && model.kind.get() == super::PopupKind::ContextMenu
@@ -330,6 +339,7 @@ impl<P: Clone + 'static> Model<P> {
                         self.0.kind.get(),
                         super::PopupKind::Popover
                             | super::PopupKind::Menu
+                            | super::PopupKind::MenuBar(_)
                             | super::PopupKind::Submenu
                     ) =>
             {
@@ -488,13 +498,17 @@ impl<P: Clone + 'static> Model<P> {
             options.dismiss_on_focus_out =
                 !options.trap_focus && !self.pointer_dismissal_disabled();
         }
-        if self.0.kind.get() == super::PopupKind::Menu {
+        let kind = self.0.kind.get();
+        if matches!(kind, super::PopupKind::Menu | super::PopupKind::MenuBar(_)) {
             // Base's menu backdrop controls pointer input. Its sequential focus stays in
             // document order, so Tab and Shift+Tab dismiss even when the pointer is modal.
             options.trap_focus = mode == super::DialogModal::TrapFocus;
             options.isolate_semantics = options.trap_focus;
             options.block_background_pointer = mode == super::DialogModal::Modal;
-            options.pointer_passthrough = state.trigger.get_val();
+            options.pointer_passthrough = match kind {
+                super::PopupKind::MenuBar(bar) => Some(bar),
+                _ => state.trigger.get_val(),
+            };
             options.tab_anchor = if options.trap_focus {
                 None
             } else {
@@ -528,7 +542,7 @@ impl<P: Clone + 'static> Model<P> {
         if let Some(handle) = handle {
             let title = if matches!(
                 self.0.kind.get(),
-                super::PopupKind::Menu | super::PopupKind::Submenu
+                super::PopupKind::Menu | super::PopupKind::MenuBar(_) | super::PopupKind::Submenu
             ) {
                 self.state().trigger.get_val()
             } else {

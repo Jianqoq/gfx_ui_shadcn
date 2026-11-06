@@ -3,6 +3,7 @@ use super::{
 };
 use crate::{
     direction::Direction,
+    dropdown_menu::model::MenuRecipe,
     style::Style,
     theme::{FONT_FAMILY, Mode, Theme, alpha},
 };
@@ -28,12 +29,13 @@ impl DropdownMenuItem {
         disabled: &StateCell<bool>,
         expanded: &StateCell<bool>,
         direction: &StateCell<Direction>,
-        context_style: bool,
+        recipe: MenuRecipe,
+        translucent: Option<StateCell<bool>>,
     ) -> gfx_ui::errors::Result<()> {
         let b = &self.bindings;
         // The Context wrapper has no data-popup-open color rule for its trigger.
         // A keyboard-opened submenu therefore clears its parent's accent on blur.
-        let active = if context_style {
+        let active = if recipe == MenuRecipe::Context {
             self.focused.clone()
         } else {
             let (focused, expanded) = (self.focused.clone(), expanded.clone());
@@ -49,32 +51,49 @@ impl DropdownMenuItem {
             shortcut.set_if_changed(ShortcutHighlight(focused))
         });
         let (tokens, highlight) = (theme.tokens.clone(), active.clone());
+        let glass = translucent.clone();
         self.root.color(
-            b.value([tokens.dependency(), highlight.dependency()], move || {
-                let tokens = tokens.get_val();
-                Brush::Solid(if !highlight.get_val() {
-                    Color::TRANSPARENT
-                } else if destructive {
-                    alpha(
-                        tokens.destructive,
-                        if tokens.mode == Mode::Dark { 0.2 } else { 0.1 },
-                    )
-                } else {
-                    tokens.accent
-                })
-            }),
+            b.value(
+                [tokens.dependency(), highlight.dependency()]
+                    .into_iter()
+                    .chain(glass.as_ref().map(StateCell::dependency)),
+                move || {
+                    let tokens = tokens.get_val();
+                    Brush::Solid(if !highlight.get_val() {
+                        Color::TRANSPARENT
+                    } else if glass.as_ref().is_some_and(StateCell::get_val) {
+                        alpha(tokens.foreground, 0.1)
+                    } else if destructive {
+                        alpha(
+                            tokens.destructive,
+                            if tokens.mode == Mode::Dark { 0.2 } else { 0.1 },
+                        )
+                    } else {
+                        tokens.accent
+                    })
+                },
+            ),
         );
         let tokens = theme.tokens.clone();
-        let fg = b.cell([tokens.dependency(), active.dependency()], move || {
-            let tokens = tokens.get_val();
-            if destructive {
-                tokens.destructive
-            } else if active.get_val() {
-                tokens.accent_foreground
-            } else {
-                tokens.popover_foreground
-            }
-        });
+        let fg = b.cell(
+            [tokens.dependency(), active.dependency()]
+                .into_iter()
+                .chain(translucent.as_ref().map(StateCell::dependency)),
+            move || {
+                let tokens = tokens.get_val();
+                if destructive {
+                    if translucent.as_ref().is_some_and(StateCell::get_val) {
+                        tokens.accent_foreground
+                    } else {
+                        tokens.destructive
+                    }
+                } else if active.get_val() {
+                    tokens.accent_foreground
+                } else {
+                    tokens.popover_foreground
+                }
+            },
+        );
         let paint = fg.as_state().clone();
         self.label
             .text(props.label.to_owned())
@@ -93,12 +112,13 @@ impl DropdownMenuItem {
                 ..Default::default()
             }),
         )?;
+        let menubar_selection = recipe == MenuRecipe::Menubar && kind.checked().is_some();
         let (tokens, style) = (theme.tokens.clone(), theme.style.clone());
         self.root
             .border_radius(&b.cell([tokens.dependency(), style.dependency()], move || {
                 BorderRadius::all(
                     tokens.get_val().radius
-                        * if style.get_val() == Style::Nova {
+                        * if style.get_val() == Style::Nova || menubar_selection {
                             0.8
                         } else {
                             0.6
@@ -122,8 +142,10 @@ impl DropdownMenuItem {
             })
         });
         let style = theme.style.clone();
-        let inset = props.inset && !(context_style && kind.checked().is_some());
-        let vega_context_sub = context_style && matches!(kind, Kind::Submenu { .. });
+        let inset = menubar_selection
+            || props.inset && !(recipe == MenuRecipe::Context && kind.checked().is_some());
+        let vega_context_sub =
+            recipe == MenuRecipe::Context && matches!(kind, Kind::Submenu { .. });
         let gap_style = theme.style.clone();
         let gap = b.cell([gap_style.dependency()], move || {
             LengthPercentage::length(if gap_style.get_val() == Style::Nova {
@@ -146,7 +168,7 @@ impl DropdownMenuItem {
                     (_, true) => 32.0,
                 })
             }));
-        if kind.checked().is_some() {
+        if kind.checked().is_some() && !menubar_selection {
             self.root.pad_right(px(32.0));
         } else {
             self.root.pad_right(&horizontal);
@@ -164,9 +186,25 @@ impl DropdownMenuItem {
         match kind {
             Kind::Checkbox(checked) | Kind::Radio(checked) => {
                 let checked = checked.clone();
+                self.indicator.position(absolute());
+                if menubar_selection {
+                    let style = theme.style.clone();
+                    self.indicator.inset_right(auto()).inset_left(&b.cell(
+                        [style.dependency()],
+                        move || {
+                            gfx_ui::lib::taffy::LengthPercentageAuto::length(
+                                if style.get_val() == Style::Nova {
+                                    6.0
+                                } else {
+                                    8.0
+                                },
+                            )
+                        },
+                    ));
+                } else {
+                    self.indicator.inset_left(auto()).inset_right(px(8.0));
+                }
                 self.indicator
-                    .position(absolute())
-                    .inset_right(px(8.0))
                     .display(&b.cell([checked.dependency()], move || {
                         if checked.get_val() {
                             Display::Flex

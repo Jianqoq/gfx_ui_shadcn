@@ -13,6 +13,7 @@ pub(crate) enum PopupKind {
     Dialog,
     Popover,
     Menu,
+    MenuBar(gfx_ui::ids::ElementId),
     ContextMenu,
     Submenu,
     Tooltip,
@@ -20,7 +21,10 @@ pub(crate) enum PopupKind {
 }
 impl PopupKind {
     pub(super) fn menu(self) -> bool {
-        matches!(self, Self::Menu | Self::ContextMenu | Self::Submenu)
+        matches!(
+            self,
+            Self::Menu | Self::MenuBar(_) | Self::ContextMenu | Self::Submenu
+        )
     }
     pub(super) fn passive(self) -> bool {
         matches!(self, Self::Tooltip | Self::HoverCard)

@@ -40,6 +40,7 @@ pub mod item;
 pub mod kbd;
 pub mod label;
 pub mod marker;
+pub mod menubar;
 pub mod message;
 pub mod message_scroller;
 mod motion;
