@@ -74,6 +74,7 @@ pub mod sheet;
 pub mod sidebar;
 pub mod skeleton;
 pub mod slider;
+pub mod sonner;
 pub mod spinner;
 pub mod style;
 pub mod switch;

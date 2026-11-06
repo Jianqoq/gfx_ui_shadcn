@@ -2440,10 +2440,26 @@
       "exports": [
         "Toaster"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/sonner.rs",
+      "semantic_tests": [
+        "src/sonner/model/tests.rs",
+        "src/sonner/row/gesture.rs",
+        "examples/sonner/verify.rs",
+        "reference/capture-sonner.mjs",
+        "cli/tests/source_install.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-sonner-nova-light-820-single.png",
+        "docs/screenshots/native-sonner-nova-light-820-single.png",
+        "docs/screenshots/browser-sonner-nova-light-820-updated.png",
+        "docs/screenshots/native-sonner-nova-light-820-updated.png",
+        "docs/screenshots/browser-sonner-vega-dark-360-collapsed.png",
+        "docs/screenshots/native-sonner-vega-dark-360-collapsed.png",
+        "docs/screenshots/browser-sonner-vega-dark-820-placement.png",
+        "docs/screenshots/native-sonner-vega-dark-820-placement.png",
+        "docs/screenshots/sonner-comparison.json"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

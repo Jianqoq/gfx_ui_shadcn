@@ -85,6 +85,8 @@ Native multi-step Questionnaire, with retained drafts and keyboard navigation. [
 
 Native Toast notifications, a retained stack and a provider-local manager. [Toast](docs/toast.md)
 
+Native Sonner notifications with multiple placements, a retained history and a window hotkey. [Sonner](docs/sonner.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).

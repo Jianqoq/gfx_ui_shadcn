@@ -120,6 +120,9 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     success(installed(root, &["add", "-p", "app", "sidebar"]));
     success(installed(root, &["add", "-p", "app", "questionnaire"]));
     success(installed(root, &["add", "-p", "app", "toast"]));
+    success(installed(root, &["add", "-p", "app", "sonner"]));
+    assert!(app.join("src/widgets/sonner/row/pose.rs").is_file());
+    assert!(!app.join("src/widgets/sonner/model/tests.rs").exists());
     assert!(app.join("src/widgets/toast/row/pose.rs").is_file());
     assert!(!app.join("src/widgets/toast/store/tests.rs").exists());
     assert!(
@@ -288,6 +291,18 @@ fn verify_sidebar(ctx: &mut BuildContext, theme: &Theme) {
     assert!(view.unique_node_by_automation_id("installed-sidebar").is_some());
     assert_eq!(ctx.tree.size(sidebar.content.id()).unwrap().0, 48.);
 }
+fn verify_sonner(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::sonner::{CloseReason, SonnerKind, SonnerManager, SonnerOptions, Toaster};
+    let manager = SonnerManager::new();
+    let mut toaster = Toaster::<Rect>::build(ctx).unwrap();
+    toaster.configure(ctx, theme, Some(&manager), Default::default()).unwrap();
+    let id = manager.success("Ready", SonnerOptions::default());
+    assert_eq!(toaster.entries().get_ref()[0].kind, SonnerKind::Success);
+    assert!(manager.dismiss(&id));
+    assert!(toaster.entries().get_ref().is_empty());
+    assert_eq!(manager.get_history()[0].closed, Some(CloseReason::Dismissed));
+}
+
 fn verify_toast(ctx: &mut BuildContext) {
     use widgets::toast::{ToastOptions, ToastPhase, ToastProvider, ToastUpdate, use_toast_manager};
     let mut provider = ToastProvider::build(ctx).unwrap();
@@ -398,6 +413,7 @@ fn main() {
         verify_sidebar(ctx, &theme);
         verify_questionnaire(ctx, &theme);
         verify_toast(ctx);
+        verify_sonner(ctx, &theme);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);

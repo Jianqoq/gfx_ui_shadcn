@@ -62,6 +62,13 @@ real modal Sheet on narrow windows. The pinned Nova and Vega fixtures run the sa
 navigation, tooltip, scrolling, and viewport changes in both environments.
 [Sidebar checkpoint](sidebar.md)
 
+## Sonner
+
+The native Toaster renders Sonner 2.0.7's stacking, placement, rich colors, keyboard
+collapse and pointer dismissal on gfx_ui. The pinned browser fixture and DX12 windows
+cover wide and mobile Nova/Vega scenes. See [Sonner](sonner.md) for measured evidence
+and the remaining custom presentation, RTL text and assistive announcement gates.
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -325,7 +332,7 @@ component to verified parity.
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
 | skeleton | in_progress | src/skeleton.rs | 1 | 2 |
 | slider | in_progress | src/slider.rs | 4 | 0 |
-| sonner | pending |  | 0 | 0 |
+| sonner | in_progress | src/sonner.rs | 5 | 9 |
 | spinner | in_progress | src/spinner.rs | 1 | 2 |
 | switch | in_progress | src/switch.rs | 3 | 3 |
 | table | in_progress | src/table.rs | 3 | 8 |
