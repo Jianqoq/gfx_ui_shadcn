@@ -142,6 +142,27 @@ impl<P: Clone + 'static> DialogContext<P> {
     pub fn unmount(&self) -> anyhow::Result<()> {
         self.model()?.force_unmount()
     }
+    pub(crate) fn request_change(
+        &self,
+        open: bool,
+        reason: DialogChangeReason,
+        trigger: Option<ElementId>,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        self.model()?.request(open, reason, trigger, None, source)
+    }
+    pub(crate) fn register_action_trigger(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        disabled: StateCell<bool>,
+        expanded: StateCell<bool>,
+        bindings: &Bindings,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?
+            .register_trigger(ctx, id, None, disabled, bindings, expanded);
+        Ok(())
+    }
     pub(crate) fn validate_window(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx).map(|_| ())
     }
@@ -242,6 +263,9 @@ impl<P: Clone + 'static> Model<P> {
             .map(|(id, t)| (*id, t.expanded.clone()))
             .collect();
         self.publish_anchor();
+        if self.0.kind.get().menu() {
+            self.associate();
+        }
         batch(|| {
             for (id, value) in values {
                 value.set_if_changed(open && active == Some(id));
@@ -275,7 +299,12 @@ impl<P: Clone + 'static> Model<P> {
             }
             DismissSource::FocusOut { origin }
                 if !self.pointer_dismissal_disabled()
-                    && self.0.kind.get() == super::PopupKind::Popover =>
+                    && matches!(
+                        self.0.kind.get(),
+                        super::PopupKind::Popover
+                            | super::PopupKind::Menu
+                            | super::PopupKind::Submenu
+                    ) =>
             {
                 if !matches!(origin, FocusOrigin::KeyboardNavigation { .. })
                     && focused.is_some_and(|id| self.0.triggers.borrow().contains_key(&id))
@@ -393,6 +422,8 @@ impl<P: Clone + 'static> Model<P> {
     pub fn effective_modal(&self) -> super::DialogModal {
         if self.0.presentation.get_val().is_alert() {
             super::DialogModal::Modal
+        } else if self.0.kind.get() == super::PopupKind::Submenu {
+            super::DialogModal::NonModal
         } else {
             self.state().modal.get_val()
         }
@@ -428,6 +459,21 @@ impl<P: Clone + 'static> Model<P> {
             options.dismiss_on_focus_out =
                 !options.trap_focus && !self.pointer_dismissal_disabled();
         }
+        if self.0.kind.get() == super::PopupKind::Menu {
+            // Base's menu backdrop controls pointer input. Its sequential focus stays in
+            // document order, so Tab and Shift+Tab dismiss even when the pointer is modal.
+            options.trap_focus = mode == super::DialogModal::TrapFocus;
+            options.isolate_semantics = options.trap_focus;
+            options.block_background_pointer = mode == super::DialogModal::Modal;
+            options.pointer_passthrough = state.trigger.get_val();
+            options.tab_anchor = if options.trap_focus {
+                None
+            } else {
+                state.trigger.get_val()
+            };
+            options.dismiss_on_focus_out =
+                !options.trap_focus && !self.pointer_dismissal_disabled();
+        }
         options
     }
     pub fn final_focus_target(
@@ -442,7 +488,15 @@ impl<P: Clone + 'static> Model<P> {
     pub fn associate(&self) {
         let handle = self.0.popup_semantics.borrow().clone();
         if let Some(handle) = handle {
-            match self.0.title.get() {
+            let title = if matches!(
+                self.0.kind.get(),
+                super::PopupKind::Menu | super::PopupKind::Submenu
+            ) {
+                self.state().trigger.get_val()
+            } else {
+                self.0.title.get()
+            };
+            match title {
                 Some(id) => handle.set_labelled_by([id]),
                 None => handle.set_labelled_by([]),
             }

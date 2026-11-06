@@ -41,9 +41,11 @@ impl<P: Clone + 'static> Model<P> {
         }
         let options = DismissScopeOptions {
             dismiss_on_outside_pointer: !self.pointer_dismissal_disabled(),
-            consume_outside_pointer: false,
+            consume_outside_pointer: self.0.kind.get() == PopupKind::Menu
+                && self.effective_modal() == super::DialogModal::Modal,
             restore_focus: false,
             outside_pointer_event: if self.0.kind.get().passive()
+                || self.0.kind.get().menu()
                 || self.effective_modal() == super::DialogModal::TrapFocus
             {
                 DismissPointerEvent::Press

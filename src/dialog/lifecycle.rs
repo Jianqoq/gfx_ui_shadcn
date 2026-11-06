@@ -264,6 +264,9 @@ impl<P: Clone + 'static> Model<P> {
         }
         let l = &self.0.lifecycle;
         let open = self.effective_open();
+        // Removal commits top-down. Keep the closing menu's already queued descendants alive
+        // until their candidate batches have settled, including a quick open/Escape sequence.
+        let can_remove = !self.0.kind.get().menu() || !ctx.has_pending_widget_mutations();
         if !open {
             l.open_completed.set(false);
         } else {
@@ -303,7 +306,9 @@ impl<P: Clone + 'static> Model<P> {
             }
             DialogStatus::Mounting if !open => {
                 l.present.set(false);
-                self.remove()?;
+                if can_remove {
+                    self.remove()?;
+                }
             }
             DialogStatus::Entering | DialogStatus::Open if !open => {
                 if let Some(popup) = l.popup.get() {
@@ -343,7 +348,7 @@ impl<P: Clone + 'static> Model<P> {
                     ctx.deactivate_focus_scope(popup);
                     l.scope_options.set(None);
                 }
-                return self.finish_transition();
+                return self.finish_transition(can_remove);
             }
             if !l.scope_pending.get()
                 && self.0.kind.get() == super::PopupKind::Popover
@@ -365,9 +370,9 @@ impl<P: Clone + 'static> Model<P> {
                 l.scope_options.set(Some(options));
             }
         }
-        self.finish_transition()
+        self.finish_transition(can_remove)
     }
-    fn finish_transition(&self) -> gfx_ui::errors::Result<()> {
+    fn finish_transition(&self, can_remove: bool) -> gfx_ui::errors::Result<()> {
         let l = &self.0.lifecycle;
         if let Some(serial) = l.animation_done.take()
             && serial == l.animation_serial.get()
@@ -381,7 +386,8 @@ impl<P: Clone + 'static> Model<P> {
                     }
                 }
                 DialogStatus::Exiting if l.keep_mounted.get() => l.phase.set(DialogStatus::Held),
-                DialogStatus::Exiting => self.remove()?,
+                DialogStatus::Exiting if can_remove => self.remove()?,
+                DialogStatus::Exiting => l.animation_done.set(Some(serial)),
                 _ => {}
             }
         }

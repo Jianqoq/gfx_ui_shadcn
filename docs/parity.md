@@ -264,7 +264,7 @@ component to verified parity.
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
 | direction | in_progress | src/direction.rs | 2 | 24 |
 | drawer | pending |  | 0 | 0 |
-| dropdown-menu | pending |  | 0 | 0 |
+| dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
 | field | in_progress | src/field.rs | 7 | 12 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
@@ -995,3 +995,7 @@ Input OTP has all four native parts, one editable and form-associated field, and
 a source-install path. The four Nova and Vega light and dark comparisons cover
 96 interaction states. The inventory has 48 in progress, 16 pending and zero
 verified. See [Input OTP](input-otp.md) for the verified scope and remaining gaps.
+
+Dropdown Menu has native root and submenu composition, window-scoped keyboard and pointer
+navigation, and the default Nova and Vega recipes. See [Dropdown Menu](dropdown-menu.md) for
+browser and Windows interaction evidence and open fidelity gaps.

@@ -1,0 +1,1881 @@
+{
+  "chromium": "156.0.8078.82",
+  "scenes": [
+    {
+      "name": "nova-light-ltr-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nova-light-ltr-nonmodal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press",
+            "outside"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nova-light-rtl-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.01172,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nova-dark-ltr-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nova-dark-ltr-nonmodal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press",
+            "outside"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nova-dark-rtl-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.01172,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vega-light-ltr-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vega-light-ltr-nonmodal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press",
+            "outside"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vega-light-rtl-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.01172,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vega-dark-ltr-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vega-dark-ltr-nonmodal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.00879,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press",
+            "outside"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vega-dark-rtl-modal",
+      "matched_states": 21,
+      "matched_bounds": 188,
+      "maximum_geometry_error_px": 0.01172,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-highlight",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled-key",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "disabled-enter",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive-key",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox-toggle",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "typeahead",
+          "focus": "alphabetical",
+          "events": []
+        },
+        {
+          "phase": "radio-select",
+          "focus": "alphabetical",
+          "events": [
+            "order:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu-key",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "root-escape",
+          "focus": "trigger",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard-last",
+          "focus": "more",
+          "events": [
+            "root:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "keyboard-wrap",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "activate",
+          "focus": "trigger",
+          "events": [
+            "copy",
+            "root:false:item-press"
+          ]
+        },
+        {
+          "phase": "submenu-hover",
+          "focus": "more",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:trigger-hover"
+          ]
+        },
+        {
+          "phase": "submenu-activate",
+          "focus": "trigger",
+          "events": [
+            "export",
+            "root:false:item-press",
+            "sub:false:item-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "outside",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        },
+        {
+          "phase": "shift-tab",
+          "focus": "trigger",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:focus-out"
+          ]
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "theme": "nova-light",
+      "browser_shortcut_ink_x": [
+        98,
+        139
+      ],
+      "native_shortcut_ink_x": [
+        99,
+        139
+      ],
+      "files": {
+        "browser-dropdown-menu-nova-light-submenu-key.png": "aeaec8dbc71239fd61cf1b81adb103b2af8cb688837d00820dfed38ede4f7290",
+        "native-dropdown-menu-nova-light-submenu-key.png": "b9f757c6ba3883e3cc2a2092f7f001b319d3e232b6cfaddfec4a7b31b350e33c"
+      }
+    },
+    {
+      "theme": "nova-dark",
+      "browser_shortcut_ink_x": [
+        98,
+        139
+      ],
+      "native_shortcut_ink_x": [
+        98,
+        139
+      ],
+      "files": {
+        "browser-dropdown-menu-nova-dark-submenu-key.png": "c835c6264e29142d67397d6b439dc3c3863d676c483ccceee9cd04931122cd53",
+        "native-dropdown-menu-nova-dark-submenu-key.png": "13a8104ff98e7c6e1dbef840f434e3cb3522ec0fb91e0b975f6cad14f611f603"
+      }
+    },
+    {
+      "theme": "vega-light",
+      "browser_shortcut_ink_x": [
+        96,
+        137
+      ],
+      "native_shortcut_ink_x": [
+        97,
+        137
+      ],
+      "files": {
+        "browser-dropdown-menu-vega-light-submenu-key.png": "50dfba85581e8e32233c748189475d7c9e195c90a03a38d199a4dcba4de2e340",
+        "native-dropdown-menu-vega-light-submenu-key.png": "5da41b5d80d7e0e6eb94ffdf67ed276b6180cd2eabeda54f296a5925c47737e4"
+      }
+    },
+    {
+      "theme": "vega-dark",
+      "browser_shortcut_ink_x": [
+        96,
+        137
+      ],
+      "native_shortcut_ink_x": [
+        96,
+        137
+      ],
+      "files": {
+        "browser-dropdown-menu-vega-dark-submenu-key.png": "fbd7b4f292044a4e831f56cadd0b89308dfa16cb13e081c56beab82ae3ad2ad7",
+        "native-dropdown-menu-vega-dark-submenu-key.png": "673c5545e526f3d40509147fc8450e4d5f49fc3bbaadf9f786930384f97ec80e"
+      }
+    }
+  ],
+  "sources": {
+    "src/dropdown_menu/model.rs": "e8dafd3fd1074e74fb01dfad0f21f4dd47cbc26d222a0bca3b3ece7c8cccc239",
+    "src/dropdown_menu/parts.rs": "5044f90ef6613558cb1b87ab67358320e178124341be5078977ee740a6e60b4c",
+    "src/dropdown_menu/root.rs": "b94cd3a1eb1690b328d266e9fbcd07b8d21b9feb2ea71fcc7f4695a3cf05ea31",
+    "src/dropdown_menu/row/paint.rs": "f7a19de3cf96a3f31ccf0d549d568191eae7b3c12b9b9f6df4f905147e1188db",
+    "src/dropdown_menu/row/variants.rs": "465607edc6d276e34540bece0d0b0e4591817ba505be345f94f61f91b1255a8f",
+    "src/dropdown_menu/row.rs": "83f19bfdf040be6efcc9fb0b9ca67220701bb7c8de0241b4229c49491a104a60",
+    "src/dropdown_menu/surface.rs": "1b86bd71a4c49875ef01e5c708949045cdefa24fd344f34bd536e2b1678eb749",
+    "src/dropdown_menu/trigger.rs": "1bfe87943e79e81a986f8a8eb34bcc11a5bbef530c23b657976f6f5dc831939d",
+    "examples/dropdown_menu/capture.rs": "40f78915ff2dc036a7fe357b04f26fbd79b6dcf23932696be2e168457bef2ce7",
+    "examples/dropdown_menu/scene.rs": "d2098f0a75f786cc843b2de96bc1bf956df5ed367d04c42f0c8e2d0f163e4eae",
+    "src/dropdown_menu.rs": "33dfbad396609ee31ee5c600bd7b04f4649f0305f75be095ce073e376898b22a",
+    "src/anchored_view.rs": "74a5b179236cc427193ff1becc1569620e8d162e2aa18c5e0e70f0650d7dd273",
+    "src/dialog/dismiss.rs": "3be6d55e403a2ee1ab3a9783734b8dcf56c410c7a094301640b671092228029e",
+    "src/dialog/lifecycle.rs": "eac367a7d471c36c503762919474479fb9dec8a411706e899730debd995297b2",
+    "src/dialog/model.rs": "7b9cdaa5e5d14d92c537d6a2f1964ef512885533feab766d66fddd1c75a3756f",
+    "examples/dropdown_menu.rs": "d70ac01ef820d93420fe362c90559d43f70092ad9ac0170b37dc2ce8bdadb0b0",
+    "reference/capture-dropdown-menu.mjs": "a974e8801a4840f511640fe577354d4cd848970942c66980ef227a5ef9b473de",
+    "reference/dropdown-menu.tsx": "6701f73e361aded87c899190430e1f524614faa9500b2ee6b97a3fb30274f401",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/base/dropdown-menu.tsx": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503"
+  }
+}

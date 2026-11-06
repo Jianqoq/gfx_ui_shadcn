@@ -39,6 +39,7 @@ impl<'a> AnchoredContentProps<'a> {
 }
 
 pub(crate) struct AnchoredLayout {
+    dropdown: bool,
     pub bindings: Bindings,
     owner: Owner,
     direction: DirectionReading,
@@ -64,6 +65,7 @@ impl AnchoredLayout {
             Ok(())
         });
         Ok(Self {
+            dropdown: false,
             bindings,
             owner,
             direction,
@@ -76,6 +78,10 @@ impl AnchoredLayout {
             arrow: StateCell::new(None),
             bounds: StateCell::new(None),
         })
+    }
+    pub fn with_dropdown_collision(mut self) -> Self {
+        self.dropdown = true;
+        self
     }
     pub fn size(&self) -> StateCell<(f32, f32)> {
         self.size.clone()
@@ -165,6 +171,7 @@ impl AnchoredLayout {
             .layout_direction
             .cloned()
             .unwrap_or_else(|| StateCell::new(crate::direction::Direction::Ltr));
+        let dropdown = self.dropdown;
         let reading = b.cell(
             [
                 a.dependency(),
@@ -179,6 +186,16 @@ impl AnchoredLayout {
                     .map(|a| {
                         let s = s.get_val();
                         let v = v.get_val();
+                        if dropdown {
+                            return anchored::resolve_dropdown(
+                                a,
+                                (s.0.into(), s.1.into()),
+                                (v.0.into(), v.1.into()),
+                                p.get_val(),
+                                d.get_val(),
+                                flow.get_val(),
+                            );
+                        }
                         anchored::resolve_arrow(
                             a,
                             (s.0.into(), s.1.into()),

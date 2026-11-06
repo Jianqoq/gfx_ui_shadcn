@@ -23,6 +23,7 @@ pub mod combobox;
 pub mod data;
 pub mod dialog;
 pub mod direction;
+pub mod dropdown_menu;
 pub mod empty;
 pub mod field;
 mod fieldset;

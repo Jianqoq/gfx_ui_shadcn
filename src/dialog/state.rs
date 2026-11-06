@@ -17,6 +17,9 @@ pub enum DialogModal {
 pub enum DialogChangeReason {
     TriggerPress,
     TriggerHover,
+    ListNavigation,
+    SiblingOpen,
+    ItemPress,
     TriggerFocus,
     Disabled,
     OutsidePress,

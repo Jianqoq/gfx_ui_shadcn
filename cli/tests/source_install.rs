@@ -68,6 +68,8 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     ));
     success(installed(root, &["add", "-p", "app", "message-scroller"]));
     success(installed(root, &["add", "-p", "app", "input-otp"]));
+    success(installed(root, &["add", "-p", "app", "dropdown-menu"]));
+    assert!(app.join("src/widgets/dropdown_menu/model.rs").is_file());
     assert!(app.join("src/widgets/input_otp/edit.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-Input-OTP.txt").is_file());
     assert!(

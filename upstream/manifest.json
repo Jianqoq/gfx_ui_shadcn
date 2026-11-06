@@ -966,10 +966,25 @@
         "DropdownMenuSubTrigger",
         "DropdownMenuTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/dropdown_menu.rs",
+      "semantic_tests": [
+        "tests/dropdown_menu.rs",
+        "src/dropdown_menu/model.rs",
+        "examples/dropdown_menu/capture.rs",
+        "tools/compare_dropdown_menu.py",
+        "cli/tests/source_install.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-dropdown-menu-nova-light-submenu-key.png",
+        "docs/screenshots/native-dropdown-menu-nova-light-submenu-key.png",
+        "docs/screenshots/browser-dropdown-menu-nova-dark-submenu-key.png",
+        "docs/screenshots/native-dropdown-menu-nova-dark-submenu-key.png",
+        "docs/screenshots/browser-dropdown-menu-vega-light-submenu-key.png",
+        "docs/screenshots/native-dropdown-menu-vega-light-submenu-key.png",
+        "docs/screenshots/browser-dropdown-menu-vega-dark-submenu-key.png",
+        "docs/screenshots/native-dropdown-menu-vega-dark-submenu-key.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
