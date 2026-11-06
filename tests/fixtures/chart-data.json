@@ -1,0 +1,8 @@
+[
+  {"month":"January","short":"Jan","desktop":186,"mobile":80,"key":"january"},
+  {"month":"February","short":"Feb","desktop":305,"mobile":200,"key":"february"},
+  {"month":"March","short":"Mar","desktop":237,"mobile":120,"key":"march"},
+  {"month":"April","short":"Apr","desktop":73,"mobile":190,"key":"april"},
+  {"month":"May","short":"May","desktop":209,"mobile":130,"key":"may"},
+  {"month":"June","short":"Jun","desktop":214,"mobile":140,"key":"june"}
+]

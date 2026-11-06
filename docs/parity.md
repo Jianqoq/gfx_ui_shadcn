@@ -69,6 +69,12 @@ collapse and pointer dismissal on gfx_ui. The pinned browser fixture and DX12 wi
 cover wide and mobile Nova/Vega scenes. See [Sonner](sonner.md) for measured evidence
 and the remaining custom presentation, RTL text and assistive announcement gates.
 
+## Chart
+
+The six native Chart parts share a typed configuration and retained Canvas plot. The comparison
+covers grouped and stacked bars, lines, stacked areas, pies, radar, and radial bars with real
+pointer and keyboard input. See [Chart](chart.md) for fixture reproduction and remaining gates.
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -293,7 +299,7 @@ component to verified parity.
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 10 | 20 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
-| chart | pending |  | 0 | 0 |
+| chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
 | code-block | in_progress | src/code_block.rs | 4 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |

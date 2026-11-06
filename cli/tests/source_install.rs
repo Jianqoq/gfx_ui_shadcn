@@ -121,6 +121,9 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     success(installed(root, &["add", "-p", "app", "questionnaire"]));
     success(installed(root, &["add", "-p", "app", "toast"]));
     success(installed(root, &["add", "-p", "app", "sonner"]));
+    success(installed(root, &["add", "-p", "app", "chart"]));
+    assert!(app.join("src/widgets/chart/content/tooltip.rs").is_file());
+    assert!(app.join("src/widgets/chart/layout/cartesian.rs").is_file());
     assert!(app.join("src/widgets/sonner/row/pose.rs").is_file());
     assert!(!app.join("src/widgets/sonner/model/tests.rs").exists());
     assert!(app.join("src/widgets/toast/row/pose.rs").is_file());
@@ -291,6 +294,30 @@ fn verify_sidebar(ctx: &mut BuildContext, theme: &Theme) {
     assert!(view.unique_node_by_automation_id("installed-sidebar").is_some());
     assert_eq!(ctx.tree.size(sidebar.content.id()).unwrap().0, 48.);
 }
+fn verify_chart(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::chart::*;
+    let mut chart = ChartContainer::<ChartPlot>::build(ctx).unwrap();
+    let config = ChartConfig::from([("amount".into(), ChartSeriesStyle {
+        label: Some("Amount".into()), color: Some(ChartToken::One.into()), icon: None,
+    })]);
+    let style = chart.configure(theme, config).unwrap();
+    assert_eq!(style.color("amount"), Some(theme.tokens.get_val().chart_1));
+    let spec = ChartSpec::new(ChartKind::Cartesian(CartesianChart::new(
+        vec!["Monday".into()],
+        vec![CartesianSeries {
+            key: "amount".into(), values: vec![Some(5.0)],
+            mark: SeriesMark::Bar { radii: [2.0; 4] }, stack: None,
+        }],
+        ChartAxis::new(0.0, 10.0),
+    )));
+    let mut options = ChartPlotProps::new(spec);
+    options.legend = Some(ChartLegendOptions::default());
+    options.accessible_name = "Installed chart".into();
+    chart.content.configure(ctx, &style, options).unwrap();
+    chart.content.root.automation_id("installed-chart");
+    let view = settled_semantic_snapshot(chart.as_mut(), ctx, (520.0, 320.0)).unwrap();
+    assert_eq!(view.unique_node_by_automation_id("installed-chart").unwrap().name.as_deref(), Some("Installed chart"));
+}
 fn verify_sonner(ctx: &mut BuildContext, theme: &Theme) {
     use widgets::sonner::{CloseReason, SonnerKind, SonnerManager, SonnerOptions, Toaster};
     let manager = SonnerManager::new();
@@ -414,6 +441,7 @@ fn main() {
         verify_questionnaire(ctx, &theme);
         verify_toast(ctx);
         verify_sonner(ctx, &theme);
+        verify_chart(ctx, &theme);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);
