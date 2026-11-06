@@ -1,0 +1,852 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "reference/message-scroller.tsx": "37d8bc565cf7f94c345dca4d1b992ff5c66d69d1a2cf439b16b7b86ed7c200db",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/message-scroller.vite.config.mjs": "f4309c427ad9cf3e84b9a829abc82fb4151ce150040d74121b711a20f52b4f72",
+    "upstream/base/message-scroller.tsx": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0",
+    "upstream/shadcn-react-0.3.1/manifest.json": "8be4f5b6759dcc7ec04f4fe3e16e1417d1498fc773be07a9e6bebf14125a6aea"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "name": "horizontal-exact",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-one",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wide",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-key",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 40,
+            "row": [
+              -4,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wheel",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 91,
+            "row": [
+              -55,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-end",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-drag",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 51,
+            "row": [
+              -15,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-on-rail",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 102,
+            "row": [
+              -66,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-before-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-without-overflow",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "name": "horizontal-exact",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-one",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wide",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-key",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 40,
+            "row": [
+              -4,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wheel",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 91,
+            "row": [
+              -55,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-end",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-drag",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 51,
+            "row": [
+              -15,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-on-rail",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 102,
+            "row": [
+              -66,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-before-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-without-overflow",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "name": "horizontal-exact",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-one",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wide",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-key",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 40,
+            "row": [
+              -4,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wheel",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 91,
+            "row": [
+              -55,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-end",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-drag",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 51,
+            "row": [
+              -15,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-on-rail",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 102,
+            "row": [
+              -66,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-before-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-without-overflow",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "name": "horizontal-exact",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-one",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wide",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-key",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 40,
+            "row": [
+              -4,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-wheel",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 91,
+            "row": [
+              -55,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-end",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-drag",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 51,
+            "row": [
+              -15,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-on-rail",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 102,
+            "row": [
+              -66,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-before-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 132,
+            "row": [
+              -96,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-fit",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-shift-without-overflow",
+          "snapshot": {
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              486,
+              64
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

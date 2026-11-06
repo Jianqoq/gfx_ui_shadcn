@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT = ROOT / "docs/message-scroller-viewport-native.json"
 SOURCE = ROOT / "tests/fixtures/message-scroller-browser.json"
 BUTTON_SOURCE = ROOT / "tests/fixtures/message-scroller-button-browser.json"
+HORIZONTAL_SOURCE = ROOT / "tests/fixtures/message-scroller-horizontal-browser.json"
 BOX_FIELDS = ("x", "y", "width", "height")
 PAIRS = {"default": "default", "start": "start", "middle": "middle", "nearest": "nearest",
          "prepend": "prepend", "end": "end", "append": "append-no-follow"}
@@ -35,6 +36,7 @@ def captures(freeze, binary):
         document = json.loads(DOCUMENT.read_text(encoding="utf-8"))
         assert document["source_fixture_sha256"] == sha(SOURCE), "Browser viewport oracle changed"
         assert document["button_fixture_sha256"] == sha(BUTTON_SOURCE), "Browser button oracle changed"
+        assert document["horizontal_fixture_sha256"] == sha(HORIZONTAL_SOURCE), "Browser horizontal oracle changed"
         for relative, digest in document["native_sources"].items():
             assert sha(ROOT / relative) == digest, f"Native source changed: {relative}"
         return document["reports"]
@@ -96,12 +98,15 @@ def check_pending(phase, label):
 def compare(reports):
     oracle = json.loads(SOURCE.read_text(encoding="utf-8"))
     button_oracle = json.loads(BUTTON_SOURCE.read_text(encoding="utf-8"))
-    for relative, digest in button_oracle["sources"].items():
-        assert sha(ROOT / relative) == digest, f"Browser button source changed: {relative}"
+    horizontal_oracle = json.loads(HORIZONTAL_SOURCE.read_text(encoding="utf-8"))
+    for evidence in (button_oracle, horizontal_oracle):
+        for relative, digest in evidence["sources"].items():
+            assert sha(ROOT / relative) == digest, f"Browser source changed: {relative}"
     browsers = {(report["style"], report["mode"]): report for report in oracle["reports"]}
     buttons = {(report["style"], report["mode"]): report for report in button_oracle["reports"]}
-    assert len(reports) == 4 and {(r["style"], r["mode"]) for r in reports} == set(browsers) == set(buttons)
-    boxes, comparisons, input_phases = 0, 0, 0
+    horizontal = {(report["style"], report["mode"]): report["phases"] for report in horizontal_oracle["reports"]}
+    assert len(reports) == 4 and {(r["style"], r["mode"]) for r in reports} == set(browsers) == set(buttons) == set(horizontal)
+    boxes, comparisons, input_phases, horizontal_comparisons = 0, 0, 0, 0
     button_boxes, button_comparisons, fade_pixels, pending_pixels = 0, 0, 0, 0
     for report in reports:
         style_mode = report["style"], report["mode"]
@@ -134,6 +139,15 @@ def compare(reports):
                 check_box(native_boxes, name + "-glyph", browser[direction]["glyph"], native_name)
                 button_boxes += 2
             button_comparisons += 1
+        for phase in horizontal[style_mode]:
+            name = phase["name"]
+            native, browser = actual[name]["snapshot"], phase["snapshot"]
+            label = f"{report['style']}/{report['mode']}/{name}"
+            for key in ("scrollTop", "scrollLeft", "scrollWidth", "scrollHeight", "clientWidth", "clientHeight"):
+                assert abs(native[key] - browser[key]) <= .025, f"{label}/{key}: {native[key]} != {browser[key]}"
+            assert native["uncontainedWheel"] == 0, f"{label}: viewport leaked wheel input to its ancestor"
+            check_box({box["name"]: box for box in native["boxes"]}, "row-m1", browser["row"], label)
+            horizontal_comparisons += 1
         pending_pixels += check_pending(actual["pending"], "/".join(style_mode))
         for name, distances in (
             ("default", (40, 25, 15, 5, 1)),
@@ -147,6 +161,7 @@ def compare(reports):
             input_phases += 1
     return {"browser_comparisons": comparisons, "compared_boxes": boxes,
             "button_comparisons": button_comparisons, "button_compared_boxes": button_boxes,
+            "horizontal_comparisons": horizontal_comparisons,
             "fade_pixels": fade_pixels, "pending_pixels": pending_pixels,
             "native_input_phases": input_phases,
             "native_motion_completions": len(reports)}
@@ -166,8 +181,9 @@ def main():
         files += sorted(p for p in (ROOT / "src/message_scroller").rglob("*.rs") if p.name != "tests.rs" and not p.name.endswith("_tests.rs"))
         files += [ROOT / "examples/message_scroller.rs", ROOT / "examples/message_scroller/capture.rs", ROOT / "examples/support/message_scroller_fixture.rs"]
         document = {"full_component_parity": False,
-                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Full raster, horizontal overflow and long transcript performance remain open.",
+                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Horizontal overflow, native input and resize are compared in LTR. Full raster, RTL and long transcript performance remain open.",
                     "source_fixture_sha256": sha(SOURCE), "button_fixture_sha256": sha(BUTTON_SOURCE),
+                    "horizontal_fixture_sha256": sha(HORIZONTAL_SOURCE),
                     "native_sources": {p.relative_to(ROOT).as_posix(): sha(p) for p in files},
                     "comparison": result, "reports": reports}
         DOCUMENT.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8", newline="\n")

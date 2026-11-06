@@ -305,5 +305,48 @@ format and strict all-target Clippy. Four actual native windows archived 84 orig
 The comparator checked 88 pixels across the fade depths and 12 pixels in the pending scene,
 alongside the established geometry and input cases. See the [native report](message-scroller-viewport-native.json).
 
-Horizontal overflow, long-transcript performance and broader visual and interaction acceptance
-remain open. Source installation remains pending.
+## Native horizontal overflow
+
+The browser uses horizontal overflow auto through the viewport's vertical overflow declaration.
+A stable vertical gutter takes 10px from client width. The bottom gutter takes 10px from client
+height only when the content overflows horizontally. A real browser run with native scrollbars
+enabled finds the boundary at a 499px first row in the 520px fixture. At 498px the bottom stays
+clear. At 499px the client height drops from 240px to 230px and horizontal travel is 1px.
+
+Previously the viewport discarded the measured inline range by keeping horizontal overflow
+hidden and supplying only vertical scroll metrics. The viewport now starts with an unreserved
+Taffy layout and uses its reported overflow to decide whether to reserve the bottom gutter.
+It waits for that second layout before publishing extents or clamping either controller.
+Changes to authored layout, outer size and child adoption reopen the measurement. When the
+reserved height changes a descendant's width, the first layout still decides whether space is
+reserved. This keeps consecutive retries from alternating the gutter.
+
+Core owns both rails and their drag, wheel and clamp policies. The rails share the final client
+and content extents, leave the corner free, and use the existing native thumb palette and hover
+policy. The body projects its actual logical offsets on both axes and clips to the final client
+rectangle. Vertical row measurements are taken in viewport coordinates, which keeps a
+horizontal translation out of the vertical anchor math even when the viewport is transformed.
+ArrowLeft and ArrowRight move the inline position without changing the source's vertical
+follow intent. Wheel and semantic input over either rail follow the same viewport route as
+content input. This lets the viewport apply Chromium's Shift+wheel axis policy before either
+rail handles the event. Shift+wheel redirects vertical-only wheel input to the horizontal
+controller, including when there is no horizontal overflow. Thumb dragging and rail paging
+continue to use the native rail handlers. Unused deltas stop at the viewport boundary.
+The Windows event entry point also normalizes rightward hardware tilt to leftward content
+motion, so a physical right tilt increases the logical horizontal position.
+
+The four-theme browser capture uses trusted keyboard, wheel and thumb drag input. The native
+comparison checks both offsets, all four viewport and scroll extents and the first row's
+projected geometry at twelve stages per theme. Shift+wheel is exercised over the content, over
+the vertical rail and after overflow disappears. The window test also exercises a wheel event
+larger than the available range and checks that its remainder stays inside the viewport.
+The component tests cover one-pixel overflow, range growth, range collapse, and a horizontal
+bar with no vertical overflow. See the [browser oracle](../tests/fixtures/message-scroller-horizontal-browser.json)
+and [native report](message-scroller-viewport-native.json).
+
+The final build on renderer f5ddbf07 passed 935 workspace release tests with five existing
+ignores, format and strict all-target Clippy. Four real native windows archived 132 original
+frames, including 48 horizontal comparisons.
+
+RTL, platform scrollbar raster parity, long-transcript performance and broader interaction
+acceptance remain open. Source installation remains pending.

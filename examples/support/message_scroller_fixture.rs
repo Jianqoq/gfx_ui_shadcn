@@ -5,7 +5,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{DynChildrenHandle, GeometryHandle, Rect, Text},
         layout::StyleExt,
-        lib::taffy::Dimension,
+        lib::taffy::{Dimension, LengthPercentageAuto},
         macros::component,
         prelude::*,
         props::{BorderRadius, BorderWidths},
@@ -37,6 +37,7 @@ struct Rows {
     provider: MessageScrollerProvider,
     theme: Theme,
     boxes: Boxes,
+    first_min_width: StateCell<LengthPercentageAuto>,
 }
 impl Rows {
     fn insert(
@@ -51,6 +52,7 @@ impl Rows {
             self.theme.clone(),
             self.boxes.clone(),
         );
+        let first_min_width = self.first_min_width.clone();
         let setup = move |item: &mut Box<MessageScrollerItem>, ctx: &mut BuildContext| {
             item.apply(
                 ctx,
@@ -61,6 +63,9 @@ impl Rows {
                 },
             )?;
             item.root.height(&height).pad(px(12.));
+            if name == "m1" {
+                item.root.min_width(&first_min_width);
+            }
             let tokens = theme.tokens.get_val();
             item.root
                 .surface_mut()
@@ -201,11 +206,13 @@ impl Scene {
             "button-end-glyph",
             self.end.view_mut().leading.as_mut(),
         )?;
+        let first_min_width = StateCell::new(LengthPercentageAuto::auto());
         let rows = Rows {
             handle,
             provider: provider.clone(),
             theme: theme.clone(),
             boxes: boxes.clone(),
+            first_min_width: first_min_width.clone(),
         };
         for index in 1..=8 {
             rows.insert(
@@ -230,6 +237,23 @@ impl Scene {
                 },
             ),
         ];
+        for (name, minimum) in [
+            ("horizontal-exact", 498.),
+            ("horizontal-one", 499.),
+            ("horizontal-wide", 630.),
+            ("horizontal-fit", 486.),
+        ] {
+            let width = first_min_width.clone();
+            commands.push(gfx_ui::Command::new(
+                format!("scroller.{name}"),
+                "Resize the first transcript row",
+                move |event| {
+                    width.set(LengthPercentageAuto::length(minimum));
+                    event.request_redraw();
+                    Ok(())
+                },
+            ));
+        }
         for name in ["start", "end", "middle", "nearest", "smooth-end", "unknown"] {
             let provider = provider.clone();
             commands.push(gfx_ui::Command::new(
@@ -299,6 +323,15 @@ impl Scene {
         let reading = Rc::new(provider.visibility()?);
         let readout = self.readout.clone();
         let control = self.viewport.inner.rail.controller();
+        let horizontal = self.viewport.inner.horizontal_rail.controller();
+        let uncontained_wheel = Rc::new(Cell::new(0));
+        let outer_wheel = uncontained_wheel.clone();
+        self.root.on_wheel(ctx, move |event| {
+            if event.remaining_delta() != (0., 0.) {
+                outer_wheel.set(outer_wheel.get() + 1);
+            }
+            Ok(())
+        });
         commands.push(gfx_ui::Command::new("scroller.read","Read actual native scroller",move |e| {
             let ctx=e.build_context()?;
             let mut measured=Vec::new();
@@ -311,7 +344,9 @@ impl Scene {
             let visible=reading.snapshot()?;
             let edges=provider.scrollable()?;
             let result:Value=json!({"scrollTop":control.logical_offset(),
-                "scrollHeight":control.max_offset()+control.viewport_extent(),"clientHeight":control.viewport_extent(),
+                "scrollLeft":horizontal.logical_offset(),"clientWidth":horizontal.viewport_extent(),
+                "scrollWidth":horizontal.content_extent(),"uncontainedWheel":uncontained_wheel.get(),
+                "scrollHeight":control.content_extent(),"clientHeight":control.viewport_extent(),
                 "scrollable":{"start":edges.start,"end":edges.end},
                 "visibility":{"currentAnchorId":visible.current_anchor_id,"visibleMessageIds":visible.visible_message_ids},
                 "boxes":measured});

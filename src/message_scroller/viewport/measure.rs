@@ -18,7 +18,7 @@ fn row<C: Widget + StyleExt + 'static>(
     provider: &MessageScrollerProvider,
     ctx: &BuildContext,
     id: ElementId,
-    viewport_top: f64,
+    viewport_inverse: Affine,
     offset: f64,
 ) -> anyhow::Result<Row<ElementId>> {
     let source = provider.0.geometries.borrow().get(&id).cloned();
@@ -28,11 +28,14 @@ fn row<C: Widget + StyleExt + 'static>(
         .transpose()?
         .flatten();
     let (top, height) = if let Some(geometry) = geometry {
-        let rect = geometry.transform.transform_rect_bbox(geometry.border_box);
-        (rect.y0 - viewport_top + offset, rect.height())
+        let rect = (viewport_inverse * geometry.transform).transform_rect_bbox(geometry.border_box);
+        (rect.y0 + offset, rect.height())
     } else if !ctx.tree.node(id)?.is_visible() {
         // DOM display:none has an empty world rect, but remains a direct child.
-        (offset - viewport_top, 0.)
+        (
+            (viewport_inverse * gfx_ui::lib::peniko::kurbo::Point::ZERO).y + offset,
+            0.,
+        )
     } else {
         // Unwrapped native children are ordinary Source elements too. Item wrappers opt in
         // to full transformed geometry; this fallback uses their existing computed layout.
@@ -88,24 +91,30 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     let Some(viewport) = v.geometry.snapshot(ctx.tree)? else {
         return Ok(false);
     };
-    let world = viewport.transform.transform_rect_bbox(viewport.border_box);
     let root = *ctx.tree.layout(v.id())?;
-    let width = (viewport.padding_box.width() - f64::from(GUTTER)).max(0.);
-    let height = viewport.padding_box.height();
-    let rect = gfx_ui::lib::peniko::kurbo::Rect::new(
-        viewport.padding_box.x0,
-        viewport.padding_box.y0,
-        viewport.padding_box.x0 + width,
-        viewport.padding_box.y1,
-    );
-    if let Some(inverse) = v.inner.root.get_base().inverse_world_transform() {
-        v.inner.body.clip.set(Some(ClientClip {
-            rect,
-            transform: viewport.transform,
-            inverse,
-        }));
+    if !v.gutter.resolve(v.inner.root.as_mut(), root, ctx) {
+        return Ok(false);
     }
-    let before = v.inner.rail.controller().logical_offset();
+    let Some(inverse) = v.inner.root.get_base().inverse_world_transform() else {
+        return Ok(false);
+    };
+    let outer = viewport.padding_box;
+    let width = (outer.width() - f64::from(root.scrollbar_size.width)).max(0.);
+    let height = (outer.height() - f64::from(root.scrollbar_size.height)).max(0.);
+    let rect = gfx_ui::lib::peniko::kurbo::Rect::new(
+        outer.x0,
+        outer.y0,
+        outer.x0 + width,
+        outer.y0 + height,
+    );
+    v.inner.body.clip.set(Some(ClientClip {
+        rect,
+        transform: viewport.transform,
+        inverse,
+    }));
+    let vertical = v.inner.rail.controller();
+    let horizontal = v.inner.horizontal_rail.controller();
+    let before = (horizontal.logical_offset(), vertical.logical_offset());
     let rendered = f64::from(v.position.get_val());
     let old_position = provider
         .0
@@ -134,7 +143,7 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
         let mut rows = Vec::new();
         for id in build.tree.node(content)?.child_ids() {
             if Some(id) != provider.0.spacer.get() && v.reading.is_mounted(&build, id) {
-                rows.push(row(v, &provider, &build, id, world.y0, rendered)?);
+                rows.push(row(v, &provider, &build, id, inverse, rendered)?);
             }
         }
         let ids: Vec<_> = provider.0.geometries.borrow().keys().copied().collect();
@@ -144,23 +153,25 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
                 && contains(&build, content, id)?
                 && v.reading.is_mounted(&build, id)
             {
-                targets.insert(id, row(v, &provider, &build, id, world.y0, rendered)?);
+                targets.insert(id, row(v, &provider, &build, id, inverse, rendered)?);
             }
         }
         (rows, targets)
     };
     *provider.0.targets.borrow_mut() = targets;
-    let control = v.inner.rail.controller();
-    let metrics_changed = v.last_width != Some(width)
-        || control.viewport_extent() != height as f32
-        || control.max_offset() + control.viewport_extent() != scroll_height as f32;
-    // Core projects its own rail at the parent's trailing edge. Its rail size is the full
-    // outer viewport, not the thin gutter width; CSS insets do not position this primitive.
-    v.inner.rail.set_metrics(
-        (width as f32, height as f32),
-        (width as f32, scroll_height as f32),
-        Some((viewport.padding_box.width() as f32, height as f32)),
-    )?;
+    let scroll_width = width + f64::from(root.scroll_width());
+    let client = (width as f32, height as f32);
+    let scroll = (scroll_width as f32, scroll_height as f32);
+    let metrics_changed = (horizontal.viewport_extent(), vertical.viewport_extent()) != client
+        || (horizontal.content_extent(), vertical.content_extent()) != scroll;
+    // Core anchors each rail at its own trailing edge. The vertical rail uses the full
+    // outer width and the horizontal rail uses the full outer height, with the corner free.
+    v.inner
+        .rail
+        .set_metrics(client, scroll, Some((outer.width() as f32, client.1)))?;
+    v.inner
+        .horizontal_rail
+        .set_metrics(client, scroll, Some((client.0, outer.height() as f32)))?;
     let layout = Layout {
         viewport_height: height,
         scroll_height,
@@ -234,5 +245,7 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
         )?;
     }
     provider.publish_viewport();
-    Ok(metrics_changed || before != current || v.position.get_val() != before)
+    Ok(metrics_changed
+        || before != (horizontal.logical_offset(), current)
+        || v.position.get_val() != before.1)
 }

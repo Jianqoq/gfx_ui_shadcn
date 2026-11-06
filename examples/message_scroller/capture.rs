@@ -1,6 +1,6 @@
 use gfx_ui_shadcn::gfx_ui::{
     automation::UiAutomation,
-    input::{Key, MouseButton, NamedKey},
+    input::{Key, ModifiersState, MouseButton, NamedKey},
     semantics::AutomationValue,
 };
 use serde_json::{Value, json};
@@ -39,6 +39,60 @@ async fn phase(
     phases.push(json!({"name":name,"snapshot":snapshot,"frame":frame,"sha256":sha256}));
     Ok(())
 }
+async fn horizontal_phase(
+    ui: &UiAutomation,
+    name: &str,
+    expected: f64,
+    phases: &mut Vec<Value>,
+) -> anyhow::Result<()> {
+    phase(ui, name, 352., phases).await?;
+    let snapshot = &phases.last().unwrap()["snapshot"];
+    anyhow::ensure!(
+        (snapshot["scrollLeft"].as_f64().unwrap() - expected).abs() < 0.01
+            && snapshot["uncontainedWheel"] == 0,
+        "{name}: expected inline scroll {expected} with contained input, actual {snapshot}"
+    );
+    Ok(())
+}
+async fn horizontal(ui: &UiAutomation, phases: &mut Vec<Value>) -> anyhow::Result<()> {
+    for name in ["horizontal-exact", "horizontal-one", "horizontal-wide"] {
+        ui.invoke_command(format!("scroller.{name}")).await?;
+        horizontal_phase(ui, name, 0., phases).await?;
+    }
+    ui.find_by_id("scroller-viewport").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;
+    horizontal_phase(ui, "horizontal-key", 40., phases).await?;
+    ui.move_mouse((190., 130.)).await?;
+    ui.scroll(-1., 0.).await?;
+    horizontal_phase(ui, "horizontal-wheel", 91., phases).await?;
+    ui.scroll(-20., 0.).await?;
+    horizontal_phase(ui, "horizontal-end", 132., phases).await?;
+    ui.move_mouse((320., 259.)).await?;
+    ui.drag((320., 259.), (150., 259.), 8).await?;
+    horizontal_phase(ui, "horizontal-drag", 0., phases).await?;
+    shift_wheel(ui, (190., 130.), -1.).await?;
+    horizontal_phase(ui, "horizontal-shift", 51., phases).await?;
+    shift_wheel(ui, (539., 130.), -1.).await?;
+    horizontal_phase(ui, "horizontal-shift-on-rail", 102., phases).await?;
+    ui.move_mouse((190., 130.)).await?;
+    ui.scroll(-20., 0.).await?;
+    horizontal_phase(ui, "horizontal-before-fit", 132., phases).await?;
+    ui.invoke_command("scroller.horizontal-fit").await?;
+    horizontal_phase(ui, "horizontal-fit", 0., phases).await?;
+    shift_wheel(ui, (190., 130.), 1.).await?;
+    horizontal_phase(ui, "horizontal-shift-without-overflow", 0., phases).await?;
+    Ok(())
+}
+
+async fn shift_wheel(ui: &UiAutomation, point: (f32, f32), delta: f32) -> anyhow::Result<()> {
+    ui.move_mouse(point).await?;
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    let scroll = ui.scroll(0., delta).await;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    scroll?;
+    Ok(())
+}
+
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = super::choice();
     ui.wait_for_id("scroller-scene").visible().await?;
@@ -99,6 +153,8 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "Veto cleared focus"
     );
     ui.invoke_command("scroller.veto").await?;
+    ui.move_mouse((890., 640.)).await?;
+    horizontal(&ui, &mut phases).await?;
     ui.move_mouse((890., 640.)).await?;
     for (name, position) in [
         ("start", 0.),

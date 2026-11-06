@@ -1,6 +1,7 @@
 //! Physical Source viewport: Core ScrollBar owns wheel/drag/clamping; native Motion owns time.
 mod body;
 mod fade;
+mod gutter;
 mod input;
 mod measure;
 mod motion;
@@ -19,7 +20,7 @@ use fade::BottomFade;
 use gfx_ui::{
     Color,
     build::{BuildContext, Recording, RenderCtx, Widget},
-    elements::{GeometryHandle, Rect, ScrollBarY},
+    elements::{GeometryHandle, Rect, ScrollBarX, ScrollBarY},
     ids::ElementId,
     layout::StyleExt,
     lib::{
@@ -32,6 +33,7 @@ use gfx_ui::{
     semantics::SemanticRole,
     var::{State, StateCell},
 };
+use gutter::HorizontalGutter;
 use motion::ScrollMotion;
 use std::{
     cell::RefCell,
@@ -39,7 +41,7 @@ use std::{
 };
 pub(super) type Link = Rc<RefCell<Option<Weak<Inner>>>>;
 const GUTTER: f32 = 10.;
-#[component(hierarchy:root {body rail})]
+#[component(hierarchy:root {body rail horizontal_rail})]
 pub struct Surface<C: Widget + StyleExt + 'static> {
     #[child]
     pub root: Rect,
@@ -47,6 +49,8 @@ pub struct Surface<C: Widget + StyleExt + 'static> {
     pub body: Body<C>,
     #[child]
     pub rail: ScrollBarY,
+    #[child]
+    pub horizontal_rail: ScrollBarX,
 }
 #[derive(WidgetTrace)]
 pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrollerContent> {
@@ -67,6 +71,7 @@ pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrol
     buttons: gfx_ui::interaction::PointerButtonObserver,
     scrolling: ScrollMotion,
     fade: BottomFade,
+    gutter: HorizontalGutter,
     theme: Option<Theme>,
     held_request: Option<ScrollRequest>,
     last_content: Option<ElementId>,
@@ -119,6 +124,12 @@ fn build<C: Widget + StyleExt + 'static>(
             .show_endpoints(false)
             .min_thumb(20.);
         inner.rail.background.color(Color::TRANSPARENT);
+        inner
+            .horizontal_rail
+            .thickness(GUTTER)
+            .show_endpoints(false)
+            .min_thumb(20.);
+        inner.horizontal_rail.background.color(Color::TRANSPARENT);
         let geometry = inner.root.geometry_handle(ctx)?;
         let data = data::Provider::new(ctx, inner.root.as_ref())?;
         let attributes =
@@ -135,14 +146,25 @@ fn build<C: Widget + StyleExt + 'static>(
             output.set_if_changed(offset);
         });
         bindings.on_retire(move || drop(watch));
-        let offset = position.clone();
-        inner
-            .body
-            .inner
-            .root
-            .translate(&bindings.cell([offset.dependency()], move || {
-                Affine::translate((0., -f64::from(offset.get_val())))
-            }));
+        let horizontal = StateCell::new(0.);
+        let output = horizontal.clone();
+        let watch = inner
+            .horizontal_rail
+            .controller()
+            .watch_logical_offset(move |offset| {
+                output.set_if_changed(offset);
+            });
+        bindings.on_retire(move || drop(watch));
+        let vertical = position.clone();
+        inner.body.inner.root.translate(&bindings.cell(
+            [horizontal.dependency(), vertical.dependency()],
+            move || {
+                Affine::translate((
+                    -f64::from(horizontal.get_val()),
+                    -f64::from(vertical.get_val()),
+                ))
+            },
+        ));
         let link = Rc::new(RefCell::new(None));
         let scrolling = ScrollMotion::new(ctx, inner.id(), inner.rail.controller(), link.clone())?;
         let lifetime = Lifetime {
@@ -156,6 +178,7 @@ fn build<C: Widget + StyleExt + 'static>(
         })?;
         let hovered = StateCell::new(false);
         inner.rail.visible(&hovered);
+        inner.horizontal_rail.visible(&hovered);
         let hover = hovered.clone();
         let root_id = inner.id();
         let pointer = ctx.pointer_observer(root_id, move |event| {
@@ -166,6 +189,7 @@ fn build<C: Widget + StyleExt + 'static>(
             ctx,
             inner.root.as_mut(),
             inner.rail.as_mut(),
+            inner.horizontal_rail.as_mut(),
             &link,
             &scrolling,
         )?;
@@ -190,6 +214,7 @@ fn build<C: Widget + StyleExt + 'static>(
             buttons,
             scrolling,
             fade: BottomFade::default(),
+            gutter: HorizontalGutter::default(),
             theme: None,
             held_request: None,
             last_content: None,
@@ -212,7 +237,11 @@ fn before<C: Widget + StyleExt + 'static>(
     if !visible {
         v.hovered.set_if_changed(false);
     }
-    v.inner.before_compute_layout(ctx, visible)
+    let root_visible = v.inner.before_compute_layout(ctx, visible)?;
+    if root_visible {
+        v.gutter.prepare(v.inner.root.as_mut(), ctx, visible)?;
+    }
+    Ok(root_visible)
 }
 fn hit<C: Widget + StyleExt + 'static>(
     v: &MessageScrollerViewport<C>,
@@ -286,9 +315,13 @@ impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
     pub fn position(&self) -> f32 {
         self.inner.rail.controller().logical_offset()
     }
+    /// Physical horizontal position, independent from the transcript's vertical commands.
+    pub fn horizontal_position(&self) -> f32 {
+        self.inner.horizontal_rail.controller().logical_offset()
+    }
     pub fn client_size(&self) -> (f32, f32) {
         (
-            self.last_width.unwrap_or(0.) as f32,
+            self.inner.horizontal_rail.controller().viewport_extent(),
             self.inner.rail.controller().viewport_extent(),
         )
     }
@@ -339,16 +372,17 @@ impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
         });
         let theme = theme.tokens.clone();
         let auto = provider.0.autoscrolling.clone();
-        self.inner.rail.thumb.color(&self.configuration.cell(
-            [theme.dependency(), auto.dependency()],
-            move || {
+        let thumb = self
+            .configuration
+            .cell([theme.dependency(), auto.dependency()], move || {
                 if auto.get_val() {
                     Color::TRANSPARENT
                 } else {
                     alpha(theme.get_val().muted_foreground, 0.5)
                 }
-            },
-        ));
+            });
+        self.inner.rail.thumb.color(&thumb);
+        self.inner.horizontal_rail.thumb.color(&thumb);
         let edges = provider.0.edges.clone();
         let auto = provider.0.autoscrolling.clone();
         let pending = provider.0.pending_default.clone();
@@ -356,6 +390,7 @@ impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
         let viewport_input = self.inner.root.interaction_handle();
         let transcript_input = self.inner.body.inner.root.interaction_handle();
         let rail_input = self.inner.rail.interaction_handle();
+        let horizontal_input = self.inner.horizontal_rail.interaction_handle();
         self.configuration.watch(&pending, move |pending| {
             // Keep geometry live for the first scroll. The private frame gates descendants'
             // native focus without changing their own authored tab stops or availability.
@@ -363,6 +398,7 @@ impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
             viewport_input.set_focus_target(!pending);
             transcript_input.set_enabled(!pending);
             rail_input.set_enabled(!pending);
+            horizontal_input.set_enabled(!pending);
         });
         let flags = self.configuration.cell(
             [edges.dependency(), auto.dependency(), pending.dependency()],

@@ -19,6 +19,7 @@ struct Fixture {
     provider: MessageScrollerProvider,
     ids: Rc<RefCell<Vec<ElementId>>>,
     heights: Vec<StateCell<gfx_ui::lib::taffy::Dimension>>,
+    first_min_width: StateCell<gfx_ui::lib::taffy::LengthPercentageAuto>,
 }
 fn fixture(ctx: &mut BuildContext) -> Fixture {
     let mut case = Case::build(ctx).unwrap();
@@ -41,7 +42,9 @@ fn fixture(ctx: &mut BuildContext) -> Fixture {
     let heights: Vec<_> = (0..8)
         .map(|_| StateCell::new(gfx_ui::lib::taffy::Dimension::length(64.)))
         .collect();
+    let first_min_width = StateCell::new(gfx_ui::lib::taffy::LengthPercentageAuto::auto());
     for index in 1..=8 {
+        let first_min_width = first_min_width.clone();
         let height = heights[index - 1].clone();
         let provider = provider.clone();
         let ids = ids.clone();
@@ -58,6 +61,9 @@ fn fixture(ctx: &mut BuildContext) -> Fixture {
                     },
                 )?;
                 item.root.height(&height);
+                if index == 1 {
+                    item.root.min_width(&first_min_width);
+                }
                 ids.borrow_mut().push(item.id());
                 Ok(())
             })
@@ -68,6 +74,7 @@ fn fixture(ctx: &mut BuildContext) -> Fixture {
         provider,
         ids,
         heights,
+        first_min_width,
     }
 }
 #[test]
@@ -98,6 +105,71 @@ fn initial_end_position_uses_real_native_overflow_in_the_first_settled_frame() {
         );
     });
 }
+#[test]
+fn horizontal_overflow_reserves_a_bottom_gutter_without_resetting_vertical_position() {
+    with_build_context(|ctx| {
+        let Fixture {
+            mut case,
+            first_min_width,
+            ..
+        } = fixture(ctx);
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(case.viewport.position(), 352.);
+
+        let horizontal = case.viewport.inner.horizontal_rail.controller();
+        for (minimum, height, maximum, position) in [
+            (498., 240., 0., 0.),
+            (499., 230., 1., 0.),
+            (630., 230., 132., 1.),
+            (486., 240., 0., 0.),
+        ] {
+            first_min_width.set(gfx_ui::lib::taffy::LengthPercentageAuto::length(minimum));
+            settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+            assert_eq!(
+                case.viewport.client_size(),
+                (510., height),
+                "row minimum {minimum}, viewport layout {:?}",
+                ctx.tree.layout(case.viewport.id()).unwrap()
+            );
+            assert_eq!(case.viewport.position(), 352.);
+            assert_eq!(case.viewport.horizontal_position(), position);
+            assert_eq!(horizontal.max_offset(), maximum);
+            horizontal.set_offset(maximum).unwrap();
+        }
+    });
+}
+
+#[test]
+fn horizontal_gutter_and_thumb_can_exist_without_vertical_overflow() {
+    with_build_context(|ctx| {
+        let Fixture {
+            mut case,
+            heights,
+            first_min_width,
+            ..
+        } = fixture(ctx);
+        for height in &heights[1..] {
+            height.set(gfx_ui::lib::taffy::Dimension::length(0.));
+        }
+        first_min_width.set(gfx_ui::lib::taffy::LengthPercentageAuto::length(630.));
+        case.viewport.hovered.set(true);
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        let vertical = case.viewport.inner.rail.controller();
+        let horizontal = case.viewport.inner.horizontal_rail.controller();
+        assert_eq!(case.viewport.client_size(), (510., 230.));
+        assert_eq!(vertical.max_offset(), 0.);
+        assert_eq!(horizontal.max_offset(), 132.);
+        assert_eq!(
+            case.viewport
+                .inner
+                .horizontal_rail
+                .get_base()
+                .world_bounds(),
+            gfx_ui::lib::peniko::kurbo::Rect::new(0., 230., 510., 240.)
+        );
+    });
+}
+
 #[test]
 fn switching_providers_hides_stale_content_until_the_new_opening_is_presented() {
     with_build_context(|ctx| {
