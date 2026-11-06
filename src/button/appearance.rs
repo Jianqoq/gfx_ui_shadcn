@@ -4,6 +4,7 @@ use crate::{
     style::{ButtonMetrics, ControlColors},
     theme::Mode,
 };
+use gfx_ui::var::Dependency;
 
 /// Effective native state. Keyboard focus indication and actual focus are separate.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -92,6 +93,11 @@ impl ButtonLayout {
 /// Methods must be side-effect-free. Colors react to theme and visual state. Geometry
 /// reacts to theme and recipe size and is independent of hover, press and focus.
 pub trait ButtonStyle: 'static {
+    /// Additional application state read by colors. Changes retarget paint without relayout.
+    fn color_dependencies(&self) -> Vec<Dependency> {
+        Vec::new()
+    }
+
     fn colors(&self, _state: ButtonVisualState, base: ControlColors) -> ControlColors {
         base
     }

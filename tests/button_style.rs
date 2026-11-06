@@ -4,6 +4,7 @@ use gfx_ui_shadcn::{
         ButtonVisualState, ControlColors,
     },
     gfx_ui::{
+        Color,
         build::Widget,
         elements::Rect,
         layout::StyleExt,
@@ -11,7 +12,7 @@ use gfx_ui_shadcn::{
         motion::MotionPolicy,
         prelude::*,
         testing::{settled_semantic_snapshot, with_build_context},
-        var::StateCell,
+        var::{Dependency, StateCell},
     },
     style::Style,
     theme::{FONT_INTER, Mode, Theme},
@@ -46,10 +47,16 @@ impl Scene {
 struct CustomStyle {
     seen: Rc<RefCell<Vec<ButtonVisualState>>>,
     layout_calls: Rc<Cell<u32>>,
+    shade: StateCell<Color>,
 }
 impl ButtonStyle for CustomStyle {
-    fn colors(&self, state: ButtonVisualState, base: ControlColors) -> ControlColors {
+    fn color_dependencies(&self) -> Vec<Dependency> {
+        vec![self.shade.dependency()]
+    }
+
+    fn colors(&self, state: ButtonVisualState, mut base: ControlColors) -> ControlColors {
         self.seen.borrow_mut().push(state);
+        base.background = self.shade.get_val();
         base
     }
 
@@ -80,6 +87,7 @@ fn custom_geometry_applies_to_icon_edges_and_tracks_theme_without_rebuilding_the
         let variant = StateCell::new(ButtonVariant::Default);
         let seen = Rc::new(RefCell::new(Vec::new()));
         let calls = Rc::new(Cell::new(0));
+        let shade = StateCell::new(Color::BLACK);
         scene
             .button
             .configure_with_style(
@@ -98,6 +106,7 @@ fn custom_geometry_applies_to_icon_edges_and_tracks_theme_without_rebuilding_the
                 CustomStyle {
                     seen: seen.clone(),
                     layout_calls: calls.clone(),
+                    shade: shade.clone(),
                 },
             )
             .unwrap();
@@ -124,6 +133,11 @@ fn custom_geometry_applies_to_icon_edges_and_tracks_theme_without_rebuilding_the
         assert_eq!(ctx.tree.size(icon).unwrap(), (18.0, 18.0));
 
         let initial_layout_calls = calls.get();
+        let initial_color_calls = seen.borrow().len();
+        shade.set(Color::WHITE);
+        settled_semantic_snapshot(scene.as_mut(), ctx, (420., 120.)).unwrap();
+        assert!(seen.borrow().len() > initial_color_calls);
+        assert_eq!(ctx.tree.size(id).unwrap().1, 40.);
         variant.set(ButtonVariant::Outline);
         invalid.set(true);
         expanded.set(true);
@@ -152,6 +166,23 @@ fn custom_geometry_applies_to_icon_edges_and_tracks_theme_without_rebuilding_the
         assert_eq!(ctx.tree.size(id).unwrap(), (44.0, 44.0));
         assert_eq!(ctx.tree.size(scene.neighbor.id()).unwrap().1, 36.0);
         assert_eq!(seen.borrow().last().unwrap().mode, Mode::Dark);
+
+        scene
+            .button
+            .configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Default",
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        let retired_calls = seen.borrow().len();
+        shade.set(Color::BLACK);
+        settled_semantic_snapshot(scene.as_mut(), ctx, (420., 120.)).unwrap();
+        assert_eq!(seen.borrow().len(), retired_calls);
     });
 }
 

@@ -188,6 +188,10 @@ impl Button {
         ctx.validate_owner(self.id())?;
         let size = props.size;
         let composed = matches!(appearance, Appearance::Composed(_));
+        let custom_colors = match &appearance {
+            Appearance::Custom(style) => style.color_dependencies(),
+            _ => Vec::new(),
+        };
         let color_style = appearance.clone();
         let actual_focus = StateCell::new(ctx.scene.is_focused(self.id()));
         let map_colors =
@@ -314,7 +318,9 @@ impl Button {
                 invalid.dependency(),
                 expanded.dependency(),
                 actual_focus.dependency(),
-            ],
+            ]
+            .into_iter()
+            .chain(custom_colors),
             move || {
                 map_colors(
                     tokens.get_val(),

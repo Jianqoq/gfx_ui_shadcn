@@ -50,6 +50,9 @@ pointer, accessibility, and disabled activation use the normal Button control.
 The geometry source is independent of the visual state, so hover and press do
 not resolve padding, size, or font metrics. The layout method receives effective
 per-side padding after the official icon rules have been applied.
+Implement color_dependencies to subscribe to your own StateCell values. The
+native example changes its hover color while the pointer stays over the button.
+The new color uses the same Motion binding and the measured button stays fixed.
 
 Style methods are pure calculations. Geometry values must be finite, with a
 positive height, font size, and line height. Other lengths accept zero.

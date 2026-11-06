@@ -5,7 +5,7 @@ use gfx_ui_shadcn::{
         ButtonVisualState, ControlColors,
     },
     gfx_ui::{
-        Color,
+        Color, Command,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, Screenshot, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
@@ -15,7 +15,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::{AutomationBounds, AutomationValue},
-        var::{State, StateCell},
+        var::{Dependency, State, StateCell},
     },
     theme::{FONT_FAMILY, FONT_INTER, Theme},
 };
@@ -24,16 +24,20 @@ use std::{cell::Cell, time::Duration};
 const WIDTH: u32 = 340;
 
 struct RunButtonStyle {
-    hover: Color,
+    hover: StateCell<Color>,
 }
 impl ButtonStyle for RunButtonStyle {
+    fn color_dependencies(&self) -> Vec<Dependency> {
+        vec![self.hover.dependency()]
+    }
+
     fn colors(&self, state: ButtonVisualState, mut base: ControlColors) -> ControlColors {
         if state.disabled {
             base.background = Color::rgba(208, 32, 128, 1.0);
         } else if state.pressed {
             base.background = Color::rgba(29, 78, 216, 1.0);
         } else if state.hovered {
-            base.background = self.hover;
+            base.background = self.hover.get_val();
         }
         if state.focus_visible {
             base.ring = Color::rgba(0, 142, 88, 1.0);
@@ -77,6 +81,15 @@ impl WidgetInit for Scene {
             .automation_id("demo")
             .semantic_value(&activations);
         let disabled = StateCell::new(false);
+        let hover = StateCell::new(Color::rgb(37, 99, 235));
+        let color = hover.clone();
+        ctx.register_command(
+            self.root.id(),
+            &Command::new("button.recolor", "Change hover color", move |_| {
+                color.set_if_changed(Color::rgb(0, 142, 88));
+                Ok(())
+            }),
+        )?;
         self.run.configure_with_style(
             ctx,
             &theme,
@@ -90,9 +103,7 @@ impl WidgetInit for Scene {
                 changed.set(count.get().to_string());
                 Ok(())
             }),
-            RunButtonStyle {
-                hover: Color::rgba(37, 99, 235, 1.0),
-            },
+            RunButtonStyle { hover },
         )?;
         self.run.automation_id("run");
         let toggle = disabled.clone();
@@ -141,6 +152,12 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.move_mouse(idle.center().unwrap()).await?;
     anyhow::ensure!(capture(&ui, "hover", idle).await? == [37, 99, 235]);
     anyhow::ensure!(run.snapshot().await?.bounds == idle, "Hover changed layout");
+    ui.invoke_command("button.recolor").await?;
+    anyhow::ensure!(capture(&ui, "hover-recolor", idle).await? == [0, 142, 88]);
+    anyhow::ensure!(
+        run.snapshot().await?.bounds == idle,
+        "Live recoloring changed layout"
+    );
     ui.mouse_down(MouseButton::Left).await?;
     ui.wait_until_idle(Duration::from_secs(4)).await?;
     let pressed = run.snapshot().await?.bounds;
