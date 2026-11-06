@@ -96,6 +96,15 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(app.join("src/widgets/code_block/content/body.rs").is_file());
     assert!(app.join("src/widgets/scroll_area/bar/thin.rs").is_file());
     assert!(!app.join("src/widgets/code_block/tests.rs").exists());
+    success(installed(root, &["add", "-p", "app", "trace"]));
+    assert!(app.join("src/widgets/trace/title.rs").is_file());
+    assert!(
+        app.join("src/widgets/collapsible/content/model/height.rs")
+            .is_file()
+    );
+    assert!(app.join("src/widgets/dialog_action.rs").is_file());
+    assert!(!app.join("src/widgets/dialog.rs").exists());
+    assert!(!app.join("src/widgets/trace/tests.rs").exists());
     success(installed(root, &["add", "-p", "app", "command"]));
     assert!(app.join("src/widgets/command/score.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-cmdk.txt").is_file());
@@ -179,6 +188,40 @@ struct NativeTranscript {
     #[child] viewport:MessageScrollerViewport,
     #[child] end:MessageScrollerButton,
 }
+#[component(hierarchy:root {collapsible {trigger {line {title}} panel}})]
+struct NativeTrace {
+    #[child] root: widgets::trace::Trace,
+    #[child] collapsible: widgets::trace::TraceCollapsible,
+    #[child] trigger: widgets::trace::TraceCollapsibleTrigger,
+    #[child] line: widgets::trace::TraceLine,
+    #[child] title: widgets::trace::TraceTitle,
+    #[child] panel: widgets::trace::TraceCollapsibleContent,
+}
+fn verify_trace(ctx: &mut BuildContext, theme: &Theme) {
+    let mut trace = NativeTrace::build(ctx).unwrap();
+    let state = widgets::collapsible::CollapsibleState::new(true);
+    trace.root.configure(ctx, theme).unwrap();
+    trace.collapsible.configure(ctx, &state, Default::default()).unwrap();
+    let disclosure = trace.collapsible.context();
+    trace.trigger.configure(ctx, theme, &disclosure, widgets::collapsible::CollapsibleTriggerProps {
+        accessible_name: Some("Read installed source"),
+        ..Default::default()
+    }).unwrap();
+    trace.trigger.automation_id("trace-trigger");
+    trace.line.configure(ctx, theme, Default::default()).unwrap();
+    trace.title.configure(ctx, theme, "Read installed source".to_owned()).unwrap();
+    trace.panel.configure::<Rect, _>(ctx, theme, &disclosure, Default::default(), |detail, _| {
+        detail.height(px(34.)).automation_id("trace-detail");
+        Ok(())
+    }).unwrap();
+    // Commit the Panel's typed body through the same dynamic mutation phase as the window.
+    let view = (0..8).find_map(|_| {
+        let view = settled_semantic_snapshot(trace.as_mut(), ctx, (200., 100.)).unwrap();
+        view.unique_node_by_automation_id("trace-detail").is_some().then_some(view)
+    }).expect("the installed Trace detail mounted");
+    assert_eq!(view.unique_node_by_automation_id("trace-trigger").unwrap().expanded, Some(true));
+    assert_eq!(ctx.tree.size(trace.panel.id()).unwrap().1, 46.);
+}
 struct CompactButton;
 impl ButtonStyle for CompactButton {
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
@@ -248,6 +291,7 @@ fn main() {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
+        verify_trace(ctx, &theme);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);

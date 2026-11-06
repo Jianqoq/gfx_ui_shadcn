@@ -43,6 +43,12 @@ Native preformatted text shares one selection buffer across plain and styled lin
 Nova/Vega comparison covers wrap, scrolling, copied text, numbered diff lines and RTL chrome.
 [Code Block checkpoint](code-block.md)
 
+## Trace
+
+The eight Trace parts compose static lines, native actions and links, and retained
+disclosures. See [Trace](trace.md) for the running gradient and height transition invariants
+and the browser comparison.
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -316,7 +322,7 @@ component to verified parity.
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |
 | tooltip | in_progress | src/tooltip.rs | 10 | 40 |
-| trace | pending |  | 0 | 0 |
+| trace | in_progress | src/trace.rs | 4 | 8 |
 
 ## Installed-source browser reference correction
 

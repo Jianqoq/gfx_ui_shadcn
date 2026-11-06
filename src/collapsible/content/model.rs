@@ -1,4 +1,5 @@
 mod factory;
+mod height;
 use super::CollapsibleContentStatus;
 use crate::{bindings::Bindings, collapsible::CollapsibleContext};
 use gfx_ui::{
@@ -8,9 +9,10 @@ use gfx_ui::{
     layout::{LayoutTreeScope, StyleExt},
     var::StateCell,
 };
+use height::Height;
 use std::{
     any::TypeId,
-    cell::{Cell, RefCell},
+    cell::{Cell, OnceCell, RefCell},
     rc::{Rc, Weak},
 };
 type Factory =
@@ -29,8 +31,8 @@ struct Reading {
     found: bool,
 }
 impl Reading {
-    fn needs_body(self) -> bool {
-        self.active && (self.open || self.retained)
+    fn needs_body(self, exiting: bool) -> bool {
+        self.active && (self.open || self.retained || exiting)
     }
 }
 struct Inner {
@@ -49,6 +51,7 @@ struct Inner {
     status: Cell<CollapsibleContentStatus>,
     visible: StateCell<bool>,
     shown: StateCell<bool>,
+    height: OnceCell<Height>,
 }
 #[derive(Clone)]
 pub(super) struct Panel(Rc<Inner>);
@@ -78,6 +81,7 @@ impl Panel {
             status: Cell::new(CollapsibleContentStatus::Unmounted),
             visible: StateCell::new(false),
             shown: StateCell::new(false),
+            height: OnceCell::new(),
         }));
         root.visible(&panel.0.visible);
         let retirement = Retirement(panel.clone());
@@ -101,18 +105,57 @@ impl Panel {
         );
         Ok(())
     }
+    pub fn enable_height_motion(
+        &self,
+        ctx: &mut BuildContext,
+        slot: &mut DynSlot,
+        policy: &StateCell<gfx_ui::motion::MotionPolicy>,
+        duration: std::time::Duration,
+    ) -> gfx_ui::errors::Result<()> {
+        self.validate(ctx)?;
+        if self.0.height.get().is_none() {
+            let height = Height::new(ctx, slot, self, duration)?;
+            let _ = self.0.height.set(height);
+        }
+        self.0.height.get().unwrap().bind_policy(self, policy);
+        Ok(())
+    }
+    fn exiting(&self) -> bool {
+        self.0.height.get().is_some_and(Height::exiting)
+    }
+    fn body_status(&self, state: Reading) -> CollapsibleContentStatus {
+        if state.open {
+            CollapsibleContentStatus::Open
+        } else if self.exiting() {
+            CollapsibleContentStatus::Exiting
+        } else {
+            CollapsibleContentStatus::Retained
+        }
+    }
+    fn height_frame(&self) {
+        if let Some(height) = self.0.height.get() {
+            height.update_layout();
+            self.update_visibility(self.reading());
+            self.0.redraw.set(true);
+        }
+    }
     fn invalidate(&self) {
         // A factory can close/reconfigure its owner while its candidate commits. Publishing only
         // redraw let that obsolete body paint for one frame. Visibility is immediate; actual
         // mount/unmount still uses the Core's safe mutation phase (root-cause fix, no delay).
-        self.update_visibility(self.reading());
+        let state = self.reading();
+        if let Some(height) = self.0.height.get().filter(|_| state.active) {
+            height.sync(state.open);
+        }
+        self.update_visibility(state);
         self.0.redraw.set(true);
     }
     fn update_visibility(&self, state: Reading) {
-        self.0.shown.set_if_changed(state.active && state.open);
+        let shown = state.active && (state.open || self.exiting());
+        self.0.shown.set_if_changed(shown);
         self.0.visible.set_if_changed(
             state.active
-                && (state.open || state.found)
+                && (shown || state.found)
                 && self.0.status.get() != CollapsibleContentStatus::Failed,
         );
     }
@@ -135,7 +178,7 @@ impl Panel {
         }
     }
     fn required(&self) -> bool {
-        self.reading().needs_body()
+        self.reading().needs_body(self.exiting())
     }
     fn clear(&self) -> anyhow::Result<()> {
         self.0.serial.set(self.0.serial.get().wrapping_add(1));
@@ -166,7 +209,10 @@ impl Panel {
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx)?;
         let state = self.reading();
-        let required = state.needs_body();
+        if let Some(height) = self.0.height.get().filter(|_| state.active) {
+            height.sync(state.open);
+        }
+        let required = state.needs_body(self.exiting());
         self.update_visibility(state);
         if !required {
             if self.0.body.get().is_some() || self.0.pending.get() {
@@ -175,11 +221,7 @@ impl Panel {
                 self.0.status.set(CollapsibleContentStatus::Unmounted);
             }
         } else if self.0.body.get().is_some() {
-            self.0.status.set(if state.open {
-                CollapsibleContentStatus::Open
-            } else {
-                CollapsibleContentStatus::Retained
-            });
+            self.0.status.set(self.body_status(state));
         } else if !self.0.pending.get() && self.0.status.get() != CollapsibleContentStatus::Failed {
             let factory = self.0.factory.borrow().clone();
             if let Some(factory) = factory {
@@ -202,6 +244,9 @@ impl Panel {
         }
         self.0.serial.set(self.0.serial.get().wrapping_add(1));
         self.0.bindings.clear();
+        if let Some(height) = self.0.height.get() {
+            height.retire();
+        }
         self.0.visible.set(false);
         self.0.shown.set(false);
         let old = self.0.config.take();
@@ -220,6 +265,32 @@ impl CollapsibleContentContext {
             .map(Panel)
             .ok_or_else(|| anyhow::anyhow!("CollapsibleContent context has retired"))
     }
+    pub(super) fn measure(
+        &self,
+        tree: &gfx_ui::layout::LayoutTree,
+        id: ElementId,
+        serial: u64,
+    ) -> anyhow::Result<bool> {
+        let Ok(panel) = self.panel() else {
+            return Ok(false);
+        };
+        // A committed body's own layout is the source of its natural height. The viewport may
+        // still have a zero animated height. Skipped factories and replaced bodies cannot publish.
+        if panel.0.serial.get() != serial || panel.0.body.get() != Some(id) || !panel.reading().open
+        {
+            return Ok(false);
+        }
+        let Some(height) = panel.0.height.get() else {
+            return Ok(false);
+        };
+        let measured = tree.size(id)?.1;
+        anyhow::ensure!(
+            measured.is_finite() && measured >= 0.0,
+            "Collapsible body has invalid height"
+        );
+        Ok(height.measured(measured))
+    }
+
     pub fn status(&self) -> CollapsibleContentStatus {
         self.panel()
             .map_or(CollapsibleContentStatus::Unmounted, |p| p.0.status.get())
@@ -240,6 +311,16 @@ impl CollapsibleContentContext {
             }
             c.root.clone()
         };
-        root.request_open(true)
+        let height = panel.0.height.get().filter(|_| !panel.reading().open);
+        if let Some(height) = height {
+            height.skip_next_open.set(true);
+        }
+        let result = root.request_open(true);
+        if !matches!(result, Ok(true))
+            && let Some(height) = height
+        {
+            height.skip_next_open.set(false);
+        }
+        result
     }
 }

@@ -2703,10 +2703,24 @@
         "TraceLine",
         "TraceTitle"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/trace.rs",
+      "semantic_tests": [
+        "src/trace/tests.rs",
+        "examples/trace/capture.rs",
+        "cli/tests/source_install.rs",
+        "tools/compare_trace.py"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-trace-nova-light-wide-open.png",
+        "docs/screenshots/browser-trace-nova-light-wide-open.png",
+        "docs/screenshots/native-trace-vega-dark-narrow-focus.png",
+        "docs/screenshots/browser-trace-vega-dark-narrow-focus.png",
+        "docs/screenshots/native-trace-nova-light-rtl-initial.png",
+        "docs/screenshots/browser-trace-nova-light-rtl-initial.png",
+        "docs/screenshots/native-trace-dark-motion-ltr-shimmer.png",
+        "docs/screenshots/browser-trace-motion-dark-ltr.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     }
   ],

@@ -27,6 +27,7 @@ pub mod command;
 pub mod context_menu;
 pub mod data;
 pub mod dialog;
+mod dialog_action;
 pub mod direction;
 pub mod dropdown_menu;
 pub mod empty;
@@ -82,6 +83,7 @@ pub mod theme;
 pub mod toggle;
 pub mod toggle_group;
 pub mod tooltip;
+pub mod trace;
 pub use gfx_ui;
 
 mod scoped;

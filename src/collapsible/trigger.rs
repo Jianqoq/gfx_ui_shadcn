@@ -144,6 +144,9 @@ pub struct CollapsibleTrigger {
     inner: Box<TriggerView>,
 }
 impl CollapsibleTrigger {
+    pub(crate) fn focus_visible_state(&self) -> StateCell<bool> {
+        self.inner.focus.clone()
+    }
     pub fn content_mut(&mut self) -> &mut DynChildren {
         self.inner.root.as_mut()
     }

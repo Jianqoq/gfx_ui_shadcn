@@ -33,6 +33,9 @@ impl Panel {
         self.0.bindings.clear();
         if self.0.pending.get() || replace_type {
             self.clear()?;
+            if let Some(height) = self.0.height.get() {
+                height.reset();
+            }
         }
         let old = self.0.config.replace(Some(Config {
             root: root.clone(),
@@ -64,6 +67,9 @@ impl Panel {
                 body.shown = panel.0.shown.clone();
                 panel.0.candidate.set(Some(body.id()));
                 setup(&mut body.inner, ctx)?;
+                if panel.0.height.get().is_some() {
+                    body.height = Some((current.clone(), serial));
+                }
                 Ok(())
             })?;
             ticket.on_complete(move |outcome| {
@@ -75,11 +81,7 @@ impl Panel {
                     match outcome {
                         DynMutationOutcome::Committed { .. } => {
                             panel.0.body.set(panel.0.candidate.take());
-                            panel.0.status.set(if panel.reading().open {
-                                CollapsibleContentStatus::Open
-                            } else {
-                                CollapsibleContentStatus::Retained
-                            });
+                            panel.0.status.set(panel.body_status(panel.reading()));
                         }
                         DynMutationOutcome::Rejected { .. } => {
                             panel.0.candidate.set(None);

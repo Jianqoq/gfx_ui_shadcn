@@ -1,0 +1,4481 @@
+{
+  "browser": "156.0.8078.82",
+  "scenes": [
+    {
+      "scene": "nova-light-wide",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-narrow",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-wide",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-wide",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-narrow",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-wide",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.012695,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "hover",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": null,
+          "values": {
+            "actions": 0,
+            "attempts": 0,
+            "links": 0,
+            "open": true
+          }
+        },
+        {
+          "phase": "focus",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "open",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 0,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "veto",
+          "compared_bounds": 39,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            true
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 1,
+            "links": 1,
+            "open": true
+          }
+        },
+        {
+          "phase": "controlled-closed",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            true,
+            false
+          ],
+          "focus": "controlled-trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": false
+          }
+        },
+        {
+          "phase": "reset",
+          "compared_bounds": 37,
+          "maximum_geometry_delta_px": 0.015625,
+          "expanded": [
+            false,
+            true
+          ],
+          "focus": "trigger",
+          "values": {
+            "actions": 2,
+            "attempts": 2,
+            "links": 1,
+            "open": true
+          }
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "scene": "nova-light-wide",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-wide-initial.png": "e7ffe1c1128220d7304bf12871c3a78e6afc560869e180ee6ea36ef0bbcaa5b2",
+        "native-trace-nova-light-wide-initial.png": "bfc36a60f3865909c7166627f7e0ec50cafb9f7be2124ab5acc182dec1ec99c4"
+      }
+    },
+    {
+      "scene": "nova-light-wide",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-wide-hover.png": "ab244cf62aca737c1bf2c4a1f3042180d8123c83e05d145f0e65453076953c25",
+        "native-trace-nova-light-wide-hover.png": "22c32332f1337e83d77fe8b26dc11fa622fdbae9197dab3a63ef81148fd9e948"
+      }
+    },
+    {
+      "scene": "nova-light-wide",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          120,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-light-wide-focus.png": "55d650196180a6888a9ff45faf439efab22b5960c7eaabe31eedb0e3f226d5c6",
+        "native-trace-nova-light-wide-focus.png": "7aa0918391439954a1847539d945519f57fe307c468a6553706aa50a57520e64"
+      }
+    },
+    {
+      "scene": "nova-light-wide",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-wide-open.png": "3c309d7e2dcbec62b6cedbc95ffbf0cf6fcec8d80381795a158d7682a830e039",
+        "native-trace-nova-light-wide-open.png": "bff4e9ee80de39e0997b613ea369ca7d65bbfc798110d69d42daeb9727bfeb8e"
+      }
+    },
+    {
+      "scene": "nova-light-wide",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-wide-controlled-closed.png": "ca2b07038015aa01957ff32667839306ad43bd90c50c2f48c22de97a0cceb0f3",
+        "native-trace-nova-light-wide-controlled-closed.png": "e42ec3f16b7f52ceb50b8e45f1ff932cba0c1a3108aac0cf0df0291ccd5258c5"
+      }
+    },
+    {
+      "scene": "nova-light-wide",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-wide-reset.png": "e7ffe1c1128220d7304bf12871c3a78e6afc560869e180ee6ea36ef0bbcaa5b2",
+        "native-trace-nova-light-wide-reset.png": "bfc36a60f3865909c7166627f7e0ec50cafb9f7be2124ab5acc182dec1ec99c4"
+      }
+    },
+    {
+      "scene": "nova-light-narrow",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-narrow-initial.png": "047386bc30c45bb902f22919f2e4eb89b61f4df51ad3bd259bbd6f5d45ba6709",
+        "native-trace-nova-light-narrow-initial.png": "b71b2480ce2192a1ff27604607b9a20ae4edf2e0aadc0d54e69fe2963872e081"
+      }
+    },
+    {
+      "scene": "nova-light-narrow",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-narrow-hover.png": "6a29ce09419361eced4122a94e81c29636838f61966b5860bf8a12d69d55eed2",
+        "native-trace-nova-light-narrow-hover.png": "c49de04b8a503777b48641a180ecc0b36205affa9a4850b5639a44c31c62a2a2"
+      }
+    },
+    {
+      "scene": "nova-light-narrow",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          98,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-light-narrow-focus.png": "d5bfbc6af9677ffaa499b396f006ca6994c499bf860423bd0ad2e95adc2667eb",
+        "native-trace-nova-light-narrow-focus.png": "7528cf7d37af4c65fb97cb907bec52ea6330b1fb3b9546ada2e783d253d5e846"
+      }
+    },
+    {
+      "scene": "nova-light-narrow",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          395
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-narrow-open.png": "590cdacd3940aef0cf6cb1de8afa70844c4e1896a8260db329273f921c02dc31",
+        "native-trace-nova-light-narrow-open.png": "ec42f4d05a6cff5f3bf7b8d8f103824d555b519656a6156bc7c434af927e7d41"
+      }
+    },
+    {
+      "scene": "nova-light-narrow",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-narrow-controlled-closed.png": "ac5e59baf9be06a374aa08931524f9dc3e455c777e6310a807807ff8b6447053",
+        "native-trace-nova-light-narrow-controlled-closed.png": "f7e8719cb8ca413a9b9ce8a3fb966510b6b3fdad96d77600c183f32c8687399f"
+      }
+    },
+    {
+      "scene": "nova-light-narrow",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-narrow-reset.png": "047386bc30c45bb902f22919f2e4eb89b61f4df51ad3bd259bbd6f5d45ba6709",
+        "native-trace-nova-light-narrow-reset.png": "b71b2480ce2192a1ff27604607b9a20ae4edf2e0aadc0d54e69fe2963872e081"
+      }
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-rtl-initial.png": "5c972eb0113a409ca33e7fb03fcf836e7cb9334797614dbeb46fa6c046b044b3",
+        "native-trace-nova-light-rtl-initial.png": "5fd4d7cb50072828b0cf435de74a3753605abd21d56846d635a34322bc6b75f7"
+      }
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-rtl-hover.png": "4665dad43529b90ff33a61f438145915154d63180497d66d7684c62b26687609",
+        "native-trace-nova-light-rtl-hover.png": "d562164160b39e1a937d12d55122f20501d985f8889cdb607f796068b42fbb9a"
+      }
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ],
+        "ring": [
+          599,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-light-rtl-focus.png": "b8f452efd19ad93a6663b60925b6611d6852edf5c2ad6f05f9396a01d5f9099e",
+        "native-trace-nova-light-rtl-focus.png": "fe0688ca2ce23996e7023963b960d4a9113021e4bc3ce4748b33fabbf1e64f44"
+      }
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ],
+        "controlled-content-inner": [
+          283,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-rtl-open.png": "c54cffa42382c6e1cbff0199a8d28c27cc75a867e6c288cbf356f6325e5c415e",
+        "native-trace-nova-light-rtl-open.png": "bd3e818e478b552f6cbfecedf4aec1e42eb9ce81f60c8e7346f0b99e0d1a89fe"
+      }
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-rtl-controlled-closed.png": "75209224949f0a1031f4e5901f875732f8457ac79f1ad82fc2046ffd144ad64f",
+        "native-trace-nova-light-rtl-controlled-closed.png": "7f185a195211d93473148e1ace1b381cbfa9bfb2ce636f3c4c684fd5de12bf60"
+      }
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-nova-light-rtl-reset.png": "5c972eb0113a409ca33e7fb03fcf836e7cb9334797614dbeb46fa6c046b044b3",
+        "native-trace-nova-light-rtl-reset.png": "5fd4d7cb50072828b0cf435de74a3753605abd21d56846d635a34322bc6b75f7"
+      }
+    },
+    {
+      "scene": "nova-dark-wide",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-wide-initial.png": "ddc557023bb45c2e64923e64d32cdcada82839307d469fef76fbc57937068728",
+        "native-trace-nova-dark-wide-initial.png": "0bc7c74d888771e1848ecb76fc2a46493bb0b317f117d8526ed4ef4d195d7c3a"
+      }
+    },
+    {
+      "scene": "nova-dark-wide",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-wide-hover.png": "a72cc1ba727e05edb628892a1838fa0164c4f694986b14fb8ebcc560a1e2b8bd",
+        "native-trace-nova-dark-wide-hover.png": "26905a88e5915c479266b7cc3d76617a5932e8a1220bd96e1f630472858774b8"
+      }
+    },
+    {
+      "scene": "nova-dark-wide",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          120,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-wide-focus.png": "64773ce3ca5da0bb50665c3c18c6bfa0e5587618708c02eede07a405346313a0",
+        "native-trace-nova-dark-wide-focus.png": "9ad78a62d42a617d23e9612f893567f40fe5393bc4a475f8a4c0f404464b5bfd"
+      }
+    },
+    {
+      "scene": "nova-dark-wide",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-wide-open.png": "41f2bbb0e92af1e4e03f82710ca6fea233f14c48b757b3800e2b50b56ef2c0cb",
+        "native-trace-nova-dark-wide-open.png": "0b79ea8b4cbd12964e3ec684eb573d5f4ddbf5814775b9ee0c6c67a476ca8a71"
+      }
+    },
+    {
+      "scene": "nova-dark-wide",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-wide-controlled-closed.png": "961d6829a6a9f3a4365530648996eb39a2ce297f236089e53b30a0685d3d7e3f",
+        "native-trace-nova-dark-wide-controlled-closed.png": "b25aeecf0d2e3762107f4d1387121415e68af986b33ef5a231e283cd10dcc380"
+      }
+    },
+    {
+      "scene": "nova-dark-wide",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-wide-reset.png": "ddc557023bb45c2e64923e64d32cdcada82839307d469fef76fbc57937068728",
+        "native-trace-nova-dark-wide-reset.png": "0bc7c74d888771e1848ecb76fc2a46493bb0b317f117d8526ed4ef4d195d7c3a"
+      }
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-narrow-initial.png": "dd8f711f79e162fd810710b414cecbab838c852223ef7e5dffc0029292a54a9d",
+        "native-trace-nova-dark-narrow-initial.png": "054a3183a4a5b7e82115277a8b166cdf49abb3ed06306165fea726890d23b66e"
+      }
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-narrow-hover.png": "3777bf5f5c65c97d0de2e873dc91e0e64a0c7f6411295e3c08fc2d606b379a8c",
+        "native-trace-nova-dark-narrow-hover.png": "26075c065a6ab696a4a59f3fd871a4aa5f62296aba3f2f0a960b816d0e4855a8"
+      }
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          98,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-narrow-focus.png": "7ae8fe2e5fe6368727784e5b8488f9ba91c5bc521933cd009f0f2652e06176b3",
+        "native-trace-nova-dark-narrow-focus.png": "8f18148aeb152d30ec8702878aa9cd21b0723088e1ddbd88845ad934a1b0f566"
+      }
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          395
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-narrow-open.png": "4c8141d0027aa3ac5bf9df2b92ccecde548eb260f175006d678ce4015ec3b9bf",
+        "native-trace-nova-dark-narrow-open.png": "0667104d82073b9c94d6c50e19a131901e7ffea56e66c1c018badc7dcc4e2b8b"
+      }
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-narrow-controlled-closed.png": "a425c4db38dd1776ca9771d8204eb0d211e0520b29115af42b393d33108ccef8",
+        "native-trace-nova-dark-narrow-controlled-closed.png": "0f412ed58c0faabeb62974e9c921fef9aff576c71289b7300b3bb9230d440ce2"
+      }
+    },
+    {
+      "scene": "nova-dark-narrow",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-narrow-reset.png": "dd8f711f79e162fd810710b414cecbab838c852223ef7e5dffc0029292a54a9d",
+        "native-trace-nova-dark-narrow-reset.png": "054a3183a4a5b7e82115277a8b166cdf49abb3ed06306165fea726890d23b66e"
+      }
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-rtl-initial.png": "b35865a42e533a79c2fc292486991cb3ea44de1075bc062edda4cdef996936f8",
+        "native-trace-nova-dark-rtl-initial.png": "396692188de1926f5c19de388c20f81e3e0c53573551c31caa9312a6b802c7d8"
+      }
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-rtl-hover.png": "c4fd7da9c449ea31f4997486c3aa66b46dbf0a228829d63cda90041396311806",
+        "native-trace-nova-dark-rtl-hover.png": "4cf3dd70fe43fe79afed100c295c52dce3fe110ac3a2c2a4e104f1051f40a1e0"
+      }
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ],
+        "ring": [
+          599,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-rtl-focus.png": "322a2030c114f5f66698c6102060da455f2e3c278bb1d83b785d2e4d15953b8b",
+        "native-trace-nova-dark-rtl-focus.png": "6cf898b8514f784d95c02120e6ea3ec3a53e6cc55035ac969d5a635e6a129f32"
+      }
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ],
+        "controlled-content-inner": [
+          283,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-rtl-open.png": "0f4defa0a73ec6006911d9e462d8a9389014c6a54c8bfa257f16143418223124",
+        "native-trace-nova-dark-rtl-open.png": "8916758049faad63f3bcfb01a7d5b842239bd4e3ae808c8b73cafb382990ee82"
+      }
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-rtl-controlled-closed.png": "6511bfb5825cb7a44cf5f791f50be98c35a3b91278f70724410ea2d15ea043c9",
+        "native-trace-nova-dark-rtl-controlled-closed.png": "95e251ef33d81381b8362134aaa5a3594a6ef34d9bb3187f3c3d0759f804015d"
+      }
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-nova-dark-rtl-reset.png": "b35865a42e533a79c2fc292486991cb3ea44de1075bc062edda4cdef996936f8",
+        "native-trace-nova-dark-rtl-reset.png": "396692188de1926f5c19de388c20f81e3e0c53573551c31caa9312a6b802c7d8"
+      }
+    },
+    {
+      "scene": "vega-light-wide",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-wide-initial.png": "e7ffe1c1128220d7304bf12871c3a78e6afc560869e180ee6ea36ef0bbcaa5b2",
+        "native-trace-vega-light-wide-initial.png": "bfc36a60f3865909c7166627f7e0ec50cafb9f7be2124ab5acc182dec1ec99c4"
+      }
+    },
+    {
+      "scene": "vega-light-wide",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-wide-hover.png": "ab244cf62aca737c1bf2c4a1f3042180d8123c83e05d145f0e65453076953c25",
+        "native-trace-vega-light-wide-hover.png": "22c32332f1337e83d77fe8b26dc11fa622fdbae9197dab3a63ef81148fd9e948"
+      }
+    },
+    {
+      "scene": "vega-light-wide",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          120,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-light-wide-focus.png": "55d650196180a6888a9ff45faf439efab22b5960c7eaabe31eedb0e3f226d5c6",
+        "native-trace-vega-light-wide-focus.png": "7aa0918391439954a1847539d945519f57fe307c468a6553706aa50a57520e64"
+      }
+    },
+    {
+      "scene": "vega-light-wide",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-wide-open.png": "3c309d7e2dcbec62b6cedbc95ffbf0cf6fcec8d80381795a158d7682a830e039",
+        "native-trace-vega-light-wide-open.png": "bff4e9ee80de39e0997b613ea369ca7d65bbfc798110d69d42daeb9727bfeb8e"
+      }
+    },
+    {
+      "scene": "vega-light-wide",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-wide-controlled-closed.png": "ca2b07038015aa01957ff32667839306ad43bd90c50c2f48c22de97a0cceb0f3",
+        "native-trace-vega-light-wide-controlled-closed.png": "e42ec3f16b7f52ceb50b8e45f1ff932cba0c1a3108aac0cf0df0291ccd5258c5"
+      }
+    },
+    {
+      "scene": "vega-light-wide",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-wide-reset.png": "e7ffe1c1128220d7304bf12871c3a78e6afc560869e180ee6ea36ef0bbcaa5b2",
+        "native-trace-vega-light-wide-reset.png": "bfc36a60f3865909c7166627f7e0ec50cafb9f7be2124ab5acc182dec1ec99c4"
+      }
+    },
+    {
+      "scene": "vega-light-narrow",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-narrow-initial.png": "047386bc30c45bb902f22919f2e4eb89b61f4df51ad3bd259bbd6f5d45ba6709",
+        "native-trace-vega-light-narrow-initial.png": "b71b2480ce2192a1ff27604607b9a20ae4edf2e0aadc0d54e69fe2963872e081"
+      }
+    },
+    {
+      "scene": "vega-light-narrow",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-narrow-hover.png": "6a29ce09419361eced4122a94e81c29636838f61966b5860bf8a12d69d55eed2",
+        "native-trace-vega-light-narrow-hover.png": "c49de04b8a503777b48641a180ecc0b36205affa9a4850b5639a44c31c62a2a2"
+      }
+    },
+    {
+      "scene": "vega-light-narrow",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          98,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-light-narrow-focus.png": "d5bfbc6af9677ffaa499b396f006ca6994c499bf860423bd0ad2e95adc2667eb",
+        "native-trace-vega-light-narrow-focus.png": "7528cf7d37af4c65fb97cb907bec52ea6330b1fb3b9546ada2e783d253d5e846"
+      }
+    },
+    {
+      "scene": "vega-light-narrow",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          395
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-narrow-open.png": "590cdacd3940aef0cf6cb1de8afa70844c4e1896a8260db329273f921c02dc31",
+        "native-trace-vega-light-narrow-open.png": "ec42f4d05a6cff5f3bf7b8d8f103824d555b519656a6156bc7c434af927e7d41"
+      }
+    },
+    {
+      "scene": "vega-light-narrow",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-narrow-controlled-closed.png": "ac5e59baf9be06a374aa08931524f9dc3e455c777e6310a807807ff8b6447053",
+        "native-trace-vega-light-narrow-controlled-closed.png": "f7e8719cb8ca413a9b9ce8a3fb966510b6b3fdad96d77600c183f32c8687399f"
+      }
+    },
+    {
+      "scene": "vega-light-narrow",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-narrow-reset.png": "047386bc30c45bb902f22919f2e4eb89b61f4df51ad3bd259bbd6f5d45ba6709",
+        "native-trace-vega-light-narrow-reset.png": "b71b2480ce2192a1ff27604607b9a20ae4edf2e0aadc0d54e69fe2963872e081"
+      }
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-rtl-initial.png": "5c972eb0113a409ca33e7fb03fcf836e7cb9334797614dbeb46fa6c046b044b3",
+        "native-trace-vega-light-rtl-initial.png": "5fd4d7cb50072828b0cf435de74a3753605abd21d56846d635a34322bc6b75f7"
+      }
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-rtl-hover.png": "4665dad43529b90ff33a61f438145915154d63180497d66d7684c62b26687609",
+        "native-trace-vega-light-rtl-hover.png": "d562164160b39e1a937d12d55122f20501d985f8889cdb607f796068b42fbb9a"
+      }
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ],
+        "ring": [
+          599,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-light-rtl-focus.png": "b8f452efd19ad93a6663b60925b6611d6852edf5c2ad6f05f9396a01d5f9099e",
+        "native-trace-vega-light-rtl-focus.png": "fe0688ca2ce23996e7023963b960d4a9113021e4bc3ce4748b33fabbf1e64f44"
+      }
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ],
+        "controlled-content-inner": [
+          283,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-rtl-open.png": "c54cffa42382c6e1cbff0199a8d28c27cc75a867e6c288cbf356f6325e5c415e",
+        "native-trace-vega-light-rtl-open.png": "bd3e818e478b552f6cbfecedf4aec1e42eb9ce81f60c8e7346f0b99e0d1a89fe"
+      }
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-rtl-controlled-closed.png": "75209224949f0a1031f4e5901f875732f8457ac79f1ad82fc2046ffd144ad64f",
+        "native-trace-vega-light-rtl-controlled-closed.png": "7f185a195211d93473148e1ace1b381cbfa9bfb2ce636f3c4c684fd5de12bf60"
+      }
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-trace-vega-light-rtl-reset.png": "5c972eb0113a409ca33e7fb03fcf836e7cb9334797614dbeb46fa6c046b044b3",
+        "native-trace-vega-light-rtl-reset.png": "5fd4d7cb50072828b0cf435de74a3753605abd21d56846d635a34322bc6b75f7"
+      }
+    },
+    {
+      "scene": "vega-dark-wide",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-wide-initial.png": "ddc557023bb45c2e64923e64d32cdcada82839307d469fef76fbc57937068728",
+        "native-trace-vega-dark-wide-initial.png": "0bc7c74d888771e1848ecb76fc2a46493bb0b317f117d8526ed4ef4d195d7c3a"
+      }
+    },
+    {
+      "scene": "vega-dark-wide",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-wide-hover.png": "a72cc1ba727e05edb628892a1838fa0164c4f694986b14fb8ebcc560a1e2b8bd",
+        "native-trace-vega-dark-wide-hover.png": "26905a88e5915c479266b7cc3d76617a5932e8a1220bd96e1f630472858774b8"
+      }
+    },
+    {
+      "scene": "vega-dark-wide",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          120,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-wide-focus.png": "64773ce3ca5da0bb50665c3c18c6bfa0e5587618708c02eede07a405346313a0",
+        "native-trace-vega-dark-wide-focus.png": "9ad78a62d42a617d23e9612f893567f40fe5393bc4a475f8a4c0f404464b5bfd"
+      }
+    },
+    {
+      "scene": "vega-dark-wide",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-wide-open.png": "41f2bbb0e92af1e4e03f82710ca6fea233f14c48b757b3800e2b50b56ef2c0cb",
+        "native-trace-vega-dark-wide-open.png": "0b79ea8b4cbd12964e3ec684eb573d5f4ddbf5814775b9ee0c6c67a476ca8a71"
+      }
+    },
+    {
+      "scene": "vega-dark-wide",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          255
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-wide-controlled-closed.png": "961d6829a6a9f3a4365530648996eb39a2ce297f236089e53b30a0685d3d7e3f",
+        "native-trace-vega-dark-wide-controlled-closed.png": "b25aeecf0d2e3762107f4d1387121415e68af986b33ef5a231e283cd10dcc380"
+      }
+    },
+    {
+      "scene": "vega-dark-wide",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-wide-reset.png": "ddc557023bb45c2e64923e64d32cdcada82839307d469fef76fbc57937068728",
+        "native-trace-vega-dark-wide-reset.png": "0bc7c74d888771e1848ecb76fc2a46493bb0b317f117d8526ed4ef4d195d7c3a"
+      }
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-narrow-initial.png": "dd8f711f79e162fd810710b414cecbab838c852223ef7e5dffc0029292a54a9d",
+        "native-trace-vega-dark-narrow-initial.png": "054a3183a4a5b7e82115277a8b166cdf49abb3ed06306165fea726890d23b66e"
+      }
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-narrow-hover.png": "3777bf5f5c65c97d0de2e873dc91e0e64a0c7f6411295e3c08fc2d606b379a8c",
+        "native-trace-vega-dark-narrow-hover.png": "26075c065a6ab696a4a59f3fd871a4aa5f62296aba3f2f0a960b816d0e4855a8"
+      }
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ],
+        "ring": [
+          98,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-narrow-focus.png": "7ae8fe2e5fe6368727784e5b8488f9ba91c5bc521933cd009f0f2652e06176b3",
+        "native-trace-vega-dark-narrow-focus.png": "8f18148aeb152d30ec8702878aa9cd21b0723088e1ddbd88845ad934a1b0f566"
+      }
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ],
+        "controlled-content-inner": [
+          31,
+          395
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-narrow-open.png": "4c8141d0027aa3ac5bf9df2b92ccecde548eb260f175006d678ce4015ec3b9bf",
+        "native-trace-vega-dark-narrow-open.png": "0667104d82073b9c94d6c50e19a131901e7ffea56e66c1c018badc7dcc4e2b8b"
+      }
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          369
+        ],
+        "content-inner": [
+          31,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-narrow-controlled-closed.png": "a425c4db38dd1776ca9771d8204eb0d211e0520b29115af42b393d33108ccef8",
+        "native-trace-vega-dark-narrow-controlled-closed.png": "0f412ed58c0faabeb62974e9c921fef9aff576c71289b7300b3bb9230d440ce2"
+      }
+    },
+    {
+      "scene": "vega-dark-narrow",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          32,
+          30
+        ],
+        "status": [
+          32,
+          58
+        ],
+        "pending": [
+          32,
+          86
+        ],
+        "action-line": [
+          32,
+          114
+        ],
+        "controlled-line": [
+          32,
+          198
+        ],
+        "controlled-content-inner": [
+          31,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-narrow-reset.png": "dd8f711f79e162fd810710b414cecbab838c852223ef7e5dffc0029292a54a9d",
+        "native-trace-vega-dark-narrow-reset.png": "054a3183a4a5b7e82115277a8b166cdf49abb3ed06306165fea726890d23b66e"
+      }
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "initial",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-rtl-initial.png": "b35865a42e533a79c2fc292486991cb3ea44de1075bc062edda4cdef996936f8",
+        "native-trace-vega-dark-rtl-initial.png": "396692188de1926f5c19de388c20f81e3e0c53573551c31caa9312a6b802c7d8"
+      }
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "hover",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-rtl-hover.png": "c4fd7da9c449ea31f4997486c3aa66b46dbf0a228829d63cda90041396311806",
+        "native-trace-vega-dark-rtl-hover.png": "4cf3dd70fe43fe79afed100c295c52dce3fe110ac3a2c2a4e104f1051f40a1e0"
+      }
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "focus",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ],
+        "ring": [
+          599,
+          162
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-rtl-focus.png": "322a2030c114f5f66698c6102060da455f2e3c278bb1d83b785d2e4d15953b8b",
+        "native-trace-vega-dark-rtl-focus.png": "6cf898b8514f784d95c02120e6ea3ec3a53e6cc55035ac969d5a635e6a129f32"
+      }
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "open",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ],
+        "controlled-content-inner": [
+          283,
+          281
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-rtl-open.png": "0f4defa0a73ec6006911d9e462d8a9389014c6a54c8bfa257f16143418223124",
+        "native-trace-vega-dark-rtl-open.png": "8916758049faad63f3bcfb01a7d5b842239bd4e3ae808c8b73cafb382990ee82"
+      }
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "controlled-closed",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          255
+        ],
+        "content-inner": [
+          283,
+          196
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-rtl-controlled-closed.png": "6511bfb5825cb7a44cf5f791f50be98c35a3b91278f70724410ea2d15ea043c9",
+        "native-trace-vega-dark-rtl-controlled-closed.png": "95e251ef33d81381b8362134aaa5a3594a6ef34d9bb3187f3c3d0759f804015d"
+      }
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "reset",
+      "points": {
+        "background": [
+          700,
+          600
+        ],
+        "idle": [
+          688,
+          30
+        ],
+        "status": [
+          688,
+          58
+        ],
+        "pending": [
+          688,
+          86
+        ],
+        "action-line": [
+          688,
+          114
+        ],
+        "controlled-line": [
+          688,
+          198
+        ],
+        "controlled-content-inner": [
+          283,
+          224
+        ]
+      },
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-trace-vega-dark-rtl-reset.png": "b35865a42e533a79c2fc292486991cb3ea44de1075bc062edda4cdef996936f8",
+        "native-trace-vega-dark-rtl-reset.png": "396692188de1926f5c19de388c20f81e3e0c53573551c31caa9312a6b802c7d8"
+      }
+    }
+  ],
+  "motion": [
+    {
+      "scene": "light-motion-ltr",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "normal",
+        "image": "linear-gradient(110deg, oklch(0.556 0 0) calc(50% - 66.4961px), oklch(0.556 0 0 / 0.6) calc(50% - 33.248px), oklch(0.556 0 0 / 0.2) 50%, oklch(0.556 0 0 / 0.6) calc(50% + 33.248px), oklch(0.556 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.324704647064209,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 112
+      },
+      "sha256": {
+        "browser-trace-motion-light-ltr.png": "7f47158d27457e01cfe1a8c81cbfc90bff8453d7a51a758669d7a18dbb5b8fc1",
+        "native-trace-light-motion-ltr-shimmer.png": "8d1d7a879408c701b50a98efdd6f0c83ede40c3ed2c4d48eacde4939b7464cda"
+      }
+    },
+    {
+      "scene": "light-motion-rtl",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "reverse",
+        "image": "linear-gradient(110deg, oklch(0.556 0 0) calc(50% - 66.4961px), oklch(0.556 0 0 / 0.6) calc(50% - 33.248px), oklch(0.556 0 0 / 0.2) 50%, oklch(0.556 0 0 / 0.6) calc(50% + 33.248px), oklch(0.556 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.2249611616134644,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 112
+      },
+      "sha256": {
+        "browser-trace-motion-light-rtl.png": "813e41593d515b6ae70a9bf37813795ec57903e99dd430f703a22aa0dac6cb39",
+        "native-trace-light-motion-rtl-shimmer.png": "97291405126560ca74a88a06a9a647901c945b847eaea1357f78d616d477a7ad"
+      }
+    },
+    {
+      "scene": "dark-motion-ltr",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "normal",
+        "image": "linear-gradient(110deg, oklch(0.708 0 0) calc(50% - 66.4961px), oklch(0.854 0 0) calc(50% - 33.248px), oklch(1 0 0) 50%, oklch(0.854 0 0) calc(50% + 33.248px), oklch(0.708 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.105080485343933,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 94
+      },
+      "sha256": {
+        "browser-trace-motion-dark-ltr.png": "41773141a2c949f08ceb09f00dced777eaef14ff7071b101152b9b8447bdde5e",
+        "native-trace-dark-motion-ltr-shimmer.png": "3bc672ab375aecb0ff177d697d92764d4417c60562ca9bd3b8bcffd989c3014e"
+      }
+    },
+    {
+      "scene": "dark-motion-rtl",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "reverse",
+        "image": "linear-gradient(110deg, oklch(0.708 0 0) calc(50% - 66.4961px), oklch(0.854 0 0) calc(50% - 33.248px), oklch(1 0 0) 50%, oklch(0.854 0 0) calc(50% + 33.248px), oklch(0.708 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.1690655946731567,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 94
+      },
+      "sha256": {
+        "browser-trace-motion-dark-rtl.png": "1a1580e74b97f47c4a6f2acbb21776543349e2e706b0f9250d2e3e3bcec1e8e5",
+        "native-trace-dark-motion-rtl-shimmer.png": "f99c2892c11356e8df6807bf67282bfb51a6081b326e103c5eb1d68a64f89203"
+      }
+    }
+  ],
+  "sources": {
+    "upstream/base/trace.tsx": "39aa939c4845029793d98bb9f4d9814686be0198ccee257cc198da276294ca79",
+    "upstream/base/collapsible.tsx": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/trace.html": "e69c155ae5d534e2aa15cc466e98550f437baf4ffdd7bf41d5e9b9798f5cbc15",
+    "reference/trace.tsx": "9af8bc8e4f3b11baac13988466a277bdbc5e3dad4d9c68ff2308ce7fe3d691d5",
+    "reference/capture-trace.mjs": "02549408d298017d3cdb207640bcf94245ed8b38a848dad5696fc93d53bd5025",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/generated/nova/trace.tsx": "4f0bf354a5398e70af463dcdaf2fdc2af2f3fa4f9f8dab34ee6b4d8099c3b48f",
+    "reference/generated/vega/trace.tsx": "4f0bf354a5398e70af463dcdaf2fdc2af2f3fa4f9f8dab34ee6b4d8099c3b48f",
+    "Cargo.lock": "2eb8a969f48738390440f2e09f7252ee11214c419905e2b58efe5f8fbad12a01",
+    "cli/tests/source_install.rs": "e4527c8f75dea0b5a9ac46d91b0c1b6d9fce045f44d64f7e37ead528fdb6bb12",
+    "examples/trace.rs": "ae9cf5f3704598f0ad5143cee3d86cb4295902b7df725cf881354ed5a2ca22b2",
+    "examples/trace/capture.rs": "f73920497a47f64d104b4f7d5dbda6f8e7215dd51ff24b0ef0615165d7f05ec3",
+    "examples/trace/scene.rs": "e5914cc3c50a9ab6c57068fb385c43cc39f89c48efa275e9564992c3260d4522",
+    "src/collapsible/content.rs": "3659694b95dd28ee1678c582ca6d61b2e3845b512f84acc1fd84594d13ef4df1",
+    "src/collapsible/content/model.rs": "0d4898586dcdafdec59338d6fabe1f1d7ea2479eb629404cfc18059edfa21ffa",
+    "src/collapsible/content/model/factory.rs": "87d7edeff28e8a239b817281537ccf991ceefc8a37bcaa494d0dfea9c4214681",
+    "src/collapsible/content/model/height.rs": "01222d0b9e3121088554a8dd0a3234e43cc1f9ae7f769dbfa13d10c7e6577a60",
+    "src/collapsible/model.rs": "49c43a46cb6a91d4de8ef3443a4261cffe9edf0f71181cc4a0602f17a4803c5f",
+    "src/collapsible/trigger.rs": "1a9ea255fad2789c08bcf9b3e1e47dd31bcd44befb3ca760785e91894c0a91da",
+    "src/dialog.rs": "263404020f1b4d22b0fe3ee120a22c3017d01717d1c848fdf1ae3c0b44ea05fa",
+    "src/dialog/action.rs": "3c28148ab11c1b42d31f2fbcc917f454f355d2cb6b5da0e42bbdc72e4b74269d",
+    "src/dialog_action.rs": "ea0ded8c9a96c872ee811e72d6f5806e68a562989a04f0ce70377305acca0d85",
+    "src/lib.rs": "7dfce68b20232e58630aeb4dd171a1aa78029459ccf78825f749bc7942d5b6eb",
+    "src/trace.rs": "53b05a617cbfb8b3d204ae9bfb1d5ae98556548a3cd2bbb9e1826488f4ae8b91",
+    "src/trace/action.rs": "f1fbed4ff389265e7d0b74be964fa776d82b5563acd29d7bd12ffaa1269e877a",
+    "src/trace/detail.rs": "0cf9ecdf7e3730c5be218c266289800823ee27621bf3dc7efe33054751c24bb1",
+    "src/trace/family.rs": "9677923099a88aecdf70532ecdd2a1e39bb86cbd2f85c880052b09fef152c2e8",
+    "src/trace/line.rs": "ffce264f054a5029398eb8ae176c2edbbd0b59289d52c9878fa212fe7e3ba1c9",
+    "src/trace/tests.rs": "2f6ee565d771cca3b81913a009e3da68c70f745df09be51e591ac1699bbdbaa3",
+    "src/trace/title.rs": "96be0593a83d1e038a6413ca16dad1670d8732cee93da96d666c1c627c0f767b",
+    "tools/compare_trace.py": "43544ae3f48bed8146d6600d63a16b6db8e9d7109b55e344469358d022b58f1c"
+  }
+}
