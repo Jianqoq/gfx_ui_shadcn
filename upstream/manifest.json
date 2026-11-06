@@ -578,10 +578,24 @@
         "CarouselPrevious",
         "useCarousel"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/carousel.rs",
+      "semantic_tests": [
+        "src/carousel/tests.rs",
+        "cli/tests/source_install.rs",
+        "examples/carousel/capture.rs",
+        "tools/compare_carousel.py"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-carousel-nova-light-horizontal-drag.png",
+        "docs/screenshots/browser-carousel-nova-light-horizontal-drag.png",
+        "docs/screenshots/native-carousel-nova-dark-rtl-loop-wrapped.png",
+        "docs/screenshots/browser-carousel-nova-dark-rtl-loop-wrapped.png",
+        "docs/screenshots/native-carousel-vega-light-vertical-next.png",
+        "docs/screenshots/browser-carousel-vega-light-vertical-next.png",
+        "docs/screenshots/native-carousel-vega-dark-grouped-resize.png",
+        "docs/screenshots/browser-carousel-vega-dark-grouped-resize.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

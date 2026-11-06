@@ -30,6 +30,13 @@ mixed semantics, progress independence, group opacity and the uncropped outer va
 
 ![Native control states](screenshots/native-controls.png)
 
+## Carousel
+
+The native Carousel ports measured snaps and mouse/keyboard navigation on gfx_ui. Its
+Nova/Vega comparison covers grouped and vertical layout, RTL looping, resize, and short-content
+fallback. Touch, broader gesture timing, and web RTL installer rewrites remain open.
+[Carousel checkpoint](carousel.md)
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -253,7 +260,7 @@ component to verified parity.
 | button | in_progress | src/button.rs | 9 | 16 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 10 | 20 |
-| carousel | pending |  | 0 | 0 |
+| carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | pending |  | 0 | 0 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
 | code-block | pending |  | 0 | 0 |

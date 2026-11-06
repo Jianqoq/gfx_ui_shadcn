@@ -85,6 +85,13 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     );
     assert!(!app.join("src/widgets/calendar/tests.rs").exists());
     assert!(!app.join("src/widgets/dialog.rs").exists());
+    success(installed(root, &["add", "-p", "app", "carousel"]));
+    assert!(app.join("src/widgets/carousel/model/motion.rs").is_file());
+    assert!(
+        app.join("src/widgets/assets/MIT-Embla-Carousel.txt")
+            .is_file()
+    );
+    assert!(!app.join("src/widgets/carousel/tests.rs").exists());
     success(installed(root, &["add", "-p", "app", "command"]));
     assert!(app.join("src/widgets/command/score.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-cmdk.txt").is_file());

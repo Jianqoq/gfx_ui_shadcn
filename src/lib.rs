@@ -17,6 +17,7 @@ pub mod button;
 pub mod button_group;
 pub mod calendar;
 pub mod card;
+pub mod carousel;
 pub mod checkable;
 pub mod checkbox;
 pub mod collapsible;
