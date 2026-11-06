@@ -1,4 +1,5 @@
 //! Independently composable native parts of the pinned Base Card. No part creates another part.
+mod container;
 mod context;
 #[cfg(test)]
 mod direction_tests;
@@ -13,6 +14,7 @@ mod tests;
 /// Native text children for mixed inline content and literal source text.
 pub use crate::prose::{InlineText, TextNode};
 use crate::theme::Theme;
+pub use container::{CardHeaderInlineSize, use_card_header_inline_size};
 use context::{CardPart, Kind};
 use gfx_ui::{
     build::BuildContext,
@@ -68,7 +70,7 @@ pub struct Card {
 }
 impl Card {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part = Some(CardPart::new(ctx, self.root.as_ref(), Kind::Card)?);
+        self.part = Some(CardPart::new(ctx, self.root.as_mut(), Kind::Card)?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -109,7 +111,7 @@ macro_rules! plain_part {
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part = Some(CardPart::new(ctx, self.root.as_ref(), Kind::$kind)?);
+                self.part = Some(CardPart::new(ctx, self.root.as_mut(), Kind::$kind)?);
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -148,7 +150,7 @@ macro_rules! section_part {
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part = Some(CardPart::new(ctx, self.root.as_ref(), Kind::$kind)?);
+                self.part = Some(CardPart::new(ctx, self.root.as_mut(), Kind::$kind)?);
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

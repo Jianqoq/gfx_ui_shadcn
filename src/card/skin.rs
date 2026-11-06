@@ -103,6 +103,7 @@ pub(super) fn install(
         Kind::Header => {
             let space = spacing(part);
             root.display(grid())
+                .contain_inline_size(true)
                 .gap(px(4.0))
                 .align_items(align_start())
                 .pad_left(&space)

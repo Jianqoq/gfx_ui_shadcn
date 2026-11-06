@@ -549,7 +549,9 @@
         "live_spacing_restores_size_defaults_and_follows_the_nearest_card",
         "authored_layout_direction_mirrors_card_tracks_and_footer_without_remounting",
         "card_direction_scope_follows_reparenting_and_retires_replaced_sources",
-        "card_content_keeps_caller_typography_inside_an_rtl_card"
+        "card_content_keeps_caller_typography_inside_an_rtl_card",
+        "card_header_contributes_only_its_empty_grid_inline_size",
+        "ancestor_queries_skip_their_own_container_and_follow_reparenting"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -591,7 +593,15 @@
         "docs/screenshots/native-cards-nova-direction.png",
         "docs/screenshots/browser-cards-nova-direction.png",
         "docs/screenshots/native-cards-vega-direction.png",
-        "docs/screenshots/browser-cards-vega-direction.png"
+        "docs/screenshots/browser-cards-vega-direction.png",
+        "docs/screenshots/native-cards-nova-containment.png",
+        "docs/screenshots/browser-cards-nova-containment.png",
+        "docs/screenshots/native-cards-nova-containment-compact.png",
+        "docs/screenshots/browser-cards-nova-containment-compact.png",
+        "docs/screenshots/native-cards-vega-containment.png",
+        "docs/screenshots/browser-cards-vega-containment.png",
+        "docs/screenshots/native-cards-vega-containment-compact.png",
+        "docs/screenshots/browser-cards-vega-containment-compact.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

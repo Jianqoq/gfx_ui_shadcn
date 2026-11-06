@@ -1,5 +1,5 @@
 //! Card-specific selectors use source attributes and the real retained layout ancestry.
-use super::{CardProps, CardSize, CardSpacing};
+use super::{CardProps, CardSize, CardSpacing, container::HeaderContainer};
 use crate::{
     data::{Attributes, Provider, Reading},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
@@ -164,12 +164,13 @@ pub(super) struct CardPart {
     pub part: Part,
     attributes: Provider,
     layout: LayoutDirectionReading,
+    header: Option<HeaderContainer>,
 }
 
 impl CardPart {
     pub fn new(
         ctx: &mut BuildContext,
-        root: &impl Widget,
+        root: &mut impl Widget,
         kind: Kind,
     ) -> gfx_ui::errors::Result<Self> {
         let part = Part::new(ctx, root, kind)?;
@@ -181,16 +182,24 @@ impl CardPart {
         }
         attributes.bind(ctx, &State::new(values))?;
         let layout = use_layout_direction(ctx, root)?;
+        let header = (kind == Kind::Header)
+            .then(|| HeaderContainer::new(ctx, root))
+            .transpose()?;
         Ok(Self {
             part,
             attributes,
             layout,
+            header,
         })
     }
 
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.part.prepare(ctx)?;
-        self.layout.prepare(ctx)
+        self.layout.prepare(ctx)?;
+        if let Some(header) = &self.header {
+            header.prepare(ctx)?;
+        }
+        Ok(())
     }
 
     pub fn layout_direction(&self) -> StateCell<Option<LayoutDirection>> {

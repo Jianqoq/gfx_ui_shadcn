@@ -5,7 +5,7 @@ from pathlib import Path
 from png_pixels import read_png
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"artifacts"
 source=json.loads((root/"browser-cards.json").read_text(encoding="utf-8"))
-boxes=0;maximum=0.0;samples=0;anchors=0;spacing_boxes=0
+boxes=0;maximum=0.0;samples=0;anchors=0;spacing_boxes=0;query_boxes=0
 
 def compare_box(style, group, identifier, actual, expected):
     delta = max(abs(actual[key] - value) for key, value in expected.items())
@@ -79,6 +79,28 @@ for scene in source:
                 samples += compare_pixels(
                     spacing_samples(source_rows), dx12_pixels, browser_pixels, (style, name),
                 )
+    if group == "containment":
+        phases = json.loads(
+            (root / f"native-cards-{style}-containment-phases.json").read_text(encoding="utf-8")
+        )
+        for current, baseline in zip(phases, scene["containment"], strict=True):
+            name = baseline["name"]
+            assert current["name"] == name
+            current_pixels, baseline_pixels = paint, reference
+            if name == "compact":
+                browser_size, baseline_pixels = read_png(root / f"browser-cards-{style}-containment-compact.png")
+                native_size, current_pixels = read_png(root / f"native-cards-{style}-containment-compact.png")
+                assert native_size == browser_size == size
+            for row, expected_row in zip(current["boxes"], baseline["boxes"], strict=True):
+                assert row["id"] == expected_row["id"]
+                assert row["outerWidth"] == expected_row["outerWidth"]
+                assert row["inlineSize"] == expected_row["inlineSize"]
+                box = expected_row["box"]
+                maximum = max(maximum, compare_box(style, name, row["id"], row["box"], box))
+                query_boxes += 1
+                if name != "restored":
+                    points = [(int(box["x"] + box["width"] / 2), int(box["y"] + box["height"] / 2))]
+                    samples += compare_pixels(points, current_pixels, baseline_pixels, (style, name, row["id"]))
     if group not in ("composition", "attributes", "inline"):
         continue
     for mode in ("light", "dark"):
@@ -105,5 +127,5 @@ for scene in source:
                       (left + 1, bottom - 2), (right - 2, bottom - 2),
                       ((left + right) // 2, (top + bottom) // 2)]
         samples += compare_pixels(points, paint, reference, (style, mode, group))
-print(f"{boxes} Card boxes, {anchors} inline anchors and {spacing_boxes} live spacing boxes match")
-print(f"Max difference {maximum:.6f}px; {samples} ring, shadow, surface and image-corner samples match")
+print(f"{boxes} Card boxes, {anchors} inline anchors, {spacing_boxes} live spacing boxes and {query_boxes} query boxes match")
+print(f"Max difference {maximum:.6f}px; {samples} structural paint samples match")

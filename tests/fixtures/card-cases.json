@@ -813,6 +813,34 @@
       ]
     }
   ],
+  "containment": [
+    {
+      "kind": "card",
+      "id": "intrinsic-card",
+      "width": "max-content",
+      "children": [
+        {"kind": "header", "id": "intrinsic-header", "children": [
+          {"kind": "title", "id": "intrinsic-title", "children": [
+            {"kind": "box", "id": "intrinsic-title-item", "width": 160, "height": 20}
+          ]},
+          {"kind": "description", "id": "intrinsic-description", "children": [
+            {"kind": "box", "id": "intrinsic-description-item", "width": 130, "height": 20}
+          ]},
+          {"kind": "action", "id": "intrinsic-action", "children": [
+            {"kind": "box", "id": "intrinsic-action-item", "width": 40, "height": 28}
+          ]}
+        ]}
+      ]
+    },
+    {
+      "kind": "container-demo",
+      "id": "query-scene",
+      "width": 280,
+      "breakpoint": 230,
+      "padding": 32,
+      "title": "Report layout"
+    }
+  ],
   "direction": [
     {
       "kind": "card",

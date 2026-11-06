@@ -203,12 +203,51 @@ direction continues to use [its own context](direction.md).
 The shared scene uses `dir="rtl"` and nested `dir="ltr"` on the browser side, and
 the native layout provider on the same parts. See [shadcn's RTL guidance](https://ui.shadcn.com/docs/rtl).
 
+## Header inline size
+
+CardHeader implements the installed `card-header` named inline-size container.
+Its children determine block height and their own placement. For an auto-sized
+Card, the Header contributes its own padding and explicit grid tracks and gaps.
+A Header with an Action in a max-content Card therefore contributes 36px in
+Nova or 52px in Vega. A width supplied by CardContent or the caller still gives
+the Header its normal layout width.
+
+`use_card_header_inline_size(ctx, owner)` observes the closest ancestor Header's
+content box in logical pixels. A Header can read an outer Header. The reading
+starts at `None` and publishes when native layout commits a width. It follows
+reparenting, and a retained reading stops receiving updates when its owner
+retires. Keep the reading in the caller widget and call `prepare(ctx)` from
+its prepare hook.
+
+```rust
+let query = use_card_header_inline_size(ctx, marker.as_ref())?;
+let width = query.source().clone();
+let fill = Derived::computed_eq([width.dependency()], move || {
+    Brush::Solid(if width.get_val().is_some_and(|width| width >= 230.0) {
+        Color::rgba(22, 163, 74, 1.0)
+    } else {
+        Color::rgba(100, 116, 139, 1.0)
+    })
+});
+marker.color(&fill);
+// Retain query and fill in the caller widget.
+```
+
+[Native width query example](../examples/support/card_container_fixture.rs)
+
+The earlier native grid allowed its title and action to widen an auto-sized Card.
+The layout adapter now isolates intrinsic inline measurement with the official
+Taffy algorithms. The normal layout pass still sees every child. The actual
+window test holds the Header at 280px and changes its padding. The content width
+crosses the 230px breakpoint and updates the caller's paint on the same marker.
+The two color panels can update independently. [CSS container size queries](https://www.w3.org/TR/css-conditional-5/#size-container)
+
 ## Evidence and remaining work
 
 `tests/fixtures/card-cases.json` drives both the official browser scene and the actual native
 window. The browser records default/small, independent parts, hidden/nested selectors, nested
 Card scopes, borders, custom spacing, direct edge images, authored slot and size overrides,
-and mixed inline content in both styles and color modes.
+mixed inline content and Header inline containment in both styles and color modes.
 `tests/cards.rs` compares every visible authored box and inline anchor against that source
 evidence with a 0.03px bound. Separate semantic and edge regressions cover empty cards,
 invalid settings, source replacement, redraw scheduling, actual reparenting, removal,
@@ -238,16 +277,20 @@ The remaining Card review covers broader arbitrary native content composition an
 text fallback and raster cases. App migration and legacy retirement remain part of the
 registry goal.
 
-The browser capture scopes dependency scanning to its own entry. The 18 DX12 windows
+The browser capture scopes dependency scanning to its own entry. The 20 DX12 windows
 cover both styles and color modes, including physical Action-button focus and click, and
 Tab, Space and Enter on inline links. The previous browser measurements were reproduced
-exactly before recording the new cases. 732 initial layout boxes, 16 inline anchors and
-144 live spacing boxes match, with a maximum delta of 0.028137 logical pixels. All 78 ring,
-shadow, surface and image-corner samples also match.
+exactly before recording the new cases. 800 initial layout boxes, 16 inline anchors,
+144 live spacing boxes and 12 live query boxes match, with a maximum delta of 0.028137
+logical pixels. The 86 structural paint samples cover the ring, shadow, surface,
+image corners and the custom container-query colors.
 Run `node reference/capture-cards.mjs` to capture the browser and
 `python tools/compare_cards.py docs/screenshots` to check the stored geometry and
 surface samples. The regression tests also exercise live attribute changes and
 distinguish hidden elements from retained source-absent siblings.
+
+[Native Header query](screenshots/native-cards-nova-containment-compact.png) ·
+[Chromium Header query](screenshots/browser-cards-nova-containment-compact.png)
 
 [Native RTL Card](screenshots/native-cards-nova-direction.png) ·
 [Chromium RTL Card](screenshots/browser-cards-nova-direction.png)

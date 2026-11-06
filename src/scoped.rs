@@ -85,6 +85,7 @@ impl<V: Value> Registry<V> {
                 .tree
                 .node(reading.owner)?
                 .ancestors()
+                .skip(usize::from(reading.ancestors_only))
                 .find_map(|node| providers.get(&node.id()).cloned());
             changes.push((reading, provider));
         }
@@ -112,6 +113,7 @@ struct ProviderEntry<V: Value> {
 }
 struct ReadingEntry<V: Value> {
     owner: ElementId,
+    ancestors_only: bool,
     lease: u64,
     alive: Cell<bool>,
     provider: Cell<Option<u64>>,
@@ -278,11 +280,27 @@ pub(crate) struct Reading<V: Value> {
 }
 impl<V: Value> Reading<V> {
     pub fn new(ctx: &mut BuildContext, owner: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        Self::register(ctx, owner, false)
+    }
+
+    pub fn new_ancestor(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+    ) -> gfx_ui::errors::Result<Self> {
+        Self::register(ctx, owner, true)
+    }
+
+    fn register(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+        ancestors_only: bool,
+    ) -> gfx_ui::errors::Result<Self> {
         let registry = Registry::<V>::get(ctx, owner);
         let shared = registry.upgrade().expect("window owns context registry");
         let lease = shared.lease();
         let entry = Rc::new(ReadingEntry {
             owner: owner.id(),
+            ancestors_only,
             lease,
             alive: Cell::new(true),
             provider: Cell::new(None),

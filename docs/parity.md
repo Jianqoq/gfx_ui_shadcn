@@ -765,8 +765,10 @@ and pass keyboard activation checks. The live spacing source also drives caller-
 negative margins. A shared Card scene exercises spacing presets, default restoration and
 edge-to-edge content in native windows and Chromium. Authored RTL also drives the Card's
 logical grid columns, footer order and default text alignment. A nested LTR scope and
-real Tab traversal match the installed reference. Broader composition and raster review
-remain open. See [Card details](card.md).
+real Tab traversal match the installed reference. Header inline-size containment
+also follows the installed grid's intrinsic width. The native named width reading
+uses the closest ancestor's content box, including when only padding changes.
+Broader composition and raster review remain open. See [Card details](card.md).
 
 
 ## Native Empty composition

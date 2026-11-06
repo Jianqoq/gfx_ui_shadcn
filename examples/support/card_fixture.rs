@@ -1,6 +1,9 @@
 //! Shared authored inputs for native layout/interaction acceptance, not component implementation.
+#[path = "card_container_fixture.rs"]
+mod container_fixture;
 #[path = "card_spacing_fixture.rs"]
 mod spacing_fixture;
+use container_fixture::ContainerDemo;
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize},
     card::{
@@ -64,7 +67,9 @@ fn decorate<W: Widget + StyleExt>(widget: &mut W, node: &Value, prefix: &str) {
     if let Some(height) = node["height"].as_f64() {
         widget.height(px(height as f32));
     }
-    if let Some(width) = node["width"].as_f64() {
+    if node["width"] == "max-content" {
+        widget.width(gfx_ui::lib::taffy::Dimension::max_content());
+    } else if let Some(width) = node["width"].as_f64() {
         widget.width(px(width as f32));
     }
     if let Some(gap) = node["gap"].as_f64() {
@@ -232,6 +237,12 @@ fn append(
         }};
     }
     match kind.as_str() {
+        "container-demo" => Ok(handle
+            .push_with::<ContainerDemo, _>(move |demo, ctx| {
+                demo.configure(ctx, &theme, &node, &prefix)
+            })
+            .map_err(anyhow::Error::from)?
+            .0),
         "spacing-demo" => Ok(handle
             .push_with::<SpacingDemo, _>(move |demo, ctx| {
                 demo.configure(ctx, &theme, &node, &prefix)

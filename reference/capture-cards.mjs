@@ -46,6 +46,52 @@ async function captureSpacing(page, style, initial) {
  return phases;
 }
 
+async function captureContainment(page, style, rows) {
+ const expected = style === "nova" ? 36 : 52;
+ for (const mode of ["light", "dark"]) {
+  const box = name => rows.find(row => row.id === `${mode}-${name}`).box;
+  assert.equal(box("intrinsic-card").width, expected);
+  assert.equal(box("intrinsic-header").height, 44);
+  assert.equal(box("intrinsic-action-item").width, 40);
+ }
+ await page.evaluate(() => {
+  window.queryMarkers = [...document.querySelectorAll(".card-query-marker")];
+ });
+ const phases = [];
+ for (const [name, control] of [["initial", null], ["compact", "compact"], ["restored", "theme"]]) {
+  if (control) await page.getByTestId("light-query-" + control).click();
+  const boxes = await page.evaluate(() => window.queryMarkers.map(marker => {
+   if (marker !== document.querySelector(`[data-testid="${marker.dataset.testid}"]`)) {
+    throw new Error("Container query remounted a descendant");
+   }
+   const header = marker.closest("[data-slot=card-header]");
+   const styles = getComputedStyle(header);
+   const box = ({x, y, width, height}) => ({x, y, width, height});
+   return {
+    id: marker.dataset.testid,
+    box: box(marker.getBoundingClientRect()),
+    outerWidth: header.getBoundingClientRect().width,
+    inlineSize: header.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight),
+    color: getComputedStyle(marker).backgroundColor,
+   };
+  }));
+  for (const row of boxes) {
+   const compact = name === "compact" && row.id.startsWith("light");
+   const padding = compact ? 32 : style === "nova" ? 16 : 24;
+   assert.equal(row.outerWidth, 280);
+   assert.equal(row.inlineSize, 280 - 2 * padding);
+   assert.equal(row.color, compact ? "rgb(100, 116, 139)" : "rgb(22, 163, 74)");
+  }
+  if (name === "compact") {
+   await page.mouse.move(1020, 980);
+   await page.screenshot({path: path.join(artifacts, `browser-cards-${style}-containment-compact.png`)});
+  }
+  phases.push({name, boxes});
+ }
+ assert.deepEqual(phases.at(-1).boxes, phases[0].boxes);
+ return phases;
+}
+
 async function captureAnchors(page) {
  return page.locator("[data-card-anchor]").evaluateAll(nodes => {
   const box = ({x, y, width, height}) => ({x, y, width, height});
@@ -138,9 +184,11 @@ try {
    all.push({ style, group, rows, spacing: await captureSpacing(page, style, rows) });
   } else if (group === "direction") {
    all.push({ style, group, rows, direction: await captureDirection(page, rows) });
+  } else if (group === "containment") {
+   all.push({ style, group, rows, containment: await captureContainment(page, style, rows) });
   } else {
    all.push({style,group,rows});
   }
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, live spacing, RTL and direct edge images passed");
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, live spacing, RTL, inline containment and direct edge images passed");
 }finally{await browser?.close();await server.close()}

@@ -48,10 +48,38 @@ function Inline({ nodes, prefix }) {
   });
 }
 
+function ContainerDemo({ node, prefix }) {
+  const [padding, setPadding] = React.useState(null);
+  const id = name => prefix + "-query-" + name;
+  return (
+    <div data-testid={id("scene")} style={{ display: "flex", flexDirection: "column", gap: 16, width: node.width }}>
+      <style>{`
+        .card-query-marker { background: #64748b; }
+        @container card-header (inline-size >= ${node.breakpoint}px) {
+          .card-query-marker { background: #16a34a; }
+        }
+      `}</style>
+      <div data-testid={id("controls")} style={{ display: "flex", gap: 6 }}>
+        <Button data-testid={id("theme")} variant="outline" size="sm" onClick={() => setPadding(null)}>Theme padding</Button>
+        <Button data-testid={id("compact")} variant="outline" size="sm" onClick={() => setPadding(node.padding)}>{node.padding}px padding</Button>
+      </div>
+      <Card data-testid={id("card")}>
+        <CardHeader data-testid={id("header")} style={padding === null ? undefined : { paddingInline: padding }}>
+          <CardTitle data-testid={id("title")}>{node.title}</CardTitle>
+          <CardAction data-testid={id("action")}>
+            <div data-testid={id("marker")} className="card-query-marker" style={{ width: 24, height: 20 }} />
+          </CardAction>
+        </CardHeader>
+      </Card>
+    </div>
+  );
+}
+
 function Node({ node, prefix }) {
   const { kind, id, children = [], text, size, spacing, border, hidden, height, width, slot, dataSize, dir, gap, font } = node;
   if (kind === "raw-text") return text;
   if (kind === "spacing-demo") return <SpacingDemo node={node} prefix={prefix} />;
+  if (kind === "container-demo") return <ContainerDemo node={node} prefix={prefix} />;
 
   const common = {
     "data-testid": prefix + "-" + id,

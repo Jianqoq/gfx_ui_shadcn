@@ -120,6 +120,72 @@ async fn capture_spacing(
     Ok(())
 }
 
+async fn capture_containment(
+    ui: &UiAutomation,
+    initial: &AutomationSnapshot,
+    style: &str,
+) -> anyhow::Result<()> {
+    let mut phases = Vec::new();
+    for (name, control) in [
+        ("initial", None),
+        ("compact", Some("compact")),
+        ("restored", Some("theme")),
+    ] {
+        if let Some(control) = control {
+            ui.find_by_id(&format!("light-query-{control}"))
+                .await?
+                .click()
+                .await?;
+            ui.move_mouse((1020.0, 980.0)).await?;
+            ui.wait_until_idle(Duration::from_secs(2)).await?;
+        }
+        let snapshot = ui.semantics_snapshot().await?;
+        let mut boxes = Vec::new();
+        for mode in ["light", "dark"] {
+            let id = format!("{mode}-query-marker");
+            let node = snapshot.unique_node_by_automation_id(&id).unwrap();
+            let original = initial.unique_node_by_automation_id(&id).unwrap();
+            anyhow::ensure!(node.id == original.id, "Container query remounted {id}");
+            let header_id = format!("{mode}-query-header");
+            let header = snapshot.unique_node_by_automation_id(&header_id).unwrap();
+            let compact = name == "compact" && mode == "light";
+            let padding = if compact {
+                32.0
+            } else if style == "nova" {
+                16.0
+            } else {
+                24.0
+            };
+            let inline_size = 280.0 - 2.0 * padding;
+            anyhow::ensure!(header.bounds.width == 280.0);
+            anyhow::ensure!(
+                node.value == Some(AutomationValue::Number(inline_size)),
+                "{style} {name} {mode} reported {:?}, expected {inline_size}",
+                node.value
+            );
+            let b = node.bounds;
+            boxes.push(serde_json::json!({
+                "id": id,
+                "box": {"x": b.x, "y": b.y, "width": b.width, "height": b.height},
+                "outerWidth": header.bounds.width,
+                "inlineSize": inline_size,
+            }));
+        }
+        if name == "compact" {
+            ui.screenshot_full().await?.save(format!(
+                "artifacts/native-cards-{style}-containment-compact.png"
+            ))?;
+        }
+        phases.push(serde_json::json!({"name": name, "boxes": boxes}));
+    }
+    anyhow::ensure!(phases[0]["boxes"] == phases[2]["boxes"]);
+    std::fs::write(
+        format!("artifacts/native-cards-{style}-containment-phases.json"),
+        serde_json::to_string_pretty(&phases)?,
+    )?;
+    Ok(())
+}
+
 async fn capture_direction(
     ui: &UiAutomation,
     initial: &AutomationSnapshot,
@@ -217,6 +283,8 @@ fn main() -> anyhow::Result<()> {
                         capture_spacing(&ui, &snapshot, style).await?;
                     } else if group == "direction" {
                         capture_direction(&ui, &snapshot, style).await?;
+                    } else if group == "containment" {
+                        capture_containment(&ui, &snapshot, style).await?;
                     }
                     Ok(())
                 }
