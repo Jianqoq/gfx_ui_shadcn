@@ -6,6 +6,34 @@ use crate::message_scroller::{
     geometry::{BlockPadding, Layout, Row},
 };
 use gfx_ui::lib::taffy::style::CompactLength;
+
+#[derive(Clone, Copy, Default, PartialEq)]
+pub(super) struct InlineRange {
+    direction: Direction,
+    origin: f32,
+}
+impl InlineRange {
+    fn new(direction: Direction, maximum: f32) -> Self {
+        let origin = if direction.is_rtl() { maximum } else { 0. };
+        Self { direction, origin }
+    }
+
+    pub(super) fn position(self, physical: f32) -> f32 {
+        physical - self.origin
+    }
+
+    fn restore(self, previous: Self, physical: f32) -> f32 {
+        // CSS scrollLeft stays measured from inline start across a resize. A direction change
+        // sends the previous signed value outside the new range, so it clamps to the new start.
+        let position = if self.direction == previous.direction {
+            previous.position(physical)
+        } else {
+            0.
+        };
+        self.origin + position
+    }
+}
+
 fn contains(ctx: &BuildContext, parent: ElementId, child: ElementId) -> anyhow::Result<bool> {
     Ok(ctx
         .tree
@@ -91,7 +119,9 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     let Some(viewport) = v.geometry.snapshot(ctx.tree)? else {
         return Ok(false);
     };
-    let root = *ctx.tree.layout(v.id())?;
+    let node = ctx.tree.node(v.id())?;
+    let direction = node.style().direction;
+    let root = *node.layout();
     if !v.gutter.resolve(v.inner.root.as_mut(), root, ctx) {
         return Ok(false);
     }
@@ -99,14 +129,12 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
         return Ok(false);
     };
     let outer = viewport.padding_box;
-    let width = (outer.width() - f64::from(root.scrollbar_size.width)).max(0.);
+    let gutter = f64::from(root.scrollbar_size.width).min(outer.width());
+    let width = outer.width() - gutter;
     let height = (outer.height() - f64::from(root.scrollbar_size.height)).max(0.);
-    let rect = gfx_ui::lib::peniko::kurbo::Rect::new(
-        outer.x0,
-        outer.y0,
-        outer.x0 + width,
-        outer.y0 + height,
-    );
+    let left = outer.x0 + if direction.is_rtl() { gutter } else { 0. };
+    let rect =
+        gfx_ui::lib::peniko::kurbo::Rect::new(left, outer.y0, left + width, outer.y0 + height);
     v.inner.body.clip.set(Some(ClientClip {
         rect,
         transform: viewport.transform,
@@ -164,14 +192,33 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     let scroll = (scroll_width as f32, scroll_height as f32);
     let metrics_changed = (horizontal.viewport_extent(), vertical.viewport_extent()) != client
         || (horizontal.content_extent(), vertical.content_extent()) != scroll;
-    // Core anchors each rail at its own trailing edge. The vertical rail uses the full
-    // outer width and the horizontal rail uses the full outer height, with the corner free.
+    // Both rails exclude the opposite gutter. Their physical drag and offset coordinates stay
+    // on the same axes when the content starts from the opposite inline edge.
+    let vertical_width = if direction.is_rtl() {
+        gutter
+    } else {
+        outer.width()
+    };
+    let vertical_placed = v
+        .inner
+        .rail
+        .set_rail_origin((outer.x0 as f32, outer.y0 as f32))?;
+    let horizontal_placed = v
+        .inner
+        .horizontal_rail
+        .set_rail_origin((left as f32, outer.y0 as f32))?;
     v.inner
         .rail
-        .set_metrics(client, scroll, Some((outer.width() as f32, client.1)))?;
+        .set_metrics(client, scroll, Some((vertical_width as f32, client.1)))?;
     v.inner
         .horizontal_rail
         .set_metrics(client, scroll, Some((client.0, outer.height() as f32)))?;
+    let previous = v.inline_range.get_val();
+    let inline = InlineRange::new(direction, horizontal.max_offset());
+    if inline != previous {
+        horizontal.set_offset(inline.restore(previous, before.0))?;
+        v.inline_range.set(inline);
+    }
     let layout = Layout {
         viewport_height: height,
         scroll_height,
@@ -246,6 +293,9 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     }
     provider.publish_viewport();
     Ok(metrics_changed
+        || vertical_placed
+        || horizontal_placed
+        || inline != previous
         || before != (horizontal.logical_offset(), current)
         || v.position.get_val() != before.1)
 }

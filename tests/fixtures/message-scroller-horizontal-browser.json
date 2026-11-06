@@ -15,6 +15,8 @@
         {
           "name": "horizontal-exact",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -32,6 +34,8 @@
         {
           "name": "horizontal-one",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 511,
@@ -49,6 +53,8 @@
         {
           "name": "horizontal-wide",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -66,6 +72,8 @@
         {
           "name": "horizontal-key",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -83,6 +91,8 @@
         {
           "name": "horizontal-wheel",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -100,6 +110,8 @@
         {
           "name": "horizontal-end",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -117,6 +129,8 @@
         {
           "name": "horizontal-drag",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -134,6 +148,8 @@
         {
           "name": "horizontal-shift",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -151,6 +167,8 @@
         {
           "name": "horizontal-shift-on-rail",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -168,6 +186,8 @@
         {
           "name": "horizontal-before-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -185,6 +205,8 @@
         {
           "name": "horizontal-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -202,6 +224,8 @@
         {
           "name": "horizontal-shift-without-overflow",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -212,6 +236,234 @@
               36,
               -316,
               486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-exact",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              34,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-one",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              33,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wide",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key-leading-edge",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -40,
+            "row": [
+              -58,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wheel",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -91,
+            "row": [
+              -7,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-end",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -132,
+            "row": [
+              34,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-drag",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-shift-on-rail",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -47,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-resize",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 602,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -7,
+              -316,
+              590,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-clamp",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -32,
+            "row": [
+              34,
+              -316,
+              530,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-back-to-ltr",
+          "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              530,
               64
             ]
           }
@@ -225,6 +477,8 @@
         {
           "name": "horizontal-exact",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -242,6 +496,8 @@
         {
           "name": "horizontal-one",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 511,
@@ -259,6 +515,8 @@
         {
           "name": "horizontal-wide",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -276,6 +534,8 @@
         {
           "name": "horizontal-key",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -293,6 +553,8 @@
         {
           "name": "horizontal-wheel",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -310,6 +572,8 @@
         {
           "name": "horizontal-end",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -327,6 +591,8 @@
         {
           "name": "horizontal-drag",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -344,6 +610,8 @@
         {
           "name": "horizontal-shift",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -361,6 +629,8 @@
         {
           "name": "horizontal-shift-on-rail",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -378,6 +648,8 @@
         {
           "name": "horizontal-before-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -395,6 +667,8 @@
         {
           "name": "horizontal-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -412,6 +686,8 @@
         {
           "name": "horizontal-shift-without-overflow",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -422,6 +698,234 @@
               36,
               -316,
               486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-exact",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              34,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-one",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              33,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wide",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key-leading-edge",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -40,
+            "row": [
+              -58,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wheel",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -91,
+            "row": [
+              -7,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-end",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -132,
+            "row": [
+              34,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-drag",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-shift-on-rail",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -47,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-resize",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 602,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -7,
+              -316,
+              590,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-clamp",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -32,
+            "row": [
+              34,
+              -316,
+              530,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-back-to-ltr",
+          "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              530,
               64
             ]
           }
@@ -435,6 +939,8 @@
         {
           "name": "horizontal-exact",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -452,6 +958,8 @@
         {
           "name": "horizontal-one",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 511,
@@ -469,6 +977,8 @@
         {
           "name": "horizontal-wide",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -486,6 +996,8 @@
         {
           "name": "horizontal-key",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -503,6 +1015,8 @@
         {
           "name": "horizontal-wheel",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -520,6 +1034,8 @@
         {
           "name": "horizontal-end",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -537,6 +1053,8 @@
         {
           "name": "horizontal-drag",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -554,6 +1072,8 @@
         {
           "name": "horizontal-shift",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -571,6 +1091,8 @@
         {
           "name": "horizontal-shift-on-rail",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -588,6 +1110,8 @@
         {
           "name": "horizontal-before-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -605,6 +1129,8 @@
         {
           "name": "horizontal-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -622,6 +1148,8 @@
         {
           "name": "horizontal-shift-without-overflow",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -632,6 +1160,234 @@
               36,
               -316,
               486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-exact",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              34,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-one",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              33,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wide",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key-leading-edge",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -40,
+            "row": [
+              -58,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wheel",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -91,
+            "row": [
+              -7,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-end",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -132,
+            "row": [
+              34,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-drag",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-shift-on-rail",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -47,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-resize",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 602,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -7,
+              -316,
+              590,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-clamp",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -32,
+            "row": [
+              34,
+              -316,
+              530,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-back-to-ltr",
+          "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              530,
               64
             ]
           }
@@ -645,6 +1401,8 @@
         {
           "name": "horizontal-exact",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -662,6 +1420,8 @@
         {
           "name": "horizontal-one",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 511,
@@ -679,6 +1439,8 @@
         {
           "name": "horizontal-wide",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -696,6 +1458,8 @@
         {
           "name": "horizontal-key",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -713,6 +1477,8 @@
         {
           "name": "horizontal-wheel",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -730,6 +1496,8 @@
         {
           "name": "horizontal-end",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -747,6 +1515,8 @@
         {
           "name": "horizontal-drag",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -764,6 +1534,8 @@
         {
           "name": "horizontal-shift",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -781,6 +1553,8 @@
         {
           "name": "horizontal-shift-on-rail",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -798,6 +1572,8 @@
         {
           "name": "horizontal-before-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 230,
             "scrollWidth": 642,
@@ -815,6 +1591,8 @@
         {
           "name": "horizontal-fit",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -832,6 +1610,8 @@
         {
           "name": "horizontal-shift-without-overflow",
           "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
             "clientWidth": 510,
             "clientHeight": 240,
             "scrollWidth": 510,
@@ -842,6 +1622,234 @@
               36,
               -316,
               486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-exact",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 240,
+            "scrollWidth": 510,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              34,
+              -316,
+              498,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-one",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 511,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              33,
+              -316,
+              499,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wide",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key-leading-edge",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-key",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -40,
+            "row": [
+              -58,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-wheel",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -91,
+            "row": [
+              -7,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-end",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -132,
+            "row": [
+              34,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-drag",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              -98,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-shift-on-rail",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 642,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -47,
+              -316,
+              630,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-resize",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 602,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -51,
+            "row": [
+              -7,
+              -316,
+              590,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-clamp",
+          "snapshot": {
+            "direction": "rtl",
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": -32,
+            "row": [
+              34,
+              -316,
+              530,
+              64
+            ]
+          }
+        },
+        {
+          "name": "horizontal-rtl-back-to-ltr",
+          "snapshot": {
+            "direction": "ltr",
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "scrollWidth": 542,
+            "scrollHeight": 592,
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "row": [
+              36,
+              -316,
+              530,
               64
             ]
           }

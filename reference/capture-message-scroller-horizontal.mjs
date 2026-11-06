@@ -35,19 +35,35 @@ try {
         const viewport = page.locator(viewportSelector);
         const row = page.locator(rowSelector);
         const phases = [];
+        let direction = "ltr";
+        async function setDirection(value) {
+          await page.locator("[data-testid=root]").evaluate((element, value) => {
+            element.dir = value;
+          }, value);
+          direction = value;
+        }
         async function record(name, width, height, left) {
-          await page.waitForFunction(
-            ([selector, width, height, left]) => {
-              const element = document.querySelector(selector);
-              return element.scrollWidth === width && element.clientHeight === height &&
-                element.scrollLeft === left;
-            },
-            [viewportSelector, width, height, left],
-            { timeout: 3000 },
-          );
+          const gutter = direction === "rtl" ? 10 : 0;
+          try {
+            await page.waitForFunction(
+              ([selector, width, height, left, gutter]) => {
+                const element = document.querySelector(selector);
+                return element.scrollWidth === width && element.clientHeight === height &&
+                  element.scrollLeft === left && element.clientLeft === gutter;
+              },
+              [viewportSelector, width, height, left, gutter],
+              { timeout: 3000 },
+            );
+          } catch (error) {
+            const actual = await viewport.evaluate(element =>
+              [element.scrollWidth, element.clientHeight, element.scrollLeft, element.clientLeft]);
+            throw new Error(name + ": expected " + [width, height, left, gutter] + ", observed " + actual, { cause: error });
+          }
           const snapshot = await viewport.evaluate((element, rowSelector) => {
             const row = element.querySelector(rowSelector).getBoundingClientRect();
             return {
+              direction: getComputedStyle(element).direction,
+              clientLeft: element.clientLeft,
               clientWidth: element.clientWidth,
               clientHeight: element.clientHeight,
               scrollWidth: element.scrollWidth,
@@ -57,7 +73,8 @@ try {
               row: [row.x, row.y, row.width, row.height],
             };
           }, rowSelector);
-          if (snapshot.clientWidth !== 510 || snapshot.scrollHeight !== 592 || snapshot.scrollTop !== 352) {
+          if (snapshot.direction !== direction || snapshot.clientWidth !== 510 ||
+              snapshot.scrollHeight !== 592 || snapshot.scrollTop !== 352) {
             throw new Error(`${style}/${mode}/${name}: vertical layout or position changed`);
           }
           phases.push({ name, snapshot });
@@ -107,6 +124,36 @@ try {
         await record("horizontal-fit", 510, 240, 0);
         await shiftWheel(190, 130, -51);
         await record("horizontal-shift-without-overflow", 510, 240, 0);
+        await setDirection("rtl");
+        await setWidth(498);
+        await record("horizontal-rtl-exact", 510, 240, 0);
+        await setWidth(499);
+        await record("horizontal-rtl-one", 511, 230, 0);
+        await setWidth(630);
+        await record("horizontal-rtl-wide", 642, 230, 0);
+        await viewport.focus();
+        await page.keyboard.press("ArrowRight");
+        await record("horizontal-rtl-key-leading-edge", 642, 230, 0);
+        await page.keyboard.press("ArrowLeft");
+        await record("horizontal-rtl-key", 642, 230, -40);
+        await page.mouse.move(190, 130);
+        await page.mouse.wheel(-51, 0);
+        await record("horizontal-rtl-wheel", 642, 230, -91);
+        await shiftWheel(190, 130, -51);
+        await record("horizontal-rtl-end", 642, 230, -132);
+        await page.mouse.move(230, 259);
+        await page.mouse.down();
+        await page.mouse.move(400, 259, { steps: 8 });
+        await page.mouse.up();
+        await record("horizontal-rtl-drag", 642, 230, 0);
+        await shiftWheel(29, 130, -51);
+        await record("horizontal-rtl-shift-on-rail", 642, 230, -51);
+        await setWidth(590);
+        await record("horizontal-rtl-resize", 602, 230, -51);
+        await setWidth(530);
+        await record("horizontal-rtl-clamp", 542, 230, -32);
+        await setDirection("ltr");
+        await record("horizontal-rtl-back-to-ltr", 542, 230, 0);
         reports.push({ style, mode, phases });
         console.log(`${style}/${mode}: ${phases.length} horizontal states`);
       } finally {

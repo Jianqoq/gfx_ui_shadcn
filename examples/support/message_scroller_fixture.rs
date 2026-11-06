@@ -5,7 +5,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{DynChildrenHandle, GeometryHandle, Rect, Text},
         layout::StyleExt,
-        lib::taffy::{Dimension, LengthPercentageAuto},
+        lib::taffy::{Dimension, Direction, LengthPercentageAuto},
         macros::component,
         prelude::*,
         props::{BorderRadius, BorderWidths},
@@ -142,6 +142,8 @@ impl Scene {
         let height = StateCell::new(Dimension::length(240.));
         self.scroller.width(px(520.)).height(&height);
         self.viewport.apply(ctx, theme, &provider)?;
+        let direction = StateCell::new(Direction::Ltr);
+        self.viewport.inline_direction(&direction);
         self.viewport.inner.root.automation_id("scroller-viewport");
         let veto = StateCell::new(false);
         let allow = veto.clone();
@@ -237,11 +239,28 @@ impl Scene {
                 },
             ),
         ];
+        for (name, value) in [
+            ("inline-ltr", Direction::Ltr),
+            ("inline-rtl", Direction::Rtl),
+        ] {
+            let direction = direction.clone();
+            commands.push(gfx_ui::Command::new(
+                format!("scroller.{name}"),
+                "Switch native transcript flow direction",
+                move |event| {
+                    direction.set(value);
+                    event.request_redraw();
+                    Ok(())
+                },
+            ));
+        }
         for (name, minimum) in [
             ("horizontal-exact", 498.),
             ("horizontal-one", 499.),
             ("horizontal-wide", 630.),
             ("horizontal-fit", 486.),
+            ("horizontal-shrink", 590.),
+            ("horizontal-clamp", 530.),
         ] {
             let width = first_min_width.clone();
             commands.push(gfx_ui::Command::new(
@@ -324,6 +343,7 @@ impl Scene {
         let readout = self.readout.clone();
         let control = self.viewport.inner.rail.controller();
         let horizontal = self.viewport.inner.horizontal_rail.controller();
+        let viewport_id = self.viewport.id();
         let uncontained_wheel = Rc::new(Cell::new(0));
         let outer_wheel = uncontained_wheel.clone();
         self.root.on_wheel(ctx, move |event| {
@@ -343,8 +363,15 @@ impl Scene {
             }
             let visible=reading.snapshot()?;
             let edges=provider.scrollable()?;
+            let node = ctx.tree.node(viewport_id)?;
+            let rtl = node.style().direction.is_rtl();
+            let layout = node.layout();
+            let client_left = layout.border.left + if rtl { layout.scrollbar_size.width } else { 0. };
+            let inline_origin = if rtl { horizontal.max_offset() } else { 0. };
             let result:Value=json!({"scrollTop":control.logical_offset(),
-                "scrollLeft":horizontal.logical_offset(),"clientWidth":horizontal.viewport_extent(),
+                "direction":if rtl { "rtl" } else { "ltr" },"clientLeft":client_left,
+                "scrollLeft":horizontal.logical_offset() - inline_origin,
+                "clientWidth":horizontal.viewport_extent(),
                 "scrollWidth":horizontal.content_extent(),"uncontainedWheel":uncontained_wheel.get(),
                 "scrollHeight":control.content_extent(),"clientHeight":control.viewport_extent(),
                 "scrollable":{"start":edges.start,"end":edges.end},

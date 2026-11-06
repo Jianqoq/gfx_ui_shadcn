@@ -171,6 +171,79 @@ fn horizontal_gutter_and_thumb_can_exist_without_vertical_overflow() {
 }
 
 #[test]
+fn rtl_preserves_signed_scroll_on_resize_and_moves_both_rails_with_the_client_clip() {
+    use gfx_ui::lib::{peniko::kurbo::Rect as Bounds, taffy::LengthPercentageAuto};
+
+    with_build_context(|ctx| {
+        let Fixture {
+            mut case,
+            provider,
+            ids,
+            first_min_width,
+            ..
+        } = fixture(ctx);
+        let direction = StateCell::new(Direction::Rtl);
+        case.viewport.inline_direction(&direction);
+        case.viewport.hovered.set(true);
+        first_min_width.set(LengthPercentageAuto::length(630.));
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+
+        let horizontal = case.viewport.inner.horizontal_rail.controller();
+        assert_eq!(case.viewport.client_size(), (510., 230.));
+        assert_eq!(case.viewport.position(), 362.);
+        assert_eq!(case.viewport.horizontal_position(), 0.);
+        assert_eq!(horizontal.logical_offset(), 132.);
+        assert_eq!(
+            case.viewport.inner.body.clip.get().unwrap().rect,
+            Bounds::new(10., 0., 520., 230.)
+        );
+        let vertical = case.viewport.inner.rail.get_base().world_bounds();
+        assert_eq!((vertical.x0, vertical.x1), (0., 10.));
+        assert_eq!(
+            case.viewport
+                .inner
+                .horizontal_rail
+                .get_base()
+                .world_bounds(),
+            Bounds::new(10., 230., 520., 240.)
+        );
+        let first = provider.0.geometries.borrow()[&ids.borrow()[0]].clone();
+        let first_left = |ctx: &BuildContext| {
+            let row = first.snapshot(ctx.tree).unwrap().unwrap();
+            row.transform.transform_rect_bbox(row.border_box).x0
+        };
+        assert_eq!(first_left(ctx), -122.);
+
+        horizontal.scroll_by(-51.).unwrap();
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(case.viewport.horizontal_position(), -51.);
+        assert_eq!(first_left(ctx), -71.);
+
+        first_min_width.set(LengthPercentageAuto::length(590.));
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(case.viewport.horizontal_position(), -51.);
+        assert_eq!(first_left(ctx), -31.);
+
+        first_min_width.set(LengthPercentageAuto::length(530.));
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(case.viewport.horizontal_position(), -32.);
+        assert_eq!(first_left(ctx), 10.);
+
+        direction.set(Direction::Ltr);
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(case.viewport.horizontal_position(), 0.);
+        assert_eq!(case.viewport.position(), 362.);
+        assert_eq!(first_left(ctx), 12.);
+        let vertical = case.viewport.inner.rail.get_base().world_bounds();
+        assert_eq!((vertical.x0, vertical.x1), (510., 520.));
+        assert_eq!(
+            case.viewport.inner.body.clip.get().unwrap().rect,
+            Bounds::new(0., 0., 510., 230.)
+        );
+    });
+}
+
+#[test]
 fn switching_providers_hides_stale_content_until_the_new_opening_is_presented() {
     with_build_context(|ctx| {
         let Fixture { mut case, .. } = fixture(ctx);

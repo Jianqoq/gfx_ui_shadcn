@@ -66,6 +66,15 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["add", "-p", "app", "button", "card", "dialog"],
     ));
+    success(installed(root, &["add", "-p", "app", "message-scroller"]));
+    assert!(
+        app.join("src/widgets/message_scroller/viewport/measure.rs")
+            .is_file()
+    );
+    assert!(
+        !app.join("src/widgets/message_scroller/viewport/tests.rs")
+            .exists()
+    );
     // Incrementally adding every available component also exercises macro-based aliases,
     // anchored popups and shared helper paths under the non-default namespace.
     let registry = Registry::load().unwrap();
@@ -90,7 +99,8 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
-use gfx_ui::{build::Widget, testing::with_build_context, macros::component, elements::Rect};
+use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
+use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents}};
 #[component(hierarchy:root {form {input}})]
 struct NativeForm {
@@ -98,9 +108,44 @@ struct NativeForm {
     #[child] form:Form,
     #[child] input:Input,
 }
+#[component(hierarchy:root {viewport end})]
+struct NativeTranscript {
+    #[child] root:MessageScroller,
+    #[child] viewport:MessageScrollerViewport,
+    #[child] end:MessageScrollerButton,
+}
+fn verify_transcript(ctx: &mut BuildContext, theme: &Theme) {
+    let mut transcript = NativeTranscript::build(ctx).unwrap();
+    transcript.root.width(px(200.)).height(px(88.));
+    let provider = MessageScrollerProvider::new(ctx, transcript.root.as_ref(), Default::default()).unwrap();
+    transcript.root.apply(ctx, &provider).unwrap();
+    transcript.viewport.apply(ctx, theme, &provider).unwrap();
+    transcript.viewport.inline_direction(gfx_ui::lib::taffy::Direction::Rtl);
+    transcript.viewport.content_mut().apply(ctx, &provider).unwrap();
+    for name in ["entry", "latest"] {
+        let row_provider = provider.clone();
+        transcript.viewport.content_mut().root.handle().push_with::<MessageScrollerItem,_>(move |row, ctx| {
+            row.apply(ctx, &row_provider, MessageScrollerItemProps { message_id: Some(name.into()), ..Default::default() })?;
+            row.root.height(px(96.));
+            Ok(())
+        }).unwrap();
+    }
+    transcript.end.configure(ctx, theme, &provider, Default::default(), None).unwrap();
+    let visibility = provider.visibility().unwrap();
+    settled_semantic_snapshot(transcript.as_mut(), ctx, (200., 88.)).unwrap();
+    assert_eq!(transcript.viewport.position(), 104.);
+    assert_eq!(visibility.snapshot().unwrap().visible_message_ids, ["latest"]);
+    assert!(provider.scrollable().unwrap().start);
+    assert!(provider.scroll_to_start(Behavior::Instant).unwrap());
+    settled_semantic_snapshot(transcript.as_mut(), ctx, (200., 88.)).unwrap();
+    assert_eq!(transcript.viewport.position(), 0.);
+    assert_eq!(visibility.snapshot().unwrap().visible_message_ids, ["entry"]);
+    assert!(provider.scrollable().unwrap().end);
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
+        verify_transcript(ctx, &theme);
         let mut button = Button::build(ctx).unwrap();
         button.configure(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default()).unwrap();
         let mut card = Card::build(ctx).unwrap();

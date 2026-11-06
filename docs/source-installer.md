@@ -81,8 +81,10 @@ non-default library crate types, and renderer type imports versus the renderer n
 
 The integration test invokes the actual Cargo external command in an independent workspace,
 uses a custom namespace, adds Button/Card/Dialog and then every available native component,
-compiles the consumer with `-D warnings`, and runs its native build/lifetime assertions. It
-also checks that another workspace package and locally modified source are preserved. A
+compiles the consumer with `-D warnings`, and runs its native build/lifetime assertions.
+The consumer builds the installed Message Scroller as an RTL transcript and checks its measured
+scroll position, commands and visibility state. The test also checks that another workspace package
+and locally modified source are preserved. A
 separate reusable consumer target directory avoids waiting on the parent Cargo build lock.
 The offline consumer compile expects the renderer's dependencies to be present in Cargo's
 cache, as they are after building the full workspace. Platform shader-tool prerequisites are

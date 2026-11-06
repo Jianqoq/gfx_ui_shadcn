@@ -25,15 +25,16 @@ use gfx_ui::{
     layout::StyleExt,
     lib::{
         peniko::kurbo::Affine,
-        taffy::{Display, Overflow},
+        taffy::{Direction, Display, Overflow},
     },
     macros::{WidgetTrace, component},
     prelude::*,
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
-    var::{State, StateCell},
+    var::{State, StateCell, VarCellArg},
 };
 use gutter::HorizontalGutter;
+use measure::InlineRange;
 use motion::ScrollMotion;
 use std::{
     cell::RefCell,
@@ -66,6 +67,7 @@ pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrol
     reading: data::Reading,
     geometry: GeometryHandle,
     position: StateCell<f32>,
+    inline_range: StateCell<InlineRange>,
     hovered: StateCell<bool>,
     pointer: gfx_ui::interaction::PointerObserver,
     buttons: gfx_ui::interaction::PointerButtonObserver,
@@ -156,11 +158,17 @@ fn build<C: Widget + StyleExt + 'static>(
             });
         bindings.on_retire(move || drop(watch));
         let vertical = position.clone();
+        let inline_range = StateCell::new(InlineRange::default());
+        let range = inline_range.clone();
         inner.body.inner.root.translate(&bindings.cell(
-            [horizontal.dependency(), vertical.dependency()],
+            [
+                horizontal.dependency(),
+                vertical.dependency(),
+                range.dependency(),
+            ],
             move || {
                 Affine::translate((
-                    -f64::from(horizontal.get_val()),
+                    -f64::from(range.get_val().position(horizontal.get_val())),
                     -f64::from(vertical.get_val()),
                 ))
             },
@@ -209,6 +217,7 @@ fn build<C: Widget + StyleExt + 'static>(
             reading,
             geometry,
             position,
+            inline_range,
             hovered,
             pointer,
             buttons,
@@ -315,9 +324,27 @@ impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
     pub fn position(&self) -> f32 {
         self.inner.rail.controller().logical_offset()
     }
-    /// Physical horizontal position, independent from the transcript's vertical commands.
+    /// Horizontal position from inline start. This is negative while scrolling left in RTL.
     pub fn horizontal_position(&self) -> f32 {
-        self.inner.horizontal_rail.controller().logical_offset()
+        self.inline_range
+            .get_val()
+            .position(self.inner.horizontal_rail.controller().logical_offset())
+    }
+    /// Set the viewport and content flow direction. Caller-owned descendant layout and text
+    /// retain their own native direction settings.
+    pub fn inline_direction<'a>(
+        &mut self,
+        direction: impl Into<VarCellArg<'a, Direction>>,
+    ) -> &mut Self {
+        let direction = direction.into();
+        let argument = || match direction {
+            VarCellArg::Value(value) => VarCellArg::Value(value),
+            VarCellArg::State(source) => VarCellArg::State(source),
+        };
+        self.inner.root.layout_direction(argument());
+        self.inner.body.inner.root.layout_direction(argument());
+        self.inner.body.inner.content.layout_direction(direction);
+        self
     }
     pub fn client_size(&self) -> (f32, f32) {
         (

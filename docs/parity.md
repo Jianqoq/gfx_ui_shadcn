@@ -274,7 +274,7 @@ component to verified parity.
 | label | in_progress | src/label.rs | 3 | 6 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | pending |  | 0 | 0 |
-| message-scroller | pending |  | 0 | 0 |
+| message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
 | navigation-menu | pending |  | 0 | 0 |
@@ -976,3 +976,11 @@ and original-size paired frames. The preview's disabled pixel-fitting policy cau
 and now has a failed-first pixel regression. Two intrinsic-width extremes and broad fidelity remain open; this entry stays
 in_progress. See [Message](message.md) and its exact
 [comparison report](message-comparison.json). All animation execution remains with gfx_motion.
+
+## Message Scroller
+
+Message Scroller now installs as owned native source and has all six composed parts with native
+commands, scroll-edge state and visibility subscriptions. The LTR and RTL comparison exercises
+measured gutters, signed offsets, overflow clipping and real keyboard, wheel and rail input.
+The inventory now has 47 in progress, 17 pending and zero verified. See [Message Scroller](message-scroller.md)
+for evidence and the remaining text, performance and interaction gates.

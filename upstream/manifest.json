@@ -1331,10 +1331,27 @@
         "useMessageScrollerScrollable",
         "useMessageScrollerVisibility"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/message_scroller.rs",
+      "semantic_tests": [
+        "src/message_scroller/controller/tests.rs",
+        "src/message_scroller/controller/browser_tests.rs",
+        "src/message_scroller/geometry/tests.rs",
+        "src/message_scroller/native_tests.rs",
+        "src/message_scroller/viewport/tests.rs",
+        "src/message_scroller/button/tests.rs",
+        "cli/tests/source_install.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-message-scroller-nova-light-horizontal-wheel.png",
+        "docs/screenshots/native-message-scroller-nova-light-horizontal-rtl-wheel.png",
+        "docs/screenshots/native-message-scroller-nova-dark-horizontal-wheel.png",
+        "docs/screenshots/native-message-scroller-nova-dark-horizontal-rtl-wheel.png",
+        "docs/screenshots/native-message-scroller-vega-light-horizontal-wheel.png",
+        "docs/screenshots/native-message-scroller-vega-light-horizontal-rtl-wheel.png",
+        "docs/screenshots/native-message-scroller-vega-dark-horizontal-wheel.png",
+        "docs/screenshots/native-message-scroller-vega-dark-horizontal-rtl-wheel.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

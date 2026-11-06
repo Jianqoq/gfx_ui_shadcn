@@ -143,7 +143,8 @@ def compare(reports):
             name = phase["name"]
             native, browser = actual[name]["snapshot"], phase["snapshot"]
             label = f"{report['style']}/{report['mode']}/{name}"
-            for key in ("scrollTop", "scrollLeft", "scrollWidth", "scrollHeight", "clientWidth", "clientHeight"):
+            assert native["direction"] == browser["direction"], f"{label}: direction mismatch"
+            for key in ("scrollTop", "scrollLeft", "scrollWidth", "scrollHeight", "clientLeft", "clientWidth", "clientHeight"):
                 assert abs(native[key] - browser[key]) <= .025, f"{label}/{key}: {native[key]} != {browser[key]}"
             assert native["uncontainedWheel"] == 0, f"{label}: viewport leaked wheel input to its ancestor"
             check_box({box["name"]: box for box in native["boxes"]}, "row-m1", browser["row"], label)
@@ -181,7 +182,7 @@ def main():
         files += sorted(p for p in (ROOT / "src/message_scroller").rglob("*.rs") if p.name != "tests.rs" and not p.name.endswith("_tests.rs"))
         files += [ROOT / "examples/message_scroller.rs", ROOT / "examples/message_scroller/capture.rs", ROOT / "examples/support/message_scroller_fixture.rs"]
         document = {"full_component_parity": False,
-                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Horizontal overflow, native input and resize are compared in LTR. Full raster, RTL and long transcript performance remain open.",
+                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Horizontal overflow, native input and resize are compared in LTR and RTL. Full raster and long transcript performance remain open.",
                     "source_fixture_sha256": sha(SOURCE), "button_fixture_sha256": sha(BUTTON_SOURCE),
                     "horizontal_fixture_sha256": sha(HORIZONTAL_SOURCE),
                     "native_sources": {p.relative_to(ROOT).as_posix(): sha(p) for p in files},

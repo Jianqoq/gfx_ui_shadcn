@@ -81,6 +81,40 @@ async fn horizontal(ui: &UiAutomation, phases: &mut Vec<Value>) -> anyhow::Resul
     horizontal_phase(ui, "horizontal-fit", 0., phases).await?;
     shift_wheel(ui, (190., 130.), 1.).await?;
     horizontal_phase(ui, "horizontal-shift-without-overflow", 0., phases).await?;
+    rtl(ui, phases).await
+}
+
+async fn rtl(ui: &UiAutomation, phases: &mut Vec<Value>) -> anyhow::Result<()> {
+    ui.invoke_command("scroller.inline-rtl").await?;
+    for (width, name) in [
+        ("horizontal-exact", "horizontal-rtl-exact"),
+        ("horizontal-one", "horizontal-rtl-one"),
+        ("horizontal-wide", "horizontal-rtl-wide"),
+    ] {
+        ui.invoke_command(format!("scroller.{width}")).await?;
+        horizontal_phase(ui, name, 0., phases).await?;
+    }
+    ui.find_by_id("scroller-viewport").await?.focus().await?;
+    ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;
+    horizontal_phase(ui, "horizontal-rtl-key-leading-edge", 0., phases).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowLeft)).await?;
+    horizontal_phase(ui, "horizontal-rtl-key", -40., phases).await?;
+    ui.move_mouse((190., 130.)).await?;
+    ui.scroll(1., 0.).await?;
+    horizontal_phase(ui, "horizontal-rtl-wheel", -91., phases).await?;
+    shift_wheel(ui, (190., 130.), 1.).await?;
+    horizontal_phase(ui, "horizontal-rtl-end", -132., phases).await?;
+    ui.drag((230., 259.), (400., 259.), 8).await?;
+    horizontal_phase(ui, "horizontal-rtl-drag", 0., phases).await?;
+    shift_wheel(ui, (29., 130.), 1.).await?;
+    horizontal_phase(ui, "horizontal-rtl-shift-on-rail", -51., phases).await?;
+    ui.invoke_command("scroller.horizontal-shrink").await?;
+    horizontal_phase(ui, "horizontal-rtl-resize", -51., phases).await?;
+    ui.invoke_command("scroller.horizontal-clamp").await?;
+    horizontal_phase(ui, "horizontal-rtl-clamp", -32., phases).await?;
+    ui.invoke_command("scroller.inline-ltr").await?;
+    horizontal_phase(ui, "horizontal-rtl-back-to-ltr", 0., phases).await?;
+    ui.invoke_command("scroller.horizontal-fit").await?;
     Ok(())
 }
 

@@ -1,8 +1,8 @@
 # Message Scroller native port
 
-The native Provider, Root, Viewport, Content, Item and Button are available in the crate.
-The source installer inventory still lists Message Scroller as pending while its remaining
-viewport behavior and acceptance work are open.
+The native Provider, Root, Viewport, Content, Item and Button are available in the crate
+and through `cargo gfx-ui-shadcn add message-scroller`. The registry tracks the component as
+in progress while broader visual, behavior and performance acceptance continues.
 
 The Base registry wrapper imports @shadcn/react/message-scroller. The package at the same
 immutable registry commit is @shadcn/react 0.3.1. Its exact Message Scroller implementation,
@@ -344,9 +344,50 @@ The component tests cover one-pixel overflow, range growth, range collapse, and 
 bar with no vertical overflow. See the [browser oracle](../tests/fixtures/message-scroller-horizontal-browser.json)
 and [native report](message-scroller-viewport-native.json).
 
-The final build on renderer f5ddbf07 passed 935 workspace release tests with five existing
+The LTR build on renderer f5ddbf07 passed 935 workspace release tests with five existing
 ignores, format and strict all-target Clippy. Four real native windows archived 132 original
 frames, including 48 horizontal comparisons.
 
-RTL, platform scrollbar raster parity, long-transcript performance and broader interaction
-acceptance remain open. Source installation remains pending.
+## RTL scrolling and source installation
+
+MessageScrollerViewport::inline_direction binds the existing Taffy direction on the Viewport,
+private frame and Content. Taffy resolves the measured left gutter and the alignment of
+oversized rows. The viewport clips content to that measured client rectangle. Both native
+scrollbars move into the measured strips and leave the bottom-left corner free in RTL.
+Caller-authored descendants retain their native layout and text direction settings.
+
+Previously both rail placement and body translation assumed a left-hand scroll origin.
+In RTL the browser starts at the right and reports a negative scrollLeft while scrolling
+toward the left. The rail and native drag retain physical coordinates from the left.
+The component subtracts the current inline origin when it exposes and projects that
+position. Resizing preserves the signed scroll position and clamps it to the new measured
+range. Changing direction clamps the previous signed position to the new inline start.
+Physical wheel, keyboard and drag commands continue to use the shared native controllers.
+See the [CSSOM View scrollLeft rules](https://drafts.csswg.org/cssom-view/#dom-element-scrollleft).
+
+The trusted Chromium run and native windows compare both directions across the four
+themes. The RTL cases cover the one-pixel threshold, arrows, wheel, Shift+wheel over
+the left rail, native thumb drag, range shrink, clamping and live direction changes.
+The native unit regression also checks the actual client clip and both rail rectangles.
+
+The source installer copies the six native parts with their controller, geometry, input,
+Motion and subscription support. Its integration test installs the component through
+the Cargo subcommand into a separate application, builds it under a custom namespace,
+and exercises both scroll commands and visible-row state on the installed composition.
+The pinned export count, native module, semantic tests and visual evidence are tracked
+in the [registry](../upstream/manifest.json).
+
+The four final windows archive 180 original frames, including 48 LTR and 48 RTL horizontal
+comparisons. The release workspace passed 936 tests with five existing ignores.
+
+### Remaining browser visibility boundary
+
+In the pinned Chromium fixture, set the Root height to 64px and the Content bottom padding to
+0px, then invoke End. The reported scroll position is 516px. The last row's bottom and the
+64px reading line both land at y=88px. The browser's IntersectionObserver includes m8 at
+this exact contact with zero intersection area. Native layout currently follows the source's
+strict rect fallback, so the visible list excludes that row. Geometry and installer scenarios
+exercise other positions while this observer boundary remains open.
+
+Platform scrollbar raster parity, descendant text-direction parity with the official text
+dependency, long-transcript performance and broader interaction acceptance remain open.
