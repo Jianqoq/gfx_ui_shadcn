@@ -5,6 +5,7 @@ mod skin;
 pub use crate::style::Variant as BadgeVariant;
 use crate::{
     data,
+    source_whitespace::collapse_inline_literal,
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
@@ -75,7 +76,9 @@ impl Badge {
                 ..Default::default()
             },
         )?;
-        self.label.text(props.label.to_owned());
+        let label = collapse_inline_literal(props.label);
+        let has_label = !label.is_empty();
+        self.label.text(label).visible(has_label);
         self.icon_attributes.set_if_changed(if document.is_some() {
             BadgeIconEdge::Start.attributes()
         } else {

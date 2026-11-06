@@ -91,8 +91,26 @@ def scoped_decoration(stem, reference, actual):
             assert max(abs(a - b) for a, b in zip(native, browser)) <= 2, (stem, identifier, strokes)
 
 
+def literal_layout(stem, expected, actual):
+    identifier = expected["id"]
+    assert len(expected["textBounds"]) <= 1, (stem, identifier, "browser label wrapped")
+    delta = [box_delta(actual[identifier]["box"], expected["box"])]
+    for suffix, box in (("icon", expected["icon"]),
+                        ("label", next(iter(expected["textBounds"]), None))):
+        node = actual.get(f"{identifier}-{suffix}")
+        if box is None:
+            assert node is None, (stem, identifier, suffix, "unexpected layout item")
+        else:
+            assert node is not None, (stem, identifier, suffix, "missing layout item")
+            if suffix == "label":
+                assert node["box"]["height"] == 16, (stem, identifier, "native label wrapped")
+            delta.append(box_delta(node["box"], box))
+    assert max(delta) < 0.08, (stem, identifier, delta, expected)
+    return delta
+
+
 maximum = 0.0
-boxes = samples = tabs = 0
+boxes = samples = tabs = literals = 0
 for report in read_json(ORACLE)["reports"]:
     stem = f"{report['style']}-{report['mode']}"
     reference = {row["id"]: row["box"] for row in report["initial"]}
@@ -105,6 +123,12 @@ for report in read_json(ORACLE)["reports"]:
         assert delta < 0.08, (stem, identifier, delta, actual[identifier]["box"], box)
         maximum = max(maximum, delta)
         boxes += 1
+
+    for expected in report["literals"]:
+        delta = literal_layout(stem, expected, actual)
+        maximum = max(maximum, *delta)
+        boxes += len(delta)
+        literals += 1
 
     interaction = read_json(ROOT / f"native-badges-{stem}-interaction.json")
     order = [row["id"] for row in report["focus"]]
@@ -127,6 +151,11 @@ for report in read_json(ORACLE)["reports"]:
     clip = reference["clipped"]
     points.extend([(round(clip["x"] - 3), center(clip)[1]),
                    (round(clip["x"] + clip["width"] + 3), center(clip)[1])])
+    for expected in report["literals"]:
+        _, y = center(expected["box"])
+        points.append((round(expected["box"]["x"] + 4), y))
+        if expected["icon"]:
+            points.append(center(expected["icon"]))
     samples += check_pixels(stem, points)
     for identifier in HOVER_FRAMES:
         box = reference[identifier]
@@ -140,4 +169,5 @@ for report in read_json(ORACLE)["reports"]:
     samples += check_pixels(f"{stem}-live", [(x + dx, y + dy) for dx in range(3, 9) for dy in (0, 1)])
 
 print(f"{boxes} Badge boxes, {tabs} Tab stops, and {samples} structural paint samples match")
+print(f"{literals} literal text and icon configurations match")
 print(f"Maximum layout difference {maximum:.6f}px")

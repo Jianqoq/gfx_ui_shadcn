@@ -1,6 +1,8 @@
 //! Native acceptance of the same authored parts and render roots as the installed browser scene.
 use gfx_ui_shadcn::{
-    badge::{BadgeIcon, BadgeIconEdge, BadgeRender, BadgeRenderProps, BadgeVariant},
+    badge::{
+        Badge, BadgeIcon, BadgeIconEdge, BadgeProps, BadgeRender, BadgeRenderProps, BadgeVariant,
+    },
     data::{Attributes, DataAttributes},
     gfx_ui::{
         Brush, Color,
@@ -15,6 +17,7 @@ use gfx_ui_shadcn::{
         text::TextStyle,
         var::{State, StateCell},
     },
+    prose::TextNode,
     theme::Theme,
 };
 
@@ -27,6 +30,29 @@ pub const VARIANTS: [(&str, BadgeVariant); 6] = [
     ("ghost", BadgeVariant::Ghost),
     ("link", BadgeVariant::Link),
 ];
+
+pub struct LiteralCase {
+    pub id: String,
+    pub label: String,
+    pub icon: bool,
+    pub composed: bool,
+}
+
+pub fn literal_cases() -> Vec<LiteralCase> {
+    let cases: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../tests/fixtures/badge-literal-cases.json"
+    ))
+    .unwrap();
+    cases
+        .into_iter()
+        .map(|case| LiteralCase {
+            id: case["id"].as_str().unwrap().to_owned(),
+            label: case["label"].as_str().unwrap().to_owned(),
+            icon: case["icon"].as_bool().unwrap(),
+            composed: case["composed"].as_bool().unwrap_or_default(),
+        })
+        .collect()
+}
 
 #[derive(Clone)]
 pub struct SceneState {
@@ -308,6 +334,53 @@ fn append_decoration(parent: &DynChildrenHandle, theme: &Theme) -> anyhow::Resul
     Ok(())
 }
 
+fn append_literals(parent: &DynChildrenHandle, theme: &Theme) -> anyhow::Result<()> {
+    for case in literal_cases() {
+        let theme = theme.clone();
+        let label_id = format!("{}-label", case.id);
+        let icon_id = format!("{}-icon", case.id);
+        if case.composed {
+            parent.push_with::<BadgeRender, _>(move |badge, ctx| {
+                badge.configure(ctx, &theme, BadgeRenderProps::default())?;
+                badge.automation_id(case.id);
+                let children = badge.root.handle();
+                if case.icon {
+                    children
+                        .push_with::<BadgeIcon, _>(move |icon, ctx| {
+                            icon.configure(ctx, ICON, BadgeIconEdge::Start)?;
+                            icon.automation_id(icon_id);
+                            Ok(())
+                        })
+                        .map_err(anyhow::Error::from)?;
+                }
+                children
+                    .push_with::<TextNode, _>(move |label, _| {
+                        label.automation_id(label_id);
+                        label.set_text(case.label)
+                    })
+                    .map_err(anyhow::Error::from)?;
+                Ok(())
+            })?;
+        } else {
+            parent.push_with::<Badge, _>(move |badge, _| {
+                badge.configure(
+                    &theme,
+                    BadgeProps {
+                        label: &case.label,
+                        icon: case.icon.then_some(ICON),
+                        ..Default::default()
+                    },
+                )?;
+                badge.automation_id(case.id);
+                badge.label.automation_id(label_id);
+                badge.icon.automation_id(icon_id);
+                Ok(())
+            })?;
+        }
+    }
+    Ok(())
+}
+
 pub fn populate(
     root: &mut DynChildren,
     ctx: &mut BuildContext,
@@ -482,6 +555,10 @@ pub fn populate(
             },
         )?;
         append_decoration(row, &colors).map_err(Into::into)
+    })?;
+    let colors = theme.clone();
+    row(&root.handle(), move |row, _| {
+        append_literals(row, &colors).map_err(Into::into)
     })?;
     Ok(())
 }

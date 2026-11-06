@@ -114,8 +114,8 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 The Badge recipe applies directly to a caller's native root and retains the
 convenience label and SVG API. The Nova and Vega comparison covers six variants,
 passive, anchor and button roots, raw and aliased SVGs, both icon edges, RTL, invalid
-state, unwrapped clipping, in-flow Link decoration with originating color, actual focus outlines
-and live padding and radius transitions.
+state, unwrapped clipping, in-flow Link decoration with originating color, anonymous literal
+whitespace and icon-only layout, actual focus outlines and live padding and radius transitions.
 [Badge evidence and remaining work](badge.md)
 
 ## Ratio containers and keyboard hints

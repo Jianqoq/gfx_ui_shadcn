@@ -1,6 +1,5 @@
 //! A literal source text sequence with one native text layout owner.
-use super::{InlineContent, InlineNode};
-use crate::data::Provider;
+use crate::{data::Provider, source_whitespace::collapse_inline_literal};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Text,
@@ -29,12 +28,12 @@ impl TextNode {
     }
 
     pub fn set_text(&mut self, text: impl Into<String>) -> gfx_ui::errors::Result<()> {
-        let content = InlineContent::new([InlineNode::text(text)])?;
-        let text = content.text().to_owned();
+        let text = collapse_inline_literal(&text.into());
+        let has_text = !text.is_empty();
         self.root
             .text(text.clone())
             .accessible_name(text)
-            .visible(!content.is_empty());
+            .visible(has_text);
         Ok(())
     }
 }

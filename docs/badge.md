@@ -55,6 +55,14 @@ Chromium's two-band automatic outline share the real painted surface.
 
 ## Layout and input invariants
 
+`BadgeProps::label` and the composable `TextNode` share one anonymous inline
+formatter. Ordinary runs of spaces, tabs and line breaks collapse. Nonbreaking
+spaces retain their width and a line feed adjacent to a zero-width space
+disappears. A whitespace-only run removes the label from native layout, so
+the default Badge is 18×20 empty and 28×20 with only a marked leading icon.
+Reconfiguration keeps the Badge, label and SVG owners while changing the
+displayed label and its presence. [CSS white space processing](https://www.w3.org/TR/css-text-3/#white-space-processing)
+
 The former fixed Badge stretched in a 280px column. The root now uses
 fit-content width and preserves the 20px border box, 4px gap, rounded clip,
 nonshrinking layout and unwrapped text. Caller-authored widths and ordinary
@@ -87,11 +95,17 @@ builds the native scenario. Run it with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova`
 or `vega`, and `SHADCN_MODE=light` or `dark`.
 `python tools/compare_badges.py artifacts` compares actual layouts, keyboard
 order, hover paint, underline placement, focus layers and the live Badge.
-The four actual windows match 240 layout boxes within 0.047 logical pixels,
-32 Tab stops and 156 structural paint samples. Each captures an in-flight
+The four actual windows match 336 layout boxes within 0.047 logical pixels,
+32 Tab stops and 228 structural paint samples, including 48 literal text and
+icon configurations. Each captures an in-flight
 padding width between the original and final boxes.
 `tests/badge.rs` checks recipe endpoints, invalid and focus semantics, fit-content
-layout, atomic icon failure, and retired-owner rejection.
+layout, literal whitespace and label presence, atomic icon failure, and
+retired-owner rejection. The same literal cases are consumed by the
+browser and both native composition paths.
+
+[Native literal text](screenshots/native-badges-nova-light-literals.png) ·
+[Chromium literal text](screenshots/browser-badges-nova-light-literals.png)
 
 [Native focus](screenshots/native-badges-nova-dark-focus.png) ·
 [Chromium focus](screenshots/browser-badges-nova-dark-focus.png)
@@ -117,5 +131,8 @@ reparenting.
 [Native underline comparison](screenshots/native-badges-nova-light-decoration-hover.png) ·
 [Chromium underline comparison](screenshots/browser-badges-nova-light-decoration-hover.png)
 
-The verification covers the default installed themes on Windows. Broader
-typography, complex inline formatting and raster review remain open.
+The verification covers the default installed themes on Windows. In a Chromium
+pointer probe, dragging across the passive Badge selected its text. The same
+standard drag in the anchor and button fixture cases produced no selected text.
+Matching those selection interactions, broader typography, complex inline
+formatting and raster review remain open.

@@ -87,6 +87,85 @@ fn label_badge_fits_its_content_in_a_stretching_column() {
 }
 
 #[test]
+fn retained_badge_matches_literal_text_and_icon_placement_in_the_browser() {
+    use gfx_ui_shadcn::gfx_ui::motion::MotionPolicy;
+
+    for report in oracle()["reports"].as_array().unwrap() {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let theme = Theme::new(mode(report), style(report));
+            theme.motion.set(MotionPolicy::Instant);
+            let mut scene = Column::build(ctx).unwrap();
+            scene.column.width(px(280.0)).flex_direction(flex_column());
+            scene.badge.label.automation_id("literal-label");
+            let owner = scene.badge.id();
+            let label = scene.badge.label.id();
+            let icon = scene.badge.icon.id();
+
+            for case in fixture::literal_cases()
+                .into_iter()
+                .filter(|case| !case.composed)
+            {
+                let id = case.id.as_str();
+                let expected = report["literals"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|entry| entry["id"] == id)
+                    .unwrap();
+                scene
+                    .badge
+                    .configure(
+                        &theme,
+                        BadgeProps {
+                            label: &case.label,
+                            icon: case.icon.then_some(ICON),
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+                let view = frames::idle(scene.as_mut(), ctx, (320.0, 100.0)).unwrap();
+                let size = ctx.tree.size(owner).unwrap();
+                let width = expected["box"]["width"].as_f64().unwrap();
+                assert!(
+                    (f64::from(size.0) - width).abs() < 0.06,
+                    "{id}: native width {} vs browser {width}",
+                    size.0
+                );
+                assert_eq!(size.1, 20.0);
+                let text = expected["text"].as_str().unwrap();
+                let label_node = view.unique_node_by_automation_id("literal-label");
+                if text.is_empty() {
+                    assert!(label_node.is_none_or(|node| !node.visible), "{id}");
+                } else {
+                    let buffer = scene.badge.label.get_buffer();
+                    assert_eq!(buffer.lines.len(), 1, "{id}");
+                    assert_eq!(buffer.lines[0].text(), text, "{id}");
+                    assert!(label_node.unwrap().visible, "{id}");
+                }
+                if let Some(browser_icon) = expected["icon"].as_object() {
+                    let local = ctx.tree.layout(icon).unwrap();
+                    let left = browser_icon["x"].as_f64().unwrap()
+                        - expected["box"]["x"].as_f64().unwrap();
+                    assert!((f64::from(local.location.x) - left).abs() < 0.06, "{id}");
+                    assert_eq!(ctx.tree.size(icon).unwrap(), (12.0, 12.0), "{id}");
+                } else {
+                    assert_eq!(ctx.tree.size(icon).unwrap(), (0.0, 0.0), "{id}");
+                }
+                assert_eq!(
+                    (
+                        scene.badge.id(),
+                        scene.badge.label.id(),
+                        scene.badge.icon.id()
+                    ),
+                    (owner, label, icon)
+                );
+            }
+        });
+    }
+}
+
+#[test]
 fn badge_render_reconfiguration_retires_inputs_without_replacing_its_host() {
     use gfx_ui_shadcn::gfx_ui::{semantics::SemanticRole, var::StateCell};
 

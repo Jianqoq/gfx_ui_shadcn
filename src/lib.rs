@@ -77,6 +77,7 @@ pub mod sidebar;
 pub mod skeleton;
 pub mod slider;
 pub mod sonner;
+mod source_whitespace;
 pub mod spinner;
 pub mod style;
 pub mod switch;

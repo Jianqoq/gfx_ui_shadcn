@@ -1,0 +1,14 @@
+[
+  { "id": "literal-empty", "label": "", "icon": false },
+  { "id": "literal-whitespace", "label": " \t\r\n ", "icon": false },
+  { "id": "literal-icon", "label": "", "icon": true },
+  { "id": "literal-icon-whitespace", "label": "\t \n\r ", "icon": true },
+  { "id": "literal-form-feed", "label": " \f ", "icon": true },
+  { "id": "literal-baseline", "label": "A B", "icon": false },
+  { "id": "literal-breaks", "label": " \tA\r\n \tB  ", "icon": false },
+  { "id": "literal-nbsp", "label": "A\u00a0\u00a0B", "icon": false },
+  { "id": "literal-nbsp-only", "label": "\u00a0\u00a0", "icon": true },
+  { "id": "literal-zero-width", "label": "A\u200b\nB", "icon": false },
+  { "id": "literal-composed", "label": " A\n B ", "icon": true, "composed": true },
+  { "id": "literal-composed-whitespace", "label": "\t \n", "icon": true, "composed": true }
+]

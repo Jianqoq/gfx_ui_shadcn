@@ -115,6 +115,26 @@ async function read(page, locator) {
   });
 }
 
+async function readLiterals(page) {
+  return page.locator("[data-literal-row] > [data-testid]").evaluateAll(elements => {
+    const box = ({ x, y, width, height }) => ({ x, y, width, height });
+    return elements.map(element => {
+      const node = Array.from(element.childNodes).find(child => child.nodeType === Node.TEXT_NODE);
+      const range = document.createRange();
+      if (node) range.selectNode(node);
+      const rects = node ? Array.from(range.getClientRects()) : [];
+      const icon = element.querySelector("svg");
+      return {
+        id: element.dataset.testid,
+        box: box(element.getBoundingClientRect()),
+        text: element.innerText,
+        textBounds: rects.map(({ x, width }) => ({ x, width })),
+        icon: icon ? box(icon.getBoundingClientRect()) : null,
+      };
+    });
+  });
+}
+
 let browser;
 try {
   await fs.mkdir(artifacts, { recursive: true });
@@ -132,7 +152,20 @@ try {
     await page.waitForFunction(() => typeof window.switchBadgeState === "function");
     await settle(page);
     await verifySvgCascade(page);
-    const initial = await read(page, page.locator('[data-testid]:not([data-testid="state"])'));
+    const initial = await read(page, page.locator(
+      '[data-testid]:not([data-testid="state"], [data-literal-row] *)',
+    ));
+    const literals = await readLiterals(page);
+    const literal = id => literals.find(entry => entry.id === `literal-${id}`);
+    for (const id of ["empty", "whitespace", "icon", "icon-whitespace", "form-feed", "composed-whitespace"]) {
+      assert.equal(literal(id).text, "");
+      assert.deepEqual(literal(id).textBounds, []);
+      assert.equal(literal(id).box.width, literal(id).icon ? 28 : 18);
+    }
+    assert.equal(literal("breaks").text, "A B");
+    assert.equal(literal("breaks").box.width, literal("baseline").box.width);
+    assert.equal(literal("nbsp").text, "A\u00a0\u00a0B");
+    assert.equal(literal("zero-width").text, "A\u200bB");
     const entry = id => initial.find(row => row.id === id);
     for (const variant of variants) {
       assert.equal(entry(`span-${variant}`).box.height, 20);
@@ -197,13 +230,14 @@ try {
     await page.screenshot({ path: path.join(artifacts, `browser-badges-${style}-${mode}-live.png`) });
     assert.ok(await previous.evaluate(node => node === document.querySelector('[data-testid="live"]')));
     assert.deepEqual(errors, []);
-    reports.push({ style, mode, initial, hover, focus, live });
+    reports.push({ style, mode, initial, hover, focus, live, literals });
     await page.close();
   }
   const paths = [
     "upstream/base/badge.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
     "upstream/themes.ts", "reference/generate.mjs", "reference/badges.html",
     "reference/badges.tsx", "reference/capture-badges.mjs", "reference/package-lock.json",
+    "tests/fixtures/badge-literal-cases.json",
     "reference/generated/reference.css", "reference/generated/nova/badge.tsx",
     "reference/generated/vega/badge.tsx", "assets/Inter.ttf",
   ];

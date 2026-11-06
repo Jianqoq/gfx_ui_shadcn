@@ -2,6 +2,7 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 import { Badge } from "./generated/components/badge";
 import { installDocumentTheme } from "./document-theme";
+import literalCases from "../tests/fixtures/badge-literal-cases.json";
 import "./generated/reference.css";
 
 const params = new URLSearchParams(location.search);
@@ -103,6 +104,13 @@ function Scene() {
             Absolute
           </span>
         </Badge>
+      </div>
+      <div data-literal-row style={row}>
+        {literalCases.map(({ id, label, icon }) => (
+          <Badge data-testid={id} key={id}>
+            {icon && <Icon id={`${id}-icon`} edge="inline-start" />}{label}
+          </Badge>
+        ))}
       </div>
       <output data-testid="state" hidden>{clicks}</output>
     </main>

@@ -75,10 +75,11 @@ acceptance remains unverified; these checkpoints do not permit retiring the App'
 ## Literal source text
 
 `TextNode` uses one native Text owner for a consecutive run of literal source strings.
-It follows the same normal whitespace collapse as `InlineText`. Whitespace-only runs
-reserve no flex item or gap. Nonempty runs preserve their native size and accessible text
-and are transparent to source-element edge selectors. Setting new text keeps the same
-native owner.
+It shares the anonymous literal whitespace formatter with Badge. Whitespace-only
+runs reserve no flex item or gap. The formatter preserves nonbreaking spaces and
+uses the installed browser's segment-break treatment next to zero-width spaces.
+Nonempty runs expose their displayed accessible text and remain transparent to
+source-element edge selectors. Setting new text keeps the same native owner.
 
 ## Shared inline text and native anchors
 
