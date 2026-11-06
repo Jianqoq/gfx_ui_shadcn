@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright-core";
 import { createServer } from "vite";
+import { captureVisibility } from "./message-scroller-visibility-cases.mjs";
 
 const root = import.meta.dirname;
 const repo = path.resolve(root, "..");
@@ -154,8 +155,10 @@ try {
         await record("horizontal-rtl-clamp", 542, 230, -32);
         await setDirection("ltr");
         await record("horizontal-rtl-back-to-ltr", 542, 230, 0);
-        reports.push({ style, mode, phases });
-        console.log(`${style}/${mode}: ${phases.length} horizontal states`);
+        await setWidth(486);
+        const visibilityPhases = await captureVisibility(page);
+        reports.push({ style, mode, phases, visibilityPhases });
+        console.log(style + "/" + mode + ": " + phases.length + " horizontal and " + visibilityPhases.length + " visibility states");
       } finally {
         await page.close();
       }
@@ -165,6 +168,7 @@ try {
     "reference/message-scroller.tsx",
     "reference/generated/reference.css",
     "reference/message-scroller.vite.config.mjs",
+    "reference/message-scroller-visibility-cases.mjs",
     "upstream/base/message-scroller.tsx",
     "upstream/shadcn-react-0.3.1/manifest.json",
   ];

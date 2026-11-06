@@ -5,6 +5,7 @@ mod gutter;
 mod input;
 mod measure;
 mod motion;
+mod visibility;
 use super::{
     MessageScrollerContent, MessageScrollerProvider, geometry::SCROLL_POSITION_EPSILON,
     provider::Inner, types::*,

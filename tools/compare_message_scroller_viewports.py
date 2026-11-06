@@ -104,9 +104,9 @@ def compare(reports):
             assert sha(ROOT / relative) == digest, f"Browser source changed: {relative}"
     browsers = {(report["style"], report["mode"]): report for report in oracle["reports"]}
     buttons = {(report["style"], report["mode"]): report for report in button_oracle["reports"]}
-    horizontal = {(report["style"], report["mode"]): report["phases"] for report in horizontal_oracle["reports"]}
+    horizontal = {(report["style"], report["mode"]): report for report in horizontal_oracle["reports"]}
     assert len(reports) == 4 and {(r["style"], r["mode"]) for r in reports} == set(browsers) == set(buttons) == set(horizontal)
-    boxes, comparisons, input_phases, horizontal_comparisons = 0, 0, 0, 0
+    boxes, comparisons, input_phases, horizontal_comparisons, visibility_comparisons = 0, 0, 0, 0, 0
     button_boxes, button_comparisons, fade_pixels, pending_pixels = 0, 0, 0, 0
     for report in reports:
         style_mode = report["style"], report["mode"]
@@ -139,7 +139,7 @@ def compare(reports):
                 check_box(native_boxes, name + "-glyph", browser[direction]["glyph"], native_name)
                 button_boxes += 2
             button_comparisons += 1
-        for phase in horizontal[style_mode]:
+        for phase in horizontal[style_mode]["phases"]:
             name = phase["name"]
             native, browser = actual[name]["snapshot"], phase["snapshot"]
             label = f"{report['style']}/{report['mode']}/{name}"
@@ -149,6 +149,14 @@ def compare(reports):
             assert native["uncontainedWheel"] == 0, f"{label}: viewport leaked wheel input to its ancestor"
             check_box({box["name"]: box for box in native["boxes"]}, "row-m1", browser["row"], label)
             horizontal_comparisons += 1
+        for phase in horizontal[style_mode]["visibilityPhases"]:
+            name = phase["name"]
+            native, browser = actual[name]["snapshot"], phase["snapshot"]
+            label = f"{report['style']}/{report['mode']}/{name}"
+            for key in ("scrollTop", "scrollLeft", "clientLeft", "clientWidth", "clientHeight", "visibility"):
+                assert native[key] == browser[key], f"{label}/{key}: {native[key]} != {browser[key]}"
+            check_box({box["name"]: box for box in native["boxes"]}, "row-" + phase["row"], browser["row"], label)
+            visibility_comparisons += 1
         pending_pixels += check_pending(actual["pending"], "/".join(style_mode))
         for name, distances in (
             ("default", (40, 25, 15, 5, 1)),
@@ -163,6 +171,7 @@ def compare(reports):
     return {"browser_comparisons": comparisons, "compared_boxes": boxes,
             "button_comparisons": button_comparisons, "button_compared_boxes": button_boxes,
             "horizontal_comparisons": horizontal_comparisons,
+            "visibility_comparisons": visibility_comparisons,
             "fade_pixels": fade_pixels, "pending_pixels": pending_pixels,
             "native_input_phases": input_phases,
             "native_motion_completions": len(reports)}
@@ -182,7 +191,7 @@ def main():
         files += sorted(p for p in (ROOT / "src/message_scroller").rglob("*.rs") if p.name != "tests.rs" and not p.name.endswith("_tests.rs"))
         files += [ROOT / "examples/message_scroller.rs", ROOT / "examples/message_scroller/capture.rs", ROOT / "examples/support/message_scroller_fixture.rs"]
         document = {"full_component_parity": False,
-                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Horizontal overflow, native input and resize are compared in LTR and RTL. Full raster and long transcript performance remain open.",
+                    "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Horizontal overflow, native input and resize are compared in LTR and RTL. Visibility at contact, a one-pixel gap and after horizontal reveal uses the actual browser hook. Full raster and long transcript performance remain open.",
                     "source_fixture_sha256": sha(SOURCE), "button_fixture_sha256": sha(BUTTON_SOURCE),
                     "horizontal_fixture_sha256": sha(HORIZONTAL_SOURCE),
                     "native_sources": {p.relative_to(ROOT).as_posix(): sha(p) for p in files},

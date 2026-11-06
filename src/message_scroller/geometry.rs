@@ -150,15 +150,25 @@ impl<K> Layout<K> {
                 && row.top < self.scroll_top + self.viewport_height
         })
     }
-    /// Native layout corresponds to the source's rect-intersection fallback. Evaluate only
-    /// when a visibility consumer exists; callers retain snapshots on unchanged frames.
+    /// Source fallback for a layout without an observer rectangle.
     pub fn visibility(&self, margin: f64, previous_item_peek: f64) -> Visibility {
         let reading_line = self.scroll_top + margin + previous_item_peek;
         let viewport_bottom = self.scroll_top + self.viewport_height;
+        self.visibility_with(margin, previous_item_peek, |_, row| {
+            row.bottom() > reading_line && row.top < viewport_bottom
+        })
+    }
+    pub(super) fn visibility_with(
+        &self,
+        margin: f64,
+        previous_item_peek: f64,
+        mut intersects: impl FnMut(usize, &Row<K>) -> bool,
+    ) -> Visibility {
+        let reading_line = self.scroll_top + margin + previous_item_peek;
         let mut state = Visibility::default();
-        for row in &self.rows {
+        for (index, row) in self.rows.iter().enumerate() {
             let Some(id) = row.identified() else { continue };
-            if row.bottom() > reading_line && row.top < viewport_bottom {
+            if intersects(index, row) {
                 state.visible_message_ids.push(id.to_owned());
             }
             if row.scroll_anchor && row.top <= reading_line + SCROLL_POSITION_EPSILON {

@@ -380,14 +380,40 @@ in the [registry](../upstream/manifest.json).
 The four final windows archive 180 original frames, including 48 LTR and 48 RTL horizontal
 comparisons. The release workspace passed 936 tests with five existing ignores.
 
-### Remaining browser visibility boundary
+## Visible rows use the measured scrollport
 
-In the pinned Chromium fixture, set the Root height to 64px and the Content bottom padding to
-0px, then invoke End. The reported scroll position is 516px. The last row's bottom and the
-64px reading line both land at y=88px. The browser's IntersectionObserver includes m8 at
-this exact contact with zero intersection area. Native layout currently follows the source's
-strict rect fallback, so the visible list excludes that row. Geometry and installer scenarios
-exercise other positions while this observer boundary remains open.
+The former provider computed visible IDs with the strict, vertical-only fallback. In the real
+pinned browser, the observer includes a row touching the reading line or any client edge.
+A one-pixel gap excludes the row. A top margin that consumes the entire viewport height
+collapses the observation rectangle at the reading line. The native viewport now projects
+both scroll offsets through the measured client, applies the reading-line inset and tests
+inclusive rectangle intersections. Current anchor still follows the block-axis reading
+line and authored row order. [Intersection Observer intersection rules](https://www.w3.org/TR/intersection-observer/#dom-intersectionobserverentry-isintersecting)
 
-Platform scrollbar raster parity, descendant text-direction parity with the official text
-dependency, long-transcript performance and broader interaction acceptance remain open.
+The exact original failure is now a native regression. With a 64px viewport and no bottom
+padding, the browser and native viewport both report scrollTop 516px and include m8 where
+its bottom touches the reading line. The regression also exercises a 1px gap, a shorter
+client and the viewport bottom edge. Trusted horizontal input moves a clipped row into view
+without changing the vertical position in either LTR or RTL.
+
+A visibility lease added after a native viewport is active requests a frame and receives
+the next measured snapshot. Commands and setting changes preserve the last snapshot until
+the viewport publishes fresh geometry. Edge callbacks can reconfigure the reading line
+without publishing a stale snapshot calculated from its old settings. With no visibility
+readers, the viewport builds no observation-rectangle list.
+
+A direct transcript row is measured once per viewport update. It supplies the layout
+controller, direct command resolution and the observed rectangle. The secondary command
+table now contains only nested targets, which retain real measured jumps after adoption.
+The layout and subscription regressions exercise this routing without using a timing bound.
+
+The [pinned browser cases](../reference/message-scroller-visibility-cases.mjs) and the
+[native report](message-scroller-viewport-native.json) compare visible IDs, current anchors,
+both scroll offsets, the client rectangle and target bounds. They exercise 40 observer
+states across Nova and Vega in light and dark modes. The final four windows retain 220 native
+frames. The workspace passed 940 release tests, with five existing ignores. Source installation,
+format and strict all-target Clippy passed.
+
+Platform scrollbar raster parity, descendant RTL text, long-transcript performance
+and observer behavior with custom intermediate clips or duplicate registrations remain
+open.

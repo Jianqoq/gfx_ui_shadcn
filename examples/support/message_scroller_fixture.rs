@@ -5,7 +5,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{DynChildrenHandle, GeometryHandle, Rect, Text},
         layout::StyleExt,
-        lib::taffy::{Dimension, Direction, LengthPercentageAuto},
+        lib::taffy::{Dimension, Direction, LengthPercentage, LengthPercentageAuto},
         macros::component,
         prelude::*,
         props::{BorderRadius, BorderWidths},
@@ -32,12 +32,19 @@ fn record(
     Ok(())
 }
 #[derive(Clone)]
+struct ObservedRowStyle {
+    width: StateCell<Dimension>,
+    left: StateCell<LengthPercentageAuto>,
+    right: StateCell<LengthPercentageAuto>,
+}
+#[derive(Clone)]
 struct Rows {
     handle: DynChildrenHandle,
     provider: MessageScrollerProvider,
     theme: Theme,
     boxes: Boxes,
     first_min_width: StateCell<LengthPercentageAuto>,
+    observed: ObservedRowStyle,
 }
 impl Rows {
     fn insert(
@@ -53,6 +60,7 @@ impl Rows {
             self.boxes.clone(),
         );
         let first_min_width = self.first_min_width.clone();
+        let observed = self.observed.clone();
         let setup = move |item: &mut Box<MessageScrollerItem>, ctx: &mut BuildContext| {
             item.apply(
                 ctx,
@@ -65,6 +73,11 @@ impl Rows {
             item.root.height(&height).pad(px(12.));
             if name == "m1" {
                 item.root.min_width(&first_min_width);
+            } else if name == "m7" {
+                item.root
+                    .width(&observed.width)
+                    .margin_left(&observed.left)
+                    .margin_right(&observed.right);
             }
             let tokens = theme.tokens.get_val();
             item.root
@@ -187,7 +200,12 @@ impl Scene {
         } else {
             content.apply(ctx, &provider)?;
         }
-        content.root.pad(px(12.)).gap(px(8.));
+        let padding_bottom = StateCell::new(LengthPercentage::length(12.));
+        content
+            .root
+            .pad(px(12.))
+            .pad_bottom(&padding_bottom)
+            .gap(px(8.));
         let handle = content.root.handle();
         let boxes: Boxes = Default::default();
         record(ctx, &boxes, "content", content)?;
@@ -209,12 +227,18 @@ impl Scene {
             self.end.view_mut().leading.as_mut(),
         )?;
         let first_min_width = StateCell::new(LengthPercentageAuto::auto());
+        let observed = ObservedRowStyle {
+            width: StateCell::new(Dimension::auto()),
+            left: StateCell::new(LengthPercentageAuto::length(0.)),
+            right: StateCell::new(LengthPercentageAuto::length(0.)),
+        };
         let rows = Rows {
             handle,
             provider: provider.clone(),
             theme: theme.clone(),
             boxes: boxes.clone(),
             first_min_width: first_min_width.clone(),
+            observed: observed.clone(),
         };
         for index in 1..=8 {
             rows.insert(
@@ -268,6 +292,45 @@ impl Scene {
                 "Resize the first transcript row",
                 move |event| {
                     width.set(LengthPercentageAuto::length(minimum));
+                    event.request_redraw();
+                    Ok(())
+                },
+            ));
+        }
+        for (name, client, padding) in [
+            ("visibility-reading-edge", 64., 0.),
+            ("visibility-reading-gap", 64., 1.),
+            ("visibility-short-client", 48., 0.),
+            ("visibility-bottom-edge", 84., 12.),
+            ("visibility-restore-height", 240., 12.),
+        ] {
+            let (height, bottom) = (height.clone(), padding_bottom.clone());
+            commands.push(gfx_ui::Command::new(
+                format!("scroller.{name}"),
+                "Resize the observation viewport",
+                move |event| {
+                    height.set(Dimension::length(client));
+                    bottom.set(LengthPercentage::length(padding));
+                    event.request_redraw();
+                    Ok(())
+                },
+            ));
+        }
+        for (name, width, left, right) in [
+            ("visibility-ltr-edge", Dimension::length(40.), 498., 0.),
+            ("visibility-ltr-gap", Dimension::length(40.), 499., 0.),
+            ("visibility-rtl-edge", Dimension::length(40.), 0., 498.),
+            ("visibility-rtl-gap", Dimension::length(40.), 0., 499.),
+            ("visibility-restore-row", Dimension::auto(), 0., 0.),
+        ] {
+            let style = observed.clone();
+            commands.push(gfx_ui::Command::new(
+                format!("scroller.{name}"),
+                "Move the observed row relative to the client edge",
+                move |event| {
+                    style.width.set(width);
+                    style.left.set(LengthPercentageAuto::length(left));
+                    style.right.set(LengthPercentageAuto::length(right));
                     event.request_redraw();
                     Ok(())
                 },

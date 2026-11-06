@@ -108,10 +108,18 @@ impl MessageScrollerProvider {
     }
     pub fn configure(&self, options: Options) -> anyhow::Result<()> {
         self.ensure_alive()?;
-        if self.0.model.borrow().options() == options {
+        let previous = self.0.model.borrow().options();
+        if previous == options {
             return Ok(());
         }
         let request = self.0.model.borrow_mut().set_options(options)?;
+        if self.0.active_viewport.get().is_some()
+            && self.0.visibility_readers.get() > 0
+            && (previous.scroll_margin, previous.previous_item_peek)
+                != (options.scroll_margin, options.previous_item_peek)
+        {
+            self.0.redraw.set(true);
+        }
         self.enqueue(request);
         Ok(())
     }
@@ -154,18 +162,19 @@ impl MessageScrollerProvider {
     }
     pub fn visibility(&self) -> anyhow::Result<MessageScrollerVisibility> {
         self.ensure_alive()?;
+        let readers = self.0.visibility_readers.get();
         self.0
             .visibility_readers
-            .set(
-                self.0
-                    .visibility_readers
-                    .get()
-                    .checked_add(1)
-                    .ok_or_else(|| {
-                        anyhow::anyhow!("Message Scroller visibility subscriptions exhausted")
-                    })?,
-            );
-        self.publish();
+            .set(readers.checked_add(1).ok_or_else(|| {
+                anyhow::anyhow!("Message Scroller visibility subscriptions exhausted")
+            })?);
+        if readers == 0 {
+            if self.0.active_viewport.get().is_some() {
+                self.0.redraw.set(true);
+            } else {
+                self.publish();
+            }
+        }
         Ok(MessageScrollerVisibility(self.clone()))
     }
     pub(super) fn enqueue(&self, request: Option<ScrollRequest>) {
@@ -175,12 +184,28 @@ impl MessageScrollerProvider {
         }
         self.publish();
     }
-    pub(super) fn publish_viewport(&self) {
-        // A controller can decide the opening before its requested offset is installed.
-        // Commands and new subscribers must not reveal that uncommitted presentation.
-        let pending = self.0.model.borrow().pending_default();
+    pub(super) fn publish_viewport(&self, visibility: Option<Visibility>) {
+        // Only a settled viewport can publish this geometry. Commands and new subscribers
+        // can update edges while a measured layout is still waiting on its scroll effect.
+        let viewport = self.0.active_viewport.get();
+        let (pending, options) = {
+            let model = self.0.model.borrow();
+            (model.pending_default(), model.options())
+        };
         self.0.pending_default.set_if_changed(pending);
         self.publish();
+        if let Some(visibility) = visibility
+            && self.0.alive.get()
+            && self.0.active_viewport.get() == viewport
+            && self.0.visibility_readers.get() > 0
+        {
+            let current = self.0.model.borrow().options();
+            if (current.scroll_margin, current.previous_item_peek)
+                == (options.scroll_margin, options.previous_item_peek)
+            {
+                self.0.visibility.set_if_changed(visibility);
+            }
+        }
     }
     pub(super) fn publish(&self) {
         let generation = self.0.publication.get().wrapping_add(1);
@@ -190,11 +215,13 @@ impl MessageScrollerProvider {
         let (edges, visibility) = {
             let model = self.0.model.borrow();
             let options = model.options();
-            let visibility = (self.0.visibility_readers.get() > 0).then(|| {
-                model.layout().map_or_else(Visibility::default, |layout| {
-                    layout.visibility(options.scroll_margin, options.previous_item_peek)
-                })
-            });
+            let visibility = (self.0.active_viewport.get().is_none()
+                && self.0.visibility_readers.get() > 0)
+                .then(|| {
+                    model.layout().map_or_else(Visibility::default, |layout| {
+                        layout.visibility(options.scroll_margin, options.previous_item_peek)
+                    })
+                });
             (model.scrollable(), visibility)
         };
         self.0.edges.set_if_changed(edges);

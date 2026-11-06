@@ -118,6 +118,47 @@ async fn rtl(ui: &UiAutomation, phases: &mut Vec<Value>) -> anyhow::Result<()> {
     Ok(())
 }
 
+async fn visibility(ui: &UiAutomation, phases: &mut Vec<Value>) -> anyhow::Result<()> {
+    for (name, command, position) in [
+        ("visibility-reading-edge", "scroller.end", 516.),
+        ("visibility-reading-gap", "scroller.end", 517.),
+        ("visibility-short-client", "scroller.end", 532.),
+        ("visibility-bottom-edge", "scroller.start", 0.),
+    ] {
+        ui.invoke_command(format!("scroller.{name}")).await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        ui.invoke_command(command).await?;
+        phase(ui, name, position, phases).await?;
+    }
+
+    ui.invoke_command("scroller.visibility-restore-height")
+        .await?;
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    ui.invoke_command("scroller.end").await?;
+    // The vertical End request must be presented before the row reserves a bottom gutter.
+    let baseline = read(ui).await?;
+    anyhow::ensure!(
+        baseline["scrollTop"] == 352. && baseline["clientHeight"] == 240.,
+        "The observation viewport did not settle before horizontal overflow"
+    );
+    for (direction, delta) in [("ltr", -1.), ("rtl", 1.)] {
+        ui.invoke_command(format!("scroller.inline-{direction}"))
+            .await?;
+        for edge in ["edge", "gap"] {
+            let name = format!("visibility-{direction}-{edge}");
+            ui.invoke_command(format!("scroller.{name}")).await?;
+            phase(ui, &name, 352., phases).await?;
+        }
+        ui.move_mouse((190., 130.)).await?;
+        ui.scroll(delta, 0.).await?;
+        phase(ui, &format!("visibility-{direction}-reveal"), 352., phases).await?;
+    }
+    ui.invoke_command("scroller.inline-ltr").await?;
+    ui.invoke_command("scroller.visibility-restore-row").await?;
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    Ok(())
+}
+
 async fn shift_wheel(ui: &UiAutomation, point: (f32, f32), delta: f32) -> anyhow::Result<()> {
     ui.move_mouse(point).await?;
     ui.set_modifiers(ModifiersState::SHIFT).await?;
@@ -189,6 +230,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.invoke_command("scroller.veto").await?;
     ui.move_mouse((890., 640.)).await?;
     horizontal(&ui, &mut phases).await?;
+    visibility(&ui, &mut phases).await?;
     ui.move_mouse((890., 640.)).await?;
     for (name, position) in [
         ("start", 0.),

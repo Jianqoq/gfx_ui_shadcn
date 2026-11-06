@@ -174,7 +174,8 @@ fn subscriptions_report_native_changes_and_retire_with_their_lease_or_consumer()
         provider.scroll_to_start(Behavior::Instant).unwrap();
         settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
         assert_eq!(edges.borrow().len(), 2);
-        assert_eq!(rows.borrow().last().unwrap(), &["m1", "m2"]);
+        // m3 starts at the exact client bottom. Chromium counts edge contact.
+        assert_eq!(rows.borrow().last().unwrap(), &["m1", "m2", "m3"]);
         let seen_count = rows.borrow().len();
         ctx.remove(consumer.id()).unwrap();
         assert_eq!(provider.0.visibility_readers.get(), 0);

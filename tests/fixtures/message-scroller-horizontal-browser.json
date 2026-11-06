@@ -4,6 +4,7 @@
     "reference/message-scroller.tsx": "37d8bc565cf7f94c345dca4d1b992ff5c66d69d1a2cf439b16b7b86ed7c200db",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
     "reference/message-scroller.vite.config.mjs": "f4309c427ad9cf3e84b9a829abc82fb4151ce150040d74121b711a20f52b4f72",
+    "reference/message-scroller-visibility-cases.mjs": "4a3709bdb22f921e8ecee623d234844e8738d8c47eba117b2611282f6bf735d1",
     "upstream/base/message-scroller.tsx": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0",
     "upstream/shadcn-react-0.3.1/manifest.json": "8be4f5b6759dcc7ec04f4fe3e16e1417d1498fc773be07a9e6bebf14125a6aea"
   },
@@ -468,6 +469,245 @@
             ]
           }
         }
+      ],
+      "visibilityPhases": [
+        {
+          "name": "visibility-reading-edge",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 516,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m8"
+              ]
+            },
+            "row": [
+              36,
+              24,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-reading-gap",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 517,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              23,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-short-client",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 532,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 48,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              8,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-bottom-edge",
+          "row": "m2",
+          "snapshot": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 84,
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2"
+              ]
+            },
+            "row": [
+              36,
+              108,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              534,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              535,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 41,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              494,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              -6,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              -7,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": -41,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              34,
+              116,
+              40,
+              64
+            ]
+          }
+        }
       ]
     },
     {
@@ -926,6 +1166,245 @@
               36,
               -316,
               530,
+              64
+            ]
+          }
+        }
+      ],
+      "visibilityPhases": [
+        {
+          "name": "visibility-reading-edge",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 516,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m8"
+              ]
+            },
+            "row": [
+              36,
+              24,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-reading-gap",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 517,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              23,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-short-client",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 532,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 48,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              8,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-bottom-edge",
+          "row": "m2",
+          "snapshot": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 84,
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2"
+              ]
+            },
+            "row": [
+              36,
+              108,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              534,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              535,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 41,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              494,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              -6,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              -7,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": -41,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              34,
+              116,
+              40,
               64
             ]
           }
@@ -1392,6 +1871,245 @@
             ]
           }
         }
+      ],
+      "visibilityPhases": [
+        {
+          "name": "visibility-reading-edge",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 516,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m8"
+              ]
+            },
+            "row": [
+              36,
+              24,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-reading-gap",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 517,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              23,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-short-client",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 532,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 48,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              8,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-bottom-edge",
+          "row": "m2",
+          "snapshot": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 84,
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2"
+              ]
+            },
+            "row": [
+              36,
+              108,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              534,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              535,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 41,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              494,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              -6,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              -7,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": -41,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              34,
+              116,
+              40,
+              64
+            ]
+          }
+        }
       ]
     },
     {
@@ -1850,6 +2568,245 @@
               36,
               -316,
               530,
+              64
+            ]
+          }
+        }
+      ],
+      "visibilityPhases": [
+        {
+          "name": "visibility-reading-edge",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 516,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": [
+                "m8"
+              ]
+            },
+            "row": [
+              36,
+              24,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-reading-gap",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 517,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 64,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              23,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-short-client",
+          "row": "m8",
+          "snapshot": {
+            "scrollTop": 532,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 48,
+            "visibility": {
+              "currentAnchorId": "m7",
+              "visibleMessageIds": []
+            },
+            "row": [
+              36,
+              8,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-bottom-edge",
+          "row": "m2",
+          "snapshot": {
+            "scrollTop": 0,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 84,
+            "visibility": {
+              "currentAnchorId": null,
+              "visibleMessageIds": [
+                "m1",
+                "m2"
+              ]
+            },
+            "row": [
+              36,
+              108,
+              486,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              534,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              535,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-ltr-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 41,
+            "clientLeft": 0,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              494,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-edge",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              -6,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-gap",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": 0,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m8"
+              ]
+            },
+            "row": [
+              -7,
+              116,
+              40,
+              64
+            ]
+          }
+        },
+        {
+          "name": "visibility-rtl-reveal",
+          "row": "m7",
+          "snapshot": {
+            "scrollTop": 352,
+            "scrollLeft": -41,
+            "clientLeft": 10,
+            "clientWidth": 510,
+            "clientHeight": 230,
+            "visibility": {
+              "currentAnchorId": "m3",
+              "visibleMessageIds": [
+                "m6",
+                "m7",
+                "m8"
+              ]
+            },
+            "row": [
+              34,
+              116,
+              40,
               64
             ]
           }

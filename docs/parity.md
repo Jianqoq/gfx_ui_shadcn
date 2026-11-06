@@ -982,5 +982,7 @@ in_progress. See [Message](message.md) and its exact
 Message Scroller now installs as owned native source and has all six composed parts with native
 commands, scroll-edge state and visibility subscriptions. The LTR and RTL comparison exercises
 measured gutters, signed offsets, overflow clipping and real keyboard, wheel and rail input.
+Visible rows use the measured two-axis scrollport and the pinned browser's inclusive observer
+edges. Four real windows compare reading-line contact, short viewports and horizontal reveal.
 The inventory now has 47 in progress, 17 pending and zero verified. See [Message Scroller](message-scroller.md)
 for evidence and the remaining text, performance and interaction gates.

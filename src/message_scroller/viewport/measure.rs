@@ -5,7 +5,10 @@ use crate::message_scroller::{
     Change,
     geometry::{BlockPadding, Layout, Row},
 };
-use gfx_ui::lib::taffy::style::CompactLength;
+use gfx_ui::lib::{
+    peniko::kurbo::{Rect as Bounds, Vec2},
+    taffy::style::CompactLength,
+};
 
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct InlineRange {
@@ -43,25 +46,25 @@ fn contains(ctx: &BuildContext, parent: ElementId, child: ElementId) -> anyhow::
 }
 fn row<C: Widget + StyleExt + 'static>(
     v: &MessageScrollerViewport<C>,
-    provider: &MessageScrollerProvider,
     ctx: &BuildContext,
     id: ElementId,
+    source: Option<&GeometryHandle>,
     viewport_inverse: Affine,
-    offset: f64,
-) -> anyhow::Result<Row<ElementId>> {
-    let source = provider.0.geometries.borrow().get(&id).cloned();
-    let geometry = source
-        .as_ref()
+    block_offset: f64,
+) -> anyhow::Result<(Row<ElementId>, Option<Bounds>)> {
+    let bounds = source
         .map(|source| source.snapshot(ctx.tree))
         .transpose()?
-        .flatten();
-    let (top, height) = if let Some(geometry) = geometry {
-        let rect = (viewport_inverse * geometry.transform).transform_rect_bbox(geometry.border_box);
-        (rect.y0 + offset, rect.height())
+        .flatten()
+        .map(|geometry| {
+            (viewport_inverse * geometry.transform).transform_rect_bbox(geometry.border_box)
+        });
+    let (top, height) = if let Some(rect) = bounds {
+        (rect.y0 + block_offset, rect.height())
     } else if !ctx.tree.node(id)?.is_visible() {
         // DOM display:none has an empty world rect, but remains a direct child.
         (
-            (viewport_inverse * gfx_ui::lib::peniko::kurbo::Point::ZERO).y + offset,
+            (viewport_inverse * gfx_ui::lib::peniko::kurbo::Point::ZERO).y + block_offset,
             0.,
         )
     } else {
@@ -76,13 +79,16 @@ fn row<C: Widget + StyleExt + 'static>(
         }
         (top, f64::from(ctx.tree.layout(id)?.size.height))
     };
-    Ok(Row {
-        key: id,
-        message_id: v.reading.value(ctx, id, "message-id"),
-        scroll_anchor: v.reading.matches(ctx, id, "scroll-anchor", "true"),
-        top,
-        height,
-    })
+    Ok((
+        Row {
+            key: id,
+            message_id: v.reading.value(ctx, id, "message-id"),
+            scroll_anchor: v.reading.matches(ctx, id, "scroll-anchor", "true"),
+            top,
+            height,
+        },
+        bounds,
+    ))
 }
 fn same_children(a: &Layout<ElementId>, b: &Layout<ElementId>) -> bool {
     a.rows.len() == b.rows.len() && a.rows.iter().zip(&b.rows).all(|(a, b)| a.key == b.key)
@@ -133,8 +139,7 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     let width = outer.width() - gutter;
     let height = (outer.height() - f64::from(root.scrollbar_size.height)).max(0.);
     let left = outer.x0 + if direction.is_rtl() { gutter } else { 0. };
-    let rect =
-        gfx_ui::lib::peniko::kurbo::Rect::new(left, outer.y0, left + width, outer.y0 + height);
+    let rect = Bounds::new(left, outer.y0, left + width, outer.y0 + height);
     v.inner.body.clip.set(Some(ClientClip {
         rect,
         transform: viewport.transform,
@@ -143,7 +148,10 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     let vertical = v.inner.rail.controller();
     let horizontal = v.inner.horizontal_rail.controller();
     let before = (horizontal.logical_offset(), vertical.logical_offset());
-    let rendered = f64::from(v.position.get_val());
+    let rendered = Vec2::new(
+        f64::from(v.inline_range.get_val().position(before.0)),
+        f64::from(v.position.get_val()),
+    );
     let old_position = provider
         .0
         .model
@@ -166,25 +174,40 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     } else {
         return Err(anyhow::anyhow!("opaque calc gap needs its native owner resolver").into());
     };
-    let (rows, targets) = {
+    let (rows, targets, observed) = {
         let build = ctx.build_context();
-        let mut rows = Vec::new();
-        for id in build.tree.node(content)?.child_ids() {
+        let geometries = provider.0.geometries.borrow();
+        let children = build.tree.node(content)?.child_ids();
+        let capacity = children.size_hint().0;
+        let mut rows = Vec::with_capacity(capacity);
+        let mut observed =
+            (provider.0.visibility_readers.get() > 0).then(|| Vec::with_capacity(capacity));
+        for id in children {
             if Some(id) != provider.0.spacer.get() && v.reading.is_mounted(&build, id) {
-                rows.push(row(v, &provider, &build, id, inverse, rendered)?);
+                let (item, bounds) = row(v, &build, id, geometries.get(&id), inverse, rendered.y)?;
+                rows.push(item);
+                if let Some(observed) = &mut observed {
+                    observed.push(bounds.map(|bounds| bounds + rendered));
+                }
             }
         }
-        let ids: Vec<_> = provider.0.geometries.borrow().keys().copied().collect();
+        // Commands already resolve direct rows through Layout. Only nested registered
+        // targets need a second table, so ordinary transcript rows are measured once.
         let mut targets = std::collections::HashMap::new();
-        for id in ids {
-            if build.tree.has_node(id)
-                && contains(&build, content, id)?
+        for (&id, source) in geometries.iter() {
+            let Ok(node) = build.tree.node(id) else {
+                continue;
+            };
+            if id != content
+                && !node.parent().is_some_and(|parent| parent.id() == content)
+                && node.ancestors().any(|ancestor| ancestor.id() == content)
                 && v.reading.is_mounted(&build, id)
             {
-                targets.insert(id, row(v, &provider, &build, id, inverse, rendered)?);
+                let (item, _) = row(v, &build, id, Some(source), inverse, rendered.y)?;
+                targets.insert(id, item);
             }
         }
-        (rows, targets)
+        (rows, targets, observed)
     };
     *provider.0.targets.borrow_mut() = targets;
     let scroll_width = width + f64::from(root.scroll_width());
@@ -291,7 +314,20 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             provider.0.autoscrolling.get_val(),
         )?;
     }
-    provider.publish_viewport();
+    let visibility = observed.map(|rows| {
+        let model = provider.0.model.borrow();
+        let horizontal = inline.position(horizontal.logical_offset());
+        super::visibility::project(
+            model
+                .layout()
+                .expect("the current viewport has reconciled its rows"),
+            model.options(),
+            rect,
+            f64::from(horizontal),
+            &rows,
+        )
+    });
+    provider.publish_viewport(visibility);
     Ok(metrics_changed
         || vertical_placed
         || horizontal_placed

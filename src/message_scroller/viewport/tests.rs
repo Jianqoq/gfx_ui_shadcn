@@ -22,6 +22,12 @@ struct Fixture {
     first_min_width: StateCell<gfx_ui::lib::taffy::LengthPercentageAuto>,
 }
 fn fixture(ctx: &mut BuildContext) -> Fixture {
+    fixture_with(ctx, |_, _| {})
+}
+fn fixture_with(
+    ctx: &mut BuildContext,
+    configure_row: impl Fn(&mut MessageScrollerItem, usize) + Clone + 'static,
+) -> Fixture {
     let mut case = Case::build(ctx).unwrap();
     case.root.width(px(520.)).height(px(240.));
     let provider =
@@ -48,6 +54,7 @@ fn fixture(ctx: &mut BuildContext) -> Fixture {
         let height = heights[index - 1].clone();
         let provider = provider.clone();
         let ids = ids.clone();
+        let configure_row = configure_row.clone();
         content
             .root
             .handle()
@@ -64,6 +71,7 @@ fn fixture(ctx: &mut BuildContext) -> Fixture {
                 if index == 1 {
                     item.root.min_width(&first_min_width);
                 }
+                configure_row(item.as_mut(), index);
                 ids.borrow_mut().push(item.id());
                 Ok(())
             })
@@ -105,6 +113,192 @@ fn initial_end_position_uses_real_native_overflow_in_the_first_settled_frame() {
         );
     });
 }
+#[test]
+fn visibility_includes_zero_area_contact_but_not_a_one_pixel_gap() {
+    with_build_context(|ctx| {
+        let Fixture {
+            mut case, provider, ..
+        } = fixture(ctx);
+        case.root.height(px(64.));
+        case.viewport.content_mut().root.pad_bottom(px(0.));
+        let reading = provider.visibility().unwrap();
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 64.)).unwrap();
+        assert_eq!(case.viewport.position(), 516.);
+        let touching = reading.snapshot().unwrap();
+        assert_eq!(touching.current_anchor_id.as_deref(), Some("m7"));
+        assert_eq!(touching.visible_message_ids, ["m8"]);
+
+        case.viewport.content_mut().root.pad_bottom(px(1.));
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 64.)).unwrap();
+        provider.scroll_to_end(Behavior::Instant).unwrap();
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 64.)).unwrap();
+        assert_eq!(case.viewport.position(), 517.);
+        assert!(reading.snapshot().unwrap().visible_message_ids.is_empty());
+
+        case.root.height(px(84.));
+        case.viewport.content_mut().root.pad_bottom(px(12.));
+        provider.scroll_to_start(Behavior::Instant).unwrap();
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 84.)).unwrap();
+        assert_eq!(
+            reading.snapshot().unwrap().visible_message_ids,
+            ["m1", "m2"]
+        );
+    });
+}
+
+#[test]
+fn visibility_tracks_the_client_inline_edges_and_horizontal_only_input_in_both_directions() {
+    use gfx_ui::lib::taffy::LengthPercentageAuto;
+
+    with_build_context(|ctx| {
+        let left = StateCell::new(LengthPercentageAuto::length(0.));
+        let right = StateCell::new(LengthPercentageAuto::length(0.));
+        let (row_left, row_right) = (left.clone(), right.clone());
+        let Fixture {
+            mut case, provider, ..
+        } = fixture_with(ctx, move |row, index| {
+            if index == 7 {
+                row.root
+                    .width(px(40.))
+                    .margin_left(&row_left)
+                    .margin_right(&row_right);
+            }
+        });
+        let direction = StateCell::new(Direction::Ltr);
+        case.viewport.inline_direction(&direction);
+        let reading = provider.visibility().unwrap();
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        let horizontal = case.viewport.inner.horizontal_rail.controller();
+        for dir in [Direction::Ltr, Direction::Rtl] {
+            direction.set(dir);
+            for (margin, expected) in [(498., true), (499., false)] {
+                left.set(LengthPercentageAuto::length(if dir.is_rtl() {
+                    0.
+                } else {
+                    margin
+                }));
+                right.set(LengthPercentageAuto::length(if dir.is_rtl() {
+                    margin
+                } else {
+                    0.
+                }));
+                settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+                let snapshot = reading.snapshot().unwrap();
+                assert_eq!(
+                    snapshot.visible_message_ids.iter().any(|id| id == "m7"),
+                    expected,
+                    "{dir:?} {margin}"
+                );
+                assert_eq!(snapshot.current_anchor_id.as_deref(), Some("m3"));
+            }
+            horizontal
+                .scroll_by(if dir.is_rtl() { -51. } else { 51. })
+                .unwrap();
+            settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+            assert_eq!(case.viewport.position(), 352.);
+            assert_eq!(
+                reading.snapshot().unwrap().visible_message_ids,
+                ["m6", "m7", "m8"]
+            );
+        }
+    });
+}
+
+#[test]
+fn late_visibility_observers_and_reading_line_changes_wait_for_a_native_frame() {
+    with_build_context(|ctx| {
+        let Fixture {
+            mut case, provider, ..
+        } = fixture(ctx);
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        let redraw = case.root.get_base().get_redraw_signal();
+        redraw.set(false);
+        let reading = provider.visibility().unwrap();
+        assert!(reading.snapshot().unwrap().visible_message_ids.is_empty());
+        assert!(redraw.replace(false));
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        let previous = reading.snapshot().unwrap();
+        assert_eq!(previous.visible_message_ids, ["m6", "m7", "m8"]);
+        redraw.set(false);
+        provider
+            .configure(Options {
+                previous_item_peek: 0.,
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(reading.snapshot().unwrap(), previous);
+        assert!(redraw.get());
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(
+            reading.snapshot().unwrap().visible_message_ids,
+            ["m5", "m6", "m7", "m8"]
+        );
+    });
+}
+
+#[test]
+fn native_command_resolution_measures_nested_targets_without_remeasuring_direct_rows() {
+    use gfx_ui::elements::DynChildren;
+
+    with_build_context(|ctx| {
+        let Fixture {
+            mut case, provider, ..
+        } = fixture(ctx);
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert!(provider.0.targets.borrow().is_empty());
+        let source = provider.clone();
+        case.viewport
+            .content_mut()
+            .root
+            .handle()
+            .push_with::<DynChildren, _>(move |wrapper, _| {
+                wrapper.height(px(80.));
+                wrapper
+                    .handle()
+                    .push_with::<MessageScrollerItem, _>(move |item, ctx| {
+                        item.apply(
+                            ctx,
+                            &source,
+                            MessageScrollerItemProps {
+                                message_id: Some("nested".into()),
+                                ..Default::default()
+                            },
+                        )?;
+                        item.root.height(px(64.));
+                        Ok(())
+                    })
+                    .map_err(|error| anyhow::anyhow!(error))?;
+                Ok(())
+            })
+            .unwrap();
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        // A child queued by the wrapper's candidate setup is adopted on the next safe phase.
+        assert!(ctx.has_pending_widget_mutations());
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        {
+            let targets = provider.0.targets.borrow();
+            assert_eq!(targets.len(), 1);
+            assert_eq!(
+                targets.values().next().unwrap().message_id.as_deref(),
+                Some("nested")
+            );
+        }
+        assert!(
+            provider
+                .scroll_to_message(
+                    "nested",
+                    ScrollOptions {
+                        behavior: Behavior::Instant,
+                        ..Default::default()
+                    }
+                )
+                .unwrap()
+        );
+        settled_semantic_snapshot(case.as_mut(), ctx, (520., 240.)).unwrap();
+        assert_eq!(case.viewport.position(), 576.);
+    });
+}
+
 #[test]
 fn horizontal_overflow_reserves_a_bottom_gutter_without_resetting_vertical_position() {
     with_build_context(|ctx| {
