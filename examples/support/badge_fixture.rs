@@ -190,12 +190,10 @@ fn append(
             {
                 append_icon(&children, id, edge)?;
             }
-            let underline = badge.underline();
             children
                 .push_with::<Text, _>(move |label, _| {
                     label
                         .text(spec.label.to_owned())
-                        .underline(&underline)
                         .automation_id(format!("{}-label", spec.id));
                     Ok(())
                 })
@@ -245,6 +243,68 @@ fn append_icon(
             })?;
         }
     }
+    Ok(())
+}
+
+fn append_decoration(parent: &DynChildrenHandle, theme: &Theme) -> anyhow::Result<()> {
+    let theme = theme.clone();
+    parent.push_with::<BadgeRender, _>(move |badge, ctx| {
+        badge.configure(
+            ctx,
+            &theme,
+            BadgeRenderProps {
+                variant: BadgeVariant::Link,
+                ..Default::default()
+            },
+        )?;
+        badge
+            .root
+            .width(px(365.0))
+            .justify_content(justify_flex_start());
+        badge.automation_id("decoration");
+        let children = badge.root.handle();
+        for (id, content) in [
+            ("decoration-direct", "Direct"),
+            ("decoration-nested", "Nested"),
+            ("decoration-blockified", "Blockified"),
+            ("decoration-atomic", "Atomic"),
+            ("decoration-absolute", "Absolute"),
+        ] {
+            if matches!(id, "decoration-nested" | "decoration-atomic") {
+                children
+                    .push_with::<DynChildren, _>(move |wrapper, _| {
+                        wrapper
+                            .handle()
+                            .push_with::<Text, _>(move |text, ctx| {
+                                text.text(content.to_owned()).automation_id(id);
+                                if id == "decoration-atomic" {
+                                    ctx.set_text_decoration_boundary(text.id(), true)?;
+                                } else {
+                                    text.color(Brush::Solid(Color::rgb(202, 54, 88)))
+                                        .underline(None);
+                                }
+                                Ok(())
+                            })
+                            .map_err(anyhow::Error::from)?;
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
+            } else {
+                children
+                    .push_with::<Text, _>(move |text, _| {
+                        text.text(content.to_owned()).automation_id(id);
+                        if id == "decoration-absolute" {
+                            text.position(absolute())
+                                .inset_left(px(240.0))
+                                .inset_top(px(2.0));
+                        }
+                        Ok(())
+                    })
+                    .map_err(anyhow::Error::from)?;
+            }
+        }
+        Ok(())
+    })?;
     Ok(())
 }
 
@@ -420,7 +480,8 @@ pub fn populate(
                 host: Host::Button,
                 ..Default::default()
             },
-        )
+        )?;
+        append_decoration(row, &colors).map_err(Into::into)
     })?;
     Ok(())
 }

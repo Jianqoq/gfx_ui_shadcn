@@ -15,7 +15,7 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: remaining transition cases and system reduced-motion integration,
-automatic Badge Link decoration for arbitrary text, broader Card composition and raster cases,
+broader Badge typography, Card composition and raster cases,
 full form and label composition, and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
@@ -114,7 +114,8 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 The Badge recipe applies directly to a caller's native root and retains the
 convenience label and SVG API. The Nova and Vega comparison covers six variants,
 passive, anchor and button roots, raw and aliased SVGs, both icon edges, RTL, invalid
-state, unwrapped clipping, actual focus outlines and live padding and radius transitions.
+state, unwrapped clipping, in-flow Link decoration with originating color, actual focus outlines
+and live padding and radius transitions.
 [Badge evidence and remaining work](badge.md)
 
 ## Ratio containers and keyboard hints

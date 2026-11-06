@@ -18,7 +18,10 @@ use gfx_ui::{
     motion::MotionPolicy,
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow, RectShadowLayer},
-    text::{TextColorReading, TextColorScope, TextStyle, TextUnderline, TextWeight, TextWrap},
+    text::{
+        TextColorReading, TextColorScope, TextStyle, TextUnderline, TextUnderlinePaint, TextWeight,
+        TextWrap,
+    },
     var::StateCell,
 };
 use std::collections::HashMap;
@@ -303,6 +306,7 @@ impl Skin {
             },
         ));
 
+        let underline_colors = colors.clone();
         let config = inputs.clone();
         let hover = observers.hovered.clone();
         ctx.provide_text_style(
@@ -345,6 +349,17 @@ impl Skin {
             })
             .as_state()
             .clone();
+        let geometry = underline.clone();
+        let paint = bindings.cell(
+            [geometry.dependency(), underline_colors.dependency()],
+            move || {
+                geometry.get_val().map(|underline| TextUnderlinePaint {
+                    underline,
+                    color: underline_colors.get_val().foreground,
+                })
+            },
+        );
+        ctx.provide_text_underline(owner, paint.as_state())?;
 
         Ok(Self {
             part,

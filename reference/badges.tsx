@@ -87,6 +87,22 @@ function Scene() {
           onClick={() => setClicks(value => value + 1)}>
           {label("custom-label", "Custom button")}
         </Badge>
+        <Badge data-testid="decoration" variant="link"
+          style={{ width: 365, position: "relative", justifyContent: "flex-start" }}>
+          {label("decoration-direct", "Direct")}
+          <span style={{ color: "#ca3658", textDecorationLine: "none" }}>
+            <span style={{ display: "block" }} data-testid="decoration-nested">Nested</span>
+          </span>
+          <span style={{ display: "inline-block" }} data-testid="decoration-blockified">
+            Blockified
+          </span>
+          <span>
+            <span style={{ display: "inline-block" }} data-testid="decoration-atomic">Atomic</span>
+          </span>
+          <span style={{ position: "absolute", left: 240, top: 2 }} data-testid="decoration-absolute">
+            Absolute
+          </span>
+        </Badge>
       </div>
       <output data-testid="state" hidden>{clicks}</output>
     </main>

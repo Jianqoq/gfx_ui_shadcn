@@ -149,12 +149,15 @@ try {
     assert.equal(entry("clipped-label").box.height, 16);
     await page.screenshot({ path: path.join(artifacts, `browser-badges-${style}-${mode}.png`) });
     const hover = [];
-    for (const id of [...variants.map(value => `span-${value}`), ...variants.map(value => `link-${value}`), "placeholder"]) {
+    for (const id of [
+      ...variants.map(value => `span-${value}`), ...variants.map(value => `link-${value}`),
+      "placeholder", "decoration",
+    ]) {
       const locator = page.getByTestId(id);
       await locator.hover();
       await settle(page);
       hover.push((await read(page, locator))[0]);
-      if (["span-ghost", "link-default", "span-link"].includes(id)) {
+      if (["span-ghost", "link-default", "span-link", "decoration"].includes(id)) {
         await page.screenshot({ path: path.join(artifacts, `browser-badges-${style}-${mode}-${id}-hover.png`) });
       }
     }

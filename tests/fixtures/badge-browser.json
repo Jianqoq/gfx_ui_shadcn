@@ -7,8 +7,8 @@
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/badges.html": "3caf1864ea104dcb01b07a18433d14d746ac7dd9c31c70e270b3213c6e497edc",
-    "reference/badges.tsx": "ed0c9c10b8e766baef563f3dc5ec9aa0fbb5ffcb9bae4a4dfd0e95ba17e46038",
-    "reference/capture-badges.mjs": "9ca8a1e2b2dc1189dfecae0dc2fde3ffb5b7a465c27952bffc38e992d0d6176a",
+    "reference/badges.tsx": "f2c98efa99ea5edc2cce45558e15db84b30b9900680d863e01f87264bea483c3",
+    "reference/capture-badges.mjs": "e80266e4573ff3105177942613344bd328b1dd9823203a70385e983a30633574",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
     "reference/generated/nova/badge.tsx": "42e53341f35cf6dfa6ce8966aa22aa566bbd5b44e95a9a162bbd9804387933fa",
@@ -3594,6 +3594,396 @@
               0
             ]
           }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-direct",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 151.671875,
+            "y": 194,
+            "width": 34.15625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-nested",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 189.828125,
+            "y": 194,
+            "width": 41.03125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "rgb(202, 54, 88)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              202,
+              54,
+              88,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-blockified",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 234.859375,
+            "y": 194,
+            "width": 56.890625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-atomic",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 295.75,
+            "y": 194,
+            "width": 40.078125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-absolute",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 383.671875,
+            "y": 195,
+            "width": 50.90625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
         }
       ],
       "hover": [
@@ -4433,6 +4823,71 @@
               229,
               229,
               255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "underline",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": true,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
             ],
             "ring": [
               0,
@@ -8609,6 +9064,396 @@
               0
             ]
           }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-direct",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 151.671875,
+            "y": 194,
+            "width": 34.15625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-nested",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 189.828125,
+            "y": 194,
+            "width": 41.03125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "rgb(202, 54, 88)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              202,
+              54,
+              88,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-blockified",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 234.859375,
+            "y": 194,
+            "width": 56.890625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-atomic",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 295.75,
+            "y": 194,
+            "width": 40.078125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-absolute",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 383.671875,
+            "y": 195,
+            "width": 50.90625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
         }
       ],
       "hover": [
@@ -9448,6 +10293,71 @@
               255,
               255,
               26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "underline",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": true,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
             ],
             "ring": [
               0,
@@ -13624,6 +14534,396 @@
               0
             ]
           }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-direct",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 151.671875,
+            "y": 194,
+            "width": 34.15625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-nested",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 189.828125,
+            "y": 194,
+            "width": 41.03125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "rgb(202, 54, 88)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              202,
+              54,
+              88,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-blockified",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 234.859375,
+            "y": 194,
+            "width": 56.890625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-atomic",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 295.75,
+            "y": 194,
+            "width": 40.078125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-absolute",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 383.671875,
+            "y": 195,
+            "width": 50.90625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
         }
       ],
       "hover": [
@@ -14463,6 +15763,71 @@
               229,
               229,
               255
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.205 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "underline",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": true,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              23,
+              23,
+              23,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
             ],
             "ring": [
               0,
@@ -18639,6 +20004,396 @@
               0
             ]
           }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-direct",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 151.671875,
+            "y": 194,
+            "width": 34.15625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-nested",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 189.828125,
+            "y": 194,
+            "width": 41.03125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "rgb(202, 54, 88)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              202,
+              54,
+              88,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-blockified",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 234.859375,
+            "y": 194,
+            "width": 56.890625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-atomic",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 295.75,
+            "y": 194,
+            "width": 40.078125,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration-absolute",
+          "tag": "span",
+          "slot": null,
+          "variant": null,
+          "callbackVariant": null,
+          "box": {
+            "x": 383.671875,
+            "y": 195,
+            "width": 50.90625,
+            "height": 16
+          },
+          "padding": [
+            "0px",
+            "0px",
+            "0px",
+            "0px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "shadow": "none",
+          "radius": "0px",
+          "outline": "none",
+          "decoration": "none",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0s",
+          "timing": "ease",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": false,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              255,
+              255,
+              255,
+              26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
         }
       ],
       "hover": [
@@ -19478,6 +21233,71 @@
               255,
               255,
               26
+            ],
+            "ring": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "id": "decoration",
+          "tag": "span",
+          "slot": "badge",
+          "variant": "link",
+          "callbackVariant": null,
+          "box": {
+            "x": 142.671875,
+            "y": 192,
+            "width": 365,
+            "height": 20
+          },
+          "padding": [
+            "8px",
+            "8px",
+            "2px",
+            "2px"
+          ],
+          "background": "rgba(0, 0, 0, 0)",
+          "foreground": "oklch(0.922 0 0)",
+          "border": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "radius": "26px",
+          "outline": "none",
+          "decoration": "underline",
+          "decorationOffset": "4px",
+          "pointerEvents": "auto",
+          "transitionDuration": "0.15s",
+          "timing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "font": [
+            "12px",
+            "16px",
+            "500"
+          ],
+          "wrap": "nowrap",
+          "hovered": true,
+          "focusVisible": false,
+          "invalid": false,
+          "rgba": {
+            "background": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "foreground": [
+              229,
+              229,
+              229,
+              255
+            ],
+            "border": [
+              0,
+              0,
+              0,
+              0
             ],
             "ring": [
               0,

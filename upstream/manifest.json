@@ -290,6 +290,8 @@
       "visual_captures": [
         "docs/screenshots/native-badges-nova-light.png",
         "docs/screenshots/browser-badges-nova-light.png",
+        "docs/screenshots/native-badges-nova-light-decoration-hover.png",
+        "docs/screenshots/browser-badges-nova-light-decoration-hover.png",
         "docs/screenshots/native-badges-nova-light-focus.png",
         "docs/screenshots/browser-badges-nova-light-focus.png",
         "docs/screenshots/native-badges-nova-light-live.png",

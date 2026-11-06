@@ -68,7 +68,7 @@ async fn run(ui: &UiAutomation, style: &str, mode: &str) -> anyhow::Result<()> {
         anyhow::ensure!(!node.focusable && !node.invokable);
     }
 
-    for id in ["span-ghost", "link-default", "span-link"] {
+    for id in ["span-ghost", "link-default", "span-link", "decoration"] {
         let node = initial.unique_node_by_automation_id(id).unwrap();
         let bounds = node.bounds;
         ui.move_mouse((

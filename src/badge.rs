@@ -46,9 +46,7 @@ pub struct Badge {
 impl Badge {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.skin = Some(Skin::new(ctx, self.root.as_mut())?);
-        self.label
-            .family(FONT_FAMILY)
-            .underline(&self.skin.as_ref().unwrap().underline());
+        self.label.family(FONT_FAMILY);
         self.icon.visible(false);
         let provider = data::Provider::new(ctx, self.icon.as_ref())?;
         provider.bind(ctx, &self.icon_attributes)?;
@@ -146,7 +144,7 @@ impl<W: BadgeSurface> BadgeRender<W> {
         skin.configure(theme, props)
     }
 
-    /// Bind this to authored text to apply the Link variant's decoration to its shaped lines.
+    /// Read the Link underline geometry. In-flow Text descendants are decorated automatically.
     pub fn underline(&self) -> StateCell<Option<TextUnderline>> {
         self.skin.as_ref().unwrap().underline()
     }

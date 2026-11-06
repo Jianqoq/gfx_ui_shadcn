@@ -27,7 +27,6 @@ badge.root
     .activation_keys(ActivationKeys::Enter);
 badge.root.interaction_handle().set_focus_target(true);
 badge.root.on_activated(ctx, move |event| navigate(event));
-label.underline(&badge.underline());
 ```
 
 The authored host owns activation, URL, accessible name and focus eligibility.
@@ -37,6 +36,16 @@ hover and focus-visible without replacing the host's callbacks or promoting it
 into Tab order. Live variant and invalid sources preserve the host identity
 and replace the previous bindings when configured again.
 [Runnable composition](../examples/support/badge_fixture.rs)
+
+A hovered Link applies its underline to direct and nested in-flow native
+`Text` automatically. The line follows the Badge's foreground even when a
+descendant has its own glyph color. Local text decoration can add its own
+line. Absolute positioning ends propagation from outside that subtree.
+For atomic inline content, declare the boundary on its native root with
+`ctx.set_text_decoration_boundary(root.id(), true)?`. The existing
+`BadgeRender::underline()` signal remains available to callers that need the
+geometry separately.
+[CSS decoration propagation](https://www.w3.org/TR/css-text-decor-3/#line-decoration)
 
 `badge_variants` exposes the same typed recipe used by both paths. Ghost
 inherits its resting foreground. Default, Secondary, Outline and Destructive
@@ -78,7 +87,7 @@ builds the native scenario. Run it with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova`
 or `vega`, and `SHADCN_MODE=light` or `dark`.
 `python tools/compare_badges.py artifacts` compares actual layouts, keyboard
 order, hover paint, underline placement, focus layers and the live Badge.
-The four actual windows match 216 layout boxes within 0.047 logical pixels,
+The four actual windows match 240 layout boxes within 0.047 logical pixels,
 32 Tab stops and 156 structural paint samples. Each captures an in-flight
 padding width between the original and final boxes.
 `tests/badge.rs` checks recipe endpoints, invalid and focus semantics, fit-content
@@ -95,6 +104,18 @@ layout, atomic icon failure, and retired-owner rejection.
 
 The SVG fixture uses raw, attribute-aliased, and convenience SVG children.
 The native tests also verify nested sizes and real hit routing, including
-explicit pointer overrides. The verification covers the default installed
-theme styles on Windows. Automatic Link decoration for arbitrary native
-text descendants and broader raster review remain open.
+explicit pointer overrides.
+
+The underline fixture compares direct Text, a nested label with separate ink,
+a direct blockified inline child, an atomic inline boundary and an absolute
+child. The pixel comparator checks the originating color and the stroke row,
+and verifies that the last two cases have no inherited underline. All five
+labels return to their idle appearance when the pointer leaves. SDK tests
+cover paint-only invalidation, live flow changes, source replacement and
+reparenting.
+
+[Native underline comparison](screenshots/native-badges-nova-light-decoration-hover.png) ·
+[Chromium underline comparison](screenshots/browser-badges-nova-light-decoration-hover.png)
+
+The verification covers the default installed themes on Windows. Broader
+typography, complex inline formatting and raster review remain open.

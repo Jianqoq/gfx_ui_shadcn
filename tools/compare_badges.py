@@ -1,5 +1,6 @@
 """Compare actual native Badge geometry, input, and paint with the installed browser source."""
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -57,6 +58,39 @@ def underline(stem, box):
     assert abs(rows[0] - rows[1]) <= 1, (stem, rows)
 
 
+def scoped_decoration(stem, reference, actual):
+    rest = image_pair(stem)
+    hovered = image_pair(f"{stem}-decoration-hover")
+    released = image_pair(f"{stem}-live")
+    for label, decorated in (("direct", True), ("nested", True), ("blockified", True),
+                             ("atomic", False), ("absolute", False)):
+        identifier = f"decoration-{label}"
+        strokes = []
+        for before, after, idle_again, box in zip(
+            rest, hovered, released, (actual[identifier]["box"], reference[identifier]), strict=True
+        ):
+            left, right = math.ceil(box["x"]), math.floor(box["x"] + box["width"])
+            y = round(box["y"])
+            rows = range(y, math.ceil(box["y"] + box["height"] + 2))
+            changes = [
+                [after(x, row) for x in range(left, right) if before(x, row) != after(x, row)]
+                for row in rows
+            ]
+            assert all(
+                idle_again(x, row) == before(x, row) for row in rows for x in range(left, right)
+            ), (stem, identifier, "underline outlived hover")
+            row = max(changes, key=len)
+            if not decorated:
+                assert not row, (stem, identifier, "unexpected inherited underline")
+                continue
+            assert len(row) >= right - left - 2, (stem, identifier, "missing underline")
+            strokes.append((changes.index(row), row[len(row) // 2]))
+        if decorated:
+            (native_y, native), (browser_y, browser) = strokes
+            assert abs(native_y - browser_y) <= 1, (stem, identifier, strokes)
+            assert max(abs(a - b) for a, b in zip(native, browser)) <= 2, (stem, identifier, strokes)
+
+
 maximum = 0.0
 boxes = samples = tabs = 0
 for report in read_json(ORACLE)["reports"]:
@@ -98,6 +132,7 @@ for report in read_json(ORACLE)["reports"]:
         box = reference[identifier]
         samples += check_pixels(f"{stem}-{identifier}-hover", [(round(box["x"] + 5), center(box)[1])])
     underline(stem, reference["span-link-label"])
+    scoped_decoration(stem, reference, actual)
     focused = reference["link-outline"]
     x, y = center(focused)[0], round(focused["y"])
     samples += check_pixels(f"{stem}-focus", [(x, y + offset) for offset in (-3, -2, -1, 0)])
