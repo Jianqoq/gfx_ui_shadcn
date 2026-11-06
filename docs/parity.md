@@ -15,8 +15,8 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: remaining transition cases and system reduced-motion integration,
-Badge render/interactive composition, unrestricted Card render/inline/attribute and broad raster
-cases, full form/label composition and native/browser pixel parity still need review. Static separator roles now
+Badge render and interactive composition, broader Card composition and raster cases,
+full form and label composition, and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
 
@@ -297,7 +297,7 @@ component to verified parity.
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 9 | 16 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 13 | 24 |
+| card | in_progress | src/card.rs | 15 | 28 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
@@ -756,7 +756,13 @@ The shared source/native fixture covers both styles/color modes and five composi
 The official install transform's unconditional Vega Content column recipe is preserved. Card
 remains in_progress: unrestricted static hierarchy overflow, raw inline/render/attribute and broad
 raster fidelity are still required. This checkpoint does not mark the registry or App retirement
-complete. See [Card details](card.md).
+complete.
+
+Subsequent checkpoints verified external static clipping, authored data attributes, mixed inline
+formatting and literal source text. Source edges now skip text and assembly nodes while preserving
+native layout. Both native themes match the pinned browser's wrapping and inline anchor bounds
+and pass keyboard activation checks. Broader composition and raster review remain open.
+See [Card details](card.md).
 
 
 ## Native Empty composition

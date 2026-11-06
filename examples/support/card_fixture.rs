@@ -12,10 +12,12 @@ use gfx_ui_shadcn::{
         elements::{DynChildId, DynChildren, DynChildrenHandle, Text},
         layout::StyleExt,
         prelude::*,
-        text::{TextStyle, TextWeight},
+        semantics::{AutomationNode, AutomationSnapshot, SemanticRole},
+        text::{TextSpanStyle, TextStyle, TextWeight},
         utils::brush::ImageBrush,
-        var::State,
+        var::{State, StateCell},
     },
+    prose::{InlineContent, InlineLink, InlineNode, InlineText, TextLinkEvents, TextNode},
     style::Style,
     theme::{FONT_FAMILY, Mode, Theme},
 };
@@ -23,6 +25,25 @@ use serde_json::Value;
 pub fn cases() -> Value {
     serde_json::from_str(include_str!("../../tests/fixtures/card-cases.json")).unwrap()
 }
+pub fn inline_anchor<'a>(snapshot: &'a AutomationSnapshot, id: &str) -> Option<&'a AutomationNode> {
+    let (mode, part) = id.split_once('-')?;
+    let panel = snapshot
+        .unique_node_by_automation_id(&format!("{mode}-inline-panel"))?
+        .id;
+    snapshot.nodes.iter().find(|node| {
+        let matches = match part {
+            "inline-link" => node.role == SemanticRole::Link,
+            "inline-placeholder" => {
+                node.role == SemanticRole::Label && node.name.as_deref() == Some("status indicator")
+            }
+            _ => false,
+        };
+        matches
+            && std::iter::successors(node.parent, |id| snapshot.node(*id)?.parent)
+                .any(|id| id == panel)
+    })
+}
+
 fn decorate<W: Widget + StyleExt>(widget: &mut W, node: &Value, prefix: &str) {
     widget.automation_id(format!("{prefix}-{}", node["id"].as_str().unwrap()));
     if node["hidden"].as_bool() == Some(true) {
@@ -46,26 +67,112 @@ fn attributes(node: &Value) -> State<Attributes> {
     State::new(attributes)
 }
 
+fn inline_nodes(
+    nodes: &[Value],
+    prefix: &str,
+    weight: Option<TextWeight>,
+) -> anyhow::Result<Vec<InlineNode>> {
+    nodes
+        .iter()
+        .map(|piece| {
+            if let Some(text) = piece.as_str() {
+                return Ok(InlineNode::styled(
+                    text,
+                    TextSpanStyle {
+                        weight,
+                        ..Default::default()
+                    },
+                ));
+            }
+            let children = |weight| {
+                let items = piece["children"]
+                    .as_array()
+                    .ok_or_else(|| anyhow::anyhow!("Missing inline children"))?;
+                inline_nodes(items, prefix, weight)
+            };
+            Ok(match piece["kind"].as_str() {
+                Some("strong") => InlineNode::Group(children(Some(TextWeight::BOLD))?),
+                Some("break") => InlineNode::Break,
+                Some("link") => InlineNode::Link(InlineLink {
+                    id: format!("{prefix}-{}", piece["id"].as_str().unwrap()),
+                    href: piece["href"].as_str().map(str::to_owned),
+                    accessible_name: None,
+                    children: children(weight)?,
+                }),
+                _ => anyhow::bail!("Invalid Card inline fixture"),
+            })
+        })
+        .collect()
+}
+
+fn append_inline(
+    handle: &DynChildrenHandle,
+    node: &Value,
+    theme: &Theme,
+    prefix: &str,
+    activations: &StateCell<u32>,
+    paragraph: bool,
+) -> gfx_ui::errors::Result<DynChildId> {
+    let source = InlineContent::new(inline_nodes(
+        node["inline"].as_array().unwrap(),
+        prefix,
+        None,
+    )?)?;
+    let theme = theme.clone();
+    let prefix = prefix.to_owned();
+    let node = node.clone();
+    let activations = activations.clone();
+    let (id, _) = handle
+        .push_with::<InlineText, _>(move |text, ctx| {
+            text.configure(
+                ctx,
+                &theme,
+                None,
+                source,
+                TextLinkEvents::new(move |_, _| {
+                    activations.set(activations.get_val() + 1);
+                    Ok(())
+                }),
+            )?;
+            if paragraph {
+                decorate(text.as_mut(), &node, &prefix);
+            }
+            Ok(())
+        })
+        .map_err(anyhow::Error::from)?;
+    Ok(id)
+}
+
 fn children(
     handle: &DynChildrenHandle,
     node: &Value,
     theme: &Theme,
     prefix: &str,
+    activations: &StateCell<u32>,
 ) -> gfx_ui::errors::Result<()> {
+    if node["inline"].is_array() {
+        append_inline(handle, node, theme, prefix, activations, false)?;
+    }
     if let Some(nodes) = node["children"].as_array() {
         for node in nodes {
-            append(handle, node, theme, prefix)?;
+            append(handle, node, theme, prefix, activations)?;
         }
     }
     Ok(())
 }
-pub fn append(
+
+fn append(
     handle: &DynChildrenHandle,
     node: &Value,
     theme: &Theme,
     prefix: &str,
+    activations: &StateCell<u32>,
 ) -> gfx_ui::errors::Result<DynChildId> {
     let kind = node["kind"].as_str().unwrap().to_owned();
+    if kind == "inline" {
+        return append_inline(handle, node, theme, prefix, activations, true);
+    }
+    let activations = activations.clone();
     let node = node.clone();
     let theme = theme.clone();
     let prefix = prefix.to_owned();
@@ -77,7 +184,7 @@ pub fn append(
                     let part = host.root.as_mut();
                     part.configure(ctx, &theme $(, $props)?)?;
                     decorate(part, &node, &prefix);
-                    children(&part.root.handle(), &node, &theme, &prefix)
+                    children(&part.root.handle(), &node, &theme, &prefix, &activations)
                 })
                 .map_err(anyhow::Error::from)?;
             Ok(id)
@@ -142,6 +249,14 @@ pub fn append(
                 .map_err(anyhow::Error::from)?;
             Ok(id)
         }
+        "raw-text" => {
+            let (id, _) = handle
+                .push_with::<TextNode, _>(move |text, _| {
+                    text.set_text(node["text"].as_str().unwrap())
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(id)
+        }
         "image" => {
             let (id, _) = handle
                 .push_with::<CardImage, _>(move |image, ctx| {
@@ -165,7 +280,7 @@ pub fn append(
                     let root = host.root.as_mut();
                     root.display(gfx_ui::lib::taffy::Display::Block);
                     decorate(root, &node, &prefix);
-                    children(&root.handle(), &node, &theme, &prefix)
+                    children(&root.handle(), &node, &theme, &prefix, &activations)
                 })
                 .map_err(anyhow::Error::from)?;
             Ok(id)
@@ -183,6 +298,7 @@ pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::er
         .clone();
     for (prefix, mode) in [("light", Mode::Light), ("dark", Mode::Dark)] {
         let heading = format!("Card · {group}");
+        let records_links = group == "inline";
         let nodes = nodes.clone();
         let theme = Theme::new(mode, style);
         root.handle()
@@ -194,6 +310,12 @@ pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::er
                     .flex_direction(flex_column())
                     .gap(px(24.0));
                 panel.surface_mut().color(theme.tokens.get_val().background);
+                let activations = StateCell::new(0u32);
+                if records_links {
+                    panel
+                        .automation_id(format!("{prefix}-inline-panel"))
+                        .semantic_value(&activations);
+                }
                 ctx.provide_text_style(
                     panel.id(),
                     TextStyle {
@@ -216,7 +338,7 @@ pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::er
                     })
                     .map_err(anyhow::Error::from)?;
                 for node in &nodes {
-                    append(&panel.handle(), node, &theme, prefix)?;
+                    append(&panel.handle(), node, &theme, prefix, &activations)?;
                 }
                 Ok(())
             })

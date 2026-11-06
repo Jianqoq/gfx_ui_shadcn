@@ -542,7 +542,9 @@
         "all_card_parts_in_a_static_external_hierarchy_match_the_official_source",
         "custom_slots_drive_parent_selectors_even_when_the_nodes_are_hidden",
         "effective_size_controls_card_spacing_and_named_ancestor_title_style",
-        "absent_siblings_do_not_block_the_leading_image_but_a_hidden_element_does"
+        "absent_siblings_do_not_block_the_leading_image_but_a_hidden_element_does",
+        "source_text_and_assembly_hosts_do_not_interrupt_card_image_edges",
+        "collapsed_literal_whitespace_retires_the_anonymous_flex_item"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -568,7 +570,11 @@
         "docs/screenshots/native-cards-nova-attributes.png",
         "docs/screenshots/browser-cards-nova-attributes.png",
         "docs/screenshots/native-cards-vega-attributes.png",
-        "docs/screenshots/browser-cards-vega-attributes.png"
+        "docs/screenshots/browser-cards-vega-attributes.png",
+        "docs/screenshots/native-cards-nova-inline.png",
+        "docs/screenshots/browser-cards-nova-inline.png",
+        "docs/screenshots/native-cards-vega-inline.png",
+        "docs/screenshots/browser-cards-vega-inline.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

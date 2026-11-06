@@ -3,10 +3,29 @@ mod fixture;
 #[path = "support/frames.rs"]
 mod frames;
 use gfx_ui_shadcn::{
-    gfx_ui::{build::Widget, elements::DynChildren, testing::with_build_context},
+    gfx_ui::{
+        build::Widget, elements::DynChildren, semantics::AutomationBounds,
+        testing::with_build_context,
+    },
     style::Style,
     theme::FONT_INTER,
 };
+use serde_json::Value;
+fn assert_bounds(label: &str, actual: AutomationBounds, expected: &Value) {
+    for (key, value) in [
+        ("x", actual.x),
+        ("y", actual.y),
+        ("width", actual.width),
+        ("height", actual.height),
+    ] {
+        let target = expected[key].as_f64().unwrap();
+        assert!(
+            (f64::from(value) - target).abs() < 0.03,
+            "{label}/{key}: native {value}, browser {target}"
+        );
+    }
+}
+
 #[test]
 fn independent_card_compositions_match_official_installed_layouts() {
     let browser: serde_json::Value =
@@ -33,17 +52,27 @@ fn independent_card_compositions_match_official_installed_layouts() {
                     let node = snapshot
                         .unique_node_by_automation_id(id)
                         .unwrap_or_else(|| panic!("missing {name}/{group}/{id}"));
-                    let actual = node.bounds;
-                    for (key, value) in [
-                        ("x", actual.x),
-                        ("y", actual.y),
-                        ("width", actual.width),
-                        ("height", actual.height),
-                    ] {
-                        let target = expected["box"][key].as_f64().unwrap();
-                        assert!(
-                            (f64::from(value) - target).abs() < 0.03,
-                            "{name}/{group}/{id}/{key}: native {value}, browser {target}"
+                    assert_bounds(
+                        &format!("{name}/{group}/{id}"),
+                        node.bounds,
+                        &expected["box"],
+                    );
+                }
+                if let Some(anchors) = reference["inline"]["anchors"].as_array() {
+                    for expected in anchors {
+                        let id = expected["id"].as_str().unwrap();
+                        let node = fixture::inline_anchor(&snapshot, id)
+                            .unwrap_or_else(|| panic!("missing {name}/{group}/{id}"));
+                        let href = expected["href"].as_str();
+                        assert!(node.visible);
+                        assert_eq!(node.name.as_deref(), expected["name"].as_str());
+                        assert_eq!(node.url.as_deref(), href);
+                        assert_eq!(node.focusable, href.is_some());
+                        assert_eq!(node.invokable, href.is_some());
+                        assert_bounds(
+                            &format!("{name}/{group}/{id}"),
+                            node.bounds,
+                            &expected["box"],
                         );
                     }
                 }

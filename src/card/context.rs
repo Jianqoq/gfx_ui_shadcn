@@ -109,10 +109,10 @@ impl PartFamily for Family {
                 .unwrap_or(0.0);
             f.small = small;
             if entry.kind == Kind::Image
-                && let Some(parent) = node.parent()
-                && cards.contains_key(&parent.id())
+                && let Some(parent) = data.source_parent(ctx, id)?
+                && cards.contains_key(&parent)
             {
-                image_cards.insert(parent.id());
+                image_cards.insert(parent);
             }
         }
 
@@ -134,18 +134,12 @@ impl PartFamily for Family {
             }
         }
 
-        // Retained render-null children are absent from the source sibling list.
-        // Visually hidden but mounted children still count as elements.
+        // The stylesheet selects element edges. Literal text still participates in flex
+        // layout, and a native-only assembly host exposes its source children in order.
         for parent in image_cards {
-            let mut children = ctx
-                .tree
-                .node(parent)?
-                .child_ids()
-                .filter(|&id| data.is_mounted(ctx, id));
-            let Some(first) = children.next() else {
+            let Some((first, last)) = data.source_child_edges(ctx, parent)? else {
                 continue;
             };
-            let last = children.last().unwrap_or(first);
             if live
                 .get(&first)
                 .is_some_and(|entry| entry.kind == Kind::Image)

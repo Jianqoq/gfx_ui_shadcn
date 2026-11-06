@@ -72,6 +72,14 @@ inline content without allocating a second word layout. Complete four-part/polym
 acceptance remains unverified; these checkpoints do not permit retiring the App's old library.
 
 
+## Literal source text
+
+`TextNode` uses one native Text owner for a consecutive run of literal source strings.
+It follows the same normal whitespace collapse as `InlineText`. Whitespace-only runs
+reserve no flex item or gap. Nonempty runs preserve their native size and accessible text
+and are transparent to source-element edge selectors. Setting new text keeps the same
+native owner.
+
 ## Shared inline text and native anchors
 
 `InlineText` compiles `InlineContent` from text leaves, explicit typography, structural groups,

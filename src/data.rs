@@ -66,6 +66,25 @@ impl Index {
         }
         true
     }
+    fn is_assembly_host(&self, id: ElementId) -> bool {
+        let entries = self.entries.borrow();
+        let Some(providers) = entries.get(&id) else {
+            return false;
+        };
+        let mut host = false;
+        for entry in providers
+            .values()
+            .filter_map(Weak::upgrade)
+            .filter(|entry| entry.alive.get())
+        {
+            if !entry.children_host.get() {
+                return false;
+            }
+            host = true;
+        }
+        host
+    }
+
     fn presence_changed(&self) {
         self.presence_revision
             .set(self.presence_revision.get().wrapping_add(1));
@@ -245,24 +264,46 @@ impl Reading {
         else {
             return Ok(None);
         };
-        for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-            let flags = index.entries.borrow().get(&ancestor.id()).map(|owners| {
-                owners
-                    .values()
-                    .filter_map(Weak::upgrade)
-                    .filter(|e| e.alive.get())
-                    .fold((false, false), |(host, element), e| {
-                        (
-                            host || e.children_host.get(),
-                            element || !e.children_host.get(),
-                        )
-                    })
-            });
-            if flags != Some((true, false)) {
-                return Ok(Some(ancestor.id()));
+        Ok(ctx
+            .tree
+            .node(id)?
+            .ancestors()
+            .skip(1)
+            .map(|ancestor| ancestor.id())
+            .find(|&ancestor| !index.is_assembly_host(ancestor)))
+    }
+
+    /// Source first/last element children. Native-only carriers may contain other
+    /// elements, or may be leaves that render literal text without a source element.
+    pub(crate) fn source_child_edges(
+        &self,
+        ctx: &BuildContext,
+        parent: ElementId,
+    ) -> gfx_ui::errors::Result<Option<(ElementId, ElementId)>> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Ok(None);
+        };
+        let mut pending = ctx.tree.children(parent)?;
+        pending.reverse();
+        let mut edges = None;
+        while let Some(id) = pending.pop() {
+            if !index.mounted(ctx, id) {
+                continue;
+            }
+            if index.is_assembly_host(id) {
+                let offset = pending.len();
+                pending.extend(ctx.tree.node(id)?.child_ids());
+                pending[offset..].reverse();
+            } else {
+                let first = edges.map_or(id, |(first, _)| first);
+                edges = Some((first, id));
             }
         }
-        Ok(None)
+        Ok(edges)
     }
     pub fn is_mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
         self.0.upgrade().is_some_and(|index| index.mounted(ctx, id))

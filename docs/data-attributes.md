@@ -45,6 +45,12 @@ separate: attribute-selector families observe both, and other structural familie
 only. Unmounted entries publish default facts instead of retaining facts from their previous mount.
 Unchanged frames reuse prepared results; no full-tree or per-frame presence scan is installed.
 
+Native assembly hosts contribute their source children in logical order and have no element
+identity of their own. A literal `TextNode` is a leaf of this kind. A regular attribute
+provider on the same native node makes it an authored element, even with an empty attribute
+set. Source child edges skip absent subtrees and flatten assembly hosts while retaining
+CSS-hidden elements. Native layout continues to use the real retained tree.
+
 This fixes the root cause of absent ScrollBar aliases still participating in translated selectors
 and non-attribute family caches retaining old membership. Regressions cover alias priority,
 reparenting, retirement, cross-window reads, kept-mounted hiding and ordinary-attribute cache reuse.

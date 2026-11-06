@@ -6,6 +6,8 @@ mod selector_tests;
 mod skin;
 #[cfg(test)]
 mod tests;
+/// Native text children for mixed inline content and literal source text.
+pub use crate::prose::{InlineText, TextNode};
 use crate::theme::Theme;
 use context::{CardPart, Kind};
 use gfx_ui::{build::BuildContext, elements::DynChildren, macros::component, var::StateCell};

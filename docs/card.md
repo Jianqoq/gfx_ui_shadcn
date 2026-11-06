@@ -89,20 +89,49 @@ An ordinary host carrying size and slot attributes does not create a named Card 
 
 The structural cache resolves effective values through the existing window-local attribute
 index. It visits matching providers and their ancestors once per revision and leaves stable
-frames untouched. First and last image rules filter source-absent siblings. CSS-hidden
-elements remain present and still affect those selectors. Each parent with direct images
-resolves its two edges once.
+frames untouched. First and last image rules filter source-absent subtrees and project the
+children of native assembly hosts into their source order. CSS-hidden elements remain present.
+Each parent with direct images resolves its two source-element edges once.
+
+## Inline content and literal text
+
+Use `InlineText` for mixed text, explicit span weights, hard breaks and links inside CardTitle,
+CardDescription or CardContent. It inherits the Card part's typography and shapes one text
+source. Each real link receives a separate native input and accessibility target. The application
+supplies its navigation callback via `TextLinkEvents`. An anchor without a destination remains
+ordinary text. The Card module reexports both text helpers, so installing Card includes their
+source.
+
+Use `TextNode` for a consecutive run of direct literal strings in a flex Card. The old edge
+check treated every native layout node as a source element. That incorrectly disabled edge
+image styling when literal text occurred next to the image. The new source-element projection
+skips the text for selector matching and preserves its native layout space. Normal whitespace
+collapse also removes an empty anonymous flex item. These follow the
+[CSS flex item](https://www.w3.org/TR/css-flexbox-1/#flex-items) and
+[first-child selector](https://www.w3.org/TR/selectors-4/#first-child-pseudo) rules.
+
+```rust
+use gfx_ui_shadcn::card::TextNode;
+
+card.root.handle().push_with::<TextNode, _>(|text, _| {
+    text.set_text("Image credit")
+})?;
+```
+
+See [Prose](prose.md) for mixed runs and [the shared example](../examples/support/card_fixture.rs)
+for a Card with emphasis, a wrapping link and an image between literal text runs.
 
 ## Evidence and remaining work
 
 `tests/fixtures/card-cases.json` drives both the official browser scene and the actual native
 window. The browser records default/small, independent parts, hidden/nested selectors, nested
-Card scopes, borders, custom spacing, direct edge images, and authored slot and size
-overrides in both styles and color modes.
-`tests/cards.rs` compares every visible authored box against that source evidence with a 0.03px
-bound. Separate semantic/edge regressions cover empty cards, invalid settings, source replacement,
-redraw scheduling, actual reparenting, removal, rejected factories, cross-window/retired configuration
-and explicit descendant font/caller padding overrides.
+Card scopes, borders, custom spacing, direct edge images, authored slot and size overrides,
+and mixed inline content in both styles and color modes.
+`tests/cards.rs` compares every visible authored box and inline anchor against that source
+evidence with a 0.03px bound. Separate semantic and edge regressions cover empty cards,
+invalid settings, source replacement, redraw scheduling, actual reparenting, removal,
+rejected factories, cross-window and retired configuration, literal text collapse, and
+explicit descendant font and caller padding overrides.
 
 The Card surface now also clips arbitrary external static hierarchies through every root alias,
 without requiring a second caller-authored `#[clip]`. The regression fails on Core 546c972 when
@@ -113,20 +142,22 @@ installed-source default composition (24 authored boxes across Nova/Vega, 0.03px
 Core owns the actual paint/input boundary, rather than a Card-specific clipping workaround.
 Its separate actual-window acceptance covers static and runtime children, aliases and portals.
 
-The remaining Card review covers mixed inline text, arbitrary native content
-composition and broader raster cases. App migration and legacy retirement are still
-part of the registry goal.
+The remaining Card review covers broader arbitrary native content composition and raster cases.
+App migration and legacy retirement remain part of the registry goal.
 
-
-The browser capture scopes dependency scanning to its own entry. The 12 DX12 windows
-cover both styles and color modes, including physical Action-button focus and click.
-The original browser measurements were reproduced exactly before recording the new cases.
-532 visible boxes match, with a maximum delta of 0.014648 logical pixels. The 26 ring,
-shadow and surface samples also match.
+The browser capture scopes dependency scanning to its own entry. The 14 DX12 windows
+cover both styles and color modes, including physical Action-button focus and click, and
+Tab, Space and Enter on inline links. The previous browser measurements were reproduced
+exactly before recording the new cases. 584 visible boxes and eight inline anchors match,
+with a maximum delta of 0.014648 logical pixels. All 46 ring, shadow, surface and image-corner
+samples also match.
 Run `node reference/capture-cards.mjs` to capture the browser and
 `python tools/compare_cards.py docs/screenshots` to check the stored geometry and
 surface samples. The regression tests also exercise live attribute changes and
 distinguish hidden elements from retained source-absent siblings.
+
+[Native mixed inline content](screenshots/native-cards-vega-inline.png) ·
+[Chromium mixed inline content](screenshots/browser-cards-vega-inline.png)
 
 [Native attribute composition](screenshots/native-cards-nova-attributes.png) ·
 [Chromium attribute composition](screenshots/browser-cards-nova-attributes.png)

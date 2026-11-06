@@ -8,9 +8,12 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
+        automation::UiAutomation,
         build::{BuildContext, WidgetInit},
         elements::DynChildren,
+        input::{Key, NamedKey},
         macros::{app, component},
+        semantics::{AutomationSnapshot, AutomationValue, SemanticRole},
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER},
@@ -37,6 +40,43 @@ impl WidgetInit for Scene {
 #[app(hierarchy:window,args:())]
 struct Demo {
     window: Window<Scene>,
+}
+async fn capture_inline(
+    ui: &UiAutomation,
+    snapshot: &AutomationSnapshot,
+    style: &str,
+) -> anyhow::Result<()> {
+    let mut anchors = Vec::new();
+    for mode in ["light", "dark"] {
+        for part in ["inline-link", "inline-placeholder"] {
+            let id = format!("{mode}-{part}");
+            let node = fixture::inline_anchor(snapshot, &id)
+                .ok_or_else(|| anyhow::anyhow!("missing {id}"))?;
+            let b = node.bounds;
+            anchors.push(serde_json::json!({
+                "id": id,
+                "name": node.name,
+                "href": node.url,
+                "box": {"x": b.x, "y": b.y, "width": b.width, "height": b.height},
+            }));
+        }
+    }
+    let links = ui.find_all_by_role(SemanticRole::Link).await?;
+    anyhow::ensure!(links.len() == 2);
+    let light = ui.find_by_id("light-inline-panel").await?;
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    anyhow::ensure!(links[0].is_focused().await?);
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    anyhow::ensure!(light.snapshot().await?.value == Some(AutomationValue::Number(0.0)));
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    anyhow::ensure!(light.snapshot().await?.value == Some(AutomationValue::Number(1.0)));
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    anyhow::ensure!(links[1].is_focused().await?);
+    std::fs::write(
+        format!("artifacts/native-cards-{style}-inline-anchors.json"),
+        serde_json::to_string_pretty(&serde_json::json!({"anchors": anchors, "keyboard": true}))?,
+    )?;
+    Ok(())
 }
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
@@ -95,6 +135,8 @@ fn main() -> anyhow::Result<()> {
                                 .unwrap()
                                 .focused
                         );
+                    } else if group == "inline" {
+                        capture_inline(&ui, &snapshot, style).await?;
                     }
                     Ok(())
                 }

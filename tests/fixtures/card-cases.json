@@ -727,5 +727,72 @@
         ]}
       ]
     }
+  ],
+  "inline": [
+    {
+      "kind": "card",
+      "id": "inline-card",
+      "width": 262,
+      "children": [
+        {
+          "kind": "header",
+          "id": "inline-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "inline-title",
+              "inline": ["Workspace ", {"kind": "strong", "children": ["release checklist"]}]
+            },
+            {
+              "kind": "description",
+              "id": "inline-description",
+              "inline": [
+                "Start by reading  ",
+                {"kind": "link", "id": "inline-link", "href": "#release-notes",
+                  "children": ["the release notes and the ", {"kind": "strong", "children": ["deployment"]}, " checklist"]},
+                ".\nKeep your workspace online.",
+                {"kind": "break"},
+                "Use the current\u00a0settings."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "inline-content",
+          "children": [
+            {
+              "kind": "inline",
+              "id": "inline-paragraph",
+              "inline": ["Your local copy stays ", {"kind": "strong", "children": ["available"]}, " while the exchange reconnects."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "wide-inline-card",
+      "width": 416,
+      "size": "sm",
+      "children": [
+        {"kind": "header", "id": "wide-inline-header", "children": [
+          {"kind": "title", "id": "wide-inline-title",
+            "inline": ["Continue with the ", {"kind": "strong", "children": ["saved configuration"]}]},
+          {"kind": "description", "id": "wide-inline-description",
+            "inline": ["The ", {"kind": "link", "id": "inline-placeholder", "children": ["status indicator"]}, " appears when syncing finishes."]}
+        ]}
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "literal-card",
+      "width": 328,
+      "children": [
+        {"kind": "raw-text", "id": "literal-caption", "text": "Before the image"},
+        {"kind": "image", "id": "literal-image", "height": 40},
+        {"kind": "raw-text", "id": "literal-credit", "text": "  Image  credit  "}
+      ]
+    }
   ]
 }

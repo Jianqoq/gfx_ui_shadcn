@@ -146,6 +146,52 @@ fn effective_size_controls_card_spacing_and_named_ancestor_title_style() {
 }
 
 #[test]
+fn source_text_and_assembly_hosts_do_not_interrupt_card_image_edges() {
+    use crate::{
+        data::{Provider, Reading},
+        prose::TextNode,
+    };
+    use std::rc::Rc;
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut card = Card::build(ctx).unwrap();
+        let mut image = CardImage::build(ctx).unwrap();
+        let mut caption = TextNode::build(ctx).unwrap();
+        let mut credit = TextNode::build(ctx).unwrap();
+        let assembly = Rect::build(ctx).unwrap();
+        card.configure(ctx, &theme, CardProps::default()).unwrap();
+        image.configure(ctx, &theme).unwrap();
+        caption.set_text("Literal source text").unwrap();
+        credit.set_text("Image credit").unwrap();
+        let _assembly = Provider::children_host(ctx, assembly.as_ref()).unwrap();
+        ctx.tree
+            .set_children(card.id(), &[caption.id(), assembly.id(), credit.id()])
+            .unwrap();
+        ctx.tree.set_children(assembly.id(), &[image.id()]).unwrap();
+        let facts = card.part.as_ref().unwrap().part.facts();
+
+        card.prepare(ctx).unwrap();
+        assert!(facts.get_val().leading_image);
+        let reader = Reading::new(ctx, Rc::downgrade(&card.get_base().get_redraw_signal()));
+        assert_eq!(
+            reader.source_child_edges(ctx, card.id()).unwrap(),
+            Some((image.id(), image.id()))
+        );
+        let authored = Provider::new(ctx, assembly.as_ref()).unwrap();
+        card.prepare(ctx).unwrap();
+        assert!(!facts.get_val().leading_image);
+        assert_eq!(
+            reader.source_child_edges(ctx, card.id()).unwrap(),
+            Some((assembly.id(), assembly.id()))
+        );
+        drop(authored);
+        card.prepare(ctx).unwrap();
+        assert!(facts.get_val().leading_image);
+    });
+}
+
+#[test]
 fn absent_siblings_do_not_block_the_leading_image_but_a_hidden_element_does() {
     with_build_context(|ctx| {
         let theme = Theme::default();

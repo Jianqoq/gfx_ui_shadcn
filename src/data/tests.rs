@@ -162,10 +162,18 @@ fn source_parent_skips_only_assembly_hosts_and_restores_authored_empty_elements_
             Some(host.host.id()),
             "an authored element need not have a data-slot"
         );
+        assert_eq!(
+            reading.source_child_edges(ctx, host.root.id()).unwrap(),
+            Some((host.host.id(), host.host.id()))
+        );
         drop(authored);
         assert_eq!(
             reading.source_parent(ctx, host.child.id()).unwrap(),
             Some(host.root.id())
+        );
+        assert_eq!(
+            reading.source_child_edges(ctx, host.root.id()).unwrap(),
+            Some((host.child.id(), host.child.id()))
         );
         drop(transparent);
         assert_eq!(

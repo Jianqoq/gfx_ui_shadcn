@@ -236,6 +236,19 @@ mod tests {
         }
     }
     #[test]
+    fn card_installation_includes_inline_and_literal_text_children() {
+        let registry = Registry::load().unwrap();
+        let closure = registry.closure(&["card".to_owned()].into()).unwrap();
+        assert!(closure.contains("prose"));
+        let prose = &registry.modules["prose"];
+        for path in ["src/prose/inline.rs", "src/prose/text_node.rs"] {
+            assert!(
+                prose.files.iter().any(|file| file.path == Path::new(path)),
+                "{path}"
+            );
+        }
+    }
+    #[test]
     fn binary_component_assets_are_bundled_independently_of_their_extension() {
         assert!(
             !bytes("assets/combobox-collation.postcard")

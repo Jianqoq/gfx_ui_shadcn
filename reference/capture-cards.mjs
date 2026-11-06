@@ -16,7 +16,7 @@ try {
  const page=await browser.newPage({viewport:{width:1040,height:1000},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
  for(const style of ["nova","vega"])for(const group of Object.keys(cases)) {
   await page.goto(`http://127.0.0.1:4185/?scene=cards&style=${style}&group=${group}`,{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
-  const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},display:s.display,padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],gap:s.gap,font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomLeftRadius,s.borderBottomRightRadius],columns:s.gridTemplateColumns,rows:s.gridTemplateRows,border:[s.borderTopWidth,s.borderBottomWidth],shadow:s.boxShadow}}));
+  const rows=await page.evaluate(()=>[...document.querySelectorAll("[data-testid]:not([data-card-anchor])")].map(n=>{const b=n.getBoundingClientRect(),s=getComputedStyle(n);return {id:n.dataset.testid,box:{x:b.x,y:b.y,width:b.width,height:b.height},display:s.display,padding:[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft],gap:s.gap,font:s.fontSize,line:s.lineHeight,weight:s.fontWeight,color:s.color,radius:[s.borderTopLeftRadius,s.borderTopRightRadius,s.borderBottomLeftRadius,s.borderBottomRightRadius],columns:s.gridTemplateColumns,rows:s.gridTemplateRows,border:[s.borderTopWidth,s.borderBottomWidth],shadow:s.boxShadow}}));
   const get=id=>rows.find(r=>r.id===`light-${id}`);
   if(group==="composition") {assert.equal(get("small-title").font,"14px");assert.equal(get("small-title").line,style==="nova"?"19.25px":"21px");assert.equal(get("default").padding[2],style==="nova"?"0px":"24px");}
   if(group==="selectors") {assert.equal(get("hidden-footer").padding[2],style==="nova"?"0px":"24px");}
@@ -38,7 +38,35 @@ try {
    assert.equal(get("raw-card-footer").padding[3],"0px");
   }
   if(group==="media") {assert.equal(get("leading").padding[0],"0px");assert.notEqual(get("second").padding[0],"0px");}
-  await page.screenshot({path:path.join(artifacts,`browser-cards-${style}-${group}.png`)});all.push({style,group,rows});
+  await page.screenshot({path:path.join(artifacts,`browser-cards-${style}-${group}.png`)});
+  if (group === "inline") {
+   assert.equal(get("literal-card").padding[0], "0px");
+   assert.deepEqual(get("literal-image").radius, ["14px", "14px", "14px", "14px"]);
+   const anchors = await page.locator("[data-card-anchor]").evaluateAll(nodes => {
+    const box = ({x, y, width, height}) => ({x, y, width, height});
+    return nodes.map(node => ({
+     id: node.dataset.testid,
+     name: node.textContent.trim().replace(/\s+/g, " "),
+     href: node.getAttribute("href"),
+     box: box(node.getBoundingClientRect()),
+     fragments: Array.from(node.getClientRects(), box),
+    }));
+   });
+   assert.ok(anchors.find(anchor => anchor.id === "light-inline-link").fragments.length > 1,
+    "narrow Card must wrap its inline link");
+   const panel = page.getByTestId("light-inline-panel");
+   await page.keyboard.press("Tab");
+   assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "light-inline-link");
+   await page.keyboard.press("Space");
+   assert.equal(await panel.getAttribute("data-activations"), "0");
+   await page.keyboard.press("Enter");
+   assert.equal(await panel.getAttribute("data-activations"), "1");
+   await page.keyboard.press("Tab");
+   assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "dark-inline-link");
+   all.push({ style, group, rows, inline: { anchors, keyboard: true } });
+  } else {
+   all.push({style,group,rows});
+  }
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, borders, custom spacing and direct edge images passed");
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, custom spacing and direct edge images passed");
 }finally{await browser?.close();await server.close()}
