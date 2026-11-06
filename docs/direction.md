@@ -47,6 +47,20 @@ A failed-first public regression catches provider-only RTL incorrectly reversing
 The fix separates the behavior source from the visual declaration. Existing explicit-RTL examples
 set both declarations, matching their actual browser fixtures.
 
+## Authored native layout direction
+
+`layout_direction::LayoutDirectionProvider<W>` represents an explicit inline layout
+direction. It aliases the actual root and supports fixed and live values. Translated
+parts resolve the closest declaration, including a declaration on the same root.
+`use_layout_direction` exposes that scoped value as an optional reading. As with the
+keyboard hook, native component authors retain the reading and prepare it before layout.
+When no declaration is present, the reading publishes `None`.
+
+This is independent of the Base UI direction registry. Card uses the layout source for
+Taffy grid and row direction and for the default start alignment of its text.
+The [Card direction scene](card.md#inline-layout-direction) covers a nested scope, runtime
+changes, reparenting and source retirement.
+
 ## Evidence and reproduction
 
 - `tests/direction.rs`: eight semantic/lifecycle regressions cover default/nested/sibling/portal

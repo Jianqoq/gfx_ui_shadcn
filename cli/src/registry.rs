@@ -236,10 +236,11 @@ mod tests {
         }
     }
     #[test]
-    fn card_installation_includes_inline_and_literal_text_children() {
+    fn card_installation_includes_text_children_and_layout_direction() {
         let registry = Registry::load().unwrap();
         let closure = registry.closure(&["card".to_owned()].into()).unwrap();
         assert!(closure.contains("prose"));
+        assert!(closure.contains("layout_direction"));
         let prose = &registry.modules["prose"];
         for path in ["src/prose/inline.rs", "src/prose/text_node.rs"] {
             assert!(

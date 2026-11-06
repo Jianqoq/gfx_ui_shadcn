@@ -10,15 +10,16 @@ use gfx_ui_shadcn::{
     data::{Attributes, DataAttributes},
     gfx_ui::{
         self, Brush,
-        build::Widget,
+        build::{BuildContext, Widget},
         elements::{DynChildId, DynChildren, DynChildrenHandle, Text},
         layout::StyleExt,
         prelude::*,
         semantics::{AutomationNode, AutomationSnapshot, SemanticRole},
-        text::{TextSpanStyle, TextStyle, TextWeight},
+        text::{Family, TextSpanStyle, TextStyle, TextWeight},
         utils::brush::ImageBrush,
         var::{State, StateCell},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     prose::{InlineContent, InlineLink, InlineNode, InlineText, TextLinkEvents, TextNode},
     style::Style,
     theme::{FONT_FAMILY, Mode, Theme},
@@ -30,8 +31,13 @@ pub fn cases() -> Value {
 }
 pub fn inline_anchor<'a>(snapshot: &'a AutomationSnapshot, id: &str) -> Option<&'a AutomationNode> {
     let (mode, part) = id.split_once('-')?;
+    let group = if matches!(part, "inline-link" | "inline-placeholder") {
+        "inline"
+    } else {
+        "direction"
+    };
     let panel = snapshot
-        .unique_node_by_automation_id(&format!("{mode}-inline-panel"))?
+        .unique_node_by_automation_id(&format!("{mode}-{group}-panel"))?
         .id;
     snapshot.nodes.iter().find(|node| {
         let matches = match part {
@@ -39,7 +45,10 @@ pub fn inline_anchor<'a>(snapshot: &'a AutomationSnapshot, id: &str) -> Option<&
             "inline-placeholder" => {
                 node.role == SemanticRole::Label && node.name.as_deref() == Some("status indicator")
             }
-            _ => false,
+            _ => {
+                node.role == SemanticRole::Link
+                    && node.url.as_deref().and_then(|url| url.strip_prefix('#')) == Some(part)
+            }
         };
         matches
             && std::iter::successors(node.parent, |id| snapshot.node(*id)?.parent)
@@ -57,6 +66,9 @@ fn decorate<W: Widget + StyleExt>(widget: &mut W, node: &Value, prefix: &str) {
     }
     if let Some(width) = node["width"].as_f64() {
         widget.width(px(width as f32));
+    }
+    if let Some(gap) = node["gap"].as_f64() {
+        widget.gap(px(gap as f32));
     }
 }
 
@@ -108,6 +120,10 @@ fn inline_nodes(
         .collect()
 }
 
+fn authored_family(node: &Value) -> Option<Family> {
+    (node["font"] == "Arial").then_some(Family::Name("Arial"))
+}
+
 fn append_inline(
     handle: &DynChildrenHandle,
     node: &Value,
@@ -137,6 +153,15 @@ fn append_inline(
                     Ok(())
                 }),
             )?;
+            if let Some(family) = authored_family(&node) {
+                ctx.provide_text_style(
+                    text.id(),
+                    TextStyle {
+                        family: Some(family),
+                        ..Default::default()
+                    },
+                )?;
+            }
             if paragraph {
                 decorate(text.as_mut(), &node, &prefix);
             }
@@ -179,17 +204,30 @@ fn append(
     let node = node.clone();
     let theme = theme.clone();
     let prefix = prefix.to_owned();
+    let direction = match node["dir"].as_str() {
+        Some("ltr") => Some(LayoutDirection::Ltr),
+        Some("rtl") => Some(LayoutDirection::Rtl),
+        _ => None,
+    };
     macro_rules! part {
         ($ty:ty $(, $props:expr)?) => {{
-            let (id, _) = handle
-                .push_with::<DataAttributes<$ty>, _>(move |host, ctx| {
-                    host.configure(ctx, &attributes(&node))?;
-                    let part = host.root.as_mut();
-                    part.configure(ctx, &theme $(, $props)?)?;
-                    decorate(part, &node, &prefix);
-                    children(&part.root.handle(), &node, &theme, &prefix, &activations)
-                })
-                .map_err(anyhow::Error::from)?;
+            let configure = move |host: &mut DataAttributes<$ty>, ctx: &mut BuildContext| {
+                host.configure(ctx, &attributes(&node))?;
+                let part = host.root.as_mut();
+                part.configure(ctx, &theme $(, $props)?)?;
+                decorate(part, &node, &prefix);
+                children(&part.root.handle(), &node, &theme, &prefix, &activations)
+            };
+            let (id, _) = if let Some(direction) = direction {
+                handle.push_with::<LayoutDirectionProvider<DataAttributes<$ty>>, _>(
+                    move |host, ctx| {
+                        configure(host.root.as_mut(), ctx)?;
+                        host.configure(ctx, direction)
+                    },
+                )
+            } else {
+                handle.push_with::<DataAttributes<$ty>, _>(move |host, ctx| configure(host.as_mut(), ctx))
+            }.map_err(anyhow::Error::from)?;
             Ok(id)
         }};
     }
@@ -252,6 +290,9 @@ fn append(
                 .push_with::<Text, _>(move |text, _| {
                     let label = node["text"].as_str().unwrap();
                     text.text(label.to_owned()).accessible_name(label);
+                    if let Some(family) = authored_family(&node) {
+                        text.family(family);
+                    }
                     decorate(text.as_mut(), &node, &prefix);
                     Ok(())
                 })
@@ -307,7 +348,8 @@ pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::er
         .clone();
     for (prefix, mode) in [("light", Mode::Light), ("dark", Mode::Dark)] {
         let heading = format!("Card · {group}");
-        let records_links = group == "inline";
+        let link_panel =
+            matches!(group, "inline" | "direction").then(|| format!("{prefix}-{group}-panel"));
         let nodes = nodes.clone();
         let theme = Theme::new(mode, style);
         root.handle()
@@ -320,10 +362,8 @@ pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::er
                     .gap(px(24.0));
                 panel.surface_mut().color(theme.tokens.get_val().background);
                 let activations = StateCell::new(0u32);
-                if records_links {
-                    panel
-                        .automation_id(format!("{prefix}-inline-panel"))
-                        .semantic_value(&activations);
+                if let Some(id) = link_panel {
+                    panel.automation_id(id).semantic_value(&activations);
                 }
                 ctx.provide_text_style(
                     panel.id(),

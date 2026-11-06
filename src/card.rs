@@ -1,5 +1,7 @@
 //! Independently composable native parts of the pinned Base Card. No part creates another part.
 mod context;
+#[cfg(test)]
+mod direction_tests;
 mod media;
 #[cfg(test)]
 mod selector_tests;
@@ -70,7 +72,7 @@ impl Card {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part.as_ref().unwrap().part.prepare(ctx)
+        self.part.as_ref().unwrap().prepare(ctx)
     }
     /// Observe the same resolved spacing that drives this Card's native layout.
     /// Retain the returned producer while binding caller-authored styles to it.
@@ -93,7 +95,7 @@ impl Card {
         node.part.validate(ctx)?;
         node.part.bindings.clear();
         node.bind_card(ctx, theme, props, spacing)?;
-        skin::install(ctx, &mut self.root, &node.part, theme, false)
+        skin::install(ctx, &mut self.root, node, theme, false)
     }
 }
 macro_rules! plain_part {
@@ -111,7 +113,7 @@ macro_rules! plain_part {
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part.as_ref().unwrap().part.prepare(ctx)
+                self.part.as_ref().unwrap().prepare(ctx)
             }
             /// Observe inherited Card spacing. Retain the returned producer while
             /// binding caller-authored styles to it.
@@ -123,10 +125,10 @@ macro_rules! plain_part {
                 ctx: &mut BuildContext,
                 theme: &Theme,
             ) -> gfx_ui::errors::Result<()> {
-                let part = &self.part.as_ref().unwrap().part;
-                part.validate(ctx)?;
-                part.bindings.clear();
-                skin::install(ctx, &mut self.root, part, theme, false)
+                let node = self.part.as_ref().unwrap();
+                node.part.validate(ctx)?;
+                node.part.bindings.clear();
+                skin::install(ctx, &mut self.root, node, theme, false)
             }
         }
     };
@@ -150,7 +152,7 @@ macro_rules! section_part {
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part.as_ref().unwrap().part.prepare(ctx)
+                self.part.as_ref().unwrap().prepare(ctx)
             }
             /// Observe inherited Card spacing. Retain the returned producer while
             /// binding caller-authored styles to it.
@@ -163,10 +165,10 @@ macro_rules! section_part {
                 theme: &Theme,
                 props: CardSectionProps,
             ) -> gfx_ui::errors::Result<()> {
-                let part = &self.part.as_ref().unwrap().part;
-                part.validate(ctx)?;
-                part.bindings.clear();
-                skin::install(ctx, &mut self.root, part, theme, props.border)
+                let node = self.part.as_ref().unwrap();
+                node.part.validate(ctx)?;
+                node.part.bindings.clear();
+                skin::install(ctx, &mut self.root, node, theme, props.border)
             }
         }
     };

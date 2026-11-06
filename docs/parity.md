@@ -297,7 +297,7 @@ component to verified parity.
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 9 | 16 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 17 | 36 |
+| card | in_progress | src/card.rs | 20 | 40 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
@@ -763,8 +763,10 @@ formatting and literal source text. Source edges now skip text and assembly node
 native layout. Both native themes match the pinned browser's wrapping and inline anchor bounds
 and pass keyboard activation checks. The live spacing source also drives caller-authored
 negative margins. A shared Card scene exercises spacing presets, default restoration and
-edge-to-edge content in native windows and Chromium. Broader composition, RTL and raster
-review remain open. See [Card details](card.md).
+edge-to-edge content in native windows and Chromium. Authored RTL also drives the Card's
+logical grid columns, footer order and default text alignment. A nested LTR scope and
+real Tab traversal match the installed reference. Broader composition and raster review
+remain open. See [Card details](card.md).
 
 
 ## Native Empty composition

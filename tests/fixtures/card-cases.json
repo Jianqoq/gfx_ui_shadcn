@@ -812,5 +812,47 @@
         {"name": "restored", "press": ["light-spacing-theme", "dark-spacing-theme"], "spacing": [null, null]}
       ]
     }
+  ],
+  "direction": [
+    {
+      "kind": "card",
+      "id": "rtl-card",
+      "dir": "rtl",
+      "width": 424,
+      "focus": ["rtl-policy", "rtl-edit", "ltr-policy", "ltr-edit", "ltr-save", "ltr-cancel", "rtl-save", "rtl-cancel"],
+      "children": [
+        {"kind": "header", "id": "rtl-header", "border": true, "children": [
+          {"kind": "title", "id": "rtl-title", "font": "Arial", "inline": ["بيانات الحساب"]},
+          {"kind": "description", "id": "rtl-description", "inline": [
+            {"kind": "link", "id": "rtl-policy", "href": "#rtl-policy", "children": ["Account policy"]}
+          ]},
+          {"kind": "action", "id": "rtl-action", "children": [
+            {"kind": "button", "id": "rtl-edit", "text": "Edit"}
+          ]}
+        ]},
+        {"kind": "content", "id": "rtl-content", "children": [
+          {"kind": "text", "id": "rtl-copy", "font": "Arial", "text": "راجع أذونات حساب AAPL قبل المتابعة."},
+          {"kind": "card", "id": "ltr-card", "dir": "ltr", "size": "sm", "children": [
+            {"kind": "header", "id": "ltr-header", "children": [
+              {"kind": "title", "id": "ltr-title", "inline": ["Local settings"]},
+              {"kind": "description", "id": "ltr-description", "inline": [
+                {"kind": "link", "id": "ltr-policy", "href": "#ltr-policy", "children": ["Privacy details"]}
+              ]},
+              {"kind": "action", "id": "ltr-action", "children": [
+                {"kind": "button", "id": "ltr-edit", "text": "Edit"}
+              ]}
+            ]},
+            {"kind": "footer", "id": "ltr-footer", "gap": 6, "children": [
+              {"kind": "button", "id": "ltr-save", "text": "Save"},
+              {"kind": "button", "id": "ltr-cancel", "text": "Cancel"}
+            ]}
+          ]}
+        ]},
+        {"kind": "footer", "id": "rtl-footer", "gap": 6, "children": [
+          {"kind": "button", "id": "rtl-save", "text": "Save"},
+          {"kind": "button", "id": "rtl-cancel", "text": "Cancel"}
+        ]}
+      ]
+    }
   ]
 }

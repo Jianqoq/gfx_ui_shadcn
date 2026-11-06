@@ -47,6 +47,7 @@ mod interaction;
 pub mod item;
 pub mod kbd;
 pub mod label;
+pub mod layout_direction;
 pub mod marker;
 pub mod menubar;
 pub mod message;

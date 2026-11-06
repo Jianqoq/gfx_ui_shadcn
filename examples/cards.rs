@@ -41,6 +41,18 @@ impl WidgetInit for Scene {
 struct Demo {
     window: Window<Scene>,
 }
+fn anchor_metrics(snapshot: &AutomationSnapshot, id: &str) -> anyhow::Result<serde_json::Value> {
+    let node =
+        fixture::inline_anchor(snapshot, id).ok_or_else(|| anyhow::anyhow!("missing {id}"))?;
+    let b = node.bounds;
+    Ok(serde_json::json!({
+        "id": id,
+        "name": node.name,
+        "href": node.url,
+        "box": {"x": b.x, "y": b.y, "width": b.width, "height": b.height},
+    }))
+}
+
 async fn capture_inline(
     ui: &UiAutomation,
     snapshot: &AutomationSnapshot,
@@ -50,15 +62,7 @@ async fn capture_inline(
     for mode in ["light", "dark"] {
         for part in ["inline-link", "inline-placeholder"] {
             let id = format!("{mode}-{part}");
-            let node = fixture::inline_anchor(snapshot, &id)
-                .ok_or_else(|| anyhow::anyhow!("missing {id}"))?;
-            let b = node.bounds;
-            anchors.push(serde_json::json!({
-                "id": id,
-                "name": node.name,
-                "href": node.url,
-                "box": {"x": b.x, "y": b.y, "width": b.width, "height": b.height},
-            }));
+            anchors.push(anchor_metrics(snapshot, &id)?);
         }
     }
     let links = ui.find_all_by_role(SemanticRole::Link).await?;
@@ -112,6 +116,40 @@ async fn capture_spacing(
     std::fs::write(
         format!("artifacts/native-cards-{style}-spacing-phases.json"),
         serde_json::to_string_pretty(&evidence)?,
+    )?;
+    Ok(())
+}
+
+async fn capture_direction(
+    ui: &UiAutomation,
+    initial: &AutomationSnapshot,
+    style: &str,
+) -> anyhow::Result<()> {
+    let cases = fixture::cases();
+    let order = cases["direction"][0]["focus"].as_array().unwrap();
+    let mut anchors = Vec::new();
+    let mut keyboard = Vec::new();
+    for mode in ["light", "dark"] {
+        for name in order {
+            let id = format!("{mode}-{}", name.as_str().unwrap());
+            ui.press_key(Key::Named(NamedKey::Tab)).await?;
+            let snapshot = ui.semantics_snapshot().await?;
+            let node = snapshot
+                .unique_node_by_automation_id(&id)
+                .or_else(|| fixture::inline_anchor(&snapshot, &id))
+                .ok_or_else(|| anyhow::anyhow!("Missing direction target {id}"))?;
+            anyhow::ensure!(node.focused, "Tab did not reach {id}");
+            if node.role == SemanticRole::Link {
+                anchors.push(anchor_metrics(initial, &id)?);
+            }
+            keyboard.push(id);
+        }
+    }
+    std::fs::write(
+        format!("artifacts/native-cards-{style}-direction-anchors.json"),
+        serde_json::to_string_pretty(
+            &serde_json::json!({"anchors": anchors, "keyboard": keyboard}),
+        )?,
     )?;
     Ok(())
 }
@@ -177,6 +215,8 @@ fn main() -> anyhow::Result<()> {
                         capture_inline(&ui, &snapshot, style).await?;
                     } else if group == "spacing" {
                         capture_spacing(&ui, &snapshot, style).await?;
+                    } else if group == "direction" {
+                        capture_direction(&ui, &snapshot, style).await?;
                     }
                     Ok(())
                 }

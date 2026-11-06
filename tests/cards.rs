@@ -58,7 +58,7 @@ fn independent_card_compositions_match_official_installed_layouts() {
                         &expected["box"],
                     );
                 }
-                if let Some(anchors) = reference["inline"]["anchors"].as_array() {
+                if let Some(anchors) = reference[group.as_str()]["anchors"].as_array() {
                     for expected in anchors {
                         let id = expected["id"].as_str().unwrap();
                         let node = fixture::inline_anchor(&snapshot, id)

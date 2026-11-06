@@ -46,6 +46,42 @@ async function captureSpacing(page, style, initial) {
  return phases;
 }
 
+async function captureAnchors(page) {
+ return page.locator("[data-card-anchor]").evaluateAll(nodes => {
+  const box = ({x, y, width, height}) => ({x, y, width, height});
+  return nodes.map(node => ({
+   id: node.dataset.testid,
+   name: node.textContent.trim().replace(/\s+/g, " "),
+   href: node.getAttribute("href"),
+   box: box(node.getBoundingClientRect()),
+   fragments: Array.from(node.getClientRects(), box),
+  }));
+ });
+}
+
+async function captureDirection(page, rows) {
+ const anchors = await captureAnchors(page);
+ const keyboard = [];
+ for (const mode of ["light", "dark"]) {
+  const box = id => rows.find(row => row.id === `${mode}-${id}`).box;
+  const anchor = id => anchors.find(row => row.id === `${mode}-${id}`).box;
+  assert.ok(box("rtl-action").x < box("rtl-title").x);
+  assert.ok(box("ltr-action").x > box("ltr-title").x);
+  assert.ok(box("rtl-cancel").x < box("rtl-save").x);
+  assert.ok(box("ltr-cancel").x > box("ltr-save").x);
+  const rtl = anchor("rtl-policy"), description = box("rtl-description");
+  assert.ok(Math.abs(rtl.x + rtl.width - description.x - description.width) < 0.03);
+  assert.equal(anchor("ltr-policy").x, box("ltr-description").x);
+  for (const name of cases.direction[0].focus) {
+   const id = `${mode}-${name}`;
+   await page.keyboard.press("Tab");
+   assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), id);
+   keyboard.push(id);
+  }
+ }
+ return {anchors, keyboard};
+}
+
 await fs.mkdir(artifacts,{recursive:true});
 const server=await createServer({
  root,
@@ -85,16 +121,7 @@ try {
   if (group === "inline") {
    assert.equal(get("literal-card").padding[0], "0px");
    assert.deepEqual(get("literal-image").radius, ["14px", "14px", "14px", "14px"]);
-   const anchors = await page.locator("[data-card-anchor]").evaluateAll(nodes => {
-    const box = ({x, y, width, height}) => ({x, y, width, height});
-    return nodes.map(node => ({
-     id: node.dataset.testid,
-     name: node.textContent.trim().replace(/\s+/g, " "),
-     href: node.getAttribute("href"),
-     box: box(node.getBoundingClientRect()),
-     fragments: Array.from(node.getClientRects(), box),
-    }));
-   });
+   const anchors = await captureAnchors(page);
    assert.ok(anchors.find(anchor => anchor.id === "light-inline-link").fragments.length > 1,
     "narrow Card must wrap its inline link");
    const panel = page.getByTestId("light-inline-panel");
@@ -109,9 +136,11 @@ try {
    all.push({ style, group, rows, inline: { anchors, keyboard: true } });
   } else if (group === "spacing") {
    all.push({ style, group, rows, spacing: await captureSpacing(page, style, rows) });
+  } else if (group === "direction") {
+   all.push({ style, group, rows, direction: await captureDirection(page, rows) });
   } else {
    all.push({style,group,rows});
   }
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, live spacing and direct edge images passed");
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, live spacing, RTL and direct edge images passed");
 }finally{await browser?.close();await server.close()}

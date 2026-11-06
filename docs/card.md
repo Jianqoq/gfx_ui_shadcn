@@ -168,6 +168,41 @@ card.root.handle().push_with::<TextNode, _>(|text, _| {
 See [Prose](prose.md) for mixed runs and [the shared example](../examples/support/card_fixture.rs)
 for a Card with emphasis, a wrapping link and an image between literal text runs.
 
+## Inline layout direction
+
+Apply `LayoutDirectionProvider<Card>` for a direction declaration on the Card itself.
+A provider on an authored ancestor also reaches the Card. The closest declaration controls
+its native layout, including the logical grid columns in CardHeader, CardAction placement
+and Footer row order. Nested Cards can declare their own LTR or RTL scope. These rules use
+the official Taffy direction on the actual retained nodes.
+
+```rust
+use gfx_ui_shadcn::{
+    card::{Card, CardProps},
+    gfx_ui::{build::Widget, var::StateCell},
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
+};
+
+let direction = StateCell::new(LayoutDirection::Rtl);
+let mut card = LayoutDirectionProvider::<Card>::build(ctx)?;
+card.root.configure(ctx, &theme, CardProps::default())?;
+card.configure(ctx, &direction)?;
+```
+
+Card's default text styles align to the declared inline start. CardContent keeps
+caller-authored typography and inherits the Card defaults for unspecified fields.
+A later native layout or text declaration can override the corresponding local style.
+Changing the direction preserves retained widgets, semantic order and Tab order.
+Moving a part to another scope switches its inherited declaration. Replacing a
+provider input retires the previous source.
+
+The failed-first regression showed that applying native direction only to an outer
+node left the header action and footer order unchanged. The fix propagates the
+declaration to the Card parts that actually perform layout. The Base UI keyboard
+direction continues to use [its own context](direction.md).
+The shared scene uses `dir="rtl"` and nested `dir="ltr"` on the browser side, and
+the native layout provider on the same parts. See [shadcn's RTL guidance](https://ui.shadcn.com/docs/rtl).
+
 ## Evidence and remaining work
 
 `tests/fixtures/card-cases.json` drives both the official browser scene and the actual native
@@ -194,19 +229,28 @@ and restores the default and small recipes. It checks that those operations reta
 parts and that the edge-to-edge surface still meets the footer. The matching Chromium run
 proves the same behavior using the installed components and one inherited CSS declaration.
 
-The remaining Card review covers broader arbitrary native content composition, RTL and raster
-cases. App migration and legacy retirement remain part of the registry goal.
+The direction scene verifies an RTL header, Arabic copy, right-aligned inline links,
+and a nested LTR Card. Each theme matches the source Tab order for all 16 focus targets.
+The Arabic sample explicitly uses Arial in both renderers to compare the same system
+font. Default Arabic font fallback can differ between the native text engine and Chromium.
 
-The browser capture scopes dependency scanning to its own entry. The 16 DX12 windows
+The remaining Card review covers broader arbitrary native content composition and
+text fallback and raster cases. App migration and legacy retirement remain part of the
+registry goal.
+
+The browser capture scopes dependency scanning to its own entry. The 18 DX12 windows
 cover both styles and color modes, including physical Action-button focus and click, and
 Tab, Space and Enter on inline links. The previous browser measurements were reproduced
-exactly before recording the new cases. 648 initial layout boxes, eight inline anchors and
-144 live spacing boxes match, with a maximum delta of 0.025024 logical pixels. All 78 ring,
+exactly before recording the new cases. 732 initial layout boxes, 16 inline anchors and
+144 live spacing boxes match, with a maximum delta of 0.028137 logical pixels. All 78 ring,
 shadow, surface and image-corner samples also match.
 Run `node reference/capture-cards.mjs` to capture the browser and
 `python tools/compare_cards.py docs/screenshots` to check the stored geometry and
 surface samples. The regression tests also exercise live attribute changes and
 distinguish hidden elements from retained source-absent siblings.
+
+[Native RTL Card](screenshots/native-cards-nova-direction.png) ·
+[Chromium RTL Card](screenshots/browser-cards-nova-direction.png)
 
 [Native 32px spacing](screenshots/native-cards-vega-spacing-32.png) ·
 [Chromium 32px spacing](screenshots/browser-cards-vega-spacing-32.png)

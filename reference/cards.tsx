@@ -49,16 +49,19 @@ function Inline({ nodes, prefix }) {
 }
 
 function Node({ node, prefix }) {
-  const { kind, id, children = [], text, size, spacing, border, hidden, height, width, slot, dataSize } = node;
+  const { kind, id, children = [], text, size, spacing, border, hidden, height, width, slot, dataSize, dir, gap, font } = node;
   if (kind === "raw-text") return text;
   if (kind === "spacing-demo") return <SpacingDemo node={node} prefix={prefix} />;
 
   const common = {
     "data-testid": prefix + "-" + id,
+    dir,
     style: {
       ...(hidden ? { display: "none" } : {}),
       ...(height !== undefined ? { height } : {}),
       ...(width !== undefined ? { width } : {}),
+      ...(gap !== undefined ? { gap } : {}),
+      ...(font !== undefined ? { fontFamily: font } : {}),
       ...(spacing !== undefined ? { "--card-spacing": spacing + "px" } : {}),
     },
   };
@@ -90,10 +93,10 @@ export function Cards({ style, theme }) {
         <section
           key={mode}
           className={"style-" + style + (mode === "dark" ? " dark" : "")}
-          {...(group === "inline" ? {
+          {...(["inline", "direction"].includes(group) ? {
             "data-card-inline-panel": "",
             "data-activations": "0",
-            "data-testid": mode + "-inline-panel",
+            "data-testid": mode + "-" + group + "-panel",
           } : {})}
           style={{
             ...theme(mode), width: "50%", padding: 24, background: "var(--background)",

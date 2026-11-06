@@ -1,0 +1,66 @@
+{
+  "anchors": [
+    {
+      "box": {
+        "height": 17.0,
+        "width": 98.4580078125,
+        "x": 325.5419921875,
+        "y": 125.0
+      },
+      "href": "#rtl-policy",
+      "id": "light-rtl-policy",
+      "name": "Account policy"
+    },
+    {
+      "box": {
+        "height": 17.0,
+        "width": 96.345703125,
+        "x": 64.0,
+        "y": 267.0
+      },
+      "href": "#ltr-policy",
+      "id": "light-ltr-policy",
+      "name": "Privacy details"
+    },
+    {
+      "box": {
+        "height": 17.0,
+        "width": 98.4580078125,
+        "x": 845.5419921875,
+        "y": 125.0
+      },
+      "href": "#rtl-policy",
+      "id": "dark-rtl-policy",
+      "name": "Account policy"
+    },
+    {
+      "box": {
+        "height": 17.0,
+        "width": 96.345703125,
+        "x": 584.0,
+        "y": 267.0
+      },
+      "href": "#ltr-policy",
+      "id": "dark-ltr-policy",
+      "name": "Privacy details"
+    }
+  ],
+  "keyboard": [
+    "light-rtl-policy",
+    "light-rtl-edit",
+    "light-ltr-policy",
+    "light-ltr-edit",
+    "light-ltr-save",
+    "light-ltr-cancel",
+    "light-rtl-save",
+    "light-rtl-cancel",
+    "dark-rtl-policy",
+    "dark-rtl-edit",
+    "dark-ltr-policy",
+    "dark-ltr-edit",
+    "dark-ltr-save",
+    "dark-ltr-cancel",
+    "dark-rtl-save",
+    "dark-rtl-cancel"
+  ]
+}

@@ -42,12 +42,13 @@ for scene in source:
         if identifier.endswith(("-title","-description","-header","-content","-footer","-action")):
             assert actual[identifier]["heading"] is None,(style,group,identifier,"invented heading")
         boxes+=1
-    if group == "inline":
-        inline = json.loads((root / f"native-cards-{style}-inline-anchors.json").read_text(encoding="utf-8"))
-        assert inline["keyboard"] and scene["inline"]["keyboard"], (style, "inline keyboard")
-        actual_anchors = {anchor["id"]: anchor for anchor in inline["anchors"]}
-        assert actual_anchors.keys() == {anchor["id"] for anchor in scene["inline"]["anchors"]}
-        for anchor in scene["inline"]["anchors"]:
+    if group in ("inline", "direction"):
+        links = json.loads((root / f"native-cards-{style}-{group}-anchors.json").read_text(encoding="utf-8"))
+        source_links = scene[group]
+        assert links["keyboard"] and links["keyboard"] == source_links["keyboard"], (style, group, "keyboard")
+        actual_anchors = {anchor["id"]: anchor for anchor in links["anchors"]}
+        assert actual_anchors.keys() == {anchor["id"] for anchor in source_links["anchors"]}
+        for anchor in source_links["anchors"]:
             node = actual_anchors[anchor["id"]]
             assert (node["name"], node["href"]) == (anchor["name"], anchor["href"]), (style, node)
             maximum = max(maximum, compare_box(style, group, anchor["id"], node["box"], anchor["box"]))

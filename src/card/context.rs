@@ -2,6 +2,7 @@
 use super::{CardProps, CardSize, CardSpacing};
 use crate::{
     data::{Attributes, Provider, Reading},
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     part_index::{Entries, Family as PartFamily},
     theme::Theme,
 };
@@ -162,6 +163,7 @@ impl PartFamily for Family {
 pub(super) struct CardPart {
     pub part: Part,
     attributes: Provider,
+    layout: LayoutDirectionReading,
 }
 
 impl CardPart {
@@ -178,7 +180,21 @@ impl CardPart {
             values = values.with("size", "default");
         }
         attributes.bind(ctx, &State::new(values))?;
-        Ok(Self { part, attributes })
+        let layout = use_layout_direction(ctx, root)?;
+        Ok(Self {
+            part,
+            attributes,
+            layout,
+        })
+    }
+
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.part.prepare(ctx)?;
+        self.layout.prepare(ctx)
+    }
+
+    pub fn layout_direction(&self) -> StateCell<Option<LayoutDirection>> {
+        self.layout.source()
     }
 
     pub fn resolved_spacing(&self) -> DerivedCell<f32> {

@@ -546,7 +546,10 @@
         "source_text_and_assembly_hosts_do_not_interrupt_card_image_edges",
         "collapsed_literal_whitespace_retires_the_anonymous_flex_item",
         "live_spacing_drives_edge_to_edge_content_and_footer_without_remounting",
-        "live_spacing_restores_size_defaults_and_follows_the_nearest_card"
+        "live_spacing_restores_size_defaults_and_follows_the_nearest_card",
+        "authored_layout_direction_mirrors_card_tracks_and_footer_without_remounting",
+        "card_direction_scope_follows_reparenting_and_retires_replaced_sources",
+        "card_content_keeps_caller_typography_inside_an_rtl_card"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -584,7 +587,11 @@
         "docs/screenshots/native-cards-vega-spacing.png",
         "docs/screenshots/browser-cards-vega-spacing.png",
         "docs/screenshots/native-cards-vega-spacing-32.png",
-        "docs/screenshots/browser-cards-vega-spacing-32.png"
+        "docs/screenshots/browser-cards-vega-spacing-32.png",
+        "docs/screenshots/native-cards-nova-direction.png",
+        "docs/screenshots/browser-cards-nova-direction.png",
+        "docs/screenshots/native-cards-vega-direction.png",
+        "docs/screenshots/browser-cards-vega-direction.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
