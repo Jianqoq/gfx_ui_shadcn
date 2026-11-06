@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
+import "./generate.mjs";
 import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,artifacts=path.join(root,"../artifacts"),cases=JSON.parse(await fs.readFile(path.join(root,"../tests/fixtures/card-cases.json"),"utf8"));
-const server=await createServer({root,configFile:path.join(root,"vite.config.mjs")});let browser;
+await fs.mkdir(artifacts,{recursive:true});
+const server=await createServer({
+ root,
+ configFile:path.join(root,"vite.config.mjs"),
+ cacheDir:path.join(artifacts,".vite-cards"),
+ // Other HTML entries own isolated dependencies such as Sonner and Recharts.
+ optimizeDeps:{entries:["index.html"]},
+});let browser;
 try {
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:1040,height:1000},deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));const all=[];
@@ -14,8 +22,23 @@ try {
   if(group==="selectors") {assert.equal(get("hidden-footer").padding[2],style==="nova"?"0px":"24px");}
   if(group==="standalone") {assert.equal(get("alone-header").padding[3],"0px");assert.equal(get("alone-footer").padding[0],"0px");}
   if(group==="nested")assert.equal(get("inner-default-title").font,"14px");
+  if(group==="attributes"){
+   const normal=style==="nova"?"16px":"24px", small=style==="nova"?"12px":"16px";
+   assert.equal(get("effective-small").padding[0],small);
+   assert.equal(get("effective-small").padding[2],style==="nova"?"0px":small);
+   assert.equal(get("effective-small-header").padding[3],small);
+   assert.match(get("effective-small-header").columns,/ 42px$/);
+   assert.equal(get("effective-small-header").rows.split(" ").length,2);
+   assert.equal(get("nested-size-override").padding[0],normal);
+   assert.equal(get("nested-size-override").padding[2],normal);
+   assert.equal(get("nested-size-title").font,"14px");
+   assert.equal(get("empty-size").padding[0],normal);
+   assert.equal(get("empty-size-title").font,"16px");
+   assert.equal(get("raw-card-title").font,"16px");
+   assert.equal(get("raw-card-footer").padding[3],"0px");
+  }
   if(group==="media") {assert.equal(get("leading").padding[0],"0px");assert.notEqual(get("second").padding[0],"0px");}
   await page.screenshot({path:path.join(artifacts,`browser-cards-${style}-${group}.png`)});all.push({style,group,rows});
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, borders, custom spacing and direct edge images passed");
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, borders, custom spacing and direct edge images passed");
 }finally{await browser?.close();await server.close()}

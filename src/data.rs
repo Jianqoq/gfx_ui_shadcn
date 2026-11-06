@@ -276,53 +276,84 @@ impl Reading {
         self.0.upgrade().map_or(0, |index| index.revision.get())
     }
     pub fn contains(&self, ctx: &BuildContext, id: ElementId, key: &str) -> bool {
-        let Some(index) = self.0.upgrade() else {
-            return false;
-        };
-        if !index.mounted(ctx, id) {
-            return false;
-        }
-        index.entries.borrow().get(&id).is_some_and(|owners| {
-            owners
-                .values()
-                .rev()
-                .filter_map(Weak::upgrade)
-                .any(|entry| entry.alive.get() && entry.values.borrow().get(key).is_some())
-        })
+        self.read(ctx, id, key, |_| ()).is_some()
     }
     /// Read one effective data-* value for measured native behavior. Empty and absent values
     /// remain distinct; reading does not create a watcher or retain the source widget.
     pub fn value(&self, ctx: &BuildContext, id: ElementId, key: &str) -> Option<String> {
+        self.read(ctx, id, key, str::to_owned)
+    }
+    pub fn matches(&self, ctx: &BuildContext, id: ElementId, key: &str, value: &str) -> bool {
+        self.read(ctx, id, key, |actual| actual == value)
+            .unwrap_or(false)
+    }
+
+    /// Find effective attribute values across mounted providers without walking unmarked layout
+    /// subtrees. Reuse the caller's selector strings instead of allocating copies of attributes.
+    pub fn matching_values<'a>(
+        &self,
+        ctx: &BuildContext,
+        key: &str,
+        candidates: &[&'a str],
+    ) -> Vec<(ElementId, &'a str)> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Vec::new();
+        };
+        index
+            .entries
+            .borrow()
+            .iter()
+            .filter_map(|(&id, owners)| {
+                let matching = effective_attribute(owners, key, |actual| {
+                    candidates
+                        .iter()
+                        .copied()
+                        .find(|&candidate| candidate == actual)
+                })??;
+                index.mounted(ctx, id).then_some((id, matching))
+            })
+            .collect()
+    }
+
+    fn read<T>(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        key: &str,
+        read: impl FnOnce(&str) -> T,
+    ) -> Option<T> {
         let index = self.0.upgrade()?;
         if !index.mounted(ctx, id) {
             return None;
         }
-        index.entries.borrow().get(&id).and_then(|owners| {
-            owners
-                .values()
-                .rev()
-                .filter_map(Weak::upgrade)
-                .filter(|entry| entry.alive.get())
-                .find_map(|entry| entry.values.borrow().get(key).map(str::to_owned))
-        })
+        index
+            .entries
+            .borrow()
+            .get(&id)
+            .and_then(|owners| effective_attribute(owners, key, read))
     }
-    pub fn matches(&self, ctx: &BuildContext, id: ElementId, key: &str, value: &str) -> bool {
-        let Some(index) = self.0.upgrade() else {
-            return false;
-        };
-        if !index.mounted(ctx, id) {
-            return false;
+}
+
+fn effective_attribute<T>(
+    owners: &BTreeMap<u64, Weak<Entry>>,
+    key: &str,
+    read: impl FnOnce(&str) -> T,
+) -> Option<T> {
+    for entry in owners
+        .values()
+        .rev()
+        .filter_map(Weak::upgrade)
+        .filter(|entry| entry.alive.get())
+    {
+        if let Some(value) = entry.values.borrow().get(key) {
+            return Some(read(value));
         }
-        index.entries.borrow().get(&id).is_some_and(|owners| {
-            owners
-                .values()
-                .rev()
-                .filter_map(Weak::upgrade)
-                .filter(|entry| entry.alive.get())
-                .find_map(|entry| entry.values.borrow().get(key).map(|actual| actual == value))
-                .unwrap_or(false)
-        })
     }
+    None
 }
 /// Caller-authored data attributes on a retained native root, without an extra layout node.
 #[component(hierarchy:root,initialize:initialize)]

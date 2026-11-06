@@ -1,11 +1,13 @@
 //! Independently composable native parts of the pinned Base Card. No part creates another part.
 mod context;
 mod media;
+#[cfg(test)]
+mod selector_tests;
 mod skin;
 #[cfg(test)]
 mod tests;
 use crate::theme::Theme;
-use context::{Kind, Part};
+use context::{CardPart, Kind};
 use gfx_ui::{build::BuildContext, elements::DynChildren, macros::component, var::StateCell};
 pub use media::CardImage;
 
@@ -35,15 +37,15 @@ pub struct Card {
     #[child]
     pub root: DynChildren,
     #[default(None)]
-    part: Option<Part>,
+    part: Option<CardPart>,
 }
 impl Card {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Card)?);
+        self.part = Some(CardPart::new(ctx, self.root.as_ref(), Kind::Card)?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part.as_ref().unwrap().prepare(ctx)
+        self.part.as_ref().unwrap().part.prepare(ctx)
     }
     pub fn configure(
         &mut self,
@@ -54,11 +56,11 @@ impl Card {
         if props.spacing.is_some_and(|s| !s.is_finite() || s < 0.0) {
             return Err(anyhow::anyhow!("Card spacing must be finite and nonnegative").into());
         }
-        let part = self.part.as_ref().unwrap();
-        part.validate(ctx)?;
-        part.bindings.clear();
-        part.bind_scope(theme, props);
-        skin::install(ctx, &mut self.root, part, theme, false)
+        let node = self.part.as_ref().unwrap();
+        node.part.validate(ctx)?;
+        node.part.bindings.clear();
+        node.bind_card(ctx, theme, props)?;
+        skin::install(ctx, &mut self.root, &node.part, theme, false)
     }
 }
 macro_rules! plain_part {
@@ -68,22 +70,22 @@ macro_rules! plain_part {
             #[child]
             pub root: DynChildren,
             #[default(None)]
-            part: Option<Part>,
+            part: Option<CardPart>,
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
+                self.part = Some(CardPart::new(ctx, self.root.as_ref(), Kind::$kind)?);
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part.as_ref().unwrap().prepare(ctx)
+                self.part.as_ref().unwrap().part.prepare(ctx)
             }
             pub fn configure(
                 &mut self,
                 ctx: &mut BuildContext,
                 theme: &Theme,
             ) -> gfx_ui::errors::Result<()> {
-                let part = self.part.as_ref().unwrap();
+                let part = &self.part.as_ref().unwrap().part;
                 part.validate(ctx)?;
                 part.bindings.clear();
                 skin::install(ctx, &mut self.root, part, theme, false)
@@ -102,15 +104,15 @@ macro_rules! section_part {
             #[child]
             pub root: DynChildren,
             #[default(None)]
-            part: Option<Part>,
+            part: Option<CardPart>,
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
+                self.part = Some(CardPart::new(ctx, self.root.as_ref(), Kind::$kind)?);
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-                self.part.as_ref().unwrap().prepare(ctx)
+                self.part.as_ref().unwrap().part.prepare(ctx)
             }
             pub fn configure(
                 &mut self,
@@ -118,7 +120,7 @@ macro_rules! section_part {
                 theme: &Theme,
                 props: CardSectionProps,
             ) -> gfx_ui::errors::Result<()> {
-                let part = self.part.as_ref().unwrap();
+                let part = &self.part.as_ref().unwrap().part;
                 part.validate(ctx)?;
                 part.bindings.clear();
                 skin::install(ctx, &mut self.root, part, theme, props.border)

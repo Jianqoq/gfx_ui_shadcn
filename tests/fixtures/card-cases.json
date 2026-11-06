@@ -652,5 +652,80 @@
         }
       ]
     }
+  ],
+  "attributes": [
+    {
+      "kind": "card",
+      "id": "effective-small",
+      "dataSize": "sm",
+      "children": [
+        {
+          "kind": "header",
+          "id": "effective-small-header",
+          "children": [
+            {"kind": "title", "id": "effective-small-title", "children": [
+              {"kind": "text", "id": "effective-small-heading", "text": "Card with authored attributes"}
+            ]},
+            {"kind": "box", "id": "raw-action", "slot": "card-action", "width": 42, "height": 26},
+            {"kind": "box", "id": "raw-description", "slot": "card-description", "hidden": true}
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "effective-small-content",
+          "children": [
+            {
+              "kind": "card",
+              "id": "nested-size-override",
+              "size": "sm",
+              "dataSize": "default",
+              "children": [
+                {"kind": "header", "id": "nested-size-header", "children": [
+                  {"kind": "title", "id": "nested-size-title", "children": [
+                    {"kind": "text", "id": "nested-size-heading", "text": "Default spacing inside a small card"}
+                  ]}
+                ]},
+                {"kind": "footer", "id": "renamed-footer", "slot": "notes", "children": [
+                  {"kind": "text", "id": "renamed-copy", "text": "Custom slot on a styled footer"}
+                ]}
+              ]
+            }
+          ]
+        },
+        {"kind": "box", "id": "footer-wrapper", "children": [
+          {"kind": "box", "id": "raw-footer", "slot": "card-footer", "hidden": true}
+        ]}
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "empty-size",
+      "size": "sm",
+      "dataSize": "",
+      "children": [
+        {"kind": "header", "id": "empty-size-header", "children": [
+          {"kind": "title", "id": "empty-size-title", "children": [
+            {"kind": "text", "id": "empty-size-heading", "text": "Explicit empty size"}
+          ]},
+          {"kind": "description", "id": "renamed-description", "slot": "", "children": [
+            {"kind": "text", "id": "renamed-description-copy", "text": "The description retains its style."}
+          ]}
+        ]}
+      ]
+    },
+    {
+      "kind": "box",
+      "id": "raw-card",
+      "slot": "card",
+      "dataSize": "sm",
+      "children": [
+        {"kind": "title", "id": "raw-card-title", "children": [
+          {"kind": "text", "id": "raw-card-heading", "text": "Plain host with a card slot"}
+        ]},
+        {"kind": "footer", "id": "raw-card-footer", "children": [
+          {"kind": "text", "id": "raw-card-copy", "text": "Independent footer"}
+        ]}
+      ]
+    }
   ]
 }

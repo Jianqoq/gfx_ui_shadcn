@@ -5,6 +5,7 @@ use gfx_ui_shadcn::{
         Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardImage,
         CardProps, CardSectionProps, CardSize, CardTitle,
     },
+    data::{Attributes, DataAttributes},
     gfx_ui::{
         self, Brush,
         build::Widget,
@@ -13,6 +14,7 @@ use gfx_ui_shadcn::{
         prelude::*,
         text::{TextStyle, TextWeight},
         utils::brush::ImageBrush,
+        var::State,
     },
     style::Style,
     theme::{FONT_FAMILY, Mode, Theme},
@@ -29,7 +31,21 @@ fn decorate<W: Widget + StyleExt>(widget: &mut W, node: &Value, prefix: &str) {
     if let Some(height) = node["height"].as_f64() {
         widget.height(px(height as f32));
     }
+    if let Some(width) = node["width"].as_f64() {
+        widget.width(px(width as f32));
+    }
 }
+
+fn attributes(node: &Value) -> State<Attributes> {
+    let mut attributes = Attributes::default();
+    for (field, key) in [("slot", "slot"), ("dataSize", "size")] {
+        if let Some(value) = node[field].as_str() {
+            attributes = attributes.with(key, value);
+        }
+    }
+    State::new(attributes)
+}
+
 fn children(
     handle: &DynChildrenHandle,
     node: &Value,
@@ -53,12 +69,20 @@ pub fn append(
     let node = node.clone();
     let theme = theme.clone();
     let prefix = prefix.to_owned();
-    macro_rules! part {($ty:ty $(,$props:expr)?)=> {{
-  let (id,_)=handle.push_with::<$ty,_>(move |part,ctx| {
-   part.configure(ctx,&theme $(,$props)?)?;
-   decorate(part.as_mut(),&node,&prefix);children(&part.root.handle(),&node,&theme,&prefix)
-  }).map_err(anyhow::Error::from)?;Ok(id)
- }}}
+    macro_rules! part {
+        ($ty:ty $(, $props:expr)?) => {{
+            let (id, _) = handle
+                .push_with::<DataAttributes<$ty>, _>(move |host, ctx| {
+                    host.configure(ctx, &attributes(&node))?;
+                    let part = host.root.as_mut();
+                    part.configure(ctx, &theme $(, $props)?)?;
+                    decorate(part, &node, &prefix);
+                    children(&part.root.handle(), &node, &theme, &prefix)
+                })
+                .map_err(anyhow::Error::from)?;
+            Ok(id)
+        }};
+    }
     match kind.as_str() {
         "card" => part!(
             Card,
@@ -136,9 +160,11 @@ pub fn append(
         }
         "box" => {
             let (id, _) = handle
-                .push_with::<DynChildren, _>(move |root, _| {
+                .push_with::<DataAttributes<DynChildren>, _>(move |host, ctx| {
+                    host.configure(ctx, &attributes(&node))?;
+                    let root = host.root.as_mut();
                     root.display(gfx_ui::lib::taffy::Display::Block);
-                    decorate(root.as_mut(), &node, &prefix);
+                    decorate(root, &node, &prefix);
                     children(&root.handle(), &node, &theme, &prefix)
                 })
                 .map_err(anyhow::Error::from)?;

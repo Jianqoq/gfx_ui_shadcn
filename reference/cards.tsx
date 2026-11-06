@@ -5,13 +5,31 @@ import cases from "../tests/fixtures/card-cases.json";
 const parts={card:Card,header:CardHeader,title:CardTitle,description:CardDescription,action:CardAction,content:CardContent,footer:CardFooter};
 const image="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="472" height="40"><rect width="472" height="40" fill="#5096c8"/></svg>');
 function Node({node,prefix}) {
- const {kind,id,children=[],text,size,spacing,border,hidden,height,slot}=node;
- const common={"data-testid":`${prefix}-${id}`,style:{...(hidden?{display:"none"}:{}),...(height?{height}:{}),...(spacing!==undefined?{"--card-spacing":`${spacing}px`}:{})}};
+ const {kind,id,children=[],text,size,spacing,border,hidden,height,width,slot,dataSize}=node;
+ const common = {
+   "data-testid": `${prefix}-${id}`,
+   style: {
+     ...(hidden ? { display: "none" } : {}),
+     ...(height !== undefined ? { height } : {}),
+     ...(width !== undefined ? { width } : {}),
+     ...(spacing !== undefined ? { "--card-spacing": `${spacing}px` } : {}),
+   },
+ };
  if(kind==="text")return <div {...common} style={{...common.style,whiteSpace:"pre-line"}}>{text}</div>;
  if(kind==="image")return <img {...common} alt="" src={image} style={{...common.style,width:"100%"}}/>;
  if(kind==="button")return <Button {...common} size="sm">{text}</Button>;
  const Part=parts[kind]||"div";
- return <Part {...common} {...(size?{size}:{})} {...(slot?{"data-slot":slot}:{})} className={border?(kind==="header"?"border-b":"border-t"):undefined}>{children.map(child=><Node key={child.id} node={child} prefix={prefix}/>)}</Part>;
+ return (
+   <Part
+     {...common}
+     size={size}
+     {...(slot !== undefined ? { "data-slot": slot } : {})}
+     {...(dataSize !== undefined ? { "data-size": dataSize } : {})}
+     className={border ? (kind === "header" ? "border-b" : "border-t") : undefined}
+   >
+     {children.map(child => <Node key={child.id} node={child} prefix={prefix} />)}
+   </Part>
+ );
 }
 export function Cards({style,theme}) {
  const group=new URLSearchParams(location.search).get("group")||"composition";

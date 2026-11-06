@@ -23,10 +23,11 @@ The raw immutable source and its hashes are unchanged.
 | Content | Inherited horizontal spacing; Nova block flow and installed Vega column flow with 12px gap. |
 | Footer | Row with centered cross-axis alignment. Nova has muted/50 fill, top border and padding; Vega has horizontal padding, with optional border-class top padding. |
 
-Default/small Card spacing is 16px/12px for Nova and 24px/16px for Vega. A spacing override replaces
-the nearest Card custom property, not every nested Card declaration. Standalone parts have zero
-spacing where the custom property is absent. Nova removes bottom padding for any Footer descendant,
-including hidden/nested footers; Vega preserves it. Only a direct first image removes top padding.
+Default/small Card spacing is 16px/12px for Nova and 24px/16px for Vega. Each Card can
+override its spacing property independently. Standalone parts have zero spacing where
+the custom property is absent. Nova removes bottom padding for any mounted descendant
+with the card-footer slot, including hidden and nested descendants. Vega preserves its
+bottom padding. A direct first image removes top padding.
 `CardImage` is an additional native image-surface helper for those direct first/last-image selectors;
 it owns one real image-painted Rect. The application supplies its Brush, size and image semantics.
 It is not an additional official Card export or a new downloader/image-cache layer.
@@ -48,8 +49,8 @@ font/line-height/color setters. Later caller padding setters likewise override t
 through actual structural updates.
 
 Structural facts come from actual layout ancestry in a weak, window/tree-local typed registry.
-A topology or membership/scope revision rebuilds the facts once; stable frames do no structural
-walk, and palette-only updates do not rebuild membership or remeasure text. Registry entries do
+Topology, source presence, attributes and scope changes invalidate cached facts. Stable frames
+skip structural work, and palette-only updates preserve membership and text measurements. Registry entries do
 not retain component callbacks, models or widgets. Actual removal, failed construction, widget
 retirement and whole-context teardown retire leases; retained old size sources cannot publish into
 a replacement. Equal numeric IDs in another window are unrelated. No process-global registry,
@@ -60,11 +61,44 @@ drives real frames until topology and redraw demand are quiet; one-frame layout 
 is not a claim that all later child transactions have committed. Actual-window acceptance waits
 for native idle before capturing. This is test scheduling, not a component delay or fixed retry hack.
 
+## Authored attributes and source presence
+
+The seven parts publish their source slots and Card publishes its live size. Wrap any part
+in DataAttributes to apply authored values on the same native node. Use an empty value to
+replace the default explicitly. Clearing the outer key reveals the part's current default.
+For example, this uses the small recipe through the effective attribute.
+
+```rust
+use gfx_ui_shadcn::{
+    card::{Card, CardProps},
+    data::{Attributes, DataAttributes},
+    gfx_ui::{build::Widget, var::State},
+};
+
+let mut card = DataAttributes::<Card>::build(ctx)?;
+let attributes = State::new(Attributes::default().with("size", "sm"));
+card.configure(ctx, &attributes)?;
+card.root.configure(ctx, &theme, CardProps::default())?;
+```
+
+Header and Card detect action, description, and footer slots on arbitrary mounted
+descendants, including ordinary native hosts. A typed part keeps its recipe after
+renaming its slot. The effective size of the nearest Card controls inherited spacing.
+A Title uses the small font recipe whenever any Card ancestor has the effective small size.
+An ordinary host carrying size and slot attributes does not create a named Card group.
+
+The structural cache resolves effective values through the existing window-local attribute
+index. It visits matching providers and their ancestors once per revision and leaves stable
+frames untouched. First and last image rules filter source-absent siblings. CSS-hidden
+elements remain present and still affect those selectors. Each parent with direct images
+resolves its two edges once.
+
 ## Evidence and remaining work
 
 `tests/fixtures/card-cases.json` drives both the official browser scene and the actual native
 window. The browser records default/small, independent parts, hidden/nested selectors, nested
-Card scopes, borders, custom spacing and direct edge images in both styles and color modes.
+Card scopes, borders, custom spacing, direct edge images, and authored slot and size
+overrides in both styles and color modes.
 `tests/cards.rs` compares every visible authored box against that source evidence with a 0.03px
 bound. Separate semantic/edge regressions cover empty cards, invalid settings, source replacement,
 redraw scheduling, actual reparenting, removal, rejected factories, cross-window/retired configuration
@@ -79,18 +113,23 @@ installed-source default composition (24 authored boxes across Nova/Vega, 0.03px
 Core owns the actual paint/input boundary, rather than a Card-specific clipping workaround.
 Its separate actual-window acceptance covers static and runtime children, aliases and portals.
 
-Full completion still requires arbitrary raw inline text/render/tag/attribute equivalents,
-additional unusual image/content compositions and broad raster review. These remain work, not
-a waiver or a verified Card. App migration and legacy retirement also remain part of the full
-registry goal.
+The remaining Card review covers mixed inline text, arbitrary native content
+composition and broader raster cases. App migration and legacy retirement are still
+part of the registry goal.
 
 
-The current checkpoint passes 255 crate release tests, formatting and strict all-target Clippy;
-its pinned Core and macro crates pass 1,274 release tests (one ignored). All ten actual native windows complete,
-including physical Action-button focus/click in both styles. The browser reference rerun is byte
-identical to the stored measurements. `python tools/compare_cards.py docs/screenshots` matches 440 authored boxes
-with maximum difference 0.014648 logical px and checks 18 ring/shadow/surface pixel samples.
-These checks prove the named cases, not unrestricted visual or API parity.
+The browser capture scopes dependency scanning to its own entry. The 12 DX12 windows
+cover both styles and color modes, including physical Action-button focus and click.
+The original browser measurements were reproduced exactly before recording the new cases.
+532 visible boxes match, with a maximum delta of 0.014648 logical pixels. The 26 ring,
+shadow and surface samples also match.
+Run `node reference/capture-cards.mjs` to capture the browser and
+`python tools/compare_cards.py docs/screenshots` to check the stored geometry and
+surface samples. The regression tests also exercise live attribute changes and
+distinguish hidden elements from retained source-absent siblings.
+
+[Native attribute composition](screenshots/native-cards-nova-attributes.png) ·
+[Chromium attribute composition](screenshots/browser-cards-nova-attributes.png)
 
 ![Native composable Card](screenshots/native-cards-nova-composition.png)
 

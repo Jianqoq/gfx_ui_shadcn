@@ -1,11 +1,17 @@
-//! Card-specific selector rules; common membership, caching and retirement live in part_index.
+//! Card-specific selectors use source attributes and the real retained layout ancestry.
 use super::{CardProps, CardSize};
 use crate::{
+    data::{Attributes, Provider, Reading},
     part_index::{Entries, Family as PartFamily},
     theme::Theme,
 };
-use gfx_ui::{build::BuildContext, ids::ElementId, var::StateCell};
-use std::collections::HashMap;
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+    var::{State, StateCell},
+};
+use std::collections::{HashMap, HashSet};
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Kind {
     Card,
@@ -17,6 +23,22 @@ pub(super) enum Kind {
     Footer,
     Image,
 }
+
+impl Kind {
+    fn slot(self) -> Option<&'static str> {
+        Some(match self {
+            Self::Card => "card",
+            Self::Header => "card-header",
+            Self::Title => "card-title",
+            Self::Description => "card-description",
+            Self::Action => "card-action",
+            Self::Content => "card-content",
+            Self::Footer => "card-footer",
+            Self::Image => return None,
+        })
+    }
+}
+
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(super) struct Structure {
     pub spacing: f32,
@@ -28,89 +50,173 @@ pub(super) struct Structure {
     pub image_first: bool,
     pub image_last: bool,
 }
+
 #[derive(Clone, Copy, PartialEq)]
 pub(super) struct Scope {
-    spacing: f32,
-    small: bool,
+    regular: f32,
+    small: f32,
 }
+
+impl Scope {
+    fn spacing(self, small: bool) -> f32 {
+        if small { self.small } else { self.regular }
+    }
+}
+
 pub(super) struct Family;
 pub(super) type Part = crate::part_index::Part<Family>;
+
 impl PartFamily for Family {
     const NAME: &'static str = "Card";
+    const ATTRIBUTE_SELECTORS: bool = true;
     type Kind = Kind;
     type Scope = Scope;
     type Facts = Structure;
+
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
-        _data: &crate::data::Reading,
+        data: &Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Structure>> {
-        let mut facts: HashMap<_, Structure> =
-            live.keys().map(|&id| (id, Structure::default())).collect();
+        let cards: HashMap<_, _> = live
+            .values()
+            .filter(|entry| entry.kind == Kind::Card)
+            .map(|entry| {
+                let small = data.matches(ctx, entry.id, "size", "sm");
+                (
+                    entry.id,
+                    (entry.scope.get().map(|scope| scope.spacing(small)), small),
+                )
+            })
+            .collect();
+        let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Structure::default())).collect();
+        let mut image_cards = HashSet::new();
+
         for (&id, entry) in live {
+            let node = ctx.tree.node(id)?;
             let mut nearest = None;
             let mut small = false;
+            for ancestor in node.ancestors().skip(1) {
+                if let Some(&(spacing, ancestor_small)) = cards.get(&ancestor.id()) {
+                    nearest = nearest.or(spacing);
+                    small |= ancestor_small;
+                }
+            }
+            let f = facts.get_mut(&id).unwrap();
+            f.spacing = cards
+                .get(&id)
+                .map_or(nearest, |&(spacing, _)| spacing)
+                .unwrap_or(0.0);
+            f.small = small;
+            if entry.kind == Kind::Image
+                && let Some(parent) = node.parent()
+                && cards.contains_key(&parent.id())
+            {
+                image_cards.insert(parent.id());
+            }
+        }
+
+        // The upstream :has selectors match effective attributes on any real descendant,
+        // including caller-authored hosts and hidden elements. A renamed part keeps its skin.
+        let slots = ["card-action", "card-description", "card-footer"];
+        for (id, slot) in data.matching_values(ctx, "slot", &slots) {
             for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
                 let Some(parent) = live.get(&ancestor.id()) else {
                     continue;
                 };
-                if parent.kind == Kind::Card {
-                    if let Some(scope) = parent.scope.get() {
-                        nearest = nearest.or(Some(scope));
-                        small |= scope.small;
-                    }
-                    if entry.kind == Kind::Footer {
-                        facts.get_mut(&parent.id).unwrap().footer = true;
-                    }
-                }
-                if parent.kind == Kind::Header {
-                    let f = facts.get_mut(&parent.id).unwrap();
-                    f.action |= entry.kind == Kind::Action;
-                    f.description |= entry.kind == Kind::Description;
-                }
-            }
-            let f = facts.get_mut(&id).unwrap();
-            f.spacing = if entry.kind == Kind::Card {
-                entry.scope.get().map_or(0.0, |s| s.spacing)
-            } else {
-                nearest.map_or(0.0, |s| s.spacing)
-            };
-            f.small = small;
-            if entry.kind == Kind::Image
-                && let Some(parent) = ctx.tree.node(id)?.parent()
-                && live.get(&parent.id()).is_some_and(|e| e.kind == Kind::Card)
-            {
-                let mut children = parent.child_ids();
-                let first = children.next() == Some(id);
-                let last = parent.child_ids().last() == Some(id);
-                let image = facts.get_mut(&id).unwrap();
-                image.image_first = first;
-                image.image_last = last;
-                if first {
-                    facts.get_mut(&parent.id()).unwrap().leading_image = true;
+                let f = facts.get_mut(&parent.id).unwrap();
+                match (parent.kind, slot) {
+                    (Kind::Header, "card-action") => f.action = true,
+                    (Kind::Header, "card-description") => f.description = true,
+                    (Kind::Card, "card-footer") => f.footer = true,
+                    _ => {}
                 }
             }
         }
+
+        // Retained render-null children are absent from the source sibling list.
+        // Visually hidden but mounted children still count as elements.
+        for parent in image_cards {
+            let mut children = ctx
+                .tree
+                .node(parent)?
+                .child_ids()
+                .filter(|&id| data.is_mounted(ctx, id));
+            let Some(first) = children.next() else {
+                continue;
+            };
+            let last = children.last().unwrap_or(first);
+            if live
+                .get(&first)
+                .is_some_and(|entry| entry.kind == Kind::Image)
+            {
+                facts.get_mut(&first).unwrap().image_first = true;
+                facts.get_mut(&parent).unwrap().leading_image = true;
+            }
+            if live
+                .get(&last)
+                .is_some_and(|entry| entry.kind == Kind::Image)
+            {
+                facts.get_mut(&last).unwrap().image_last = true;
+            }
+        }
+
         Ok(facts)
     }
 }
-impl Part {
-    pub fn bind_scope(&self, theme: &Theme, props: CardProps<'_>) {
+
+pub(super) struct CardPart {
+    pub part: Part,
+    attributes: Provider,
+}
+
+impl CardPart {
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        kind: Kind,
+    ) -> gfx_ui::errors::Result<Self> {
+        let part = Part::new(ctx, root, kind)?;
+        let attributes = Provider::new(ctx, root)?;
+        let mut values =
+            Attributes::default().with("slot", kind.slot().expect("Card export has a slot"));
+        if kind == Kind::Card {
+            values = values.with("size", "default");
+        }
+        attributes.bind(ctx, &State::new(values))?;
+        Ok(Self { part, attributes })
+    }
+
+    pub fn bind_card(
+        &self,
+        ctx: &BuildContext,
+        theme: &Theme,
+        props: CardProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
         let size = props
             .size_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.size));
+        let attributes = self.part.bindings.value([size.dependency()], move || {
+            Attributes::default().with("slot", "card").with(
+                "size",
+                match size.get_val() {
+                    CardSize::Default => "default",
+                    CardSize::Sm => "sm",
+                },
+            )
+        });
+        self.attributes.bind(ctx, attributes.as_state())?;
         let style = theme.style.clone();
         let spacing = props.spacing;
-        let scope = self
-            .bindings
-            .cell([size.dependency(), style.dependency()], move || {
-                let small = size.get_val() == CardSize::Sm;
-                Scope {
-                    spacing: spacing.unwrap_or_else(|| style.get_val().card_spacing(small)),
-                    small,
-                }
-            });
-        self.bind_scope_source(scope.as_state());
+        let scope = self.part.bindings.cell([style.dependency()], move || {
+            let style = style.get_val();
+            Scope {
+                regular: spacing.unwrap_or_else(|| style.card_spacing(false)),
+                small: spacing.unwrap_or_else(|| style.card_spacing(true)),
+            }
+        });
+        self.part.bind_scope_source(scope.as_state());
+        Ok(())
     }
 }

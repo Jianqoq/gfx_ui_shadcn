@@ -11,7 +11,11 @@ without inferring size/variant attributes from Rust properties.
 
 This is structural metadata, not HTML serialization or a CSS/browser runtime. Actual retained
 ancestry and native variant classes still determine translated selectors. Item's group/description
-rules consume metadata; Media icon/image rules follow the actual variant source.
+rules consume metadata; Media icon/image rules follow the actual variant source. Card uses
+effective slot values for descendant selectors and its effective size for spacing and title style.
+The shared attribute matcher filters retired and source-absent nodes and honors the same alias
+priority as single-node reads. Cached families can find authored slots without scanning unrelated
+layout subtrees.
 
 Registration/configuration validate window and candidate ownership before changing committed
 observers. Generations reject notifications already copied from a replaced source. Rust Drop and

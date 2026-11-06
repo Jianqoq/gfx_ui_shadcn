@@ -47,9 +47,10 @@ surface/copy/body/rule wrappers. Its real dynamic root paints background, rounde
 outside-only ring and independent Vega shadow. Core forwards the same rounded paint/input
 boundary through root aliases to externally authored static children; callers need no second
 clip annotation. Runtime mutations preserve the authored static prefix. The ring occupies no layout
-space; Nova Footer's border reserves one pixel before padding. Actual window/tree-local ancestry drives spacing,
-nested/hidden selectors and small-title inheritance. Stable frames reuse those structural facts;
-palette changes remain paint-only. This replaces the fixed-template root cause, rather than
+space; Nova Footer's border reserves one pixel before padding. Window-local ancestry and effective
+data attributes drive spacing, nested/hidden selectors and small-title inheritance. The attributes
+of custom hosts participate through the shared index. Source-absent siblings are excluded when
+resolving direct edge images. Stable frames reuse structural facts; palette changes remain paint-only. This replaces the fixed-template root cause, rather than
 adding flags or layout offsets. See [Card composition](card.md) for evidence and remaining gates.
 
 Checkbox explicitly uses Space-only semantic keyboard activation. Enter must not toggle its bound

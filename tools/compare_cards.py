@@ -24,14 +24,27 @@ for scene in source:
     native_size,paint=read_png(root/f"native-cards-{style}-{group}.png");assert size==native_size==(1040,1000)
     # Straight outside ring and border/background samples avoid glyph and rounded-edge raster
     # differences. They still catch layout-consuming rings, lost Vega shadows and tinted interiors.
-    if group=="composition":
-        for mode in ["light","dark"]:
-            card=expected[f"{mode}-default"]["box"];footer=expected[f"{mode}-default-footer"]["box"]
-            x=int(card["x"]);right=int(card["x"]+card["width"]);y=int(card["y"])+40
-            points=[(x-1,y),(right,y),(x+4,y),(int(footer["x"]+footer["width"]-30),int(footer["y"])+10)]
-            if style=="vega":points += [(x+100,int(card["y"]+card["height"])+2)]
-            for px,py in points:
-                a,b=paint(px,py),reference(px,py)
-                assert max(abs(v-w) for v,w in zip(a,b))<=2,(style,mode,"surface paint",px,py,a,b)
-                samples+=1
+    if group not in ("composition", "attributes"):
+        continue
+    for mode in ("light", "dark"):
+        if group == "composition":
+            card = expected[f"{mode}-default"]["box"]
+            footer = expected[f"{mode}-default-footer"]["box"]
+            x, y = int(card["x"]), int(card["y"]) + 40
+            right = int(card["x"] + card["width"])
+            points = [(x - 1, y), (right, y), (x + 4, y),
+                      (int(footer["x"] + footer["width"] - 30), int(footer["y"]) + 10)]
+            if style == "vega":
+                points.append((x + 100, int(card["y"] + card["height"]) + 2))
+        else:
+            card = expected[f"{mode}-effective-small"]["box"]
+            footer = expected[f"{mode}-renamed-footer"]["box"]
+            points = [(int(card["x"]) + 5, int(card["y"]) + 32),
+                      (int(footer["x"] + footer["width"] - 30), int(footer["y"] + footer["height"] / 2))]
+        for x, y in points:
+            actual_pixel, expected_pixel = paint(x, y), reference(x, y)
+            assert max(abs(v - w) for v, w in zip(actual_pixel, expected_pixel)) <= 2, (
+                style, mode, group, "surface paint", x, y, actual_pixel, expected_pixel,
+            )
+            samples += 1
 print(f"{boxes} native/browser Card boxes match (max {maximum:.6f}px); {samples} ring, shadow and surface samples match")
