@@ -1544,10 +1544,33 @@
         "NavigationMenuTrigger",
         "navigationMenuTriggerStyle"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/navigation_menu.rs",
+      "semantic_tests": [
+        "tests/navigation_menu.rs",
+        "examples/navigation_menu/capture.rs",
+        "reference/capture-navigation-menu.mjs",
+        "tools/compare_navigation_menu.py",
+        "src/hover_corridor.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-navigation-menu-nova-light-keyboard-open.png",
+        "docs/screenshots/browser-navigation-menu-nova-light-hover-switch.png",
+        "docs/screenshots/browser-navigation-menu-nova-dark-keyboard-open.png",
+        "docs/screenshots/browser-navigation-menu-nova-dark-hover-switch.png",
+        "docs/screenshots/browser-navigation-menu-vega-light-keyboard-open.png",
+        "docs/screenshots/browser-navigation-menu-vega-light-hover-switch.png",
+        "docs/screenshots/browser-navigation-menu-vega-dark-keyboard-open.png",
+        "docs/screenshots/browser-navigation-menu-vega-dark-hover-switch.png",
+        "docs/screenshots/native-navigation-menu-nova-light-keyboard-open.png",
+        "docs/screenshots/native-navigation-menu-nova-light-hover-switch.png",
+        "docs/screenshots/native-navigation-menu-nova-dark-keyboard-open.png",
+        "docs/screenshots/native-navigation-menu-nova-dark-hover-switch.png",
+        "docs/screenshots/native-navigation-menu-vega-light-keyboard-open.png",
+        "docs/screenshots/native-navigation-menu-vega-light-hover-switch.png",
+        "docs/screenshots/native-navigation-menu-vega-dark-keyboard-open.png",
+        "docs/screenshots/native-navigation-menu-vega-dark-hover-switch.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": [
         "navigationMenuTriggerStyle"
       ]
@@ -1601,7 +1624,7 @@
         "src/dialog/model.rs",
         "examples/popovers/scenario.rs",
         "src/dialog/hover/controller/tests.rs",
-        "src/dialog/hover/corridor.rs",
+        "src/hover_corridor.rs",
         "examples/popovers/hover.rs",
         "tools/compare_popover_hover.py"
       ],

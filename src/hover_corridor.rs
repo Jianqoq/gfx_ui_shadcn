@@ -1,13 +1,13 @@
 //! Direct geometry translation of the pinned Base UI safePolygon (MIT), without DOM objects.
 use crate::anchored::{AnchorRect, Side};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Outcome {
+pub(crate) enum Outcome {
     Keep,
     Wait,
     Close,
 }
 #[derive(Clone, Copy)]
-pub(super) struct Sample {
+pub(crate) struct Sample {
     pub point: (f64, f64),
     pub time: f64,
     pub leave: bool,
@@ -15,7 +15,7 @@ pub(super) struct Sample {
     pub over_popup: bool,
     pub related_popup: bool,
 }
-pub(super) struct Corridor {
+pub(crate) struct Corridor {
     origin: (f64, f64),
     side: Side,
     landed: bool,
@@ -178,10 +178,9 @@ mod tests {
     use super::*;
     #[test]
     fn matches_all_pinned_safe_polygon_paths_and_cursor_speed_decisions() {
-        let cases: Vec<serde_json::Value> = serde_json::from_str(include_str!(
-            "../../../tests/fixtures/hover-corridor-cases.json"
-        ))
-        .unwrap();
+        let cases: Vec<serde_json::Value> =
+            serde_json::from_str(include_str!("../tests/fixtures/hover-corridor-cases.json"))
+                .unwrap();
         assert_eq!(cases.len(), 2520);
         let read = |v: &serde_json::Value| AnchorRect {
             x: v["x"].as_f64().unwrap(),

@@ -62,6 +62,13 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["init", "-p", "app", "--module", "widgets"],
     ));
+    success(installed(root, &["add", "-p", "app", "navigation-menu"]));
+    assert!(
+        app.join("src/widgets/navigation_menu/surface/transition.rs")
+            .is_file()
+    );
+    assert!(app.join("src/widgets/hover_corridor.rs").is_file());
+    assert!(!app.join("src/widgets/dialog.rs").exists());
     success(installed(
         root,
         &["add", "-p", "app", "button", "card", "dialog"],
@@ -111,6 +118,7 @@ pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
 use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
 use widgets::menubar::{Menubar, MenubarMenu, MenubarState};
+use widgets::navigation_menu::{NavigationMenu, NavigationMenuState};
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
@@ -166,6 +174,10 @@ fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
+        let mut navigation = NavigationMenu::<u8, Rect>::build(ctx).unwrap();
+        navigation.configure(ctx, &theme, &NavigationMenuState::default(), Default::default(), Default::default()).unwrap();
+        assert!(navigation.context().select(Some(7)).unwrap());
+        assert_eq!(*navigation.context().value().unwrap().get_ref(), Some(7));
         let mut context_menu = ContextMenu::build(ctx).unwrap();
         let state = ContextMenuState::default();
         context_menu.configure::<Rect,_>(ctx, &theme, &state, Default::default(), Default::default(), |_, _, _| Ok(())).unwrap();

@@ -1,9 +1,9 @@
 //! One retained hover transaction controller; geometry is delegated to the pure corridor module.
-use super::{
-    PopoverHoverOptions, Task, TaskKind,
-    corridor::{Corridor, Outcome, Sample},
+use super::{PopoverHoverOptions, Task, TaskKind};
+use crate::{
+    dialog::{DialogChangeReason, DialogStatus, PopupKind, model::Model},
+    hover_corridor::{Corridor, Outcome, Sample},
 };
-use crate::dialog::{DialogChangeReason, DialogStatus, PopupKind, model::Model};
 use gfx_ui::{build::BuildContext, ids::ElementId, interaction::WindowPointer, var::StateCell};
 use std::time::{Duration, Instant};
 impl<P: Clone + 'static> Model<P> {

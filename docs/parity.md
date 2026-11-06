@@ -279,7 +279,7 @@ component to verified parity.
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
-| navigation-menu | pending |  | 0 | 0 |
+| navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
 | progress | in_progress | src/progress.rs | 4 | 3 |
@@ -1006,3 +1006,7 @@ including focus containment and placement at the window edges.
 
 Menubar coordinates sibling popup lifetimes and one roving tab stop. See [Menubar](menubar.md)
 for the Windows and browser comparison, including the optional translucent recipe.
+
+Navigation Menu uses a single anchored popup for typed item values, with retained and lazy
+content lifetimes. See [Navigation Menu](navigation-menu.md) for keyboard, pointer, geometry
+and Motion acceptance.

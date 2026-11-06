@@ -1,13 +1,12 @@
 //! Scoped hover/rest/close behavior for anchored Popover; centered Dialog does not opt in.
 pub(super) mod controller;
 mod registration;
-pub(crate) use registration::HoverLink;
-mod corridor;
 use crate::anchored::{AnchorRect, Placement};
 use gfx_ui::{
     build::{FrameCallbackTrigger, PointerObserver},
     ids::ElementId,
 };
+pub(crate) use registration::HoverLink;
 use std::time::{Duration, Instant};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PopoverHoverOptions {
@@ -54,7 +53,7 @@ pub(super) struct Hover {
     over_trigger: Option<ElementId>,
     over_popup: bool,
     last_point: Option<(f64, f64)>,
-    corridor: Option<corridor::Corridor>,
+    corridor: Option<crate::hover_corridor::Corridor>,
     popup: Option<AnchorRect>,
     placement: Option<Placement>,
     patient: Option<Instant>,
