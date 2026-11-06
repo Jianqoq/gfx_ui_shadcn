@@ -1,0 +1,4094 @@
+{
+  "chromium": "156.0.8078.82",
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "transparent_input_fonts": [
+        {
+          "familyName": "Consolas",
+          "postScriptName": "Consolas",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ],
+      "pointer_metrics": {
+        "font": "32px monospace",
+        "advance": 1.59375,
+        "letterSpacing": "-16px"
+      },
+      "states": [
+        {
+          "phase": "empty",
+          "value": "",
+          "selection": null,
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "focus",
+          "value": "",
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "partial",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-character",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "complete",
+          "value": "123456",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "left",
+          "value": "123456",
+          "selection": [
+            4,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "shift-left",
+          "value": "123456",
+          "selection": [
+            3,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            3,
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "delete-selection",
+          "value": "1236",
+          "selection": [
+            2,
+            3,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "6",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "1236",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-limited",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-paste",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-transformed",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-same-value",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-newline",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "blur",
+          "value": "987651",
+          "selection": null,
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-second-slot",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-left-edge",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-near-start",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-past-text",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "drag-selection",
+          "value": "987651",
+          "selection": [
+            1,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-partial",
+          "value": "70",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "70",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-complete",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "invalid",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "read-only",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": true
+        },
+        {
+          "phase": "disabled",
+          "value": "701234",
+          "selection": null,
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": null,
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": true,
+          "readOnly": true
+        }
+      ],
+      "paint": [
+        {
+          "phase": "empty",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-light-empty.png": "59683d761464b99eeefd85b6661d32a1589efa4ed8c272f3f9a524291349acfb",
+            "browser-input-otp-nova-light-empty.png": "9d81ab41ff094858e73b07d59d5671ff3882ef72892c70328c855b1b4b6cf54e"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.0361,
+          "pixels_over_12": 8
+        },
+        {
+          "phase": "focus",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-light-focus.png": "c4f34891f546eda08309c87aceff967c484400d681e234f624a1a1ddfe20ff94",
+            "browser-input-otp-nova-light-focus.png": "6749935de1583bce661bdb77e5fe20228041bed941b978c82007fd0ad458b4d0"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.1001,
+          "pixels_over_12": 12
+        },
+        {
+          "phase": "partial",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-light-partial.png": "f35e40ec5bbe8f6c0450b2d106b924a5f7b8d2e751ff4181251b616435145d48",
+            "browser-input-otp-nova-light-partial.png": "c9b4d8a0f328f2eca6894c8079980d3003b80c139970a9ba379d551f1fe3ad22"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.933,
+          "pixels_over_12": 95
+        },
+        {
+          "phase": "complete",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-light-complete.png": "e477e86752e58d6203bcea50be023bf997c3b4767cdd9c7c90a9400f8a2c7f2d",
+            "browser-input-otp-nova-light-complete.png": "95828c73693b4fdc47fdfa58e01c9447c4677bb6fa0ab8c3dff7a1f63c799051"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 3.1241,
+          "pixels_over_12": 320
+        },
+        {
+          "phase": "invalid",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-light-invalid.png": "0691199e2f9448f409a7d59c2658261d3f3141b33fb32458f63a1c563ed3eb14",
+            "browser-input-otp-nova-light-invalid.png": "66575256acf8999badcb57f2207db15d7915323a5cb409ec23edb2a01a5d9e73"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 2.4041,
+          "pixels_over_12": 312
+        },
+        {
+          "phase": "disabled",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-light-disabled.png": "c8d8d7e8cc0b36431a899f0aa24e5599f5db41edfaf3d70ac7b735484c2d2c23",
+            "browser-input-otp-nova-light-disabled.png": "549292065c321ba005b2da9d1ce69bc0740b6155d3a90a592d16d3cdf3afd0af"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.473,
+          "pixels_over_12": 130
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "transparent_input_fonts": [
+        {
+          "familyName": "Consolas",
+          "postScriptName": "Consolas",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ],
+      "pointer_metrics": {
+        "font": "32px monospace",
+        "advance": 1.59375,
+        "letterSpacing": "-16px"
+      },
+      "states": [
+        {
+          "phase": "empty",
+          "value": "",
+          "selection": null,
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "focus",
+          "value": "",
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "partial",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-character",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "complete",
+          "value": "123456",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "left",
+          "value": "123456",
+          "selection": [
+            4,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "shift-left",
+          "value": "123456",
+          "selection": [
+            3,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            3,
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "delete-selection",
+          "value": "1236",
+          "selection": [
+            2,
+            3,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "6",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "1236",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-limited",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-paste",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-transformed",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-same-value",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-newline",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "blur",
+          "value": "987651",
+          "selection": null,
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-second-slot",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-left-edge",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-near-start",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-past-text",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "drag-selection",
+          "value": "987651",
+          "selection": [
+            1,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-partial",
+          "value": "70",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "70",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-complete",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "invalid",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "read-only",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": true
+        },
+        {
+          "phase": "disabled",
+          "value": "701234",
+          "selection": null,
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": null,
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": true,
+          "readOnly": true
+        }
+      ],
+      "paint": [
+        {
+          "phase": "empty",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-dark-empty.png": "59e6221a30fc9e50722ecae8f72bae1f9beffb7475b5aecc145be0d0363c71ba",
+            "browser-input-otp-nova-dark-empty.png": "aa435a64697f7e578261121947feab0459fa69ec2136b49fc7e2fa49b6ec0454"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.0636,
+          "pixels_over_12": 8
+        },
+        {
+          "phase": "focus",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-dark-focus.png": "ada9e6aa40f486cf36d1dab525f4085a4df8a5567cf660937dc8ce197a7db7ab",
+            "browser-input-otp-nova-dark-focus.png": "7b8d5842a6e78c5b22c7cb055f701a86415a43ba20c2e8799c4303aa4d15fa01"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.0876,
+          "pixels_over_12": 12
+        },
+        {
+          "phase": "partial",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-dark-partial.png": "4cd3079a775a5b0786ffc9e905c94cc9228432b4a97d911f35e6991461efd4fe",
+            "browser-input-otp-nova-dark-partial.png": "673ca925f4596bc8b699d05d83a42d9d904e35d52bbd3e4cc86fa7547a9b873b"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 0.8363,
+          "pixels_over_12": 99
+        },
+        {
+          "phase": "complete",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-dark-complete.png": "20a98ea015dbde6aafb8ee7218f53aa399b45c21a377a0303b9e3ca42770d75f",
+            "browser-input-otp-nova-dark-complete.png": "693f84c05d1f909622d7ff23ec6bb7f9ba81bd7113dcdaed26937684cd41c2fa"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 2.9838,
+          "pixels_over_12": 332
+        },
+        {
+          "phase": "invalid",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-dark-invalid.png": "d3c4c222a04b966c3b8e5ba4d94549923b9f87b873d737eb9e85e16375f84a0e",
+            "browser-input-otp-nova-dark-invalid.png": "c44837525cb6e27598aef1271a8215b3c7c4f0997723b13d0fdadd5c5e35a49e"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 2.735,
+          "pixels_over_12": 318
+        },
+        {
+          "phase": "disabled",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-nova-dark-disabled.png": "4999fa0fd6e3c0fa0ed42fc4fa9f9f80c4e272fd484b0f876078bb04747a3324",
+            "browser-input-otp-nova-dark-disabled.png": "a62544adfcbaf3db9d2f4b334c004a91eeb9a7acecaf3d2b011ce380b7121595"
+          },
+          "area_pixels": 8897,
+          "mean_max_rgb_error": 1.1632,
+          "pixels_over_12": 145
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "transparent_input_fonts": [
+        {
+          "familyName": "Consolas",
+          "postScriptName": "Consolas",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ],
+      "pointer_metrics": {
+        "font": "36px monospace",
+        "advance": 1.79296875,
+        "letterSpacing": "-18px"
+      },
+      "states": [
+        {
+          "phase": "empty",
+          "value": "",
+          "selection": null,
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "focus",
+          "value": "",
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "partial",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-character",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "complete",
+          "value": "123456",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "left",
+          "value": "123456",
+          "selection": [
+            4,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "shift-left",
+          "value": "123456",
+          "selection": [
+            3,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            3,
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "delete-selection",
+          "value": "1236",
+          "selection": [
+            2,
+            3,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "6",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "1236",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-limited",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-paste",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-transformed",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-same-value",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-newline",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "blur",
+          "value": "987651",
+          "selection": null,
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-second-slot",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-left-edge",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-near-start",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-past-text",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "drag-selection",
+          "value": "987651",
+          "selection": [
+            1,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-partial",
+          "value": "70",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "70",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-complete",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "invalid",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "read-only",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": true
+        },
+        {
+          "phase": "disabled",
+          "value": "701234",
+          "selection": null,
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": null,
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": true,
+          "readOnly": true
+        }
+      ],
+      "paint": [
+        {
+          "phase": "empty",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-light-empty.png": "9e622ccb55371b28e73b8b0e6f5da4416b86887c5f5f2605a397cd04d09c1f39",
+            "browser-input-otp-vega-light-empty.png": "7c8c808771466048aabf5ce071c37bba36bc5f7d30401ce4f5ea60a18e16ff8e"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.0767,
+          "pixels_over_12": 8
+        },
+        {
+          "phase": "focus",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-light-focus.png": "be9120f136f05cdc0eab42efc4fc4ab9c1587be5e8f3ce63667b99e039e46f56",
+            "browser-input-otp-vega-light-focus.png": "848f0f6a64772794d15bc954ba3e5a8c08d336a7b6c9e6e1e7e596f16b7357a4"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.1055,
+          "pixels_over_12": 12
+        },
+        {
+          "phase": "partial",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-light-partial.png": "7057cd811e5992170ef43ed1f50fb3dceadda7cbc79027ba31c602165c3295d3",
+            "browser-input-otp-vega-light-partial.png": "acda4c106652bf96e30b3013b84f454fbbd399ed97bd41730365fedb17ad3ca8"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.7889,
+          "pixels_over_12": 95
+        },
+        {
+          "phase": "complete",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-light-complete.png": "6a05b98a8165a3cb562fa29e8f7e82bf37db7b99372e680e862fd4f1ce65993c",
+            "browser-input-otp-vega-light-complete.png": "11b5fcf0817d371fdc62e8f57b2e34ed81de76710421bf3207879687856555ec"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 2.587,
+          "pixels_over_12": 321
+        },
+        {
+          "phase": "invalid",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-light-invalid.png": "da7cacdcde4f663b1ee0e1b331bb6183747c3201a929e652907adf71ca666ba4",
+            "browser-input-otp-vega-light-invalid.png": "59d5cd1961700806a5347f3cb0175ccdd3fee3d058bcfb584a5e7baf1d41c2b0"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 1.9854,
+          "pixels_over_12": 313
+        },
+        {
+          "phase": "disabled",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-light-disabled.png": "17563dccaeb6a97275fdd767c495e73a87b6afdad39e1edd6f48d5d24cc56ecd",
+            "browser-input-otp-vega-light-disabled.png": "6151ac18efce73f0adab0468117f2b84df99d9692f9db7c4cfe8e0ec8f8a57d6"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.4633,
+          "pixels_over_12": 129
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "transparent_input_fonts": [
+        {
+          "familyName": "Consolas",
+          "postScriptName": "Consolas",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ],
+      "pointer_metrics": {
+        "font": "36px monospace",
+        "advance": 1.79296875,
+        "letterSpacing": "-18px"
+      },
+      "states": [
+        {
+          "phase": "empty",
+          "value": "",
+          "selection": null,
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "focus",
+          "value": "",
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "changes": [],
+          "completions": [],
+          "submitted": "",
+          "submissions": [],
+          "valid": false,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "partial",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-character",
+          "value": "12",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": [],
+          "submitted": "12",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "complete",
+          "value": "123456",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "left",
+          "value": "123456",
+          "selection": [
+            4,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "shift-left",
+          "value": "123456",
+          "selection": [
+            3,
+            5,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "active": [
+            3,
+            4
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "123456",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "delete-selection",
+          "value": "1236",
+          "selection": [
+            2,
+            3,
+            "backward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "6",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236"
+          ],
+          "completions": [
+            "123456"
+          ],
+          "submitted": "1236",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-limited",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "reject-paste",
+          "value": "987654",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987654",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-transformed",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-same-value",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "paste-newline",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "blur",
+          "value": "987651",
+          "selection": null,
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-second-slot",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-left-edge",
+          "value": "987651",
+          "selection": [
+            0,
+            1,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            0
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-near-start",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "click-past-text",
+          "value": "987651",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "drag-selection",
+          "value": "987651",
+          "selection": [
+            1,
+            6,
+            "forward"
+          ],
+          "slots": [
+            "9",
+            "8",
+            "7",
+            "6",
+            "5",
+            "1"
+          ],
+          "active": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "987651",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-partial",
+          "value": "70",
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654"
+          ],
+          "submitted": "70",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "external-complete",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "invalid",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": false
+        },
+        {
+          "phase": "read-only",
+          "value": "701234",
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": "701234",
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": false,
+          "readOnly": true
+        },
+        {
+          "phase": "disabled",
+          "value": "701234",
+          "selection": null,
+          "slots": [
+            "7",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": [],
+          "caret": null,
+          "changes": [
+            "1",
+            "12",
+            "123",
+            "1234",
+            "12345",
+            "123456",
+            "1236",
+            "987654",
+            "987651",
+            "987651"
+          ],
+          "completions": [
+            "123456",
+            "987654",
+            "701234"
+          ],
+          "submitted": null,
+          "submissions": [
+            "701234"
+          ],
+          "valid": true,
+          "disabled": true,
+          "readOnly": true
+        }
+      ],
+      "paint": [
+        {
+          "phase": "empty",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-dark-empty.png": "f3e39ff11ce8d215f6a19d6a54007f9757890732fc7f2a940129c93363e1e64e",
+            "browser-input-otp-vega-dark-empty.png": "0af80f46e87e46fef63f16e6b2748bfeb3a6505ae9b88c3ecaf4cf52ab650b05"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.0579,
+          "pixels_over_12": 8
+        },
+        {
+          "phase": "focus",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-dark-focus.png": "2da10d749a99255fc06d626f67a3c5fd16a6be03322d217c438c2aac52a86177",
+            "browser-input-otp-vega-dark-focus.png": "930a81650225105961c119617e3487ab024c352256b025b99e4e943dd955756b"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.0774,
+          "pixels_over_12": 12
+        },
+        {
+          "phase": "partial",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-dark-partial.png": "11886b3c04de8fe75d80d87e043e58be09cacfabee3039cc00755290be18ad19",
+            "browser-input-otp-vega-dark-partial.png": "4ae8f154502de4ee3887274be9210ffe67135f56a8cafd55ff865ff3f718d908"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 0.6912,
+          "pixels_over_12": 99
+        },
+        {
+          "phase": "complete",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-dark-complete.png": "9688246f0d3ca0c96e9310c8be4750b19ef230f124df57a04b9a09a88b1c438c",
+            "browser-input-otp-vega-dark-complete.png": "ced77ebe2ed89c02810693fe171d4c5c447ccfc48816dd12f5bb10619894e4af"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 2.4529,
+          "pixels_over_12": 332
+        },
+        {
+          "phase": "invalid",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-dark-invalid.png": "e7e8199d29aaea6d49bd8863b03b82eb48bb99105f5d994518afc6788f342ee0",
+            "browser-input-otp-vega-dark-invalid.png": "a7c677a01b2d4a6560b5701086a3faff77f9abe787fd97473dda093807fddc7a"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 2.2698,
+          "pixels_over_12": 318
+        },
+        {
+          "phase": "disabled",
+          "geometry_matches": 10,
+          "files": {
+            "native-input-otp-vega-dark-disabled.png": "181ceb31293867d9c9844e0b6a6d47c49a276127a8883f4a3d1fba0f94f6e47c",
+            "browser-input-otp-vega-dark-disabled.png": "08a06d73e8e79a6662f31d6380dc5335f71d12e468b56408788b26d1f1a7dd62"
+          },
+          "area_pixels": 10845,
+          "mean_max_rgb_error": 1.1127,
+          "pixels_over_12": 144
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "src/input_otp.rs": "970892b69dbc5b0521e19ea84364ead6fb6c46d1afaa4d0ea8294c9d4b705c33",
+    "src/input_otp/edit.rs": "04595e06738aab694c2826e9de4d2e141b36fbe4fd461ea3550052366979fd20",
+    "src/input_otp/parts.rs": "8d0b8be19dabbf76f791db6530e22f4adc69f90090e694b069c701ae41dc9939",
+    "src/text_field/model.rs": "36b0b5c735ffaab2bb5f81b4d57be888fb5b68b0c5f5129cac47352dc897b757",
+    "src/text_field/events.rs": "a55647521f8057a7d52acc66e174cfc5ced46bdf8792fb2dda37ee5b7b28ee07",
+    "src/text_field/view.rs": "7dff0c04fee2a79dc19e379dc7ee412ec0043ebfe1426f9cbc3e25c509a47ed4",
+    "examples/input_otp.rs": "cf1dbfb2bca7d31871fccb938bccb30af684945fe2fe5543961dcbdc25df347e",
+    "examples/input_otp/capture.rs": "3f4ff736b720b4303072a08915bb34917b0418a0a59198886754d58ddb233536",
+    "examples/input_otp/scene.rs": "df25437d7d82a62bfd90652953afcd2942621bba741c1e72ad8d6065c267474f",
+    "reference/input-otp.tsx": "515f6824f7609d3a9af213b66bbf3df2c54b9ea3be5cea34e81837961426b3cd",
+    "reference/input-otp.html": "c7f1614e080a51f0e353686323a486b35884e237921c797d53a0844f5296d679",
+    "reference/capture-input-otp.mjs": "421a4aeb6cc25afee6c4ea3ca82aabbc81a21fbc299531ab8eb6775ce452ab95",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/input-otp-deps/package-lock.json": "66ae88f69c7a5a6633b5d5f7fa70ae6b161a003e1663bb952d1163a43c30887e",
+    "upstream/base/input-otp.tsx": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922"
+  }
+}

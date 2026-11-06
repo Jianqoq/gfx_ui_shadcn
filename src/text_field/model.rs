@@ -37,6 +37,47 @@ impl History {
 struct Composition {
     base: Snapshot,
 }
+pub(crate) enum Insertion {
+    Ignore,
+    ReplaceSelection(String),
+    FormattedPaste {
+        text: String,
+        selection: TextSelection,
+    },
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Publication {
+    Edit,
+    FormattedPaste,
+    History,
+}
+
+/// A composite can constrain one retained editor while keeping its native commands and history.
+/// Planning runs before any buffer mutation because application callbacks may replace the source.
+pub(crate) trait EditPolicy {
+    fn insertion(
+        &self,
+        text: &str,
+        selection: TextSelection,
+        value: &str,
+        reason: TextChangeReason,
+    ) -> Insertion;
+    fn accepts(&self, value: &str) -> bool;
+    fn focus_selection(&self, text: &str) -> TextSelection;
+    fn selection_after(
+        &self,
+        text: &str,
+        previous_text: &str,
+        previous: TextSelection,
+        current: TextSelection,
+    ) -> TextSelection;
+    fn rejected_selection(
+        &self,
+        text: &str,
+        previous: TextSelection,
+        reason: TextChangeReason,
+    ) -> TextSelection;
+}
 pub(crate) struct Editor {
     pub state: TextFieldState,
     pub display: State<String>,
@@ -46,6 +87,7 @@ pub(crate) struct Editor {
     pub handle: TextEditHandle,
     pub mode: Mode,
     events: TextFieldEvents,
+    policy: Option<Rc<dyn EditPolicy>>,
     history: RefCell<History>,
     composition: RefCell<Option<Composition>>,
     publishing: Cell<bool>,
@@ -92,7 +134,9 @@ impl Editor {
         handle: TextEditHandle,
         mode: Mode,
         events: TextFieldEvents,
+        policy: Option<Rc<dyn EditPolicy>>,
     ) -> Rc<Self> {
+        debug_assert!(policy.is_none() || mode == Mode::SingleLine);
         handle.replace(&mode.source(&state.value.get_ref()));
         let this = Rc::new(Self {
             state: state.clone(),
@@ -103,29 +147,70 @@ impl Editor {
             handle,
             mode,
             events,
+            policy,
             history: RefCell::default(),
             composition: RefCell::default(),
             publishing: Cell::new(false),
         });
         let editor = this.clone();
-        let source = state.value.clone();
         let watcher = state.value.watch(move || {
-            if !editor.active.get_val() || editor.publishing.get() {
-                return;
+            if editor.active.get_val() && !editor.publishing.get() {
+                editor.sync_source();
             }
-            editor.composition.borrow_mut().take();
-            if editor
-                .handle
-                .replace(&editor.mode.source(&source.get_ref()))
-            {
-                editor.history.borrow_mut().clear();
-            }
-            editor.refresh();
         });
         scope.on_retire(move || drop(watcher));
         let editor = this.clone();
         scope.on_retire(move || editor.active.set(false));
         this
+    }
+    fn sync_source(&self) {
+        self.composition.borrow_mut().take();
+        let text = self.mode.source(&self.state.value.get_ref());
+        let previous = (self.policy.is_some() && self.focused.get_val()).then(|| self.snapshot());
+        if self.handle.replace(&text) {
+            self.history.borrow_mut().clear();
+            if let Some(previous) = previous {
+                self.handle
+                    .selection()
+                    .set(TextSelection::collapsed(cursor(&text, text.len())));
+                self.adjust_selection(previous.selection, Some(&previous.text));
+            }
+        }
+        self.refresh();
+    }
+    pub fn focus(&self) {
+        if let Some(policy) = &self.policy {
+            self.handle
+                .selection()
+                .set(policy.focus_selection(&self.handle.text()));
+        }
+        self.focused.set(true);
+        if self.policy.is_some() {
+            self.selection_changed();
+        }
+    }
+    fn adjust_selection(&self, previous: TextSelection, previous_text: Option<&str>) {
+        if self.focused.get_val()
+            && let Some(policy) = &self.policy
+        {
+            let selection = self.handle.selection();
+            let text = self.handle.text();
+            selection.set(policy.selection_after(
+                &text,
+                previous_text.unwrap_or(&text),
+                previous,
+                selection.get(),
+            ));
+        }
+    }
+    pub fn selection_changed_from(&self, previous: TextSelection) {
+        self.adjust_selection(previous, None);
+        self.selection_changed();
+    }
+    pub fn accepts(&self, value: &str) -> bool {
+        self.policy
+            .as_ref()
+            .is_none_or(|policy| policy.accepts(value))
     }
     pub fn intercept_key(
         &self,
@@ -174,14 +259,34 @@ impl Editor {
         &self,
         before: Snapshot,
         reason: TextChangeReason,
-        record: bool,
+        publication: Publication,
     ) -> anyhow::Result<bool> {
+        self.adjust_selection(before.selection, Some(&before.text));
         let after = self.snapshot();
-        if before.text == after.text {
+        let changed = before.text != after.text;
+        if !changed && publication != Publication::FormattedPaste {
             self.refresh();
             return Ok(false);
         }
         let revision = self.state.value.revision();
+        if publication != Publication::FormattedPaste
+            && let Some(policy) = &self.policy
+        {
+            let allowed = policy.accepts(&after.text);
+            if !self.active.get_val() || self.state.value.revision() != revision {
+                return Ok(false);
+            }
+            if !allowed {
+                self.handle.replace(&before.text);
+                self.handle.selection().set(policy.rejected_selection(
+                    &before.text,
+                    before.selection,
+                    reason,
+                ));
+                self.refresh();
+                return Ok(false);
+            }
+        }
         let mut change = TextChange {
             value: &after.text,
             reason,
@@ -192,8 +297,7 @@ impl Editor {
             .on_change
             .as_ref()
             .map_or(Ok(()), |f| f(&mut change));
-        if self.state.value.revision() != revision {
-            self.refresh();
+        if !self.active.get_val() || self.state.value.revision() != revision {
             result?;
             return Ok(false);
         }
@@ -202,19 +306,26 @@ impl Editor {
             result?;
             return Ok(false);
         }
+        if !changed {
+            // The formatter's accepted paste can notify onChange even for the same value.
+            // Keep the new selection without recording a redundant undo step or completion.
+            self.refresh();
+            return Ok(false);
+        }
         // The source's own observer need not replace the buffer that already contains this value.
         self.publishing.set(true);
         self.state.value.set_if_changed(after.text.clone());
         self.publishing.set(false);
-        // A reentrant application observer owns any newer publication and its display state.
-        if self.state.value.revision() != revision.wrapping_add(1) {
-            self.handle
-                .replace(&self.mode.source(&self.state.value.get_ref()));
-            self.history.borrow_mut().clear();
-            self.refresh();
+        if !self.active.get_val() {
             return Ok(false);
         }
-        if record {
+        // A reentrant application observer owns any newer publication and its display state.
+        if self.state.value.revision() != revision.wrapping_add(1) {
+            self.history.borrow_mut().clear();
+            self.sync_source();
+            return Ok(false);
+        }
+        if publication != Publication::History {
             let mut history = self.history.borrow_mut();
             history.redo.clear();
             history.undo.push_back(Edit { before, after });
@@ -231,8 +342,11 @@ impl Editor {
         }
         self.cancel_composition();
         let before = self.snapshot();
+        if let Some(policy) = &self.policy {
+            return self.insert_with_policy(policy.as_ref(), before, value, reason);
+        }
         self.handle.insert(&self.mode.inserted(value));
-        self.publish(before, reason, true)
+        self.publish(before, reason, Publication::Edit)
     }
     pub fn set_value(&self, value: &str) -> anyhow::Result<bool> {
         if !self.editable() {
@@ -240,8 +354,51 @@ impl Editor {
         }
         self.cancel_composition();
         let before = self.snapshot();
+        if let Some(policy) = &self.policy {
+            return self.insert_with_policy(
+                policy.as_ref(),
+                before,
+                value,
+                TextChangeReason::SetValue,
+            );
+        }
         self.handle.replace(&self.mode.source(value));
-        self.publish(before, TextChangeReason::SetValue, true)
+        self.publish(before, TextChangeReason::SetValue, Publication::Edit)
+    }
+    fn insert_with_policy(
+        &self,
+        policy: &dyn EditPolicy,
+        before: Snapshot,
+        value: &str,
+        reason: TextChangeReason,
+    ) -> anyhow::Result<bool> {
+        let selection = if reason == TextChangeReason::SetValue {
+            TextSelection::new(
+                Some(Cursor::default()),
+                Some(cursor(&before.text, before.text.len())),
+            )
+        } else {
+            before.selection
+        };
+        let revision = self.state.value.revision();
+        let insertion = policy.insertion(&before.text, selection, value, reason);
+        if !self.editable() || self.state.value.revision() != revision {
+            return Ok(false);
+        }
+        let publication = match insertion {
+            Insertion::Ignore => return Ok(false),
+            Insertion::ReplaceSelection(text) => {
+                self.handle.selection().set(selection);
+                self.handle.insert(&text);
+                Publication::Edit
+            }
+            Insertion::FormattedPaste { text, selection } => {
+                self.handle.replace(&text);
+                self.handle.selection().set(selection);
+                Publication::FormattedPaste
+            }
+        };
+        self.publish(before, reason, publication)
     }
     pub fn delete(
         &self,
@@ -278,7 +435,7 @@ impl Editor {
             }
         }
         self.handle.insert("");
-        self.publish(before, TextChangeReason::Input, true)
+        self.publish(before, TextChangeReason::Input, Publication::Edit)
     }
     pub fn cut(&self) -> anyhow::Result<bool> {
         if !self.editable() {
@@ -291,7 +448,7 @@ impl Editor {
         gfx_ui::clipboard::set_text(value)?;
         let before = self.snapshot();
         self.handle.insert("");
-        self.publish(before, TextChangeReason::Cut, true)
+        self.publish(before, TextChangeReason::Cut, Publication::Edit)
     }
     pub fn copy(&self) -> anyhow::Result<()> {
         if self.active.get_val() && !self.state.disabled.get_val() {
@@ -304,8 +461,31 @@ impl Editor {
             return;
         }
         self.cancel_composition();
-        self.handle.move_cursor(font, motion, extend);
-        self.selection_changed();
+        let previous = self.handle.selection().get();
+        // A non-extending horizontal key collapses an existing browser input range at its
+        // corresponding edge before the composite projects the next selected character.
+        if self.policy.is_some()
+            && !extend
+            && previous.has_range()
+            && matches!(motion, Motion::Left | Motion::Right)
+            && let Some((anchor, active)) = previous.anchor().zip(previous.active())
+        {
+            let (start, end) = if anchor.index <= active.index {
+                (anchor, active)
+            } else {
+                (active, anchor)
+            };
+            self.handle
+                .selection()
+                .set(TextSelection::collapsed(if motion == Motion::Left {
+                    start
+                } else {
+                    end
+                }));
+        } else {
+            self.handle.move_cursor(font, motion, extend);
+        }
+        self.selection_changed_from(previous);
     }
     pub fn undo(&self, redo: bool) -> anyhow::Result<bool> {
         if !self.editable() {
@@ -332,7 +512,7 @@ impl Editor {
             } else {
                 TextChangeReason::Undo
             },
-            false,
+            Publication::History,
         )? {
             return Ok(false);
         }

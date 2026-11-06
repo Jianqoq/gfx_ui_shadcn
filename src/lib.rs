@@ -32,6 +32,7 @@ pub mod hover_card;
 pub mod input;
 pub mod input_group;
 mod input_group_context;
+pub mod input_otp;
 mod interaction;
 pub mod item;
 pub mod kbd;

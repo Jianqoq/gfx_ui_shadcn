@@ -67,6 +67,9 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         &["add", "-p", "app", "button", "card", "dialog"],
     ));
     success(installed(root, &["add", "-p", "app", "message-scroller"]));
+    success(installed(root, &["add", "-p", "app", "input-otp"]));
+    assert!(app.join("src/widgets/input_otp/edit.rs").is_file());
+    assert!(app.join("src/widgets/assets/MIT-Input-OTP.txt").is_file());
     assert!(
         app.join("src/widgets/message_scroller/viewport/measure.rs")
             .is_file()
@@ -101,12 +104,13 @@ pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
-use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents}};
-#[component(hierarchy:root {form {input}})]
+use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
+#[component(hierarchy:root {form {input otp}})]
 struct NativeForm {
     #[child] root:Rect,
     #[child] form:Form,
     #[child] input:Input,
+    #[child] otp:InputOTP,
 }
 #[component(hierarchy:root {viewport end})]
 struct NativeTranscript {
@@ -155,6 +159,11 @@ fn main() {
         let owner=form.form.context();
         owner.bind(ctx,form.input.as_ref(),FieldProps{name:Some("note")}).unwrap();
         assert_eq!(owner.data(ctx).unwrap().get("note"),Some("owned value"));
+        let code = InputOTPState::new("123456");
+        form.otp.configure(ctx,&theme,&code,InputOTPProps{max_length:6,accessible_name:"Code",..Default::default()},Default::default()).unwrap();
+        owner.bind(ctx,form.otp.as_ref(),FieldProps{name:Some("otp")}).unwrap();
+        assert_eq!(owner.data(ctx).unwrap().get("otp"),Some("123456"));
+        assert_eq!(form.otp.context().slot(5).unwrap().character,Some(u16::from(b'6')));
         let combo = widgets::combobox::Combobox::<String>::build(ctx).unwrap();
         let state = widgets::combobox::ComboboxState::new(Some("Apple".to_owned()));
         combo.configure(ctx, &state, Default::default(), None, Some("en-US")).unwrap();

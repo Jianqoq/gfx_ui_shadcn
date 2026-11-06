@@ -11,7 +11,7 @@ fn setup(
     let mut text = Text::build(ctx).unwrap();
     let state = TextFieldState::new(value);
     let scope = Bindings::default();
-    let model = Editor::new(&scope, &state, text.editing_handle(), mode, events);
+    let model = Editor::new(&scope, &state, text.editing_handle(), mode, events, None);
     (text, state, scope, model)
 }
 #[test]
@@ -72,6 +72,7 @@ fn reentrant_callback_and_source_observer_publications_keep_the_newer_value() {
                 source.set("Newer".to_owned());
                 Ok(())
             }),
+            None,
         );
         assert!(!model.insert("Lost", TextChangeReason::Input).unwrap());
         assert_eq!(model.handle.text(), "Newer");
@@ -222,6 +223,7 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
                 })),
                 ..Default::default()
             },
+            None,
         );
         model.handle.selection().select_all();
         assert!(

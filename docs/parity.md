@@ -267,7 +267,7 @@ component to verified parity.
 | field | in_progress | src/field.rs | 7 | 12 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
-| input-otp | pending |  | 0 | 0 |
+| input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | in_progress | src/kbd.rs | 1 | 2 |
@@ -984,5 +984,12 @@ commands, scroll-edge state and visibility subscriptions. The LTR and RTL compar
 measured gutters, signed offsets, overflow clipping and real keyboard, wheel and rail input.
 Visible rows use the measured two-axis scrollport and the pinned browser's inclusive observer
 edges. Four real windows compare reading-line contact, short viewports and horizontal reveal.
-The inventory now has 47 in progress, 17 pending and zero verified. See [Message Scroller](message-scroller.md)
+See [Message Scroller](message-scroller.md)
 for evidence and the remaining text, performance and interaction gates.
+
+## Input OTP
+
+Input OTP has all four native parts, one editable and form-associated field, and
+a source-install path. The four Nova and Vega light and dark comparisons cover
+96 interaction states. The inventory has 48 in progress, 16 pending and zero
+verified. See [Input OTP](input-otp.md) for the verified scope and remaining gaps.

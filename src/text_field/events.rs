@@ -26,7 +26,7 @@ pub(super) fn install(
     let edit = model.clone();
     let g = geometry.clone();
     root.on_focused(ctx, move |e| {
-        edit.focused.set(true);
+        edit.focus();
         edit.handle.selection().set_visible(true);
         e.set_ime_allowed(!edit.state.read_only.get_val())?;
         g.update(e)
@@ -45,10 +45,10 @@ pub(super) fn install(
     root.on_mouse_down(ctx, MouseButton::Left, move |e| {
         if !edit.state.disabled.get_val() {
             edit.cancel_composition();
-            edit.handle
-                .selection()
-                .pointer_pressed(e.event.x, e.event.y)?;
-            edit.selection_changed();
+            let selection = edit.handle.selection();
+            let previous = selection.get();
+            selection.pointer_pressed(e.event.x, e.event.y)?;
+            edit.selection_changed_from(previous);
             g.update(e)?;
         }
         Ok(())
@@ -56,8 +56,10 @@ pub(super) fn install(
     let edit = model.clone();
     let g = geometry.clone();
     root.on_drag(ctx, move |e| {
-        edit.handle.selection().extend_to(e.event.x, e.event.y);
-        edit.selection_changed();
+        let selection = edit.handle.selection();
+        let previous = selection.get();
+        selection.extend_to(e.event.x, e.event.y);
+        edit.selection_changed_from(previous);
         g.update(e)
     });
     let edit = model.clone();

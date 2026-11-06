@@ -1126,10 +1126,22 @@
         "InputOTPSeparator",
         "InputOTPSlot"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/input_otp.rs",
+      "semantic_tests": [
+        "src/input_otp/tests.rs",
+        "cli/tests/source_install.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-input-otp-nova-light-partial.png",
+        "docs/screenshots/native-input-otp-nova-light-partial.png",
+        "docs/screenshots/browser-input-otp-nova-dark-partial.png",
+        "docs/screenshots/native-input-otp-nova-dark-partial.png",
+        "docs/screenshots/browser-input-otp-vega-light-partial.png",
+        "docs/screenshots/native-input-otp-vega-light-partial.png",
+        "docs/screenshots/browser-input-otp-vega-dark-partial.png",
+        "docs/screenshots/native-input-otp-vega-dark-partial.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
@@ -2449,6 +2461,7 @@
     }
   ],
   "supporting_sources": {
+    "assets/MIT-Input-OTP.txt": "079031192fea535a245aa64a637d8433c406b82a14f91c3606b1d63e41c00152",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
     "assets/OFL-Inter.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
     "upstream/config.ts": "4b93e49cdb39c146a548396511da2c493fcd322acb63140b2f3fe34e27fd0c43",

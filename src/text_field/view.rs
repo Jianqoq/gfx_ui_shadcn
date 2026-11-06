@@ -1,5 +1,5 @@
 //! Native anatomy and input routing shared by the two upstream editable components.
-use super::{Editor, Mode, TextFieldEvents, TextFieldState, geometry::Geometry};
+use super::{EditPolicy, Editor, Mode, TextFieldEvents, TextFieldState, geometry::Geometry};
 use crate::{
     animation_cycle,
     bindings::Bindings,
@@ -19,7 +19,7 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::{AutomationValue, SemanticRole},
-    text::{TextWeight, TextWrap},
+    text::{Family, TextWeight, TextWrap},
     var::StateCell,
 };
 use std::{rc::Rc, time::Duration};
@@ -27,6 +27,13 @@ use std::{rc::Rc, time::Duration};
 pub struct TextFieldProps<'a> {
     pub accessible_name: &'a str,
     pub placeholder: &'a str,
+}
+#[derive(Clone)]
+pub(crate) struct EditorProjection {
+    pub policy: Rc<dyn EditPolicy>,
+    /// The opaque visual surface measures the transparent editor's input line.
+    pub height: StateCell<f32>,
+    pub family: Family,
 }
 fn palette(t: Tokens, style: Style, focused: bool, disabled: bool, invalid: bool) -> ControlColors {
     let dark = t.mode == ThemeMode::Dark;
@@ -93,6 +100,8 @@ pub struct TextControl {
     #[default(false)]
     pub(crate) unstyled: bool,
     #[default(None)]
+    pub(crate) projection: Option<EditorProjection>,
+    #[default(None)]
     availability: Option<crate::fieldset::Reading>,
     #[default(None)]
     part: Option<crate::input_group_context::Part>,
@@ -145,7 +154,9 @@ impl TextControl {
             ctx,
             &gfx_ui::var::State::new(crate::data::Attributes::default().with(
                 "slot",
-                if self.input_group {
+                if self.projection.is_some() {
+                    "input-otp"
+                } else if self.input_group {
                     "input-group-control"
                 } else if mode == Mode::SingleLine {
                     "input"
@@ -176,21 +187,37 @@ impl TextControl {
             Ok(())
         });
         // Both source styles use text-base md:text-sm. Vega does not force a larger font.
-        let unstyled = self.unstyled;
-        let font = self.bindings.cell([narrow.dependency()], move || {
-            if !unstyled && narrow.get_val() {
-                16.0
-            } else {
-                14.0
-            }
-        });
-        let line = if unstyled {
-            Some(self.bindings.cell([], || 20.0))
+        let projection = self.projection.clone();
+        let projected = projection.is_some();
+        let unstyled = self.unstyled || projected;
+        let font = if let Some(projection) = &projection {
+            projection.height.clone()
+        } else {
+            self.bindings
+                .cell([narrow.dependency()], move || {
+                    if !unstyled && narrow.get_val() {
+                        16.0
+                    } else {
+                        14.0
+                    }
+                })
+                .as_state()
+                .clone()
+        };
+        let line = if projected {
+            Some(font.clone())
+        } else if unstyled {
+            Some(StateCell::new(20.0))
         } else if mode == Mode::Multiline {
             let f = font.clone();
-            Some(self.bindings.cell([f.dependency()], move || {
-                if f.get_val() == 16.0 { 24.0 } else { 20.0 }
-            }))
+            Some(
+                self.bindings
+                    .cell([f.dependency()], move || {
+                        if f.get_val() == 16.0 { 24.0 } else { 20.0 }
+                    })
+                    .as_state()
+                    .clone(),
+            )
         } else {
             None
         };
@@ -302,6 +329,9 @@ impl TextControl {
             .family(FONT_FAMILY)
             .font_size(&font)
             .weight(TextWeight::NORMAL);
+        if let Some(projection) = &projection {
+            self.text.family(projection.family).letter_spacing(-0.5);
+        }
         self.text.wrap(if mode == Mode::SingleLine {
             TextWrap::None
         } else {
@@ -345,10 +375,13 @@ impl TextControl {
             self.text.editing_handle(),
             mode,
             events,
+            projection.map(|projection| projection.policy),
         );
         self.current.replace(Rc::downgrade(&model));
         self.root.semantic_required(&state.required);
-        model.focused.set(ctx.scene.is_focused(self.root.id()));
+        if ctx.scene.is_focused(self.root.id()) {
+            model.focus();
+        }
         let disabled = state.disabled.clone();
         let invalid = state.invalid.clone();
         let focused = model.focused.clone();
@@ -474,7 +507,9 @@ impl TextControl {
         let disabled = state.disabled.clone();
         self.surface
             .opacity(&self.bindings.cell([disabled.dependency()], move || {
-                if disabled.get_val() && !unstyled {
+                if projected {
+                    0.0
+                } else if disabled.get_val() && !unstyled {
                     0.5
                 } else {
                     1.0
@@ -544,24 +579,26 @@ impl TextControl {
         self.caret
             .visible(&self.bindings.cell(
                 [focus.dependency(), disabled.dependency(), ro.dependency()],
-                move || focus.get_val() && !disabled.get_val() && !ro.get_val(),
+                move || !projected && focus.get_val() && !disabled.get_val() && !ro.get_val(),
             ))
             .position(absolute())
             .inset_left(px(0.0))
             .inset_top(px(0.0))
             .width(px(1.0));
-        let phase = animation_cycle::bind_restarting(
-            ctx,
-            self.caret.as_mut(),
-            &self.bindings,
-            &theme.motion,
-            Duration::from_secs(1),
-            Some(&model.revision),
-        );
-        self.caret
-            .opacity(&self.bindings.cell([phase.dependency()], move || {
-                if phase.get_val() < 0.5 { 1.0 } else { 0.0 }
-            }));
+        if !projected {
+            let phase = animation_cycle::bind_restarting(
+                ctx,
+                self.caret.as_mut(),
+                &self.bindings,
+                &theme.motion,
+                Duration::from_secs(1),
+                Some(&model.revision),
+            );
+            self.caret
+                .opacity(&self.bindings.cell([phase.dependency()], move || {
+                    if phase.get_val() < 0.5 { 1.0 } else { 0.0 }
+                }));
+        }
         let geometry = Rc::new(Geometry {
             model: model.clone(),
             viewport: self.viewport.id(),

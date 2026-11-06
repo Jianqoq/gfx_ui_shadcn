@@ -97,11 +97,12 @@ impl Mode {
 
 mod form;
 mod model;
-pub(crate) use model::Editor;
+pub(crate) use model::{EditPolicy, Editor, Insertion};
 mod events;
 mod geometry;
 mod resize;
 mod view;
+pub(crate) use view::EditorProjection;
 pub use view::{TextControl, TextFieldProps};
 #[cfg(test)]
 mod tests;

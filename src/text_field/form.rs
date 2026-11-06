@@ -29,11 +29,20 @@ impl FormControl for TextControl {
                 && !editor.state.read_only.get_val()
                 && editor.state.required.get_val()
                 && value.is_empty();
+            let error = if missing {
+                Some(ValidationError::ValueMissing)
+            } else if !disabled && !editor.state.read_only.get_val() && !editor.accepts(&value) {
+                Some(ValidationError::Custom(
+                    "The value does not match the input pattern".into(),
+                ))
+            } else {
+                None
+            };
             Ok(FieldSnapshot {
                 entries: name
                     .filter(|name| !disabled && !name.is_empty())
                     .map_or_else(Vec::new, |name| vec![(name.to_owned(), value)]),
-                error: missing.then_some(ValidationError::ValueMissing),
+                error,
                 focus_target: Some(target),
             })
         })

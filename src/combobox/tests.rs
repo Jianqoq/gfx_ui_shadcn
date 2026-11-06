@@ -139,6 +139,7 @@ fn native_editor_history_is_owned_by_the_editor_when_combobox_observes_query_cha
                 }
                 Ok(())
             }),
+            None,
         );
         editor.insert("b", TextChangeReason::Input).unwrap();
         editor.insert("l", TextChangeReason::Input).unwrap();
