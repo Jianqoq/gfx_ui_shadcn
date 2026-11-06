@@ -1,5 +1,5 @@
 //! Shared mount/focus lifecycle with separate centered and anchored surface adapters.
-use super::{DialogContext, DialogProps, Presentation};
+use super::{DialogContext, DialogLayout, DialogProps, Presentation};
 use crate::anchored::AnchorRect;
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -60,14 +60,14 @@ pub(crate) trait PopupSurface<P: Clone + 'static>:
 impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<P>
     for super::DialogContent<W>
 {
-    type Config = ();
+    type Config = DialogLayout;
     fn configure_surface(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,
         theme: &crate::theme::Theme,
         context: &DialogContext<P>,
         sources: SurfaceSources<'_>,
-        _: &(),
+        layout: &DialogLayout,
     ) -> gfx_ui::errors::Result<()> {
         self.configure_presentation(
             ctx,
@@ -80,6 +80,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> Popup
             },
             context.close_events(),
             sources.presentation,
+            *layout,
         )
     }
     fn panel(&mut self) -> &mut Rect {

@@ -8,7 +8,7 @@ mod overlay;
 mod parts;
 mod portal;
 mod presentation;
-pub use content::{DialogContent, DialogContentProps};
+pub use content::{DialogContent, DialogContentProps, DialogLayout};
 pub use overlay::DialogOverlay;
 pub use parts::{
     DialogDescription, DialogFooter, DialogFooterBody, DialogFooterProps, DialogHeader, DialogTitle,

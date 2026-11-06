@@ -16,6 +16,11 @@ initial focus runs. Hover, focus, animation and chrome changes do not call that 
 Reconfiguration replaces the factory for the next mount and preserves the existing body/IDs.
 Theme proxies and generated-close visibility remain live for the mounted content.
 
+`Dialog::configure_with_layout` accepts `(DialogProps, DialogLayout)` for application chrome.
+The next mounted popup can use a finite positive maximum width and finite nonnegative padding in
+logical pixels. The width cap follows the viewport width minus 32px, with a lower bound of zero.
+Horizontal padding fits the available width. Zero padding lets the body place dividers edge to edge.
+
 DialogContent, DialogHeader and DialogFooter accept typed static bodies as well as their default
 dynamic hosts. Static Footer rows implement the DialogFooterBody marker; dynamic hosts supply
 committed child order so an empty internal group never reserves an extra flex gap. A body can

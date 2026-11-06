@@ -73,6 +73,7 @@ impl<W: Widget + StyleExt + 'static> AlertDialogContent<W> {
             },
             ButtonEvents::default(),
             &self.presentation,
+            Default::default(),
         )
     }
 }

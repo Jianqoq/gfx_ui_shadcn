@@ -96,6 +96,7 @@ impl<W: Widget + StyleExt + 'static> SheetContent<W> {
             },
             close,
             &self.presentation,
+            Default::default(),
         )
     }
 }

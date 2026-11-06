@@ -92,6 +92,7 @@ impl<P: Clone + 'static> AlertDialog<P> {
                     .size_source
                     .map_or(props.size, StateCell::get_val)
                     .presentation(),
+                Default::default(),
             ),
             events,
             factory,

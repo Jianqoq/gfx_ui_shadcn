@@ -107,6 +107,7 @@ impl<P: Clone + 'static> Sheet<P> {
                     .side_source
                     .map_or(props.side, StateCell::get_val)
                     .into(),
+                Default::default(),
             ),
             events,
             factory,

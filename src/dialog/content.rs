@@ -1,5 +1,7 @@
 mod shadows;
 mod skin;
+#[cfg(test)]
+mod tests;
 use super::{DialogOverlay, DialogPortal};
 use crate::{
     bindings::Bindings,
@@ -17,6 +19,30 @@ use gfx_ui::{
     var::StateCell,
 };
 const CLOSE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 6-12 12M6 6l12 12"/></svg>"#;
+
+/// Layout overrides for an application-owned centered dialog.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct DialogLayout {
+    /// Maximum outer width in logical pixels, subject to a 16px gutter on each side.
+    pub max_width: Option<f32>,
+    /// Popup padding in logical pixels. Zero allows edge-to-edge body content.
+    pub padding: Option<f32>,
+}
+impl DialogLayout {
+    pub(super) fn validate(self) -> anyhow::Result<()> {
+        anyhow::ensure!(
+            self.max_width
+                .is_none_or(|width| width.is_finite() && width > 0.0),
+            "dialog maximum width must be finite and positive"
+        );
+        anyhow::ensure!(
+            self.padding
+                .is_none_or(|padding| padding.is_finite() && padding >= 0.0),
+            "dialog padding must be finite and nonnegative"
+        );
+        Ok(())
+    }
+}
 
 #[derive(Clone, Copy)]
 pub struct DialogContentProps<'a> {
@@ -108,6 +134,7 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
             props,
             close,
             &StateCell::new(super::Presentation::Dialog),
+            DialogLayout::default(),
         )
     }
     pub(crate) fn configure_presentation(
@@ -117,6 +144,7 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
         props: DialogContentProps<'_>,
         close: ButtonEvents,
         presentation: &StateCell<super::Presentation>,
+        layout: DialogLayout,
     ) -> gfx_ui::errors::Result<()> {
         self.bindings.clear();
         let progress = props
@@ -179,6 +207,7 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
                 size: &self.popup_size,
                 progress: &progress,
                 presentation,
+                layout,
             },
         )?;
         Ok(())

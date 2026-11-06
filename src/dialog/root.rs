@@ -1,6 +1,6 @@
 use super::{
-    DialogContent, DialogContext, DialogEvents, DialogFocus, DialogState, lifecycle::DialogStatus,
-    model::Model,
+    DialogContent, DialogContext, DialogEvents, DialogFocus, DialogLayout, DialogState,
+    lifecycle::DialogStatus, model::Model,
 };
 use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
@@ -115,11 +115,40 @@ impl<P: Clone + 'static> Dialog<P> {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
+        self.configure_with_layout(
+            ctx,
+            theme,
+            state,
+            (props, DialogLayout::default()),
+            events,
+            factory,
+        )
+    }
+    /// Configure a centered dialog with application-owned layout for the next popup mount.
+    pub fn configure_with_layout<C, F>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &DialogState<P>,
+        (props, layout): (DialogProps, DialogLayout),
+        events: DialogEvents<P>,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        C: Widget + StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
+        F: for<'a> Fn(
+                &mut Box<C>,
+                &mut BuildContext<'a>,
+                &DialogContext<P>,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
+        layout.validate()?;
         self.configure_presentation(
             ctx,
             theme,
             state,
-            (props, super::Presentation::Dialog),
+            (props, super::Presentation::Dialog, layout),
             events,
             factory,
         )
@@ -132,7 +161,7 @@ impl<P: Clone + 'static> Dialog<P> {
         ctx: &mut BuildContext,
         theme: &Theme,
         state: &DialogState<P>,
-        props: (DialogProps, super::Presentation),
+        (props, presentation, layout): (DialogProps, super::Presentation, DialogLayout),
         events: DialogEvents<P>,
         factory: F,
     ) -> gfx_ui::errors::Result<()>
@@ -150,11 +179,11 @@ impl<P: Clone + 'static> Dialog<P> {
             theme,
             state,
             super::SurfaceConfiguration {
-                props: props.0,
-                presentation: props.1,
+                props,
+                presentation,
                 behavior: super::PopupKind::Dialog,
                 passive: None,
-                host: (),
+                host: layout,
             },
             events,
             move |content, ctx, context| factory(&mut content.root.content.body, ctx, context),

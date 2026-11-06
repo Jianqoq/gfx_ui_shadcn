@@ -1,5 +1,5 @@
 //! Layout and paint recipes for the same Base popup host; no behavior or extra layout root.
-use super::DialogSurface;
+use super::{DialogLayout, DialogSurface};
 use crate::{bindings::Bindings, dialog::Presentation, style::Style, theme::Theme};
 use gfx_ui::{
     Brush,
@@ -20,6 +20,7 @@ pub(super) struct Sources<'a> {
     pub size: &'a StateCell<(f32, f32)>,
     pub progress: &'a StateCell<f32>,
     pub presentation: &'a StateCell<Presentation>,
+    pub layout: DialogLayout,
 }
 pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface: &mut DialogSurface<W>,
@@ -33,6 +34,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         size,
         progress,
         presentation,
+        layout,
     } = sources;
     surface.close.position(absolute());
     let (style, p) = (theme.style.clone(), presentation.clone());
@@ -122,13 +124,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                     512.0
                 })
             } else if p == Presentation::Dialog {
-                LengthPercentageAuto::length(if w < 640.0 {
-                    (w - 32.0).max(0.0)
-                } else if style.get_val() == Style::Nova {
-                    384.0
-                } else {
-                    448.0
-                })
+                LengthPercentageAuto::length(dialog_width(w, style.get_val(), layout.max_width))
             } else if p.vertical() && w >= 640.0 {
                 LengthPercentageAuto::length(384.0)
             } else {
@@ -137,17 +133,30 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         },
     ));
     let (p, style) = (presentation.clone(), theme.style.clone());
-    surface
-        .popup
-        .pad(&scope.cell([p.dependency(), style.dependency()], move || {
-            LengthPercentage::length(if p.get_val().is_sheet() {
-                0.0
-            } else if style.get_val() == Style::Nova {
-                16.0
-            } else {
-                24.0
-            })
-        }));
+    let padding = scope.cell([p.dependency(), style.dependency()], move || {
+        LengthPercentage::length(popup_padding(p.get_val(), style.get_val(), layout))
+    });
+    if layout == DialogLayout::default() {
+        surface.popup.pad(&padding);
+    } else {
+        let (p, style, v) = (presentation.clone(), theme.style.clone(), viewport.clone());
+        let horizontal = scope.cell(
+            [p.dependency(), style.dependency(), v.dependency()],
+            move || {
+                let p = p.get_val();
+                let style = style.get_val();
+                let padding = popup_padding(p, style, layout);
+                // Taffy includes padding in the minimum box. Keep the viewport gutter when the
+                // entire available width is narrower than the requested horizontal padding.
+                LengthPercentage::length(if p == Presentation::Dialog {
+                    padding.min(dialog_width(v.get_val().0, style, layout.max_width) * 0.5)
+                } else {
+                    padding
+                })
+            },
+        );
+        surface.popup.pad_2sides(&padding, &horizontal);
+    }
     let p = presentation.clone();
     surface.body.display(&scope.cell([p.dependency()], move || {
         if p.get_val().is_alert() {
@@ -240,4 +249,32 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         }),
     )?;
     Ok(())
+}
+
+fn dialog_width(viewport_width: f32, style: Style, limit: Option<f32>) -> f32 {
+    let available = (viewport_width - 32.0).max(0.0);
+    if let Some(limit) = limit {
+        available.min(limit)
+    } else if viewport_width < 640.0 {
+        available
+    } else if style == Style::Nova {
+        384.0
+    } else {
+        448.0
+    }
+}
+
+fn popup_padding(presentation: Presentation, style: Style, layout: DialogLayout) -> f32 {
+    if presentation.is_sheet() {
+        0.0
+    } else if let Some(padding) = layout
+        .padding
+        .filter(|_| presentation == Presentation::Dialog)
+    {
+        padding
+    } else if style == Style::Nova {
+        16.0
+    } else {
+        24.0
+    }
 }
