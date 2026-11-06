@@ -67,6 +67,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     bindings: Bindings,
     focused: StateCell<bool>,
     viewport_focusable: StateCell<bool>,
+    user_scroll: StateCell<bool>,
     viewport_tab_stop: StateCell<Option<bool>>,
     attributes: [Part; 2],
     pointer: gfx_ui::interaction::PointerObserver,
@@ -181,7 +182,14 @@ fn build<C: Widget + StyleExt + 'static>(
             handle.set_focus_target(enabled);
             handle.set_tab_stop(tab_stop);
         });
-        let pointer = input::install(ctx, inner.root.as_mut(), inner.viewport.as_mut(), &context)?;
+        let user_scroll = StateCell::new(true);
+        let pointer = input::install(
+            ctx,
+            inner.root.as_mut(),
+            inner.viewport.as_mut(),
+            &context,
+            &user_scroll,
+        )?;
         let redraw = inner.root.get_base().get_redraw_signal();
         bindings.watch(&context.0.snapshot, move |_| redraw.set(true));
         let redraw = inner.root.get_base().get_redraw_signal();
@@ -199,6 +207,7 @@ fn build<C: Widget + StyleExt + 'static>(
             bindings: configuration,
             focused,
             viewport_focusable,
+            user_scroll,
             viewport_tab_stop,
             attributes,
             pointer,
@@ -277,6 +286,18 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
     // Composite listboxes provide their own keyboard target while keeping viewport scrolling.
     pub(crate) fn set_viewport_focusable(&self, focusable: bool) {
         self.viewport_focusable.set_if_changed(focusable);
+    }
+
+    /// Use the same viewport with CSS overflow-hidden behavior and no scrollbar ink.
+    pub(crate) fn set_bare_viewport(&mut self, user_scroll: &StateCell<bool>) {
+        self.inner.vertical.enabled(false);
+        self.inner.viewport.ring(0.0, Color::TRANSPARENT);
+        let enabled = self.user_scroll.clone();
+        let focusable = self.viewport_focusable.clone();
+        self.bindings.watch(user_scroll, move |value| {
+            enabled.set_if_changed(value);
+            focusable.set_if_changed(value);
+        });
     }
 
     pub(crate) fn set_viewport_tab_stop(&self, tab_stop: Option<bool>) {

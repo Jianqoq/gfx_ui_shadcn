@@ -70,6 +70,7 @@ pub mod select;
 mod selection;
 pub mod separator;
 pub mod sheet;
+pub mod sidebar;
 pub mod skeleton;
 pub mod slider;
 pub mod spinner;

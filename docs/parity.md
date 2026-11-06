@@ -55,6 +55,13 @@ Drawer has a native window portal, directional mouse gestures, measured snap poi
 nested stack. The independent Chromium and native window fixtures exercise the same parts
 across Nova and Vega. [Drawer checkpoint](drawer.md)
 
+## Sidebar
+
+Sidebar uses independent desktop and mobile disclosure state, native menu parts, and a
+real modal Sheet on narrow windows. The pinned Nova and Vega fixtures run the same
+navigation, tooltip, scrolling, and viewport changes in both environments.
+[Sidebar checkpoint](sidebar.md)
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -315,7 +322,7 @@ component to verified parity.
 | select | in_progress | src/select.rs | 22 | 188 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
-| sidebar | pending |  | 0 | 0 |
+| sidebar | in_progress | src/sidebar.rs | 4 | 6 |
 | skeleton | in_progress | src/skeleton.rs | 1 | 2 |
 | slider | in_progress | src/slider.rs | 4 | 0 |
 | sonner | pending |  | 0 | 0 |

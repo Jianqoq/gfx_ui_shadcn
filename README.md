@@ -79,6 +79,8 @@ Native Sheet and shared modal behavior, including actual edge/breakpoint evidenc
 
 Native Drawer with directional swipes, snap points and nested portals. [Drawer](docs/drawer.md)
 
+Native responsive Sidebar, with retained desktop menus and a mobile Sheet. [Sidebar](docs/sidebar.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).

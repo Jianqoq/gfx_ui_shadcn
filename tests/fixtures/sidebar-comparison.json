@@ -1,0 +1,246 @@
+{
+  "scenes": 20,
+  "states": 236,
+  "bounds": 3256,
+  "largestDelta": {
+    "key": "nova-light-icon",
+    "states": 13,
+    "bounds": 170,
+    "maxDelta": 0.01171875,
+    "at": [
+      "scrolled",
+      "badge",
+      "x"
+    ]
+  },
+  "cases": [
+    {
+      "key": "nova-light-icon",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-light-floating",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-light-inset",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-light-offcanvas",
+      "states": 14,
+      "bounds": 202,
+      "maxDelta": 0.01171875,
+      "at": [
+        "wide-again",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-light-inline",
+      "states": 6,
+      "bounds": 102,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-dark-icon",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-dark-floating",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-dark-inset",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-dark-offcanvas",
+      "states": 14,
+      "bounds": 202,
+      "maxDelta": 0.01171875,
+      "at": [
+        "wide-again",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "nova-dark-inline",
+      "states": 6,
+      "bounds": 102,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-light-icon",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-light-floating",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-light-inset",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-light-offcanvas",
+      "states": 14,
+      "bounds": 202,
+      "maxDelta": 0.01171875,
+      "at": [
+        "wide-again",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-light-inline",
+      "states": 6,
+      "bounds": 102,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-dark-icon",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-dark-floating",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-dark-inset",
+      "states": 13,
+      "bounds": 170,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-dark-offcanvas",
+      "states": 14,
+      "bounds": 202,
+      "maxDelta": 0.01171875,
+      "at": [
+        "wide-again",
+        "badge",
+        "x"
+      ]
+    },
+    {
+      "key": "vega-dark-inline",
+      "states": 6,
+      "bounds": 102,
+      "maxDelta": 0.01171875,
+      "at": [
+        "scrolled",
+        "badge",
+        "x"
+      ]
+    }
+  ],
+  "screenshots": {
+    "docs/screenshots/native-sidebar-nova-light-icon-expanded.png": "ac0324aadae7a56a2e870df061dc0f6051ac2661915240432c28480ad1bc660e",
+    "docs/screenshots/browser-sidebar-nova-light-icon-expanded.png": "01974d42787de98776f46ac3d5f4c83727055acad62932f64bb84fff2efe5b27",
+    "docs/screenshots/native-sidebar-nova-light-icon-mobile.png": "10b257c8e9dd1037e5e733e45469088c224435cabde9759834f6ee89f03f560a",
+    "docs/screenshots/browser-sidebar-nova-light-icon-mobile.png": "8f29006b014e67091123614648557fadff08433404e26c1ac887c43c0d777fca",
+    "docs/screenshots/native-sidebar-vega-dark-floating-collapsed.png": "945d0a8f13003e098aac772e487bc8a48dee5139eaef920481a086cce3ba9674",
+    "docs/screenshots/browser-sidebar-vega-dark-floating-collapsed.png": "6e4d6ad3b865943c8de500cf5731e97705bc22527575ebae6e69296256aa1ef2"
+  }
+}

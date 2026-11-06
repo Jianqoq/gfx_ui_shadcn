@@ -35,13 +35,22 @@ pub(crate) struct EditorProjection {
     pub height: StateCell<f32>,
     pub family: Family,
 }
-fn palette(t: Tokens, style: Style, focused: bool, disabled: bool, invalid: bool) -> ControlColors {
+fn palette(
+    t: Tokens,
+    style: Style,
+    focused: bool,
+    disabled: bool,
+    invalid: bool,
+    sidebar: bool,
+) -> ControlColors {
     let dark = t.mode == ThemeMode::Dark;
     ControlColors {
         background: if disabled && style == Style::Nova {
             alpha(t.input, if dark { 0.8 } else { 0.5 })
         } else if dark {
             alpha(t.input, 0.3)
+        } else if sidebar {
+            t.background
         } else {
             Color::TRANSPARENT
         },
@@ -101,6 +110,8 @@ pub struct TextControl {
     pub(crate) unstyled: bool,
     #[default(false)]
     pub(crate) command_input: bool,
+    #[default(false)]
+    pub(crate) sidebar_input: bool,
     #[default(None)]
     pub(crate) projection: Option<EditorProjection>,
     #[default(None)]
@@ -429,6 +440,7 @@ impl TextControl {
         let invalid = state.invalid.clone();
         let focus = model.focused.clone();
         let grouped = self.input_group || unstyled;
+        let sidebar = self.sidebar_input;
         let target = self.bindings.cell(
             [
                 tokens.dependency(),
@@ -444,6 +456,7 @@ impl TextControl {
                     focus.get_val(),
                     disabled.get_val(),
                     invalid.get_val(),
+                    sidebar,
                 );
                 if grouped {
                     colors.background = Color::TRANSPARENT;
@@ -644,5 +657,36 @@ impl TextControl {
             mode,
         )?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod palette_tests {
+    use super::*;
+
+    #[test]
+    fn sidebar_background_yields_to_dark_and_disabled_input_recipes() {
+        let light = Tokens::neutral(ThemeMode::Light);
+        let dark = Tokens::neutral(ThemeMode::Dark);
+        assert_eq!(
+            palette(light, Style::Vega, false, false, false, true).background,
+            light.background
+        );
+        assert_eq!(
+            palette(dark, Style::Vega, false, false, false, true).background,
+            alpha(dark.input, 0.3)
+        );
+        assert_eq!(
+            palette(light, Style::Nova, false, true, false, true).background,
+            alpha(light.input, 0.5)
+        );
+        assert_eq!(
+            palette(dark, Style::Nova, false, true, false, true).background,
+            alpha(dark.input, 0.8)
+        );
+        assert_eq!(
+            palette(light, Style::Vega, false, false, false, false).background,
+            Color::TRANSPARENT
+        );
     }
 }

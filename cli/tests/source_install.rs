@@ -117,6 +117,12 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     ));
     assert!(!app.join("src/widgets/drawer.rs").exists());
     success(installed(root, &["add", "-p", "app", "drawer"]));
+    success(installed(root, &["add", "-p", "app", "sidebar"]));
+    assert!(app.join("src/widgets/sidebar/panel.rs").is_file());
+    assert!(app.join("src/widgets/sidebar/control/menu.rs").is_file());
+    assert!(app.join("src/widgets/sheet.rs").is_file());
+    assert!(app.join("src/widgets/tooltip.rs").is_file());
+    assert!(!app.join("src/widgets/sidebar/tests.rs").exists());
     assert!(app.join("src/widgets/drawer/swipe.rs").is_file());
     assert!(app.join("src/widgets/drawer/content/skin.rs").is_file());
     assert!(app.join("src/widgets/dialog.rs").is_file());
@@ -251,6 +257,25 @@ fn verify_drawer(ctx: &mut BuildContext) {
     assert_eq!(ctx.tree.size(id).unwrap(), (320., 144.));
     assert_eq!(drawer.context().snap_point().unwrap(), Some(points[0]));
 }
+fn verify_sidebar(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::sidebar::{Sidebar, SidebarCollapsible, SidebarProps, SidebarProvider, SidebarProviderEvents};
+    let mut sidebar = SidebarProvider::<Sidebar<Rect>>::build(ctx).unwrap();
+    let theme = Theme { motion: gfx_ui::var::StateCell::new(gfx_ui::motion::MotionPolicy::Instant), ..theme.clone() };
+    sidebar.configure(ctx, &theme, Default::default(), SidebarProviderEvents::default()).unwrap();
+    let context = sidebar.context();
+    sidebar.content.configure(ctx, &theme, &context, SidebarProps {
+        collapsible: SidebarCollapsible::Icon, ..Default::default()
+    }, |body, _, _| {
+        body.automation_id("installed-sidebar");
+        Ok(())
+    }).unwrap();
+    assert!((0..8).any(|_| settled_semantic_snapshot(sidebar.as_mut(), ctx, (960., 540.)).unwrap()
+        .unique_node_by_automation_id("installed-sidebar").is_some()));
+    context.toggle().unwrap();
+    let view = settled_semantic_snapshot(sidebar.as_mut(), ctx, (960., 540.)).unwrap();
+    assert!(view.unique_node_by_automation_id("installed-sidebar").is_some());
+    assert_eq!(ctx.tree.size(sidebar.content.id()).unwrap().0, 48.);
+}
 struct CompactButton;
 impl ButtonStyle for CompactButton {
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
@@ -322,6 +347,7 @@ fn main() {
         verify_palette(ctx, &theme);
         verify_trace(ctx, &theme);
         verify_drawer(ctx);
+        verify_sidebar(ctx, &theme);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);
