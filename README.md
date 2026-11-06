@@ -77,6 +77,8 @@ The unstyled Collapsible primitive and its native/browser interaction evidence: 
 
 Native Sheet and shared modal behavior, including actual edge/breakpoint evidence: [Sheet](docs/sheet.md).
 
+Native Drawer with directional swipes, snap points and nested portals. [Drawer](docs/drawer.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).

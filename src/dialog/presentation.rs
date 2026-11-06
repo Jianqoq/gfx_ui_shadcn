@@ -6,6 +6,9 @@ pub(crate) enum Presentation {
     Dialog,
     Command,
     Tooltip,
+    Drawer {
+        exit_ms: u16,
+    },
     Alert {
         small: bool,
     },
@@ -15,6 +18,10 @@ pub(crate) enum Presentation {
     Left,
 }
 impl Presentation {
+    pub(crate) const DRAWER_POPUP_EASE: gfx_ui::motion::Ease =
+        gfx_ui::motion::Ease::CubicBezier(0.22, 1.0, 0.36, 1.0);
+    pub(crate) const DRAWER_OVERLAY_EASE: gfx_ui::motion::Ease =
+        gfx_ui::motion::Ease::CubicBezier(0.32, 0.72, 0.0, 1.0);
     pub fn is_sheet(self) -> bool {
         matches!(self, Self::Top | Self::Right | Self::Bottom | Self::Left)
     }
@@ -24,7 +31,13 @@ impl Presentation {
     pub fn vertical(self) -> bool {
         matches!(self, Self::Left | Self::Right)
     }
-    pub fn duration(self) -> Duration {
+    pub fn split_easing(self) -> bool {
+        self.is_sheet() || matches!(self, Self::Drawer { .. })
+    }
+    pub fn duration(self, exiting: bool) -> Duration {
+        if let Self::Drawer { exit_ms } = self {
+            return Duration::from_millis(if exiting { u64::from(exit_ms) } else { 450 });
+        }
         Duration::from_millis(if self.is_sheet() {
             200
         } else if self == Self::Tooltip {
@@ -34,12 +47,18 @@ impl Presentation {
         })
     }
     pub fn sample(self, value: f32, exiting: bool) -> (f32, f32) {
-        if !self.is_sheet() {
-            return (value, value);
-        }
         let elapsed = if exiting { 1.0 - value } else { value };
-        let popup = crate::motion::standard(elapsed);
-        let overlay = crate::motion::standard((elapsed * 200.0 / 150.0).clamp(0.0, 1.0));
+        let (popup, overlay) = match self {
+            Self::Drawer { .. } => (
+                crate::motion::sample_curve(Self::DRAWER_POPUP_EASE, elapsed),
+                crate::motion::sample_curve(Self::DRAWER_OVERLAY_EASE, elapsed),
+            ),
+            side if side.is_sheet() => (
+                crate::motion::standard(elapsed),
+                crate::motion::standard((elapsed * 200.0 / 150.0).clamp(0.0, 1.0)),
+            ),
+            _ => return (value, value),
+        };
         if exiting {
             (1.0 - popup, 1.0 - overlay)
         } else {
@@ -58,7 +77,7 @@ mod tests {
             Presentation::Bottom,
             Presentation::Left,
         ] {
-            assert_eq!(side.duration(), Duration::from_millis(200));
+            assert_eq!(side.duration(false), Duration::from_millis(200));
             assert_eq!(side.sample(0.0, false), (0.0, 0.0));
             assert_eq!(side.sample(1.0, false), (1.0, 1.0));
             assert!(
@@ -73,7 +92,10 @@ mod tests {
             assert_eq!(exit_overlay, 0.0);
             assert_eq!(side.sample(0.0, true), (0.0, 0.0));
         }
-        assert_eq!(Presentation::Dialog.duration(), Duration::from_millis(100));
+        assert_eq!(
+            Presentation::Dialog.duration(false),
+            Duration::from_millis(100)
+        );
         assert_eq!(Presentation::Dialog.sample(0.4, true), (0.4, 0.4));
     }
 }

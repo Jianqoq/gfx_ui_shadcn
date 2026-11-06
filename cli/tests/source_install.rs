@@ -115,6 +115,11 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["add", "-p", "app", "button", "card", "dialog"],
     ));
+    assert!(!app.join("src/widgets/drawer.rs").exists());
+    success(installed(root, &["add", "-p", "app", "drawer"]));
+    assert!(app.join("src/widgets/drawer/swipe.rs").is_file());
+    assert!(app.join("src/widgets/drawer/content/skin.rs").is_file());
+    assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(root, &["add", "-p", "app", "message-scroller"]));
     success(installed(root, &["add", "-p", "app", "input-otp"]));
     assert!(!app.join("src/widgets/dropdown_menu/model.rs").exists());
@@ -222,6 +227,30 @@ fn verify_trace(ctx: &mut BuildContext, theme: &Theme) {
     assert_eq!(view.unique_node_by_automation_id("trace-trigger").unwrap().expanded, Some(true));
     assert_eq!(ctx.tree.size(trace.panel.id()).unwrap().1, 46.);
 }
+fn verify_drawer(ctx: &mut BuildContext) {
+    use widgets::drawer::{Drawer, DrawerContent, DrawerEvents, DrawerProps, DrawerSnapPoint, DrawerState};
+    let mut drawer = Drawer::<()>::build(ctx).unwrap();
+    let theme = Theme::default();
+    theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
+    let state = DrawerState::new(true);
+    let points = [DrawerSnapPoint::Pixels(80.)];
+    drawer.configure(ctx, &theme, &state, DrawerProps { snap_points: &points, show_swipe_handle: true, ..Default::default() },
+        DrawerEvents::default(), |popup: &mut Box<DrawerContent<Rect>>, _, _| {
+            popup.popup_mut().automation_id("installed-drawer");
+            Ok(())
+        }).unwrap();
+    let view = (0..8).find_map(|_| {
+        let view = settled_semantic_snapshot(drawer.as_mut(), ctx, (320., 240.)).unwrap();
+        view.unique_node_by_automation_id("installed-drawer").is_some().then_some(view)
+    }).expect("the installed Drawer mounted");
+    let popup = view.unique_node_by_automation_id("installed-drawer").unwrap();
+    assert_eq!(popup.role, gfx_ui::semantics::SemanticRole::Dialog);
+    // This headless renderer does not dispatch window hooks. Physical dimensions and logical
+    // selection still exercise the installed source; native automation verifies visual travel.
+    let id = drawer.context().popup_id().unwrap();
+    assert_eq!(ctx.tree.size(id).unwrap(), (320., 144.));
+    assert_eq!(drawer.context().snap_point().unwrap(), Some(points[0]));
+}
 struct CompactButton;
 impl ButtonStyle for CompactButton {
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
@@ -292,6 +321,7 @@ fn main() {
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
         verify_trace(ctx, &theme);
+        verify_drawer(ctx);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);

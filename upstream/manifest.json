@@ -1080,10 +1080,25 @@
         "DrawerTitle",
         "DrawerTrigger"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/drawer.rs",
+      "semantic_tests": [
+        "tests/drawer.rs",
+        "tests/drawer_portal.rs",
+        "src/drawer/snap.rs",
+        "src/dialog/lifecycle.rs",
+        "examples/drawer/capture.rs",
+        "cli/tests/source_install.rs",
+        "tools/compare_drawer.py"
+      ],
+      "visual_captures": [
+        "docs/screenshots/native-drawer-nova-light-down-open.png",
+        "docs/screenshots/browser-drawer-nova-light-down-open.png",
+        "docs/screenshots/native-drawer-nova-light-nested-nested.png",
+        "docs/screenshots/browser-drawer-nova-light-nested-nested.png",
+        "docs/screenshots/native-drawer-vega-dark-snap-snap.png",
+        "docs/screenshots/browser-drawer-vega-dark-snap-snap.png"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {

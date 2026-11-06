@@ -26,6 +26,7 @@ pub enum DialogChangeReason {
     OutsidePress,
     EscapeKey,
     ClosePress,
+    Swipe,
     FocusOut,
     ImperativeAction,
     #[default]

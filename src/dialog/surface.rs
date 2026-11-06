@@ -11,6 +11,7 @@ use gfx_ui::{
 pub(crate) enum PopupKind {
     #[default]
     Dialog,
+    Drawer,
     Popover,
     Menu,
     MenuBar(gfx_ui::ids::ElementId),

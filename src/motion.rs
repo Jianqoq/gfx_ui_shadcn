@@ -26,7 +26,7 @@ pub(crate) fn ease(time: f32, first: f64, second: f64) -> f32 {
 pub(crate) fn css_ease(time: f32) -> f32 {
     sample_curve(CSS_EASE, time)
 }
-fn sample_curve(curve: Ease, time: f32) -> f32 {
+pub(crate) fn sample_curve(curve: Ease, time: f32) -> f32 {
     curve
         .sample(f64::from(time))
         .expect("finite CSS progress and valid authored curve") as f32

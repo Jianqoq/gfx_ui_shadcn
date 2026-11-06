@@ -238,7 +238,8 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                 Presentation::Dialog
                 | Presentation::Command
                 | Presentation::Alert { .. }
-                | Presentation::Tooltip => {
+                | Presentation::Tooltip
+                | Presentation::Drawer { .. } => {
                     let scale = 0.95 + 0.05 * paint.get_val();
                     let (w, h) = size.get_val();
                     Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))

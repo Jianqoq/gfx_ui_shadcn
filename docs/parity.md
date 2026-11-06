@@ -49,6 +49,12 @@ The eight Trace parts compose static lines, native actions and links, and retain
 disclosures. See [Trace](trace.md) for the running gradient and height transition invariants
 and the browser comparison.
 
+## Drawer
+
+Drawer has a native window portal, directional mouse gestures, measured snap points and a
+nested stack. The independent Chromium and native window fixtures exercise the same parts
+across Nova and Vega. [Drawer checkpoint](drawer.md)
+
 ## Independent official browser reference
 
 `reference/` compiles the pinned upstream component files and their exact Nova/Vega CSS, using
@@ -282,7 +288,7 @@ component to verified parity.
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
 | direction | in_progress | src/direction.rs | 2 | 24 |
-| drawer | pending |  | 0 | 0 |
+| drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
 | field | in_progress | src/field.rs | 7 | 12 |

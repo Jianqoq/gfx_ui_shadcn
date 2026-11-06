@@ -335,13 +335,14 @@ impl<P: Clone + 'static> Model<P> {
             }
             DismissSource::FocusOut { origin }
                 if !self.pointer_dismissal_disabled()
-                    && matches!(
+                    && (matches!(
                         self.0.kind.get(),
                         super::PopupKind::Popover
                             | super::PopupKind::Menu
                             | super::PopupKind::MenuBar(_)
                             | super::PopupKind::Submenu
-                    ) =>
+                    ) || (self.0.kind.get() == super::PopupKind::Drawer
+                        && self.effective_modal() == super::DialogModal::NonModal)) =>
             {
                 if !matches!(origin, FocusOrigin::KeyboardNavigation { .. })
                     && focused.is_some_and(|id| self.0.triggers.borrow().contains_key(&id))

@@ -344,6 +344,7 @@ fn reason(reason: DialogChangeReason) -> &'static str {
         DialogChangeReason::Disabled => "disabled",
         DialogChangeReason::EscapeKey => "escape-key",
         DialogChangeReason::ClosePress => "close-press",
+        DialogChangeReason::Swipe => "swipe",
         DialogChangeReason::OutsidePress => "outside-press",
         DialogChangeReason::FocusOut => "focus-out",
         DialogChangeReason::ImperativeAction => "imperative-action",

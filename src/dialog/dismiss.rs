@@ -92,7 +92,12 @@ impl<P: Clone + 'static> Model<P> {
     pub(super) fn sync_dismiss_scope(&self, ctx: &mut BuildContext) {
         let l = &self.0.lifecycle;
         let Some(popup) = l.popup.get() else { return };
-        let active = self.0.kind.get() != PopupKind::Dialog
+        let separate_scope = match self.0.kind.get() {
+            PopupKind::Dialog => false,
+            PopupKind::Drawer => self.effective_modal() != super::DialogModal::Modal,
+            _ => true,
+        };
+        let active = separate_scope
             && self.effective_open()
             && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open);
         if !active {

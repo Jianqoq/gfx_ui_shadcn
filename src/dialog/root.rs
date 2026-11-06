@@ -187,7 +187,10 @@ impl<P: Clone + 'static> Dialog<P> {
             host,
         } = config;
         self.model.0.kind.set(behavior);
-        if behavior != super::PopupKind::Dialog {
+        if !matches!(
+            behavior,
+            super::PopupKind::Dialog | super::PopupKind::Drawer
+        ) {
             self.model.init_hover(ctx, self.id())?;
         }
         if behavior.passive() {

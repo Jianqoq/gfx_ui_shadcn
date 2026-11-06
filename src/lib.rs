@@ -29,6 +29,7 @@ pub mod data;
 pub mod dialog;
 mod dialog_action;
 pub mod direction;
+pub mod drawer;
 pub mod dropdown_menu;
 pub mod empty;
 pub mod field;
