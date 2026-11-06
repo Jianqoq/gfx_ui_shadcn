@@ -236,13 +236,13 @@ function GroupsPanel({mode}) {
 }
 function Groups(){return <div style={{display:"flex",width:1040,height:720}}><GroupsPanel mode="light"/><GroupsPanel mode="dark"/></div>}
 
-function AlertIcon(){return <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/></svg>}
+function AlertIcon({size}: {size?: React.CSSProperties} = {}){return <svg style={size} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/></svg>}
 function AlertsPanel({mode}){
   const [destructive,setDestructive]=React.useState(false);
   const [action,setAction]=React.useState(true);
   return <section className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...theme(mode),width:"50%",padding:24,background:"var(--background)",color:"var(--foreground)",display:"flex",flexDirection:"column",gap:16}}>
     <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Alerts</h2>
-    <Alert data-testid={`${mode}-alert-icon`}><AlertIcon/><AlertTitle>Scheduled report ready</AlertTitle><AlertDescription>Your report is ready to download.</AlertDescription></Alert>
+    <Alert data-testid={`${mode}-alert-icon`}><AlertIcon size={destructive?{width:20,height:18}:undefined}/><AlertTitle>Scheduled report ready</AlertTitle><AlertDescription>Your report is ready to download.</AlertDescription></Alert>
     <Alert data-testid={`${mode}-alert-plain`}><AlertTitle>Connection restored</AlertTitle><AlertDescription>All updates are now synchronized.</AlertDescription></Alert>
     <Alert data-testid={`${mode}-alert-title`}><AlertTitle>Changes saved</AlertTitle></Alert>
     <Alert data-testid={`${mode}-alert-description`}><AlertDescription>All your changes have been saved.</AlertDescription></Alert>

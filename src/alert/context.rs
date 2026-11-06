@@ -18,6 +18,8 @@ struct Scope {
     muted: StateCell<Color>,
     style: StateCell<Style>,
     icon: StateCell<bool>,
+    convenience_icon: Cell<bool>,
+    authored_icon: Cell<bool>,
     action: StateCell<bool>,
     actions: RefCell<HashSet<ElementId>>,
 }
@@ -55,7 +57,17 @@ impl AlertContext {
         });
     }
     pub(super) fn set_icon(&self, icon: bool) {
-        self.0.icon.set_if_changed(icon);
+        self.0.convenience_icon.set(icon);
+        self.update_icon();
+    }
+    pub(super) fn set_authored_icon(&self, icon: bool) {
+        self.0.authored_icon.set(icon);
+        self.update_icon();
+    }
+    fn update_icon(&self) {
+        self.0
+            .icon
+            .set_if_changed(self.0.convenience_icon.get() || self.0.authored_icon.get());
     }
     pub(super) fn set_style(&self, style: Style) {
         self.0.style.set_if_changed(style);

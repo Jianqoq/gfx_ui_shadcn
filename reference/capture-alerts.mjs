@@ -12,14 +12,43 @@ export async function captureAlerts(page,artifacts){
     }));
     await fs.writeFile(path.join(artifacts,`browser-alerts-${selected}-metrics.json`),JSON.stringify(metrics,null,2)+"\n");
     const icon=metrics.find(n=>n.id==="light-alert-icon");assert.equal(icon.bounds.height,selected==="nova"?60:68);
-    assert.equal(icon.parts[0].width,16);assert.equal(icon.parts[0].height,16);
+    const nova = selected === "nova";
+    assert.deepEqual([icon.parts[0].x,icon.parts[0].y,icon.parts[0].width,icon.parts[0].height],nova?[11,11,16,16]:[17,15,16,16]);
+    assert.equal(icon.parts.find(p=>p.slot==="alert-title").x,nova?35:43);
     const action=metrics.find(n=>n.id==="light-alert-action");assert.equal(action.padding[1],"72px");
     assert.equal(action.parts.find(p=>p.slot==="alert-action").y,selected==="nova"?9:11);
     await page.screenshot({path:path.join(artifacts,`browser-alerts${selected==="nova"?"":"-vega"}.png`),animations:"disabled"});
     await page.getByTestId("light-alert-toggle").click();
+    const resized = await page.getByTestId("light-alert-icon").evaluate(n=>{
+      const svg=n.querySelector(":scope > svg").getBoundingClientRect();
+      const title=n.querySelector('[data-slot="alert-title"]').getBoundingClientRect();
+      return [svg.width,svg.height,title.x-n.getBoundingClientRect().x];
+    });
+    assert.deepEqual(resized,nova?[20,18,39]:[20,18,47]);
     assert.equal(await page.getByTestId("light-alert-error").evaluate(n=>getComputedStyle(n).color),await page.getByTestId("light-alert-plain").evaluate(n=>getComputedStyle(n).color));
     await page.getByTestId("light-alert-dismiss").click();
     assert.equal(await page.getByTestId("light-alert-action").evaluate(n=>getComputedStyle(n).paddingRight),selected==="nova"?"10px":"16px");
     await page.screenshot({path:path.join(artifacts,`browser-alerts-updated${selected==="nova"?"":"-vega"}.png`),animations:"disabled"});
+
+    const structure = await page.getByTestId("light-alert-icon").evaluate(alert=>{
+      const artwork=alert.querySelector(":scope > svg");
+      const title=alert.querySelector('[data-slot="alert-title"]');
+      const root=alert.getBoundingClientRect();
+      const tracks=()=>getComputedStyle(alert).gridTemplateColumns.split(" ").length;
+      artwork.style.display="none";
+      const hidden=[tracks(),artwork.getBoundingClientRect().width];
+      const wrapper=document.createElement("div");
+      artwork.before(wrapper);
+      wrapper.append(artwork);
+      Object.assign(artwork.style,{display:"",width:"24px",height:"24px"});
+      const svg=artwork.getBoundingClientRect(), heading=title.getBoundingClientRect();
+      const nested=[tracks(),svg.x-root.x,svg.y-root.y,svg.width,svg.height,heading.x-root.x,heading.y-root.y];
+      wrapper.remove();
+      const plain=[tracks(),title.getBoundingClientRect().x-root.x,title.getBoundingClientRect().y-root.y];
+      return {hidden,nested,plain};
+    });
+    assert.deepEqual(structure.hidden,[2,0]);
+    assert.deepEqual(structure.nested,nova?[1,11,9,24,24,11,35]:[1,17,13,24,24,17,39]);
+    assert.deepEqual(structure.plain,nova?[1,11,9]:[1,17,13]);
   }
 }

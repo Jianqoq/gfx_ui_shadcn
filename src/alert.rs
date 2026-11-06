@@ -1,9 +1,11 @@
 //! The four independently composable parts of the pinned Base Alert.
 mod action;
 mod context;
+mod structure;
 mod text;
 use crate::{
     bindings::Bindings,
+    part_index::Part,
     style::Style,
     theme::{Theme, alpha},
 };
@@ -12,15 +14,17 @@ pub use context::AlertContext;
 use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
-    elements::{Rect, Svg, SvgDocument},
+    elements::{Rect, Svg, SvgChildPlacement, SvgDescendantStyle, SvgDocument},
     layout::StyleExt,
-    lib::taffy::{self, GridPlacement, GridTemplateComponent, Line},
+    lib::taffy::{self, GridTemplateComponent},
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
+    text::{TextAlign, TextStyle, TextWrap},
     var::StateCell,
 };
+use structure::Alerts;
 pub use text::{AlertDescription, AlertTextProps, AlertTitle};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AlertVariant {
@@ -48,7 +52,7 @@ impl Default for AlertProps<'_> {
         }
     }
 }
-#[component(hierarchy:root {icon},initialize:initialize)]
+#[component(hierarchy:root {icon},initialize:initialize,prepare:prepare)]
 pub struct Alert {
     #[child]
     pub root: Rect,
@@ -58,12 +62,58 @@ pub struct Alert {
     bindings: Bindings,
     #[default(AlertContext::default())]
     context: AlertContext,
+    #[default(None)]
+    structure: Option<Part<Alerts>>,
 }
 impl Alert {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.context.set_owner(self.id());
+        let id = self.id();
+        self.context.set_owner(id);
         self.icon.visible(false);
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, id)?;
+
+        let structure = Part::new(ctx, self.root.as_ref(), self.icon.id())?;
+        let scope = self.context.clone();
+        structure
+            .bindings
+            .watch(&structure.facts(), move |has_icon| {
+                scope.set_authored_icon(has_icon)
+            });
+
+        let foreground = self.context.foreground();
+        ctx.provide_text_style(
+            id,
+            structure
+                .bindings
+                .value([foreground.dependency()], move || TextStyle {
+                    font_size: Some(14.0),
+                    line_height: Some(20.0),
+                    align: Some(TextAlign::Left),
+                    wrap: Some(TextWrap::Word),
+                    color: Some(Brush::Solid(foreground.get_val())),
+                    ..TextStyle::default()
+                }),
+        )?;
+        ctx.provide_svg_descendant_style(
+            id,
+            SvgDescendantStyle {
+                inherit_current_color: true,
+                ..SvgDescendantStyle::default()
+            },
+        )?;
+        ctx.provide_svg_child_placement(
+            id,
+            SvgChildPlacement {
+                fallback_size: Some([16.0, 16.0]),
+                grid_row_span: Some(2),
+                paint_offset: [0.0, 2.0],
+            },
+        )?;
+        self.structure = Some(structure);
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.structure.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> &AlertContext {
         &self.context
@@ -204,13 +254,7 @@ impl Alert {
         self.icon
             .visible(document.is_some())
             .width(px(props.icon_size))
-            .height(px(props.icon_size))
-            .grid_row(Line {
-                start: GridPlacement::Span(2),
-                end: GridPlacement::Auto,
-            })
-            .translate(gfx_ui::lib::peniko::kurbo::Affine::translate((0.0, 2.0)))
-            .current_color(&self.context.foreground());
+            .height(px(props.icon_size));
         if let Some(document) = document {
             self.icon.document(document);
         }

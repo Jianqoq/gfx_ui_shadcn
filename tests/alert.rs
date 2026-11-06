@@ -4,9 +4,10 @@ use gfx_ui_shadcn::{
         AlertTitle, AlertVariant,
     },
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    data::DataAttributes,
     gfx_ui::{
         build::{BuildContext, Widget},
-        elements::DynSlot,
+        elements::{DynSlot, Rect, Svg},
         layout::StyleExt,
         macros::component,
         prelude::*,
@@ -116,6 +117,131 @@ fn alert_parts_use_the_official_grid_and_action_geometry_without_implicit_focus(
         }
     });
 }
+#[component(hierarchy:root {authored title description})]
+struct AuthoredIconNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    authored: DataAttributes<Svg>,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn alert_grid_and_icon_style_follow_the_actual_authored_svg_child() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut notice = AuthoredIconNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(&theme, &AlertState::default(), AlertProps::default())
+            .unwrap();
+        notice.root.width(px(300.0));
+        notice.authored.root.data(ICON).unwrap();
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Download ready")
+            .unwrap();
+        notice
+            .description
+            .configure(ctx, &scope, "Your report is ready.")
+            .unwrap();
+        let icon = notice.authored.id();
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+
+        assert!(
+            scope.has_icon(),
+            "the actual SVG child must participate in the grid selector"
+        );
+        assert_eq!(ctx.tree.size(icon).unwrap(), (16.0, 16.0));
+        assert_eq!(ctx.tree.layout(icon).unwrap().location.y, 9.0);
+        assert_eq!(notice.authored.get_base().world_bounds().y0, 11.0);
+        assert_eq!(notice.title.get_base().world_bounds().x0, 35.0);
+
+        notice.authored.root.width(px(20.0)).height(px(18.0));
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert_eq!(ctx.tree.size(icon).unwrap(), (20.0, 18.0));
+        assert_eq!(notice.title.get_base().world_bounds().x0, 39.0);
+
+        notice.authored.visible(false);
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(
+            scope.has_icon(),
+            "a display-hidden child is still present for the selector"
+        );
+        assert_eq!(ctx.tree.size(icon).unwrap(), (0.0, 0.0));
+        assert_eq!(
+            ctx.tree
+                .node(notice.id())
+                .unwrap()
+                .style()
+                .grid_template_columns
+                .len(),
+            2
+        );
+        assert!(notice.title.get_base().world_bounds().x0 > 19.0);
+
+        // Retained layout objects can leave the source tree without being destroyed.
+        ctx.tree.remove_child(notice.id(), icon).unwrap();
+        notice.root.before_compute_layout(ctx, true).unwrap();
+        assert!(!scope.has_icon());
+    });
+}
+
+#[component(hierarchy:root {wrapper {artwork} title description})]
+struct NestedIconNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    artwork: Svg,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn alert_nested_svg_preserves_its_own_layout_without_activating_the_grid() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut notice = NestedIconNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(
+                &Theme::default(),
+                &AlertState::default(),
+                AlertProps::default(),
+            )
+            .unwrap();
+        notice.root.width(px(300.0));
+        notice.artwork.data(ICON).unwrap();
+        notice.artwork.width(px(24.0)).height(px(24.0));
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Download ready")
+            .unwrap();
+        notice
+            .description
+            .configure(ctx, &scope, "Your report is ready.")
+            .unwrap();
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+
+        assert!(!scope.has_icon());
+        assert_eq!(ctx.tree.size(notice.artwork.id()).unwrap(), (24.0, 24.0));
+        assert_eq!(notice.artwork.get_base().world_bounds().x0, 11.0);
+        assert_eq!(notice.artwork.get_base().world_bounds().y0, 9.0);
+        assert_eq!(notice.title.get_base().world_bounds().x0, 11.0);
+        assert_eq!(notice.title.get_base().world_bounds().y0, 35.0);
+    });
+}
+
 #[test]
 fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sources() {
     with_build_context(|ctx| {
