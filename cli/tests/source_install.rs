@@ -119,6 +119,9 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     success(installed(root, &["add", "-p", "app", "drawer"]));
     success(installed(root, &["add", "-p", "app", "sidebar"]));
     success(installed(root, &["add", "-p", "app", "questionnaire"]));
+    success(installed(root, &["add", "-p", "app", "toast"]));
+    assert!(app.join("src/widgets/toast/row/pose.rs").is_file());
+    assert!(!app.join("src/widgets/toast/store/tests.rs").exists());
     assert!(
         app.join("src/widgets/questionnaire/model/keyboard.rs")
             .is_file()
@@ -285,6 +288,19 @@ fn verify_sidebar(ctx: &mut BuildContext, theme: &Theme) {
     assert!(view.unique_node_by_automation_id("installed-sidebar").is_some());
     assert_eq!(ctx.tree.size(sidebar.content.id()).unwrap().0, 48.);
 }
+fn verify_toast(ctx: &mut BuildContext) {
+    use widgets::toast::{ToastOptions, ToastPhase, ToastProvider, ToastUpdate, use_toast_manager};
+    let mut provider = ToastProvider::build(ctx).unwrap();
+    provider.configure(ctx, Default::default()).unwrap();
+    let context = provider.context();
+    let manager = use_toast_manager(&context).unwrap();
+    let id = manager.add(ToastOptions::new("Saved"));
+    let row = context.entry(&id).unwrap().unwrap();
+    manager.update(&id, ToastUpdate::title("Replay saved"));
+    assert_eq!(row.snapshot().unwrap().title, "Replay saved");
+    manager.close(&id);
+    assert_eq!(row.snapshot().unwrap().phase, ToastPhase::Ending);
+}
 fn verify_questionnaire(ctx: &mut BuildContext, theme: &Theme) {
     use widgets::questionnaire::{Questionnaire, QuestionnaireChoice, QuestionnaireChoiceProps, QuestionnaireItem, QuestionnaireItemProps};
     let mut questionnaire = Questionnaire::build(ctx).unwrap();
@@ -381,6 +397,7 @@ fn main() {
         verify_drawer(ctx);
         verify_sidebar(ctx, &theme);
         verify_questionnaire(ctx, &theme);
+        verify_toast(ctx);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);

@@ -331,7 +331,7 @@ component to verified parity.
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 2 | 4 |
-| toast | pending |  | 0 | 0 |
+| toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |
 | tooltip | in_progress | src/tooltip.rs | 10 | 40 |

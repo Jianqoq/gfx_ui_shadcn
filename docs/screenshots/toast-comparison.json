@@ -1,0 +1,42 @@
+{
+  "nova-light-360": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 3.0517578125e-05
+  },
+  "nova-light-820": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 1.52587890625e-05
+  },
+  "nova-dark-360": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 3.0517578125e-05
+  },
+  "nova-dark-820": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 1.52587890625e-05
+  },
+  "vega-light-360": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 3.0517578125e-05
+  },
+  "vega-light-820": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 1.52587890625e-05
+  },
+  "vega-dark-360": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 3.0517578125e-05
+  },
+  "vega-dark-820": {
+    "states": 8,
+    "bounds": 20,
+    "maximum_bounds_error": 1.52587890625e-05
+  }
+}

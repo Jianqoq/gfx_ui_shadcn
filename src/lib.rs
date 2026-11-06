@@ -83,6 +83,7 @@ pub mod text_field;
 mod text_filter;
 pub mod textarea;
 pub mod theme;
+pub mod toast;
 pub mod toggle;
 pub mod toggle_group;
 pub mod tooltip;

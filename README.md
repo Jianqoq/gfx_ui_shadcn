@@ -83,6 +83,8 @@ Native responsive Sidebar, with retained desktop menus and a mobile Sheet. [Side
 
 Native multi-step Questionnaire, with retained drafts and keyboard navigation. [Questionnaire](docs/questionnaire.md)
 
+Native Toast notifications, a retained stack and a provider-local manager. [Toast](docs/toast.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).
