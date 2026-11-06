@@ -794,5 +794,23 @@
         {"kind": "raw-text", "id": "literal-credit", "text": "  Image  credit  "}
       ]
     }
+  ],
+  "spacing": [
+    {
+      "kind": "spacing-demo",
+      "id": "spacing-scene",
+      "width": 424,
+      "title": "Terms of Service",
+      "description": "Review the terms before accepting the agreement.",
+      "body": "These terms govern your use of the workspace, including access to shared documents and project files. Review the terms that apply to your team before continuing.",
+      "accept": "Accept",
+      "presets": [16, 20, 24, 32],
+      "phases": [
+        {"name": "left-16", "press": ["light-spacing-16"], "spacing": [16, null]},
+        {"name": "mixed-20-24", "press": ["light-spacing-20", "dark-spacing-24"], "spacing": [20, 24]},
+        {"name": "both-32", "press": ["light-spacing-32", "dark-spacing-32"], "spacing": [32, 32], "screenshot": true},
+        {"name": "restored", "press": ["light-spacing-theme", "dark-spacing-theme"], "spacing": [null, null]}
+      ]
+    }
   ]
 }

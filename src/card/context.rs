@@ -1,5 +1,5 @@
 //! Card-specific selectors use source attributes and the real retained layout ancestry.
-use super::{CardProps, CardSize};
+use super::{CardProps, CardSize, CardSpacing};
 use crate::{
     data::{Attributes, Provider, Reading},
     part_index::{Entries, Family as PartFamily},
@@ -8,7 +8,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
-    var::{State, StateCell},
+    var::{DerivedCell, State, StateCell},
 };
 use std::collections::{HashMap, HashSet};
 
@@ -181,11 +181,17 @@ impl CardPart {
         Ok(Self { part, attributes })
     }
 
+    pub fn resolved_spacing(&self) -> DerivedCell<f32> {
+        let facts = self.part.facts();
+        DerivedCell::computed_eq([facts.dependency()], move || facts.get_val().spacing)
+    }
+
     pub fn bind_card(
         &self,
         ctx: &BuildContext,
         theme: &Theme,
         props: CardProps<'_>,
+        spacing: CardSpacing,
     ) -> gfx_ui::errors::Result<()> {
         let size = props
             .size_source
@@ -202,9 +208,12 @@ impl CardPart {
         });
         self.attributes.bind(ctx, attributes.as_state())?;
         let style = theme.style.clone();
-        let spacing = props.spacing;
-        let scope = self.part.bindings.cell([style.dependency()], move || {
+        let live_spacing = props.spacing_source.cloned();
+        let inputs = std::iter::once(style.dependency())
+            .chain(live_spacing.as_ref().map(StateCell::dependency));
+        let scope = self.part.bindings.cell(inputs, move || {
             let style = style.get_val();
+            let spacing = live_spacing.as_ref().map_or(spacing, StateCell::get_val).0;
             Scope {
                 regular: spacing.unwrap_or_else(|| style.card_spacing(false)),
                 small: spacing.unwrap_or_else(|| style.card_spacing(true)),

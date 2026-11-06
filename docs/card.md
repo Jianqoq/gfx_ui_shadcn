@@ -37,10 +37,9 @@ It is not an additional official Card export or a new downloader/image-cache lay
 Configure each authored part with its theme and put arbitrary native content in its root's
 `DynChildren` handle. Factories retain their own typed widgets and local control state. The native
 scene and shared acceptance fixture in `examples/cards.rs` / `examples/support/card_fixture.rs`
-show complete compositions without a fixed template. `CardProps` contains size, an optional live
-size source and optional spacing; the obsolete title/description/footer/action template flags are
-removed. `CardSectionProps::border` represents the caller's border-b/header or border-t/footer
-class, because a separately authored numeric border does not imply a CSS class selector.
+show complete compositions without a fixed template. `CardProps` accepts static or live size
+and spacing. `CardSectionProps::border` represents the caller's border-b/header or border-t/footer
+class. A separately authored numeric border width has independent layout behavior.
 
 The real DynChildren surface paints background, rounded clips, ring and shadow at the same root
 ID, with no surface/copy/body/rule layout wrappers. The ring reserves no border space; the Footer
@@ -60,6 +59,54 @@ Nested queued factories commit on the Core's eligible native frames. Headless ac
 drives real frames until topology and redraw demand are quiet; one-frame layout retry completion
 is not a claim that all later child transactions have committed. Actual-window acceptance waits
 for native idle before capturing. This is test scheduling, not a component delay or fixed retry hack.
+
+## Live spacing and edge-to-edge content
+
+`CardProps::spacing` is a fixed override in logical pixels. Bind `spacing_source` to a
+`StateCell<CardSpacing>` to update the same declaration while the Card is mounted.
+`CardSpacing::pixels` accepts finite nonnegative lengths, including zero. A live source has
+priority over the fixed override. Publishing `CardSpacing::default()` returns to the active
+theme and effective size.
+
+```rust
+use gfx_ui_shadcn::{card::{CardProps, CardSpacing}, gfx_ui::var::StateCell};
+
+let spacing = StateCell::new(CardSpacing::default());
+card.configure(ctx, &theme, CardProps {
+    spacing_source: Some(&spacing),
+    ..Default::default()
+})?;
+// In the handler for a spacing control.
+spacing.set_if_changed(CardSpacing::pixels(20.0)?);
+```
+
+Previously the override was captured as a constant during configuration. Changing it required
+reinstalling the part's style bindings, and arbitrary children could only repeat that value
+by hand. The retained source now updates the existing spacing scope. Card gap and padding,
+section padding, and caller styles can use one value. Each nested Card supplies its own scope.
+Reparenting uses the actual new ancestry, and replacing the source retires its old subscription.
+
+Each part exposes `resolved_spacing()` for a caller's styles. The nearest Card drives the
+result after native preparation. Use negative inline margins on an auto-width child to reach
+both edges and a negative bottom margin on CardContent to cancel the gap before a footer.
+This follows the [official spacing example](https://ui.shadcn.com/docs/components/base/card#spacing).
+
+```rust
+use gfx_ui_shadcn::gfx_ui::{
+    layout::StyleExt, lib::taffy::LengthPercentageAuto, var::DerivedCell,
+};
+
+let spacing = content.resolved_spacing();
+let bleed = DerivedCell::computed_eq([spacing.dependency()], move || {
+    LengthPercentageAuto::length(-spacing.get_val())
+});
+content.margin_bottom(&bleed);
+paper.margin_left(&bleed).margin_right(&bleed);
+```
+
+Keep the derived binding in the caller's widget for the lifetime of those layout declarations.
+[The native spacing example](../examples/support/card_spacing_fixture.rs) also binds a positive
+inset for the text inside its full-width surface.
 
 ## Authored attributes and source presence
 
@@ -142,19 +189,27 @@ installed-source default composition (24 authored boxes across Nova/Vega, 0.03px
 Core owns the actual paint/input boundary, rather than a Card-specific clipping workaround.
 Its separate actual-window acceptance covers static and runtime children, aliases and portals.
 
-The remaining Card review covers broader arbitrary native content composition and raster cases.
-App migration and legacy retirement remain part of the registry goal.
+The actual spacing scene clicks the 16, 20, 24 and 32 pixel controls on independent Cards
+and restores the default and small recipes. It checks that those operations retain all native
+parts and that the edge-to-edge surface still meets the footer. The matching Chromium run
+proves the same behavior using the installed components and one inherited CSS declaration.
 
-The browser capture scopes dependency scanning to its own entry. The 14 DX12 windows
+The remaining Card review covers broader arbitrary native content composition, RTL and raster
+cases. App migration and legacy retirement remain part of the registry goal.
+
+The browser capture scopes dependency scanning to its own entry. The 16 DX12 windows
 cover both styles and color modes, including physical Action-button focus and click, and
 Tab, Space and Enter on inline links. The previous browser measurements were reproduced
-exactly before recording the new cases. 584 visible boxes and eight inline anchors match,
-with a maximum delta of 0.014648 logical pixels. All 46 ring, shadow, surface and image-corner
-samples also match.
+exactly before recording the new cases. 648 initial layout boxes, eight inline anchors and
+144 live spacing boxes match, with a maximum delta of 0.025024 logical pixels. All 78 ring,
+shadow, surface and image-corner samples also match.
 Run `node reference/capture-cards.mjs` to capture the browser and
 `python tools/compare_cards.py docs/screenshots` to check the stored geometry and
 surface samples. The regression tests also exercise live attribute changes and
 distinguish hidden elements from retained source-absent siblings.
+
+[Native 32px spacing](screenshots/native-cards-vega-spacing-32.png) ·
+[Chromium 32px spacing](screenshots/browser-cards-vega-spacing-32.png)
 
 [Native mixed inline content](screenshots/native-cards-vega-inline.png) ·
 [Chromium mixed inline content](screenshots/browser-cards-vega-inline.png)

@@ -544,7 +544,9 @@
         "effective_size_controls_card_spacing_and_named_ancestor_title_style",
         "absent_siblings_do_not_block_the_leading_image_but_a_hidden_element_does",
         "source_text_and_assembly_hosts_do_not_interrupt_card_image_edges",
-        "collapsed_literal_whitespace_retires_the_anonymous_flex_item"
+        "collapsed_literal_whitespace_retires_the_anonymous_flex_item",
+        "live_spacing_drives_edge_to_edge_content_and_footer_without_remounting",
+        "live_spacing_restores_size_defaults_and_follows_the_nearest_card"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -574,7 +576,15 @@
         "docs/screenshots/native-cards-nova-inline.png",
         "docs/screenshots/browser-cards-nova-inline.png",
         "docs/screenshots/native-cards-vega-inline.png",
-        "docs/screenshots/browser-cards-vega-inline.png"
+        "docs/screenshots/browser-cards-vega-inline.png",
+        "docs/screenshots/native-cards-nova-spacing.png",
+        "docs/screenshots/browser-cards-nova-spacing.png",
+        "docs/screenshots/native-cards-nova-spacing-32.png",
+        "docs/screenshots/browser-cards-nova-spacing-32.png",
+        "docs/screenshots/native-cards-vega-spacing.png",
+        "docs/screenshots/browser-cards-vega-spacing.png",
+        "docs/screenshots/native-cards-vega-spacing-32.png",
+        "docs/screenshots/browser-cards-vega-spacing-32.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

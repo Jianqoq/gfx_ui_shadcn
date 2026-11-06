@@ -3,6 +3,7 @@ import {
   Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter,
 } from "./generated/components/card";
 import { Button } from "./generated/components/button";
+import { SpacingDemo } from "./card-spacing";
 import cases from "../tests/fixtures/card-cases.json";
 
 const parts = {
@@ -50,6 +51,7 @@ function Inline({ nodes, prefix }) {
 function Node({ node, prefix }) {
   const { kind, id, children = [], text, size, spacing, border, hidden, height, width, slot, dataSize } = node;
   if (kind === "raw-text") return text;
+  if (kind === "spacing-demo") return <SpacingDemo node={node} prefix={prefix} />;
 
   const common = {
     "data-testid": prefix + "-" + id,

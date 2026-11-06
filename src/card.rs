@@ -5,12 +5,19 @@ mod media;
 mod selector_tests;
 mod skin;
 #[cfg(test)]
+mod spacing_tests;
+#[cfg(test)]
 mod tests;
 /// Native text children for mixed inline content and literal source text.
 pub use crate::prose::{InlineText, TextNode};
 use crate::theme::Theme;
 use context::{CardPart, Kind};
-use gfx_ui::{build::BuildContext, elements::DynChildren, macros::component, var::StateCell};
+use gfx_ui::{
+    build::BuildContext,
+    elements::DynChildren,
+    macros::component,
+    var::{DerivedCell, StateCell},
+};
 pub use media::CardImage;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -19,6 +26,19 @@ pub enum CardSize {
     Default,
     Sm,
 }
+/// A live Card spacing override. The default value uses the current style and Card size.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct CardSpacing(Option<f32>);
+
+impl CardSpacing {
+    pub fn pixels(value: f32) -> gfx_ui::errors::Result<Self> {
+        if !value.is_finite() || value < 0.0 {
+            return Err(anyhow::anyhow!("Card spacing must be finite and nonnegative").into());
+        }
+        Ok(Self(Some(value)))
+    }
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct CardProps<'a> {
     pub size: CardSize,
@@ -26,6 +46,9 @@ pub struct CardProps<'a> {
     pub size_source: Option<&'a StateCell<CardSize>>,
     /// The native equivalent of a caller's --card-spacing declaration.
     pub spacing: Option<f32>,
+    /// Live declaration with priority over `spacing`. Publish `CardSpacing::default()`
+    /// to remove the override and use the current style and effective size.
+    pub spacing_source: Option<&'a StateCell<CardSpacing>>,
 }
 /// The caller-added border-b (Header) or border-t (Footer) class. The class controls padding;
 /// a separately authored numeric border width does not implicitly acquire that class.
@@ -49,19 +72,27 @@ impl Card {
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part.as_ref().unwrap().part.prepare(ctx)
     }
+    /// Observe the same resolved spacing that drives this Card's native layout.
+    /// Retain the returned producer while binding caller-authored styles to it.
+    pub fn resolved_spacing(&self) -> DerivedCell<f32> {
+        self.part.as_ref().unwrap().resolved_spacing()
+    }
+
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
         props: CardProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        if props.spacing.is_some_and(|s| !s.is_finite() || s < 0.0) {
-            return Err(anyhow::anyhow!("Card spacing must be finite and nonnegative").into());
-        }
+        let spacing = props
+            .spacing
+            .map(CardSpacing::pixels)
+            .transpose()?
+            .unwrap_or_default();
         let node = self.part.as_ref().unwrap();
         node.part.validate(ctx)?;
         node.part.bindings.clear();
-        node.bind_card(ctx, theme, props)?;
+        node.bind_card(ctx, theme, props, spacing)?;
         skin::install(ctx, &mut self.root, &node.part, theme, false)
     }
 }
@@ -81,6 +112,11 @@ macro_rules! plain_part {
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.part.as_ref().unwrap().part.prepare(ctx)
+            }
+            /// Observe inherited Card spacing. Retain the returned producer while
+            /// binding caller-authored styles to it.
+            pub fn resolved_spacing(&self) -> DerivedCell<f32> {
+                self.part.as_ref().unwrap().resolved_spacing()
             }
             pub fn configure(
                 &mut self,
@@ -115,6 +151,11 @@ macro_rules! section_part {
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.part.as_ref().unwrap().part.prepare(ctx)
+            }
+            /// Observe inherited Card spacing. Retain the returned producer while
+            /// binding caller-authored styles to it.
+            pub fn resolved_spacing(&self) -> DerivedCell<f32> {
+                self.part.as_ref().unwrap().resolved_spacing()
             }
             pub fn configure(
                 &mut self,

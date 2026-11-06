@@ -3,6 +3,49 @@ import "./generate.mjs";
 import fs from "node:fs/promises";import path from "node:path";
 import {createServer} from "vite";import {chromium} from "playwright-core";
 const root=import.meta.dirname,artifacts=path.join(root,"../artifacts"),cases=JSON.parse(await fs.readFile(path.join(root,"../tests/fixtures/card-cases.json"),"utf8"));
+async function captureSpacing(page, style, initial) {
+ const parts = ["card", "header", "title", "description", "content", "sheet", "body", "footer", "accept"];
+ const modes = ["light", "dark"];
+ const ids = modes.flatMap(mode => parts.map(part => `${mode}-spacing-${part}`));
+ await page.evaluate(ids => {
+  window.cardSpacingOwners = new Map(ids.map(id => [id, document.querySelector(`[data-testid="${id}"]`)]));
+ }, ids);
+ const phases = [];
+ for (const phase of cases.spacing[0].phases) {
+  for (const id of phase.press) {
+   await page.getByTestId(id).click();
+  }
+  const boxes = await page.evaluate(() => [...window.cardSpacingOwners].map(([id, original]) => {
+   const node = document.querySelector(`[data-testid="${id}"]`);
+   if (node !== original) throw new Error(`Card spacing remounted ${id}`);
+   const {x, y, width, height} = node.getBoundingClientRect();
+   return {id, box: {x, y, width, height}};
+  }));
+  for (const [index, mode] of modes.entries()) {
+   const get = part => boxes.find(row => row.id === `${mode}-spacing-${part}`).box;
+   const [card, header, body, sheet, footer] =
+    ["card", "header", "body", "sheet", "footer"].map(get);
+   const defaults = style === "nova" ? [16, 12] : [24, 16];
+   const expected = phase.spacing[index] ?? defaults[index];
+   assert.equal(header.y - card.y, expected);
+   assert.equal(body.x - card.x, expected);
+   assert.equal(sheet.x, card.x);
+   assert.equal(sheet.width, card.width);
+   assert.equal(footer.y, sheet.y + sheet.height);
+  }
+  if (phase.screenshot) {
+   await page.mouse.move(1020, 980);
+   await page.screenshot({path: path.join(artifacts, `browser-cards-${style}-spacing-32.png`)});
+  }
+  phases.push({name: phase.name, boxes});
+ }
+ const restored = phases.at(-1).boxes;
+ for (const row of restored) {
+  assert.deepEqual(row.box, initial.find(candidate => candidate.id === row.id).box);
+ }
+ return phases;
+}
+
 await fs.mkdir(artifacts,{recursive:true});
 const server=await createServer({
  root,
@@ -64,9 +107,11 @@ try {
    await page.keyboard.press("Tab");
    assert.equal(await page.evaluate(() => document.activeElement.dataset.testid), "dark-inline-link");
    all.push({ style, group, rows, inline: { anchors, keyboard: true } });
+  } else if (group === "spacing") {
+   all.push({ style, group, rows, spacing: await captureSpacing(page, style, rows) });
   } else {
    all.push({style,group,rows});
   }
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, custom spacing and direct edge images passed");
+ assert.deepEqual(errors,[]);await fs.writeFile(path.join(artifacts,"browser-cards.json"),JSON.stringify(all,null,2)+"\n");console.log("Official Card: seven composable parts, small/standalone/nested/hidden selectors, authored attributes, inline content, borders, live spacing and direct edge images passed");
 }finally{await browser?.close();await server.close()}

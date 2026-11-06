@@ -78,6 +78,44 @@ async fn capture_inline(
     )?;
     Ok(())
 }
+async fn capture_spacing(
+    ui: &UiAutomation,
+    initial: &AutomationSnapshot,
+    style: &str,
+) -> anyhow::Result<()> {
+    let cases = fixture::cases();
+    let phases = cases["spacing"][0]["phases"].as_array().unwrap();
+    let mut evidence = Vec::new();
+    for phase in phases {
+        let name = phase["name"].as_str().unwrap();
+        for id in phase["press"].as_array().unwrap() {
+            ui.find_by_id(id.as_str().unwrap()).await?.click().await?;
+        }
+        ui.move_mouse((1020.0, 980.0)).await?;
+        ui.wait_until_idle(Duration::from_secs(2)).await?;
+        let snapshot = ui.semantics_snapshot().await?;
+        for before in &initial.nodes {
+            if let Some(id) = before.automation_id.as_deref() {
+                let after = snapshot
+                    .unique_node_by_automation_id(id)
+                    .ok_or_else(|| anyhow::anyhow!("Missing {id} after {name}"))?;
+                anyhow::ensure!(after.id == before.id, "Remounted {id} during {name}");
+            }
+        }
+        if phase["screenshot"] == true {
+            ui.screenshot_full()
+                .await?
+                .save(format!("artifacts/native-cards-{style}-spacing-32.png"))?;
+        }
+        evidence.push(serde_json::json!({"name": name, "boxes": metrics(&snapshot)}));
+    }
+    std::fs::write(
+        format!("artifacts/native-cards-{style}-spacing-phases.json"),
+        serde_json::to_string_pretty(&evidence)?,
+    )?;
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Card parts".into(),
@@ -137,6 +175,8 @@ fn main() -> anyhow::Result<()> {
                         );
                     } else if group == "inline" {
                         capture_inline(&ui, &snapshot, style).await?;
+                    } else if group == "spacing" {
+                        capture_spacing(&ui, &snapshot, style).await?;
                     }
                     Ok(())
                 }

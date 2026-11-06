@@ -1,4 +1,6 @@
 //! Shared authored inputs for native layout/interaction acceptance, not component implementation.
+#[path = "card_spacing_fixture.rs"]
+mod spacing_fixture;
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize},
     card::{
@@ -22,6 +24,7 @@ use gfx_ui_shadcn::{
     theme::{FONT_FAMILY, Mode, Theme},
 };
 use serde_json::Value;
+use spacing_fixture::SpacingDemo;
 pub fn cases() -> Value {
     serde_json::from_str(include_str!("../../tests/fixtures/card-cases.json")).unwrap()
 }
@@ -191,6 +194,12 @@ fn append(
         }};
     }
     match kind.as_str() {
+        "spacing-demo" => Ok(handle
+            .push_with::<SpacingDemo, _>(move |demo, ctx| {
+                demo.configure(ctx, &theme, &node, &prefix)
+            })
+            .map_err(anyhow::Error::from)?
+            .0),
         "card" => part!(
             Card,
             CardProps {

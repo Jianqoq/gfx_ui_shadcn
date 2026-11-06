@@ -5,12 +5,29 @@ from pathlib import Path
 from png_pixels import read_png
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"artifacts"
 source=json.loads((root/"browser-cards.json").read_text(encoding="utf-8"))
-boxes=0;maximum=0.0;samples=0;anchors=0
+boxes=0;maximum=0.0;samples=0;anchors=0;spacing_boxes=0
 
 def compare_box(style, group, identifier, actual, expected):
     delta = max(abs(actual[key] - value) for key, value in expected.items())
     assert delta < 0.03, (style, group, identifier, delta)
     return delta
+
+def spacing_samples(rows):
+    points = []
+    for mode in ("light", "dark"):
+        sheet = rows[f"{mode}-spacing-sheet"]["box"]
+        left, top = int(sheet["x"]), int(sheet["y"])
+        right = int(sheet["x"] + sheet["width"])
+        bottom = int(sheet["y"] + sheet["height"])
+        points.extend([(left + 1, top + 2), (right - 2, top + 2),
+                       (left + 1, bottom - 2), (right - 2, bottom - 2)])
+    return points
+
+def compare_pixels(points, actual, expected, label):
+    for x, y in points:
+        a, b = actual(x, y), expected(x, y)
+        assert max(abs(v - w) for v, w in zip(a, b)) <= 2, (label, x, y, a, b)
+    return len(points)
 
 for scene in source:
     style,group=scene["style"],scene["group"]
@@ -39,6 +56,28 @@ for scene in source:
     native_size,paint=read_png(root/f"native-cards-{style}-{group}.png");assert size==native_size==(1040,1000)
     # Straight outside ring and border/background samples avoid glyph and rounded-edge raster
     # differences. They still catch layout-consuming rings, lost Vega shadows and tinted interiors.
+    if group == "spacing":
+        actual_phases = json.loads(
+            (root / f"native-cards-{style}-spacing-phases.json").read_text(encoding="utf-8")
+        )
+        samples += compare_pixels(spacing_samples(expected), paint, reference, (style, "spacing"))
+        for current, source_phase in zip(actual_phases, scene["spacing"], strict=True):
+            name = source_phase["name"]
+            assert current["name"] == name
+            native_rows = {row["id"]: row for row in current["boxes"]}
+            source_rows = {row["id"]: row for row in source_phase["boxes"]}
+            for identifier, row in source_rows.items():
+                maximum = max(maximum, compare_box(
+                    style, name, identifier, native_rows[identifier]["box"], row["box"],
+                ))
+                spacing_boxes += 1
+            if name == "both-32":
+                browser_size, browser_pixels = read_png(root / f"browser-cards-{style}-spacing-32.png")
+                dx12_size, dx12_pixels = read_png(root / f"native-cards-{style}-spacing-32.png")
+                assert browser_size == dx12_size == size
+                samples += compare_pixels(
+                    spacing_samples(source_rows), dx12_pixels, browser_pixels, (style, name),
+                )
     if group not in ("composition", "attributes", "inline"):
         continue
     for mode in ("light", "dark"):
@@ -64,11 +103,6 @@ for scene in source:
             points = [(left + 1, top + 1), (right - 2, top + 1),
                       (left + 1, bottom - 2), (right - 2, bottom - 2),
                       ((left + right) // 2, (top + bottom) // 2)]
-        for x, y in points:
-            actual_pixel, expected_pixel = paint(x, y), reference(x, y)
-            assert max(abs(v - w) for v, w in zip(actual_pixel, expected_pixel)) <= 2, (
-                style, mode, group, "surface paint", x, y, actual_pixel, expected_pixel,
-            )
-            samples += 1
-print(f"{boxes} native/browser Card boxes and {anchors} inline anchors match (max {maximum:.6f}px)")
-print(f"{samples} ring, shadow, surface and image-corner samples match")
+        samples += compare_pixels(points, paint, reference, (style, mode, group))
+print(f"{boxes} Card boxes, {anchors} inline anchors and {spacing_boxes} live spacing boxes match")
+print(f"Max difference {maximum:.6f}px; {samples} ring, shadow, surface and image-corner samples match")
