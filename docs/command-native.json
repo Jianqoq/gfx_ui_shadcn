@@ -1,0 +1,4018 @@
+{
+  "chromium": "156.0.8078.82",
+  "scores": {
+    "count": 375,
+    "maximum_absolute_error": 0.0
+  },
+  "scenes": [
+    {
+      "scene": "nova-light-inline",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "vim-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "last",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "hover",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "click",
+          "focus": "list",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "preferences"
+            ]
+          ]
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "cal"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "filtered-next",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "archive-calendar"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ],
+          "browser_active": "archive-calendar"
+        },
+        {
+          "phase": "keyword",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "draft"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "empty",
+          "focus": "input",
+          "visible": [],
+          "selected": null,
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "zzzz"
+            ]
+          ]
+        },
+        {
+          "phase": "enabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calculator",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 206,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "nova-light-policy",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "controlled-select",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ]
+        },
+        {
+          "phase": "forced-with-empty",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "never"
+            ],
+            [
+              "select",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "forced-execute",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "manual-filter",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "calendar"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "pointer-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "vim-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-query",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "x"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-selection",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ],
+          "browser_active": "calendar"
+        }
+      ],
+      "matched_bounds": 144,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "nova-light-scroll",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "end",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 425.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "previous",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "setting-1",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13"
+          ],
+          "selected": "setting-1",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "setting 1"
+            ]
+          ],
+          "browser_active": null
+        }
+      ],
+      "matched_bounds": 185,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "nova-light-dialog",
+      "states": [
+        {
+          "phase": "open",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "search",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "memo"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "note"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "closed",
+          "focus": "open",
+          "visible": [],
+          "selected": null,
+          "scroll": null,
+          "events": []
+        }
+      ],
+      "matched_bounds": 35,
+      "maximum_geometry_error_px": 0.013672
+    },
+    {
+      "scene": "nova-dark-inline",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "vim-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "last",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "hover",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "click",
+          "focus": "list",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "preferences"
+            ]
+          ]
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "cal"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "filtered-next",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "archive-calendar"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ],
+          "browser_active": "archive-calendar"
+        },
+        {
+          "phase": "keyword",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "draft"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "empty",
+          "focus": "input",
+          "visible": [],
+          "selected": null,
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "zzzz"
+            ]
+          ]
+        },
+        {
+          "phase": "enabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calculator",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 206,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "nova-dark-policy",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "controlled-select",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ]
+        },
+        {
+          "phase": "forced-with-empty",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "never"
+            ],
+            [
+              "select",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "forced-execute",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "manual-filter",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "calendar"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "pointer-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "vim-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-query",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "x"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-selection",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ],
+          "browser_active": "calendar"
+        }
+      ],
+      "matched_bounds": 144,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "nova-dark-scroll",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "end",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 425.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "previous",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "setting-1",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13"
+          ],
+          "selected": "setting-1",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "setting 1"
+            ]
+          ],
+          "browser_active": null
+        }
+      ],
+      "matched_bounds": 185,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "nova-dark-dialog",
+      "states": [
+        {
+          "phase": "open",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "search",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "memo"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "note"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "closed",
+          "focus": "open",
+          "visible": [],
+          "selected": null,
+          "scroll": null,
+          "events": []
+        }
+      ],
+      "matched_bounds": 35,
+      "maximum_geometry_error_px": 0.013672
+    },
+    {
+      "scene": "vega-light-inline",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "vim-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "last",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "hover",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "click",
+          "focus": "list",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "preferences"
+            ]
+          ]
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "cal"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "filtered-next",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "archive-calendar"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ],
+          "browser_active": "archive-calendar"
+        },
+        {
+          "phase": "keyword",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "draft"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "empty",
+          "focus": "input",
+          "visible": [],
+          "selected": null,
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "zzzz"
+            ]
+          ]
+        },
+        {
+          "phase": "enabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calculator",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 206,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "vega-light-policy",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "controlled-select",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ]
+        },
+        {
+          "phase": "forced-with-empty",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "never"
+            ],
+            [
+              "select",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "forced-execute",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "manual-filter",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "calendar"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "pointer-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "vim-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-query",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "x"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-selection",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ],
+          "browser_active": "calendar"
+        }
+      ],
+      "matched_bounds": 144,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "vega-light-scroll",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "end",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 425.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "previous",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "setting-1",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13"
+          ],
+          "selected": "setting-1",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "setting 1"
+            ]
+          ],
+          "browser_active": null
+        }
+      ],
+      "matched_bounds": 185,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "vega-light-dialog",
+      "states": [
+        {
+          "phase": "open",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "search",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "memo"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "note"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "closed",
+          "focus": "open",
+          "visible": [],
+          "selected": null,
+          "scroll": null,
+          "events": []
+        }
+      ],
+      "matched_bounds": 38,
+      "maximum_geometry_error_px": 0.013672
+    },
+    {
+      "scene": "vega-dark-inline",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "vim-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "last",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "hover",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "click",
+          "focus": "list",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "preferences",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "preferences"
+            ]
+          ]
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "cal"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "filtered-next",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "archive-calendar"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "focus": "input",
+          "visible": [
+            "calculator",
+            "calendar",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ],
+          "browser_active": "archive-calendar"
+        },
+        {
+          "phase": "keyword",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "draft"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "empty",
+          "focus": "input",
+          "visible": [],
+          "selected": null,
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "zzzz"
+            ]
+          ]
+        },
+        {
+          "phase": "enabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calculator",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              ""
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 206,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "vega-dark-policy",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "controlled-select",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ]
+        },
+        {
+          "phase": "forced-with-empty",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "never"
+            ],
+            [
+              "select",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "forced-execute",
+          "focus": "input",
+          "visible": [
+            "pinned"
+          ],
+          "selected": "pinned",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "pinned"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "manual-filter",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "calendar"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "pointer-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "vim-disabled",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-query",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "x"
+            ]
+          ],
+          "browser_scroll": 9,
+          "browser_active": "pinned"
+        },
+        {
+          "phase": "rejected-selection",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar",
+            "pinned"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "select",
+              "note"
+            ]
+          ],
+          "browser_active": "calendar"
+        }
+      ],
+      "matched_bounds": 144,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "vega-dark-scroll",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "focus",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "end",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "archive-calendar",
+          "scroll": 425.0,
+          "events": []
+        },
+        {
+          "phase": "loop",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "group-next",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "profile",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "previous",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "setting-0",
+            "setting-1",
+            "setting-2",
+            "setting-3",
+            "setting-4",
+            "setting-5",
+            "setting-6",
+            "setting-7",
+            "setting-8",
+            "setting-9",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13",
+            "archive-calendar"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": []
+        },
+        {
+          "phase": "filter",
+          "focus": "input",
+          "visible": [
+            "setting-1",
+            "setting-10",
+            "setting-11",
+            "setting-12",
+            "setting-13"
+          ],
+          "selected": "setting-1",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "setting 1"
+            ]
+          ],
+          "browser_active": null
+        }
+      ],
+      "matched_bounds": 185,
+      "maximum_geometry_error_px": 0.003124
+    },
+    {
+      "scene": "vega-dark-dialog",
+      "states": [
+        {
+          "phase": "open",
+          "focus": "input",
+          "visible": [
+            "calendar",
+            "calculator",
+            "note",
+            "profile",
+            "preferences",
+            "archive-calendar"
+          ],
+          "selected": "calendar",
+          "scroll": 0.0,
+          "events": [],
+          "browser_active": null
+        },
+        {
+          "phase": "search",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "search",
+              "memo"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "execute",
+          "focus": "input",
+          "visible": [
+            "note"
+          ],
+          "selected": "note",
+          "scroll": 0.0,
+          "events": [
+            [
+              "run",
+              "note"
+            ]
+          ],
+          "browser_active": null
+        },
+        {
+          "phase": "closed",
+          "focus": "open",
+          "visible": [],
+          "selected": null,
+          "scroll": null,
+          "events": []
+        }
+      ],
+      "matched_bounds": 38,
+      "maximum_geometry_error_px": 0.013672
+    }
+  ],
+  "screenshots": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "initial",
+      "files": {
+        "browser-command-nova-light-inline-initial.png": "5522bf6d8e1806e9e80ea5e28c74557c0deb866a99d198a5cf94f124eb46c778",
+        "native-command-nova-light-inline-initial.png": "69685782b5b7121d869a8df43b78d1be8a67df299671d987cfc645203dee749d"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "focus",
+      "files": {
+        "browser-command-nova-light-inline-focus.png": "5522bf6d8e1806e9e80ea5e28c74557c0deb866a99d198a5cf94f124eb46c778",
+        "native-command-nova-light-inline-focus.png": "c124964cd6143d15c0919ecf40fa741e3adda9e8263364dfc7b1a1a41e4e2f06"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "filter",
+      "files": {
+        "browser-command-nova-light-inline-filter.png": "d9270e7cd403e55185dd4597e959493005dc8a1251ce9cde54c18b0e854dccc9",
+        "native-command-nova-light-inline-filter.png": "2c43d669b2330e5643677e688f8d7e24d0434df49e2b10139f20a006a2d58d68"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          129
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "empty",
+      "files": {
+        "browser-command-nova-light-inline-empty.png": "58dc72963a3189af672990d3c6f87a08418887399ef5ff687c4b50c2f2d27ce8",
+        "native-command-nova-light-inline-empty.png": "236541cae37e601d0af688e586690601b69d0194daa2d26edb17a928bef0d104"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "policy",
+      "phase": "forced-with-empty",
+      "files": {
+        "browser-command-nova-light-policy-forced-with-empty.png": "4b2e7061325b8160eac2f1a5f3ce9836374c34250e832e43ad54622c936e1e36",
+        "native-command-nova-light-policy-forced-with-empty.png": "2042de33a4e6b55dc80fa372f11f1d6b44cc912f97bfa545578d9dcaddc04c20"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          134
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "scroll",
+      "phase": "end",
+      "files": {
+        "browser-command-nova-light-scroll-end.png": "f813ed74bd57662932c3218839eccdfa9907d9e74e323e21c76c1a4dc1441b43",
+        "native-command-nova-light-scroll-end.png": "379fd8d99642a43bc0d17857325a7368f4fe842711802e2acb9483ea89662c05"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          321
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "dialog",
+      "phase": "open",
+      "files": {
+        "browser-command-nova-light-dialog-open.png": "e07b3d18454942114d2224afb99587f212ed9c840ac3fc15d121a7effdd198ec",
+        "native-command-nova-light-dialog-open.png": "07715fff695bdac206fdf9f9e7d06c6c4ebf135d988313d749957b068592d932"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          502,
+          223
+        ],
+        [
+          489,
+          233
+        ],
+        [
+          489,
+          228
+        ],
+        [
+          459,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "dialog",
+      "phase": "search",
+      "files": {
+        "browser-command-nova-light-dialog-search.png": "a102b06b9ec1393238be73cbff9debd9214b4772fcab0a68612c6bee7c719ce6",
+        "native-command-nova-light-dialog-search.png": "fb8c44b72cc88ddc6c32a33b287341e63f4954870189e08fd507ba2a933329d9"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          502,
+          223
+        ],
+        [
+          489,
+          233
+        ],
+        [
+          489,
+          228
+        ],
+        [
+          459,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "initial",
+      "files": {
+        "browser-command-nova-dark-inline-initial.png": "8443dacb2f396e1111d1ed4bdeef067e6587ce8c80e20bdc464e3c70c726c907",
+        "native-command-nova-dark-inline-initial.png": "56cf860efc6d63df93b76d7ded8243d05d52e49b9446a4941461457528ffae16"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "focus",
+      "files": {
+        "browser-command-nova-dark-inline-focus.png": "8443dacb2f396e1111d1ed4bdeef067e6587ce8c80e20bdc464e3c70c726c907",
+        "native-command-nova-dark-inline-focus.png": "eeef28edcddf4b05fa936d398d7ce7a700dced02327abd668c69f1dc363f03c7"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "filter",
+      "files": {
+        "browser-command-nova-dark-inline-filter.png": "26562e96dee94ccabb0b8e62613df280b2d7623b2bf239d1865589a0f84bf8ed",
+        "native-command-nova-dark-inline-filter.png": "2aedaad272b291e8f193e489b0c707a061fcd7bb89789cf5f9d2ac0595f778ce"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          129
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "empty",
+      "files": {
+        "browser-command-nova-dark-inline-empty.png": "2b821e98afd07778f44696381db2eb647f8ebf867b52cc495d474ab15eee22c0",
+        "native-command-nova-dark-inline-empty.png": "c73188bd70293e5161d56852e5b7ea5c60e99c6e4df7ebe8656daa85d17c1e64"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "policy",
+      "phase": "forced-with-empty",
+      "files": {
+        "browser-command-nova-dark-policy-forced-with-empty.png": "8e397daa5912b7d2f01e0e2cf35786bc2c5c03eb52e0793d0bd18782b93ea211",
+        "native-command-nova-dark-policy-forced-with-empty.png": "c595fe5d3e400c32134f2ec55737bbdc6d81a5da91493777c13a70441e254dc1"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          134
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "scroll",
+      "phase": "end",
+      "files": {
+        "browser-command-nova-dark-scroll-end.png": "05bc8eb96cce9fc644c2ac5a7e343e4a1cad578914e69be5c64a330f11bc8cb0",
+        "native-command-nova-dark-scroll-end.png": "946cb382081c962671673cf2940c2fbd56a8f518ce82e55b77af15b13d372f04"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          321
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "dialog",
+      "phase": "open",
+      "files": {
+        "browser-command-nova-dark-dialog-open.png": "49e89cc3da554c9bf112142b46c931a7fbd27753258c3356bcfbe7998a127d24",
+        "native-command-nova-dark-dialog-open.png": "614e4bff13b238d8b2c3aa301dd59febfac1690d10172c82de2c21b4b14765e6"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          502,
+          223
+        ],
+        [
+          489,
+          233
+        ],
+        [
+          489,
+          228
+        ],
+        [
+          459,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "dialog",
+      "phase": "search",
+      "files": {
+        "browser-command-nova-dark-dialog-search.png": "f3286e1331f4173d279b309b25115634427b81d38804b50bd623a56cdcbd77bc",
+        "native-command-nova-dark-dialog-search.png": "abf935cf0b6bf9c991a9160a2948ff381e7eb644c62c77bea1ba02c239e1b8a8"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          502,
+          223
+        ],
+        [
+          489,
+          233
+        ],
+        [
+          489,
+          228
+        ],
+        [
+          459,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "initial",
+      "files": {
+        "browser-command-vega-light-inline-initial.png": "5522bf6d8e1806e9e80ea5e28c74557c0deb866a99d198a5cf94f124eb46c778",
+        "native-command-vega-light-inline-initial.png": "69685782b5b7121d869a8df43b78d1be8a67df299671d987cfc645203dee749d"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "focus",
+      "files": {
+        "browser-command-vega-light-inline-focus.png": "5522bf6d8e1806e9e80ea5e28c74557c0deb866a99d198a5cf94f124eb46c778",
+        "native-command-vega-light-inline-focus.png": "c124964cd6143d15c0919ecf40fa741e3adda9e8263364dfc7b1a1a41e4e2f06"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "filter",
+      "files": {
+        "browser-command-vega-light-inline-filter.png": "d9270e7cd403e55185dd4597e959493005dc8a1251ce9cde54c18b0e854dccc9",
+        "native-command-vega-light-inline-filter.png": "2c43d669b2330e5643677e688f8d7e24d0434df49e2b10139f20a006a2d58d68"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          129
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "inline",
+      "phase": "empty",
+      "files": {
+        "browser-command-vega-light-inline-empty.png": "58dc72963a3189af672990d3c6f87a08418887399ef5ff687c4b50c2f2d27ce8",
+        "native-command-vega-light-inline-empty.png": "236541cae37e601d0af688e586690601b69d0194daa2d26edb17a928bef0d104"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "policy",
+      "phase": "forced-with-empty",
+      "files": {
+        "browser-command-vega-light-policy-forced-with-empty.png": "4b2e7061325b8160eac2f1a5f3ce9836374c34250e832e43ad54622c936e1e36",
+        "native-command-vega-light-policy-forced-with-empty.png": "2042de33a4e6b55dc80fa372f11f1d6b44cc912f97bfa545578d9dcaddc04c20"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          134
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "scroll",
+      "phase": "end",
+      "files": {
+        "browser-command-vega-light-scroll-end.png": "f813ed74bd57662932c3218839eccdfa9907d9e74e323e21c76c1a4dc1441b43",
+        "native-command-vega-light-scroll-end.png": "379fd8d99642a43bc0d17857325a7368f4fe842711802e2acb9483ea89662c05"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          321
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "dialog",
+      "phase": "open",
+      "files": {
+        "browser-command-vega-light-dialog-open.png": "6e053642de428a034f9cb0e233b960b8731f5941a7c2b864abd764c618d9ac93",
+        "native-command-vega-light-dialog-open.png": "d67bfbf79c812eae1a7fd027fe3049e21b3b1cdef245493485ebbe027dc055eb"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          534,
+          223
+        ],
+        [
+          521,
+          233
+        ],
+        [
+          521,
+          228
+        ],
+        [
+          491,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "dialog",
+      "phase": "search",
+      "files": {
+        "browser-command-vega-light-dialog-search.png": "ee26c315aadb4e34f3e474cd82e8b203f1871ab73cec87906abf730ae3f872e8",
+        "native-command-vega-light-dialog-search.png": "566527abbf455d96b43e77e023a792f80049c3ebfc8a7f42b49e91a4a8ca7330"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          534,
+          223
+        ],
+        [
+          521,
+          233
+        ],
+        [
+          521,
+          228
+        ],
+        [
+          491,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "initial",
+      "files": {
+        "browser-command-vega-dark-inline-initial.png": "8443dacb2f396e1111d1ed4bdeef067e6587ce8c80e20bdc464e3c70c726c907",
+        "native-command-vega-dark-inline-initial.png": "56cf860efc6d63df93b76d7ded8243d05d52e49b9446a4941461457528ffae16"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "focus",
+      "files": {
+        "browser-command-vega-dark-inline-focus.png": "8443dacb2f396e1111d1ed4bdeef067e6587ce8c80e20bdc464e3c70c726c907",
+        "native-command-vega-dark-inline-focus.png": "eeef28edcddf4b05fa936d398d7ce7a700dced02327abd668c69f1dc363f03c7"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          97
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "filter",
+      "files": {
+        "browser-command-vega-dark-inline-filter.png": "26562e96dee94ccabb0b8e62613df280b2d7623b2bf239d1865589a0f84bf8ed",
+        "native-command-vega-dark-inline-filter.png": "2aedaad272b291e8f193e489b0c707a061fcd7bb89789cf5f9d2ac0595f778ce"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          351,
+          129
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "inline",
+      "phase": "empty",
+      "files": {
+        "browser-command-vega-dark-inline-empty.png": "2b821e98afd07778f44696381db2eb647f8ebf867b52cc495d474ab15eee22c0",
+        "native-command-vega-dark-inline-empty.png": "c73188bd70293e5161d56852e5b7ea5c60e99c6e4df7ebe8656daa85d17c1e64"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "policy",
+      "phase": "forced-with-empty",
+      "files": {
+        "browser-command-vega-dark-policy-forced-with-empty.png": "8e397daa5912b7d2f01e0e2cf35786bc2c5c03eb52e0793d0bd18782b93ea211",
+        "native-command-vega-dark-policy-forced-with-empty.png": "c595fe5d3e400c32134f2ec55737bbdc6d81a5da91493777c13a70441e254dc1"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          134
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "scroll",
+      "phase": "end",
+      "files": {
+        "browser-command-vega-dark-scroll-end.png": "05bc8eb96cce9fc644c2ac5a7e343e4a1cad578914e69be5c64a330f11bc8cb0",
+        "native-command-vega-dark-scroll-end.png": "946cb382081c962671673cf2940c2fbd56a8f518ce82e55b77af15b13d372f04"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          394,
+          23
+        ],
+        [
+          381,
+          33
+        ],
+        [
+          381,
+          28
+        ],
+        [
+          355,
+          321
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "dialog",
+      "phase": "open",
+      "files": {
+        "browser-command-vega-dark-dialog-open.png": "32e06dac2350d92687a6d7d838791234bd6a0211668737130e6b23cf65dc8c82",
+        "native-command-vega-dark-dialog-open.png": "242486d1610760ce7cb4923130ef273c0008bb629477f69e5bfe6a3d34ab5f5a"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          534,
+          223
+        ],
+        [
+          521,
+          233
+        ],
+        [
+          521,
+          228
+        ],
+        [
+          491,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "dialog",
+      "phase": "search",
+      "files": {
+        "browser-command-vega-dark-dialog-search.png": "e239022b0326fcec5889475f320f064eb19c5451dc812c7d5de7e971dc33f4e1",
+        "native-command-vega-dark-dialog-search.png": "f07c874dc679a2961bfb586a65c698cca8b382b7f2fa66e8b7b66ba24484a36b"
+      },
+      "sample_points": [
+        [
+          640,
+          580
+        ],
+        [
+          534,
+          223
+        ],
+        [
+          521,
+          233
+        ],
+        [
+          521,
+          228
+        ],
+        [
+          491,
+          297
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "3e98ebd80f7649644ad2c9bf0ea72a2a4daa93355334892152dab2c14307cf2f",
+    "assets/MIT-cmdk.txt": "b5acfd21b3b61508365224c40ec1b03ec71091248baaf989d4be916551e7d532",
+    "examples/command.rs": "177746b4c93130a244008753bc58c7d13d8e79273706a61657c3fcebf9129bff",
+    "examples/command/capture.rs": "9922eb2572b7a0098e72655b2510868526d38c0a2a6954e8fa583195a8ba6d1d",
+    "examples/command/scene.rs": "e0d5d1c52e95b56efd1a4449f6dace8ed688c534fd073ff927e5ec70a42b3bf2",
+    "reference/capture-command.mjs": "d8abab67730e576ba40b22140357dba96ccff9baa4bad6b1089bfd731b06ee90",
+    "reference/command-deps/package-lock.json": "92b34626a36b3a46c14dfae8d5fe5a8fa2d36cfc477d7156029a837b3903f510",
+    "reference/command.html": "4cdb12043c620cf243a59340d1cfe29c7604122f16795fc40a6679051617da66",
+    "reference/command.tsx": "d6d574aa8497458c5dc8eb2d6c3dee9de086baf135ea3ba21b159bedb6bcdfac",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/command.rs": "3887b1762d036699e849bd758b9ee75b8c3eaccb51f9a461d488a93f927badfb",
+    "src/command/collection.rs": "8d14bbd1723e464eada00d90ddb2ccb8e816052958ba887039b9f0a2cf2e86be",
+    "src/command/dialog.rs": "abb99cd8a1e29f37fc5fa2888e3fc0d944fd3d0341777421ff481b3cf8338bd7",
+    "src/command/input.rs": "4f7810b59db7fd8cf0ae130acf35fee16bb6740dc51a6d93135e8594fcf2c4e5",
+    "src/command/keyboard.rs": "a374309f209c83f9cd7db296e284239f99022780b55a867f8f44e7a3429ea17c",
+    "src/command/list.rs": "79600e765b594c2e0d95a7bd0f24a76c1cd42a6147691342c7087b84f7e2dffd",
+    "src/command/model.rs": "336dc2d84b3abee66855aea713278ec9c2ec767b68191fb8a557b61a7219e6c1",
+    "src/command/parts.rs": "c1e84624bd223f5305391590fadc60202bf5d038a8bfd0a8bb20685f0b07b2b7",
+    "src/command/score.rs": "c750fe182af7721ae3d7c6503b59d251e0e6538c5336dc5fa58481e826031d4e",
+    "src/command/tests.rs": "cde3140ef0599e939e535868febbf4869a73ae00c89d4a39ef8f77eea9a37ca4",
+    "src/dialog/content/skin.rs": "af3ebbcc1e1334c047e1e89705e441a1a21734c55367a280c7d95ca07c5e4355",
+    "src/dialog/presentation.rs": "bcc08e1c0a754955955606ac6f1a1120c9c1f61c7da4590dbf09f2ff6df065d5",
+    "src/input_group/group.rs": "0b57cb05f8b621d5c1217829fb32d3c56c413bc4cb63585692d60284123a2225",
+    "src/scroll_area/area.rs": "42b31d9c96595e10f48625d5fc3c04859213d99cb937c04d59b89f2944a154f9",
+    "src/text_field/view.rs": "35d6f1098ab00645bd10f651766c8d882c394e8365cd3ebd7a67e8c708582930",
+    "tools/compare_command.py": "2a8dd8ede28e8544771403c6f37ef2192af28325a57ba856437f2a6dfcbb469e",
+    "upstream/base/command.tsx": "65c077360299bf07e26db0954e1f2472f0ecc4568e881b4b956634fa65ca6c80",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  }
+}

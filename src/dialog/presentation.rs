@@ -4,6 +4,7 @@ use std::time::Duration;
 pub(crate) enum Presentation {
     #[default]
     Dialog,
+    Command,
     Tooltip,
     Alert {
         small: bool,

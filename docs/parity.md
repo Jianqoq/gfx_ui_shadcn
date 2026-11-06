@@ -259,7 +259,7 @@ component to verified parity.
 | code-block | pending |  | 0 | 0 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 17 | 72 |
-| command | pending |  | 0 | 0 |
+| command | in_progress | src/command.rs | 6 | 64 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
 | direction | in_progress | src/direction.rs | 2 | 24 |
@@ -1017,3 +1017,12 @@ The three native parts now support constrained pane weights, explicit or implici
 splitter targets, horizontal and vertical input, collapse, keyboard navigation,
 semantic range control, and stable-ID layout restoration. See
 [Resizable](resizable.md) for the Windows and browser evidence and open gates.
+
+
+## Command
+
+All nine pinned Command parts now have retained native implementations. Search scoring,
+virtual highlight, action callbacks and the modal focus handoff have dedicated tests.
+The Windows DX12 and Chromium matrix covers inline palettes, controlled filters,
+long-list navigation and CommandDialog in Nova and Vega, light and dark.
+See [Command](command.md) for the retained ordering and open parity cases.

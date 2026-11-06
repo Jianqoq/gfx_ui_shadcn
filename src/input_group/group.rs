@@ -41,6 +41,21 @@ impl InputGroup {
         ctx: &mut BuildContext,
         theme: &Theme,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_recipe(ctx, theme, false)
+    }
+    pub(crate) fn configure_command(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_recipe(ctx, theme, true)
+    }
+    fn configure_recipe(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        command: bool,
+    ) -> gfx_ui::errors::Result<()> {
         let part = self.part.as_ref().unwrap();
         part.validate(ctx)?;
         part.bindings.clear();
@@ -69,7 +84,9 @@ impl InputGroup {
         self.root
             .height(&b.cell([f.dependency(), style.dependency()], move || {
                 let f = f.get_val();
-                if f.textarea || f.block_start || f.block_end {
+                if command {
+                    taffy::Dimension::length(32.)
+                } else if f.textarea || f.block_start || f.block_end {
                     taffy::Dimension::auto()
                 } else {
                     taffy::Dimension::length(
@@ -96,7 +113,7 @@ impl InputGroup {
         self.root
             .surface_mut()
             .opacity(&b.cell([f.dependency(), style.dependency()], move || {
-                if style.get_val() == Style::Nova && f.get_val().disabled {
+                if !command && style.get_val() == Style::Nova && f.get_val().disabled {
                     0.5
                 } else {
                     1.0
@@ -107,7 +124,14 @@ impl InputGroup {
         let style = theme.style.clone();
         let colors = b.cell(
             [f.dependency(), t.dependency(), style.dependency()],
-            move || palette(t.get_val(), style.get_val(), f.get_val()),
+            move || {
+                let t = t.get_val();
+                if command {
+                    command_palette(t)
+                } else {
+                    palette(t, style.get_val(), f.get_val())
+                }
+            },
         );
         let c = colors.clone();
         self.root
@@ -132,7 +156,7 @@ impl InputGroup {
             move || {
                 BorderRadius::all(
                     t.get_val().radius
-                        * if style.get_val() == Style::Nova {
+                        * if command || style.get_val() == Style::Nova {
                             1.0
                         } else {
                             0.8
@@ -145,7 +169,7 @@ impl InputGroup {
         self.root.surface_mut().shadow(
             &b.cell([style.dependency(), f.dependency()], move || {
                 RectShadow::new(0.0, 1.0, 1.0).outer().strength(
-                    if style.get_val() == Style::Vega && !f.get_val().combobox_direct {
+                    if !command && style.get_val() == Style::Vega && !f.get_val().combobox_direct {
                         1.0
                     } else {
                         0.0
@@ -155,6 +179,16 @@ impl InputGroup {
             Color::rgba(0, 0, 0, 0.05),
         );
         Ok(())
+    }
+}
+
+fn command_palette(t: Tokens) -> ControlColors {
+    // CommandInput supplies the separate background surface underneath this border.
+    ControlColors {
+        background: Color::TRANSPARENT,
+        border: alpha(t.input, 0.3),
+        foreground: t.foreground,
+        ring: Color::TRANSPARENT,
     }
 }
 
@@ -196,6 +230,15 @@ fn palette(t: Tokens, style: Style, f: Structure) -> ControlColors {
 mod tests {
     use super::*;
     use sha2::{Digest, Sha256};
+    #[test]
+    fn command_border_keeps_its_own_translucent_layer() {
+        for (mode, edge) in [(Mode::Light, 77), (Mode::Dark, 11)] {
+            let colors = command_palette(Tokens::neutral(mode));
+            assert_eq!(colors.background, Color::TRANSPARENT);
+            assert_eq!(colors.border.a, edge);
+            assert_eq!(colors.ring, Color::TRANSPARENT);
+        }
+    }
     #[test]
     fn combobox_ancestor_preserves_higher_specificity_control_and_invalid_rules() {
         // A failed-first native test found an unconditional suppression here. The actual

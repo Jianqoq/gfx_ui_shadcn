@@ -99,6 +99,8 @@ pub struct TextControl {
     // Composite inputs own their surrounding border/ring and use an unstyled native editor.
     #[default(false)]
     pub(crate) unstyled: bool,
+    #[default(false)]
+    pub(crate) command_input: bool,
     #[default(None)]
     pub(crate) projection: Option<EditorProjection>,
     #[default(None)]
@@ -190,12 +192,13 @@ impl TextControl {
         let projection = self.projection.clone();
         let projected = projection.is_some();
         let unstyled = self.unstyled || projected;
+        let command_input = self.command_input;
         let font = if let Some(projection) = &projection {
             projection.height.clone()
         } else {
             self.bindings
                 .cell([narrow.dependency()], move || {
-                    if !unstyled && narrow.get_val() {
+                    if !unstyled && !command_input && narrow.get_val() {
                         16.0
                     } else {
                         14.0
@@ -206,7 +209,7 @@ impl TextControl {
         };
         let line = if projected {
             Some(font.clone())
-        } else if unstyled {
+        } else if unstyled || command_input {
             Some(StateCell::new(20.0))
         } else if mode == Mode::Multiline {
             let f = font.clone();
@@ -223,7 +226,9 @@ impl TextControl {
         };
         let style = theme.style.clone();
         let height = self.bindings.cell([style.dependency()], move || {
-            gfx_ui::lib::taffy::Dimension::length(if style.get_val() == Style::Nova {
+            gfx_ui::lib::taffy::Dimension::length(if command_input {
+                20.
+            } else if style.get_val() == Style::Nova {
                 32.0
             } else {
                 36.0
@@ -313,6 +318,9 @@ impl TextControl {
                         8.0
                     })
                 }));
+        }
+        if command_input {
+            self.surface.pad_top(px(0.)).pad_bottom(px(0.));
         }
         self.viewport
             .color(Color::TRANSPARENT)

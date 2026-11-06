@@ -20,6 +20,7 @@ pub mod checkable;
 pub mod checkbox;
 pub mod collapsible;
 pub mod combobox;
+pub mod command;
 pub mod context_menu;
 pub mod data;
 pub mod dialog;

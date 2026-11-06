@@ -76,6 +76,12 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     );
     assert!(app.join("src/widgets/hover_corridor.rs").is_file());
     assert!(!app.join("src/widgets/dialog.rs").exists());
+    success(installed(root, &["add", "-p", "app", "command"]));
+    assert!(app.join("src/widgets/command/score.rs").is_file());
+    assert!(app.join("src/widgets/assets/MIT-cmdk.txt").is_file());
+    assert!(app.join("src/widgets/input_group/group.rs").is_file());
+    assert!(app.join("src/widgets/scroll_area/area.rs").is_file());
+    assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(
         root,
         &["add", "-p", "app", "button", "card", "dialog"],
@@ -124,6 +130,7 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
 pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
 use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
+use widgets::command::{Command, CommandInput, CommandItem, CommandItemProps, CommandList, CommandState};
 use widgets::menubar::{Menubar, MenubarMenu, MenubarState};
 use widgets::navigation_menu::{NavigationMenu, NavigationMenuState};
 use widgets::resizable::{PanelLength, ResizableHandle, ResizablePanel, ResizablePanelGroup, ResizablePanelProps};
@@ -185,10 +192,40 @@ fn verify_transcript(ctx: &mut BuildContext, theme: &Theme) {
     assert_eq!(visibility.snapshot().unwrap().visible_message_ids, ["entry"]);
     assert!(provider.scrollable().unwrap().end);
 }
+fn verify_palette(ctx: &mut BuildContext, theme: &Theme) {
+    let mut root = Command::<gfx_ui::elements::DynChildren>::build(ctx).unwrap();
+    let state = CommandState::default();
+    root.configure(ctx, theme, &state, Default::default(), Default::default()).unwrap();
+    let context = root.context();
+    let input_context = context.clone();
+    let input_theme = theme.clone();
+    root.body_mut().handle().push_with::<CommandInput, _>(move |input, ctx| {
+        input.configure(ctx, &input_theme, &input_context, Default::default(), Default::default())?;
+        Ok(())
+    }).unwrap();
+    let list_context = context.clone();
+    let list_theme = theme.clone();
+    root.body_mut().handle().push_with::<CommandList, _>(move |list, ctx| {
+        list.configure(ctx, &list_theme, &list_context, "")?;
+        list.body_mut().handle().push_with::<CommandItem, _>(move |item, ctx| {
+            item.configure(ctx, &list_theme, &list_context, CommandItemProps {
+                keywords: &["installed"], ..CommandItemProps::new("Open source")
+            })?;
+            Ok(())
+        }).unwrap();
+        Ok(())
+    }).unwrap();
+    state.search.set("installed".into());
+    let snapshot = settled_semantic_snapshot(root.as_mut(), ctx, (320., 240.)).unwrap();
+    assert_eq!(context.value().unwrap().as_deref(), Some("Open source"));
+    assert!(snapshot.nodes.iter().any(|node| node.role == gfx_ui::semantics::SemanticRole::EditableComboBox
+        && node.expanded == Some(true) && node.active_descendant.is_some()));
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
+        verify_palette(ctx, &theme);
         let mut split = NativeSplit::build(ctx).unwrap();
         split.left.configure(ctx, ResizablePanelProps {
             id: Some("left".into()), default_size: Some(PanelLength::Percent(35.)), ..Default::default()

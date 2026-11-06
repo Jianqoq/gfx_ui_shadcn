@@ -66,6 +66,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     css_direction: StateCell<Direction>,
     bindings: Bindings,
     focused: StateCell<bool>,
+    viewport_focusable: StateCell<bool>,
     attributes: [Part; 2],
     pointer: gfx_ui::interaction::PointerObserver,
 }
@@ -158,11 +159,17 @@ fn build<C: Widget + StyleExt + 'static>(
                 x && y
             }));
         let handle = inner.viewport.interaction_handle();
+        let viewport_focusable = StateCell::new(true);
+        let focusable = viewport_focusable.clone();
         let s = context.0.snapshot.clone();
-        bindings.watch(&s, move |s| {
-            let (x, y) = s.has_overflow();
-            handle.set_focus_target(true);
-            handle.set_tab_stop(x || y);
+        let focus = bindings.cell([focusable.dependency(), s.dependency()], move || {
+            let (x, y) = s.get_val().has_overflow();
+            let enabled = focusable.get_val();
+            (enabled, enabled && (x || y))
+        });
+        bindings.watch(focus.as_state(), move |(enabled, tab_stop)| {
+            handle.set_focus_target(enabled);
+            handle.set_tab_stop(tab_stop);
         });
         let pointer = input::install(ctx, inner.root.as_mut(), inner.viewport.as_mut(), &context)?;
         let redraw = inner.root.get_base().get_redraw_signal();
@@ -181,6 +188,7 @@ fn build<C: Widget + StyleExt + 'static>(
             css_direction,
             bindings: configuration,
             focused,
+            viewport_focusable,
             attributes,
             pointer,
         }))
@@ -255,6 +263,11 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         }
         self
     }
+    // Composite listboxes provide their own keyboard target while keeping viewport scrolling.
+    pub(crate) fn set_viewport_focusable(&self, focusable: bool) {
+        self.viewport_focusable.set_if_changed(focusable);
+    }
+
     pub fn context(&self) -> ScrollAreaContext {
         self.context.clone()
     }
