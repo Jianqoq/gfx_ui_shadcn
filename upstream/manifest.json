@@ -457,7 +457,8 @@
         "small_controls_cap_custom_theme_radius_like_the_official_css",
         "tests/typography.rs",
         "src/button/shadow.rs",
-        "examples/button_shadows.rs"
+        "examples/button_shadows.rs",
+        "tests/button_style.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",

@@ -187,7 +187,7 @@ def main():
     result = compare(reports)
     if args.freeze:
         files = [ROOT / "Cargo.toml", ROOT / "Cargo.lock", ROOT / "src/theme.rs", ROOT / "src/message_scroller.rs", ROOT / "src/data.rs", ROOT / "src/bindings.rs", ROOT / "src/native_alias.rs"]
-        files += [ROOT / "src/button.rs", ROOT / "src/interaction.rs", ROOT / "src/motion.rs"]
+        files += [ROOT / "src/button.rs", ROOT / "src/button/appearance.rs", ROOT / "src/interaction.rs", ROOT / "src/motion.rs"]
         files += sorted(p for p in (ROOT / "src/message_scroller").rglob("*.rs") if p.name != "tests.rs" and not p.name.endswith("_tests.rs"))
         files += [ROOT / "examples/message_scroller.rs", ROOT / "examples/message_scroller/capture.rs", ROOT / "examples/support/message_scroller_fixture.rs"]
         document = {"full_component_parity": False,

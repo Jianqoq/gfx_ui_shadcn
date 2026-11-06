@@ -101,7 +101,7 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(!manifest.contains("gfx_ui_shadcn"));
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
-use widgets::{button::{Button, ButtonProps, ButtonEvents}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
+use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
@@ -117,6 +117,13 @@ struct NativeTranscript {
     #[child] root:MessageScroller,
     #[child] viewport:MessageScrollerViewport,
     #[child] end:MessageScrollerButton,
+}
+struct CompactButton;
+impl ButtonStyle for CompactButton {
+    fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
+        base.height = 26.0;
+        base
+    }
 }
 fn verify_transcript(ctx: &mut BuildContext, theme: &Theme) {
     let mut transcript = NativeTranscript::build(ctx).unwrap();
@@ -151,7 +158,8 @@ fn main() {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
         let mut button = Button::build(ctx).unwrap();
-        button.configure(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default()).unwrap();
+        button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton).unwrap();
+        assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 26.0));
         let mut card = Card::build(ctx).unwrap();
         card.configure(ctx, &theme, CardProps::default()).unwrap();
         let mut form=NativeForm::build(ctx).unwrap();

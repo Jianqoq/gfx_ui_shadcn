@@ -1,14 +1,16 @@
 //! Base Button: native semantic activation and official visual state recipes.
+mod appearance;
 mod shadow;
-pub use crate::style::{Size as ButtonSize, Variant as ButtonVariant};
+pub use crate::style::{ControlColors, Size as ButtonSize, Variant as ButtonVariant};
 use crate::{
     bindings::Bindings,
     button_group::{ButtonGroupItem, ButtonGroupMember, ring_radius},
     interaction::Control,
     motion,
-    style::{ControlColors, Interaction, button_colors},
+    style::{Interaction, Style, button_colors},
     theme::{FONT_FAMILY, Theme, Tokens},
 };
+pub use appearance::{ButtonLayout, ButtonStyle, ButtonVisualState};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -23,7 +25,7 @@ use gfx_ui::{
     text::{TextAlign, TextUnderline, TextWeight, TextWrap},
     var::StateCell,
 };
-use std::rc::Rc;
+use std::{cell::Cell, rc::Rc};
 
 #[derive(Clone, Copy, Default)]
 pub struct ButtonProps<'a> {
@@ -42,6 +44,13 @@ pub struct ButtonProps<'a> {
     pub has_popup: bool,
 }
 pub(crate) type ButtonPalette = fn(Tokens, Interaction, bool, ControlColors) -> ControlColors;
+
+#[derive(Clone)]
+enum Appearance {
+    Recipe,
+    Composed(ButtonPalette),
+    Custom(Rc<dyn ButtonStyle>),
+}
 pub type ButtonHandler = Rc<dyn Fn(&mut EventCtx<Activated>) -> anyhow::Result<()>>;
 #[derive(Default)]
 pub struct ButtonEvents {
@@ -106,8 +115,27 @@ impl Button {
         props: ButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_with_palette(ctx, theme, props, events, None)
+        self.configure_appearance(ctx, theme, props, events, Appearance::Recipe)
             .map(|_| ())
+    }
+
+    /// Configure a custom style while retaining native activation, focus and Motion.
+    pub fn configure_with_style(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonProps<'_>,
+        events: ButtonEvents,
+        style: impl ButtonStyle,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_appearance(
+            ctx,
+            theme,
+            props,
+            events,
+            Appearance::Custom(Rc::new(style)),
+        )
+        .map(|_| ())
     }
 
     /// A composed button supplies its CSS palette and owns the outer press transform.
@@ -119,10 +147,23 @@ impl Button {
         events: ButtonEvents,
         palette: Option<ButtonPalette>,
     ) -> gfx_ui::errors::Result<Control> {
-        let map_colors = move |tokens, variant, state, expanded, invalid| {
-            let colors = button_colors(tokens, variant, state, expanded, invalid);
-            palette.map_or(colors, |map| map(tokens, state, invalid, colors))
-        };
+        self.configure_appearance(
+            ctx,
+            theme,
+            props,
+            events,
+            palette.map_or(Appearance::Recipe, Appearance::Composed),
+        )
+    }
+
+    fn configure_appearance(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonProps<'_>,
+        events: ButtonEvents,
+        appearance: Appearance,
+    ) -> gfx_ui::errors::Result<Control> {
         if props.label.trim().is_empty()
             && props.accessible_name.is_none_or(|s| s.trim().is_empty())
         {
@@ -144,10 +185,59 @@ impl Button {
             .variant_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.variant));
+        ctx.validate_owner(self.id())?;
+        let size = props.size;
+        let composed = matches!(appearance, Appearance::Composed(_));
+        let color_style = appearance.clone();
+        let actual_focus = StateCell::new(ctx.scene.is_focused(self.id()));
+        let map_colors =
+            move |tokens: Tokens, variant, state: Interaction, focused, expanded, invalid| {
+                let base = button_colors(tokens, variant, state, expanded, invalid);
+                match &color_style {
+                    Appearance::Recipe => base,
+                    Appearance::Composed(palette) => palette(tokens, state, invalid, base),
+                    Appearance::Custom(style) => style.colors(
+                        ButtonVisualState {
+                            variant,
+                            size,
+                            mode: tokens.mode,
+                            hovered: state.hovered,
+                            pressed: state.pressed,
+                            focused,
+                            focus_visible: state.focused,
+                            disabled: state.disabled,
+                            expanded,
+                            invalid,
+                        },
+                        base,
+                    ),
+                }
+            };
+        let leading_icon = props.leading_icon.is_some();
+        let trailing_icon = props.trailing_icon.is_some();
+        let custom_layout = matches!(&appearance, Appearance::Custom(_));
+        let map_layout = move |style: Style, radius| {
+            let base = ButtonLayout::from_recipe(
+                size,
+                style.button(size, radius),
+                leading_icon,
+                trailing_icon,
+            );
+            if let Appearance::Custom(style) = &appearance {
+                style.metrics(size, base)
+            } else {
+                base
+            }
+        };
+        let initial_layout = map_layout(theme.style.get_val(), theme.tokens.get_val().radius);
+        if custom_layout {
+            initial_layout.validate()?;
+        }
         let initial = map_colors(
             theme.tokens.get_val(),
             variant_source.get_val(),
             self.control.state.get_val(),
+            actual_focus.get_val(),
             expanded.get_val(),
             invalid.get_val(),
         );
@@ -161,7 +251,6 @@ impl Button {
             .map(|s| SvgDocument::parse(s, initial.foreground))
             .transpose()?;
         let underline = TextUnderline::new(4.0, 1.0).map_err(anyhow::Error::new)?;
-        ctx.validate_owner(self.id())?;
         // Source Button emits data-slot only; its size variant is a class, not data-size.
         self.data.as_ref().unwrap().bind(
             ctx,
@@ -184,7 +273,6 @@ impl Button {
         part.bindings.clear();
         let d = disabled.clone();
         let i = invalid.clone();
-        let actual_focus = StateCell::new(ctx.scene.is_focused(self.id()));
         let f = actual_focus.clone();
         let scope = part.bindings.cell(
             [d.dependency(), i.dependency(), f.dependency()],
@@ -208,8 +296,9 @@ impl Button {
             focus.set_if_changed(true);
             Ok(())
         });
+        let focus = actual_focus.clone();
         self.root.on_blurred(ctx, move |_| {
-            actual_focus.set_if_changed(false);
+            focus.set_if_changed(false);
             Ok(())
         });
         let tokens = theme.tokens.clone();
@@ -224,18 +313,20 @@ impl Button {
                 variant_source.dependency(),
                 invalid.dependency(),
                 expanded.dependency(),
+                actual_focus.dependency(),
             ],
             move || {
                 map_colors(
                     tokens.get_val(),
                     variant.get_val(),
                     state.get_val(),
+                    actual_focus.get_val(),
                     expanded_source.get_val(),
                     invalid_source.get_val(),
                 )
             },
         );
-        let colors = if palette.is_some() {
+        let colors = if composed {
             target.as_state().clone()
         } else {
             motion::bind(
@@ -280,13 +371,25 @@ impl Button {
             .border_color(paint(|p| p.ring));
         let tokens = theme.tokens.clone();
         let style = theme.style.clone();
-        let size = props.size;
+        let reporter = custom_layout.then(|| ctx.error_reporter());
+        let last = Cell::new(initial_layout);
         let metrics = self
             .bindings
             .cell([tokens.dependency(), style.dependency()], move || {
-                style.get_val().button(size, tokens.get_val().radius)
+                let next = map_layout(style.get_val(), tokens.get_val().radius);
+                if let Some(reporter) = &reporter {
+                    // Reject malformed live geometry before it reaches Taffy. Preserve the
+                    // last valid layout and withdraw this owner's error on recovery.
+                    if let Err(error) = next.validate() {
+                        reporter.report(error);
+                        return last.get();
+                    }
+                    reporter.clear();
+                    last.set(next);
+                }
+                next
             });
-        let metric = |pick: fn(crate::style::ButtonMetrics) -> f32| {
+        let metric = |pick: fn(ButtonLayout) -> f32| {
             let m = metrics.clone();
             self.bindings
                 .cell([m.dependency()], move || pick(m.get_val()))
@@ -301,7 +404,18 @@ impl Button {
             .flex_direction(flex_row())
             .align_items(align_center())
             .justify_content(justify_center());
-        if metrics.get_val().square {
+        if custom_layout {
+            let m = metrics.clone();
+            self.root
+                .width(&self.bindings.cell([m.dependency()], move || {
+                    let m = m.get_val();
+                    if m.square {
+                        gfx_ui::lib::taffy::Dimension::length(m.height)
+                    } else {
+                        gfx_ui::lib::taffy::Dimension::auto()
+                    }
+                }));
+        } else if initial_layout.square {
             self.root.width(&height);
         } else {
             self.root.width(gfx_ui::lib::taffy::Dimension::auto());
@@ -320,31 +434,16 @@ impl Button {
             .gap(&self.bindings.cell([m.dependency()], move || {
                 gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().gap)
             }));
-        for (leading, has_icon) in [
-            (true, props.leading_icon.is_some()),
-            (false, props.trailing_icon.is_some()),
-        ] {
-            let m = metrics.clone();
-            let padding = self.bindings.cell([m.dependency()], move || {
-                let m = m.get_val();
-                gfx_ui::lib::taffy::LengthPercentage::length(if m.square {
-                    0.0
-                } else if has_icon {
-                    if matches!(size, ButtonSize::Xs | ButtonSize::Sm) {
-                        6.0
-                    } else {
-                        8.0
-                    }
-                } else {
-                    m.padding
-                })
-            });
-            if leading {
-                self.surface.pad_left(&padding);
-            } else {
-                self.surface.pad_right(&padding);
-            }
-        }
+        let m = metrics.clone();
+        self.surface
+            .pad_left(&self.bindings.cell([m.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().padding_left)
+            }));
+        let m = metrics.clone();
+        self.surface
+            .pad_right(&self.bindings.cell([m.dependency()], move || {
+                gfx_ui::lib::taffy::LengthPercentage::length(m.get_val().padding_right)
+            }));
         let m = metrics.clone();
         let radius = self.bindings.cell([m.dependency()], move || {
             BorderRadius::all(m.get_val().radius)
@@ -424,7 +523,7 @@ impl Button {
             &theme.motion,
         );
         self.surface.opacity(&opacity);
-        if palette.is_some() {
+        if composed {
             self.root
                 .translate(gfx_ui::lib::peniko::kurbo::Affine::IDENTITY);
         } else {

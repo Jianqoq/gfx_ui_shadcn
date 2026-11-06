@@ -56,6 +56,8 @@ inline/icon-only sizes and retargetable color/opacity/pressed transitions. Real 
 browser tests assert pointer hold outside, Space vs Enter pressed visuals and popup suppression.
 The browser matrix caught dark Outline/Ghost selector precedence errors; regression tests now
 cover the actual computed styles. Failed SVG reconfiguration is atomic and covered by regression.
+Instance-local styles can override the resolved color and layout values through ButtonStyle.
+The native example and source-installed test exercise the public interface. [Custom Button styles](button-style.md)
 Button remains `in_progress`: full composition and native/browser font metrics still need review.
 
 ![Native button states](screenshots/native-buttons.png)
@@ -248,7 +250,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
-| button | in_progress | src/button.rs | 8 | 16 |
+| button | in_progress | src/button.rs | 9 | 16 |
 | calendar | pending |  | 0 | 0 |
 | card | in_progress | src/card.rs | 10 | 20 |
 | carousel | pending |  | 0 | 0 |

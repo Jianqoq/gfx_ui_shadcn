@@ -12,7 +12,8 @@
     "src/data.rs": "3b94391aeabf9dc04506e69c39f037a86a4b4b3962b7517fdda475e30934f68e",
     "src/bindings.rs": "24bb974e8f35edf67b9ca6c24ed533aded6862619fd2771a848e1229092c3ea0",
     "src/native_alias.rs": "ec75670e611a0671c97573f3597b96b8d78809d613026a168f87f5679745f4b5",
-    "src/button.rs": "2e3d13b5d84cfa16f01bf69836179787bc43a459d327d7d0abb228b9d2aa5bb1",
+    "src/button.rs": "8f13c6bfff0d86f97d41ca0f0d760e2ed188af9d07be88099fce28c30f2b8f73",
+    "src/button/appearance.rs": "c6234bf2aa3306bdd7ec4bdd10d4643f026b3e499d09c6af0dcd85b42b808665",
     "src/interaction.rs": "7ef778a7ef0ccf69812fdfb18d3d01b26cebba0d3f937cd01f7d3b88a1446832",
     "src/motion.rs": "029d304f9bb5fa462b7658aaba97accd07ff07ddbd671185de685c8a6c3b58fc",
     "src/message_scroller/button.rs": "006f3d8e7f1c2bcd7f744c1d5e5568c532810a5e17d60d81f6274e06080fe29f",
@@ -48,10 +49,10 @@
   },
   "reports": [
     {
-      "binary_sha256": "f81528677aa3d1d1443f19779186c378ec608e96ad615c478e3b3bb5bf72c2a1",
+      "binary_sha256": "b845330aaa7dea94e4b77571712ebe35ec83aa800c83762037f6c528ac6002f8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.7428990602493286,
+      "interrupted_at": 5.750096321105957,
       "mode": "light",
       "phases": [
         {
@@ -7599,10 +7600,10 @@
       "style": "nova"
     },
     {
-      "binary_sha256": "f81528677aa3d1d1443f19779186c378ec608e96ad615c478e3b3bb5bf72c2a1",
+      "binary_sha256": "b845330aaa7dea94e4b77571712ebe35ec83aa800c83762037f6c528ac6002f8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 5.775739669799805,
+      "interrupted_at": 0.5103529095649719,
       "mode": "dark",
       "phases": [
         {
@@ -15150,10 +15151,10 @@
       "style": "nova"
     },
     {
-      "binary_sha256": "f81528677aa3d1d1443f19779186c378ec608e96ad615c478e3b3bb5bf72c2a1",
+      "binary_sha256": "b845330aaa7dea94e4b77571712ebe35ec83aa800c83762037f6c528ac6002f8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.0018562152981758118,
+      "interrupted_at": 0.5755149126052856,
       "mode": "light",
       "phases": [
         {
@@ -22701,10 +22702,10 @@
       "style": "vega"
     },
     {
-      "binary_sha256": "f81528677aa3d1d1443f19779186c378ec608e96ad615c478e3b3bb5bf72c2a1",
+      "binary_sha256": "b845330aaa7dea94e4b77571712ebe35ec83aa800c83762037f6c528ac6002f8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 5.793467044830322,
+      "interrupted_at": 0.0015361474361270666,
       "mode": "dark",
       "phases": [
         {
