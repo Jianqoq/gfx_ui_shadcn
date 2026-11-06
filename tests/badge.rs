@@ -1,0 +1,303 @@
+//! Public native Badge behavior compared with the pinned installed recipe.
+#[path = "../examples/support/badge_fixture.rs"]
+mod fixture;
+#[path = "support/frames.rs"]
+mod frames;
+
+use gfx_ui_shadcn::{
+    badge::{Badge, BadgeProps, BadgeRender, BadgeRenderProps, BadgeVisualState, badge_variants},
+    gfx_ui::{
+        Color,
+        build::Widget,
+        elements::{DynChildren, Rect},
+        layout::StyleExt,
+        macros::component,
+        prelude::*,
+        testing::{settled_semantic_snapshot, with_build_context},
+    },
+    style::Style,
+    theme::{FONT_INTER, Mode, Theme, Tokens},
+};
+
+use fixture::ICON;
+use serde_json::Value;
+
+#[component(hierarchy:column { badge })]
+struct Column {
+    #[child]
+    column: Rect,
+    #[child]
+    badge: Badge,
+}
+
+#[test]
+fn label_badge_fits_its_content_in_a_stretching_column() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = Column::build(ctx).unwrap();
+        scene.column.width(px(280.0)).flex_direction(flex_column());
+        scene
+            .badge
+            .configure(
+                &Theme::default(),
+                BadgeProps {
+                    label: "Verified",
+                    icon: Some(ICON),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (320.0, 100.0)).unwrap();
+        let layout = ctx.tree.layout(scene.badge.id()).unwrap();
+        assert!(
+            layout.size.width < 100.0,
+            "stretched to {}px",
+            layout.size.width
+        );
+        assert_eq!(layout.size.height, 20.0);
+        assert_eq!((layout.padding.left, layout.padding.right), (6.0, 8.0));
+        assert_eq!(ctx.tree.size(scene.badge.icon.id()).unwrap(), (12.0, 12.0));
+
+        let before = ctx.tree.size(scene.badge.id()).unwrap();
+        assert!(
+            scene
+                .badge
+                .configure(
+                    &Theme::default(),
+                    BadgeProps {
+                        label: "This label must never replace the original",
+                        icon: Some("<svg invalid"),
+                        ..Default::default()
+                    }
+                )
+                .is_err()
+        );
+        settled_semantic_snapshot(scene.as_mut(), ctx, (320.0, 100.0)).unwrap();
+        assert_eq!(ctx.tree.size(scene.badge.id()).unwrap(), before);
+
+        ctx.remove(scene.badge.id()).unwrap();
+        assert!(
+            scene
+                .badge
+                .configure(&Theme::default(), BadgeProps::default())
+                .is_err()
+        );
+    });
+}
+
+#[test]
+fn badge_render_reconfiguration_retires_inputs_without_replacing_its_host() {
+    use gfx_ui_shadcn::gfx_ui::{semantics::SemanticRole, var::StateCell};
+
+    with_build_context(|ctx| {
+        let mut badge = BadgeRender::<Rect>::build(ctx).unwrap();
+        badge
+            .root
+            .automation_id("authored-button")
+            .semantic_role(SemanticRole::Button);
+        badge.root.interaction_handle().set_focus_target(true);
+        badge.root.on_activated(ctx, |_| Ok(()));
+        let theme = Theme::default();
+        let old = StateCell::new(true);
+        let new = StateCell::new(false);
+        let id = badge.root.id();
+        assert_eq!(badge.id(), id);
+
+        let props = |invalid| BadgeRenderProps {
+            invalid: Some(invalid),
+            ..Default::default()
+        };
+        badge.configure(ctx, &theme, props(&old)).unwrap();
+        let first = frames::idle(badge.as_mut(), ctx, (100.0, 40.0)).unwrap();
+        assert_eq!(
+            first
+                .unique_node_by_automation_id("authored-button")
+                .unwrap()
+                .invalid,
+            Some(true)
+        );
+        with_build_context(|foreign| {
+            assert!(badge.configure(foreign, &theme, props(&new)).is_err());
+        });
+        badge.configure(ctx, &theme, props(&new)).unwrap();
+        old.set(false);
+        old.set(true);
+        let second = frames::idle(badge.as_mut(), ctx, (100.0, 40.0)).unwrap();
+        let node = second
+            .unique_node_by_automation_id("authored-button")
+            .unwrap();
+        let initial_owner = first
+            .unique_node_by_automation_id("authored-button")
+            .unwrap();
+        assert_eq!(node.id, initial_owner.id);
+        assert_eq!(node.role, SemanticRole::Button);
+        assert!(node.focusable && node.invokable);
+        assert_eq!(node.invalid, Some(false));
+        new.set(true);
+        let third = frames::idle(badge.as_mut(), ctx, (100.0, 40.0)).unwrap();
+        assert_eq!(
+            third
+                .unique_node_by_automation_id("authored-button")
+                .unwrap()
+                .invalid,
+            Some(true)
+        );
+    });
+}
+
+fn oracle() -> Value {
+    serde_json::from_str(include_str!("fixtures/badge-browser.json")).unwrap()
+}
+
+fn mode(report: &Value) -> Mode {
+    if report["mode"] == "dark" {
+        Mode::Dark
+    } else {
+        Mode::Light
+    }
+}
+
+fn style(report: &Value) -> Style {
+    if report["style"] == "vega" {
+        Style::Vega
+    } else {
+        Style::Nova
+    }
+}
+
+fn assert_rgba(id: &str, property: &str, color: Color, expected: &Value) {
+    for (index, actual) in [color.r, color.g, color.b, color.a].into_iter().enumerate() {
+        let target = expected[index].as_u64().unwrap() as u8;
+        assert!(
+            actual.abs_diff(target) <= 4,
+            "{id}/{property}[{index}]: native {actual}, browser {target}"
+        );
+    }
+}
+
+#[test]
+fn badge_variant_recipes_match_browser_hover_invalid_and_focus_colors() {
+    for report in oracle()["reports"].as_array().unwrap() {
+        let tokens = Tokens::neutral(mode(report));
+        let rows = ["initial", "hover", "focus"]
+            .into_iter()
+            .flat_map(|phase| report[phase].as_array().unwrap().iter())
+            .chain(std::iter::once(&report["live"]));
+        for row in rows.filter(|row| row["slot"] == "badge") {
+            let id = row["id"].as_str().unwrap();
+            let variant = fixture::VARIANTS
+                .into_iter()
+                .find(|(name, _)| row["variant"] == *name)
+                .unwrap()
+                .1;
+            let recipe = badge_variants(variant);
+            let state = BadgeVisualState {
+                anchor: row["tag"] == "a",
+                hovered: row["hovered"].as_bool().unwrap(),
+                focus_visible: row["focusVisible"].as_bool().unwrap(),
+                invalid: row["invalid"].as_bool().unwrap(),
+            };
+            let inherited = if id == "inherited" {
+                Color::rgb(49, 92, 145)
+            } else {
+                tokens.foreground
+            };
+            let colors = recipe.colors(tokens, inherited, state);
+            for (property, color) in [
+                ("background", colors.background),
+                ("foreground", colors.foreground),
+                ("border", colors.border),
+                ("ring", colors.ring),
+            ] {
+                assert_rgba(id, property, color, &row["rgba"][property]);
+            }
+            assert_eq!(
+                recipe.underline(state.hovered),
+                row["decoration"] == "underline",
+                "{id}"
+            );
+            assert_eq!(row["variant"], recipe.data_variant());
+            let mut radius_tokens = tokens;
+            if row == &report["live"] {
+                radius_tokens.radius = 3.0;
+            }
+            let radius: f32 = row["radius"]
+                .as_str()
+                .unwrap()
+                .strip_suffix("px")
+                .unwrap()
+                .parse()
+                .unwrap();
+            assert!(
+                (recipe.radius(radius_tokens) - radius).abs() < 0.01,
+                "{id} radius"
+            );
+        }
+    }
+}
+
+#[test]
+fn badge_render_geometry_and_semantics_match_the_installed_reference() {
+    use gfx_ui_shadcn::gfx_ui::{motion::MotionPolicy, semantics::SemanticRole};
+    for report in oracle()["reports"].as_array().unwrap() {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let theme = Theme::new(mode(report), style(report));
+            theme.motion.set(MotionPolicy::Instant);
+            let mut root = DynChildren::build(ctx).unwrap();
+            let state = fixture::SceneState::new(&theme);
+            fixture::populate(root.as_mut(), ctx, &theme, &state).unwrap();
+            let initial = frames::idle(root.as_mut(), ctx, (860.0, 360.0)).unwrap();
+            for expected in report["initial"].as_array().unwrap() {
+                let id = expected["id"].as_str().unwrap();
+                let node = initial.unique_node_by_automation_id(id);
+                if expected["box"]["width"] == 0.0 && expected["box"]["height"] == 0.0 {
+                    assert!(node.is_none_or(|node| !node.visible), "{id}");
+                    continue;
+                }
+                let node = node.unwrap_or_else(|| panic!("missing visible Badge part {id}"));
+                let bounds = node.bounds;
+                for (key, actual) in [
+                    ("x", bounds.x),
+                    ("y", bounds.y),
+                    ("width", bounds.width),
+                    ("height", bounds.height),
+                ] {
+                    let target = expected["box"][key].as_f64().unwrap();
+                    assert!(
+                        (f64::from(actual) - target).abs() < 0.08,
+                        "{}/{}/{id}/{key}: native {actual}, browser {target}",
+                        report["style"],
+                        report["mode"]
+                    );
+                }
+                if expected["slot"] != "badge" {
+                    continue;
+                }
+                assert!(node.clips_children, "{id} lost its rounded clip");
+                let focusable = id.starts_with("link-") || matches!(id, "custom" | "invalid");
+                assert_eq!(node.focusable, focusable, "{id}");
+                if id.starts_with("link-") {
+                    assert_eq!(node.role, SemanticRole::Link);
+                    assert!(node.invokable && node.url.is_some());
+                }
+                assert_eq!(
+                    node.invalid,
+                    Some(expected["invalid"].as_bool().unwrap()),
+                    "{id}"
+                );
+            }
+            state.switch_live();
+            let updated = frames::idle(root.as_mut(), ctx, (860.0, 360.0)).unwrap();
+            let prior = initial.unique_node_by_automation_id("live").unwrap();
+            let next = updated.unique_node_by_automation_id("live").unwrap();
+            assert_eq!(prior.id, next.id);
+            assert_eq!(next.invalid, Some(false));
+            assert!(
+                (f64::from(next.bounds.width) - report["live"]["box"]["width"].as_f64().unwrap())
+                    .abs()
+                    < 0.03
+            );
+        });
+    }
+}

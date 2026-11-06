@@ -15,7 +15,7 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 ![Native foundation](screenshots/native-foundation.png)
 
 Known foundation gaps: remaining transition cases and system reduced-motion integration,
-Badge render and interactive composition, broader Card composition and raster cases,
+Badge style projection for arbitrary descendants, broader Card composition and raster cases,
 full form and label composition, and native/browser pixel parity still need review. Static separator roles now
 reach native accessibility, but their complete parity gate remains open. The source
 inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
@@ -108,6 +108,14 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 ![Native button states](screenshots/native-buttons.png)
 
 ![Official browser button states](screenshots/browser-buttons.png)
+
+## Badge render roots
+
+The Badge recipe applies directly to a caller's native root and retains the
+convenience label and SVG API. The Nova and Vega comparison covers six variants,
+passive, anchor and button roots, both icon edges, RTL, invalid state, unwrapped
+clipping, actual focus outlines and live padding and radius transitions.
+[Badge evidence and remaining work](badge.md)
 
 ## Ratio containers and keyboard hints
 
@@ -291,13 +299,13 @@ component to verified parity.
 | aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
-| badge | in_progress | src/badge.rs | 0 | 2 |
+| badge | in_progress | src/badge.rs | 4 | 24 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 9 | 16 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 20 | 40 |
+| card | in_progress | src/card.rs | 22 | 48 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |

@@ -1,0 +1,108 @@
+"""Compare actual native Badge geometry, input, and paint with the installed browser source."""
+import json
+import sys
+from pathlib import Path
+
+from png_pixels import read_png
+
+
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts")
+ORACLE = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("tests/fixtures/badge-browser.json")
+VARIANTS = ("default", "secondary", "destructive", "outline", "ghost", "link")
+HOVER_FRAMES = ("span-ghost", "link-default", "span-link")
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def box_delta(actual, reference):
+    return max(abs(actual[key] - value) for key, value in reference.items())
+
+
+def image_pair(stem):
+    native_size, native = read_png(ROOT / f"native-badges-{stem}.png")
+    browser_size, browser = read_png(ROOT / f"browser-badges-{stem}.png")
+    assert native_size == browser_size == (860, 360), stem
+    return native, browser
+
+
+def check_pixels(stem, points):
+    native, browser = image_pair(stem)
+    for x, y in points:
+        left, right = native(x, y), browser(x, y)
+        assert max(abs(a - b) for a, b in zip(left, right)) <= 2, (stem, x, y, left, right)
+    return len(points)
+
+
+def center(box):
+    return round(box["x"] + box["width"] / 2), round(box["y"] + box["height"] / 2)
+
+
+def underline(stem, box):
+    """A hovered Link has an added near-full-width stroke below its shaped text."""
+    rest = image_pair(stem)
+    hovered = image_pair(f"{stem}-span-link-hover")
+    rows = []
+    x = round(box["x"])
+    width = round(box["width"])
+    y = round(box["y"])
+    for before, after in zip(rest, hovered, strict=True):
+        changed = [
+            sum(before(col, row) != after(col, row) for col in range(x, x + width))
+            for row in range(y, y + round(box["height"]) + 2)
+        ]
+        assert max(changed) >= width - 2, (stem, changed)
+        rows.append(changed.index(max(changed)))
+    assert abs(rows[0] - rows[1]) <= 1, (stem, rows)
+
+
+maximum = 0.0
+boxes = samples = tabs = 0
+for report in read_json(ORACLE)["reports"]:
+    stem = f"{report['style']}-{report['mode']}"
+    reference = {row["id"]: row["box"] for row in report["initial"]}
+    actual = {row["id"]: row for row in read_json(ROOT / f"native-badges-{stem}.json")}
+    for identifier, box in reference.items():
+        if box["width"] == box["height"] == 0:
+            assert identifier not in actual, (stem, identifier)
+            continue
+        delta = box_delta(actual[identifier]["box"], box)
+        assert delta < 0.08, (stem, identifier, delta, actual[identifier]["box"], box)
+        maximum = max(maximum, delta)
+        boxes += 1
+
+    interaction = read_json(ROOT / f"native-badges-{stem}-interaction.json")
+    order = [row["id"] for row in report["focus"]]
+    width = interaction.pop("transitionWidth")
+    initial_width = actual["live"]["box"]["width"]
+    assert initial_width < width < initial_width + 2, (stem, width)
+    assert interaction == {"tab": order, "activations": 2, "sameLiveOwner": True}
+    tabs += len(order)
+    live = next(row["box"] for row in read_json(ROOT / f"native-badges-{stem}-live.json")
+                if row["id"] == "live")
+    assert box_delta(live, report["live"]["box"]) < 0.08, (stem, live, report["live"]["box"])
+
+    points = []
+    for prefix in ("span", "link"):
+        for variant in VARIANTS:
+            box = reference[f"{prefix}-{variant}"]
+            points.append((round(box["x"] + 5), center(box)[1]))
+    for identifier in ("unmarked-icon", "leading-icon", "trailing-icon", "both-start", "both-end", "rtl-icon"):
+        points.append(center(reference[identifier]))
+    clip = reference["clipped"]
+    points.extend([(round(clip["x"] - 3), center(clip)[1]),
+                   (round(clip["x"] + clip["width"] + 3), center(clip)[1])])
+    samples += check_pixels(stem, points)
+    for identifier in HOVER_FRAMES:
+        box = reference[identifier]
+        samples += check_pixels(f"{stem}-{identifier}-hover", [(round(box["x"] + 5), center(box)[1])])
+    underline(stem, reference["span-link-label"])
+    focused = reference["link-outline"]
+    x, y = center(focused)[0], round(focused["y"])
+    samples += check_pixels(f"{stem}-focus", [(x, y + offset) for offset in (-3, -2, -1, 0)])
+    x, y = round(live["x"]), round(live["y"])
+    samples += check_pixels(f"{stem}-live", [(x + dx, y + dy) for dx in range(3, 9) for dy in (0, 1)])
+
+print(f"{boxes} Badge boxes, {tabs} Tab stops, and {samples} structural paint samples match")
+print(f"Maximum layout difference {maximum:.6f}px")

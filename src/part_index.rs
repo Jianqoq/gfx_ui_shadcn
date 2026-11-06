@@ -179,6 +179,10 @@ impl<F: Family> Part<F> {
         part.bindings.attach(ctx, id)?;
         Ok(part)
     }
+    pub fn is_alive(&self) -> bool {
+        self.entry.alive.get() && self.index.strong_count() != 0
+    }
+
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.window == *ctx.tree.scope(),
