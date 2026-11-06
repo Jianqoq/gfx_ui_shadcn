@@ -3,6 +3,7 @@
 
 /reference/node_modules/
 /reference/input-otp-deps/node_modules/
+/reference/resizable-deps/node_modules/
 /reference/generated/
 /reference/dist/
 

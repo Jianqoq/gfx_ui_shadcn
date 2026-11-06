@@ -285,7 +285,7 @@ component to verified parity.
 | progress | in_progress | src/progress.rs | 4 | 3 |
 | questionnaire | pending |  | 0 | 0 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
-| resizable | pending |  | 0 | 0 |
+| resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 22 | 188 |
 | separator | in_progress | src/separator.rs | 1 | 0 |
@@ -1010,3 +1010,10 @@ for the Windows and browser comparison, including the optional translucent recip
 Navigation Menu uses a single anchored popup for typed item values, with retained and lazy
 content lifetimes. See [Navigation Menu](navigation-menu.md) for keyboard, pointer, geometry
 and Motion acceptance.
+
+## Resizable
+
+The three native parts now support constrained pane weights, explicit or implicit
+splitter targets, horizontal and vertical input, collapse, keyboard navigation,
+semantic range control, and stable-ID layout restoration. See
+[Resizable](resizable.md) for the Windows and browser evidence and open gates.

@@ -1,0 +1,7 @@
+{
+  "name": "gfx-ui-shadcn-resizable-reference",
+  "dependencies": {
+    "react-resizable-panels": "4.5.8"
+  },
+  "private": true
+}

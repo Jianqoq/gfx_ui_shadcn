@@ -62,6 +62,13 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["init", "-p", "app", "--module", "widgets"],
     ));
+    success(installed(root, &["add", "-p", "app", "resizable"]));
+    assert!(app.join("src/widgets/resizable/model/resize.rs").is_file());
+    assert!(
+        app.join("src/widgets/assets/MIT-React-Resizable-Panels.txt")
+            .is_file()
+    );
+    assert!(!app.join("src/widgets/dialog.rs").exists());
     success(installed(root, &["add", "-p", "app", "navigation-menu"]));
     assert!(
         app.join("src/widgets/navigation_menu/surface/transition.rs")
@@ -119,6 +126,14 @@ use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonSt
 use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
 use widgets::menubar::{Menubar, MenubarMenu, MenubarState};
 use widgets::navigation_menu::{NavigationMenu, NavigationMenuState};
+use widgets::resizable::{PanelLength, ResizableHandle, ResizablePanel, ResizablePanelGroup, ResizablePanelProps};
+#[component(hierarchy:group {left divider right})]
+struct NativeSplit {
+    #[child] group: ResizablePanelGroup,
+    #[child] left: ResizablePanel,
+    #[child] divider: ResizableHandle,
+    #[child] right: ResizablePanel,
+}
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
@@ -174,6 +189,15 @@ fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
         verify_transcript(ctx, &theme);
+        let mut split = NativeSplit::build(ctx).unwrap();
+        split.left.configure(ctx, ResizablePanelProps {
+            id: Some("left".into()), default_size: Some(PanelLength::Percent(35.)), ..Default::default()
+        }, Default::default()).unwrap();
+        split.divider.configure(ctx, &theme, Default::default()).unwrap();
+        settled_semantic_snapshot(split.as_mut(), ctx, (500., 250.)).unwrap();
+        assert_eq!(split.group.group_ref().get_layout()["left"], 35.);
+        split.left.panel_ref().resize(PanelLength::Percent(45.)).unwrap();
+        assert_eq!(split.group.group_ref().get_layout()["left"], 45.);
         let mut navigation = NavigationMenu::<u8, Rect>::build(ctx).unwrap();
         navigation.configure(ctx, &theme, &NavigationMenuState::default(), Default::default(), Default::default()).unwrap();
         assert!(navigation.context().select(Some(7)).unwrap());
