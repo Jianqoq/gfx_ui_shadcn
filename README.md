@@ -81,6 +81,8 @@ Native Drawer with directional swipes, snap points and nested portals. [Drawer](
 
 Native responsive Sidebar, with retained desktop menus and a mobile Sheet. [Sidebar](docs/sidebar.md)
 
+Native multi-step Questionnaire, with retained drafts and keyboard navigation. [Questionnaire](docs/questionnaire.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).

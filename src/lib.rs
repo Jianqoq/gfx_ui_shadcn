@@ -62,6 +62,7 @@ pub mod popover;
 mod popup_parts;
 pub mod progress;
 pub mod prose;
+pub mod questionnaire;
 pub mod radio_group;
 pub mod resizable;
 mod retained_collection;

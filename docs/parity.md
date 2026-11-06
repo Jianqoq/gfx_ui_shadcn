@@ -315,7 +315,7 @@ component to verified parity.
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
 | progress | in_progress | src/progress.rs | 4 | 3 |
-| questionnaire | pending |  | 0 | 0 |
+| questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |

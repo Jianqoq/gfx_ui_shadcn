@@ -118,6 +118,15 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(!app.join("src/widgets/drawer.rs").exists());
     success(installed(root, &["add", "-p", "app", "drawer"]));
     success(installed(root, &["add", "-p", "app", "sidebar"]));
+    success(installed(root, &["add", "-p", "app", "questionnaire"]));
+    assert!(
+        app.join("src/widgets/questionnaire/model/keyboard.rs")
+            .is_file()
+    );
+    assert!(
+        !app.join("src/widgets/questionnaire/model/tests.rs")
+            .exists()
+    );
     assert!(app.join("src/widgets/sidebar/panel.rs").is_file());
     assert!(app.join("src/widgets/sidebar/control/menu.rs").is_file());
     assert!(app.join("src/widgets/sheet.rs").is_file());
@@ -276,6 +285,29 @@ fn verify_sidebar(ctx: &mut BuildContext, theme: &Theme) {
     assert!(view.unique_node_by_automation_id("installed-sidebar").is_some());
     assert_eq!(ctx.tree.size(sidebar.content.id()).unwrap().0, 48.);
 }
+fn verify_questionnaire(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::questionnaire::{Questionnaire, QuestionnaireChoice, QuestionnaireChoiceProps, QuestionnaireItem, QuestionnaireItemProps};
+    let mut questionnaire = Questionnaire::build(ctx).unwrap();
+    questionnaire.configure(ctx, theme, Default::default(), Default::default()).unwrap();
+    let context = questionnaire.context();
+    let theme = theme.clone();
+    let root = context.clone();
+    questionnaire.handle().push_with::<QuestionnaireItem, _>(move |item, ctx| {
+        item.configure(ctx, &theme, &root, QuestionnaireItemProps {name: "size", ..Default::default()})?;
+        let question = item.context()?;
+        item.root.handle().push_with::<QuestionnaireChoice, _>(move |choice, ctx| {
+            choice.configure(ctx, &theme, &question, QuestionnaireChoiceProps {
+                value: "small", label: "Small", default_checked: true, ..Default::default()
+            })
+        }).map_err(anyhow::Error::new)?;
+        Ok(())
+    }).unwrap();
+    assert!((0..8).any(|_| {
+        settled_semantic_snapshot(questionnaire.as_mut(), ctx, (680., 420.)).unwrap();
+        context.snapshot().unwrap().current == 1 && context.form_data(ctx).unwrap().get("size") == Some("small")
+    }));
+    assert!(context.submit(ctx).unwrap());
+}
 struct CompactButton;
 impl ButtonStyle for CompactButton {
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
@@ -348,6 +380,7 @@ fn main() {
         verify_trace(ctx, &theme);
         verify_drawer(ctx);
         verify_sidebar(ctx, &theme);
+        verify_questionnaire(ctx, &theme);
         let mut calendar = Calendar::build(ctx).unwrap();
         let date: CalendarDate = "2025-10-20".parse().unwrap();
         let state = CalendarState::new(date);

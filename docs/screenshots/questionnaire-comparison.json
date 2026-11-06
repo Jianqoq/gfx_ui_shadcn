@@ -1,0 +1,50 @@
+{
+  "nova-light-520": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 1.0625
+  },
+  "nova-light-720": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 1.0625
+  },
+  "nova-dark-520": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 1.0625
+  },
+  "nova-dark-720": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 1.0625
+  },
+  "vega-light-520": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 0.9453125
+  },
+  "vega-light-720": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 0.9453125
+  },
+  "vega-dark-520": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 0.9453125
+  },
+  "vega-dark-720": {
+    "states": 7,
+    "bounds": 72,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 0.9453125
+  }
+}

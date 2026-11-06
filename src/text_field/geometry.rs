@@ -23,7 +23,13 @@ impl Geometry {
         let Some((vx, vy)) = e.global_pos(self.viewport) else {
             return Ok(());
         };
-        let (width, _) = e.size(self.viewport)?;
+        let (width, viewport_height) = e.size(self.viewport)?;
+        // A retained editor can be hidden during the same layout transaction that transfers
+        // focus. A collapsed viewport cannot reveal the caret; scrolling it on every retry
+        // keeps invalidating that transaction before Blur and the new focus can commit.
+        if width <= 0.0 || viewport_height <= 0.0 {
+            return Ok(());
+        }
         let Some((x, y, _, height)) = self
             .model
             .handle

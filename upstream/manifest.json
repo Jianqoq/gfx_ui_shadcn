@@ -1821,10 +1821,27 @@
         "QuestionnaireSubmit",
         "QuestionnaireTitle"
       ],
-      "native_module": null,
-      "semantic_tests": [],
-      "visual_captures": [],
-      "status": "pending",
+      "native_module": "src/questionnaire.rs",
+      "semantic_tests": [
+        "src/questionnaire/model/tests.rs",
+        "examples/questionnaire.rs",
+        "reference/capture-questionnaire.mjs",
+        "cli/tests/source_install.rs"
+      ],
+      "visual_captures": [
+        "docs/screenshots/browser-questionnaire-nova-light-720-initial.png",
+        "docs/screenshots/native-questionnaire-nova-light-720-initial.png",
+        "docs/screenshots/browser-questionnaire-nova-light-720-invalid.png",
+        "docs/screenshots/native-questionnaire-nova-light-720-invalid.png",
+        "docs/screenshots/browser-questionnaire-vega-dark-520-initial.png",
+        "docs/screenshots/native-questionnaire-vega-dark-520-initial.png",
+        "docs/screenshots/browser-questionnaire-vega-dark-520-multiple.png",
+        "docs/screenshots/native-questionnaire-vega-dark-520-multiple.png",
+        "docs/screenshots/browser-questionnaire-vega-dark-520-skipped.png",
+        "docs/screenshots/native-questionnaire-vega-dark-520-skipped.png",
+        "docs/screenshots/questionnaire-comparison.json"
+      ],
+      "status": "in_progress",
       "recipe_exports": []
     },
     {
@@ -2790,7 +2807,21 @@
     "upstream/shadcn-react-0.3.1/src/message-scroller/message-scroller.perf.browser.test.tsx": "11800f94c55f3ece102cd74b33bf5b9e60ba251980c76d9c8cfe45d32eed1a36",
     "upstream/shadcn-react-0.3.1/package.json": "9d4301659c89dd61b655b8fffca3c7bb83cb631bf51fa47fdd27b74dcc260b09",
     "upstream/shadcn-react-0.3.1/manifest.json": "8be4f5b6759dcc7ec04f4fe3e16e1417d1498fc773be07a9e6bebf14125a6aea",
-    "upstream/build/use-mobile.ts": "ba1b33c9eb6c04a7baf83f0ec0e2973e1af553d310cdfb76340f14ca6a073e4b"
+    "upstream/build/use-mobile.ts": "ba1b33c9eb6c04a7baf83f0ec0e2973e1af553d310cdfb76340f14ca6a073e4b",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/README.md": "147de80a95cc0ddfbd7291779b845cdeb8710e575d21814ab4d576e42e3eaa7b",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/collection.ts": "0f1b7a7fd5dc210e8509494ff3e9d0f3dfab485a03d3c170f41da7ec69c98279",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/components.tsx": "6da384c9dc5fc01bb8158f6ff677426b813a67593ca4e60d2fa5e63745866b79",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/context.ts": "0e088235471f6786c494c6201ab5fef382801a87aa0152cdacad44ecb3e6cdcf",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/index.ts": "5b55c09bbe9f7b9b52f3f5e4e2ff6038fa4e8a86201008a7039ec4afe42ce60f",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/questionnaire-ssr.test.tsx": "f5f889669b83675b419772a85839b8b5f33a12b3227035371df0f0bde0f5dc7d",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/questionnaire.browser.test.tsx": "fa588257838a5af6cabe9fb45da8bbfd961838feb789d5518a91a0b6e2c491d8",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/questionnaire.test.tsx": "24466183bd3b84ba867152977261a3a9354d82bd70c44e820823527541ae4a5d",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/types.ts": "839f92c6d9f4d3a82f8d7b2304c1b753ba5e2936f5427aac3ac98595b3b19e14",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-choice.ts": "74ec3ed837230ef7f0ad645448f83c627584d1a588af1685d1769a8f9fe35275",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-input.ts": "2740ce09fee5e78655443a877fbabb54714ba062926d7ca6073d205d4d8ef7f5",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-item.ts": "8c0070e384e10ac8730b046ccfb2a5ee6655524680e6a58eb807213936b92e3f",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-root.ts": "17e520e71d23ddb25d227ba705a8ae6fd109bb1397077bf5155bfca06ccb33ae",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/utils.ts": "2f2724de79d34652fb1fd89989f2adab5371902d832b093684ce1b1b93936901"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",

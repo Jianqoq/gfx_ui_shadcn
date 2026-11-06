@@ -43,6 +43,7 @@ fn key(model: &Model<String>, key: NamedKey, composing: bool) -> bool {
             key: &Key::Named(key),
             modifiers: Default::default(),
             composing,
+            repeat: false,
             value: &value,
             selection: TextSelection::default(),
         })
