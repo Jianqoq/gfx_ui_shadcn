@@ -43,6 +43,11 @@ measurement does not depend on dispatched position events, so native/offscreen l
 Groups label their actual native group. Trigger semantics expose the value and distinguish
 disabled from read-only. The retained closed popup is excluded from pointer/focus/AX participation.
 
+For application chrome, `SelectTrigger::surface_mut` and `chevron_mut` expose the visible parts
+after configuration. The stock Nova and Vega layout still applies when callers leave those
+parts alone. Surface padding and decorative glyph sizing can be customized independently of the
+native trigger's measured anchor, input handling and semantics.
+
 Content implements selected-item text alignment, viewport collision fallback, independent CSS
 available-height and positioner extents, clipped fractional scrolling and source scroll growth.
 Wheel input consumes only actual movement. Arrows advance through real, potentially nonuniform

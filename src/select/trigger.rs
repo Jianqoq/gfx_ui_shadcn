@@ -140,6 +140,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     pub fn content_mut(&mut self) -> &mut W {
         &mut self.inner.content
     }
+    /// Style the visible trigger surface after `configure`.
+    pub fn surface_mut(&mut self) -> &mut Rect {
+        &mut self.inner.surface
+    }
+    /// Style the decorative chevron after `configure`.
+    pub fn chevron_mut(&mut self) -> &mut Svg {
+        &mut self.inner.arrow
+    }
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,
@@ -327,6 +335,87 @@ crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::{
+        select::{Select, SelectEvents, SelectState},
+        style::Style,
+        theme::Mode,
+    };
+    use gfx_ui::testing::{settled_semantic_snapshot, with_build_context};
+
+    #[component(hierarchy: root { select trigger })]
+    struct TriggerFixture {
+        #[child]
+        root: Rect,
+        #[child]
+        select: Select,
+        #[child]
+        trigger: SelectTrigger<String, Rect>,
+    }
+
+    #[test]
+    fn customized_trigger_parts_keep_the_chevron_centered_and_anchor_intact() {
+        with_build_context(|ctx| {
+            let mut host = TriggerFixture::build(ctx).unwrap();
+            host.root.flex_direction(flex_column());
+            host.select
+                .configure(
+                    ctx,
+                    &SelectState::new(Some("UTC".into())),
+                    SelectEvents::default(),
+                )
+                .unwrap();
+            let select = host.select.context();
+            let props = SelectTriggerProps {
+                size: SelectSize::Sm,
+                ..Default::default()
+            };
+            for style in [Style::Nova, Style::Vega] {
+                let theme = Theme::new(Mode::Light, style);
+                host.trigger.configure(ctx, &theme, &select, props).unwrap();
+                host.trigger.width(px(113.));
+                host.trigger.content_mut().height(px(18.));
+                settled_semantic_snapshot(host.as_mut(), ctx, (200., 100.)).unwrap();
+                let trigger = host.trigger.get_base().world_bounds();
+                let chevron = host.trigger.inner.arrow.get_base().world_bounds();
+                assert_eq!(
+                    trigger.height(),
+                    if style == Style::Nova { 28. } else { 32. }
+                );
+                assert_eq!((chevron.width(), chevron.height()), (16., 16.));
+                assert_eq!(trigger.x1 - chevron.x1, 9.);
+
+                host.trigger.height(px(26.));
+                host.trigger
+                    .surface_mut()
+                    .pad_left(px(7.))
+                    .pad_right(px(8.));
+                host.trigger
+                    .chevron_mut()
+                    .width(px(14.))
+                    .height(px(14.))
+                    .pixel_snap(true);
+                settled_semantic_snapshot(host.as_mut(), ctx, (200., 100.)).unwrap();
+                let trigger = host.trigger.get_base().world_bounds();
+                let content = host.trigger.content().get_base().world_bounds();
+                let chevron = host.trigger.chevron_mut().get_base().world_bounds();
+                assert_eq!(content.x0 - trigger.x0, 8.);
+                assert_eq!(trigger.x1 - chevron.x1, 9.);
+                assert_eq!((chevron.width(), chevron.height()), (14., 14.));
+                assert_eq!(chevron.center().y, trigger.center().y);
+                assert_eq!(content.center().y, trigger.center().y);
+                assert_eq!(
+                    select.model().unwrap().anchor(),
+                    Some(crate::anchored::AnchorRect {
+                        x: trigger.x0,
+                        y: trigger.y0,
+                        width: 113.,
+                        height: 26.,
+                    }),
+                );
+            }
+        });
+    }
+
     #[test]
     fn a_hidden_trigger_withdraws_its_last_world_geometry() {
         gfx_ui::testing::with_build_context(|ctx| {
