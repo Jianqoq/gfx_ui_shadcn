@@ -78,4 +78,24 @@ executes dynamic-child composition there. Font edge rasterization remains render
 
 ![Pinned browser Kbd composition](screenshots/browser-kbd-composition-nova-light-tooltip.png)
 
+The native Command sample now consumes one generated Lucide 0.474.0 SVG shared with
+layout_parts. An incorrectly copied arc used -3 -3 instead of -3 3 and moved the upper
+loop outside its intended geometry; the SVG meet/center transform was already uniform.
+The new vector-asset regression compares the complete SVG exported by the unmodified
+Lucide component, including its path, viewBox and stroke attributes, against hash-locked sources. The real
+screenshot comparator also checks painted bounds in eight 20x10 viewports, rather
+than relying only on matching layout boxes. Those ink bounds
+now match exactly, including the 8x8 red glyph in the reported dark scene. This is an
+asset root-cause fix, with no size, stroke-width or renderer compensation.
+
+Regenerate the source oracle and shared native asset with:
+
+```text
+node reference/capture-lucide-icons.mjs
+cargo test --release --locked --features dx12 --test icon_assets
+```
+
+The canonical source snapshots and ISC license are retained with the fixture. Future
+examples should include assets/lucide/command.svg rather than retyping path data.
+
 Kbd is verified for the supported Nova/Vega profiles. Full registry status is recorded in [parity](parity.md).

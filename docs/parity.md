@@ -401,7 +401,7 @@ component to verified parity.
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 7 | 56 |
 | item | in_progress | src/item.rs | 18 | 15 |
-| kbd | verified | src/kbd.rs | 4 | 26 |
+| kbd | verified | src/kbd.rs | 5 | 26 |
 | label | in_progress | src/label.rs | 16 | 151 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |

@@ -1849,7 +1849,8 @@
         "tests/layout_parts.rs",
         "src/kbd/tests.rs",
         "tests/kbd_ui_font.rs",
-        "src/theme/typography_tests.rs"
+        "src/theme/typography_tests.rs",
+        "tests/icon_assets.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-layout-parts.png",
@@ -3541,7 +3542,11 @@
     "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-input.ts": "2740ce09fee5e78655443a877fbabb54714ba062926d7ca6073d205d4d8ef7f5",
     "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-item.ts": "8c0070e384e10ac8730b046ccfb2a5ee6655524680e6a58eb807213936b92e3f",
     "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-root.ts": "17e520e71d23ddb25d227ba705a8ae6fd109bb1397077bf5155bfca06ccb33ae",
-    "upstream/shadcn-react-0.3.1/src/questionnaire/utils.ts": "2f2724de79d34652fb1fd89989f2adab5371902d832b093684ce1b1b93936901"
+    "upstream/shadcn-react-0.3.1/src/questionnaire/utils.ts": "2f2724de79d34652fb1fd89989f2adab5371902d832b093684ce1b1b93936901",
+    "upstream/lucide/command.js": "dd240303cb2f0f77fa2e0beb2e83e962cb5aca0501b01b9d27fab59c591502dd",
+    "upstream/lucide/defaultAttributes.js": "c7cb1ff3f6c5458f44de895f4b77f3d20375a79ac6c8d15c0bf183389b6711c8",
+    "tests/fixtures/lucide-icons.json": "1baa89cca5c61d5d90aa39cdb7c10b823f5829106c34a23cb76de5824f900f59",
+    "assets/lucide/LICENSE": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",
