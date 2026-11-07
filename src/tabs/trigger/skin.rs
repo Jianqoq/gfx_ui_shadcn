@@ -155,12 +155,12 @@ pub(super) fn bind<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .surface
         .border_color(scope.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
     let c = colors.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         surface.id(),
         scope.value([c.dependency()], move || TextStyle {
             color: Some(Brush::Solid(c.get_val().foreground)),
             font_size: Some(14.0),
-            line_height: Some(20.0),
+            line_height: Some(20.0.into()),
             weight: Some(TextWeight(500)),
             ..Default::default()
         }),

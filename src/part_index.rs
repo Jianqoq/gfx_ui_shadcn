@@ -129,6 +129,7 @@ pub(crate) struct Part<F: Family> {
     index: Weak<Index<F>>,
     entry: Rc<Entry<F>>,
     window: LayoutTreeScope,
+    consumed_layout_facts: Option<Rc<Cell<Option<F::Facts>>>>,
     pub bindings: Bindings,
 }
 impl<F: Family> Drop for Part<F> {
@@ -166,6 +167,7 @@ impl<F: Family> Part<F> {
             index,
             entry,
             window: ctx.tree.scope().clone(),
+            consumed_layout_facts: None,
             bindings: Bindings::default(),
         };
         let retirement = Retirement {
@@ -179,6 +181,10 @@ impl<F: Family> Part<F> {
         part.bindings.attach(ctx, id)?;
         Ok(part)
     }
+    pub fn is_alive(&self) -> bool {
+        self.entry.alive.get() && self.index.strong_count() != 0
+    }
+
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.window == *ctx.tree.scope(),
@@ -192,12 +198,46 @@ impl<F: Family> Part<F> {
         );
         Ok(())
     }
+    pub fn verify_layout_inputs(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.validate(ctx)?;
+        if self.consumed_layout_facts.is_some() {
+            return Ok(());
+        }
+        let consumed = Rc::new(Cell::new(None));
+        let state = Rc::downgrade(&consumed);
+        let entry = Rc::downgrade(&self.entry);
+        let index = self.index.clone();
+        ctx.on_layout_inputs_prepared(self.entry.id, move |ctx| {
+            let (Some(consumed), Some(entry), Some(index)) =
+                (state.upgrade(), entry.upgrade(), index.upgrade())
+            else {
+                return Ok(false);
+            };
+            if !entry.alive.get() {
+                return Ok(false);
+            }
+            index.refresh(ctx)?;
+            let current = entry.facts.get_val();
+            // A sibling may already have published new facts after this owner prepared.
+            // Compare against what its layout actually consumed, rather than this refresh alone.
+            Ok(consumed
+                .replace(Some(current))
+                .is_some_and(|value| value != current))
+        })?;
+        self.consumed_layout_facts = Some(consumed);
+        Ok(())
+    }
+
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
         self.index
             .upgrade()
             .ok_or_else(|| anyhow::anyhow!("{} window has retired", F::NAME))?
-            .refresh(ctx)
+            .refresh(ctx)?;
+        if let Some(consumed) = &self.consumed_layout_facts {
+            consumed.set(Some(self.entry.facts.get_val()));
+        }
+        Ok(())
     }
     pub fn reading(&self) -> Reading<F> {
         Reading {

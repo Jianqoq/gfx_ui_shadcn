@@ -1,0 +1,77 @@
+# Native Sonner
+
+The pinned shadcn Base registry exports `Toaster` from its Sonner wrapper. The native
+component renders directly on gfx_ui and exposes a Sonner manager. Install it with
+`cargo gfx-ui-shadcn add sonner`.
+
+```rust
+use gfx_ui_shadcn::sonner::{SonnerOptions, ToasterProps, toast};
+
+toaster.configure(ctx, &theme, None, ToasterProps::default())?;
+let id = toast().success(
+    "Replay saved",
+    SonnerOptions {
+        description: Some("Historical data is ready.".into()),
+        ..Default::default()
+    },
+);
+```
+
+Pass a `SonnerManager` for an independent event source. Set a Toaster ID and a
+matching notification `toaster_id` to route notices. `Toaster::entries` observes the
+currently mounted active rows. The manager also exposes current notifications and
+history. A same-ID update retains its row and insertion order. Once a row closes,
+reusing its ID creates a fresh row, with its own async and close identity. Entry observers
+may publish during manager replacement. Their callbacks run after the row borrow ends.
+
+## Geometry and input
+
+- Sonner 2.0.7 uses a 356 px desktop column with a 24 px inset and a 14 px gap. At
+  widths through 600 px the layout switches to its mobile offset. The same pinned
+  mobile RTL position calculations can overlap the left and center columns.
+- The stack scales older cards around their centers when collapsed and keeps their
+  own measured heights for expansion. Rows above the visible limit retain their
+  data and become eligible when newer entries retire.
+- Windows resolves the reference's system font to Segoe UI. The 13 px title uses its
+  semibold face and the description uses regular weight. The wrapper supplies the
+  theme's popover tokens and radius. Rich colors follow Sonner's state palettes.
+- The Toaster reserves one native frame callback for the earliest expiry or removal.
+  Hover, pointer interaction and an explicit host suspension retain the remaining
+  time. Geometry changes request the renderer's coalesced hit refresh. The transform
+  binding alone only updates paint. Refreshing the real hit path lets an entering toast
+  suspend expiry under a stationary pointer. An always-expanded presentation still has
+  a running timer.
+- Motion owns the authored 400 ms transitions, 200 ms swipe exit and focus effects.
+  Sonner's 200 ms row retirement applies independently of reduced motion. The focus
+  ring is paint-only, including over the close circle and action controls.
+- Alt+T expands and focuses the list. Escape collapses it without dismissing a row.
+  The action handler can keep a notification open. Cancel closes after its handler,
+  while automatic expiry and explicit dismissal have distinct callbacks.
+- `SonnerManager::custom` mounts a caller-owned native widget using a dynamic child
+  transaction. `SonnerManager::promise` returns a task to poll on the UI thread.
+  A stale task cannot publish into a replaced notification.
+
+## Verification
+
+`node reference/capture-sonner.mjs` uses the hash-pinned wrapper and the Sonner 2.0.7
+and next-themes 0.4.6 browser dependencies from a separate reference lock. Run
+`npm ci --prefix reference/sonner-deps --legacy-peer-deps` before capturing. The base
+reference lock retains the exact bytes used by prior captures. The Sonner reference
+checks close, promotion, an action that keeps the notice, Cancel, Escape, swipe
+and hover expiry. `examples/sonner.rs` drives the corresponding real DX12 windows.
+Set `SHADCN_CAPTURE=1` and `SHADCN_SONNER=nova-light-820`. The
+`SHADCN_SONNER_PLACEMENT=1` pass covers the RTL multi-position layout and rich
+colors. `SHADCN_SONNER_MOTION=1` verifies the live transitions and loader lifetime.
+The settled matrix covers 72 states and 480 row and part bounds with a maximum observed
+coordinate difference of 0.02149 px.
+
+[Native screenshot](screenshots/native-sonner-nova-light-820-updated.png) ·
+[Chromium screenshot](screenshots/browser-sonner-nova-light-820-updated.png) ·
+[Comparison data](screenshots/sonner-comparison.json)
+
+The remaining review covers custom icon and style overrides, intrinsic sizing of arbitrary
+unstyled content, touch, operating-system window visibility integration and assistive live
+announcements. RTL aligns the native blocks and controls. Terminal punctuation in Latin
+text still uses native paragraph direction, so its visual position can differ from Chromium.
+Final removal currently restores the last native control after pointer
+actions, while the browser fixture leaves focus on the document in that sequence.

@@ -1,0 +1,164 @@
+use super::{Case, scene::EVENTS};
+use gfx_ui_shadcn::{
+    direction::Direction,
+    gfx_ui::{
+        automation::UiAutomation,
+        input::{Key, ModifiersState, MouseButton, NamedKey},
+    },
+    navigation_menu::Orientation,
+};
+use serde_json::{Value, json};
+use std::time::Duration;
+
+async fn key(ui: &UiAutomation, key: NamedKey) -> anyhow::Result<()> {
+    Ok(ui.press_key(Key::Named(key)).await?)
+}
+async fn point(ui: &UiAutomation, id: &str) -> anyhow::Result<(f32, f32)> {
+    ui.find_by_id(id)
+        .await?
+        .snapshot()
+        .await?
+        .bounds
+        .center()
+        .ok_or_else(|| anyhow::anyhow!("missing navigation target {id}"))
+}
+async fn record(
+    ui: &UiAutomation,
+    phases: &mut Vec<Value>,
+    case: &Case,
+    phase: &str,
+) -> anyhow::Result<()> {
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let focus = snapshot
+        .nodes
+        .iter()
+        .find(|node| node.focused)
+        .and_then(|node| node.automation_id.as_deref());
+    let nodes: Vec<_> = snapshot.nodes.iter().filter_map(|node| {
+        let id = node.automation_id.as_deref()?;
+        let b = node.bounds;
+        Some(json!({
+            "id":id, "role":format!("{:?}",node.role), "expanded":node.expanded,
+            "current":node.current_page, "disabled":node.disabled, "visible":node.visible,
+            "focusable":node.focusable, "invokable":node.invokable,
+            "controls":node.controls.first().and_then(|id|snapshot.node(*id)).and_then(|n|n.automation_id.as_deref()),
+            "box":{"x":b.x,"y":b.y,"width":b.width,"height":b.height},
+        }))
+    }).collect();
+    phases.push(json!({ "phase":phase, "focus":focus, "nodes":nodes,
+        "events":&*EVENTS.lock().expect("navigation journal"),
+    }));
+    if case.direction == Direction::Ltr
+        && case.orientation == Orientation::Horizontal
+        && !case.edge
+        && matches!(phase, "keyboard-open" | "hover-switch")
+    {
+        ui.screenshot_full().await?.save(format!(
+            "artifacts/native-navigation-menu-{}-{}-{phase}.png",
+            case.style, case.mode
+        ))?;
+    }
+    Ok(())
+}
+
+async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> anyhow::Result<()> {
+    ui.wait_for_id("explore").visible().await?;
+    let vertical = case.orientation == Orientation::Vertical;
+    let rtl = case.direction == Direction::Rtl;
+    let next = if vertical {
+        NamedKey::ArrowDown
+    } else if rtl {
+        NamedKey::ArrowLeft
+    } else {
+        NamedKey::ArrowRight
+    };
+    let previous = if vertical {
+        NamedKey::ArrowUp
+    } else if rtl {
+        NamedKey::ArrowRight
+    } else {
+        NamedKey::ArrowLeft
+    };
+    let open = if vertical {
+        NamedKey::ArrowRight
+    } else {
+        NamedKey::ArrowDown
+    };
+    record(ui, phases, case, "closed").await?;
+    ui.find_by_id("before").await?.focus().await?;
+    key(ui, NamedKey::Tab).await?;
+    record(ui, phases, case, "tab").await?;
+    for phase in ["next", "skip-disabled", "no-wrap"] {
+        key(ui, next).await?;
+        record(ui, phases, case, phase).await?;
+    }
+    key(ui, NamedKey::Home).await?;
+    record(ui, phases, case, "home").await?;
+    key(ui, previous).await?;
+    key(ui, previous).await?;
+    key(ui, open).await?;
+    record(ui, phases, case, "keyboard-open").await?;
+    key(ui, NamedKey::ArrowDown).await?;
+    record(ui, phases, case, "content-next").await?;
+    key(ui, NamedKey::Escape).await?;
+    record(ui, phases, case, "escape").await?;
+    key(ui, NamedKey::Tab).await?;
+    record(ui, phases, case, "tab-next-trigger").await?;
+    key(ui, open).await?;
+    record(ui, phases, case, "guide-keyboard-open").await?;
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    key(ui, NamedKey::Tab).await?;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    record(ui, phases, case, "back-to-trigger").await?;
+    for phase in [
+        "tab-into-popup",
+        "tab-second-link",
+        "tab-third-link",
+        "tab-next-item",
+    ] {
+        key(ui, NamedKey::Tab).await?;
+        record(ui, phases, case, phase).await?;
+    }
+    ui.find_by_id("after").await?.focus().await?;
+    record(ui, phases, case, "focus-out").await?;
+    let explore = point(ui, "explore").await?;
+    ui.move_mouse(explore).await?;
+    std::thread::sleep(Duration::from_millis(75));
+    record(ui, phases, case, "hover-open").await?;
+    if !vertical {
+        ui.click(explore, MouseButton::Left).await?;
+        record(ui, phases, case, "patient-click").await?;
+        let guide = point(ui, "guides").await?;
+        ui.move_mouse(guide).await?;
+        record(ui, phases, case, "hover-switch").await?;
+        ui.move_mouse((guide.0, guide.1 + 22.0)).await?;
+        ui.move_mouse(point(ui, "start").await?).await?;
+        record(ui, phases, case, "hover-bridge").await?;
+        ui.click(point(ui, "releases").await?, MouseButton::Left)
+            .await?;
+        record(ui, phases, case, "link-stays-open").await?;
+        ui.click(point(ui, "examples").await?, MouseButton::Left)
+            .await?;
+        record(ui, phases, case, "link-closes").await?;
+        ui.move_mouse(explore).await?;
+        std::thread::sleep(Duration::from_millis(75));
+        ui.invoke_command("navigation.grow").await?;
+        record(ui, phases, case, "content-resized").await?;
+        ui.click(point(ui, "after").await?, MouseButton::Left)
+            .await?;
+        record(ui, phases, case, "outside-press").await?;
+    }
+    Ok(())
+}
+
+pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    let case = Case::current();
+    let mut phases = Vec::new();
+    let result = exercise(&ui, &case, &mut phases).await;
+    std::fs::write(
+        format!("artifacts/native-navigation-menu-{}.json", case.key()),
+        serde_json::to_vec_pretty(&phases)?,
+    )?;
+    result
+}

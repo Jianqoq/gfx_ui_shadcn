@@ -1,0 +1,194 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "target": "First",
+          "focused": [
+            "Second"
+          ]
+        },
+        {
+          "phase": "reordered",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "inserted",
+          "target": "Inserted",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "removed",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "restored",
+          "target": "First",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "target": "First",
+          "focused": []
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "target": "First",
+          "focused": [
+            "Second"
+          ]
+        },
+        {
+          "phase": "reordered",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "inserted",
+          "target": "Inserted",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "removed",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "restored",
+          "target": "First",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "target": "First",
+          "focused": []
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "target": "First",
+          "focused": [
+            "Second"
+          ]
+        },
+        {
+          "phase": "reordered",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "inserted",
+          "target": "Inserted",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "removed",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "restored",
+          "target": "First",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "target": "First",
+          "focused": []
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "target": "First",
+          "focused": [
+            "Second"
+          ]
+        },
+        {
+          "phase": "reordered",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "inserted",
+          "target": "Inserted",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "removed",
+          "target": "Second",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "restored",
+          "target": "First",
+          "focused": [
+            "First"
+          ]
+        },
+        {
+          "phase": "disabled",
+          "target": "First",
+          "focused": []
+        }
+      ]
+    }
+  ]
+}

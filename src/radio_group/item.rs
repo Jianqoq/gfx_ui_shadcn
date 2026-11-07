@@ -62,6 +62,8 @@ pub struct RadioGroupItem<T: Clone + PartialEq + 'static = String> {
 }
 impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.bindings.attach(ctx, self.id())?;
         self.member.mount(self.root.as_ref(), ctx)
     }

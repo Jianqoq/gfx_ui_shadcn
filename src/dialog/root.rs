@@ -266,7 +266,10 @@ impl<P: Clone + 'static> Dialog<P> {
             host,
         } = config;
         self.model.0.kind.set(behavior);
-        if behavior != super::PopupKind::Dialog {
+        if !matches!(
+            behavior,
+            super::PopupKind::Dialog | super::PopupKind::Drawer
+        ) {
             self.model.init_hover(ctx, self.id())?;
         }
         if behavior.passive() {
@@ -385,14 +388,8 @@ impl<P: Clone + 'static> Dialog<P> {
                             Ok(())
                         })?;
                         let dismissed = context.clone();
-                        content.panel().on_dismiss_requested(ctx, move |e| {
-                            let model = dismissed.model()?;
-                            let Some(reason) =
-                                model.dismiss_reason(e.event.source, e.focused_element())
-                            else {
-                                return Ok(());
-                            };
-                            model.request_dismiss(reason)
+                        content.panel().on_dismiss_requested(ctx, move |event| {
+                            dismissed.dismiss_from_event(event)
                         });
                         let outside = context.clone();
                         if let Some(backdrop) = content.backdrop() {

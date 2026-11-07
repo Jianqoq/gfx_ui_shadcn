@@ -344,9 +344,14 @@ fn reason(reason: DialogChangeReason) -> &'static str {
         DialogChangeReason::Disabled => "disabled",
         DialogChangeReason::EscapeKey => "escape-key",
         DialogChangeReason::ClosePress => "close-press",
+        DialogChangeReason::Swipe => "swipe",
         DialogChangeReason::OutsidePress => "outside-press",
         DialogChangeReason::FocusOut => "focus-out",
         DialogChangeReason::ImperativeAction => "imperative-action",
+        DialogChangeReason::ListNavigation => "list-navigation",
+        DialogChangeReason::SiblingOpen => "sibling-open",
+        DialogChangeReason::CancelOpen => "cancel-open",
+        DialogChangeReason::ItemPress => "item-press",
         DialogChangeReason::None => "none",
     }
 }

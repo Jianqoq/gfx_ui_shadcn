@@ -70,7 +70,7 @@ pub(super) fn apply(
             ),
         ]
     }));
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         popup.id(),
         theme.tokens.map_state(|t| gfx_ui::text::TextStyle {
             family: Some(crate::theme::FONT_FAMILY),

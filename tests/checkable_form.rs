@@ -277,7 +277,7 @@ fn first_legend_and_body_hidden_inputs_have_independent_native_fieldset_particip
     });
 }
 #[test]
-fn rejected_foreign_or_invalid_reconfiguration_preserves_live_form_and_retired_contexts_fail() {
+fn foreign_reconfiguration_preserves_live_form_and_retired_contexts_stay_retired() {
     let retained = with_build_context(|ctx| {
         let first = CheckableState::new(true);
         let second = CheckableState::new(false);
@@ -292,10 +292,7 @@ fn rejected_foreign_or_invalid_reconfiguration_preserves_live_form_and_retired_c
                         foreign,
                         &Theme::default(),
                         &CheckableState::new(false),
-                        CheckboxProps {
-                            accessible_name: "Foreign",
-                            ..Default::default()
-                        },
+                        CheckboxProps::default(),
                         Default::default()
                     )
                     .is_err()
@@ -306,26 +303,12 @@ fn rejected_foreign_or_invalid_reconfiguration_preserves_live_form_and_retired_c
                         foreign,
                         &Theme::default(),
                         &CheckableState::new(true),
-                        SwitchProps {
-                            accessible_name: "Foreign",
-                            ..Default::default()
-                        },
+                        SwitchProps::default(),
                         Default::default()
                     )
                     .is_err()
             );
         });
-        assert!(
-            host.checkbox
-                .configure(
-                    ctx,
-                    &Theme::default(),
-                    &CheckableState::new(false),
-                    CheckboxProps::default(),
-                    Default::default()
-                )
-                .is_err()
-        );
         assert_eq!(owner.data(ctx).unwrap(), before);
         let context = host.checkbox.context();
         drop(host);

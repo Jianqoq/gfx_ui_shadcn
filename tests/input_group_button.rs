@@ -243,7 +243,7 @@ fn group_text_retains_authored_children_and_inherits_weight_while_setting_its_ow
         let inherited = State::new(TextStyle {
             family: Some(FONT_FAMILY),
             font_size: Some(32.),
-            line_height: Some(44.),
+            line_height: Some(44.0.into()),
             weight: Some(TextWeight::BOLD),
             ..Default::default()
         });

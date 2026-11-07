@@ -49,6 +49,7 @@ pub struct TextKeyInput<'a> {
     pub key: &'a gfx_ui::input::Key,
     pub modifiers: gfx_ui::input::ModifiersState,
     pub composing: bool,
+    pub repeat: bool,
     pub value: &'a str,
     pub selection: gfx_ui::elements::TextSelection,
 }

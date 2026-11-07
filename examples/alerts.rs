@@ -8,12 +8,14 @@ use gfx_ui_shadcn::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
-        elements::{DynSlot, Rect, Text},
+        elements::{DynSlot, Rect, Svg, Text},
         layout::StyleExt,
+        lib::taffy::Dimension,
         macros::{app, component},
         motion::MotionPolicy,
         prelude::*,
         text::TextWeight,
+        var::{StateCell, batch},
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
@@ -95,6 +97,42 @@ impl Notice {
         Ok(())
     }
 }
+#[component(hierarchy:root {artwork title description})]
+struct AuthoredNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    artwork: Svg,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    description: AlertDescription,
+}
+impl AuthoredNotice {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        prefix: &str,
+    ) -> anyhow::Result<()> {
+        self.root
+            .configure(theme, &AlertState::default(), AlertProps::default())?;
+        self.root
+            .automation_id(format!("{prefix}-alert-icon").as_str());
+        self.artwork.data(ICON)?;
+        self.artwork
+            .automation_id(format!("{prefix}-alert-icon-artwork").as_str());
+        let scope = self.root.context().clone();
+        self.title
+            .configure(ctx, &scope, "Scheduled report ready")?;
+        self.title
+            .automation_id(format!("{prefix}-alert-icon-title").as_str());
+        self.description
+            .configure(ctx, &scope, "Your report is ready to download.")?;
+        Ok(())
+    }
+}
+
 #[component(hierarchy:root {heading icon plain title description error action wrap toggle})]
 struct Panel {
     #[child]
@@ -102,7 +140,7 @@ struct Panel {
     #[child]
     heading: Text,
     #[child]
-    icon: Notice,
+    icon: AuthoredNotice,
     #[child]
     plain: Notice,
     #[child]
@@ -148,15 +186,11 @@ impl Panel {
         let normal = AlertState::default();
         let error = AlertState::default();
         error.variant.set(AlertVariant::Destructive);
+        self.icon.configure(ctx, &theme, prefix)?;
+        let icon_width = StateCell::new(Dimension::auto());
+        let icon_height = StateCell::new(Dimension::auto());
+        self.icon.artwork.width(&icon_width).height(&icon_height);
         for (notice, title, description, icon, state, name) in [
-            (
-                &mut self.icon,
-                "Scheduled report ready",
-                "Your report is ready to download.",
-                true,
-                &normal,
-                "icon",
-            ),
             (
                 &mut self.plain,
                 "Connection restored",
@@ -226,10 +260,16 @@ impl Panel {
                 ..Default::default()
             },
             ButtonEvents::new(move |_| {
-                variant.set(if variant.get_val() == AlertVariant::Destructive {
-                    AlertVariant::Default
-                } else {
-                    AlertVariant::Destructive
+                batch(|| {
+                    let [width, height] = if variant.get_val() == AlertVariant::Destructive {
+                        variant.set(AlertVariant::Default);
+                        [Dimension::length(20.0), Dimension::length(18.0)]
+                    } else {
+                        variant.set(AlertVariant::Destructive);
+                        [Dimension::auto(), Dimension::auto()]
+                    };
+                    icon_width.set(width);
+                    icon_height.set(height);
                 });
                 Ok(())
             }),
@@ -294,6 +334,34 @@ fn main() -> anyhow::Result<()> {
                         .await?;
                     ui.move_mouse((1020.0, 720.0)).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
+                    let authored = ui.find_by_id("light-alert-icon-artwork").await?;
+                    let authored_title = ui.find_by_id("light-alert-icon-title").await?;
+                    let owner = ui
+                        .find_by_id("light-alert-icon")
+                        .await?
+                        .snapshot()
+                        .await?
+                        .bounds;
+                    let initial_artwork = authored.snapshot().await?;
+                    let initial = initial_artwork.bounds;
+                    let nova = suffix.is_empty();
+                    assert_eq!(
+                        (
+                            initial.x - owner.x,
+                            initial.y - owner.y,
+                            initial.width,
+                            initial.height
+                        ),
+                        if nova {
+                            (11.0, 11.0, 16.0, 16.0)
+                        } else {
+                            (17.0, 15.0, 16.0, 16.0)
+                        }
+                    );
+                    assert_eq!(
+                        authored_title.snapshot().await?.bounds.x - owner.x,
+                        if nova { 35.0 } else { 43.0 }
+                    );
                     let current = ui.find_by_id("light-alert-action-title").await?;
                     let old = current.snapshot().await?;
                     assert_eq!(
@@ -310,6 +378,13 @@ fn main() -> anyhow::Result<()> {
                         .await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     assert!(ui.find_by_id("light-alert-action-dismiss").await.is_err());
+                    let resized = authored.snapshot().await?;
+                    assert_eq!(resized.id, initial_artwork.id);
+                    assert_eq!((resized.bounds.width, resized.bounds.height), (20.0, 18.0));
+                    assert_eq!(
+                        authored_title.snapshot().await?.bounds.x - owner.x,
+                        if nova { 39.0 } else { 47.0 }
+                    );
                     let next = current.snapshot().await?;
                     assert_eq!(old.id, next.id);
                     assert_eq!(

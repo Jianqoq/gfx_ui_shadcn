@@ -41,11 +41,11 @@ pub(super) fn apply(
                     flex_row()
                 }
             }));
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.),
-                    line_height: Some(20.),
+                    line_height: Some(20.0.into()),
                     ..Default::default()
                 },
             )?;
@@ -72,7 +72,7 @@ pub(super) fn apply(
                 .min_width(px(0.))
                 .flex_direction(flex_column())
                 .gap(px(10.));
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 TextStyle {
                     wrap: Some(TextWrap::WordOrGlyph),
@@ -103,11 +103,11 @@ pub(super) fn apply(
                 }));
             }
             let t = theme.tokens.clone();
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 bindings.value([t.dependency()], move || TextStyle {
                     font_size: Some(12.),
-                    line_height: Some(16.),
+                    line_height: Some(16.0.into()),
                     weight: Some(TextWeight::MEDIUM),
                     color: Some(Brush::Solid(t.get_val().muted_foreground)),
                     ..Default::default()

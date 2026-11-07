@@ -1,0 +1,203 @@
+use super::{Case, scene::READING};
+use gfx_ui_shadcn::gfx_ui::{
+    automation::UiAutomation,
+    input::{Key, NamedKey},
+    semantics::{AutomationValue, SemanticRole},
+};
+use serde_json::{Value, json};
+use std::time::Duration;
+
+async fn key(ui: &UiAutomation, key: NamedKey) -> anyhow::Result<()> {
+    ui.press_key(Key::Named(key)).await?;
+    Ok(())
+}
+async fn focus(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
+    ui.find_by_id(id).await?.focus().await?;
+    ui.wait_for_id(id).focused(true).await?;
+    Ok(())
+}
+async fn click(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
+    ui.find_by_id(id).await?.click().await?;
+    Ok(())
+}
+async fn choose(ui: &UiAutomation, id: &str, name: &str) -> anyhow::Result<Value> {
+    click(ui, id).await?;
+    ui.wait_for_name(name).visible().await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let owner = snapshot.unique_node_by_automation_id(id).unwrap();
+    let popup = owner
+        .children
+        .iter()
+        .filter_map(|&id| snapshot.node(id))
+        .find(|node| node.role == SemanticRole::MenuListPopup)
+        .unwrap();
+    let choices = popup
+        .children
+        .iter()
+        .filter_map(|&id| snapshot.node(id))
+        .map(|node| json!([node.name, node.disabled]))
+        .collect::<Vec<_>>();
+    ui.find_by_name(name).await?.click().await?;
+    Ok(json!(choices))
+}
+
+async fn record(
+    ui: &UiAutomation,
+    phases: &mut Vec<Value>,
+    case: &Case,
+    phase: &str,
+    screenshot: bool,
+) -> anyhow::Result<()> {
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    ui.invoke_command("calendar.read").await?;
+    let reading = READING
+        .lock()
+        .unwrap()
+        .take()
+        .expect("native calendar reading");
+    let snapshot = ui.semantics_snapshot().await?;
+    let focused = snapshot
+        .nodes
+        .iter()
+        .find(|n| n.focused)
+        .and_then(|n| n.automation_id.as_deref());
+    let nodes: Vec<_> = snapshot.nodes.iter().filter_map(|n| {
+        let id = n.automation_id.as_deref()?;
+        if !n.visible {
+            return None;
+        }
+        let bounds = n.bounds;
+        let value = match n.value.as_ref() {
+            Some(AutomationValue::Text(text)) => Some(text.as_str()),
+            _ => None,
+        };
+        Some(json!({
+            "id":id, "name":n.name, "value":value, "selected":n.selected, "disabled":n.disabled,
+            "role":format!("{:?}", n.role), "box":{"x":bounds.x,"y":bounds.y,"width":bounds.width,"height":bounds.height},
+        }))
+    }).collect();
+    anyhow::ensure!(
+        snapshot
+            .nodes
+            .iter()
+            .any(|n| n.role == SemanticRole::Grid && n.visible),
+        "Calendar grid missing"
+    );
+    phases.push(json!({"phase":phase, "nodes":nodes, "focus":focused, "state":reading}));
+    if screenshot {
+        ui.screenshot_full().await?.save(format!(
+            "artifacts/native-calendar-{}-{phase}.png",
+            case.key()
+        ))?;
+    }
+    Ok(())
+}
+
+pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    let case = Case::current();
+    let mut phases = Vec::new();
+    macro_rules! record {
+        ($phase:literal, $image:expr) => {
+            record(&ui, &mut phases, &case, $phase, $image).await?
+        };
+    }
+    ui.wait_for_id("month-0.grid").visible().await?;
+    if case.kind == "rtl" {
+        ui.wait_for_id("month-1.day-2026-01-13")
+            .focused(true)
+            .await?;
+    }
+    record!("initial", true);
+    match case.kind.as_str() {
+        "single" => {
+            focus(&ui, "month-0.day-2025-10-20").await?;
+            record!("selected-focus", false);
+            key(&ui, NamedKey::ArrowRight).await?;
+            record!("next-day", false);
+            key(&ui, NamedKey::Enter).await?;
+            record!("select", true);
+            key(&ui, NamedKey::Enter).await?;
+            record!("clear", false);
+            focus(&ui, "month-0.day-2025-10-24").await?;
+            key(&ui, NamedKey::ArrowRight).await?;
+            record!("skip-weekend", false);
+            key(&ui, NamedKey::PageDown).await?;
+            record!("next-month-key", true);
+            click(&ui, "previous").await?;
+            record!("previous-button", false);
+            click(&ui, "next").await?;
+            record!("next-button", false);
+            // February and March start on the same weekday in 2026. The 10th
+            // keeps its physical slot, so a key must still transfer logical focus.
+            ui.invoke_command("calendar.start-focus-test").await?;
+            focus(&ui, "month-0.day-2026-02-10").await?;
+            key(&ui, NamedKey::PageDown).await?;
+            ui.wait_for_id("month-0.day-2026-03-10")
+                .focused(true)
+                .await?;
+            key(&ui, NamedKey::Enter).await?;
+            anyhow::ensure!(
+                ui.find_by_id("month-0.cell-2026-03-10")
+                    .await?
+                    .snapshot()
+                    .await?
+                    .selected
+                    == Some(true)
+            );
+            ui.invoke_command("calendar.jump-focus-test").await?;
+            ui.wait_for_id("month-0.day-2026-04-10").visible().await?;
+            let snapshot = ui.semantics_snapshot().await?;
+            anyhow::ensure!(snapshot.nodes.iter().all(|node| !node.focused));
+        }
+        "range" => {
+            click(&ui, "month-0.day-2025-10-12").await?;
+            record!("restart", false);
+            click(&ui, "month-0.day-2025-10-16").await?;
+            record!("exclude", false);
+            click(&ui, "month-0.day-2025-10-19").await?;
+            record!("complete", true);
+            let point = ui
+                .find_by_id("month-0.day-2025-10-20")
+                .await?
+                .snapshot()
+                .await?
+                .bounds
+                .center()
+                .unwrap();
+            ui.move_mouse(point).await?;
+            record!("hover", false);
+        }
+        "rtl" => {
+            focus(&ui, "month-1.day-2026-01-13").await?;
+            key(&ui, NamedKey::ArrowLeft).await?;
+            record!("rtl-arrow", false);
+            key(&ui, NamedKey::Enter).await?;
+            record!("max-resets", true);
+            key(&ui, NamedKey::Enter).await?;
+            record!("min-holds", false);
+            key(&ui, NamedKey::Home).await?;
+            record!("week-start", false);
+        }
+        "dropdown" => {
+            let years = choose(&ui, "month-0.year-dropdown", "2026").await?;
+            record!("year", true);
+            phases.last_mut().unwrap()["optionsBefore"] = years;
+            let months = choose(&ui, "month-0.month-dropdown", "Jan").await?;
+            record!("month", false);
+            phases.last_mut().unwrap()["optionsBefore"] = months;
+            click(&ui, "next").await?;
+            record!("limit", true);
+        }
+        "static" => {
+            click(&ui, "next").await?;
+            record!("next", true);
+        }
+        _ => anyhow::bail!("Unknown Calendar case {}", case.kind),
+    }
+    std::fs::write(
+        format!("artifacts/native-calendar-{}.json", case.key()),
+        serde_json::to_vec(&phases)?,
+    )?;
+    println!("{} native Calendar states for {}", phases.len(), case.key());
+    Ok(())
+}

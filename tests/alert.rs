@@ -4,18 +4,23 @@ use gfx_ui_shadcn::{
         AlertTitle, AlertVariant,
     },
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    data::{Attributes, DataAttributes},
     gfx_ui::{
+        Brush,
         build::{BuildContext, Widget},
-        elements::DynSlot,
+        elements::{DynSlot, Rect, Svg, Text},
         layout::StyleExt,
         macros::component,
         prelude::*,
         semantics::SemanticRole,
-        testing::{semantic_snapshot, with_build_context},
-        var::State,
+        testing::{semantic_snapshot, settled_semantic_snapshot, with_build_context},
+        text::{TextColorScope, TextStyle},
+        var::{State, StateCell},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
+    prose::{Paragraph, TextNode},
     style::Style,
-    theme::{FONT_INTER, Mode, Theme},
+    theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/></svg>"#;
 #[component(hierarchy:root {title description action {button}})]
@@ -116,6 +121,249 @@ fn alert_parts_use_the_official_grid_and_action_geometry_without_implicit_focus(
         }
     });
 }
+#[component(hierarchy:root {authored title description})]
+struct AuthoredIconNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    authored: DataAttributes<Svg>,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn alert_grid_and_icon_style_follow_the_actual_authored_svg_child() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut notice = AuthoredIconNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(&theme, &AlertState::default(), AlertProps::default())
+            .unwrap();
+        notice.root.width(px(300.0));
+        notice.authored.root.data(ICON).unwrap();
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Download ready")
+            .unwrap();
+        notice
+            .description
+            .configure(ctx, &scope, "Your report is ready.")
+            .unwrap();
+        let icon = notice.authored.id();
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+
+        assert!(
+            scope.has_icon(),
+            "the actual SVG child must participate in the grid selector"
+        );
+        assert_eq!(ctx.tree.size(icon).unwrap(), (16.0, 16.0));
+        assert_eq!(ctx.tree.layout(icon).unwrap().location.y, 9.0);
+        assert_eq!(notice.authored.get_base().world_bounds().y0, 11.0);
+        assert_eq!(notice.title.get_base().world_bounds().x0, 35.0);
+
+        notice.authored.root.width(px(20.0)).height(px(18.0));
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert_eq!(ctx.tree.size(icon).unwrap(), (20.0, 18.0));
+        assert_eq!(notice.title.get_base().world_bounds().x0, 39.0);
+
+        notice.authored.visible(false);
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(
+            scope.has_icon(),
+            "a display-hidden child is still present for the selector"
+        );
+        assert_eq!(ctx.tree.size(icon).unwrap(), (0.0, 0.0));
+        assert_eq!(
+            ctx.tree
+                .node(notice.id())
+                .unwrap()
+                .style()
+                .grid_template_columns
+                .len(),
+            2
+        );
+        assert!(notice.title.get_base().world_bounds().x0 > 19.0);
+
+        // Retained layout objects can leave the source tree without being destroyed.
+        ctx.tree.remove_child(notice.id(), icon).unwrap();
+        notice.root.before_compute_layout(ctx, true).unwrap();
+        assert!(!scope.has_icon());
+    });
+}
+
+#[component(hierarchy:root {wrapper {artwork} title description})]
+struct NestedIconNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    artwork: Svg,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn alert_nested_svg_preserves_its_own_layout_without_activating_the_grid() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut notice = NestedIconNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(
+                &Theme::default(),
+                &AlertState::default(),
+                AlertProps::default(),
+            )
+            .unwrap();
+        notice.root.width(px(300.0));
+        notice.artwork.data(ICON).unwrap();
+        notice.artwork.width(px(24.0)).height(px(24.0));
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Download ready")
+            .unwrap();
+        notice
+            .description
+            .configure(ctx, &scope, "Your report is ready.")
+            .unwrap();
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+
+        assert!(!scope.has_icon());
+        assert_eq!(ctx.tree.size(notice.artwork.id()).unwrap(), (24.0, 24.0));
+        assert_eq!(notice.artwork.get_base().world_bounds().x0, 11.0);
+        assert_eq!(notice.artwork.get_base().world_bounds().y0, 9.0);
+        assert_eq!(notice.title.get_base().world_bounds().x0, 11.0);
+        assert_eq!(notice.title.get_base().world_bounds().y0, 35.0);
+    });
+}
+
+#[component(hierarchy:root {wrapper {title {custom_title}} description {first last literal}})]
+struct ProseNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    custom_title: Text,
+    #[child]
+    description: AlertDescription,
+    #[child]
+    first: Paragraph,
+    #[child]
+    last: Paragraph,
+    #[child]
+    literal: TextNode,
+}
+
+#[test]
+fn alert_prose_inherits_metrics_and_direct_tint_after_attachment() {
+    use gfx_ui_shadcn::gfx_ui::lib::taffy::LengthPercentageAuto;
+
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        ctx.default_font = FONT_FAMILY;
+        let theme = Theme::default();
+        let state = AlertState::default();
+        state.variant.set(AlertVariant::Destructive);
+        let mut notice = ProseNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(&theme, &state, AlertProps::default())
+            .unwrap();
+        notice.root.width(px(360.0));
+        let scope = notice.root.context().clone();
+        notice.title.configure(ctx, &scope, "").unwrap();
+        notice.custom_title.text("Inherited title".to_owned());
+        notice.first.content.text("First paragraph.".to_owned());
+        notice.last.content.text("Last paragraph.".to_owned());
+        notice.literal.set_text("Trailing literal text").unwrap();
+        let accent = gfx_ui_shadcn::gfx_ui::Color::rgba(24, 86, 120, 1.0);
+        ctx.provide_text_style(
+            notice.wrapper.id(),
+            TextStyle {
+                font_size: Some(17.0),
+                line_height: Some(25.0.into()),
+                color: Some(Brush::Solid(accent)),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let owner = notice.id();
+        let description = notice.description.id();
+        ctx.tree.remove_child(owner, description).unwrap();
+        notice.description.configure(ctx, &scope, "").unwrap();
+        ctx.tree.add_child(owner, description).unwrap();
+
+        semantic_snapshot(notice.as_mut(), ctx, (360.0, 220.0)).unwrap();
+        let title_color = ctx
+            .text_color_reader(notice.custom_title.id(), TextColorScope::Ancestors)
+            .unwrap();
+        let color = ctx
+            .text_color_reader(notice.first.content.id(), TextColorScope::Ancestors)
+            .unwrap();
+        assert_eq!(*title_color.source().get_ref(), Some(Brush::Solid(accent)));
+        assert_eq!(notice.custom_title.get_font_size(), 17.0);
+        assert_eq!(notice.custom_title.get_line_height(), 25.0);
+        assert_eq!(notice.first.content.get_font_size(), 14.0);
+        assert_eq!(notice.first.content.get_line_height(), 20.0);
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.description_color().get_val()))
+        );
+        assert_eq!(
+            ctx.tree
+                .taffy_style(notice.first.id())
+                .unwrap()
+                .margin
+                .bottom,
+            LengthPercentageAuto::length(16.0)
+        );
+        assert_eq!(
+            ctx.tree
+                .taffy_style(notice.last.id())
+                .unwrap()
+                .margin
+                .bottom,
+            LengthPercentageAuto::length(0.0)
+        );
+
+        state.variant.set(AlertVariant::Default);
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.muted_foreground().get_val()))
+        );
+        state.variant.set(AlertVariant::Destructive);
+        ctx.tree
+            .add_child(notice.wrapper.id(), description)
+            .unwrap();
+        notice.description.before_compute_layout(ctx, true).unwrap();
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.muted_foreground().get_val()))
+        );
+        ctx.tree.add_child(owner, description).unwrap();
+        notice.description.before_compute_layout(ctx, true).unwrap();
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.description_color().get_val()))
+        );
+    });
+}
+
 #[test]
 fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sources() {
     with_build_context(|ctx| {
@@ -154,13 +402,13 @@ fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sou
             next.tokens.get_val().card_foreground
         );
         assert!(!scope.has_icon());
-        assert!(scope.has_action());
         new_state.variant.set(AlertVariant::Destructive);
         assert_eq!(
             scope.foreground().get_val(),
             next.tokens.get_val().destructive
         );
         semantic_snapshot(n.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(scope.has_action());
         assert_eq!(
             ids,
             (n.root.id(), n.title.id(), n.description.id(), n.button.id())
@@ -168,6 +416,38 @@ fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sou
         assert_eq!(n.title.get_base().world_bounds().x0, 11.0);
     });
 }
+#[test]
+fn a_foreign_alert_context_cannot_replace_live_parts_even_with_the_same_numeric_owner() {
+    with_build_context(|ctx| {
+        let mut notice = Notice::build(ctx).unwrap();
+        notice
+            .configure(ctx, &Theme::default(), &AlertState::default())
+            .unwrap();
+        with_build_context(|other| {
+            let foreign = Notice::build(other).unwrap();
+            assert_eq!(notice.id(), foreign.id());
+            let scope = foreign.root.context();
+            assert!(notice.title.configure(ctx, scope, "Foreign title").is_err());
+            assert!(
+                notice
+                    .description
+                    .configure(ctx, scope, "Foreign description")
+                    .is_err()
+            );
+            assert!(notice.action.configure(ctx, scope).is_err());
+        });
+        let snapshot = semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        for name in ["Download ready", "Your report is ready.", "Undo"] {
+            assert!(
+                snapshot
+                    .nodes
+                    .iter()
+                    .any(|node| node.name.as_deref() == Some(name))
+            );
+        }
+    });
+}
+
 #[test]
 fn live_text_replacement_empty_text_and_custom_children_preserve_the_composed_parts() {
     with_build_context(|ctx| {
@@ -325,17 +605,11 @@ fn dynamic_action_removal_restores_padding_even_when_the_alert_owner_is_retained
         handle
             .set_with::<ActionButton, _>(move |action, c| Ok(action.configure(c, &t, &context)?))
             .unwrap();
-        // This headless helper prepares one frame without paint. Mount/unmount publishes the
-        // parent's padding after its prepare visit; native Rect paint requests the second pass.
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
+        settled_semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
         assert!(scope.has_action());
         assert_eq!(n.title.get_base().world_bounds().width(), 216.0);
         handle.clear().unwrap();
-        // This headless helper prepares one frame without paint. Mount/unmount publishes the
-        // parent's padding after its prepare visit; native Rect paint requests the second pass.
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
+        settled_semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
         assert!(!scope.has_action());
         assert_eq!(n.title.get_base().world_bounds().width(), 278.0);
     });
@@ -380,6 +654,189 @@ fn long_alert_text_wraps_inside_its_real_grid_column() {
             assert_eq!(n.root.get_base().world_bounds().height(), height);
         }
     });
+}
+
+#[component(hierarchy:root {title wrapper {marker}})]
+struct AuthoredSlotNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    marker: DataAttributes<Rect>,
+}
+
+#[test]
+fn authored_action_slot_reserves_padding_and_tracks_live_attributes() {
+    with_build_context(|ctx| {
+        let mut notice = AuthoredSlotNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(
+                &Theme::default(),
+                &AlertState::default(),
+                AlertProps::default(),
+            )
+            .unwrap();
+        notice.root.width(px(300.0));
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Authored action")
+            .unwrap();
+        notice.wrapper.visible(false);
+        let attributes = State::new(Attributes::default().with("slot", "alert-action"));
+        notice.marker.configure(ctx, &attributes).unwrap();
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 216.0);
+
+        attributes.set(Attributes::default().with("slot", "other"));
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(!scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 278.0);
+
+        attributes.set(Attributes::default().with("slot", "alert-action"));
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        let elsewhere = Rect::build(ctx).unwrap();
+        ctx.tree
+            .add_child(elsewhere.id(), notice.marker.id())
+            .unwrap();
+        notice.root.before_compute_layout(ctx, true).unwrap();
+        assert!(!scope.has_action());
+    });
+}
+
+#[component(hierarchy:root {title slot description})]
+struct LateRefreshNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    slot: DynSlot,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn queued_authored_action_mount_and_removal_share_the_same_settled_frame_as_padding() {
+    with_build_context(|ctx| {
+        let mut notice = LateRefreshNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(
+                &Theme::default(),
+                &AlertState::default(),
+                AlertProps::default(),
+            )
+            .unwrap();
+        notice.root.width(px(300.0));
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Queued custom slot")
+            .unwrap();
+        // The description visits the selector after the slot commits, before the global check.
+        // Its refresh must not hide the fact that the Alert already consumed the old padding.
+        notice
+            .description
+            .configure(ctx, &scope, "After the slot")
+            .unwrap();
+        notice.slot.position(absolute()).inset(px(0.0));
+        settled_semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert_eq!(notice.title.get_base().world_bounds().width(), 278.0);
+
+        let slot = notice.slot.handle();
+        slot.set_with::<DataAttributes<Rect>, _>(|child, ctx| {
+            child.configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "alert-action")),
+            )?;
+            child.visible(false);
+            Ok(())
+        })
+        .unwrap();
+        settled_semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 216.0);
+
+        slot.clear().unwrap();
+        settled_semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(!scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 278.0);
+    });
+}
+
+#[component(hierarchy:layout {notice})]
+struct DirectionNotice {
+    #[child]
+    layout: LayoutDirectionProvider<Rect>,
+    #[child]
+    notice: Notice,
+}
+
+#[test]
+fn rtl_alert_mirrors_grid_columns_and_keeps_the_action_at_the_physical_right() {
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            ctx.default_font = FONT_FAMILY;
+            let mut view = DirectionNotice::build(ctx).unwrap();
+            let direction = StateCell::new(LayoutDirection::Ltr);
+            view.layout.configure(ctx, &direction).unwrap();
+            view.layout.width(px(472.0));
+            view.notice
+                .configure(ctx, &Theme::new(Mode::Light, style), &AlertState::default())
+                .unwrap();
+            view.notice.root.width(px(472.0));
+            let ids = (
+                view.notice.title.id(),
+                view.notice.root.icon.id(),
+                view.notice.action.id(),
+            );
+            let (leading, title_ltr, width, inset) = if style == Style::Nova {
+                (11.0, 35.0, 364.0, 9.0)
+            } else {
+                (17.0, 43.0, 356.0, 13.0)
+            };
+            for flow in [
+                LayoutDirection::Ltr,
+                LayoutDirection::Rtl,
+                LayoutDirection::Ltr,
+            ] {
+                direction.set_if_changed(flow);
+                settled_semantic_snapshot(view.as_mut(), ctx, (472.0, 140.0)).unwrap();
+                let rtl = flow == LayoutDirection::Rtl;
+                let icon = view.notice.root.icon.get_base().world_bounds();
+                let title = view.notice.title.get_base().world_bounds();
+                let action = view.notice.action.get_base().world_bounds();
+                assert_eq!(
+                    icon.x0,
+                    if rtl { 383.0 } else { leading },
+                    "{style:?} {flow:?} icon"
+                );
+                assert_eq!(title.x0, if rtl { leading } else { title_ltr });
+                assert_eq!(title.width(), width);
+                assert_eq!(472.0 - action.x1, inset);
+                assert_eq!(
+                    ids,
+                    (
+                        view.notice.title.id(),
+                        view.notice.root.icon.id(),
+                        view.notice.action.id()
+                    )
+                );
+            }
+
+            view.notice.root.layout_direction(LayoutDirection::Ltr);
+            direction.set(LayoutDirection::Rtl);
+            settled_semantic_snapshot(view.as_mut(), ctx, (472.0, 140.0)).unwrap();
+            assert_eq!(view.notice.root.icon.get_base().world_bounds().x0, leading);
+        });
+    }
 }
 
 #[test]

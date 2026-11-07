@@ -11,7 +11,11 @@ without inferring size/variant attributes from Rust properties.
 
 This is structural metadata, not HTML serialization or a CSS/browser runtime. Actual retained
 ancestry and native variant classes still determine translated selectors. Item's group/description
-rules consume metadata; Media icon/image rules follow the actual variant source.
+rules consume metadata; Media icon/image rules follow the actual variant source. Card uses
+effective slot values for descendant selectors and its effective size for spacing and title style.
+The shared attribute matcher filters retired and source-absent nodes and honors the same alias
+priority as single-node reads. Cached families can find authored slots without scanning unrelated
+layout subtrees.
 
 Registration/configuration validate window and candidate ownership before changing committed
 observers. Generations reject notifications already copied from a replaced source. Rust Drop and
@@ -40,6 +44,12 @@ window IDs therefore cannot expose stale attributes. Attribute and source-presen
 separate: attribute-selector families observe both, and other structural families observe presence
 only. Unmounted entries publish default facts instead of retaining facts from their previous mount.
 Unchanged frames reuse prepared results; no full-tree or per-frame presence scan is installed.
+
+Native assembly hosts contribute their source children in logical order and have no element
+identity of their own. A literal `TextNode` is a leaf of this kind. A regular attribute
+provider on the same native node makes it an authored element, even with an empty attribute
+set. Source child edges skip absent subtrees and flatten assembly hosts while retaining
+CSS-hidden elements. Native layout continues to use the real retained tree.
 
 This fixes the root cause of absent ScrollBar aliases still participating in translated selectors
 and non-attribute family caches retaining old membership. Regressions cover alias priority,

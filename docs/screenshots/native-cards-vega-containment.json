@@ -1,0 +1,410 @@
+[
+  {
+    "box": {
+      "height": 92.0,
+      "width": 52.0,
+      "x": 24.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 44.0,
+      "width": 52.0,
+      "x": 24.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 160.0,
+      "x": 48.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 160.0,
+      "x": 48.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-title-item",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 160.0,
+      "x": 48.0,
+      "y": 120.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 130.0,
+      "x": 48.0,
+      "y": 120.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-description-item",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 40.0,
+      "x": 212.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 40.0,
+      "x": 212.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-intrinsic-action-item",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 124.0,
+      "width": 280.0,
+      "x": 24.0,
+      "y": 188.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-scene",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 280.0,
+      "x": 24.0,
+      "y": 188.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-controls",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 126.849609375,
+      "x": 24.0,
+      "y": 188.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-query-theme",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 113.9638671875,
+      "x": 156.849609375,
+      "y": 188.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-query-compact",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 76.0,
+      "width": 280.0,
+      "x": 24.0,
+      "y": 236.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 280.0,
+      "x": 24.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 204.0,
+      "x": 48.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 24.0,
+      "x": 256.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 24.0,
+      "x": 256.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-query-marker",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 92.0,
+      "width": 52.0,
+      "x": 544.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 44.0,
+      "width": 52.0,
+      "x": 544.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 160.0,
+      "x": 568.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 160.0,
+      "x": 568.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-title-item",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 160.0,
+      "x": 568.0,
+      "y": 120.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 130.0,
+      "x": 568.0,
+      "y": 120.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-description-item",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 40.0,
+      "x": 732.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 40.0,
+      "x": 732.0,
+      "y": 96.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-intrinsic-action-item",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 124.0,
+      "width": 280.0,
+      "x": 544.0,
+      "y": 188.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-scene",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 280.0,
+      "x": 544.0,
+      "y": 188.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-controls",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 126.849609375,
+      "x": 544.0,
+      "y": 188.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-query-theme",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 32.0,
+      "width": 113.9638671875,
+      "x": 676.849609375,
+      "y": 188.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-query-compact",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 76.0,
+      "width": 280.0,
+      "x": 544.0,
+      "y": 236.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 280.0,
+      "x": 544.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 24.0,
+      "width": 204.0,
+      "x": 568.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 24.0,
+      "x": 776.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 24.0,
+      "x": 776.0,
+      "y": 260.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-query-marker",
+    "invokable": false
+  }
+]

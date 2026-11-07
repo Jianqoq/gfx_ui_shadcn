@@ -1,0 +1,6279 @@
+{
+  "chromium": "156.0.8078.82",
+  "scenes": [
+    {
+      "scene": "nova-light-ltr-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 22.49,
+            "primary": 55.181
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 22.49,
+                "primary": 55.181
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 23.495,
+            "middle": 55.0,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "nova-light-ltr-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 44.622,
+            "primary": 35.458
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 44.622,
+                "primary": 35.458
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 38.843,
+            "primary": 41.237
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 30.241,
+            "primary": 39.759
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-light-rtl-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 38.495,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-light-ltr-horizontal-edges",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-drag",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 37.829,
+                "primary": 37.171
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.658,
+                "primary": 39.342
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-commit",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "static-edge",
+          "focus": null,
+          "layout": {
+            "last": 33.824,
+            "middle": 24.663,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 27.206,
+                "middle": 31.281,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 29.412,
+                "middle": 29.075,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 31.618,
+                "middle": 26.869,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 22.49,
+            "primary": 55.181
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 22.49,
+                "primary": 55.181
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 23.495,
+            "middle": 55.0,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "nova-dark-ltr-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 44.622,
+            "primary": 35.458
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 44.622,
+                "primary": 35.458
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 38.843,
+            "primary": 41.237
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 30.241,
+            "primary": 39.759
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-dark-rtl-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 38.495,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal-edges",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-drag",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 37.829,
+                "primary": 37.171
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.658,
+                "primary": 39.342
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-commit",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "static-edge",
+          "focus": null,
+          "layout": {
+            "last": 33.824,
+            "middle": 24.663,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 27.206,
+                "middle": 31.281,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 29.412,
+                "middle": 29.075,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 31.618,
+                "middle": 26.869,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-light-ltr-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 22.49,
+            "primary": 55.181
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 22.49,
+                "primary": 55.181
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 23.495,
+            "middle": 55.0,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "vega-light-ltr-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 44.622,
+            "primary": 35.458
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 44.622,
+                "primary": 35.458
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 38.843,
+            "primary": 41.237
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 30.241,
+            "primary": 39.759
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-light-rtl-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 38.495,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-light-ltr-horizontal-edges",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-drag",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 37.829,
+                "primary": 37.171
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.658,
+                "primary": 39.342
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-commit",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "static-edge",
+          "focus": null,
+          "layout": {
+            "last": 33.824,
+            "middle": 24.663,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 27.206,
+                "middle": 31.281,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 29.412,
+                "middle": 29.075,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 31.618,
+                "middle": 26.869,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 35.0,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 35.0,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 22.49,
+            "primary": 55.181
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 22.49,
+                "primary": 55.181
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 42.671,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 42.671,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 23.495,
+            "middle": 55.0,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 23.495,
+                "middle": 55.0,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "vega-dark-ltr-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 24.94,
+                "middle": 35.06,
+                "primary": 40.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 24.94,
+            "middle": 35.06,
+            "primary": 40.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "collapse",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "expand",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 44.622,
+            "primary": 35.458
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 44.622,
+                "primary": 35.458
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 45.08,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 45.08,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 38.843,
+            "primary": 41.237
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 38.843,
+                "primary": 41.237
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 30.241,
+            "primary": 39.759
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 30.241,
+                "primary": 39.759
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 19.92,
+            "middle": 35.06,
+            "primary": 45.02
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 19.92,
+                "middle": 35.06,
+                "primary": 45.02
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-dark-rtl-horizontal",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "cross-arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": []
+        },
+        {
+          "phase": "arrow",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 45.0,
+                "primary": 30.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "f6",
+          "focus": "second",
+          "layout": {
+            "last": 25.0,
+            "middle": 45.0,
+            "primary": 30.0
+          },
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "first",
+          "layout": {
+            "last": 22.329,
+            "middle": 17.671,
+            "primary": 60.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 22.329,
+                "middle": 17.671,
+                "primary": 60.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "end",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 55.0,
+                "primary": 5.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "hover-expanded-hit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "reverse-drag",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "commit",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 55.0,
+            "primary": 5.0
+          },
+          "events": []
+        },
+        {
+          "phase": "double-click-reset",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 40.0,
+                "primary": 20.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "window-resize",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 40.0,
+            "primary": 20.0
+          },
+          "events": []
+        },
+        {
+          "phase": "imperative-pixels",
+          "focus": "first",
+          "layout": {
+            "last": 40.0,
+            "middle": 38.495,
+            "primary": 21.505
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 40.0,
+                "middle": 38.495,
+                "primary": 21.505
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "imperative-layout",
+          "focus": "first",
+          "layout": {
+            "last": 30.0,
+            "middle": 20.0,
+            "primary": 50.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 30.0,
+                "middle": 20.0,
+                "primary": 50.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "disabled",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "removed",
+          "focus": "first",
+          "layout": {
+            "last": 65.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 65.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "restored",
+          "focus": "first",
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal-edges",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 40.0,
+            "primary": 35.0
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 40.0,
+                "primary": 35.0
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-drag",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 37.829,
+                "primary": 37.171
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 35.658,
+                "primary": 39.342
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "implicit-commit",
+          "focus": null,
+          "layout": {
+            "last": 25.0,
+            "middle": 33.487,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "commit",
+              {
+                "last": 25.0,
+                "middle": 33.487,
+                "primary": 41.513
+              }
+            ]
+          ]
+        },
+        {
+          "phase": "static-edge",
+          "focus": null,
+          "layout": {
+            "last": 33.824,
+            "middle": 24.663,
+            "primary": 41.513
+          },
+          "events": [
+            [
+              "change",
+              {
+                "last": 27.206,
+                "middle": 31.281,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 29.412,
+                "middle": 29.075,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 31.618,
+                "middle": 26.869,
+                "primary": 41.513
+              }
+            ],
+            [
+              "change",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ],
+            [
+              "commit",
+              {
+                "last": 33.824,
+                "middle": 24.663,
+                "primary": 41.513
+              }
+            ]
+          ]
+        }
+      ],
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    }
+  ],
+  "screenshots": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "horizontal",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-nova-light-horizontal-initial.png": "40b5e08f9857fb6b8e6f23a3be9a340245d4f31a7b72b275d5c9e079d37c6449",
+        "native-resizable-nova-light-horizontal-initial.png": "22534c16b69a5b6b32886d13b458762608c52f109fdbc4bac8fad8839d7cb8a8"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "horizontal",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-nova-light-horizontal-tab.png": "8bcc71108b4c3c4d00cd508a1ad202ca8eaba64275fdabdbd3b19cb89a76339f",
+        "native-resizable-nova-light-horizontal-tab.png": "b65828134a5982926004c0f04759ddacb1479c33ca35bbda39abc2d947f10b38"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "vertical",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-nova-light-vertical-initial.png": "a69eafbb91a81628fa7597c65b84630332177c462817c82024326b2362c0da6e",
+        "native-resizable-nova-light-vertical-initial.png": "e0f87f674b9a40884163015ff2de58d21877b5f98e020eda3a74c54e514e9c69"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "orientation": "vertical",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-nova-light-vertical-tab.png": "ea9911becb7ca96087686561712db389e45c8c0d3f77b054db8b597c539b812d",
+        "native-resizable-nova-light-vertical-tab.png": "80830a75691c8ac6c043a560b9c58e4cfeccc035e839cb4ffe38853915bf0436"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-nova-dark-horizontal-initial.png": "161c19baa03362ebe6f3183b6d25983da1279c185705b4a5a73070fbcb9bb1aa",
+        "native-resizable-nova-dark-horizontal-initial.png": "a0f36ab4acd80e9c16a4fe2317616b5f84e066569e915a66ba9162be9cc3c01e"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-nova-dark-horizontal-tab.png": "10c1f9dabeae8fa74e74a78fc1ae6c3e75b8d7401e29457a869c2d8483c5aca2",
+        "native-resizable-nova-dark-horizontal-tab.png": "2fa2590877621e92930c1f41728db35f4ac46536b0b49e804715183211282f78"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "vertical",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-nova-dark-vertical-initial.png": "1fc8edae6da71edf04e5db9c5aa73b8163df8fc4fdaa39bab1931e88f62b55af",
+        "native-resizable-nova-dark-vertical-initial.png": "9393dbf668069a175aa508090b8d67d17070b97626ee465c203c9fa2f2031a98"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "orientation": "vertical",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-nova-dark-vertical-tab.png": "81a91a3a5e75fec0f3b6afb0cccdc86651a289193c80b7d43507ef17aa444092",
+        "native-resizable-nova-dark-vertical-tab.png": "d2b7753d99162f7612141ee28acdff4de2ef32f4d6431120f68b2510b78cc987"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "horizontal",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-vega-light-horizontal-initial.png": "40b5e08f9857fb6b8e6f23a3be9a340245d4f31a7b72b275d5c9e079d37c6449",
+        "native-resizable-vega-light-horizontal-initial.png": "22534c16b69a5b6b32886d13b458762608c52f109fdbc4bac8fad8839d7cb8a8"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "horizontal",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-vega-light-horizontal-tab.png": "8bcc71108b4c3c4d00cd508a1ad202ca8eaba64275fdabdbd3b19cb89a76339f",
+        "native-resizable-vega-light-horizontal-tab.png": "b65828134a5982926004c0f04759ddacb1479c33ca35bbda39abc2d947f10b38"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "vertical",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-vega-light-vertical-initial.png": "a69eafbb91a81628fa7597c65b84630332177c462817c82024326b2362c0da6e",
+        "native-resizable-vega-light-vertical-initial.png": "e0f87f674b9a40884163015ff2de58d21877b5f98e020eda3a74c54e514e9c69"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "orientation": "vertical",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-vega-light-vertical-tab.png": "ea9911becb7ca96087686561712db389e45c8c0d3f77b054db8b597c539b812d",
+        "native-resizable-vega-light-vertical-tab.png": "80830a75691c8ac6c043a560b9c58e4cfeccc035e839cb4ffe38853915bf0436"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-vega-dark-horizontal-initial.png": "161c19baa03362ebe6f3183b6d25983da1279c185705b4a5a73070fbcb9bb1aa",
+        "native-resizable-vega-dark-horizontal-initial.png": "a0f36ab4acd80e9c16a4fe2317616b5f84e066569e915a66ba9162be9cc3c01e"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "horizontal",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-vega-dark-horizontal-tab.png": "10c1f9dabeae8fa74e74a78fc1ae6c3e75b8d7401e29457a869c2d8483c5aca2",
+        "native-resizable-vega-dark-horizontal-tab.png": "2fa2590877621e92930c1f41728db35f4ac46536b0b49e804715183211282f78"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          203,
+          46
+        ],
+        [
+          204,
+          46
+        ],
+        [
+          205,
+          46
+        ],
+        [
+          206,
+          46
+        ],
+        [
+          207,
+          46
+        ],
+        [
+          208,
+          46
+        ],
+        [
+          209,
+          46
+        ],
+        [
+          207,
+          154
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "vertical",
+      "phase": "initial",
+      "files": {
+        "browser-resizable-vega-dark-vertical-initial.png": "1fc8edae6da71edf04e5db9c5aa73b8163df8fc4fdaa39bab1931e88f62b55af",
+        "native-resizable-vega-dark-vertical-initial.png": "9393dbf668069a175aa508090b8d67d17070b97626ee465c203c9fa2f2031a98"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "orientation": "vertical",
+      "phase": "tab",
+      "files": {
+        "browser-resizable-vega-dark-vertical-tab.png": "81a91a3a5e75fec0f3b6afb0cccdc86651a289193c80b7d43507ef17aa444092",
+        "native-resizable-vega-dark-vertical-tab.png": "d2b7753d99162f7612141ee28acdff4de2ef32f4d6431120f68b2510b78cc987"
+      },
+      "sample_points": [
+        [
+          80,
+          40
+        ],
+        [
+          310,
+          325
+        ],
+        [
+          72,
+          113
+        ],
+        [
+          72,
+          114
+        ],
+        [
+          72,
+          115
+        ],
+        [
+          72,
+          116
+        ],
+        [
+          72,
+          117
+        ],
+        [
+          72,
+          118
+        ],
+        [
+          72,
+          119
+        ],
+        [
+          282,
+          116
+        ]
+      ],
+      "maximum_color_channel_delta": 1
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "3e98ebd80f7649644ad2c9bf0ea72a2a4daa93355334892152dab2c14307cf2f",
+    "assets/MIT-React-Resizable-Panels.txt": "a8f1e0280bf14adcf5d017547db85eb5c3bac0feb1690ca98650874002eaa8ea",
+    "examples/resizable.rs": "a23bedc29b016c71eae900b638c44ec59464257e43973079c09357b2b5f1f6c4",
+    "examples/resizable/capture.rs": "652ba0bb7e312565843d635690b5fe41cceb88fa503d55f1f14068c89bb2b968",
+    "examples/resizable/scene.rs": "64c504adcf2d7cb633243d3ed71ed0fa547058211847de0442ea7816a78a5f24",
+    "reference/capture-resizable.mjs": "533aea569924c97604bbf57588eb991023d15836df8785aa20f8ed9cb2581a3a",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/resizable-deps/package-lock.json": "7163a53cd1770e51ce5bac7fe5f616c15c559b696790f5389ed5567ce2702e1b",
+    "reference/resizable.html": "4e2b4c0a33a97fc68cbcf09165b292037c10117be93b93628129f106d07131d7",
+    "reference/resizable.tsx": "dd285a4c33884b907c11c45597ea7344233c848207eecf9ed60046c83df75e30",
+    "src/resizable.rs": "a50942439a6ab5de06a7523e8b1cef80692d8ff1e3f9330857f3d5f1ef50b6b0",
+    "src/resizable/geometry.rs": "f6086f6ba08d89e59144454bd6a16c056a263d312d0c92948b38a359d5e23bf0",
+    "src/resizable/group.rs": "91bf063fcac8714a0311c2d9200c6000b05d2a0dea111108efb1575d7912ac89",
+    "src/resizable/handle.rs": "e54b9f4c5e71e92ea52be308a4473d93e2d7fb425c5bc8178d22ed3ec438a6c9",
+    "src/resizable/math.rs": "5c943a39ef6506ee0ef27a60696cde3bf53bd477c03cf71e5926ba5c140d3146",
+    "src/resizable/model.rs": "e6fe96df44811d1c1d397390d4fb9f70491a8b956ed251cb3ba1f62198db2d67",
+    "src/resizable/model/events.rs": "287f92c36fcf60d7a6fa43104b22ac3affc71d94829f971b628787104e809b50",
+    "src/resizable/model/parts.rs": "f724500c1a841637cb86a21b1cdf5bb9ea3a01b0677667a062e2157c88e2b9b9",
+    "src/resizable/model/resize.rs": "92c0601f9af056c87066a0b88cebe48dfaa3025dfbe3b8f7d76c2a54e1f613ef",
+    "src/resizable/panel.rs": "a43a9f0e99dee606a5ef40f41d2b531abca89282fd59ec10bd3b127477653714",
+    "src/resizable/tests.rs": "ae5f324c82240abcdef841a74d2bf896bf6c14df8b9c2b52c532673427b154fb",
+    "src/resizable/types.rs": "b774b90251c8cc876622a482264bbd275dfe1eb3de0005a820dcc4cc5d3b957e",
+    "tools/compare_resizable.py": "252dd6185f7f1b54264b58b9f79e2f591cf2de78e009b9d1695b42b079520dfd",
+    "upstream/base/resizable.tsx": "7971b48619d5e322ca95e29b2a2ff72eacb95b730d1fcbdead94511dae056e83",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  }
+}

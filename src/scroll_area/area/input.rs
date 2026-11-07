@@ -6,12 +6,14 @@ use gfx_ui::{
     elements::Rect,
     input::{ElementState, Key, NamedKey},
     interaction::PointerObserver,
+    var::StateCell,
 };
 pub(super) fn install(
     ctx: &mut BuildContext,
     root: &mut Rect,
     viewport: &mut Rect,
     context: &ScrollAreaContext,
+    user_scroll: &StateCell<bool>,
 ) -> gfx_ui::errors::Result<PointerObserver> {
     let activity = context.0.activity.clone();
     let (root_id, viewport_id) = (root.id(), viewport.id());
@@ -25,7 +27,11 @@ pub(super) fn install(
         Ok(())
     })?;
     let c = context.clone();
+    let enabled = user_scroll.clone();
     root.on_scroll_by(ctx, move |e| {
+        if !enabled.get_val() {
+            return Ok(());
+        }
         c.0.activity.input()?;
         let (x, y) = e.remaining_delta();
         let s = c.snapshot()?;
@@ -41,7 +47,11 @@ pub(super) fn install(
     let c = context.clone();
     // The viewport owns wheel scrolling. Sibling rails handle only their own axis;
     // putting this on the root incorrectly turns a horizontal-track Y wheel into content Y motion.
+    let enabled = user_scroll.clone();
     viewport.on_wheel(ctx, move |e| {
+        if !enabled.get_val() {
+            return Ok(());
+        }
         c.0.activity.input()?;
         if e.event.modifiers.control_key() {
             return Ok(());
@@ -66,7 +76,11 @@ pub(super) fn install(
     });
     let c = context.clone();
     let viewport_id = viewport.id();
+    let enabled = user_scroll.clone();
     viewport.on_keyboard_input(ctx, move |e, mods| {
+        if !enabled.get_val() {
+            return Ok(());
+        }
         if e.event.state == ElementState::Pressed {
             c.0.activity.input()?;
         }

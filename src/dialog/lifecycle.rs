@@ -9,6 +9,7 @@ use gfx_ui::{
         Ease, MotionPolicy,
         binding::{NumberMotion, property::Keyframe},
     },
+    var::StateCell,
 };
 use std::{
     cell::{Cell, RefCell},
@@ -41,6 +42,8 @@ pub(super) struct Lifecycle {
     pub serial: Cell<u64>,
     pub progress: gfx_ui::var::StateCell<f32>,
     pub overlay_progress: gfx_ui::var::StateCell<f32>,
+    drawer_start: Cell<(f32, f32)>,
+    pub instant_source: RefCell<Option<gfx_ui::var::StateCell<bool>>>,
     pub show_close: gfx_ui::var::StateCell<bool>,
     pub present: gfx_ui::var::StateCell<bool>,
     pub animation: RefCell<Option<NumberMotion>>,
@@ -52,7 +55,7 @@ pub(super) struct Lifecycle {
     opened: Cell<bool>,
     pub reason: Cell<DialogChangeReason>,
     pub source: Cell<Option<ActivationSource>>,
-    scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
+    pub(super) scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
 }
 impl Default for Lifecycle {
     fn default() -> Self {
@@ -69,6 +72,8 @@ impl Default for Lifecycle {
             serial: Cell::new(0),
             progress: gfx_ui::var::StateCell::new(0.0),
             overlay_progress: gfx_ui::var::StateCell::new(0.0),
+            drawer_start: Cell::new((0.0, 0.0)),
+            instant_source: RefCell::default(),
             show_close: gfx_ui::var::StateCell::new(true),
             present: gfx_ui::var::StateCell::new(false),
             animation: RefCell::default(),
@@ -128,11 +133,19 @@ impl<P: Clone + 'static> Model<P> {
     }
     fn sample_progress(&self, value: f32) {
         let l = &self.0.lifecycle;
-        let (popup, overlay) = self
-            .0
-            .presentation
-            .get_val()
-            .sample(value, l.phase.get() == DialogStatus::Exiting);
+        let presentation = self.0.presentation.get_val();
+        let exiting = l.phase.get() == DialogStatus::Exiting;
+        let (mut popup, mut overlay) = presentation.sample(value, exiting);
+        if matches!(presentation, super::Presentation::Drawer { .. }) {
+            let (start_popup, start_overlay) = l.drawer_start.get();
+            if exiting {
+                popup *= start_popup;
+                overlay *= start_overlay;
+            } else {
+                popup = start_popup + (1.0 - start_popup) * popup;
+                overlay = start_overlay + (1.0 - start_overlay) * overlay;
+            }
+        }
         gfx_ui::var::batch(|| {
             l.progress.set_if_changed(popup);
             l.overlay_progress.set_if_changed(overlay);
@@ -149,8 +162,14 @@ impl<P: Clone + 'static> Model<P> {
             DialogStatus::Exiting
         });
         let (from, to) = if open { (0.0, 1.0) } else { (1.0, 0.0) };
+        l.drawer_start
+            .set((l.progress.get_val(), l.overlay_progress.get_val()));
         self.sample_progress(from);
         if self.0.theme.motion.get_val() == MotionPolicy::Instant
+            || l.instant_source
+                .borrow()
+                .as_ref()
+                .is_some_and(StateCell::get_val)
             || (self.0.kind.get() == super::PopupKind::Tooltip
                 && (self.0.passive.instant.get()
                     || (!open && l.reason.get() == DialogChangeReason::None)))
@@ -162,12 +181,12 @@ impl<P: Clone + 'static> Model<P> {
             l.animation_done.set(Some(l.animation_serial.get()));
         } else if let Some(track) = l.animation.borrow().as_ref() {
             track.animate(
-                if self.0.presentation.get_val().is_sheet() {
+                if self.0.presentation.get_val().split_easing() {
                     Ease::Linear
                 } else {
                     crate::motion::CSS_EASE
                 },
-                self.0.presentation.get_val().duration(),
+                self.0.presentation.get_val().duration(!open),
                 Duration::ZERO,
                 [
                     Keyframe {
@@ -268,6 +287,9 @@ impl<P: Clone + 'static> Model<P> {
         }
         let l = &self.0.lifecycle;
         let open = self.effective_open();
+        // Removal commits top-down. Keep the closing menu's already queued descendants alive
+        // until their candidate batches have settled, including a quick open/Escape sequence.
+        let can_remove = !self.0.kind.get().menu() || !ctx.has_pending_widget_mutations();
         if !open {
             l.open_completed.set(false);
         } else {
@@ -277,6 +299,13 @@ impl<P: Clone + 'static> Model<P> {
         }
         match l.phase.get() {
             DialogStatus::Closed if open => {
+                if matches!(
+                    self.0.presentation.get_val(),
+                    super::Presentation::Drawer { .. }
+                ) {
+                    l.progress.set_if_changed(0.0);
+                    l.overlay_progress.set_if_changed(0.0);
+                }
                 let factory = self
                     .0
                     .factory
@@ -308,7 +337,9 @@ impl<P: Clone + 'static> Model<P> {
             }
             DialogStatus::Mounting if !open => {
                 l.present.set(false);
-                self.remove()?;
+                if can_remove {
+                    self.remove()?;
+                }
             }
             DialogStatus::Entering | DialogStatus::Open if !open => {
                 if let Some(popup) = l.popup.get() {
@@ -348,7 +379,7 @@ impl<P: Clone + 'static> Model<P> {
                     ctx.deactivate_focus_scope(popup);
                     l.scope_options.set(None);
                 }
-                return self.finish_transition();
+                return self.finish_transition(can_remove);
             }
             if !l.scope_pending.get()
                 && self.0.kind.get() == super::PopupKind::Popover
@@ -370,9 +401,9 @@ impl<P: Clone + 'static> Model<P> {
                 l.scope_options.set(Some(options));
             }
         }
-        self.finish_transition()
+        self.finish_transition(can_remove)
     }
-    fn finish_transition(&self) -> gfx_ui::errors::Result<()> {
+    fn finish_transition(&self, can_remove: bool) -> gfx_ui::errors::Result<()> {
         let l = &self.0.lifecycle;
         if let Some(serial) = l.animation_done.take()
             && serial == l.animation_serial.get()
@@ -386,7 +417,8 @@ impl<P: Clone + 'static> Model<P> {
                     }
                 }
                 DialogStatus::Exiting if l.keep_mounted.get() => l.phase.set(DialogStatus::Held),
-                DialogStatus::Exiting => self.remove()?,
+                DialogStatus::Exiting if can_remove => self.remove()?,
+                DialogStatus::Exiting => l.animation_done.set(Some(serial)),
                 _ => {}
             }
         }
@@ -495,5 +527,37 @@ mod tests {
                 "changing chrome/events must not replay initial focus callbacks"
             );
         });
+    }
+}
+
+#[cfg(test)]
+mod drawer_tests {
+    use super::*;
+
+    #[test]
+    fn reversing_drawer_uses_the_current_popup_and_backdrop_samples() {
+        let model = Model::<()>::default();
+        model
+            .0
+            .presentation
+            .set(super::super::Presentation::Drawer { exit_ms: 130 });
+        let live = &model.0.lifecycle;
+        live.phase.set(DialogStatus::Entering);
+        model.sample_progress(0.22);
+        let displayed = (live.progress.get_val(), live.overlay_progress.get_val());
+        assert!(displayed.0 > 0.0 && displayed.0 < 1.0);
+        assert_ne!(displayed.0, displayed.1);
+        live.drawer_start.set(displayed);
+        live.phase.set(DialogStatus::Exiting);
+        model.sample_progress(1.0);
+        assert_eq!(
+            (live.progress.get_val(), live.overlay_progress.get_val()),
+            displayed
+        );
+        model.sample_progress(0.0);
+        assert_eq!(
+            (live.progress.get_val(), live.overlay_progress.get_val()),
+            (0.0, 0.0)
+        );
     }
 }

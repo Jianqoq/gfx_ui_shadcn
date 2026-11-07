@@ -142,14 +142,20 @@ fn structural_scope_follows_real_reparenting_and_keeps_any_small_ancestor() {
         ctx.tree.set_children(outer.id(), &[inner.id()]).unwrap();
         ctx.tree.set_children(inner.id(), &[title.id()]).unwrap();
         title.prepare(ctx).unwrap();
-        assert!(title.part.as_ref().unwrap().facts().get_val().small);
-        assert_eq!(title.part.as_ref().unwrap().facts().get_val().spacing, 16.0);
+        assert!(title.part.as_ref().unwrap().part.facts().get_val().small);
+        assert_eq!(
+            title.part.as_ref().unwrap().part.facts().get_val().spacing,
+            16.0
+        );
         ctx.tree.set_children(outer.id(), &[]).unwrap();
         title.prepare(ctx).unwrap();
-        assert!(!title.part.as_ref().unwrap().facts().get_val().small);
+        assert!(!title.part.as_ref().unwrap().part.facts().get_val().small);
         ctx.tree.set_children(inner.id(), &[]).unwrap();
         title.prepare(ctx).unwrap();
-        assert_eq!(title.part.as_ref().unwrap().facts().get_val().spacing, 0.0);
+        assert_eq!(
+            title.part.as_ref().unwrap().part.facts().get_val().spacing,
+            0.0
+        );
     });
 }
 #[test]

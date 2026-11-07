@@ -47,11 +47,11 @@ pub(super) fn root(
     root.surface_mut()
         .border_color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
     let t = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         b.value([t.dependency()], move || TextStyle {
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             align: Some(TextAlign::Left),
             color: Some(Brush::Solid(t.get_val().muted_foreground)),
             ..Default::default()
@@ -120,7 +120,7 @@ pub(super) fn content(
     ));
     root.flex_grow(0.);
     let facts = part.facts();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         b.value([facts.dependency()], move || TextStyle {
             align: facts.get_val().then_some(TextAlign::Center),

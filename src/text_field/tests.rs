@@ -231,7 +231,8 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
                 .intercept_key(
                     ctx,
                     &gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::Enter),
-                    Default::default()
+                    Default::default(),
+                    false,
                 )
                 .unwrap()
         );
@@ -243,7 +244,8 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
                 .intercept_key(
                     ctx,
                     &gfx_ui::input::Key::Named(gfx_ui::input::NamedKey::ArrowDown),
-                    Default::default()
+                    Default::default(),
+                    false,
                 )
                 .unwrap()
         );

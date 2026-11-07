@@ -89,3 +89,31 @@ fn registry_semantic_evidence_resolves_to_real_native_sources() {
         unresolved.join("; ")
     );
 }
+
+#[test]
+fn documented_inventory_matches_current_module_status_and_evidence_counts() {
+    let manifest: serde_json::Value =
+        serde_json::from_str(include_str!("../upstream/manifest.json")).unwrap();
+    let document = include_str!("../docs/parity.md");
+    let mut mismatches = Vec::new();
+    for component in manifest["components"].as_array().unwrap() {
+        let row = format!(
+            "| {} | {} | {} | {} | {} |",
+            component["name"].as_str().unwrap(),
+            component["status"].as_str().unwrap(),
+            component["native_module"].as_str().unwrap_or("-"),
+            component["semantic_tests"].as_array().unwrap().len(),
+            component["visual_captures"].as_array().unwrap().len()
+        );
+        if !document.lines().any(|line| line == row) {
+            mismatches.push(row);
+        }
+    }
+    // The documentation claimed a mirrored inventory, but late evidence updates left stale
+    // counts (Badge said 4/24 while its manifest had 6/28). Compare every field of every entry.
+    assert!(
+        mismatches.is_empty(),
+        "Documented inventory is stale; expected:\n{}",
+        mismatches.join("\n")
+    );
+}

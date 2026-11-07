@@ -47,9 +47,10 @@ surface/copy/body/rule wrappers. Its real dynamic root paints background, rounde
 outside-only ring and independent Vega shadow. Core forwards the same rounded paint/input
 boundary through root aliases to externally authored static children; callers need no second
 clip annotation. Runtime mutations preserve the authored static prefix. The ring occupies no layout
-space; Nova Footer's border reserves one pixel before padding. Actual window/tree-local ancestry drives spacing,
-nested/hidden selectors and small-title inheritance. Stable frames reuse those structural facts;
-palette changes remain paint-only. This replaces the fixed-template root cause, rather than
+space; Nova Footer's border reserves one pixel before padding. Window-local ancestry and effective
+data attributes drive spacing, nested/hidden selectors and small-title inheritance. The attributes
+of custom hosts participate through the shared index. Source-absent siblings are excluded when
+resolving direct edge images. Stable frames reuse structural facts; palette changes remain paint-only. This replaces the fixed-template root cause, rather than
 adding flags or layout offsets. See [Card composition](card.md) for evidence and remaining gates.
 
 Checkbox explicitly uses Space-only semantic keyboard activation. Enter must not toggle its bound
@@ -79,24 +80,30 @@ ratios select automatic sizing, matching invalid/degenerate CSS rather than reta
 The optional generic root preserves caller-owned decoration and arbitrary composed content without
 another layout wrapper. All layout is delegated to official Taffy. Upstream intrinsic/automatic
 minimum sizing differences are recorded in `aspect-ratio.md`; do not vendor, patch or maintain a
-Taffy fork, and do not compensate through component-local height probes. Kbd uses Taffy's fit-content width, not align-self:start:
-the latter incorrectly top-aligned hints inside a vertically centered row. Both fixes address their
-layout root causes. KbdGroup retains arbitrary hint children and supplies only group alignment/gap.
-Kbd parses icon replacements before retiring old bindings; its tooltip colors use the official
-context selectors and remain reactive to theme changes. Arbitrary custom content remains caller-owned.
+Taffy fork, and do not compensate through component-local height probes. Kbd uses one DynChildren
+root with fit-content width, not align-self:start: the latter incorrectly top-aligned hints in a
+centered row. Native text/SVG defaults inherit across arbitrary caller-owned content. The Tooltip
+selector follows actual ancestor attributes; source slots and pointer-inert defaults apply on the
+same root, while explicit child declarations keep priority. Icon parsing precedes model changes,
+and reconfiguration retires only incoming theme ownership. See [keyboard hints](kbd.md).
 
-Skeleton and Spinner share one reusable linear cycle per widget. Effective visibility events and
-`Theme.motion` determine whether it runs; hidden widgets and Instant policy cancel the timeline
-and reset the visual to its initial frame. Reconfiguration removes old timelines, and unmount
-retires the trigger. A real native-window acceptance test hides all loading nodes, waits for idle,
-changes motion while hidden, restores them and verifies that animation resumes. This tests the
-actual lifecycle; no-window semantic snapshots do not deliver window visibility events.
+Skeleton and Spinner retain one reusable cycle per actual root. Effective visibility and
+`Theme.motion` determine whether it runs. Hidden widgets and Instant policy cancel the timeline
+and reset the visual to its initial frame. Theme reconfiguration changes the input subscriptions
+without replacing the cycle or clearing caller-owned events and animations. Unmount retires
+the trigger. The real native-window lifecycle test verifies idle after hiding or disabling
+motion, then verifies resumption after showing and re-enabling it.
 
-Skeleton's two-second pulse applies cubic-bezier(.4,0,.6,1) separately to each half, matching the
-browser's 1/.75/.5/.75/1 opacity samples. The opacity scope includes arbitrary retained content.
-Spinner uses the official Lucide Loader2 vector and a one-second rotation of its inner SVG; its
-outer size and Status semantic bounds remain stable. Its icon tree is parsed once per configure,
-not per frame. Native Status/Alert live-region semantics come from the pinned gfx_ui revision.
+Skeleton's DynChildren is the surface and the direct parent of both runtime and statically
+declared children. Its two-second pulse applies cubic-bezier(.4,0,.6,1) separately to each half.
+The native opacity group composites overlaps before applying alpha, including content outside
+the layout box. The scope crosses component aliases so layout and paint agree on child ownership.
+
+Spinner uses the official Lucide Loader2 vector and Status semantics on one SVG root. The
+one-second rotation uses the center of its resolved layout, including a non-square viewport
+when flex layout shrinks it. Its vector source and animation survive reconfiguration. Native
+currentColor reads the nearest text-color declaration. A solid color is used directly, with theme
+foreground as the fallback. Rotation changes the presentation transform without rebuilding SVG paint or layout.
 
 The editing surfaces use gfx_ui's TextEditHandle, sharing its actual shaped buffer and selection.
 This separates text mutation/navigation from the shadcn skin and avoids cloning a second buffer
@@ -647,11 +654,28 @@ observe a half-configured Root/Item. These rules are covered through public comp
 semantic frame boundaries, not a browser runtime or legacy component adapter.
 
 
+### Named UI mono fonts
+
+The pinned preflight and font-mono recipes contain a named fallback stack. Resolve available
+SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono and Courier New in source order, then
+retain the native generic monospace fallback. KbdGroup and Code Block share this selection
+at initialization/configuration; palette updates and ordinary frames do not scan the database.
+Do not replace the stack with an arbitrary generic face or compensate its advances with
+font size, letter spacing or box offsets. The raw KbdGroup + separators exposed that error:
+the source selected Consolas while the native generic choice produced a 1.376953px group
+width error. Source-order selection now matches within 0.031250px across 104 real boxes.
+Explicit leaf/author declarations retain their normal native priority.
+
 ### Inherited native text defaults
 
 `Theme::provide_text_style(ctx, owner)` supplies Inter and reactive theme foreground at an application
 or themed surface root. It preserves the host's inherited size/line-height/weight; it must not invent
-a body reset over those declarations. Component and explicit child declarations remain authoritative.
+a body reset over those declarations. Component recipes use native default declarations; authored
+same-owner Some fields overlay only those fields, independently of registration order. Reconfiguring
+or rebinding a recipe preserves the application's source. Explicit child declarations retain highest
+per-field priority. Missing authored fields resume the current default before outer inheritance.
+This fixes root family overrides erasing unrelated component typography, using gfx_ui's shared
+registry and cached native ancestry rather than a component-local cascade. See text-style.md.
 The provider is an owned derived value retained by gfx_ui until replacement/removal, with no additional
 bridge or stale theme watcher. Parent defaults continue through arbitrary native children and late
 dynamic factories. Panel-specific styles are separate: Accordion provides only 14px/20px text-sm,
@@ -763,6 +787,20 @@ reuse the facts. Replaced bindings retire; stale teardown leases cannot erase a 
 of the same element. Whole-window/node removal retires parts even when callers retain their wrappers.
 Popup grouping stops at each actual Content portal, so logical nesting does not leak outer selectors.
 Family rules remain separate from common membership/cache ownership and from skin declarations.
+
+An outer data attribute declaration may explicitly suppress the same key on the actual native root.
+`Attributes::default()` inherits lower-priority values, `with(key, "")` declares a present empty
+attribute, and `without(key)` makes the effective attribute absent. Matching and value reads
+share this resolution rule. Separator uses the effective orientation marker for its layout while
+publishing semantic orientation from the component input. Normal preparation resolves the
+marker before visiting the real root. The final input check catches later committed changes and
+uses weak owner state so a retired wrapper cannot invalidate a subsequent frame.
+
+Alert and Card opt their layout-owning structural parts into the SDK's post-prepare input
+check. Each part records the facts used by its preparation. After dynamic children commit,
+the shared index resolves the current facts and compares them to the recorded values.
+An intervening refresh cannot conceal a difference from the facts a part consumed earlier.
+A real change retries the same frame before layout and paint. Stable revisions reuse the cache.
 
 AlertDialog uses Dialog's actual controller, timeline and host. Presentation forces its effective
 modal/no-pointer-dismiss policy without rewriting application state; Action stays an ordinary
@@ -1055,3 +1093,43 @@ so a covering open button cannot intercept a higher action while Tab/layout orde
 Group scrolling changes only the retained child view transform. Actual Source geometry and
 native pointer/keyboard acceptance are independent from remaining dashed/shimmer/mask/snap gates;
 see [Attachment](attachment.md). The component remains in progress.
+
+## Current Label control order
+
+Label and FieldLabel register authorized control identities independently of mount-event timing.
+The live implicit target is projected only after dynamic candidate commit/rollback, using authored
+descendant order. Disabled and CSS-hidden controls remain candidates; source-null subtrees and
+controls reparented outside the label do not. Explicit association remains independent. Cache
+projection by tree structure, registration and source-presence revisions and reuse retained
+buffers; stable frames must not walk the subtree. Do not turn focus/metadata changes into another
+layout pass. Label retirement retires its window-scoped link. See label.md for source/native
+evidence, root cause and remaining broader association gates.
+
+
+## Composed native label ownership
+
+LabelLink owns a shared model, while the window registry stores weak contributions and one
+focus/blur observer pair per control. Native observer APIs must not grant focusability. Repeated
+connections reuse live handler scopes, and a control reconfiguration may reinstall retired groups.
+Label removal removes only that label's contribution. Empty control entries remain until actual
+control retirement so reconnecting does not accumulate callbacks. Window teardown cannot retain
+labels through control callbacks. Publish ordered relationships independently of authored names.
+
+Input/textarea accessible_name is an optional explicit declaration, not a configuration validity
+requirement. Empty/whitespace clears a retired declaration and leaves native label relationships
+available. A control configured before any viewport defers only its initial responsive seed until
+the first real size is available in preparation, before child text measurement. Do not compensate
+for the missing seed with font offsets or a default guessed viewport. See label.md for root causes,
+source/native evidence, focused regressions and remaining platform/name gates.
+
+Card's native text declarations preserve an authored ancestor alignment before using logical Start.
+The actual Text leaf resolves its inherited alignment direction; nested RTL/LTR scopes therefore
+keep logical edges rather than inheriting a frozen physical left/right fallback. Full-style and
+currentColor projections share the SDK's native cached ancestry
+protocol; Card does not reimplement a cascade or traverse caller-owned Text children. See card.md
+for live-update/override regressions and the retained actual-window/browser alignment comparison.
+
+Checkbox and Switch share the same optional explicit-name rule as Input/Textarea. Their native
+checkable installation clears a retired empty declaration while preserving Label relations.
+Naming is separate from configuration validity; foreign-owner validation still precedes mutation.
+The composed Card form example verifies retained native controls across live palette/size changes.

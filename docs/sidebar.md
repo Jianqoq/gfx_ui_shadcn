@@ -1,0 +1,51 @@
+# Native Sidebar
+
+All 24 pinned exports have native counterparts, including the logical `use_sidebar` hook.
+The source installer copies the Sidebar parts and their required dependencies with
+`cargo gfx-ui-shadcn add sidebar`.
+
+- `SidebarProvider` owns two independent open values. Desktop can use an external
+  `StateCell<bool>` and an `on_open_change` callback. The host can persist desktop proposals
+  with `on_persist_desktop` and feed a saved value through `default_open`. Mobile open state
+  stays in memory. Ctrl+B or Command+B switches the current branch.
+- `Sidebar::configure` receives a typed body factory. The native sidebar retains the desktop
+  body through icon and offcanvas transitions. Crossing the 768 px boundary replaces the
+  presentation branch and preserves both disclosure values. Fixed inline presentation uses
+  the same body through a resize. Its parent determines the available height.
+- Desktop gap, panel width, and offcanvas travel share a linear 200 ms Motion track.
+  The fixed surface and its rail use window coordinates. Their viewport carriers are
+  pointer-inert so the ordinary workspace and the actual panel controls both receive input.
+- Sidebar content uses a zero flex basis and a clipped native scroll viewport with hidden bars.
+  The header and footer retain their intrinsic heights. The icon presentation gates user
+  scrolling and hides submenu and accessory actions.
+- SidebarInput adds the light-theme background in the shared Input palette, where the
+  dark and disabled rules can take precedence.
+- Menu item padding and accessory alignment follow the mounted sibling order. Menu actions
+  can reveal on row hover, focus within, or expansion. Menu buttons use one native action
+  root for custom typed content, focus, activation, tooltips, and popup composition.
+- The pinned install transform gives the directional Sheet width rule higher specificity
+  than Sidebar's nominal width. On a 620 px viewport the rendered sidebar is 465 px wide.
+  At the 640 px Sheet breakpoint the 384 px cap takes effect. The native mobile sheet reuses
+  the modal focus scope, Escape, focus return, and semantic title and description.
+
+## Verification
+
+Run `node reference/capture-sidebar.mjs` for the pinned Chromium fixture. Run the DX12
+Sidebar example with `SHADCN_CAPTURE=1`. Select `SHADCN_STYLE` from nova and vega,
+`SHADCN_MODE` from light and dark, and `SHADCN_CASE` from icon, floating, inset, offcanvas,
+and inline. `SHADCN_MOTION=1` exercises the animated native path.
+`python tools/compare_sidebar.py --document` compares state and logical geometry and
+refreshes the [tracked measurements](../tests/fixtures/sidebar-comparison.json).
+
+The comparison covers 20 scenes and 236 settled states. Across 3,256 measured bounds
+the largest difference was 0.011719 logical px.
+
+| Scene | Native | Chromium |
+| --- | --- | --- |
+| Nova light, desktop | [Native](screenshots/native-sidebar-nova-light-icon-expanded.png) | [Chromium](screenshots/browser-sidebar-nova-light-icon-expanded.png) |
+| Nova light, mobile Sheet | [Native](screenshots/native-sidebar-nova-light-icon-mobile.png) | [Chromium](screenshots/browser-sidebar-nova-light-icon-mobile.png) |
+| Vega dark, floating icon | [Native](screenshots/native-sidebar-vega-dark-floating-collapsed.png) | [Chromium](screenshots/browser-sidebar-vega-dark-floating-collapsed.png) |
+
+Browser-style `className` composition, the Rail's browser title tooltip, touch gestures,
+cross-platform capture, extremely narrow label truncation, and per-frame pixel comparison
+remain open.

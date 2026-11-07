@@ -178,3 +178,29 @@ idle after acceptance. Native bindings preserve pause state; terminal seek compl
 when resumed. Accordion and loading tests use these public controls rather than editing retired
 private clock fields. The application/navigation integration separately verifies initial endpoint
 coherence, live font changes and window/owner teardown.
+
+## Coordinated application integration
+
+The Trade App integration retains the verified component baseline `1026719` and its renderer
+`99dbb6`, then adds renderer `6e73e4dc50d49ef84785684fc75546dedae0e0bf`. That renderer preserves the
+new text-style, line-height and semantic APIs. Its optional
+`RenderCtx::with_pixel_snap_reference_between(resting, current, render)` lets a complete view fit
+stationary UI geometry before continuous presentation. The matching bases come from
+`SceneCtx::presentation_transform` during scene layout; descendant layout origins remain fixed.
+The API does not introduce another animation sampler or change a component's existing policy.
+
+The integration also retains the App's Select trigger surface/chevron accessors, Dialog layout
+overrides and movable Dialog positions. These are additive application styling capabilities.
+Command, Drawer, Sheet and anchored popup recipes retain their existing geometry and lifecycle;
+Dialog-only width/padding overrides do not change Command's zero-padding recipe.
+
+On publishing a component or renderer update, notify the cooperating Trade App chat with exact
+revisions, material behavior changes and release/native validation. The App sends its accepted
+revision pair and integration results back. Coordinate through the active chat named
+`修复 Windows Rust 工具链错误`; preserve in-progress work by integrating in an isolated checkout.
+Future upgrades must keep the application capabilities and the verified renderer dependency
+aligned instead of leaving independent pins behind.
+
+The merged integration passes 1,167 release tests with five existing ignores, including the
+independent copied-source consumer, plus formatting and strict workspace/all-target Clippy.
+The App verifies its native light/dark resting pixels and interruptible page transitions separately.

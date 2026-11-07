@@ -53,8 +53,7 @@ Models and source subscriptions retire on node/window teardown and widget drop,
 including when public contexts are retained. A replacement during a callback wins
 over its old transaction. Unconfigured native controls are rejected before Form
 commits their reader; a failed-first candidate regression caught the previous
-delayed-read error. Foreign-window and invalid-name configurations are
-rejected before events/models are retired. Existing Form bindings read the current
+delayed-read error. Foreign-window configurations are rejected before events/models are retired. Existing Form bindings read the current
 model after reconfiguration. Checkbox and Switch now implement `FormControl`;
 constraint focus targets their visible native roots, matching hidden-input focus
 forwarding. Reset delegates to the native input and does not fabricate a root change.
@@ -103,3 +102,18 @@ assertions after this integration. Its binary and frame hashes are recorded in
 The retained frames are `checkable-controls.png` and
 `checkable-controls-interaction.png`. This is an interaction regression checkpoint,
 not official-source visual parity or the pending physical form/reset matrix.
+
+## Optional explicit names and Label composition
+
+CheckboxProps.accessible_name and SwitchProps.accessible_name are optional explicit declarations.
+The official roots allow naming through Label. The former mandatory-name check rejected this normal
+composition before it could connect; it is removed rather than inventing a name or wrapping the
+control. Empty/whitespace names clear a retired declaration. Explicit names remain authored names;
+Label relationships survive configuration replacement. Shared checkable installation owns this
+rule for both controls. Real foreign-window rejection still occurs before model/event replacement.
+
+Three semantic regressions in tests/checkable_label_names.rs fail against the old restriction.
+The Card form window/source comparison additionally verifies actual Label click forwarding,
+Checkbox Space and Switch Enter across both installed styles and modes, with retained checked
+state through live palette/size changes. See card.md and the saved comparison report. These
+records verify native declared-name/label relations and behavior, not platform-computed names.

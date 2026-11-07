@@ -1,5 +1,27 @@
 use super::*;
 use serde_json::Value;
+
+#[test]
+fn clamp_preserves_javascript_nan_propagation_and_infinite_intermediates() {
+    for (value, min, max) in [
+        (f64::NAN, 0., 100.),
+        (0., f64::NAN, 100.),
+        (0., 0., f64::NAN),
+    ] {
+        assert!(
+            clamp(value, min, max).is_nan(),
+            "ECMAScript min/max propagate NaN"
+        );
+    }
+    assert_eq!(clamp(f64::INFINITY, 0., 100.), 100.);
+    assert_eq!(clamp(f64::NEG_INFINITY, 0., 100.), 0.);
+    assert_eq!(
+        clamp(1., 2., 0.),
+        2.,
+        "the source clamps maximum first, minimum last"
+    );
+}
+
 fn fixture() -> Value {
     serde_json::from_str(include_str!(concat!(
         env!("CARGO_MANIFEST_DIR"),

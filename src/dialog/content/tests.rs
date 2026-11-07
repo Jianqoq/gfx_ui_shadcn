@@ -59,6 +59,51 @@ fn application_dialog_mounts_at_its_requested_width_with_full_bleed_body() {
 }
 
 #[test]
+fn application_layout_overrides_do_not_change_command_popup_recipes() {
+    use crate::{style::Style, theme::Mode};
+
+    with_build_context(|ctx| {
+        for (style, width) in [(Style::Nova, 384.0), (Style::Vega, 448.0)] {
+            let theme = Theme::new(Mode::Light, style);
+            let presentation = StateCell::new(Presentation::Dialog);
+            let mut content: Box<DialogContent<Rect>> = DialogContent::build(ctx).unwrap();
+            content
+                .configure_presentation(
+                    ctx,
+                    &theme,
+                    DialogContentProps {
+                        show_close_button: false,
+                        ..Default::default()
+                    },
+                    ButtonEvents::default(),
+                    &presentation,
+                    DialogLayout {
+                        max_width: Some(570.0),
+                        padding: Some(12.0),
+                    },
+                )
+                .unwrap();
+            content.root.content.body.height(px(32.0));
+            let viewport = (960.0, 720.0);
+            settled_semantic_snapshot(content.as_mut(), ctx, viewport).unwrap();
+            assert_eq!(
+                content.root.content.popup.get_base().world_bounds().width(),
+                570.0
+            );
+
+            presentation.set(Presentation::Command);
+            settled_semantic_snapshot(content.as_mut(), ctx, viewport).unwrap();
+            let popup = content.root.content.popup.get_base().world_bounds();
+            let body = content.root.content.body.get_base().world_bounds();
+            assert_eq!(popup.width(), width);
+            assert_eq!(popup.origin(), body.origin());
+            assert_eq!(popup.width(), body.width());
+            assert_eq!(popup.y0, 240.0);
+        }
+    });
+}
+
+#[test]
 fn application_popup_keeps_gutters_and_clamps_padding_on_live_viewport_changes() {
     with_build_context(|ctx| {
         let theme = Theme::default();

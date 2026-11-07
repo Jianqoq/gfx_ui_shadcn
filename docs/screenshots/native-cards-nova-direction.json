@@ -1,0 +1,506 @@
+[
+  {
+    "box": {
+      "height": 1000.0,
+      "width": 520.0,
+      "x": 0.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-direction-panel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 312.25,
+      "width": 424.0,
+      "x": 24.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 63.0,
+      "width": 424.0,
+      "x": 24.0,
+      "y": 88.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.0,
+      "width": 342.7875061035156,
+      "x": 89.2125015258789,
+      "y": 88.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 342.7875061035156,
+      "x": 89.2125015258789,
+      "y": 114.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 40.0,
+      "y": 88.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 40.0,
+      "y": 88.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-rtl-edit",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 140.25,
+      "width": 424.0,
+      "x": 24.0,
+      "y": 167.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 392.0,
+      "x": 40.0,
+      "y": 167.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-copy",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 120.25,
+      "width": 392.0,
+      "x": 40.0,
+      "y": 187.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-ltr-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 43.25,
+      "width": 392.0,
+      "x": 40.0,
+      "y": 199.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-ltr-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 19.25,
+      "width": 318.7875061035156,
+      "x": 52.0,
+      "y": 199.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-ltr-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 318.7875061035156,
+      "x": 52.0,
+      "y": 222.25
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-ltr-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 374.7875061035156,
+      "y": 199.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-ltr-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 374.7875061035156,
+      "y": 199.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-ltr-edit",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 53.0,
+      "width": 392.0,
+      "x": 40.0,
+      "y": 254.25
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-ltr-footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 51.96875,
+      "x": 52.0,
+      "y": 267.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-ltr-save",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 64.48750305175781,
+      "x": 109.96875,
+      "y": 267.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-ltr-cancel",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 61.0,
+      "width": 424.0,
+      "x": 24.0,
+      "y": 323.25
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "light-rtl-footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 51.96875,
+      "x": 380.03125,
+      "y": 340.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-rtl-save",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 64.48750305175781,
+      "x": 309.54376220703125,
+      "y": 340.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "light-rtl-cancel",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 1000.0,
+      "width": 520.0,
+      "x": 520.0,
+      "y": 0.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-direction-panel",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 312.25,
+      "width": 424.0,
+      "x": 544.0,
+      "y": 72.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 63.0,
+      "width": 424.0,
+      "x": 544.0,
+      "y": 88.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 22.0,
+      "width": 342.7875061035156,
+      "x": 609.2125244140625,
+      "y": 88.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 342.7875061035156,
+      "x": 609.2125244140625,
+      "y": 114.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 560.0,
+      "y": 88.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 560.0,
+      "y": 88.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-rtl-edit",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 140.25,
+      "width": 424.0,
+      "x": 544.0,
+      "y": 167.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-content",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 392.0,
+      "x": 560.0,
+      "y": 167.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-copy",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 120.25,
+      "width": 392.0,
+      "x": 560.0,
+      "y": 187.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-ltr-card",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 43.25,
+      "width": 392.0,
+      "x": 560.0,
+      "y": 199.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-ltr-header",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 19.25,
+      "width": 318.7875061035156,
+      "x": 572.0,
+      "y": 199.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-ltr-title",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 20.0,
+      "width": 318.7875061035156,
+      "x": 572.0,
+      "y": 222.25
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-ltr-description",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 894.7874755859375,
+      "y": 199.0
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-ltr-action",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 45.212501525878906,
+      "x": 894.7874755859375,
+      "y": 199.0
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-ltr-edit",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 53.0,
+      "width": 392.0,
+      "x": 560.0,
+      "y": 254.25
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-ltr-footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 51.96875,
+      "x": 572.0,
+      "y": 267.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-ltr-save",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 64.48750305175781,
+      "x": 629.96875,
+      "y": 267.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-ltr-cancel",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 61.0,
+      "width": 424.0,
+      "x": 544.0,
+      "y": 323.25
+    },
+    "focusable": false,
+    "heading": null,
+    "id": "dark-rtl-footer",
+    "invokable": false
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 51.96875,
+      "x": 900.03125,
+      "y": 340.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-rtl-save",
+    "invokable": true
+  },
+  {
+    "box": {
+      "height": 28.0,
+      "width": 64.48750305175781,
+      "x": 829.5437622070312,
+      "y": 340.25
+    },
+    "focusable": true,
+    "heading": null,
+    "id": "dark-rtl-cancel",
+    "invokable": true
+  }
+]

@@ -62,12 +62,99 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["init", "-p", "app", "--module", "widgets"],
     ));
+    success(installed(root, &["add", "-p", "app", "resizable"]));
+    assert!(app.join("src/widgets/resizable/model/resize.rs").is_file());
+    assert!(
+        app.join("src/widgets/assets/MIT-React-Resizable-Panels.txt")
+            .is_file()
+    );
+    assert!(!app.join("src/widgets/dialog.rs").exists());
+    success(installed(root, &["add", "-p", "app", "navigation-menu"]));
+    assert!(
+        app.join("src/widgets/navigation_menu/surface/transition.rs")
+            .is_file()
+    );
+    assert!(app.join("src/widgets/hover_corridor.rs").is_file());
+    assert!(!app.join("src/widgets/dialog.rs").exists());
+    success(installed(root, &["add", "-p", "app", "calendar"]));
+    assert!(app.join("src/widgets/calendar/model/focus.rs").is_file());
+    assert!(app.join("src/widgets/native_select/root.rs").is_file());
+    assert!(
+        app.join("src/widgets/assets/MIT-React-Day-Picker.txt")
+            .is_file()
+    );
+    assert!(!app.join("src/widgets/calendar/tests.rs").exists());
+    assert!(!app.join("src/widgets/dialog.rs").exists());
+    success(installed(root, &["add", "-p", "app", "carousel"]));
+    assert!(app.join("src/widgets/carousel/model/motion.rs").is_file());
+    assert!(
+        app.join("src/widgets/assets/MIT-Embla-Carousel.txt")
+            .is_file()
+    );
+    assert!(!app.join("src/widgets/carousel/tests.rs").exists());
+    success(installed(root, &["add", "-p", "app", "code-block"]));
+    assert!(app.join("src/widgets/code_block/content/body.rs").is_file());
+    assert!(app.join("src/widgets/scroll_area/bar/thin.rs").is_file());
+    assert!(!app.join("src/widgets/code_block/tests.rs").exists());
+    success(installed(root, &["add", "-p", "app", "trace"]));
+    assert!(app.join("src/widgets/trace/title.rs").is_file());
+    assert!(
+        app.join("src/widgets/collapsible/content/model/height.rs")
+            .is_file()
+    );
+    assert!(app.join("src/widgets/dialog_action.rs").is_file());
+    assert!(!app.join("src/widgets/dialog.rs").exists());
+    assert!(!app.join("src/widgets/trace/tests.rs").exists());
+    success(installed(root, &["add", "-p", "app", "command"]));
+    assert!(app.join("src/widgets/command/score.rs").is_file());
+    assert!(app.join("src/widgets/assets/MIT-cmdk.txt").is_file());
+    assert!(app.join("src/widgets/input_group/group.rs").is_file());
+    assert!(app.join("src/widgets/scroll_area/area.rs").is_file());
+    assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(
         root,
-        &["add", "-p", "app", "button", "card", "dialog"],
+        &["add", "-p", "app", "button", "card", "dialog", "kbd"],
     ));
+    assert!(app.join("src/widgets/kbd/skin.rs").is_file());
+    assert!(!app.join("src/widgets/kbd/tests.rs").exists());
+    assert!(!app.join("src/widgets/drawer.rs").exists());
+    success(installed(root, &["add", "-p", "app", "drawer"]));
+    success(installed(root, &["add", "-p", "app", "sidebar"]));
+    success(installed(root, &["add", "-p", "app", "questionnaire"]));
+    success(installed(root, &["add", "-p", "app", "toast"]));
+    success(installed(root, &["add", "-p", "app", "sonner"]));
+    success(installed(root, &["add", "-p", "app", "chart"]));
+    assert!(app.join("src/widgets/chart/content/tooltip.rs").is_file());
+    assert!(app.join("src/widgets/chart/layout/cartesian.rs").is_file());
+    assert!(app.join("src/widgets/sonner/row/pose.rs").is_file());
+    assert!(!app.join("src/widgets/sonner/model/tests.rs").exists());
+    assert!(app.join("src/widgets/toast/row/pose.rs").is_file());
+    assert!(!app.join("src/widgets/toast/store/tests.rs").exists());
+    assert!(
+        app.join("src/widgets/questionnaire/model/keyboard.rs")
+            .is_file()
+    );
+    assert!(
+        !app.join("src/widgets/questionnaire/model/tests.rs")
+            .exists()
+    );
+    assert!(app.join("src/widgets/sidebar/panel.rs").is_file());
+    assert!(app.join("src/widgets/sidebar/control/menu.rs").is_file());
+    assert!(app.join("src/widgets/sheet.rs").is_file());
+    assert!(app.join("src/widgets/tooltip.rs").is_file());
+    assert!(!app.join("src/widgets/sidebar/tests.rs").exists());
+    assert!(app.join("src/widgets/drawer/swipe.rs").is_file());
+    assert!(app.join("src/widgets/drawer/content/skin.rs").is_file());
+    assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(root, &["add", "-p", "app", "message-scroller"]));
     success(installed(root, &["add", "-p", "app", "input-otp"]));
+    assert!(!app.join("src/widgets/dropdown_menu/model.rs").exists());
+    success(installed(root, &["add", "-p", "app", "context-menu"]));
+    assert!(app.join("src/widgets/context_menu/trigger.rs").is_file());
+    assert!(app.join("src/widgets/dropdown_menu/model.rs").is_file());
+    success(installed(root, &["add", "-p", "app", "dropdown-menu"]));
+    success(installed(root, &["add", "-p", "app", "menubar"]));
+    assert!(app.join("src/widgets/menubar/trigger.rs").is_file());
     assert!(app.join("src/widgets/input_otp/edit.rs").is_file());
     assert!(app.join("src/widgets/assets/MIT-Input-OTP.txt").is_file());
     assert!(
@@ -99,10 +186,26 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(!root.join("untouched/src/widgets").exists());
     let manifest = fs::read_to_string(app.join("Cargo.toml")).unwrap();
     assert!(!manifest.contains("gfx_ui_shadcn"));
+    assert!(manifest.contains("jiff"));
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
+use gfx_ui::var::StateCell;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
-use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
+use widgets::kbd::{Kbd, KbdGroup, KbdProps};
+use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
+use widgets::calendar::{Calendar, CalendarDate, CalendarMode, CalendarProps, CalendarSelection, CalendarState};
+use widgets::command::{Command, CommandInput, CommandItem, CommandItemProps, CommandList, CommandState};
+use widgets::menubar::{Menubar, MenubarMenu, MenubarState};
+use widgets::navigation_menu::{NavigationMenu, NavigationMenuState};
+use widgets::resizable::{PanelLength, ResizableHandle, ResizablePanel, ResizablePanelGroup, ResizablePanelProps};
+#[component(hierarchy:group {left divider right})]
+struct NativeSplit {
+    #[child] group: ResizablePanelGroup,
+    #[child] left: ResizablePanel,
+    #[child] divider: ResizableHandle,
+    #[child] right: ResizablePanel,
+}
+use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::{px, flex_row}};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
 #[component(hierarchy:root {form {input otp}})]
@@ -118,10 +221,162 @@ struct NativeTranscript {
     #[child] viewport:MessageScrollerViewport,
     #[child] end:MessageScrollerButton,
 }
-struct CompactButton;
+#[component(hierarchy:root {collapsible {trigger {line {title}} panel}})]
+struct NativeTrace {
+    #[child] root: widgets::trace::Trace,
+    #[child] collapsible: widgets::trace::TraceCollapsible,
+    #[child] trigger: widgets::trace::TraceCollapsibleTrigger,
+    #[child] line: widgets::trace::TraceLine,
+    #[child] title: widgets::trace::TraceTitle,
+    #[child] panel: widgets::trace::TraceCollapsibleContent,
+}
+fn verify_trace(ctx: &mut BuildContext, theme: &Theme) {
+    let mut trace = NativeTrace::build(ctx).unwrap();
+    let state = widgets::collapsible::CollapsibleState::new(true);
+    trace.root.configure(ctx, theme).unwrap();
+    trace.collapsible.configure(ctx, &state, Default::default()).unwrap();
+    let disclosure = trace.collapsible.context();
+    trace.trigger.configure(ctx, theme, &disclosure, widgets::collapsible::CollapsibleTriggerProps {
+        accessible_name: Some("Read installed source"),
+        ..Default::default()
+    }).unwrap();
+    trace.trigger.automation_id("trace-trigger");
+    trace.line.configure(ctx, theme, Default::default()).unwrap();
+    trace.title.configure(ctx, theme, "Read installed source".to_owned()).unwrap();
+    trace.panel.configure::<Rect, _>(ctx, theme, &disclosure, Default::default(), |detail, _| {
+        detail.height(px(34.)).automation_id("trace-detail");
+        Ok(())
+    }).unwrap();
+    // Commit the Panel's typed body through the same dynamic mutation phase as the window.
+    let view = (0..8).find_map(|_| {
+        let view = settled_semantic_snapshot(trace.as_mut(), ctx, (200., 100.)).unwrap();
+        view.unique_node_by_automation_id("trace-detail").is_some().then_some(view)
+    }).expect("the installed Trace detail mounted");
+    assert_eq!(view.unique_node_by_automation_id("trace-trigger").unwrap().expanded, Some(true));
+    assert_eq!(ctx.tree.size(trace.panel.id()).unwrap().1, 46.);
+}
+fn verify_drawer(ctx: &mut BuildContext) {
+    use widgets::drawer::{Drawer, DrawerContent, DrawerEvents, DrawerProps, DrawerSnapPoint, DrawerState};
+    let mut drawer = Drawer::<()>::build(ctx).unwrap();
+    let theme = Theme::default();
+    theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
+    let state = DrawerState::new(true);
+    let points = [DrawerSnapPoint::Pixels(80.)];
+    drawer.configure(ctx, &theme, &state, DrawerProps { snap_points: &points, show_swipe_handle: true, ..Default::default() },
+        DrawerEvents::default(), |popup: &mut Box<DrawerContent<Rect>>, _, _| {
+            popup.popup_mut().automation_id("installed-drawer");
+            Ok(())
+        }).unwrap();
+    let view = (0..8).find_map(|_| {
+        let view = settled_semantic_snapshot(drawer.as_mut(), ctx, (320., 240.)).unwrap();
+        view.unique_node_by_automation_id("installed-drawer").is_some().then_some(view)
+    }).expect("the installed Drawer mounted");
+    let popup = view.unique_node_by_automation_id("installed-drawer").unwrap();
+    assert_eq!(popup.role, gfx_ui::semantics::SemanticRole::Dialog);
+    // This headless renderer does not dispatch window hooks. Physical dimensions and logical
+    // selection still exercise the installed source; native automation verifies visual travel.
+    let id = drawer.context().popup_id().unwrap();
+    assert_eq!(ctx.tree.size(id).unwrap(), (320., 144.));
+    assert_eq!(drawer.context().snap_point().unwrap(), Some(points[0]));
+}
+fn verify_sidebar(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::sidebar::{Sidebar, SidebarCollapsible, SidebarProps, SidebarProvider, SidebarProviderEvents};
+    let mut sidebar = SidebarProvider::<Sidebar<Rect>>::build(ctx).unwrap();
+    let theme = Theme { motion: gfx_ui::var::StateCell::new(gfx_ui::motion::MotionPolicy::Instant), ..theme.clone() };
+    sidebar.configure(ctx, &theme, Default::default(), SidebarProviderEvents::default()).unwrap();
+    let context = sidebar.context();
+    sidebar.content.configure(ctx, &theme, &context, SidebarProps {
+        collapsible: SidebarCollapsible::Icon, ..Default::default()
+    }, |body, _, _| {
+        body.automation_id("installed-sidebar");
+        Ok(())
+    }).unwrap();
+    assert!((0..8).any(|_| settled_semantic_snapshot(sidebar.as_mut(), ctx, (960., 540.)).unwrap()
+        .unique_node_by_automation_id("installed-sidebar").is_some()));
+    context.toggle().unwrap();
+    let view = settled_semantic_snapshot(sidebar.as_mut(), ctx, (960., 540.)).unwrap();
+    assert!(view.unique_node_by_automation_id("installed-sidebar").is_some());
+    assert_eq!(ctx.tree.size(sidebar.content.id()).unwrap().0, 48.);
+}
+fn verify_chart(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::chart::*;
+    let mut chart = ChartContainer::<ChartPlot>::build(ctx).unwrap();
+    let config = ChartConfig::from([("amount".into(), ChartSeriesStyle {
+        label: Some("Amount".into()), color: Some(ChartToken::One.into()), icon: None,
+    })]);
+    let style = chart.configure(theme, config).unwrap();
+    assert_eq!(style.color("amount"), Some(theme.tokens.get_val().chart_1));
+    let spec = ChartSpec::new(ChartKind::Cartesian(CartesianChart::new(
+        vec!["Monday".into()],
+        vec![CartesianSeries {
+            key: "amount".into(), values: vec![Some(5.0)],
+            mark: SeriesMark::Bar { radii: [2.0; 4] }, stack: None,
+        }],
+        ChartAxis::new(0.0, 10.0),
+    )));
+    let mut options = ChartPlotProps::new(spec);
+    options.legend = Some(ChartLegendOptions::default());
+    options.accessible_name = "Installed chart".into();
+    chart.content.configure(ctx, &style, options).unwrap();
+    chart.content.root.automation_id("installed-chart");
+    let view = settled_semantic_snapshot(chart.as_mut(), ctx, (520.0, 320.0)).unwrap();
+    assert_eq!(view.unique_node_by_automation_id("installed-chart").unwrap().name.as_deref(), Some("Installed chart"));
+}
+fn verify_sonner(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::sonner::{CloseReason, SonnerKind, SonnerManager, SonnerOptions, Toaster};
+    let manager = SonnerManager::new();
+    let mut toaster = Toaster::<Rect>::build(ctx).unwrap();
+    toaster.configure(ctx, theme, Some(&manager), Default::default()).unwrap();
+    let id = manager.success("Ready", SonnerOptions::default());
+    assert_eq!(toaster.entries().get_ref()[0].kind, SonnerKind::Success);
+    assert!(manager.dismiss(&id));
+    assert!(toaster.entries().get_ref().is_empty());
+    assert_eq!(manager.get_history()[0].closed, Some(CloseReason::Dismissed));
+}
+
+fn verify_toast(ctx: &mut BuildContext) {
+    use widgets::toast::{ToastOptions, ToastPhase, ToastProvider, ToastUpdate, use_toast_manager};
+    let mut provider = ToastProvider::build(ctx).unwrap();
+    provider.configure(ctx, Default::default()).unwrap();
+    let context = provider.context();
+    let manager = use_toast_manager(&context).unwrap();
+    let id = manager.add(ToastOptions::new("Saved"));
+    let row = context.entry(&id).unwrap().unwrap();
+    manager.update(&id, ToastUpdate::title("Replay saved"));
+    assert_eq!(row.snapshot().unwrap().title, "Replay saved");
+    manager.close(&id);
+    assert_eq!(row.snapshot().unwrap().phase, ToastPhase::Ending);
+}
+fn verify_questionnaire(ctx: &mut BuildContext, theme: &Theme) {
+    use widgets::questionnaire::{Questionnaire, QuestionnaireChoice, QuestionnaireChoiceProps, QuestionnaireItem, QuestionnaireItemProps};
+    let mut questionnaire = Questionnaire::build(ctx).unwrap();
+    questionnaire.configure(ctx, theme, Default::default(), Default::default()).unwrap();
+    let context = questionnaire.context();
+    let theme = theme.clone();
+    let root = context.clone();
+    questionnaire.handle().push_with::<QuestionnaireItem, _>(move |item, ctx| {
+        item.configure(ctx, &theme, &root, QuestionnaireItemProps {name: "size", ..Default::default()})?;
+        let question = item.context()?;
+        item.root.handle().push_with::<QuestionnaireChoice, _>(move |choice, ctx| {
+            choice.configure(ctx, &theme, &question, QuestionnaireChoiceProps {
+                value: "small", label: "Small", default_checked: true, ..Default::default()
+            })
+        }).map_err(anyhow::Error::new)?;
+        Ok(())
+    }).unwrap();
+    assert!((0..8).any(|_| {
+        settled_semantic_snapshot(questionnaire.as_mut(), ctx, (680., 420.)).unwrap();
+        context.snapshot().unwrap().current == 1 && context.form_data(ctx).unwrap().get("size") == Some("small")
+    }));
+    assert!(context.submit(ctx).unwrap());
+}
+struct CompactButton(StateCell<f32>);
 impl ButtonStyle for CompactButton {
+    fn metrics_dependencies(&self) -> Vec<gfx_ui::var::Dependency> {
+        vec![self.0.dependency()]
+    }
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
-        base.height = 26.0;
+        base.height = self.0.get_val();
         base
     }
 }
@@ -153,13 +408,121 @@ fn verify_transcript(ctx: &mut BuildContext, theme: &Theme) {
     assert_eq!(visibility.snapshot().unwrap().visible_message_ids, ["entry"]);
     assert!(provider.scrollable().unwrap().end);
 }
+fn verify_palette(ctx: &mut BuildContext, theme: &Theme) {
+    let mut root = Command::<gfx_ui::elements::DynChildren>::build(ctx).unwrap();
+    let state = CommandState::default();
+    root.configure(ctx, theme, &state, Default::default(), Default::default()).unwrap();
+    let context = root.context();
+    let input_context = context.clone();
+    let input_theme = theme.clone();
+    root.body_mut().handle().push_with::<CommandInput, _>(move |input, ctx| {
+        input.configure(ctx, &input_theme, &input_context, Default::default(), Default::default())?;
+        Ok(())
+    }).unwrap();
+    let list_context = context.clone();
+    let list_theme = theme.clone();
+    root.body_mut().handle().push_with::<CommandList, _>(move |list, ctx| {
+        list.configure(ctx, &list_theme, &list_context, "")?;
+        list.body_mut().handle().push_with::<CommandItem, _>(move |item, ctx| {
+            item.configure(ctx, &list_theme, &list_context, CommandItemProps {
+                keywords: &["installed"], ..CommandItemProps::new("Open source")
+            })?;
+            Ok(())
+        }).unwrap();
+        Ok(())
+    }).unwrap();
+    state.search.set("installed".into());
+    let snapshot = settled_semantic_snapshot(root.as_mut(), ctx, (320., 240.)).unwrap();
+    assert_eq!(context.value().unwrap().as_deref(), Some("Open source"));
+    assert!(snapshot.nodes.iter().any(|node| node.role == gfx_ui::semantics::SemanticRole::EditableComboBox
+        && node.expanded == Some(true) && node.active_descendant.is_some()));
+}
+fn verify_document(ctx: &mut BuildContext, theme: &Theme) {
+    let mut root = gfx_ui::elements::DynChildren::build(ctx).unwrap();
+    root.width(px(320.)).height(px(80.)).flex_direction(flex_row());
+    let document = gfx_ui::elements::TextSelectionDocument::new(ctx, root.as_ref()).unwrap();
+    for label in ["One", "Two"] {
+        let theme=theme.clone();
+        root.handle().push_with::<Button,_>(move |button,ctx| {
+            button.configure(ctx,&theme,ButtonProps {label,..Default::default()},ButtonEvents::default())
+        }).unwrap();
+    }
+    settled_semantic_snapshot(root.as_mut(),ctx,(320.,80.)).unwrap();
+    document.selection().select_all().unwrap();
+    assert_eq!(document.selection().selected_text().as_deref(),Some("One\nTwo"));
+    ctx.remove(root.id()).unwrap();
+    assert!(!document.is_alive());
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
+        verify_document(ctx, &theme);
         verify_transcript(ctx, &theme);
+        verify_palette(ctx, &theme);
+        verify_trace(ctx, &theme);
+        verify_drawer(ctx);
+        verify_sidebar(ctx, &theme);
+        verify_questionnaire(ctx, &theme);
+        verify_toast(ctx);
+        verify_sonner(ctx, &theme);
+        verify_chart(ctx, &theme);
+        let mut calendar = Calendar::build(ctx).unwrap();
+        let date: CalendarDate = "2025-10-20".parse().unwrap();
+        let state = CalendarState::new(date);
+        calendar.configure(ctx, &theme, &state, CalendarProps { today: Some(date),
+            mode: CalendarMode::Single { required: false }, ..Default::default() },
+            Default::default()).unwrap();
+        // Month, week and day slots each commit their owned children.
+        assert!((0..8).any(|_| {
+            settled_semantic_snapshot(calendar.as_mut(), ctx, (440., 420.)).unwrap()
+                .unique_node_by_automation_id("month-0.day-2025-10-20").is_some()
+        }));
+        assert!(calendar.context().select_date(date).unwrap());
+        assert_eq!(calendar.context().snapshot().unwrap().selected, CalendarSelection::Single(date));
+        let mut split = NativeSplit::build(ctx).unwrap();
+        split.left.configure(ctx, ResizablePanelProps {
+            id: Some("left".into()), default_size: Some(PanelLength::Percent(35.)), ..Default::default()
+        }, Default::default()).unwrap();
+        split.divider.configure(ctx, &theme, Default::default()).unwrap();
+        settled_semantic_snapshot(split.as_mut(), ctx, (500., 250.)).unwrap();
+        assert_eq!(split.group.group_ref().get_layout()["left"], 35.);
+        split.left.panel_ref().resize(PanelLength::Percent(45.)).unwrap();
+        assert_eq!(split.group.group_ref().get_layout()["left"], 45.);
+        let mut navigation = NavigationMenu::<u8, Rect>::build(ctx).unwrap();
+        navigation.configure(ctx, &theme, &NavigationMenuState::default(), Default::default(), Default::default()).unwrap();
+        assert!(navigation.context().select(Some(7)).unwrap());
+        assert_eq!(*navigation.context().value().unwrap().get_ref(), Some(7));
+        let mut context_menu = ContextMenu::build(ctx).unwrap();
+        let state = ContextMenuState::default();
+        context_menu.configure::<Rect,_>(ctx, &theme, &state, Default::default(), Default::default(), |_, _, _| Ok(())).unwrap();
+        let mut region = ContextMenuTrigger::<Rect>::build(ctx).unwrap();
+        region.configure(ctx, &context_menu.context(), Default::default()).unwrap();
+        assert!(region.open_at((30.0, 60.0)).unwrap());
+        assert!(context_menu.context().is_open());
+        let mut bar = Menubar::<Rect>::build(ctx).unwrap();
+        bar.configure(ctx, &theme, &MenubarState::default(), Default::default()).unwrap();
+        let mut file = MenubarMenu::build(ctx).unwrap();
+        file.configure::<Rect,_>(ctx, &theme, &bar.context(), &Default::default(), Default::default(), Default::default(), |_,_,_| Ok(())).unwrap();
+        assert!(!bar.context().has_open_menu());
+        assert!(file.context().open(None).unwrap());
+        assert!(bar.context().has_open_menu());
         let mut button = Button::build(ctx).unwrap();
-        button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton).unwrap();
+        let button_height = StateCell::new(26.0);
+        button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton(button_height.clone())).unwrap();
+        let mut key = Kbd::build(ctx).unwrap();
+        key.configure(&theme, KbdProps { label: "K", ..Default::default() }).unwrap();
+        let child = key.root.handle().push_with::<gfx_ui::elements::Text,_>(|text,_| {text.text("Alt".to_owned());Ok(())}).unwrap().0;
+        settled_semantic_snapshot(key.as_mut(), ctx, (160.,40.)).unwrap();
+        assert_eq!(key.id(),key.root.id());
+        assert!(key.root.contains(child));
+        assert_eq!(key.get_base().get_size().1,20.);
+        let mut group = KbdGroup::build(ctx).unwrap();
+        group.configure();
         assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 26.0));
+        let button_id = button.id();
+        button_height.set(40.0);
+        assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 40.0));
+        assert_eq!(button.id(), button_id);
         let mut card = Card::build(ctx).unwrap();
         card.configure(ctx, &theme, CardProps::default()).unwrap();
         let mut form=NativeForm::build(ctx).unwrap();

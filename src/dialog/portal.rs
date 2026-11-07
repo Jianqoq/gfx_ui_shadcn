@@ -10,6 +10,7 @@ use gfx_ui::{
     },
     macros::{WidgetTrace, component},
     prelude::*,
+    scene::scene_ctx::SceneCtx,
     var::StateCell,
 };
 
@@ -46,8 +47,7 @@ impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
             .height(px(0.0))
             .overflow_x(Overflow::Clip)
             .overflow_y(Overflow::Clip);
-        // The neutral owner's origin is stable; reading an already-translated surface would feed
-        // the previous frame's translation back into placement on the next resize.
+        // Measure the neutral owner, never the surface that receives the inverse.
         self.surface
             .color(Color::TRANSPARENT)
             .position(absolute())
@@ -56,13 +56,9 @@ impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
             .translate(&self.placement);
         self.content.width(pct(100.0)).height(pct(100.0));
         self.configure_viewport(None);
-        let (viewport, placement) = (self.viewport.clone(), self.placement.clone());
-        let owner = self.id();
+        let viewport = self.viewport.clone();
         self.root.on_mounted(ctx, move |e| {
             viewport.set_if_changed(e.window_size()?);
-            if let Some((x, y)) = e.global_pos(owner) {
-                placement.set_if_changed(Affine::translate((-f64::from(x), -f64::from(y))));
-            }
             Ok(())
         });
         let viewport = self.viewport.clone();
@@ -70,13 +66,7 @@ impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
             viewport.set_if_changed(e.window_size()?);
             Ok(())
         });
-        let placement = self.placement.clone();
-        self.root.on_pos_update(ctx, move |e| {
-            if let Some((x, y)) = e.global_pos(owner) {
-                placement.set_if_changed(Affine::translate((-f64::from(x), -f64::from(y))));
-            }
-            Ok(())
-        });
+
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -123,6 +113,18 @@ impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
         self.inner.before_compute_layout(ctx, visible)
     }
+    fn place_in_window(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+        // A portal resets clipping but inherits the logical owner's affine transform. Undo the
+        // whole basis, including scale and rotation, before exposing window geometry or hits.
+        let Some(placement) = self.inner.root.get_base().inverse_world_transform() else {
+            return Ok(false);
+        };
+        if self.inner.placement.get_val() == placement {
+            return Ok(false);
+        }
+        self.inner.placement.set(placement);
+        Ok(true)
+    }
     fn hit(
         &self,
         hits: &mut gfx_ui::hit_test::result::BoxHitTestResult,
@@ -164,7 +166,7 @@ impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
         self.inner.viewport.clone()
     }
 }
-native_alias!([<W:Widget+StyleExt+'static>] DialogPortal<W> => DialogPortalView<W>,build:Self::construct,before:Self::before,hit:Self::hit,portal_hit:Self::hit_portals);
+native_alias!([<W:Widget+StyleExt+'static>] DialogPortal<W> => DialogPortalView<W>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::place_in_window,portal_hit:Self::hit_portals);
 impl DialogPortal<DynChildren> {
     pub fn handle(&self) -> DynChildrenHandle {
         self.content.handle()

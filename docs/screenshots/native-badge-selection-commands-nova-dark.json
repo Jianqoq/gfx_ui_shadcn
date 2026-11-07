@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "automatic document membership",
+    "forward primary drag",
+    "reverse primary drag",
+    "Shift-click anchor",
+    "no label focus target",
+    "shared select all",
+    "shared clipboard copy",
+    "input priority",
+    "disabled input claim",
+    "retained document selection",
+    "clear disables copy",
+    "button default excludes pointer",
+    "button explicit text allows pointer",
+    "cleared style preserves button host",
+    "link default requires Alt",
+    "link Alt selects text",
+    "anchor placeholder selects text",
+    "prepared source update"
+  ],
+  "mode": "dark",
+  "style": "nova"
+}

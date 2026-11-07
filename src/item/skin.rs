@@ -15,7 +15,7 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
-    text::{TextAlign, TextEllipsize, TextStyle, TextWeight, TextWrap},
+    text::{TextAlign, TextEllipsize, TextLineHeight, TextStyle, TextWeight, TextWrap},
     var::StateCell,
 };
 use std::{cell::Cell, num::NonZeroUsize, rc::Rc, time::Duration};
@@ -79,11 +79,12 @@ pub(super) fn plain(
                 .align_items(align_center())
                 .gap(px(8.));
             // Official line-clamp-1 is overridden by display:flex. A long title still wraps.
-            ctx.provide_text_style(
+            // Keep unitless leading: authored font sizes must resolve it at the consuming text.
+            ctx.provide_default_text_style(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.),
-                    line_height: Some(19.25),
+                    line_height: Some(TextLineHeight::Multiple(1.375)),
                     weight: Some(TextWeight::MEDIUM),
                     wrap: Some(TextWrap::Word),
                     ..Default::default()
@@ -99,13 +100,13 @@ pub(super) fn plain(
             // The shaped two-line budget determines height. Mixed span metrics can make
             // two lines taller than 42px; a fixed cap silently clips their actual glyphs.
             let t = theme.tokens.clone();
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 b.value([facts.dependency(), t.dependency()], move || {
                     let size = if facts.get_val().xs { 12. } else { 14. };
                     TextStyle {
                         font_size: Some(size),
-                        line_height: Some(size * 1.5),
+                        line_height: Some(TextLineHeight::Multiple(1.5)),
                         weight: Some(TextWeight::NORMAL),
                         align: Some(TextAlign::Left),
                         wrap: Some(TextWrap::Word),
@@ -377,11 +378,11 @@ pub(super) fn item(
             Brush::Solid(paint.get_val().ring)
         }),
     );
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         TextStyle {
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             ..Default::default()
         },
     )?;

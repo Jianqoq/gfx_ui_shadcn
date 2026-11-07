@@ -1,0 +1,318 @@
+use super::{
+    dates::{self, Bounds, Navigation},
+    selection::select,
+    *,
+};
+use crate::{test_frames::idle, theme::Theme};
+use gfx_ui::{build::Widget, testing::with_build_context};
+use std::{cell::RefCell, rc::Rc};
+
+fn date(value: &str) -> CalendarDate {
+    value.parse().unwrap()
+}
+
+#[test]
+fn civil_grid_uses_monday_and_iso_week_numbers_at_the_year_boundary() {
+    let p = CalendarProps {
+        iso_week: true,
+        fixed_weeks: true,
+        ..Default::default()
+    };
+    let month = date("2026-01-01");
+    let grid = dates::display(month, Bounds::default(), &p);
+    assert_eq!(grid[0].weeks.len(), 6);
+    assert_eq!(grid[0].weeks[0].number, 1);
+    assert_eq!(grid[0].weeks[0].days[0], date("2025-12-29"));
+    assert_eq!(grid[0].weeks[5].days[6], date("2026-02-08"));
+}
+
+#[test]
+fn explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates() {
+    let p = CalendarProps {
+        start_month: Some(date("2025-08-23")),
+        end_month: Some(date("2025-10-14")),
+        number_of_months: 2,
+        paged_navigation: true,
+        ..Default::default()
+    };
+    let bounds = Bounds::from_props(&p, date("2025-10-15"));
+    let first = bounds.initial_month(date("2025-10-16"), p.number_of_months);
+    assert_eq!(first, date("2025-09-01"));
+    let grid = dates::display(first, bounds, &p);
+    assert_eq!(
+        grid[1].weeks.last().unwrap().days.last(),
+        Some(&date("2025-10-31"))
+    );
+    assert_eq!(grid[1].weeks.last().unwrap().days.len(), 6);
+    let nav = Navigation::new(first, bounds, &p);
+    assert_eq!(nav.previous, Some(date("2025-07-01")));
+    assert_eq!(bounds.month(nav.previous.unwrap()), date("2025-08-01"));
+    assert_eq!(nav.next, None);
+}
+
+#[test]
+fn civil_time_zone_today_is_independent_of_instant_and_daylight_saving() {
+    let time: jiff::Timestamp = "2025-11-02T03:59:59Z".parse().unwrap();
+    let eastern = CalendarTimeZone::get("America/New_York").unwrap();
+    assert_eq!(time.to_zoned(eastern).date(), date("2025-11-01"));
+    assert_eq!(
+        time.to_zoned(CalendarTimeZone::UTC).date(),
+        date("2025-11-02")
+    );
+    assert_eq!(dates::days(date("2024-02-28"), 1), date("2024-02-29"));
+}
+
+#[test]
+fn range_min_max_and_excluded_days_restart_the_range_on_the_trigger() {
+    let mode = CalendarMode::Range {
+        required: false,
+        min: 2,
+        max: Some(7),
+        exclude_disabled: true,
+    };
+    let a = date("2025-10-12");
+    let b = date("2025-10-16");
+    let c = date("2025-10-19");
+    let disabled = [CalendarMatcher::Date(date("2025-10-15"))];
+    let selection = select(mode, &CalendarSelection::None, a, &disabled).unwrap();
+    assert_eq!(
+        selection,
+        CalendarSelection::Range(CalendarRange::starting(a))
+    );
+    let selection = select(mode, &selection, b, &disabled).unwrap();
+    assert_eq!(
+        selection,
+        CalendarSelection::Range(CalendarRange::starting(b))
+    );
+    let selection = select(mode, &selection, c, &disabled).unwrap();
+    assert_eq!(
+        selection,
+        CalendarSelection::Range(CalendarRange::complete(b, c))
+    );
+    assert_eq!(
+        select(mode, &selection, date("2025-10-28"), &disabled),
+        Some(CalendarSelection::Range(CalendarRange::starting(date(
+            "2025-10-28"
+        ))))
+    );
+    let short = CalendarSelection::Range(CalendarRange::starting(b));
+    assert_eq!(
+        select(mode, &short, date("2025-10-17"), &disabled),
+        Some(CalendarSelection::Range(CalendarRange::starting(date(
+            "2025-10-17"
+        ))))
+    );
+}
+
+#[test]
+fn closed_form_matchers_agree_with_individual_days_on_ranges() {
+    let monday = date("2025-10-13");
+    let wednesday = date("2025-10-15");
+    let friday = date("2025-10-17");
+    let matchers = [
+        CalendarMatcher::All,
+        CalendarMatcher::Date(monday),
+        CalendarMatcher::Dates(vec![monday, wednesday]),
+        CalendarMatcher::Range(CalendarRange::complete(wednesday, friday)),
+        CalendarMatcher::Before(wednesday),
+        CalendarMatcher::After(wednesday),
+        CalendarMatcher::Interval {
+            after: monday,
+            before: friday,
+        },
+        CalendarMatcher::Interval {
+            after: friday,
+            before: monday,
+        },
+        CalendarMatcher::Weekdays(vec![CalendarWeekday::Monday, CalendarWeekday::Friday]),
+    ];
+    let mode = CalendarMode::Range {
+        required: false,
+        min: 1,
+        max: None,
+        exclude_disabled: true,
+    };
+    for matcher in matchers {
+        for start in -2..=6 {
+            for nights in 1..=10 {
+                let from = dates::days(monday, start);
+                let to = dates::days(from, nights);
+                let disabled =
+                    (0..=nights).any(|offset| matcher.matches(dates::days(from, offset)));
+                let actual = select(
+                    mode,
+                    &CalendarSelection::Range(CalendarRange::starting(from)),
+                    to,
+                    std::slice::from_ref(&matcher),
+                )
+                .unwrap();
+                let expected = if disabled {
+                    CalendarRange::starting(to)
+                } else {
+                    CalendarRange::complete(from, to)
+                };
+                assert_eq!(actual, CalendarSelection::Range(expected));
+            }
+        }
+    }
+}
+
+#[test]
+fn multiple_selection_resets_at_max_and_refuses_to_remove_at_min() {
+    let mode = CalendarMode::Multiple {
+        required: true,
+        min: Some(1),
+        max: Some(2),
+    };
+    let a = date("2026-01-13");
+    let b = date("2026-01-15");
+    let c = date("2026-01-14");
+    let start = CalendarSelection::Multiple(vec![a, b]);
+    let selection = select(mode, &start, c, &[]).unwrap();
+    assert_eq!(selection, CalendarSelection::Multiple(vec![c]));
+    assert_eq!(select(mode, &selection, c, &[]), None);
+}
+
+#[test]
+fn controlled_sources_require_the_caller_to_publish_and_do_not_rebuild_day_nodes() {
+    with_build_context(|ctx| {
+        let authored_month = StateCell::new(date("2025-10-01"));
+        let authored_selection = State::new(CalendarSelection::Single(date("2025-10-20")));
+        let state = CalendarState::default()
+            .controlled_month(authored_month.clone())
+            .controlled_selection(authored_selection.clone());
+        let props = CalendarProps {
+            mode: CalendarMode::Single { required: false },
+            today: Some(date("2025-10-15")),
+            hidden: vec![CalendarMatcher::Date(date("2025-10-09"))],
+            disabled: vec![CalendarMatcher::Date(date("2025-10-22"))],
+            ..Default::default()
+        };
+        let proposed = Rc::new(RefCell::new(Vec::new()));
+        let received = proposed.clone();
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &Theme::default(),
+                &state,
+                props,
+                CalendarEvents {
+                    on_select: Some(Rc::new(move |selection, _| {
+                        received.borrow_mut().push(selection.clone());
+                        Ok(())
+                    })),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        idle(calendar.as_mut(), ctx, (880., 640.)).unwrap();
+        let c = calendar.context();
+        assert_eq!(
+            c.snapshot().unwrap().tab_day.unwrap().date,
+            date("2025-10-20")
+        );
+        assert!(!c.select_date(date("2025-10-09")).unwrap());
+        assert!(!c.select_date(date("2025-10-22")).unwrap());
+        assert!(c.select_date(date("2025-10-21")).unwrap());
+        assert_eq!(
+            *proposed.borrow(),
+            [CalendarSelection::Single(date("2025-10-21"))]
+        );
+        assert_eq!(
+            c.snapshot().unwrap().selected,
+            CalendarSelection::Single(date("2025-10-20"))
+        );
+        assert!(c.next_month().unwrap());
+        assert_eq!(c.snapshot().unwrap().month, date("2025-10-01"));
+        let model = c.model().unwrap();
+        let mut before: Vec<_> = model.day_nodes();
+        before.sort_unstable_by_key(|id| format!("{id:?}"));
+        authored_selection.set(CalendarSelection::Single(date("2025-11-18")));
+        authored_month.set(date("2025-11-01"));
+        idle(calendar.as_mut(), ctx, (880., 640.)).unwrap();
+        let mut after = model.day_nodes();
+        after.sort_unstable_by_key(|id| format!("{id:?}"));
+        assert_eq!(before.len(), 42);
+        assert_eq!(before, after);
+        assert_eq!(
+            c.snapshot().unwrap().tab_day.unwrap().date,
+            date("2025-11-18")
+        );
+    });
+}
+
+#[test]
+fn invalid_configuration_keeps_the_existing_calendar_and_context() {
+    with_build_context(|ctx| {
+        let state = CalendarState::new(date("2025-10-01"));
+        let theme = Theme::default();
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(
+                ctx,
+                &theme,
+                &state,
+                CalendarProps::default(),
+                CalendarEvents::default(),
+            )
+            .unwrap();
+        let context = calendar.context();
+        assert!(
+            calendar
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    CalendarProps {
+                        number_of_months: 0,
+                        ..Default::default()
+                    },
+                    CalendarEvents::default()
+                )
+                .is_err()
+        );
+        assert_eq!(context.snapshot().unwrap().month, date("2025-10-01"));
+    });
+}
+
+#[test]
+fn initial_viewport_and_resize_change_month_flow_without_exposing_empty_weeks() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let state = CalendarState::default();
+        let props = CalendarProps {
+            mode: CalendarMode::Single { required: false },
+            number_of_months: 2,
+            today: Some(date("2025-10-15")),
+            ..Default::default()
+        };
+        let mut calendar = Calendar::build(ctx).unwrap();
+        calendar
+            .configure(ctx, &theme, &state, props, CalendarEvents::default())
+            .unwrap();
+        let narrow = idle(calendar.as_mut(), ctx, (680., 640.)).unwrap();
+        let first = narrow.unique_node_by_automation_id("month-0.grid").unwrap();
+        let second = narrow.unique_node_by_automation_id("month-1.grid").unwrap();
+        assert_eq!(first.name.as_deref(), Some("October 2025"));
+        assert_eq!(second.name.as_deref(), Some("November 2025"));
+        assert_eq!(first.bounds.x, second.bounds.x);
+        assert!(second.bounds.y > first.bounds.y);
+        assert!(
+            narrow
+                .unique_node_by_automation_id("month-0.week-5")
+                .is_none()
+        );
+        assert!(
+            narrow
+                .unique_node_by_automation_id("calendar-footer")
+                .is_none()
+        );
+
+        let wide = idle(calendar.as_mut(), ctx, (880., 640.)).unwrap();
+        let first = wide.unique_node_by_automation_id("month-0.grid").unwrap();
+        let second = wide.unique_node_by_automation_id("month-1.grid").unwrap();
+        assert_eq!(first.bounds.y, second.bounds.y);
+        assert!(second.bounds.x > first.bounds.x);
+    });
+}

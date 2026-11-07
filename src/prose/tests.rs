@@ -213,6 +213,35 @@ fn foreign_windows_and_retired_sources_are_rejected_before_reconfiguration() {
     });
 }
 #[test]
+fn replacing_an_automatic_rule_without_reparenting_releases_only_its_own_scope() {
+    with_build_context(|ctx| {
+        let (mut surface, _explicit) = setup(ctx);
+        surface.paragraph.configure(ctx, None).unwrap();
+        let old = ProseScope::descendants(ctx, surface.root.as_ref(), Some(9.0)).unwrap();
+        frame(&mut surface, ctx);
+        assert_eq!(
+            margin(&surface.paragraph, ctx),
+            LengthPercentageAuto::length(9.0)
+        );
+
+        let current = ProseScope::descendants(ctx, surface.root.as_ref(), Some(13.0)).unwrap();
+        drop(old);
+        frame(&mut surface, ctx);
+        assert_eq!(
+            margin(&surface.paragraph, ctx),
+            LengthPercentageAuto::length(13.0)
+        );
+
+        drop(current);
+        frame(&mut surface, ctx);
+        assert_eq!(
+            margin(&surface.paragraph, ctx),
+            LengthPercentageAuto::length(0.0)
+        );
+    });
+}
+
+#[test]
 fn retained_source_objects_do_not_keep_a_closed_window_context_alive() {
     let owner = Rc::new(RefCell::new(None));
     let output = owner.clone();

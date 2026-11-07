@@ -1,0 +1,48 @@
+{
+  "capture_completed": true,
+  "mode": "dark",
+  "phases": [
+    {
+      "focused": [
+        "Second"
+      ],
+      "phase": "initial",
+      "target": "First"
+    },
+    {
+      "focused": [
+        "First"
+      ],
+      "phase": "reordered",
+      "target": "Second"
+    },
+    {
+      "focused": [
+        "First"
+      ],
+      "phase": "inserted",
+      "target": "Inserted"
+    },
+    {
+      "focused": [
+        "First"
+      ],
+      "phase": "removed",
+      "target": "Second"
+    },
+    {
+      "focused": [
+        "First"
+      ],
+      "phase": "restored",
+      "target": "First"
+    },
+    {
+      "focused": [],
+      "phase": "disabled",
+      "target": "First"
+    }
+  ],
+  "reference_sha256": "7568499b442b7c6b644e3be113e8e477049bd7e503e60925e636281dc0a6d1d7",
+  "style": "nova"
+}

@@ -53,7 +53,9 @@ theme.provide_text_style(ctx, root.id())?;
 ```
 
 Native Text descendants inherit Inter and reactive foreground while retaining surrounding font
-size, line height and weight. Component recipes and explicit child setters override individual fields.
+size, line height and weight. Component recipes use a separate default layer; authored same-owner
+fields override just the supplied properties and survive reconfiguration. Explicit child setters
+retain priority. [Authored native text styles](docs/text-style.md) includes a runnable example.
 Accordion Content supplies its own 14px/20px text-sm metrics while preserving inherited foreground. Dynamic children receive current defaults
 when they mount; changing a theme updates retained text without recreating their local state.
 
@@ -77,12 +79,32 @@ The unstyled Collapsible primitive and its native/browser interaction evidence: 
 
 Native Sheet and shared modal behavior, including actual edge/breakpoint evidence: [Sheet](docs/sheet.md).
 
+Native Drawer with directional swipes, snap points and nested portals. [Drawer](docs/drawer.md)
+
+Native responsive Sidebar, with retained desktop menus and a mobile Sheet. [Sidebar](docs/sidebar.md)
+
+Native multi-step Questionnaire, with retained drafts and keyboard navigation. [Questionnaire](docs/questionnaire.md)
+
+Native Toast notifications, a retained stack and a provider-local manager. [Toast](docs/toast.md)
+
+Native Sonner notifications with multiple placements, a retained history and a window hotkey. [Sonner](docs/sonner.md)
+
+Native Chart composition, with grouped and stacked bars, lines, areas, pies, radar, and radial bars. [Chart](docs/chart.md)
+
+Application-owned Button styles can override colors and layout through a Rust type, with independent live paint and geometry dependencies. [Custom Button styles](docs/button-style.md)
+
+A root-owned native document automatically shares ordinary Text ranges across components,
+while preserving editor and command ownership. [Document selection](docs/document-selection.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).
 
 
 Native typed Tabs and actual official-browser interaction/layout evidence: [Tabs](docs/tabs.md).
+
+Native Label/FieldLabel host typography, arbitrary descendants and actual parent-color evidence:
+[Labels](docs/label.md).
 
 
 Native Bubble parts and independent source evidence: [Bubble](docs/bubble.md).
@@ -121,3 +143,5 @@ component parity, forms, unrestricted composition, motion and platform assistive
 [Attachment](docs/attachment.md) has all nine independent native parts and a Source/native
 layout and activation acceptance scene. Dashed idle borders, title shimmer and scroll snap/fade
 remain unverified implementation work; Attachment and the full port remain in progress.
+
+[Calendar](docs/calendar.md) covers native date selection, month navigation and browser comparison.

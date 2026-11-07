@@ -40,6 +40,10 @@ try {
         const phases = []
         const record = async (phase, screenshot = false) => {
           await page.waitForTimeout(140)
+          await page.evaluate(async () => {
+            const popups = document.querySelectorAll('[data-testid="menu"],[data-testid="submenu"]')
+            await Promise.allSettled([...popups].flatMap((popup) => popup.getAnimations().map((a) => a.finished)))
+          })
           const state = await page.evaluate(() => {
             const name = (element) => element?.dataset?.testid ?? null
             const nodes = [...document.querySelectorAll("[data-testid]")].map((element) => {
@@ -105,6 +109,7 @@ try {
         await record("activate")
         await at("trigger").click()
         await at("more").hover()
+        await at("submenu").waitFor()
         await record("submenu-hover")
         if (await at("submenu").isVisible()) {
           await at("export").click()
@@ -118,8 +123,14 @@ try {
         await page.mouse.click(outside.x + outside.width / 2, outside.y + outside.height / 2)
         await record("outside")
         await at("trigger").click()
+        await page.waitForFunction(() => document.activeElement?.dataset.testid === "menu")
         await key("Tab")
         await record("tab")
+        await at("trigger").click()
+        await page.waitForFunction(() => document.activeElement?.dataset.testid === "menu")
+        await at("copy").hover()
+        await key("Shift+Tab")
+        await record("shift-tab")
         reportsForTheme.push({ modal, direction, phases })
       }
       if (errors.length) throw Error(errors.join("\n"))

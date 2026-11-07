@@ -1,0 +1,621 @@
+{
+  "capture_completed": true,
+  "mode": "dark",
+  "phases": [
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 108.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 46.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 84.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 110.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 146.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "id": "label"
+        }
+      ],
+      "phase": "initial",
+      "rows": [
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "color": [
+            250,
+            250,
+            250
+          ],
+          "family": "Inter",
+          "font_size": 16.0,
+          "fonts": [
+            {
+              "family": "Inter",
+              "post_script": "Inter-Regular"
+            }
+          ],
+          "line_height": 22.0,
+          "part": "title",
+          "weight": 500
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "color": [
+            250,
+            250,
+            250
+          ],
+          "family": "Inter",
+          "font_size": 14.0,
+          "fonts": [
+            {
+              "family": "Inter",
+              "post_script": "Inter-Regular"
+            }
+          ],
+          "line_height": 14.0,
+          "part": "label",
+          "weight": 500
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 108.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 46.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 84.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 110.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 146.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "id": "label"
+        }
+      ],
+      "phase": "styled",
+      "rows": [
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "color": [
+            20,
+            60,
+            180
+          ],
+          "family": "serif",
+          "font_size": 16.0,
+          "fonts": [],
+          "line_height": 22.0,
+          "part": "title",
+          "weight": 700
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "color": [
+            20,
+            60,
+            180
+          ],
+          "family": "serif",
+          "font_size": 14.0,
+          "fonts": [],
+          "line_height": 14.0,
+          "part": "label",
+          "weight": 700
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 108.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 46.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 84.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 110.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 146.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "id": "label"
+        }
+      ],
+      "phase": "reset",
+      "rows": [
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "color": [
+            250,
+            250,
+            250
+          ],
+          "family": "Inter",
+          "font_size": 16.0,
+          "fonts": [],
+          "line_height": 22.0,
+          "part": "title",
+          "weight": 500
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "color": [
+            250,
+            250,
+            250
+          ],
+          "family": "Inter",
+          "font_size": 14.0,
+          "fonts": [],
+          "line_height": 14.0,
+          "part": "label",
+          "weight": 500
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 108.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 46.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 84.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 110.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 146.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "id": "label"
+        }
+      ],
+      "phase": "restyled",
+      "rows": [
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "color": [
+            20,
+            60,
+            180
+          ],
+          "family": "serif",
+          "font_size": 16.0,
+          "fonts": [],
+          "line_height": 22.0,
+          "part": "title",
+          "weight": 700
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "color": [
+            20,
+            60,
+            180
+          ],
+          "family": "serif",
+          "font_size": 14.0,
+          "fonts": [],
+          "line_height": 14.0,
+          "part": "label",
+          "weight": 700
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 108.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 46.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 84.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 110.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 146.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "id": "label"
+        }
+      ],
+      "phase": "palette",
+      "rows": [
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "color": [
+            20,
+            60,
+            180
+          ],
+          "family": "serif",
+          "font_size": 16.0,
+          "fonts": [
+            {
+              "family": "Times New Roman",
+              "post_script": "TimesNewRomanPS-BoldMT"
+            }
+          ],
+          "line_height": 22.0,
+          "part": "title",
+          "weight": 700
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "color": [
+            20,
+            60,
+            180
+          ],
+          "family": "serif",
+          "font_size": 14.0,
+          "fonts": [
+            {
+              "family": "Times New Roman",
+              "post_script": "TimesNewRomanPS-BoldMT"
+            }
+          ],
+          "line_height": 14.0,
+          "part": "label",
+          "weight": 700
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 108.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 68.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 46.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 84.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 110.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 146.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "id": "label"
+        }
+      ],
+      "phase": "palette_reset",
+      "rows": [
+        {
+          "box": {
+            "height": 22.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 84.0
+          },
+          "color": [
+            10,
+            10,
+            10
+          ],
+          "family": "Inter",
+          "font_size": 16.0,
+          "fonts": [],
+          "line_height": 22.0,
+          "part": "title",
+          "weight": 500
+        },
+        {
+          "box": {
+            "height": 14.0,
+            "width": 400.0,
+            "x": 40.0,
+            "y": 146.0
+          },
+          "color": [
+            10,
+            10,
+            10
+          ],
+          "family": "Inter",
+          "font_size": 14.0,
+          "fonts": [],
+          "line_height": 14.0,
+          "part": "label",
+          "weight": 500
+        }
+      ]
+    }
+  ],
+  "style": "nova"
+}

@@ -25,6 +25,7 @@ use gfx_ui::{
 use std::{rc::Rc, time::Duration};
 #[derive(Clone, Copy, Default)]
 pub struct TextFieldProps<'a> {
+    /// Explicit native aria-label. Empty leaves naming to label relationships or the host.
     pub accessible_name: &'a str,
     pub placeholder: &'a str,
 }
@@ -35,13 +36,22 @@ pub(crate) struct EditorProjection {
     pub height: StateCell<f32>,
     pub family: Family,
 }
-fn palette(t: Tokens, style: Style, focused: bool, disabled: bool, invalid: bool) -> ControlColors {
+fn palette(
+    t: Tokens,
+    style: Style,
+    focused: bool,
+    disabled: bool,
+    invalid: bool,
+    sidebar: bool,
+) -> ControlColors {
     let dark = t.mode == ThemeMode::Dark;
     ControlColors {
         background: if disabled && style == Style::Nova {
             alpha(t.input, if dark { 0.8 } else { 0.5 })
         } else if dark {
             alpha(t.input, 0.3)
+        } else if sidebar {
+            t.background
         } else {
             Color::TRANSPARENT
         },
@@ -84,7 +94,7 @@ pub struct TextControl {
     #[child]
     #[overlay]
     ring: Rect,
-    // The focus ring is an overlay hit layer; the resize target must stay in front of it.
+    // The resize affordance stays visually above focus paint and editor content.
     #[child]
     #[overlay]
     pub resize: Svg,
@@ -99,6 +109,10 @@ pub struct TextControl {
     // Composite inputs own their surrounding border/ring and use an unstyled native editor.
     #[default(false)]
     pub(crate) unstyled: bool,
+    #[default(false)]
+    pub(crate) command_input: bool,
+    #[default(false)]
+    pub(crate) sidebar_input: bool,
     #[default(None)]
     pub(crate) projection: Option<EditorProjection>,
     #[default(None)]
@@ -107,6 +121,8 @@ pub struct TextControl {
     part: Option<crate::input_group_context::Part>,
     #[default(None)]
     data: Option<crate::data::Provider>,
+    #[default(None)]
+    pending_viewport: Option<StateCell<bool>>,
     #[default(Rc::new(std::cell::RefCell::new(std::rc::Weak::new())))]
     pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
@@ -119,6 +135,13 @@ impl TextControl {
         self.group = Some(item);
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        // The input owns its value/selection; placeholders and caret paint are not DOM text.
+        ctx.provide_text_selection_host(
+            self.root.id(),
+            Some(gfx_ui::elements::TextSelectionHost::Isolate),
+        )?;
         self.window = Some(ctx.tree.scope().clone());
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.part = Some(crate::input_group_context::Part::new(
@@ -130,6 +153,13 @@ impl TextControl {
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        // Configure can precede the first viewport. Seed once before child text measurement,
+        // rather than keeping the desktop fallback until a later real resize event.
+        if let Some(size) = ctx.viewport_size()
+            && let Some(narrow) = self.pending_viewport.take()
+        {
+            narrow.set_if_changed(size.0 < 768.0);
+        }
         self.availability.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
@@ -146,9 +176,6 @@ impl TextControl {
         // Numeric element IDs alone cannot establish native control ownership.
         if self.window.as_ref() != Some(ctx.tree.scope()) {
             return Err(anyhow::anyhow!("Text field belongs to another window").into());
-        }
-        if props.accessible_name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Input requires an accessible name").into());
         }
         self.data.as_ref().unwrap().bind(
             ctx,
@@ -181,6 +208,7 @@ impl TextControl {
         // A popup/factory can mount after the last resize. Seed from this frame's viewport;
         // the event below then handles actual future resizes without replaying old events.
         let narrow = StateCell::new(ctx.viewport_size().is_some_and(|size| size.0 < 768.0));
+        self.pending_viewport = ctx.viewport_size().is_none().then(|| narrow.clone());
         let small = narrow.clone();
         self.root.on_viewport_resize_before_layout(ctx, move |e| {
             small.set_if_changed(e.event.width < 768.0);
@@ -190,12 +218,13 @@ impl TextControl {
         let projection = self.projection.clone();
         let projected = projection.is_some();
         let unstyled = self.unstyled || projected;
+        let command_input = self.command_input;
         let font = if let Some(projection) = &projection {
             projection.height.clone()
         } else {
             self.bindings
                 .cell([narrow.dependency()], move || {
-                    if !unstyled && narrow.get_val() {
+                    if !unstyled && !command_input && narrow.get_val() {
                         16.0
                     } else {
                         14.0
@@ -206,7 +235,7 @@ impl TextControl {
         };
         let line = if projected {
             Some(font.clone())
-        } else if unstyled {
+        } else if unstyled || command_input {
             Some(StateCell::new(20.0))
         } else if mode == Mode::Multiline {
             let f = font.clone();
@@ -223,7 +252,9 @@ impl TextControl {
         };
         let style = theme.style.clone();
         let height = self.bindings.cell([style.dependency()], move || {
-            gfx_ui::lib::taffy::Dimension::length(if style.get_val() == Style::Nova {
+            gfx_ui::lib::taffy::Dimension::length(if command_input {
+                20.
+            } else if style.get_val() == Style::Nova {
                 32.0
             } else {
                 36.0
@@ -313,6 +344,9 @@ impl TextControl {
                         8.0
                     })
                 }));
+        }
+        if command_input {
+            self.surface.pad_top(px(0.)).pad_bottom(px(0.));
         }
         self.viewport
             .color(Color::TRANSPARENT)
@@ -421,6 +455,7 @@ impl TextControl {
         let invalid = state.invalid.clone();
         let focus = model.focused.clone();
         let grouped = self.input_group || unstyled;
+        let sidebar = self.sidebar_input;
         let target = self.bindings.cell(
             [
                 tokens.dependency(),
@@ -436,6 +471,7 @@ impl TextControl {
                     focus.get_val(),
                     disabled.get_val(),
                     invalid.get_val(),
+                    sidebar,
                 );
                 if grouped {
                     colors.background = Color::TRANSPARENT;
@@ -540,9 +576,16 @@ impl TextControl {
                 ))
             },
         ));
+        // The official controls allow omitted aria-label, including ordinary Label composition.
+        // Clear a retired explicit declaration instead of rejecting or manufacturing a field name.
+        let semantics = self.root.semantics_handle();
+        if props.accessible_name.trim().is_empty() {
+            semantics.clear_name();
+        } else {
+            semantics.set_name(props.accessible_name);
+        }
         self.root
             .semantic_role(SemanticRole::TextField)
-            .accessible_name(props.accessible_name)
             .semantic_value(&model.display)
             .semantic_invalid(&state.invalid)
             .semantic_read_only(&state.read_only)
@@ -636,5 +679,36 @@ impl TextControl {
             mode,
         )?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod palette_tests {
+    use super::*;
+
+    #[test]
+    fn sidebar_background_yields_to_dark_and_disabled_input_recipes() {
+        let light = Tokens::neutral(ThemeMode::Light);
+        let dark = Tokens::neutral(ThemeMode::Dark);
+        assert_eq!(
+            palette(light, Style::Vega, false, false, false, true).background,
+            light.background
+        );
+        assert_eq!(
+            palette(dark, Style::Vega, false, false, false, true).background,
+            alpha(dark.input, 0.3)
+        );
+        assert_eq!(
+            palette(light, Style::Nova, false, true, false, true).background,
+            alpha(light.input, 0.5)
+        );
+        assert_eq!(
+            palette(dark, Style::Nova, false, true, false, true).background,
+            alpha(dark.input, 0.8)
+        );
+        assert_eq!(
+            palette(light, Style::Vega, false, false, false, false).background,
+            Color::TRANSPARENT
+        );
     }
 }

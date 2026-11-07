@@ -1,0 +1,12 @@
+{
+  "profiles": 4,
+  "association_and_focus_states": 24,
+  "differences": [],
+  "reference_sha256": "7568499b442b7c6b644e3be113e8e477049bd7e503e60925e636281dc0a6d1d7",
+  "full_component_parity": false,
+  "scope": [
+    "current implicit label target after retained reorder/insertion/removal",
+    "direct descendant click, caption click and authored Tab order",
+    "disabled first control keeps association without forwarding to the second"
+  ]
+}

@@ -143,13 +143,13 @@ pub(super) fn root(
         }));
     let t = theme.tokens.clone();
     let z = size;
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         b.value([t.dependency(), z.dependency()], move || {
             let small = z.get_val() != AttachmentSize::Default;
             TextStyle {
                 font_size: Some(if small { 12. } else { 14. }),
-                line_height: Some(if small { 16. } else { 20. }),
+                line_height: Some((if small { 16. } else { 20. }).into()),
                 color: Some(Brush::Solid(t.get_val().card_foreground)),
                 ..Default::default()
             }
@@ -199,10 +199,10 @@ pub(super) fn plain(
             });
             root.pad_left(&horizontal).pad_right(&horizontal);
             let f = facts;
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 b.value([f.dependency()], move || TextStyle {
-                    line_height: Some(f.get_val().font_size * 1.25),
+                    line_height: Some((f.get_val().font_size * 1.25).into()),
                     ..Default::default()
                 }),
             )?;
@@ -215,12 +215,12 @@ pub(super) fn plain(
                 .clip_children(true);
             let t = theme.tokens.clone();
             let f = facts;
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 b.value([t.dependency(), f.dependency()], move || TextStyle {
                     weight: (kind == Kind::Title).then_some(TextWeight::MEDIUM),
                     font_size: (kind == Kind::Description).then_some(12.),
-                    line_height: (kind == Kind::Description).then_some(16.),
+                    line_height: (kind == Kind::Description).then_some(16.0.into()),
                     wrap: Some(TextWrap::None),
                     ellipsize: Some(TextEllipsize::End(std::num::NonZeroUsize::new(1).unwrap())),
                     color: if kind == Kind::Description {
@@ -324,7 +324,7 @@ pub(super) fn media(
         }));
     let f = facts.clone();
     let t = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         b.value([f.dependency(), t.dependency()], move || TextStyle {
             color: Some(Brush::Solid(if f.get_val().error {

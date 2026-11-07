@@ -229,7 +229,21 @@ fn finite(value: f64) -> anyhow::Result<()> {
 // Base UI clamps max first, then min. Its domain minimum wins when neighbouring thumbs
 // leave an overconstrained interval; reversing the order emits a value outside the domain.
 fn clamp(value: f64, min: f64, max: f64) -> f64 {
-    value.min(max).max(min)
+    if value.is_nan() || min.is_nan() || max.is_nan() {
+        return f64::NAN;
+    }
+    // Rust min/max leave zero ties unspecified and ignore NaN; ECMAScript defines both.
+    // For zero bit patterns, OR selects -0 for min and AND selects +0 for max.
+    let upper = if value == 0. && max == 0. {
+        f64::from_bits(value.to_bits() | max.to_bits())
+    } else {
+        value.min(max)
+    };
+    if upper == 0. && min == 0. {
+        f64::from_bits(upper.to_bits() & min.to_bits())
+    } else {
+        upper.max(min)
+    }
 }
 #[cfg(test)]
 mod tests;

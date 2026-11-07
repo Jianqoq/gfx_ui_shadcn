@@ -76,14 +76,14 @@ pub(super) fn install(
         }));
         let t = theme.tokens.clone();
         let a = f.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             root.id(),
             b.value([t.dependency(), a.dependency()], move || {
                 let small = kind == Kind::Fallback && a.get_val().small;
                 TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(if small { 12.0 } else { 14.0 }),
-                    line_height: Some(if small { 16.0 } else { 20.0 }),
+                    line_height: Some((if small { 16.0 } else { 20.0 }).into()),
                     color: Some(Brush::Solid(if kind == Kind::Badge {
                         t.get_val().primary_foreground
                     } else {

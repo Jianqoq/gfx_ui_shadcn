@@ -1,5 +1,8 @@
+mod inherited;
+pub(super) use inherited::Descendants;
+
 use gfx_ui::{
-    build::BuildContext,
+    build::{BuildContext, Widget},
     elements::{ElementGeometry, GeometryHandle},
     ids::ElementId,
     layout::{LayoutTreeScope, StyleExt},
@@ -48,9 +51,18 @@ struct Inner {
     alive: Cell<bool>,
     window: LayoutTreeScope,
     owner: ElementId,
-    paragraph_spacing: f32,
+    paragraph_spacing: Option<f32>,
     links: LinkRecipe,
     viewport: Option<GeometryHandle>,
+    inherited: Descendants,
+}
+
+impl Inner {
+    fn retire(&self) {
+        if self.alive.replace(false) {
+            self.inherited.retire(self);
+        }
+    }
 }
 /// Weak, window-local descendant recipe from a content container. It does not retain that
 /// container or its application body, and applies only within the actual native ancestry.
@@ -61,13 +73,13 @@ impl Drop for ProseScope {
     fn drop(&mut self) {
         // The native node lease may outlive its Rust provider. Either ownership boundary retires
         // the weak recipe; a node cleanup lease must not resurrect a dropped provider.
-        self.0.alive.set(false);
+        self.0.retire();
     }
 }
 struct Retirement(Rc<Inner>);
 impl Drop for Retirement {
     fn drop(&mut self) {
-        self.0.alive.set(false);
+        self.0.retire();
     }
 }
 impl ProseScope {
@@ -76,7 +88,30 @@ impl ProseScope {
         owner: ElementId,
         paragraph_spacing: f32,
     ) -> anyhow::Result<Self> {
-        Self::with_links(ctx, owner, paragraph_spacing, LinkRecipe::default(), None)
+        Self::with_links(
+            ctx,
+            owner,
+            Some(paragraph_spacing),
+            LinkRecipe::default(),
+            None,
+            Descendants::default(),
+        )
+    }
+
+    pub fn descendants(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+        paragraph_spacing: Option<f32>,
+    ) -> anyhow::Result<Self> {
+        let inherited = Descendants::new(ctx, owner);
+        Self::with_links(
+            ctx,
+            owner.id(),
+            paragraph_spacing,
+            LinkRecipe::default(),
+            None,
+            inherited,
+        )
     }
     pub fn direct_links(ctx: &mut BuildContext, owner: &mut impl StyleExt) -> anyhow::Result<Self> {
         Self::direct_links_with_style(ctx, owner, 4, true)
@@ -91,20 +126,22 @@ impl ProseScope {
         Self::with_links(
             ctx,
             owner.id(),
-            0.,
+            None,
             LinkRecipe::direct(offset, primary_hover),
             Some(viewport),
+            Descendants::default(),
         )
     }
     fn with_links(
         ctx: &mut BuildContext,
         owner: ElementId,
-        paragraph_spacing: f32,
+        paragraph_spacing: Option<f32>,
         links: LinkRecipe,
         viewport: Option<GeometryHandle>,
+        inherited: Descendants,
     ) -> anyhow::Result<Self> {
         anyhow::ensure!(
-            paragraph_spacing.is_finite(),
+            paragraph_spacing.is_none_or(f32::is_finite),
             "paragraph spacing must be finite"
         );
         let scope = Self(Rc::new(Inner {
@@ -114,6 +151,7 @@ impl ProseScope {
             paragraph_spacing,
             links,
             viewport,
+            inherited,
         }));
         let retirement = Retirement(scope.0.clone());
         // The cleanup lease also retires on window/context destruction, even if a retained
@@ -122,6 +160,7 @@ impl ProseScope {
             drop(retirement);
             Ok(())
         })?;
+        scope.0.inherited.register(&scope.0);
         Ok(scope)
     }
     pub fn context(&self) -> ProseContext {
@@ -208,6 +247,7 @@ impl ProseContext {
     ) -> anyhow::Result<f32> {
         Ok(self
             .descendant_scope(ctx, id)?
-            .map_or(0.0, |scope| scope.paragraph_spacing))
+            .and_then(|scope| scope.paragraph_spacing)
+            .unwrap_or_default())
     }
 }

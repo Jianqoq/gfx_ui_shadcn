@@ -1,10 +1,10 @@
 //! Native associated labels reuse the target's focus and activation transactions.
 use super::FieldContext;
-use crate::label::LabelLink;
+use crate::label::{LabelLink, Typography};
 use crate::{
     bindings::Bindings,
     style::Style,
-    theme::{FONT_FAMILY, Mode, Theme, alpha},
+    theme::{Mode, Theme, alpha},
 };
 use gfx_ui::{
     Brush, Color,
@@ -17,7 +17,6 @@ use gfx_ui::{
     prelude::*,
     props::{BorderRadius, BorderWidths},
     semantics::SemanticRole,
-    text::TextWeight,
     var::StateCell,
 };
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -36,7 +35,7 @@ pub struct FieldLabelProps<'a> {
     pub checked: Option<&'a StateCell<bool>>,
     pub has_custom_content: bool,
 }
-#[component(hierarchy:root {surface {text content} ring},initialize:initialize)]
+#[component(hierarchy:root {surface {text content} ring},initialize:initialize,prepare:prepare)]
 pub struct FieldLabel {
     #[child]
     pub root: Rect,
@@ -52,15 +51,21 @@ pub struct FieldLabel {
     ring: Rect,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    typography: Option<Typography>,
     #[default(LabelLink::default())]
     link: LabelLink,
 }
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.link.attach(ctx, self.id())?;
+        self.link.attach(ctx, self.root.as_ref())?;
+        self.typography = Some(Typography::new(ctx, self.id())?);
         // A painted focus ring is decoration, never a hit layer above the wrapped native control.
         self.ring.set_enabled(false);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.typography.as_ref().unwrap().prepare(ctx)
     }
     pub fn link(&self) -> LabelLink {
         self.link.clone()
@@ -75,9 +80,18 @@ impl FieldLabel {
         if props.target == Some(self.id()) {
             return Err(anyhow::anyhow!("A label cannot target itself").into());
         }
+        self.typography.as_ref().unwrap().prepare(ctx)?;
         // Rebinding owns this label's events, not the caller's retained custom controls.
         self.root.drop_events(ctx)?;
         self.bindings.clear();
+        // Field's leading-snug overrides standalone Label's leading-none on the same host.
+        self.typography.as_ref().unwrap().configure(
+            ctx,
+            &self.bindings,
+            theme,
+            gfx_ui::text::TextLineHeight::Multiple(1.375),
+            Some(&field.invalid),
+        )?;
         self.link.rebind(props.target, props.has_custom_content);
         let wrapped = props.placement == LabelPlacement::WrappedField;
         let direct = props.placement == LabelPlacement::Direct;
@@ -110,25 +124,7 @@ impl FieldLabel {
             .border_widths(BorderWidths::all(if wrapped { 1.0 } else { 0.0 }));
         self.text
             .text(props.text.to_owned())
-            .visible(!props.text.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            // The installed Field recipe overrides standalone Label leading-none with leading-snug.
-            // Keeping 14px here copied the old reference cascade bug and compressed every form row.
-            .line_height(19.25)
-            .weight(TextWeight::MEDIUM);
-        let t = theme.tokens.clone();
-        let invalid = field.invalid.clone();
-        self.text.color(
-            self.bindings
-                .value([t.dependency(), invalid.dependency()], move || {
-                    Brush::Solid(if invalid.get_val() {
-                        t.get_val().destructive
-                    } else {
-                        t.get_val().foreground
-                    })
-                }),
-        );
+            .visible(!props.text.is_empty());
         self.content
             .visible(props.has_custom_content)
             .width(if wrapped {
@@ -137,7 +133,9 @@ impl FieldLabel {
                 Dimension::auto()
             })
             .flex_direction(if wrapped { flex_column() } else { flex_row() })
-            .align_items(align_center());
+            // This host holds the source Label's direct children, so its gap belongs here too.
+            .align_items(align_center())
+            .gap(px(8.0));
         let disabled = field.disabled.clone();
         let alpha_disabled = field.disabled.clone();
         self.surface

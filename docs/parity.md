@@ -14,11 +14,10 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
 
-Known foundation gaps: remaining transition cases and system reduced-motion integration,
-Badge render/interactive composition, unrestricted Card render/inline/attribute and broad raster
-cases, full form/label composition and native/browser pixel parity still need review. Static separator roles now
-reach native accessibility, but their complete parity gate remains open. The source
-inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
+Remaining foundation work includes transition cases and system reduced-motion integration,
+broader Badge typography, Card composition and raster cases, and full form and label composition.
+The standalone [Separator](separator.md) passed layout, paint and accessibility review.
+Other component families retain their own parity gates.
 
 ## Native checkable controls and progress
 
@@ -29,6 +28,51 @@ The native scenario checks pointer/Space/Enter activation, disabled Tab skipping
 mixed semantics, progress independence, group opacity and the uncropped outer validation ring.
 
 ![Native control states](screenshots/native-controls.png)
+
+## Carousel
+
+The native Carousel ports measured snaps and mouse/keyboard navigation on gfx_ui. Its
+Nova/Vega comparison covers grouped and vertical layout, RTL looping, resize, and short-content
+fallback. Touch, broader gesture timing, and web RTL installer rewrites remain open.
+[Carousel checkpoint](carousel.md)
+
+## Code Block
+
+Native preformatted text shares one selection buffer across plain and styled lines. The
+Nova/Vega comparison covers wrap, scrolling, copied text, numbered diff lines and RTL chrome.
+[Code Block checkpoint](code-block.md)
+
+## Trace
+
+The eight Trace parts compose static lines, native actions and links, and retained
+disclosures. See [Trace](trace.md) for the running gradient and height transition invariants
+and the browser comparison.
+
+## Drawer
+
+Drawer has a native window portal, directional mouse gestures, measured snap points and a
+nested stack. The independent Chromium and native window fixtures exercise the same parts
+across Nova and Vega. [Drawer checkpoint](drawer.md)
+
+## Sidebar
+
+Sidebar uses independent desktop and mobile disclosure state, native menu parts, and a
+real modal Sheet on narrow windows. The pinned Nova and Vega fixtures run the same
+navigation, tooltip, scrolling, and viewport changes in both environments.
+[Sidebar checkpoint](sidebar.md)
+
+## Sonner
+
+The native Toaster renders Sonner 2.0.7's stacking, placement, rich colors, keyboard
+collapse and pointer dismissal on gfx_ui. The pinned browser fixture and DX12 windows
+cover wide and mobile Nova/Vega scenes. See [Sonner](sonner.md) for measured evidence
+and the remaining custom presentation, RTL text and assistive announcement gates.
+
+## Chart
+
+The six native Chart parts share a typed configuration and retained Canvas plot. The comparison
+covers grouped and stacked bars, lines, stacked areas, pies, radar, and radial bars with real
+pointer and keyboard input. See [Chart](chart.md) for fixture reproduction and remaining gates.
 
 ## Independent official browser reference
 
@@ -57,6 +101,9 @@ browser tests assert pointer hold outside, Space vs Enter pressed visuals and po
 The browser matrix caught dark Outline/Ghost selector precedence errors; regression tests now
 cover the actual computed styles. Failed SVG reconfiguration is atomic and covered by regression.
 Instance-local styles can override the resolved color and layout values through ButtonStyle.
+Application geometry sources now refresh padding, font/icon metrics and square sizing through a
+separate metrics dependency list; paint changes do not reshape the button. Invalid live geometry
+retains the last valid layout and recovers, and teardown retires both dependency sets.
 The native example and source-installed test exercise the public interface. [Custom Button styles](button-style.md)
 Button remains `in_progress`: full composition and native/browser font metrics still need review.
 
@@ -64,18 +111,34 @@ Button remains `in_progress`: full composition and native/browser font metrics s
 
 ![Official browser button states](screenshots/browser-buttons.png)
 
+## Badge render roots
+
+The Badge recipe applies directly to a caller's native root and retains the
+convenience label and SVG API. The Nova and Vega comparison covers six variants,
+passive, anchor and button roots, raw and aliased SVGs, both icon edges, RTL, invalid
+state, unwrapped clipping, in-flow Link decoration with originating color, anonymous literal
+whitespace and icon-only layout, actual focus outlines and live padding and radius transitions.
+[Badge evidence and remaining work](badge.md)
+The native document model now accepts real cross-buffer drags and Shift-click while preserving
+input command ownership. A 104-case source policy oracle separates pointer initiation from
+programmatic selection. One root-owned native document automatically admits prepared text,
+resolves inherited host policy and fences Input pseudo-content. Selection foreground, general
+whitespace starts, atomic All and portal integration remain open. [Document selection](document-selection.md).
+
 ## Ratio containers and keyboard hints
 
-AspectRatio and both Kbd exports now have native parts, nine semantic/layout/edge regressions and
-matching light/dark native/browser scenes. AspectRatio preserves arbitrary content and overflow,
-uses automatic sizing for invalid/degenerate ratios and derives either dimension without forcing
-full width. A 70-case standards-mode official capture records expected content minimums,
-percentage/intrinsic sizes, empty containers, both box models, overflow and Block/Flex/Grid parents.
-It is reference evidence, not a claim of native equality for every case. Official Taffy still has
-known sizing differences; they remain upstream limitations, without a maintained Taffy fork. Kbd
-covers compact labels/icons, grouping and tooltip-context colors without overriding row alignment.
-Both entries remain `in_progress`: intrinsic/min-content extremes, full arbitrary-content text
-inheritance and Kbd pointer-events:none across custom interactive descendants still need review.
+AspectRatio keeps arbitrary content and overflow on a single root. It supports automatic sizing
+for degenerate ratios, either dimension driving the other, both authored sizing boxes and a
+caller-overridable slot marker. The 70-case matrix agrees exactly with the stock Taffy tree. It
+contains 38 Chromium matches and 32 documented, accepted Taffy differences. AspectRatio is
+verified with those exceptions. [Source contract and matrix](aspect-ratio.md)
+
+Kbd and KbdGroup now use the actual source roots for arbitrary composition, inherited text/SVG
+styling, live ancestor Tooltip selectors, slot attributes and RTL layout. Pointer-inert hints keep
+keyboard activation and allow explicit Auto children. Four native/browser interaction scenes,
+seven regression tests and the independent source-install consumer verify the supported
+Nova/Vega contract. The 88-box difference is at most 0.019531px; 24 background samples differ by
+at most one channel step. Kbd is verified. [Source contract and captures](kbd.md)
 
 ![Native layout parts](screenshots/native-layout-parts.png)
 
@@ -83,13 +146,54 @@ inheritance and Kbd pointer-events:none across custom interactive descendants st
 
 ## Native loading indicators
 
-Skeleton and Spinner now have native implementations, arbitrary Skeleton content, semantic/edge
-regressions and a matching light/dark reference scene. The real-window test verifies idle after
-hiding or disabling motion and resumption after showing. Browser samples and native unit tests
-cover the pulse's per-half easing; Spinner rotates its vector without changing layout or reparsing
-SVG data every frame. Its native Status role announces a polite atomic message without focus.
-Both entries remain `in_progress`: full surrounding-color inheritance, overflowing Skeleton content during opacity grouping, and
-system motion-policy integration still need review; the final registry gate remains unchanged.
+Skeleton's DynChildren is the surface and direct layout root. Use `skeleton.root.handle()` for
+runtime children or declare static children under Skeleton. Style the layout via `root` and
+the paint via `root.surface_mut()` after configuring the theme. Both child forms share the
+same opacity group, including ordinary content beyond the box. An authored Button remains
+a separate Tab stop and responds to Space and click during the pulse. The default slot marker
+can be overridden, removed and restored through DataAttributes on that same root.
+
+Spinner's SVG and Status semantics occupy the same root. Use `spinner.root.current_color`
+for explicit paint. The default reads the nearest text color when it is solid and uses theme
+foreground as the fallback. The narrow-row test resolves a 10 × 16px box with an authored zero
+minimum width. The actual center stays fixed under rotation. The icon source is retained
+across themes and SVG paint stays cached across rotation frames.
+
+The native window lifecycle test verifies idle after hiding or explicitly setting Instant
+motion, and animation resumes after showing with motion enabled. The pinned CSS retains its
+decorative animation under Chromium's reduced-motion emulation. Instant is an explicit native
+application policy.
+
+The Nova and Vega light/dark comparison covers four sampled animation frames, direct child
+layout, an overlap, overflow and live inherited color. Across 112 layout boxes the largest
+difference was 0.000011px. Across 144 Skeleton surface and child samples the largest RGB delta
+was one. The manual review covered the actual shape, opacity and overflow.
+
+Spinner uses the pinned Lucide vector unchanged. The old native 0.25px flattening tolerance
+reduced its 10px stroke from 16.25px² to 15.04px² before rasterization. The renderer now
+limits SVG curve tolerance to 0.05px. The native pixel coverage is within 0.4% of the source
+outline across the sampled frames. Chromium's pixel coverage still differs by up to 7.3%,
+with at most a 0.127px shift in the stroke centroid. The remaining difference is in the
+rasterized edges. The reviewed shape, rotation center, stroke width, color and layout match
+the source. The renderer's GPU regression covers 10px, 16px and 32px across three DPI scales
+and three rotations on the retained and immediate paths.
+
+Chromium exposes a named, polite, atomic status with a one-second animation. Windows UI
+Automation reports `StatusBar`, `Loading` and `LiveSetting=Polite` with no focus or invoke
+action. The native accessibility mapping separately verifies the atomic flag. Skeleton and
+Spinner are verified for the supported Nova/Vega profiles.
+
+Run `node reference/capture-loading-composition.mjs`, then the release `loading_composition`
+example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
+Compare with `python tools/compare_loading_composition.py`.
+
+![Native Nova light at half opacity](screenshots/native-loading-composition-nova-light-1000.png)
+
+![Official Nova light at half opacity](screenshots/browser-loading-composition-nova-light-1000.png)
+
+![Native Vega dark at half opacity](screenshots/native-loading-composition-vega-dark-1000.png)
+
+![Official Vega dark at half opacity](screenshots/browser-loading-composition-vega-dark-1000.png)
 
 ![Native loading indicators](screenshots/native-loading.png)
 
@@ -192,7 +296,7 @@ passing functional acceptance is not a pixel-parity completion claim.
 Label is now a retained native container with scalar text and arbitrary custom-content paths,
 matching the official 14px/500/14px text recipe. It shares LabelLink with FieldLabel. Explicit target
 changes update both controls' accessible relationships in place. Without an explicit target, the
-first committed connected descendant is associated; the native/browser scene verifies that a
+first live connected descendant in current authored order is associated; the native/browser scene verifies that a
 second checkbox neither steals the label nor prevents its own independent click.
 
 Five integration regressions cover theme/layout identity, reassignment/removal of associations,
@@ -202,11 +306,36 @@ focus-visible on a second descendant, disabled-state changes and first-label sel
 reconfiguration no longer removes events from caller-owned custom controls. These fixes address
 association and event ownership at their source, rather than altering the acceptance fixture.
 
-Label remains `in_progress`: full arbitrary-content style inheritance/overflow, multi-label
-composition, implicit target ordering after arbitrary retained topology reorders, exact pointer-down
-focus timing and stationary-pointer cursor updates still require work or verification. Explicit
+Host typography now covers the convenience label and arbitrary native Text descendants, including
+late content. Family and parent ink inherit, root-level live declarations reach both paths, explicit
+child metrics survive reconfiguration, and the dynamic FieldLabel content preserves its 8px gap.
+Four actual windows and source captures verify 168 controlled boxes and 312 ink samples; the
+untouched default still has 16 optical-axis width mismatches. [Label evidence](label.md).
+
+Implicit targets now follow live committed authored order after retained reordering, insertion,
+removal and reparenting. The root cause was mount-event membership: an event could precede
+attachment and never ran again for topology changes. One native safe preparation hook now projects
+registered candidates after commit/rollback and caches structure, membership and presence revisions.
+Ten new regressions cover Label/FieldLabel ordering and owner/presence edges. Four actual native
+windows match 24 pinned browser association and pointer/Tab focus states; original controls retain
+their identities. This establishes the covered topology/interaction cases, not complete form or
+portal parity. [Association evidence](label.md#current-implicit-association).
+
+Multiple Label/FieldLabel contributions now compose on one control in current authored order;
+reassignment, removal, repeated connection and window isolation no longer erase other labels.
+Nine native regressions and four actual windows cover the shared aggregate and focus policy.
+Input/textarea also accept omitted explicit names, and initial narrow viewports apply the real
+16px rule before text measurement. [Composition evidence](label.md#composed-label-relationships).
+
+Label remains `in_progress`: full arbitrary-content geometry/overflow, platform-derived naming,
+general portal association, exact pointer-down focus timing and stationary-pointer
+cursor updates still require work or verification. Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
-that the complete HTML label/form association behavior has been ported. Font rasterization remains
+that the complete HTML label/form association behavior has been ported. The common LabelLink mount
+now publishes the source Label's select-none recipe for both Label and FieldLabel, while retaining
+explicit caller overrides through reconfiguration. Three document regressions include 48 actual
+source programmatic ranges. The associated-label child override's pointer/focus interaction still
+requires integration; membership parity does not imply pointer parity. Font rasterization remains
 part of the full native/browser parity review.
 
 ![Native labels](screenshots/native-labels.png)
@@ -242,68 +371,68 @@ component to verified parity.
 | --- | --- | --- | --- | --- |
 | accordion | in_progress | src/accordion.rs | 7 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
-| alert | in_progress | src/alert.rs | 1 | 8 |
-| aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
+| alert | in_progress | src/alert.rs | 2 | 16 |
+| aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
-| badge | in_progress | src/badge.rs | 0 | 2 |
+| badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
-| button | in_progress | src/button.rs | 9 | 16 |
-| calendar | pending |  | 0 | 0 |
-| card | in_progress | src/card.rs | 10 | 20 |
-| carousel | pending |  | 0 | 0 |
-| chart | pending |  | 0 | 0 |
-| checkbox | in_progress | src/checkbox.rs | 3 | 3 |
-| code-block | pending |  | 0 | 0 |
+| button | in_progress | src/button.rs | 13 | 53 |
+| calendar | in_progress | src/calendar.rs | 5 | 11 |
+| card | in_progress | src/card.rs | 30 | 285 |
+| carousel | in_progress | src/carousel.rs | 4 | 8 |
+| chart | in_progress | src/chart.rs | 8 | 7 |
+| checkbox | in_progress | src/checkbox.rs | 7 | 33 |
+| code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 17 | 72 |
-| command | pending |  | 0 | 0 |
-| context-menu | pending |  | 0 | 0 |
+| command | in_progress | src/command.rs | 6 | 64 |
+| context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 10 | 21 |
 | direction | in_progress | src/direction.rs | 2 | 24 |
-| drawer | pending |  | 0 | 0 |
-| dropdown-menu | pending |  | 0 | 0 |
+| drawer | in_progress | src/drawer.rs | 7 | 6 |
+| dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
-| field | in_progress | src/field.rs | 7 | 12 |
+| field | in_progress | src/field.rs | 13 | 67 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
-| input | in_progress | src/input.rs | 3 | 4 |
-| item | in_progress | src/item.rs | 18 | 15 |
-| kbd | in_progress | src/kbd.rs | 1 | 2 |
-| label | in_progress | src/label.rs | 3 | 6 |
+| input | in_progress | src/input.rs | 7 | 56 |
+| item | in_progress | src/item.rs | 19 | 15 |
+| kbd | verified | src/kbd.rs | 5 | 26 |
+| label | in_progress | src/label.rs | 16 | 276 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
-| menubar | pending |  | 0 | 0 |
+| menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 14 | 34 |
-| navigation-menu | pending |  | 0 | 0 |
+| navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
 | progress | in_progress | src/progress.rs | 4 | 3 |
-| questionnaire | pending |  | 0 | 0 |
+| questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
-| resizable | pending |  | 0 | 0 |
+| resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 22 | 188 |
-| separator | in_progress | src/separator.rs | 1 | 0 |
+| separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
-| sidebar | pending |  | 0 | 0 |
-| skeleton | in_progress | src/skeleton.rs | 1 | 2 |
-| slider | in_progress | src/slider.rs | 4 | 0 |
-| sonner | pending |  | 0 | 0 |
-| spinner | in_progress | src/spinner.rs | 1 | 2 |
-| switch | in_progress | src/switch.rs | 3 | 3 |
+| sidebar | in_progress | src/sidebar.rs | 4 | 6 |
+| skeleton | verified | src/skeleton.rs | 5 | 6 |
+| slider | in_progress | src/slider.rs | 5 | 0 |
+| sonner | in_progress | src/sonner.rs | 5 | 9 |
+| spinner | verified | src/spinner.rs | 6 | 6 |
+| switch | in_progress | src/switch.rs | 5 | 33 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
-| textarea | in_progress | src/textarea.rs | 2 | 4 |
-| toast | pending |  | 0 | 0 |
+| textarea | in_progress | src/textarea.rs | 3 | 4 |
+| toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |
 | tooltip | in_progress | src/tooltip.rs | 10 | 40 |
-| trace | pending |  | 0 | 0 |
+| trace | in_progress | src/trace.rs | 4 | 8 |
 
 ## Installed-source browser reference correction
 
@@ -363,20 +492,77 @@ Alert, AlertTitle, AlertDescription and AlertAction are implemented directly wit
 SVG, Text and caller-owned dynamic content. The source's default/destructive palettes, direct
 muted/destructive description colors, 16px SVG, two-row icon span, 14px/20px text, 500 title weight,
 border/radius, optional name and Alert live-region role are retained. Nova and Vega use their real
-padding/gaps/action insets. Mounted-but-hidden actions continue to reserve the source's 72px right
-padding; actual removal and failed candidate construction retire membership.
+padding, gaps and action insets.
 
-Nine release tests cover external composition, actual grid geometry, responsive word wrapping,
-live text and source replacement, invalid SVG/size atomicity, hidden actions, queued removal and
-rollback, coherent palette delivery, stable nodes and the absence of implicit Tab focus. Real native
-windows in both styles assert presented action-title widths before/after Undo, unchanged identity,
-variant changes and removal of the actual button. Browser captures use the pinned official install
-transform and record original Nova/Vega DOM bounds, tracks, padding, text and action positions.
+The old action padding followed a configured AlertAction instance. The source uses an actual
+descendant selector. Alert now observes effective `data-slot="alert-action"` values, including
+caller-authored DataAttributes and overrides on a typed AlertAction. Display-hidden descendants
+keep the 72px physical right padding. A slot change, detachment or real removal releases it.
+Rejected construction never becomes a source match. The native window rechecks committed selector
+facts against the values consumed during preparation, so a later slot commit cannot expose an
+intermediate frame with stale padding.
 
-Alert remains in_progress. Arbitrary rich text and link decoration/interaction, inherited styling
-of custom native children, detection/styling of additional caller-authored direct SVG children,
-text-balance/text-pretty line-breaking equivalence and broader RTL/raster fidelity still require
-implementation or review. Passing the current scenes does not prove those remaining contracts.
+The authored LayoutDirectionProvider supplies the visual direction of the grid and action row.
+RTL mirrors logical grid columns, preserves physical left text alignment and keeps the action
+at its physical top-right inset. The Alert root accepts an explicit native direction override.
+Direction changes keep the icon, title and action owners live.
+
+The old grid predicate read only the convenience icon prop, so it missed caller-authored SVGs.
+The Alert now detects actual direct SVG children, including SVGs in typed aliases. It rechecks
+membership when the native hierarchy or source presence changes. A display-hidden SVG
+keeps the selector active. Detaching it or nesting it inside an authored container removes its
+direct membership. The convenience icon uses the same 16px size defaults, two-row span, inherited
+currentColor and 2px painted translation as a caller-authored SVG. Explicit SVG dimensions take
+precedence and the paint offset leaves layout coordinates and row heights unchanged. Native Text
+without explicit typography can inherit the Alert's foreground and 14px/20px defaults.
+
+Sixteen release tests cover external composition, actual grid geometry, responsive word
+wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
+removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
+implicit Tab focus. Nova and Vega native windows and Chromium assert the default SVG box, authored
+resize and title movement. The native scenarios also check identity and action-title widths before
+and after Undo. Chromium records the pinned source bounds, tracks, padding, text and action positions.
+
+Part typography used to target only the convenience Text leaf. The actual title now supplies
+inheritable 500 weight, and the description supplies its 14px/20px typography and muted foreground.
+A description configured before attachment picks up the destructive 90%-alpha foreground when it
+becomes a direct source child. Moving it under an authored container restores the muted color.
+Title text inherits its real ancestor's color and type metrics. Explicit native Text declarations
+remain authoritative for their fields.
+
+Authored Paragraph, TextLink and InlineText use the nearest Alert prose rule. Non-last paragraph
+siblings in a description receive 16px bottom spacing. Literal text and assembly-only hosts
+preserve source element order. Title and description links gain the 3px underline offset and hover
+foreground through the existing text painter and input owners. Hover and variant changes preserve
+the measured boxes, and the application callback handles both keyboard and pointer navigation.
+
+The browser and DX12 scenes cover both styles and modes. The 32 measured boxes match within
+0.013px, and all 12 sampled underline rows agree in position with RGB deltas at most 2. Run the
+`alert_prose` example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and
+`SHADCN_MODE=light|dark`, then use `tools/compare_alert_prose.py` with the Chromium captures.
+The reference `capture-alerts.mjs` also checks direct and nested description colors and link
+activation on the installed official component.
+
+The `alert_layout` example and installed browser scene exercise a live RTL switch, action clicks,
+hidden and overridden markers, and a queued custom action marker in Nova and Vega light and dark.
+The 104 measured boxes match within 0.014px and the rendered RTL text starts at the same physical
+left edge within 1px. Use the same capture environment as the prose example and compare with
+`tools/compare_alert_layout.py`.
+
+Alert remains in_progress. Source-balanced and pretty wrapping, broader slot selector coverage,
+RTL text ordering and raster fidelity still require implementation or review. The RTL captures
+show that Chromium moves the sentence-ending period to the leading edge while native Text
+retains its automatic paragraph direction.
+
+![Native Nova RTL Alert](screenshots/native-alert-layout-nova-light-rtl.png)
+![Official Nova RTL Alert](screenshots/browser-alert-layout-nova-light-rtl.png)
+![Native Vega RTL Alert](screenshots/native-alert-layout-vega-dark-rtl.png)
+![Official Vega RTL Alert](screenshots/browser-alert-layout-vega-dark-rtl.png)
+
+![Native Nova Alert with prose](screenshots/native-alert-prose-nova-light.png)
+![Official Nova Alert with prose](screenshots/browser-alert-prose-nova-light.png)
+![Native Vega Alert prose hover](screenshots/native-alert-prose-vega-dark-hover.png)
+![Official Vega Alert prose hover](screenshots/browser-alert-prose-vega-dark-hover.png)
 
 ![Native Nova Alert](screenshots/native-alerts.png)
 
@@ -711,7 +897,21 @@ The shared source/native fixture covers both styles/color modes and five composi
 The official install transform's unconditional Vega Content column recipe is preserved. Card
 remains in_progress: unrestricted static hierarchy overflow, raw inline/render/attribute and broad
 raster fidelity are still required. This checkpoint does not mark the registry or App retirement
-complete. See [Card details](card.md).
+complete.
+
+Subsequent checkpoints verified external static clipping, authored data attributes, mixed inline
+formatting and literal source text. Source edges now skip text and assembly nodes while preserving
+native layout. Both native themes match the pinned browser's wrapping and inline anchor bounds
+and pass keyboard activation checks. The live spacing source also drives caller-authored
+negative margins. A shared Card scene exercises spacing presets, default restoration and
+edge-to-edge content in native windows and Chromium. Authored RTL also drives the Card's
+logical grid columns, footer order and default text alignment. A nested LTR scope and
+real Tab traversal match the installed reference. Header inline-size containment
+also follows the installed grid's intrinsic width. The native named width reading
+uses the closest ancestor's content box, including when only padding changes.
+Committed Footer, image, Action and size changes now settle their selectors in the same frame.
+The live browser comparison isolates an automatic optical sizing difference in implicit grid
+columns. Broader composition and raster review remain open. See [Card details](card.md).
 
 
 ## Native Empty composition
@@ -995,3 +1195,75 @@ Input OTP has all four native parts, one editable and form-associated field, and
 a source-install path. The four Nova and Vega light and dark comparisons cover
 96 interaction states. The inventory has 48 in progress, 16 pending and zero
 verified. See [Input OTP](input-otp.md) for the verified scope and remaining gaps.
+
+Dropdown Menu has native root and submenu composition, window-scoped keyboard and pointer
+navigation, and the default Nova and Vega recipes. See [Dropdown Menu](dropdown-menu.md) for
+browser and Windows interaction evidence and open fidelity gaps.
+
+Context Menu uses a root-owned virtual pointer anchor and shares the native menu parts with
+Dropdown Menu. See [Context Menu](context-menu.md) for the Windows and browser evidence,
+including focus containment and placement at the window edges.
+
+Menubar coordinates sibling popup lifetimes and one roving tab stop. See [Menubar](menubar.md)
+for the Windows and browser comparison, including the optional translucent recipe.
+
+Navigation Menu uses a single anchored popup for typed item values, with retained and lazy
+content lifetimes. See [Navigation Menu](navigation-menu.md) for keyboard, pointer, geometry
+and Motion acceptance.
+
+## Resizable
+
+The three native parts now support constrained pane weights, explicit or implicit
+splitter targets, horizontal and vertical input, collapse, keyboard navigation,
+semantic range control, and stable-ID layout restoration. See
+[Resizable](resizable.md) for the Windows and browser evidence and open gates.
+
+
+## Command
+
+All nine pinned Command parts now have retained native implementations. Search scoring,
+virtual highlight, action callbacks and the modal focus handoff have dedicated tests.
+The Windows DX12 and Chromium matrix covers inline palettes, controlled filters,
+long-list navigation and CommandDialog in Nova and Vega, light and dark.
+See [Command](command.md) for the retained ordering and open parity cases.
+
+## Native Calendar
+
+Calendar and CalendarDayButton use retained civil-date grids, native Button and NativeSelect.
+The Windows and Chromium reference runs cover selection modes, keyboard focus, bounded navigation,
+responsive month flow, RTL and actual dropdown options. The current coverage and differences
+are recorded in [Calendar](calendar.md). The calendar entry remains `in_progress`.
+
+Card alignment inheritance now preserves authored Center/Left/Right across both directions,
+live source changes, default restoration, nested opposite directions and local/explicit overrides.
+Logical Start resolves at the native Text leaf. The cached native style
+reader excludes its own declaration. Four real DX12/browser theme profiles cover 24 retained
+states, 144 matching part boxes and 96 font/alignment/ink pairs (at most one pixel ink delta).
+Broader Card content/text-fallback gates remain in progress; see card.md.
+
+Card form composition now has 52 real retained source/native interaction states across both
+installed styles and modes. Input editing, Label forwarding, checkable keyboard actions, Save/Reset
+and live palette/size changes match, with 572 boxes within 0.009765625px. This removed an invented
+explicit-name requirement from Checkbox/Switch; shared install clears retired declarations while
+keeping Label relations. Platform-computed name and raster gates remain distinct; see card.md.
+
+Native component/default typography and authored root declarations now have independent
+per-field ownership. A family-only override retains local size, line height and weight;
+clearing fields restores current defaults, and reconfiguration keeps the original author source.
+Four real DX12/browser profiles cover 48 retained states, 288 identical part boxes and
+96 matching text-attribute rows per browser condition. CardTitle/Label unitless leading
+now follows root/descendant font-size changes and small variants. Exact pixel and native
+normal policies remain separate. The unmodified source's optical-auto ink difference is
+reported independently; see [text styles](text-style.md).
+
+Generic font selection now preserves valid mappings instead of assigning arbitrary first faces.
+The serif window regression replaced Agency FB with the source's actual Times New Roman and
+removed a 21px title-width error. Headless and native windows share the same policy.
+The expanded text-style profiles verify 18 selected font-family sets and eight matching
+retained serif PostScript faces. The separately labelled optical-none condition has at most
+two pixels of ink-width delta. Default optical-auto source screenshots remain untouched and
+measure up to 14px difference at 28px Inter; that general font-axis contract is still open.
+KbdGroup's named UI mono stack separately replaces an unrelated generic choice; two raw +
+separators retain source geometry within 0.031250px across 104 boxes. Code Block shares
+the source-order selector. No font metric offset, renderer coverage change or dependency
+fork is involved. Variable-font optical axes and broader fallback coverage remain open.

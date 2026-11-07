@@ -11,11 +11,22 @@ use gfx_ui::{
 pub(crate) enum PopupKind {
     #[default]
     Dialog,
+    Drawer,
     Popover,
+    Menu,
+    MenuBar(gfx_ui::ids::ElementId),
+    ContextMenu,
+    Submenu,
     Tooltip,
     HoverCard,
 }
 impl PopupKind {
+    pub(super) fn menu(self) -> bool {
+        matches!(
+            self,
+            Self::Menu | Self::MenuBar(_) | Self::ContextMenu | Self::Submenu
+        )
+    }
     pub(super) fn passive(self) -> bool {
         matches!(self, Self::Tooltip | Self::HoverCard)
     }

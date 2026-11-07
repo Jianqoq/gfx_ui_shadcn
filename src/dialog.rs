@@ -31,10 +31,8 @@ pub use model::DialogContext;
 pub use root::{Dialog, DialogProps};
 
 mod action;
-pub use action::{
-    DialogAction, DialogActionEvents, DialogActionState, DialogButton, DialogButtonProps,
-    DialogClose, DialogTrigger,
-};
+pub use crate::dialog_action::{DialogAction, DialogActionState};
+pub use action::{DialogActionEvents, DialogButton, DialogButtonProps, DialogClose, DialogTrigger};
 
 mod dismiss;
 

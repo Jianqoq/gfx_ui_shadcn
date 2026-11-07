@@ -66,6 +66,8 @@ fn colors(
 
 impl Checkbox {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
@@ -83,9 +85,6 @@ impl Checkbox {
         props: CheckboxProps<'_>,
         events: CheckableEvents,
     ) -> gfx_ui::errors::Result<()> {
-        if props.accessible_name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Checkbox requires an accessible name").into());
-        }
         let mixed = props
             .indeterminate
             .cloned()

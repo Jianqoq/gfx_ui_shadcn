@@ -25,6 +25,7 @@ pub enum CollapsibleContentStatus {
     Unmounted,
     Pending,
     Open,
+    Exiting,
     Retained,
     Removing,
     Failed,
@@ -55,6 +56,17 @@ impl CollapsibleContent {
     }
     pub fn surface_mut(&mut self) -> &mut Rect {
         self.root.surface_mut()
+    }
+    pub(crate) fn enable_height_motion(
+        &mut self,
+        ctx: &mut BuildContext,
+        policy: &StateCell<gfx_ui::motion::MotionPolicy>,
+        duration: std::time::Duration,
+    ) -> gfx_ui::errors::Result<()> {
+        self.panel
+            .as_ref()
+            .unwrap()
+            .enable_height_motion(ctx, &mut self.root, policy, duration)
     }
     /// The factory configures a fresh typed body per logical mount. Retained panels keep its state.
     pub fn configure<C, F>(

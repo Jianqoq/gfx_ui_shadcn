@@ -193,7 +193,7 @@ impl NativeSelectOption {
         let selected = paint_selected;
         let disabled = node.disabled();
         let focused = model.view().focused;
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings.value(
                 [
@@ -368,7 +368,7 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
             .flex_direction(flex_column())
             .gap(px(0.))
             .pad_left(px(16.));
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings.value([group.disabled().dependency()], {
                 let disabled = group.disabled();

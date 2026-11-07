@@ -15,16 +15,22 @@ use std::{
     collections::{BTreeMap, HashMap},
     rc::{Rc, Weak},
 };
-/// Unprefixed data-* keys. Absence and the empty string are different values.
+/// Unprefixed data-* keys. A missing declaration, an explicit removal and an empty string
+/// have distinct effects when aliases provide the same key.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Attributes(BTreeMap<String, String>);
+pub struct Attributes(BTreeMap<String, Option<String>>);
 impl Attributes {
     pub fn with(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
-        self.0.insert(key.into(), value.into());
+        self.0.insert(key.into(), Some(value.into()));
+        self
+    }
+    /// Suppress this key on the actual root, including values from lower-priority aliases.
+    pub fn without(mut self, key: impl Into<String>) -> Self {
+        self.0.insert(key.into(), None);
         self
     }
     pub fn get(&self, key: &str) -> Option<&str> {
-        self.0.get(key).map(String::as_str)
+        self.0.get(key).and_then(Option::as_deref)
     }
 }
 struct Index {
@@ -66,6 +72,25 @@ impl Index {
         }
         true
     }
+    fn is_assembly_host(&self, id: ElementId) -> bool {
+        let entries = self.entries.borrow();
+        let Some(providers) = entries.get(&id) else {
+            return false;
+        };
+        let mut host = false;
+        for entry in providers
+            .values()
+            .filter_map(Weak::upgrade)
+            .filter(|entry| entry.alive.get())
+        {
+            if !entry.children_host.get() {
+                return false;
+            }
+            host = true;
+        }
+        host
+    }
+
     fn presence_changed(&self) {
         self.presence_revision
             .set(self.presence_revision.get().wrapping_add(1));
@@ -214,15 +239,18 @@ impl Provider {
         }
         Ok(provider)
     }
-    pub fn bind(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
+    pub(crate) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         let entry = &self.0;
         anyhow::ensure!(
             &entry.scope == ctx.tree.scope(),
             "Native data provider belongs to another window"
         );
         anyhow::ensure!(entry.alive.get(), "Native data provider has retired");
-        ctx.validate_owner(entry.id)?;
-        entry.bind_source(source);
+        ctx.validate_owner(entry.id)
+    }
+    pub fn bind(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        self.0.bind_source(source);
         Ok(())
     }
 }
@@ -245,24 +273,46 @@ impl Reading {
         else {
             return Ok(None);
         };
-        for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-            let flags = index.entries.borrow().get(&ancestor.id()).map(|owners| {
-                owners
-                    .values()
-                    .filter_map(Weak::upgrade)
-                    .filter(|e| e.alive.get())
-                    .fold((false, false), |(host, element), e| {
-                        (
-                            host || e.children_host.get(),
-                            element || !e.children_host.get(),
-                        )
-                    })
-            });
-            if flags != Some((true, false)) {
-                return Ok(Some(ancestor.id()));
+        Ok(ctx
+            .tree
+            .node(id)?
+            .ancestors()
+            .skip(1)
+            .map(|ancestor| ancestor.id())
+            .find(|&ancestor| !index.is_assembly_host(ancestor)))
+    }
+
+    /// Source first/last element children. Native-only carriers may contain other
+    /// elements, or may be leaves that render literal text without a source element.
+    pub(crate) fn source_child_edges(
+        &self,
+        ctx: &BuildContext,
+        parent: ElementId,
+    ) -> gfx_ui::errors::Result<Option<(ElementId, ElementId)>> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Ok(None);
+        };
+        let mut pending = ctx.tree.children(parent)?;
+        pending.reverse();
+        let mut edges = None;
+        while let Some(id) = pending.pop() {
+            if !index.mounted(ctx, id) {
+                continue;
+            }
+            if index.is_assembly_host(id) {
+                let offset = pending.len();
+                pending.extend(ctx.tree.node(id)?.child_ids());
+                pending[offset..].reverse();
+            } else {
+                let first = edges.map_or(id, |(first, _)| first);
+                edges = Some((first, id));
             }
         }
-        Ok(None)
+        Ok(edges)
     }
     pub fn is_mounted(&self, ctx: &BuildContext, id: ElementId) -> bool {
         self.0.upgrade().is_some_and(|index| index.mounted(ctx, id))
@@ -276,53 +326,84 @@ impl Reading {
         self.0.upgrade().map_or(0, |index| index.revision.get())
     }
     pub fn contains(&self, ctx: &BuildContext, id: ElementId, key: &str) -> bool {
-        let Some(index) = self.0.upgrade() else {
-            return false;
-        };
-        if !index.mounted(ctx, id) {
-            return false;
-        }
-        index.entries.borrow().get(&id).is_some_and(|owners| {
-            owners
-                .values()
-                .rev()
-                .filter_map(Weak::upgrade)
-                .any(|entry| entry.alive.get() && entry.values.borrow().get(key).is_some())
-        })
+        self.read(ctx, id, key, |_| ()).is_some()
     }
     /// Read one effective data-* value for measured native behavior. Empty and absent values
     /// remain distinct; reading does not create a watcher or retain the source widget.
     pub fn value(&self, ctx: &BuildContext, id: ElementId, key: &str) -> Option<String> {
+        self.read(ctx, id, key, str::to_owned)
+    }
+    pub fn matches(&self, ctx: &BuildContext, id: ElementId, key: &str, value: &str) -> bool {
+        self.read(ctx, id, key, |actual| actual == value)
+            .unwrap_or(false)
+    }
+
+    /// Find effective attribute values across mounted providers without walking unmarked layout
+    /// subtrees. Reuse the caller's selector strings instead of allocating copies of attributes.
+    pub fn matching_values<'a>(
+        &self,
+        ctx: &BuildContext,
+        key: &str,
+        candidates: &[&'a str],
+    ) -> Vec<(ElementId, &'a str)> {
+        let Some(index) = self
+            .0
+            .upgrade()
+            .filter(|index| index.scope == *ctx.tree.scope())
+        else {
+            return Vec::new();
+        };
+        index
+            .entries
+            .borrow()
+            .iter()
+            .filter_map(|(&id, owners)| {
+                let matching = effective_attribute(owners, key, |actual| {
+                    candidates
+                        .iter()
+                        .copied()
+                        .find(|&candidate| candidate == actual)
+                })??;
+                index.mounted(ctx, id).then_some((id, matching))
+            })
+            .collect()
+    }
+
+    pub(crate) fn read<T>(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        key: &str,
+        read: impl FnOnce(&str) -> T,
+    ) -> Option<T> {
         let index = self.0.upgrade()?;
         if !index.mounted(ctx, id) {
             return None;
         }
-        index.entries.borrow().get(&id).and_then(|owners| {
-            owners
-                .values()
-                .rev()
-                .filter_map(Weak::upgrade)
-                .filter(|entry| entry.alive.get())
-                .find_map(|entry| entry.values.borrow().get(key).map(str::to_owned))
-        })
+        index
+            .entries
+            .borrow()
+            .get(&id)
+            .and_then(|owners| effective_attribute(owners, key, read))
     }
-    pub fn matches(&self, ctx: &BuildContext, id: ElementId, key: &str, value: &str) -> bool {
-        let Some(index) = self.0.upgrade() else {
-            return false;
-        };
-        if !index.mounted(ctx, id) {
-            return false;
+}
+
+fn effective_attribute<T>(
+    owners: &BTreeMap<u64, Weak<Entry>>,
+    key: &str,
+    read: impl FnOnce(&str) -> T,
+) -> Option<T> {
+    for entry in owners
+        .values()
+        .rev()
+        .filter_map(Weak::upgrade)
+        .filter(|entry| entry.alive.get())
+    {
+        if let Some(value) = entry.values.borrow().0.get(key) {
+            return value.as_deref().map(read);
         }
-        index.entries.borrow().get(&id).is_some_and(|owners| {
-            owners
-                .values()
-                .rev()
-                .filter_map(Weak::upgrade)
-                .filter(|entry| entry.alive.get())
-                .find_map(|entry| entry.values.borrow().get(key).map(|actual| actual == value))
-                .unwrap_or(false)
-        })
     }
+    None
 }
 /// Caller-authored data attributes on a retained native root, without an extra layout node.
 #[component(hierarchy:root,initialize:initialize)]

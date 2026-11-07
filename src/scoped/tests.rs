@@ -49,6 +49,37 @@ fn typed_contexts_share_topology_without_sharing_values_or_rebuilding_descendant
     });
 }
 #[test]
+fn ancestor_queries_skip_their_own_container_and_follow_reparenting() {
+    with_build_context(|ctx| {
+        let tree = Tree::build(ctx).unwrap();
+        let outer = Provider::<Option<u32>>::new(ctx, tree.root.as_ref()).unwrap();
+        let inner = Provider::<Option<u32>>::new(ctx, tree.left.as_ref()).unwrap();
+        let sibling = Provider::<Option<u32>>::new(ctx, tree.right.as_ref()).unwrap();
+        outer.value().set(Some(260));
+        inner.value().set(Some(140));
+        sibling.value().set(Some(190));
+
+        let from_root = Reading::<Option<u32>>::new_ancestor(ctx, tree.root.as_ref()).unwrap();
+        let from_inner = Reading::<Option<u32>>::new_ancestor(ctx, tree.left.as_ref()).unwrap();
+        let from_child = Reading::<Option<u32>>::new_ancestor(ctx, tree.child.as_ref()).unwrap();
+        assert_eq!(from_root.value().get_val(), None);
+        assert_eq!(from_inner.value().get_val(), Some(260));
+        assert_eq!(from_child.value().get_val(), Some(140));
+
+        ctx.tree
+            .set_children(tree.right.id(), &[tree.child.id()])
+            .unwrap();
+        from_child.prepare(ctx).unwrap();
+        assert_eq!(from_child.value().get_val(), Some(190));
+        inner.value().set(Some(150));
+        assert_eq!(from_child.value().get_val(), Some(190));
+        drop(sibling);
+        from_child.prepare(ctx).unwrap();
+        assert_eq!(from_child.value().get_val(), Some(260));
+    });
+}
+
+#[test]
 fn alias_priority_and_retirement_are_scoped_to_the_real_owner_window() {
     with_build_context(|ctx| {
         let owner = Rect::build(ctx).unwrap();

@@ -1,0 +1,148 @@
+import fs from "node:fs/promises"
+import path from "node:path"
+import { chromium } from "playwright-core"
+import { createServer } from "vite"
+import "./generate.mjs"
+
+const root = import.meta.dirname
+const artifacts = path.join(root, "../artifacts")
+const port = 4215
+const server = await createServer({
+  root, configFile: path.join(root, "vite.config.mjs"),
+  cacheDir: path.join(artifacts, ".vite-code-block"),
+  optimizeDeps: { entries: ["code-block.html"], include: ["react", "react-dom/client"] },
+  server: { port, strictPort: true },
+})
+let browser
+try {
+  await server.listen()
+  await fs.mkdir(artifacts, { recursive: true })
+  browser = await chromium.launch({ channel: "chrome", headless: true, ignoreDefaultArgs: ["--hide-scrollbars"] })
+  const scenes = []
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+    for (const kind of ["plain", "sectioned", "diff", "vertical", "rtl", "empty"]) {
+      const page = await browser.newPage({ viewport: { width: 520, height: 390 }, reducedMotion: "reduce",
+        permissions: ["clipboard-read", "clipboard-write"] })
+      const failures = []
+      page.on("pageerror", error => failures.push(error.message))
+      try {
+        const q = new URLSearchParams({ style, mode, case: kind })
+        await page.goto("http://127.0.0.1:" + port + "/code-block.html?" + q)
+        await page.evaluate(() => document.fonts.ready)
+        const phases = await exercise(page, style, mode, kind)
+        if (failures.length) throw Error(failures.join("\n"))
+        scenes.push({ style, mode, kind, phases })
+      } finally {
+        await page.close()
+      }
+    }
+  }
+  await fs.writeFile(path.join(artifacts, "browser-code-block.json"),
+    JSON.stringify({ browser: browser.version(), scenes }, null, 2))
+  console.log(scenes.length + " Code Block scenes, " + scenes.flatMap(s => s.phases).length + " states")
+} finally {
+  await browser?.close()
+  await server.close()
+}
+
+async function exercise(page, style, mode, kind) {
+  const block = page.getByTestId("block")
+  const pre = block.locator("pre")
+  const phases = []
+  await pre.waitFor()
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send("DOM.enable")
+  await cdp.send("CSS.enable")
+  const {root} = await cdp.send("DOM.getDocument")
+  const {nodeId} = await cdp.send("DOM.querySelector", {nodeId: root.nodeId, selector: 'pre code'})
+  const {fonts} = await cdp.send("CSS.getPlatformFontsForNode", {nodeId})
+  async function record(phase, screenshot = false) {
+    await page.evaluate(async () => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      await Promise.all(document.getAnimations().filter(a => a.timeline instanceof DocumentTimeline)
+        .map(a => a.finished.catch(() => {})))
+    })
+    const state = await pre.evaluate(pre => {
+      const root = pre.closest('[data-testid="block"]')
+      const code = pre.querySelector("code")
+      const names = ["header", "title", "actions", "copy-button", "content", "footer"]
+      const box = node => {
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return { x, y, width, height }
+      }
+      const nodes = Object.fromEntries(names.flatMap(name => {
+        const node = root.querySelector('[data-slot="code-block-' + name + '"]')
+        return node ? [[name, box(node)]] : []
+      }))
+      nodes.block = box(root)
+      nodes.code = box(code)
+      const rows = Array.from(code.querySelectorAll('[data-slot="code-block-line"]'), node => ({
+        box: box(node), text: box(node.querySelector('[data-slot="code-block-line-content"]')),
+        variant: node.dataset.variant,
+        background: getComputedStyle(node).backgroundColor,
+      }))
+      const p = getComputedStyle(pre)
+      const action = root.querySelector('[data-slot="code-block-actions"]')
+      const copy = root.querySelector('[data-slot="code-block-copy-button"]')
+      const active = document.activeElement
+      return {
+        nodes, rows, wrap: pre.hasAttribute("data-wrap"), numbered: pre.hasAttribute("data-numbered"),
+        lineHeight: parseFloat(p.lineHeight), font: p.fontFamily, scrollbar: [pre.offsetWidth - pre.clientWidth, pre.offsetHeight - pre.clientHeight],
+        scroll: [pre.scrollLeft, pre.scrollTop], maximum: [pre.scrollWidth - pre.clientWidth, pre.scrollHeight - pre.clientHeight],
+        focus: active === pre ? "content" : active === copy ? "copy" : active?.textContent === "Wrap" ? "wrap" : null,
+        copy: copy?.getAttribute("aria-label"), actionOpacity: action ? Number(getComputedStyle(action).opacity) : null,
+        border: getComputedStyle(root).borderColor, padding: [p.paddingLeft, p.paddingTop, p.paddingRight, p.paddingBottom].map(parseFloat),
+        selected: String(getSelection()),
+      }
+    })
+    phases.push({ phase, state: { ...state, fonts } })
+    if (screenshot) await page.screenshot({ path: path.join(artifacts, ["browser-code-block", style, mode, kind, phase].join("-") + ".png") })
+  }
+
+  await record("initial", true)
+  if (kind === "plain") {
+    await page.keyboard.press("Tab")
+    await page.getByRole("button", { name: "Copy", exact: true }).evaluate(node => {
+      if (node !== document.activeElement) throw Error("Floating action lost its authored tab order")
+    })
+    await page.keyboard.press("Tab")
+    await record("focus", true)
+    await page.keyboard.press("ArrowRight")
+    await page.waitForFunction(() => document.querySelector("pre").scrollLeft > 0)
+    await pre.evaluate(pre => pre.scrollLeft = pre.scrollWidth)
+    await record("end-x", true)
+    if (style === "nova" && mode === "light") {
+      await block.getByRole("button", { name: "Copy", exact: true }).click()
+      await block.getByRole("button", { name: "Copied", exact: true }).waitFor()
+      const clip = await page.evaluate(() => navigator.clipboard.readText())
+      const expected = await pre.locator("code").textContent()
+      if (clip.replace(/\r\n/g, "\n") !== expected) throw Error("Browser copied the wrong text (" + clip.length + " vs " + expected.length + " bytes)")
+      await record("copied", true)
+      await block.getByRole("button", { name: "Copy", exact: true }).waitFor()
+      await record("expired")
+    }
+  } else if (kind === "diff") {
+    await block.getByRole("button", { name: "Wrap", exact: true }).click()
+    await record("wrapped", true)
+  } else if (kind === "vertical") {
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("End")
+    await page.waitForFunction(() => {
+      const pre = document.querySelector("pre")
+      return pre.scrollTop === pre.scrollHeight - pre.clientHeight
+    })
+    await record("end-y", true)
+    await page.keyboard.press("Home")
+    await page.waitForFunction(() => document.querySelector("pre").scrollTop === 0)
+    await record("home")
+  } else if (kind === "sectioned") {
+    await pre.evaluate(pre => {
+      const range = document.createRange()
+      range.selectNodeContents(pre.querySelector("code"))
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+    })
+    await record("selected")
+  }
+  return phases
+}

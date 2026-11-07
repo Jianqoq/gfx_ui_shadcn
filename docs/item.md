@@ -24,6 +24,9 @@ with `theme.provide_text_style`. The acceptance page uses the browser's Inter 14
   Header/Footer each occupy a whole row, distributing independently authored children.
 - Title preserves source display:flex, fit-content and overflow:hidden in layout and paint.
   The browser's display:flex overrides its line-clamp-1 display, so a long title still wraps.
+- Title retains unitless 1.375 leading; Description retains 1.5 in both Nova and Vega.
+  Root font-size overrides and larger styled inline leaves resolve that declaration at their
+  own font size. An authored pixel height remains exact.
 - Separator keeps 8px block margins. Horizontal reconfiguration now clears the former vertical
   stretch alignment. A regression first reproduced y=8 instead of y=49.5 in a centered 100px row.
 
@@ -51,6 +54,15 @@ Paragraph, matching the source p element. One retained RichText paragraph keeps 
 font metrics, weights, explicit colors and application metadata. Its visual height follows the
 first two actual line heights: normally 42px, xs 36px, mixed 14/18px text 48px. No fixed pixel cap
 or component-local text truncator is used.
+
+The native span API now retains the same pixel/unitless/normal line-height declaration as
+its owning Text. Previously Item stored a computed 21px height and the native fixtures manually
+supplied `span_size * 1.5`, masking inheritance that differed from the untouched browser spans.
+Those fixture adjustments are removed. Failed-first regressions cover a 24px span resolving to
+36px and an 18px ItemTitle resolving to 24.75px. This fixes the declaration and native span
+resolution rather than adding another example-specific height. Font-only preparation preserves
+authoritative edited characters and line endings; selection notifications cannot discard a
+newer source update. The native SDK owns those guarantees.
 
 The shared projection keeps the original soft-wrap boundary and paints a separately shaped
 ellipsis using block font defaults. It omits complete source grapheme/shaping clusters beside the

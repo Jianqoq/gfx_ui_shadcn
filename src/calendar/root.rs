@@ -1,0 +1,325 @@
+//! Calendar frame, responsive month order, and retained navigation controls.
+use super::{
+    CalendarContext, CalendarEvents, CalendarLabel, CalendarNavigationLayout, CalendarProps,
+    CalendarState,
+    grid::{MonthView, MonthWidget},
+    model::{Config, Model},
+};
+use crate::{
+    bindings::Bindings,
+    button::{Button, ButtonEvents, ButtonProps, ButtonSize},
+    data::{Attributes, Provider, Reading},
+    direction::Direction,
+    style::Style,
+    theme::{FONT_FAMILY, Theme},
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{DynChildren, Rect, Text},
+    layout::StyleExt,
+    lib::taffy::{Dimension, Display, FlexDirection, LengthPercentage},
+    macros::component,
+    prelude::*,
+    props::BorderRadius,
+    semantics::SemanticRole,
+    var::{State, StateCell},
+};
+use std::rc::Rc;
+
+const LEFT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>"#;
+const RIGHT: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>"#;
+
+#[component(hierarchy:root {body {before months after} footer},initialize:initialize,prepare:prepare)]
+pub struct Calendar {
+    #[child]
+    pub root: Rect,
+    #[child]
+    body: Rect,
+    #[child]
+    #[overlay]
+    before: Nav,
+    #[child]
+    months: DynChildren,
+    #[child]
+    #[overlay]
+    after: Nav,
+    #[child]
+    pub footer: Text,
+    #[default(None)]
+    model: Option<Model>,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(None)]
+    data: Option<(Provider, Reading)>,
+    #[default(StateCell::default())]
+    embedded: StateCell<bool>,
+    #[default(StateCell::default())]
+    wide: StateCell<bool>,
+}
+
+impl Calendar {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.model = Some(Model::new(ctx, self.root.as_ref())?);
+        self.bindings.attach(ctx, self.id())?;
+        let provider = Provider::new(ctx, self.root.as_ref())?;
+        let reading = Reading::new(
+            ctx,
+            Rc::downgrade(&self.root.get_base().get_redraw_signal()),
+        );
+        self.data = Some((provider, reading));
+        Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        // The viewport becomes available after the initial widget configuration.
+        if let Some((width, _)) = ctx.viewport_size() {
+            self.wide.set_if_changed(width >= 768.);
+        }
+        let reading = &self.data.as_ref().unwrap().1;
+        self.embedded
+            .set_if_changed(ctx.tree.node(self.id())?.ancestors().skip(1).any(|node| {
+                reading.matches(ctx, node.id(), "slot", "card-content")
+                    || reading.matches(ctx, node.id(), "slot", "popover-content")
+            }));
+        let model = self.model.as_ref().unwrap();
+        model.refresh()?;
+        if model.queue_focus_layout() {
+            let context = model.context();
+            self.root.on_layout_update_after_visible(ctx, move |event| {
+                context.model()?.settle_focus(event)
+            });
+        }
+        Ok(())
+    }
+
+    pub fn context(&self) -> CalendarContext {
+        self.model.as_ref().unwrap().context()
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &CalendarState,
+        props: CalendarProps,
+        events: CalendarEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        let model = self.model.as_ref().unwrap();
+        model.validate(ctx)?;
+        let config = model.configure(state, props, events, &self.bindings)?;
+        let b = &self.bindings;
+        self.data.as_ref().unwrap().0.bind(
+            ctx,
+            &State::new(Attributes::default().with("slot", "calendar")),
+        )?;
+        self.root.drop_events(ctx)?;
+
+        let tokens = theme.tokens.clone();
+        let embedded = self.embedded.clone();
+        let style = theme.style.clone();
+        self.root
+            .width(Dimension::max_content())
+            .flex_direction(flex_column())
+            .align_items(align_stretch())
+            .flex_shrink(0.)
+            .pad(&b.cell([style.dependency()], move || {
+                LengthPercentage::length(if style.get_val() == Style::Nova {
+                    8.
+                } else {
+                    12.
+                })
+            }))
+            .color(
+                b.value([tokens.dependency(), embedded.dependency()], move || {
+                    Brush::Solid(if embedded.get_val() {
+                        Color::TRANSPARENT
+                    } else {
+                        tokens.get_val().background
+                    })
+                }),
+            );
+        if let Some(name) = &config.props.accessible_name {
+            self.root
+                .semantic_role(SemanticRole::Group)
+                .accessible_name(name.clone());
+        } else {
+            self.root.semantics_handle().set_role(SemanticRole::Generic);
+            self.root.semantics_handle().clear_name();
+        }
+        self.body.width(Dimension::max_content());
+        let horizontal = row(config.props.direction);
+        let wide = self.wide.clone();
+        self.months
+            .width(Dimension::max_content())
+            .gap(px(16.))
+            .align_items(align_start())
+            .flex_direction(&b.cell([wide.dependency()], move || {
+                if wide.get_val() {
+                    horizontal
+                } else {
+                    FlexDirection::Column
+                }
+            }));
+        for (nav, placement) in [
+            (&mut self.before, CalendarNavigationLayout::BeforeCaption),
+            (&mut self.after, CalendarNavigationLayout::AfterCaption),
+        ] {
+            nav.root
+                .position(absolute())
+                .inset_top(px(0.))
+                .inset_left(px(0.))
+                .inset_right(px(0.))
+                .display(
+                    if config.props.nav_layout == placement && !config.props.hide_navigation {
+                        Display::Flex
+                    } else {
+                        Display::None
+                    },
+                )
+                .visible(config.props.nav_layout == placement && !config.props.hide_navigation)
+                .flex_direction(horizontal)
+                .align_items(align_center())
+                .justify_content(gfx_ui::lib::taffy::JustifyContent::SPACE_BETWEEN)
+                .gap(px(4.))
+                .semantic_role(SemanticRole::Navigation)
+                .accessible_name(config.props.locale.control_label(CalendarLabel::Navigation));
+            if config.props.nav_layout == placement && !config.props.hide_navigation {
+                configure_nav(&mut nav.previous, ctx, b, theme, model, &config, false)?;
+                configure_nav(&mut nav.next, ctx, b, theme, model, &config, true)?;
+                // The caption and its selects remain reachable through the empty space
+                // between the two buttons. The nav is above the passive caption for hit testing.
+                use gfx_ui::interaction::PointerEvents;
+                nav.root.set_pointer_events(PointerEvents::None);
+                nav.previous.root.set_pointer_events(PointerEvents::Auto);
+                nav.next.root.set_pointer_events(PointerEvents::Auto);
+            }
+        }
+        let host = self.months.handle();
+        let mut batch = host.batch();
+        batch.clear().map_err(anyhow::Error::new)?;
+        for (index, month) in config.months.iter().enumerate() {
+            let view = Rc::new(MonthView {
+                index,
+                month: month.clone(),
+                config: config.clone(),
+                calendar: model.context(),
+                theme: theme.clone(),
+            });
+            batch
+                .push_with::<MonthWidget, _>(move |month, ctx| month.configure(ctx, &view))
+                .map_err(anyhow::Error::new)?;
+        }
+        host.submit(batch).map_err(anyhow::Error::new)?;
+        let t = theme.tokens.clone();
+        self.footer
+            .display(if config.props.footer.is_some() {
+                Display::Flex
+            } else {
+                Display::None
+            })
+            .visible(config.props.footer.is_some())
+            .semantic_role(SemanticRole::Status)
+            .automation_id("calendar-footer")
+            .text(config.props.footer.clone().unwrap_or_default())
+            .family(FONT_FAMILY)
+            .font_size(14.)
+            .line_height(20.)
+            .color(b.value([t.dependency()], move || {
+                Brush::Solid(t.get_val().foreground)
+            }));
+        Ok(())
+    }
+}
+
+#[component(hierarchy:root {previous next})]
+struct Nav {
+    #[child]
+    root: Rect,
+    #[child]
+    previous: Button,
+    #[child]
+    next: Button,
+}
+
+pub(super) fn configure_nav(
+    button: &mut Box<Button>,
+    ctx: &mut BuildContext,
+    b: &Bindings,
+    theme: &Theme,
+    model: &Model,
+    config: &Config,
+    next: bool,
+) -> gfx_ui::errors::Result<()> {
+    let nav = model.0.navigation.clone();
+    let n = nav.clone();
+    let disabled = b.cell([nav.dependency()], move || {
+        let n = n.get_val();
+        if next {
+            n.next.is_none()
+        } else {
+            n.previous.is_none()
+        }
+    });
+    let label = config.props.locale.control_label(if next {
+        CalendarLabel::Next
+    } else {
+        CalendarLabel::Previous
+    });
+    let calendar = model.context();
+    let generation = config.generation;
+    button.configure(
+        ctx,
+        theme,
+        ButtonProps {
+            accessible_name: Some(&label),
+            variant: config.props.button_variant,
+            size: ButtonSize::IconSm,
+            disabled: Some(disabled.as_state()),
+            leading_icon: Some(if next != (config.props.direction == Direction::Rtl) {
+                RIGHT
+            } else {
+                LEFT
+            }),
+            ..Default::default()
+        },
+        ButtonEvents::new(move |_| {
+            let model = calendar.model()?;
+            if model.matches_generation(generation) {
+                model.step(next)?;
+            }
+            Ok(())
+        }),
+    )?;
+    button
+        .root
+        .automation_id(if next { "next" } else { "previous" });
+    let t = theme.tokens.clone();
+    let style = theme.style.clone();
+    let radius = b.cell([style.dependency(), t.dependency()], move || {
+        BorderRadius::all(
+            t.get_val().radius
+                * if style.get_val() == Style::Nova {
+                    1.
+                } else {
+                    0.8
+                },
+        )
+    });
+    button.surface.pad(px(0.)).border_radius(&radius);
+    let r = radius.clone();
+    button
+        .ring
+        .border_radius(&b.cell([r.dependency()], move || {
+            crate::button_group::ring_radius(r.get_val())
+        }));
+    Ok(())
+}
+
+pub(super) fn row(direction: Direction) -> FlexDirection {
+    if direction == Direction::Rtl {
+        FlexDirection::RowReverse
+    } else {
+        FlexDirection::Row
+    }
+}

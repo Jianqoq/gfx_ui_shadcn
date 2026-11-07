@@ -1,6 +1,9 @@
 //! Text anchors use native activation; navigation belongs to the host application.
 mod skin;
-use super::{ProseContext, context::LinkRecipe};
+use super::{
+    ProseContext,
+    context::{Descendants, LinkRecipe},
+};
 use crate::{bindings::Bindings, interaction::Control, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -57,12 +60,12 @@ pub struct TextLink {
     window: Option<LayoutTreeScope>,
     #[default(None)]
     context: Option<ProseContext>,
-    #[default(StateCell::new(false))]
-    scoped: StateCell<bool>,
-    #[default(StateCell::new(LinkRecipe::default()))]
-    recipe: StateCell<LinkRecipe>,
+    #[default(Descendants::default())]
+    descendants: Descendants,
+    #[default(StateCell::new(None))]
+    recipe: StateCell<Option<LinkRecipe>>,
     #[default(None)]
-    prepared: Option<(u64, bool)>,
+    prepared: Option<(u64, u64, bool)>,
 }
 impl TextLink {
     pub(crate) fn interaction_state(&self) -> StateCell<crate::style::Interaction> {
@@ -70,6 +73,7 @@ impl TextLink {
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
+        self.descendants = Descendants::new(ctx, self.root.as_ref());
         self.initialize_skin();
         self.bindings.attach(ctx, self.id())
     }
@@ -99,6 +103,7 @@ impl TextLink {
             )
             .into());
         }
+        ctx.validate_owner(self.id())?;
         self.bindings.clear();
         self.root.drop_events(ctx)?;
         self.context = context.cloned();
@@ -146,23 +151,21 @@ impl TextLink {
             .interaction_handle()
             .set_activation_target(actionable);
         self.root.interaction_handle().set_focus_target(actionable);
+        ctx.provide_text_selection_host(
+            self.id(),
+            actionable.then_some(gfx_ui::elements::TextSelectionHost::Link),
+        )?;
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
-        let live = self.context.as_ref().is_some_and(ProseContext::is_alive);
-        let key = (ctx.tree.structure_generation(), live);
+        let explicit = self.context.as_ref();
+        let key = self.descendants.key(ctx, explicit);
         if self.prepared == Some(key) {
             return Ok(());
         }
-        let recipe = self
-            .context
-            .as_ref()
-            .map(|context| context.link_recipe(ctx, self.id()))
-            .transpose()?
-            .flatten();
-        self.scoped.set_if_changed(recipe.is_some());
-        self.recipe.set_if_changed(recipe.unwrap_or_default());
+        let recipe = self.descendants.link_recipe(ctx, self.id(), explicit)?;
+        self.recipe.set_if_changed(recipe);
         self.prepared = Some(key);
         Ok(())
     }

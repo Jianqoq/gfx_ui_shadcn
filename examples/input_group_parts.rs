@@ -80,7 +80,7 @@ impl WidgetInit for Scene {
             TextStyle {
                 family: Some(FONT_FAMILY),
                 font_size: Some(32.),
-                line_height: Some(44.),
+                line_height: Some(44.0.into()),
                 weight: Some(TextWeight::MEDIUM),
                 ..Default::default()
             },

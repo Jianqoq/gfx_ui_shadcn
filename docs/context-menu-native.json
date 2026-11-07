@@ -1,0 +1,1705 @@
+{
+  "chromium": "156.0.8078.82",
+  "scenes": [
+    {
+      "scene": "nova-light-ltr",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-rtl",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-ltr",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ltr",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-rtl",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-ltr",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "matched_states": 26,
+      "matched_bounds": 215,
+      "maximum_geometry_error_px": 0.01416,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "left-click",
+          "focus": "zone-content",
+          "events": [
+            "child"
+          ]
+        },
+        {
+          "phase": "right-down",
+          "focus": "zone",
+          "events": []
+        },
+        {
+          "phase": "right-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "hover",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "row-tab",
+          "focus": "copy",
+          "events": []
+        },
+        {
+          "phase": "disabled",
+          "focus": "disabled",
+          "events": []
+        },
+        {
+          "phase": "destructive",
+          "focus": "delete",
+          "events": []
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:false"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "alphabetical",
+          "events": [
+            "sort:alphabetical"
+          ]
+        },
+        {
+          "phase": "submenu",
+          "focus": "export",
+          "events": [
+            "sub:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-back",
+          "focus": "more",
+          "events": [
+            "sub:false:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "sub:true:list-navigation",
+            "sub:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "edge-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "tab",
+          "focus": "menu",
+          "events": []
+        },
+        {
+          "phase": "edge-escape",
+          "focus": "edge",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "keyboard",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "context-key",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-right",
+          "focus": "menu",
+          "events": [
+            "root:false:escape-key",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "child-return",
+          "focus": "zone-content",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "zone",
+          "events": [
+            "root:true:trigger-press",
+            "root:false:outside-press"
+          ]
+        },
+        {
+          "phase": "second-right",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press",
+            "sub:true:list-navigation",
+            "root:false:outside-press",
+            "sub:false:outside-press",
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "root-disabled",
+          "focus": "zone",
+          "events": [
+            "root:false:escape-key"
+          ]
+        },
+        {
+          "phase": "disabled-open",
+          "focus": "menu",
+          "events": [
+            "root:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "disabled-escape",
+          "focus": "menu",
+          "events": []
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "theme": "nova-light",
+      "phase": "submenu",
+      "browser_shortcut_ink_x": [
+        195,
+        236
+      ],
+      "native_shortcut_ink_x": [
+        196,
+        236
+      ],
+      "files": {
+        "browser-context-menu-nova-light-submenu.png": "e3c176594d0d7c8e54529f2c44056a07ccbf4b7c2dcdc8e885b5fb47a73e4913",
+        "native-context-menu-nova-light-submenu.png": "8559bfdf1c0383f2e6331954f8181eab5ab18b67d1dd0997bd1a400751fac60f"
+      },
+      "submenu_trigger_background_rgb": [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "theme": "nova-light",
+      "phase": "edge-open",
+      "browser_shortcut_ink_x": [
+        581,
+        622
+      ],
+      "native_shortcut_ink_x": [
+        582,
+        622
+      ],
+      "files": {
+        "browser-context-menu-nova-light-edge-open.png": "d9b30b38f1881db8d8358c9b4bf3811e99e6fc04d94f07003284ffc8f3d4d815",
+        "native-context-menu-nova-light-edge-open.png": "76cd71d33dc75646ee6bb10ac6f36feb0d55da240d8ba46e1c22646ae8570a13"
+      },
+      "submenu_trigger_background_rgb": null
+    },
+    {
+      "theme": "nova-dark",
+      "phase": "submenu",
+      "browser_shortcut_ink_x": [
+        195,
+        236
+      ],
+      "native_shortcut_ink_x": [
+        195,
+        236
+      ],
+      "files": {
+        "browser-context-menu-nova-dark-submenu.png": "6f384df901350e5a55b9c54318c1cf0d0173b53f1c7828944fdee40fe6ab57e6",
+        "native-context-menu-nova-dark-submenu.png": "0ea440a7c251ba464206de66095808523c46ce87d3cc6ce060405a3cbb94f611"
+      },
+      "submenu_trigger_background_rgb": [
+        [
+          23,
+          23,
+          23
+        ],
+        [
+          23,
+          23,
+          23
+        ]
+      ]
+    },
+    {
+      "theme": "nova-dark",
+      "phase": "edge-open",
+      "browser_shortcut_ink_x": [
+        581,
+        622
+      ],
+      "native_shortcut_ink_x": [
+        581,
+        622
+      ],
+      "files": {
+        "browser-context-menu-nova-dark-edge-open.png": "05e2d8353dd905177d1822be03b2b14bf3e6499c4e3fe964befe551ba4f91815",
+        "native-context-menu-nova-dark-edge-open.png": "30746f98488cb43cb12d4626930aedf7e989e5edc5fd24c9c3ab916c98609f41"
+      },
+      "submenu_trigger_background_rgb": null
+    },
+    {
+      "theme": "vega-light",
+      "phase": "submenu",
+      "browser_shortcut_ink_x": [
+        193,
+        234
+      ],
+      "native_shortcut_ink_x": [
+        194,
+        234
+      ],
+      "files": {
+        "browser-context-menu-vega-light-submenu.png": "d4da87c42d36197c5e222a2e55f5ca89d97081e679f4bcc4845b14b8a83a2838",
+        "native-context-menu-vega-light-submenu.png": "8e97fb6962e1cc577cbd5f347ad9fcb8c1463ffb4425cd8ff09770d148fe8b78"
+      },
+      "submenu_trigger_background_rgb": [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    {
+      "theme": "vega-light",
+      "phase": "edge-open",
+      "browser_shortcut_ink_x": [
+        579,
+        620
+      ],
+      "native_shortcut_ink_x": [
+        580,
+        620
+      ],
+      "files": {
+        "browser-context-menu-vega-light-edge-open.png": "71df8db199877a451af7651201085e730542cf970f26fb811495e1a129f06d9e",
+        "native-context-menu-vega-light-edge-open.png": "750d658884c399793459fe03d72abbc36002726288489beb048531370fdbec76"
+      },
+      "submenu_trigger_background_rgb": null
+    },
+    {
+      "theme": "vega-dark",
+      "phase": "submenu",
+      "browser_shortcut_ink_x": [
+        193,
+        234
+      ],
+      "native_shortcut_ink_x": [
+        193,
+        234
+      ],
+      "files": {
+        "browser-context-menu-vega-dark-submenu.png": "8215e4fbfbaa9cc712fac4428edca81c6dd3e7fd44e3ac867ee7acc1125aaa5b",
+        "native-context-menu-vega-dark-submenu.png": "33116231bb7f7cd3d2c95b58b94ae7a73daca6088f263f68c19236481960cb1f"
+      },
+      "submenu_trigger_background_rgb": [
+        [
+          23,
+          23,
+          23
+        ],
+        [
+          23,
+          23,
+          23
+        ]
+      ]
+    },
+    {
+      "theme": "vega-dark",
+      "phase": "edge-open",
+      "browser_shortcut_ink_x": [
+        579,
+        620
+      ],
+      "native_shortcut_ink_x": [
+        579,
+        620
+      ],
+      "files": {
+        "browser-context-menu-vega-dark-edge-open.png": "ccb1161ea615d752e94b230f1adf17d74bff841867221d73a1d065358fc9765c",
+        "native-context-menu-vega-dark-edge-open.png": "efefbd995fdbcb312f9001a651af5cb6a62d1f4d0d5e08f613011e954dc3652a"
+      },
+      "submenu_trigger_background_rgb": null
+    }
+  ],
+  "browser_touch": [
+    {
+      "phase": "before-long-press",
+      "focus": null,
+      "menus": []
+    },
+    {
+      "phase": "long-press",
+      "focus": "menu",
+      "menus": [
+        {
+          "x": 115,
+          "y": 68,
+          "width": 144,
+          "height": 237
+        }
+      ]
+    },
+    {
+      "phase": "long-press-released",
+      "focus": null,
+      "menus": [
+        {
+          "x": 115,
+          "y": 68,
+          "width": 144,
+          "height": 237
+        }
+      ]
+    },
+    {
+      "phase": "after-move",
+      "focus": null,
+      "menus": []
+    }
+  ],
+  "sources": {
+    "examples/context_menu.rs": "3e0575d9a5faeb3f2a66ffd3c23ebe9c72a830710e11095d85f5063d5d7ae837",
+    "examples/context_menu/capture.rs": "4efa7aacb5b42736211e8ecb4a9aa1fc73b3e0cff66bc010fb3fabbeb21469b7",
+    "examples/context_menu/scene.rs": "4d6e665c686fb47a80a12fbccbcccd24a5f36cc78e830003609a7d775e31b33f",
+    "reference/capture-context-menu.mjs": "1b3a040be978f57806ec7259800c3076667a626778a07fa878e534e6b245308b",
+    "reference/context-menu.tsx": "45b8fa35010e32834fd72c14a08ba634b38130c2c931d27eadfb1f65c147bcce",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/anchored/placement.rs": "5b2e90e96b77477f31eb3b4c5531d3c6875e329c1a4ed0496b41ea4abd54f3a8",
+    "src/anchored_view.rs": "f9068c74936a6cd4c296fa9c6a5650454acf878277e460301cbcbf1b7f53ecba",
+    "src/context_menu.rs": "2afe535dd169c875f746084100b7e6051d0424336cfd9189753ea9ce24653854",
+    "src/context_menu/trigger.rs": "04a0f8897fdd1b50a1582c278c7e98dc692034a2db12dfafb4b7f5cc738e7d9f",
+    "src/dialog/dismiss.rs": "2c100e706496b1304d07e0b5a511a8784d9a696ee712081db635d7f4d4c5a4c5",
+    "src/dialog/lifecycle.rs": "3839870ea3fbab15240dccdb4d63d0f0806ac671c641de1547066a994472576e",
+    "src/dialog/model.rs": "851914e5dee7cb6284f38b14b509f8ac64bcee9af0871f12dfa85a135446917f",
+    "src/dialog/root.rs": "3d8ad41f2806a027882e08cd8b8cdfe7a7294104fc9adf0e6360dd768276039b",
+    "src/dropdown_menu/bar.rs": "ec1a4cb4dd16ae7a647225f191f4792cb99a9dea7bea6cf5eda0e004dbe82176",
+    "src/dropdown_menu/model.rs": "087320bbc0a31ddb6a9d972eff5156b8a3ad9261020ce7bfbee2b3d9a366ffee",
+    "src/dropdown_menu/parts.rs": "84001ed4fdba071490f5a9419c03141b339128d706b96007834e3370175d6b97",
+    "src/dropdown_menu/root.rs": "f5cf712aef800e024b6d9b331513570f417171d849121acb0f6b42b243a3dadf",
+    "src/dropdown_menu/row.rs": "b0f12d053aeaab78bc0d760cb0d12238e5d31bb9e317e8a8dfe681485c5f35cd",
+    "src/dropdown_menu/row/paint.rs": "28964c8a64c8431acf241e79591d30d82e89726a2aef5c4d052f1d0249e55d89",
+    "src/dropdown_menu/row/variants.rs": "465607edc6d276e34540bece0d0b0e4591817ba505be345f94f61f91b1255a8f",
+    "src/dropdown_menu/surface.rs": "e842232b8b3393724ae49ce3102d8de1df1e21ce5aea6dbb653b571cd4b6b170",
+    "src/dropdown_menu/trigger.rs": "1bfe87943e79e81a986f8a8eb34bcc11a5bbef530c23b657976f6f5dc831939d",
+    "upstream/base/context-menu.tsx": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca"
+  }
+}

@@ -4,6 +4,7 @@ use crate::{
     bindings::Bindings,
     button::{Button, ButtonEvents, ButtonProps},
     checkable::ChangeDecision,
+    dialog_action::{DialogAction, DialogActionState},
     interaction::Control,
     theme::{FONT_FAMILY, Theme},
 };
@@ -22,25 +23,6 @@ use gfx_ui::{
 };
 use std::rc::Rc;
 
-pub struct DialogActionState<'a> {
-    pub disabled: &'a StateCell<bool>,
-    pub expanded: Option<&'a StateCell<bool>>,
-    pub has_popup: bool,
-}
-/// Native render adapter. It installs the supplied activation on the existing root, never a
-/// nested button. Custom native controls can implement this instead of being wrapped in a hit box.
-pub trait DialogAction: Widget + StyleExt + 'static {
-    type Props<'a>;
-    fn disabled(props: &Self::Props<'_>) -> StateCell<bool>;
-    fn configure_action(
-        self: &mut Box<Self>,
-        ctx: &mut BuildContext,
-        theme: &Theme,
-        props: Self::Props<'_>,
-        state: DialogActionState<'_>,
-        events: ButtonEvents,
-    ) -> gfx_ui::errors::Result<()>;
-}
 impl DialogAction for Button {
     type Props<'a> = ButtonProps<'a>;
     fn disabled(props: &ButtonProps<'_>) -> StateCell<bool> {

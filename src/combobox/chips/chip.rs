@@ -148,13 +148,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> ComboboxChi
             .color(&tokens.map(|t| t.muted))
             .border_radius(&tokens.map(|t| BorderRadius::all((t.radius - 4.).max(0.))));
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(12.),
-                    line_height: Some(16.),
+                    line_height: Some(16.0.into()),
                     weight: Some(TextWeight::MEDIUM),
                     wrap: Some(TextWrap::None),
                     color: Some(Brush::Solid(tokens.get_val().foreground)),

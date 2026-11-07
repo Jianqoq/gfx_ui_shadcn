@@ -1,0 +1,179 @@
+use super::{Case, scene::EVENTS};
+use gfx_ui_shadcn::{
+    direction::Direction,
+    gfx_ui::{
+        automation::UiAutomation,
+        input::{Key, MouseButton, NamedKey},
+        semantics::SemanticOrientation,
+    },
+    menubar::Orientation,
+};
+use serde_json::{Value, json};
+use std::time::Duration;
+
+async fn key(ui: &UiAutomation, name: NamedKey) -> anyhow::Result<()> {
+    ui.press_key(Key::Named(name)).await?;
+    Ok(())
+}
+
+async fn record(
+    ui: &UiAutomation,
+    phases: &mut Vec<Value>,
+    case: &Case,
+    phase: &str,
+) -> anyhow::Result<()> {
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let focus = snapshot
+        .nodes
+        .iter()
+        .find(|node| node.focused)
+        .and_then(|node| node.automation_id.as_deref());
+    let nodes: Vec<_> = snapshot
+        .nodes
+        .iter()
+        .filter_map(|node| {
+            let id = node.automation_id.as_deref()?;
+            let b = node.bounds;
+            Some(json!({
+                "id": id, "role": format!("{:?}", node.role),
+                "checked": node.checked, "expanded": node.expanded, "disabled": node.disabled,
+                "visible": node.visible, "focusable": node.focusable, "invokable": node.invokable,
+                "orientation": node.orientation.map(|axis| match axis {
+                    SemanticOrientation::Horizontal => "horizontal",
+                    SemanticOrientation::Vertical => "vertical",
+                }),
+                "labelledBy": node.labelled_by.first().and_then(|id| snapshot.node(*id))
+                    .and_then(|n| n.automation_id.as_deref()),
+                "box": {"x": b.x, "y": b.y, "width": b.width, "height": b.height},
+            }))
+        })
+        .collect();
+    phases.push(json!({"phase": phase, "focus": focus, "nodes": nodes,
+        "events": &*EVENTS.lock().expect("menubar journal"),
+    }));
+    if case.direction == Direction::Ltr
+        && case.orientation == Orientation::Horizontal
+        && case.modal
+        && matches!(phase, "keyboard-open" | "submenu" | "hover-edit")
+    {
+        let recipe = if case.translucent { "-glass" } else { "" };
+        ui.screenshot_full().await?.save(format!(
+            "artifacts/native-menubar-{}-{}{recipe}-{phase}.png",
+            case.style, case.mode,
+        ))?;
+    }
+    Ok(())
+}
+
+async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> anyhow::Result<()> {
+    let file = ui.wait_for_id("file").visible().await?;
+    let point = file.snapshot().await?.bounds.center().expect("File bounds");
+    let vertical = case.orientation == Orientation::Vertical;
+    let inline = if case.direction == Direction::Rtl {
+        NamedKey::ArrowLeft
+    } else {
+        NamedKey::ArrowRight
+    };
+    let next = if vertical {
+        NamedKey::ArrowDown
+    } else {
+        inline
+    };
+    let open = if vertical {
+        inline
+    } else {
+        NamedKey::ArrowDown
+    };
+    record(ui, phases, case, "closed").await?;
+    ui.find_by_id("before").await?.focus().await?;
+    key(ui, NamedKey::Tab).await?;
+    record(ui, phases, case, "tab").await?;
+    for phase in ["next", "skip-disabled", "wrap"] {
+        key(ui, next).await?;
+        record(ui, phases, case, phase).await?;
+    }
+    key(ui, NamedKey::Home).await?;
+    record(ui, phases, case, "home").await?;
+    key(ui, open).await?;
+    record(ui, phases, case, "keyboard-open").await?;
+    key(ui, NamedKey::End).await?;
+    record(ui, phases, case, "last-item").await?;
+    key(ui, inline).await?;
+    record(ui, phases, case, "submenu").await?;
+    key(ui, NamedKey::Escape).await?;
+    record(ui, phases, case, "submenu-escape").await?;
+    key(ui, NamedKey::Escape).await?;
+    record(ui, phases, case, "escape").await?;
+    file.hover().await?;
+    ui.mouse_down_at(point, MouseButton::Left).await?;
+    record(ui, phases, case, "pointer-down").await?;
+    ui.mouse_up(MouseButton::Left).await?;
+    record(ui, phases, case, "pointer-open").await?;
+    ui.find_by_id("edit").await?.hover().await?;
+    record(ui, phases, case, "hover-edit").await?;
+    if let Ok(grid) = ui.find_by_id("grid").await {
+        grid.click().await?;
+    }
+    record(ui, phases, case, "checkbox").await?;
+    if let Ok(spacious) = ui.find_by_id("spacious").await {
+        spacious.click().await?;
+    }
+    record(ui, phases, case, "radio").await?;
+    ui.find_by_id("help").await?.hover().await?;
+    record(ui, phases, case, "hover-help").await?;
+    key(ui, NamedKey::Tab).await?;
+    record(ui, phases, case, "exit-tab").await?;
+    ui.click(point, MouseButton::Left).await?;
+    record(ui, phases, case, "reopen").await?;
+    key(ui, inline).await?;
+    record(ui, phases, case, "keyboard-switch").await?;
+    key(ui, NamedKey::Escape).await?;
+    file.focus().await?;
+    key(ui, NamedKey::Enter).await?;
+    record(ui, phases, case, "enter-open").await?;
+    let outside = ui
+        .find_by_id("after")
+        .await?
+        .snapshot()
+        .await?
+        .bounds
+        .center()
+        .expect("After bounds");
+    ui.click(outside, MouseButton::Left).await?;
+    record(ui, phases, case, "outside").await?;
+    ui.click(point, MouseButton::Left).await?;
+    record(ui, phases, case, "toggle-open").await?;
+    ui.mouse_down_at(point, MouseButton::Left).await?;
+    record(ui, phases, case, "toggle-held").await?;
+    ui.mouse_up(MouseButton::Left).await?;
+    record(ui, phases, case, "toggle-release").await?;
+    ui.mouse_down_at(point, MouseButton::Left).await?;
+    let item = ui.wait_for_id("open").visible().await?;
+    let item = item.snapshot().await?.bounds.center().expect("Open bounds");
+    // The actual pinned browser also waits beyond the 200 ms gesture threshold.
+    std::thread::sleep(Duration::from_millis(220));
+    ui.move_mouse(item).await?;
+    ui.mouse_up(MouseButton::Left).await?;
+    record(ui, phases, case, "drag-select").await?;
+    ui.mouse_down_at(point, MouseButton::Left).await?;
+    ui.wait_for_id("file-menu").visible().await?;
+    ui.move_mouse((510., 310.)).await?;
+    ui.mouse_up(MouseButton::Left).await?;
+    record(ui, phases, case, "drag-cancel").await?;
+    ui.invoke_command("menubar.disable").await?;
+    ui.find_by_id("before").await?.focus().await?;
+    key(ui, NamedKey::Tab).await?;
+    record(ui, phases, case, "bar-disabled").await?;
+    Ok(())
+}
+pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    let case = Case::current();
+    let mut phases = Vec::new();
+    let result = exercise(&ui, &case, &mut phases).await;
+    std::fs::write(
+        format!("artifacts/native-menubar-{}.json", case.key()),
+        serde_json::to_vec_pretty(&phases)?,
+    )?;
+    result
+}

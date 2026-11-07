@@ -1,0 +1,51 @@
+# Questionnaire
+
+The pinned shadcn registry exposes fifteen styled parts. All fifteen have native counterparts in
+`gfx_ui_shadcn::questionnaire`. Install their source with `cargo gfx-ui-shadcn add questionnaire`.
+The [runnable example](../examples/questionnaire.rs) builds a three-step order questionnaire and
+submits the actual native form data.
+
+## State and ownership
+
+- Without explicit definitions, native tree order drives progress and shortcut assignment. With
+  definitions, their order drives navigation and letter or number shortcuts. Successful entries
+  follow the native tree and retain repeated names for multiple answers.
+- A controlled step or answer stays owned by its application state. Navigation proposes a step
+  through `on_item_change`. A controlled input proposes changes before the native editor commits.
+  Inactive steps retain drafts. Selecting a different answer in a single-choice step excludes
+  the old draft from the submitted entries.
+- An optional step must be answered or explicitly skipped. Submit validates the mounted enabled
+  steps in logical order, returning to the first failing step. Reset restores the latest defaults
+  and clears validation and skip state.
+- The active item, choice, input, and actions share one keyboard policy. Native keyboard handlers
+  dispatch to the focused owner, so Questionnaire attaches its policy to those owners. The
+  retained editor passes its native repeat and composition state through its key interception
+  seam. Radio navigation can select. Checkbox arrows only move focus.
+- Hidden steps and actions withdraw from layout and native interaction while retaining their
+  state. The incoming focus target is requested after layout. If a focused editor's viewport
+  collapses during that transfer, caret geometry waits for a measurable viewport. Updating its
+  scroll against zero width had repeatedly invalidated the frame before native blur could run.
+  The native acceptance scene resets while the editor is still focused to exercise this path.
+- The 640 px touch-target breakpoint uses the current logical viewport during layout, including
+  the first frame. Answer styling resolves against Nova or Vega and live theme tokens, with
+  color retargeting through Motion. The control width and height stay independent of hover.
+
+## Verification
+
+Run the example with `SHADCN_CAPTURE=1` and choose `nova-light-720`, `vega-dark-520`, or any
+other combination of the two styles, modes, and widths via `SHADCN_QUESTIONNAIRE`.
+`node reference/capture-questionnaire.mjs` records the same journey with the lock-pinned
+`@shadcn/react` source and the generated official registry wrappers.
+`python tools/compare_questionnaire.py` checks stable geometry, focus and ordered form values.
+
+[Geometry comparison](screenshots/questionnaire-comparison.json) ·
+[Nova native](screenshots/native-questionnaire-nova-light-720-initial.png) ·
+[Nova Chromium](screenshots/browser-questionnaire-nova-light-720-initial.png) ·
+[Vega native](screenshots/native-questionnaire-vega-dark-520-multiple.png) ·
+[Vega Chromium](screenshots/browser-questionnaire-vega-dark-520-multiple.png)
+
+Intrinsic title widths differ slightly between the native and Chromium text engines. The public
+Input part currently uses a native single-line editor with an optional constraint callback. HTML
+input subtypes, arbitrary focused descendants outside the owned parts, platform assistive
+announcements, RTL and per-frame motion fidelity remain open. The parity entry remains
+`in_progress`.

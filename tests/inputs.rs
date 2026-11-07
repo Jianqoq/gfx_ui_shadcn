@@ -145,7 +145,7 @@ fn textarea_resize_hit_surface_stays_at_its_visible_bottom_right_corner() {
 }
 
 #[test]
-fn invalid_input_replacement_preserves_the_previous_control_and_source() {
+fn foreign_input_replacement_preserves_the_previous_control_and_source() {
     with_build_context(|ctx| {
         let state = InputState::new("Original");
         let mut input = Input::build(ctx).unwrap();
@@ -162,17 +162,21 @@ fn invalid_input_replacement_preserves_the_previous_control_and_source() {
             )
             .unwrap();
         let id = input.id();
-        assert!(
-            input
-                .configure(
-                    ctx,
-                    &Theme::default(),
-                    &InputState::new("Lost"),
-                    InputProps::default(),
-                    InputEvents::default()
-                )
-                .is_err()
-        );
+        // Missing aria-label is valid in the source. A foreign window is a genuine ownership
+        // failure and must preserve the existing editor, instead of testing an invented constraint.
+        with_build_context(|other| {
+            assert!(
+                input
+                    .configure(
+                        other,
+                        &Theme::default(),
+                        &InputState::new("Lost"),
+                        InputProps::default(),
+                        InputEvents::default(),
+                    )
+                    .is_err()
+            );
+        });
         state.value.set("Still live".to_owned());
         let s = semantic_snapshot(&mut *input, ctx, (240.0, 80.0)).unwrap();
         assert_eq!(input.id(), id);
@@ -275,4 +279,50 @@ fn late_inputs_seed_the_actual_window_breakpoint_with_fractional_boundary_covera
             }
         }
     });
+}
+
+#[test]
+fn inputs_built_before_the_first_viewport_use_its_real_breakpoint_before_layout() {
+    use gfx_ui_shadcn::{style::Style, theme::Mode};
+    for width in [640.0, 767.5, 768.0, 960.0] {
+        for style in [Style::Nova, Style::Vega] {
+            with_build_context(|ctx| {
+                assert_eq!(ctx.viewport_size(), None);
+                let theme = Theme::new(Mode::Light, style);
+                let mut input = Input::build(ctx).unwrap();
+                let mut textarea = Textarea::build(ctx).unwrap();
+                input
+                    .configure(
+                        ctx,
+                        &theme,
+                        &InputState::default(),
+                        InputProps::default(),
+                        InputEvents::default(),
+                    )
+                    .unwrap();
+                textarea
+                    .configure(
+                        ctx,
+                        &theme,
+                        &TextareaState::default(),
+                        TextareaProps::default(),
+                        TextareaEvents::default(),
+                    )
+                    .unwrap();
+                semantic_snapshot(input.as_mut(), ctx, (width, 220.)).unwrap();
+                semantic_snapshot(textarea.as_mut(), ctx, (width, 220.)).unwrap();
+                let expected = if width < 768.0 { 16.0 } else { 14.0 };
+                assert_eq!(
+                    input.root.text.get_font_size(),
+                    expected,
+                    "Input {style:?} at {width}"
+                );
+                assert_eq!(
+                    textarea.root.text.get_font_size(),
+                    expected,
+                    "Textarea {style:?} at {width}"
+                );
+            });
+        }
+    }
 }

@@ -95,3 +95,18 @@ Trigger disabled=false can override Root but cannot override HTML FieldSet
 disability. Native focus remains available for authored ARIA disability and is
 removed by inherited native disability. See [native pressable scopes](native-pressables-fieldset.md)
 for source evidence and the independent actual-button regression.
+
+## Styled Trace panel transition
+
+Trace opts into a 200 ms height transition on the same Collapsible panel lifecycle.
+The typed committed body supplies its natural height during component layout, independently
+of the clipped viewport's current height. Using that layout phase also makes headless
+and real-window measurement follow the same invariant. A retired or replaced body's
+serial cannot retarget the current panel.
+
+The existing shared Motion transition samples the displayed height for an interrupted
+opening or close. Logical expanded state updates immediately and exit keeps the body
+available through the last visible frame. The final closed state applies the existing
+retention or unmount policy. Initial opens and native find reveals use auto height.
+Settled open panels also use auto height for subsequent layout changes. The unstyled
+Collapsible recipe remains immediate. See [Trace](trace.md) for browser and native evidence.

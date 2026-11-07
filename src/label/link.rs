@@ -1,107 +1,89 @@
 //! Shared native label association, candidate publication and retirement.
+mod model;
+mod order;
+mod relations;
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
     input::MouseButton,
-    semantics::SemanticTargets,
     var::StateCell,
 };
 use std::{cell::RefCell, rc::Rc};
-/// Connect a static or dynamically built native control to its parent label after commit.
+/// Connect static or dynamically built native controls to their labels after commit.
 #[derive(Clone, Default)]
 pub struct LabelLink {
-    label: StateCell<Option<ElementId>>,
-    target: StateCell<Option<ElementId>>,
-    explicit_target: StateCell<bool>,
-    requested_target: StateCell<Option<ElementId>>,
-    implicit_allowed: StateCell<bool>,
-    descendant_controls: Rc<RefCell<Vec<ElementId>>>,
-    focused_control: StateCell<Option<(ElementId, bool)>>,
-    focus_visible: StateCell<bool>,
-    active: StateCell<bool>,
+    model: Rc<model::Model>,
+    relations: Rc<RefCell<Option<relations::Relation>>>,
 }
 impl LabelLink {
     pub(crate) fn attach(
         &self,
         ctx: &mut BuildContext,
-        id: ElementId,
+        root: &impl Widget,
     ) -> gfx_ui::errors::Result<()> {
-        self.label.set(Some(id));
+        let id = root.id();
+        self.model.order.borrow_mut().attach(ctx, root)?;
+        // Source Label roots carry select-none; reconfiguration preserves an authored override.
+        ctx.provide_text_selection_style(
+            id,
+            gfx_ui::elements::TextSelectionStyle {
+                user_select: Some(gfx_ui::elements::TextUserSelect::None),
+                ..Default::default()
+            },
+        )?;
+        self.model.label.set(Some(id));
+        self.relations
+            .replace(Some(relations::Relation::new(ctx, root, &self.model)));
         let link = self.clone();
         ctx.on_unmount(id, move |_| {
-            link.active.set(false);
-            link.descendant_controls.borrow_mut().clear();
-            link.target.set(None);
-            link.focused_control.set(None);
-            link.focus_visible.set(false);
+            link.model.retire();
+            link.relations.borrow_mut().take();
             Ok(())
+        })?;
+        let link = self.clone();
+        let redraw = root.get_base().get_redraw_signal();
+        ctx.on_layout_inputs_prepared(id, move |ctx| {
+            // Project only after candidate commit/rollback. Mount chronology cannot describe
+            // initial attachment, retained reorders, reparenting or source-null descendants.
+            let changed = link.model.order.borrow_mut().prepare(ctx, id)?;
+            if changed {
+                let previous = link.model.target.get_val();
+                link.model.refresh_target();
+                if previous != link.model.target.get_val() {
+                    redraw.set(true);
+                }
+            }
+            link.relations.borrow().as_ref().unwrap().prepare(ctx)?;
+            Ok(false)
         })?;
         Ok(())
     }
     pub(crate) fn rebind(&self, target: Option<ElementId>, implicit_control: bool) {
-        self.active.set(true);
-        self.explicit_target.set(target.is_some());
-        self.requested_target.set(target);
-        self.implicit_allowed.set(implicit_control);
-        self.refresh_target();
-    }
-    fn refresh_target(&self) {
-        let target = if !self.active.get_val() {
-            None
-        } else if self.explicit_target.get_val() {
-            self.requested_target.get_val()
-        } else if self.implicit_allowed.get_val() {
-            self.descendant_controls.borrow().first().copied()
-        } else {
-            None
-        };
-        self.target.set_if_changed(target);
-        self.refresh_focus();
-    }
-    fn refresh_focus(&self) {
-        self.focus_visible.set_if_changed(
-            self.active.get_val()
-                && self.focused_control.get_val().is_some_and(|(id, visible)| {
-                    visible && self.descendant_controls.borrow().contains(&id)
-                }),
-        );
-    }
-    fn clear_control_focus(&self, id: ElementId) {
-        if self
-            .focused_control
-            .get_val()
-            .is_some_and(|(owner, _)| owner == id)
-        {
-            self.focused_control.set(None);
-        }
-        self.refresh_focus();
+        self.model.rebind(target, implicit_control);
     }
     pub(crate) fn install<W: Widget>(&self, ctx: &mut BuildContext, root: &mut W) {
         root.preserve_focus_on_pointer();
-        let target = self.target.clone();
-        let active = self.active.clone();
-        root.on_clicked(ctx, MouseButton::Left, move |e| {
-            if active.get_val() {
-                if let Some(target) = target.get_val() {
-                    if !e.request_focus_with_visibility(target, false) {
-                        e.request_clear_focus();
+        let model = self.model.clone();
+        root.on_clicked(ctx, MouseButton::Left, move |event| {
+            if model.active.get_val() {
+                if let Some(target) = model.target.get_val() {
+                    if !event.request_focus_with_visibility(target, false) {
+                        event.request_clear_focus();
                     }
-                    e.request_activation(target);
+                    event.request_activation(target);
                 } else {
-                    // Pointer focus preservation only bridges the label's deferred association.
-                    // Plain/unavailable labels must still blur the old input as in the browser.
-                    e.request_clear_focus();
+                    // Preserve focus only while bridging a deferred association. Plain labels blur.
+                    event.request_clear_focus();
                 }
             }
             Ok(())
         });
     }
-    /// Whether a connected descendant matches focus-visible, independently of the default target.
+    /// Whether a connected descendant is focus-visible, independently of the default target.
     pub fn focus_visible(&self) -> &StateCell<bool> {
-        &self.focus_visible
+        &self.model.focus_visible
     }
-
-    /// Associate a non-editable native control without replacing its activation policy.
+    /// Associate a native control while preserving its focus and activation capabilities.
     pub fn connect<W: Widget>(
         &self,
         ctx: &mut BuildContext,
@@ -109,7 +91,7 @@ impl LabelLink {
     ) -> gfx_ui::errors::Result<()> {
         self.connect_control(ctx, control, false)
     }
-    /// Editable text inputs retain their focus-visible affordance for pointer focus as in HTML.
+    /// Editable inputs retain their focus-visible affordance for pointer focus as in HTML.
     pub fn connect_text_input<W: Widget>(
         &self,
         ctx: &mut BuildContext,
@@ -123,104 +105,24 @@ impl LabelLink {
         control: &mut W,
         text_input: bool,
     ) -> gfx_ui::errors::Result<()> {
+        self.model.order.borrow().validate(ctx)?;
         let id = control.id();
-        if self.label.get_val() == Some(id) {
+        if self.model.label.get_val() == Some(id) {
             return Err(anyhow::anyhow!("A label cannot associate itself as its control").into());
         }
-        let link = self.clone();
-        // Register/authorize ownership before changing metadata. A rejected dynamic candidate must
-        // leave the committed control's original label intact, not merely restore the parent link.
-        ctx.on_unmount(id, move |_| {
-            link.descendant_controls
-                .borrow_mut()
-                .retain(|&candidate| candidate != id);
-            if link.requested_target.get_val() == Some(id) {
-                link.requested_target.set(None);
-            }
-            link.clear_control_focus(id);
-            link.refresh_target();
-            Ok(())
-        })?;
-        // Relationship snapshots read current facts directly; no per-control subscription or
-        // vector rebuild is needed during paint, hover, layout or an unrelated theme change.
-        let target = self.target.clone();
-        let label = self.label.clone();
-        let active = self.active.clone();
-        control.semantic_labelled_by(SemanticTargets::computed(move || {
-            if active.get_val() && target.get_val() == Some(id) {
-                label.get_val().into_iter().collect()
-            } else {
-                Vec::new()
-            }
-        }));
-        let link = self.clone();
-        control.on_mounted(ctx, move |event| {
-            if link.active.get_val() {
-                if let Some(label) = link.label.get_val()
-                    && event.is_layout_descendant(id, label)
-                    && !link.descendant_controls.borrow().contains(&id)
-                {
-                    link.descendant_controls.borrow_mut().push(id);
-                }
-                link.refresh_target();
-            }
-            Ok(())
-        });
-        let link = self.clone();
-        control.on_focused(ctx, move |e| {
-            if link.active.get_val() {
-                link.focused_control
-                    .set(Some((id, e.event.focus_visible || text_input)));
-                link.refresh_focus();
-            }
-            Ok(())
-        });
-        let link = self.clone();
-        control.on_blurred(ctx, move |_| {
-            link.clear_control_focus(id);
-            Ok(())
-        });
+        // Read-only owner validation precedes contributions and metadata. A failed candidate
+        // cannot steal a committed control's label or append a native observer to that control.
+        ctx.validate_owner(id)?;
+        let targets = self
+            .relations
+            .borrow()
+            .as_ref()
+            .unwrap()
+            .connect(ctx, id, text_input)?;
+        self.model.order.borrow_mut().register(id);
+        control.semantic_labelled_by(targets);
         Ok(())
     }
 }
-
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{
-        label::{Label, LabelProps},
-        theme::Theme,
-    };
-    use gfx_ui::elements::Rect;
-    #[test]
-    fn removing_an_explicit_target_disconnects_a_plain_label() {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let target = Rect::build(ctx).unwrap();
-            let mut label = Label::build(ctx).unwrap();
-            let theme = Theme::default();
-            label
-                .configure(
-                    ctx,
-                    &theme,
-                    LabelProps {
-                        text: "Connected",
-                        target: Some(target.id()),
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            assert_eq!(label.link.target.get_val(), Some(target.id()));
-            label
-                .configure(
-                    ctx,
-                    &theme,
-                    LabelProps {
-                        text: "Plain",
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            assert_eq!(label.link.target.get_val(), None);
-        });
-    }
-}
+mod tests;

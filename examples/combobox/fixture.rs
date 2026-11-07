@@ -57,7 +57,7 @@ impl Case {
             theme.tokens.map_state(|t| gfx_ui::text::TextStyle {
                 family: Some(gfx_ui_shadcn::theme::FONT_FAMILY),
                 font_size: Some(14.),
-                line_height: Some(20.),
+                line_height: Some(20.0.into()),
                 color: Some(gfx_ui::Brush::Solid(t.foreground)),
                 ..Default::default()
             }),

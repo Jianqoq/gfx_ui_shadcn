@@ -1,0 +1,279 @@
+# Native Label and FieldLabel
+
+The actual Label owner now provides its text recipe to native descendants:
+14px / 500 / 14px for Label, and 14px / 500 / 19.25px for FieldLabel at the
+default font size. The native recipes preserve unitless factors 1.0 and 1.375,
+so root or explicit child font-size changes recompute leading at the actual Text.
+The Field recipe's leading-snug overrides standalone Label's leading-none.
+Both the convenience Text and arbitrary static or late native children use the
+same declaration. Family, tracking, wrapping and alignment inherit normally.
+
+The former implementation styled only its convenience Text. Custom children
+inherited an unrelated outer 32px/40px body, while the convenience Text ignored
+an application style on the actual Label root. Moving the recipe to that root
+fixes both directions of inheritance; it is not a font-size adjustment in the
+acceptance scene. FieldLabel's dynamic content host also retains the source's
+8px gap between direct children.
+
+## Application styles
+
+Provide body defaults at an application or theme surface, then configure the
+Label and author its content:
+
+```rust
+theme.provide_text_style(ctx, app_root.id())?;
+label.configure(ctx, &theme, LabelProps {
+    has_custom_content: true,
+    ..Default::default()
+})?;
+label.content.handle().push_with::<Text, _>(|text, _| {
+    text.text("Account name".to_owned());
+    Ok(())
+})?;
+```
+
+An application can replace the declaration on the actual host with a live
+native TextStyle:
+
+```rust
+use gfx_ui_shadcn::gfx_ui::{
+    text::{TextStyle, TextWeight},
+    var::State,
+};
+
+let style = State::new(TextStyle {
+    font_size: Some(18.0),
+    line_height: Some(26.0.into()),
+    weight: Some(TextWeight(600)),
+    ..Default::default()
+});
+ctx.provide_text_style(label.id(), &style)?;
+style.set(TextStyle {
+    font_size: Some(20.0),
+    line_height: Some(28.0.into()),
+    weight: Some(TextWeight::BOLD),
+    ..Default::default()
+});
+```
+
+Missing authored fields retain the same owner's Label recipe before inheriting
+outer declarations. This replaces only the owner's authored source; the recipe
+and application source have independent lifetimes. Registration order is irrelevant,
+and reconfiguring the Label preserves its authored source. Clearing authored fields
+restores current defaults. Explicit Text child setters remain independent.
+See [Authored native text styles](text-style.md) for the shared native cascade.
+
+Parent color is read outside the Label's owner, preventing a feedback loop with
+its own declaration. A parent's authored brush is preserved; an unscoped Label
+uses theme foreground. FieldContext invalid state retains its existing error
+foreground. The normal native text engine handles inheritance and paint-only
+color changes; no component walks Text descendants, reshapes glyphs on hover,
+or runs another animation clock.
+
+Family is no longer forced on the convenience Text. The window's explicit
+default_font and an application/theme body declaration supply the font when no
+closer owner overrides it. Actual owner removal retires readings and producers.
+A removed Label rejects configuration before changing its retained properties.
+
+## Evidence
+
+[Native scene](../examples/label_typography.rs) ·
+[Official source capture](../reference/capture-label-typography.mjs) ·
+[Semantic regressions](../tests/label_typography.rs) ·
+[Pixel and layout comparison](../tools/compare_label_typography.py)
+
+Six failing-first native regressions cover root defaults, authored live host
+metrics, inherited family, explicit child metrics, late dynamic content,
+retired-owner rejection and FieldLabel's child gap. The real Nova/Vega
+light/dark windows additionally retain the same owners across parent recoloring,
+child insertion and live root sizing.
+
+[Native inherited ink](screenshots/native-label-typography-nova-light-append.png) ·
+[Unmodified browser](screenshots/browser-label-typography-nova-light-append.png) ·
+[Native dark](screenshots/native-label-typography-nova-dark-append.png)
+
+The unmodified browser default is always captured. A separate explicitly named
+font-optical-sizing:none control isolates the portable font optical-axis gap.
+Across its 168 source/native boxes the maximum difference is 0.02636719 logical
+pixels. Chromium quantizes sibling advances to 1/64px; native Taffy layout stays
+fractional. All 312 actual ink checks pass, including the untouched browser.
+
+This does not establish complete optical or Label parity. At 18px/600 the
+unmodified browser's Root override width is 115.21875px; changing only its optical
+sizing to none produces 117px, versus native 116.99121px. The unmodified source
+retains 16 width mismatches across the four profiles/states. The comparator's
+default strict invocation still rejects them. Its --matched-optical option
+verifies the separate control and reports every remaining default mismatch.
+
+The pinned official Cosmic Text attributes do not expose an optical-axis
+declaration. [Official Attrs source](https://github.com/pop-os/cosmic-text/blob/5ea7aae78611652a6c88ba84d8ef3e3099fb32cf/src/attrs.rs)
+No font-specific spacing compensation or dependency fork is introduced.
+Arbitrary-content geometry/overflow, complete label naming, general portal association,
+pointer/focus timing and broader raster review remain open;
+Label and Field remain in progress.
+
+Reproduce with:
+
+```shell
+node reference/capture-label-typography.mjs
+cargo build --release --features dx12 --example label_typography
+```
+
+Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
+SHADCN_MODE=light/dark pair. The pixel tool uses Pillow only for verification;
+install tools/requirements.txt in the capture Python environment. Run
+python tools/compare_label_typography.py artifacts for the strict default,
+or add --matched-optical to verify and report the controlled comparison.
+
+
+## Current implicit association
+
+The implicit target is the first connected native control in current authored
+descendant order, including disabled or CSS-hidden controls. Source render-null
+absence removes a subtree from that order. A control moved outside the Label is
+no longer an implicit candidate; moving it back uses its new position. Explicit
+targets retain their separate policy. FieldLabel shares the same implementation.
+
+The previous implementation added descendants in on_mounted callbacks. Such an
+event could precede attachment, could occur before Label configuration, and did
+not run again when retained controls were moved. Even the initial real-window
+association could therefore be missing. The root fix registers authorized control
+identities immediately and projects their current topology in the native
+layout-input preparation phase, after dynamic candidate commit or rollback.
+Failed candidates retain the existing ownership check and cleanup path.
+
+The projection is cached by topology, registration and source-presence revisions.
+It reuses one traversal stack and retained output vector, and reads the native
+authored child iterator directly. Stable layout, hover, unrelated theme changes
+and painting do not rebuild the descendant order or allocate child vectors.
+There is no extra layout pass or independent animation clock. Removing the Label
+retires the link; a retired or foreign-window link rejects new connections before
+replacing an existing control's accessible relationship.
+
+[Order regressions](../tests/label_association_order.rs) cover retained reordering
+and identity, insertion/removal, pre-configuration registration, a disabled first
+control, reparenting out/back, and FieldLabel's shared path. Three additional
+[boundary regressions](../src/label/link/tests.rs) cover live source absence versus
+CSS visibility, retired links and foreign-window links.
+
+The [native window](../examples/label_order.rs) and
+[unmodified browser capture](../reference/capture-label-order.mjs) exercise six
+states in Nova/Vega light/dark: initial, reordered, inserted, removed, restored
+and disabled. They compare the actual associated control, a direct second-control
+click, physical caption clicks, Tab order and retained identities. The
+[differential tool](../tools/compare_label_order.py) matches all 24 association and
+focus states. Source hashes and the native report's reference digest reject stale
+evidence. Browser screenshots wait for finite CSS transitions to finish.
+
+[Native disabled state](screenshots/native-label-order-nova-light.png) ·
+[Official disabled state](screenshots/browser-label-order-nova-light.png) ·
+[Behavior report](screenshots/label-order-comparison.json).
+
+Reproduce with:
+
+```shell
+node reference/capture-label-order.mjs
+cargo build --release --locked --features dx12 --example label_order
+```
+
+Run the native example with SHADCN_CAPTURE=1 for each SHADCN_STYLE=nova/vega
+and SHADCN_MODE=light/dark pair, then:
+
+```shell
+python tools/compare_label_order.py artifacts
+```
+
+These results cover the listed source topology and interaction cases. They do
+not establish multi-label naming, arbitrary physical portal association, full
+custom-content overflow, pointer-down timing or complete component parity.
+
+
+## Composed label relationships
+
+Several labels may describe one editable control. Connect each label to that
+control using the existing native LabelLink API. The published list follows
+current authored tree order, independently of connection-call order:
+
+```rust
+first.configure(ctx, &theme, LabelProps {
+    text: "Account name", target: Some(input.id()), ..Default::default()
+})?;
+second.configure(ctx, &theme, LabelProps {
+    text: "Legal name", target: Some(input.id()), ..Default::default()
+})?;
+second.link().connect_text_input(ctx, input.as_mut())?;
+first.link().connect_text_input(ctx, input.as_mut())?;
+```
+
+Reordering retained labels reorders their relationship. Reassigning or removing
+one label preserves other labels on the old control. A repeated connection does
+not duplicate a contribution. FieldLabel participates in the same aggregate.
+A detached label cannot name a control in a separate tree. These relationships
+follow the source's [HTML label contract](https://html.spec.whatwg.org/multipage/forms.html#the-label-element).
+
+Previously each connection replaced the control's entire labelled_by source.
+The root fix is one window-owned aggregate, with weak label/model entries and
+per-control contributions. Authored paths and same-tree membership are cached by
+structure, registration and source-presence versions. Stable frames do not sort
+labels, walk descendant trees or recalculate font metrics. Snapshot reads visit
+only that control's connected contributions.
+
+Each control owns one native focus/blur observer pair and one retirement callback.
+Scope markers reuse live observers and recover after a control reconfigures its
+events. An empty control slot remains until the control retires; dropping it when
+its last label disappears would reinstall another observer pair on reconnection.
+Removing a label drops its weak contribution without leaving a closure that owns
+the label. Native observer APIs preserve authored focus and activation capability:
+the former Widget::on_focused/on_blurred path inadvertently made passive roots
+focusable. This is a root policy/lifetime fix, not an activation workaround.
+
+Input and Textarea now allow omitted explicit names, as their pinned source does.
+An empty/whitespace accessible_name clears an old explicit declaration. It does
+not invent a name or remove label relationships. The previous required-name check
+prevented ordinary Label composition and even default editor props. Three
+[failing-first regressions](../tests/input_label_names.rs) cover defaults, linked
+naming and clearing a previous explicit name. The old rejection regression now
+uses a genuine foreign-window configuration error to preserve its atomicity check.
+
+The actual narrow-window capture also found 14px input text where the source uses
+16px below 768px. Configuration can precede the first viewport. A pending initial
+seed now consumes the real size before child measurement; known viewports still
+seed immediately and later resize events keep their existing path. No viewport
+size, font spacing or Taffy geometry is fabricated. The new regression covers both
+styles, Input/Textarea and the 767.5/768px boundary.
+
+[Association regressions](../tests/label_multiple.rs) ·
+[Native window](../examples/label_multiple.rs) ·
+[Official browser capture](../reference/capture-label-multiple.mjs) ·
+[Strict differential](../tools/compare_label_multiple.py).
+
+Four actual Nova/Vega light/dark windows compare 20 states: initial, first-label
+click, typing, second-label click and Tab. They retain the same input and edited
+value, compare label IDs/names, focus and the actual native/browser font size.
+The existing 24-state retained-order window matrix is rerun after the model refactor.
+
+[Native typed state](screenshots/native-label-multiple-nova-light-typed.png) ·
+[Official typed state](screenshots/browser-label-multiple-nova-light-typed.png) ·
+[Behavior report](screenshots/label-multiple-comparison.json).
+
+The browser also records its computed name, Account name Legal name. Native
+AutomationSnapshot.name is the authored declaration, which is absent in this
+scene; labelled_by separately carries both named Label nodes. Those are different
+fields. This checkpoint does not verify platform-computed accessible-name
+equivalence, full raster equality, arbitrary-content naming/overflow, automatic
+association discovery or general portal behavior. Label, Input, Textarea and Field
+remain in progress.
+
+Reproduce with:
+
+```shell
+node reference/capture-label-multiple.mjs
+cargo build --release --locked --features dx12 --example label_multiple
+```
+
+Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
+SHADCN_MODE=light/dark pair, then:
+
+```shell
+python tools/compare_label_multiple.py artifacts
+```

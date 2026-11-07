@@ -30,7 +30,7 @@ fn wrapped_links_own_native_semantics_but_do_not_capture_the_gaps_between_fragme
             body.id(),
             TextStyle {
                 font_size: Some(14.),
-                line_height: Some(21.),
+                line_height: Some(21.0.into()),
                 ..Default::default()
             },
         )
@@ -256,5 +256,77 @@ fn marker_content_links_have_direct_ancestry_without_item_hover_color_or_offset(
         // foreground/3px offset, while Item metadata uses primary/4px.
         assert_eq!(recipe.offset(), 3.);
         assert!(!recipe.primary_hover());
+    });
+}
+#[test]
+fn item_description_inherits_its_source_leading_at_a_larger_inline_font() {
+    with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut description = crate::item::ItemDescription::build(ctx).unwrap();
+        description.configure(ctx, &theme).unwrap();
+        description.width(px(300.));
+        let mut body = InlineBody::build(ctx).unwrap();
+        ctx.add_child(description.id(), body.id()).unwrap();
+        body.configure(
+            ctx,
+            &theme,
+            None,
+            InlineContent::new([InlineNode::styled(
+                "Larger inline text",
+                gfx_ui::text::TextSpanStyle {
+                    font_size: Some(24.),
+                    ..Default::default()
+                },
+            )])
+            .unwrap(),
+            TextLinkEvents::new(|_, _| Ok(())),
+            description.id(),
+        )
+        .unwrap();
+        settled_semantic_snapshot(body.as_mut(), ctx, (400., 200.)).unwrap();
+        let buffer = body.text.get_buffer();
+        let metrics: gfx_ui::lib::cosmic_text::Metrics = buffer.lines[0]
+            .attrs_list()
+            .get_span(0)
+            .metrics_opt
+            .unwrap()
+            .into();
+        assert_eq!(metrics.font_size, 24.);
+        assert_eq!(
+            metrics.line_height, 36.,
+            "ItemDescription froze leading at its default 14px size"
+        );
+    });
+}
+#[test]
+fn item_title_root_font_size_keeps_the_sources_unitless_snug_leading() {
+    with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut title = crate::item::ItemTitle::build(ctx).unwrap();
+        title.configure(ctx, &theme).unwrap();
+        ctx.provide_text_style(
+            title.id(),
+            TextStyle {
+                font_size: Some(18.),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let mut text = Text::build(ctx).unwrap();
+        text.text("Caller title".to_owned());
+        ctx.add_child(title.id(), text.id()).unwrap();
+        settled_semantic_snapshot(text.as_mut(), ctx, (400., 200.)).unwrap();
+        assert_eq!(text.get_font_size(), 18.);
+        assert_eq!(
+            text.get_line_height(),
+            24.75,
+            "ItemTitle froze leading at its original 14px size"
+        );
     });
 }

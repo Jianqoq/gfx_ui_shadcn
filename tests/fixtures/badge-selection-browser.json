@@ -1,0 +1,870 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "156.0.8078.82",
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "members": [
+        {
+          "id": "decoration-direct",
+          "text": "Direct",
+          "separatorBefore": "",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-nested",
+          "text": "Nested",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-blockified",
+          "text": "Blockified",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-atomic",
+          "text": "Atomic",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-absolute",
+          "text": "Absolute",
+          "separatorBefore": "\n",
+          "separatorAfterText": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "forward",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "backward",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "three",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-blockified",
+            "byte": 4
+          },
+          "selected": "irect\nNested\nBloc"
+        },
+        {
+          "id": "single",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 4
+          },
+          "selected": "est"
+        },
+        {
+          "id": "empty",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": ""
+        },
+        {
+          "id": "all-text",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 0
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 8
+          },
+          "selected": "Direct\nNested\nBlockified\nAtomic\nAbsolute"
+        },
+        {
+          "id": "atomic-empty",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": ""
+        },
+        {
+          "id": "atomic-right",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "Ab"
+        },
+        {
+          "id": "atomic-left",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": "c\n"
+        },
+        {
+          "id": "atomic-both",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "c\nAb"
+        },
+        {
+          "id": "block-empty",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 10
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "\n"
+        },
+        {
+          "id": "block-left",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 8
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "ed\n"
+        }
+      ],
+      "drags": [
+        {
+          "id": "plain-label",
+          "tag": "SPAN",
+          "href": null,
+          "text": "Verified",
+          "selected": "Verified",
+          "userSelect": "auto"
+        },
+        {
+          "id": "placeholder-label",
+          "tag": "A",
+          "href": null,
+          "text": "Placeholder",
+          "selected": "Placeholder",
+          "userSelect": "auto"
+        },
+        {
+          "id": "link-default-label",
+          "tag": "A",
+          "href": "#default",
+          "text": "default",
+          "selected": "",
+          "userSelect": "auto"
+        },
+        {
+          "id": "custom-label",
+          "tag": "BUTTON",
+          "href": null,
+          "text": "Custom button",
+          "selected": "",
+          "userSelect": "auto"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "members": [
+        {
+          "id": "decoration-direct",
+          "text": "Direct",
+          "separatorBefore": "",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-nested",
+          "text": "Nested",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-blockified",
+          "text": "Blockified",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-atomic",
+          "text": "Atomic",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-absolute",
+          "text": "Absolute",
+          "separatorBefore": "\n",
+          "separatorAfterText": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "forward",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "backward",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "three",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-blockified",
+            "byte": 4
+          },
+          "selected": "irect\nNested\nBloc"
+        },
+        {
+          "id": "single",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 4
+          },
+          "selected": "est"
+        },
+        {
+          "id": "empty",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": ""
+        },
+        {
+          "id": "all-text",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 0
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 8
+          },
+          "selected": "Direct\nNested\nBlockified\nAtomic\nAbsolute"
+        },
+        {
+          "id": "atomic-empty",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": ""
+        },
+        {
+          "id": "atomic-right",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "Ab"
+        },
+        {
+          "id": "atomic-left",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": "c\n"
+        },
+        {
+          "id": "atomic-both",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "c\nAb"
+        },
+        {
+          "id": "block-empty",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 10
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "\n"
+        },
+        {
+          "id": "block-left",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 8
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "ed\n"
+        }
+      ],
+      "drags": [
+        {
+          "id": "plain-label",
+          "tag": "SPAN",
+          "href": null,
+          "text": "Verified",
+          "selected": "Verified",
+          "userSelect": "auto"
+        },
+        {
+          "id": "placeholder-label",
+          "tag": "A",
+          "href": null,
+          "text": "Placeholder",
+          "selected": "Placeholder",
+          "userSelect": "auto"
+        },
+        {
+          "id": "link-default-label",
+          "tag": "A",
+          "href": "#default",
+          "text": "default",
+          "selected": "",
+          "userSelect": "auto"
+        },
+        {
+          "id": "custom-label",
+          "tag": "BUTTON",
+          "href": null,
+          "text": "Custom button",
+          "selected": "",
+          "userSelect": "auto"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "members": [
+        {
+          "id": "decoration-direct",
+          "text": "Direct",
+          "separatorBefore": "",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-nested",
+          "text": "Nested",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-blockified",
+          "text": "Blockified",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-atomic",
+          "text": "Atomic",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-absolute",
+          "text": "Absolute",
+          "separatorBefore": "\n",
+          "separatorAfterText": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "forward",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "backward",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "three",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-blockified",
+            "byte": 4
+          },
+          "selected": "irect\nNested\nBloc"
+        },
+        {
+          "id": "single",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 4
+          },
+          "selected": "est"
+        },
+        {
+          "id": "empty",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": ""
+        },
+        {
+          "id": "all-text",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 0
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 8
+          },
+          "selected": "Direct\nNested\nBlockified\nAtomic\nAbsolute"
+        },
+        {
+          "id": "atomic-empty",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": ""
+        },
+        {
+          "id": "atomic-right",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "Ab"
+        },
+        {
+          "id": "atomic-left",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": "c\n"
+        },
+        {
+          "id": "atomic-both",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "c\nAb"
+        },
+        {
+          "id": "block-empty",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 10
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "\n"
+        },
+        {
+          "id": "block-left",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 8
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "ed\n"
+        }
+      ],
+      "drags": [
+        {
+          "id": "plain-label",
+          "tag": "SPAN",
+          "href": null,
+          "text": "Verified",
+          "selected": "Verified",
+          "userSelect": "auto"
+        },
+        {
+          "id": "placeholder-label",
+          "tag": "A",
+          "href": null,
+          "text": "Placeholder",
+          "selected": "Placeholder",
+          "userSelect": "auto"
+        },
+        {
+          "id": "link-default-label",
+          "tag": "A",
+          "href": "#default",
+          "text": "default",
+          "selected": "",
+          "userSelect": "auto"
+        },
+        {
+          "id": "custom-label",
+          "tag": "BUTTON",
+          "href": null,
+          "text": "Custom button",
+          "selected": "",
+          "userSelect": "auto"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "members": [
+        {
+          "id": "decoration-direct",
+          "text": "Direct",
+          "separatorBefore": "",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-nested",
+          "text": "Nested",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-blockified",
+          "text": "Blockified",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-atomic",
+          "text": "Atomic",
+          "separatorBefore": "\n",
+          "separatorAfterText": false
+        },
+        {
+          "id": "decoration-absolute",
+          "text": "Absolute",
+          "separatorBefore": "\n",
+          "separatorAfterText": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "forward",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "backward",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 3
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": "irect\nNes"
+        },
+        {
+          "id": "three",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-blockified",
+            "byte": 4
+          },
+          "selected": "irect\nNested\nBloc"
+        },
+        {
+          "id": "single",
+          "anchor": {
+            "member": "decoration-nested",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-nested",
+            "byte": 4
+          },
+          "selected": "est"
+        },
+        {
+          "id": "empty",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "active": {
+            "member": "decoration-direct",
+            "byte": 1
+          },
+          "selected": ""
+        },
+        {
+          "id": "all-text",
+          "anchor": {
+            "member": "decoration-direct",
+            "byte": 0
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 8
+          },
+          "selected": "Direct\nNested\nBlockified\nAtomic\nAbsolute"
+        },
+        {
+          "id": "atomic-empty",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": ""
+        },
+        {
+          "id": "atomic-right",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 6
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "Ab"
+        },
+        {
+          "id": "atomic-left",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 0
+          },
+          "selected": "c\n"
+        },
+        {
+          "id": "atomic-both",
+          "anchor": {
+            "member": "decoration-atomic",
+            "byte": 5
+          },
+          "active": {
+            "member": "decoration-absolute",
+            "byte": 2
+          },
+          "selected": "c\nAb"
+        },
+        {
+          "id": "block-empty",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 10
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "\n"
+        },
+        {
+          "id": "block-left",
+          "anchor": {
+            "member": "decoration-blockified",
+            "byte": 8
+          },
+          "active": {
+            "member": "decoration-atomic",
+            "byte": 0
+          },
+          "selected": "ed\n"
+        }
+      ],
+      "drags": [
+        {
+          "id": "plain-label",
+          "tag": "SPAN",
+          "href": null,
+          "text": "Verified",
+          "selected": "Verified",
+          "userSelect": "auto"
+        },
+        {
+          "id": "placeholder-label",
+          "tag": "A",
+          "href": null,
+          "text": "Placeholder",
+          "selected": "Placeholder",
+          "userSelect": "auto"
+        },
+        {
+          "id": "link-default-label",
+          "tag": "A",
+          "href": "#default",
+          "text": "default",
+          "selected": "",
+          "userSelect": "auto"
+        },
+        {
+          "id": "custom-label",
+          "tag": "BUTTON",
+          "href": null,
+          "text": "Custom button",
+          "selected": "",
+          "userSelect": "auto"
+        }
+      ]
+    }
+  ]
+}

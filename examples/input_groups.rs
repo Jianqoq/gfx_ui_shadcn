@@ -115,7 +115,7 @@ impl WidgetInit for Scene {
             TextStyle {
                 family: Some(FONT_FAMILY),
                 font_size: Some(14.),
-                line_height: Some(20.),
+                line_height: Some(20.0.into()),
                 ..Default::default()
             },
         )?;

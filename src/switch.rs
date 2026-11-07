@@ -92,6 +92,8 @@ fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> 
 }
 impl Switch {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
@@ -109,9 +111,6 @@ impl Switch {
         props: SwitchProps<'_>,
         events: CheckableEvents,
     ) -> gfx_ui::errors::Result<()> {
-        if props.accessible_name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Switch requires an accessible name").into());
-        }
         self.model.as_ref().unwrap().configure(
             ctx,
             state,

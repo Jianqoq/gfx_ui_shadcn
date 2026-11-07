@@ -652,5 +652,235 @@
         }
       ]
     }
+  ],
+  "attributes": [
+    {
+      "kind": "card",
+      "id": "effective-small",
+      "dataSize": "sm",
+      "children": [
+        {
+          "kind": "header",
+          "id": "effective-small-header",
+          "children": [
+            {"kind": "title", "id": "effective-small-title", "children": [
+              {"kind": "text", "id": "effective-small-heading", "text": "Card with authored attributes"}
+            ]},
+            {"kind": "box", "id": "raw-action", "slot": "card-action", "width": 42, "height": 26},
+            {"kind": "box", "id": "raw-description", "slot": "card-description", "hidden": true}
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "effective-small-content",
+          "children": [
+            {
+              "kind": "card",
+              "id": "nested-size-override",
+              "size": "sm",
+              "dataSize": "default",
+              "children": [
+                {"kind": "header", "id": "nested-size-header", "children": [
+                  {"kind": "title", "id": "nested-size-title", "children": [
+                    {"kind": "text", "id": "nested-size-heading", "text": "Default spacing inside a small card"}
+                  ]}
+                ]},
+                {"kind": "footer", "id": "renamed-footer", "slot": "notes", "children": [
+                  {"kind": "text", "id": "renamed-copy", "text": "Custom slot on a styled footer"}
+                ]}
+              ]
+            }
+          ]
+        },
+        {"kind": "box", "id": "footer-wrapper", "children": [
+          {"kind": "box", "id": "raw-footer", "slot": "card-footer", "hidden": true}
+        ]}
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "empty-size",
+      "size": "sm",
+      "dataSize": "",
+      "children": [
+        {"kind": "header", "id": "empty-size-header", "children": [
+          {"kind": "title", "id": "empty-size-title", "children": [
+            {"kind": "text", "id": "empty-size-heading", "text": "Explicit empty size"}
+          ]},
+          {"kind": "description", "id": "renamed-description", "slot": "", "children": [
+            {"kind": "text", "id": "renamed-description-copy", "text": "The description retains its style."}
+          ]}
+        ]}
+      ]
+    },
+    {
+      "kind": "box",
+      "id": "raw-card",
+      "slot": "card",
+      "dataSize": "sm",
+      "children": [
+        {"kind": "title", "id": "raw-card-title", "children": [
+          {"kind": "text", "id": "raw-card-heading", "text": "Plain host with a card slot"}
+        ]},
+        {"kind": "footer", "id": "raw-card-footer", "children": [
+          {"kind": "text", "id": "raw-card-copy", "text": "Independent footer"}
+        ]}
+      ]
+    }
+  ],
+  "inline": [
+    {
+      "kind": "card",
+      "id": "inline-card",
+      "width": 262,
+      "children": [
+        {
+          "kind": "header",
+          "id": "inline-header",
+          "children": [
+            {
+              "kind": "title",
+              "id": "inline-title",
+              "inline": ["Workspace ", {"kind": "strong", "children": ["release checklist"]}]
+            },
+            {
+              "kind": "description",
+              "id": "inline-description",
+              "inline": [
+                "Start by reading  ",
+                {"kind": "link", "id": "inline-link", "href": "#release-notes",
+                  "children": ["the release notes and the ", {"kind": "strong", "children": ["deployment"]}, " checklist"]},
+                ".\nKeep your workspace online.",
+                {"kind": "break"},
+                "Use the current\u00a0settings."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "content",
+          "id": "inline-content",
+          "children": [
+            {
+              "kind": "inline",
+              "id": "inline-paragraph",
+              "inline": ["Your local copy stays ", {"kind": "strong", "children": ["available"]}, " while the exchange reconnects."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "wide-inline-card",
+      "width": 416,
+      "size": "sm",
+      "children": [
+        {"kind": "header", "id": "wide-inline-header", "children": [
+          {"kind": "title", "id": "wide-inline-title",
+            "inline": ["Continue with the ", {"kind": "strong", "children": ["saved configuration"]}]},
+          {"kind": "description", "id": "wide-inline-description",
+            "inline": ["The ", {"kind": "link", "id": "inline-placeholder", "children": ["status indicator"]}, " appears when syncing finishes."]}
+        ]}
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "literal-card",
+      "width": 328,
+      "children": [
+        {"kind": "raw-text", "id": "literal-caption", "text": "Before the image"},
+        {"kind": "image", "id": "literal-image", "height": 40},
+        {"kind": "raw-text", "id": "literal-credit", "text": "  Image  credit  "}
+      ]
+    }
+  ],
+  "spacing": [
+    {
+      "kind": "spacing-demo",
+      "id": "spacing-scene",
+      "width": 424,
+      "title": "Terms of Service",
+      "description": "Review the terms before accepting the agreement.",
+      "body": "These terms govern your use of the workspace, including access to shared documents and project files. Review the terms that apply to your team before continuing.",
+      "accept": "Accept",
+      "presets": [16, 20, 24, 32],
+      "phases": [
+        {"name": "left-16", "press": ["light-spacing-16"], "spacing": [16, null]},
+        {"name": "mixed-20-24", "press": ["light-spacing-20", "dark-spacing-24"], "spacing": [20, 24]},
+        {"name": "both-32", "press": ["light-spacing-32", "dark-spacing-32"], "spacing": [32, 32], "screenshot": true},
+        {"name": "restored", "press": ["light-spacing-theme", "dark-spacing-theme"], "spacing": [null, null]}
+      ]
+    }
+  ],
+  "containment": [
+    {
+      "kind": "card",
+      "id": "intrinsic-card",
+      "width": "max-content",
+      "children": [
+        {"kind": "header", "id": "intrinsic-header", "children": [
+          {"kind": "title", "id": "intrinsic-title", "children": [
+            {"kind": "box", "id": "intrinsic-title-item", "width": 160, "height": 20}
+          ]},
+          {"kind": "description", "id": "intrinsic-description", "children": [
+            {"kind": "box", "id": "intrinsic-description-item", "width": 130, "height": 20}
+          ]},
+          {"kind": "action", "id": "intrinsic-action", "children": [
+            {"kind": "box", "id": "intrinsic-action-item", "width": 40, "height": 28}
+          ]}
+        ]}
+      ]
+    },
+    {
+      "kind": "container-demo",
+      "id": "query-scene",
+      "width": 280,
+      "breakpoint": 230,
+      "padding": 32,
+      "title": "Report layout"
+    }
+  ],
+  "direction": [
+    {
+      "kind": "card",
+      "id": "rtl-card",
+      "dir": "rtl",
+      "width": 424,
+      "focus": ["rtl-policy", "rtl-edit", "ltr-policy", "ltr-edit", "ltr-save", "ltr-cancel", "rtl-save", "rtl-cancel"],
+      "children": [
+        {"kind": "header", "id": "rtl-header", "border": true, "children": [
+          {"kind": "title", "id": "rtl-title", "font": "Arial", "inline": ["بيانات الحساب"]},
+          {"kind": "description", "id": "rtl-description", "inline": [
+            {"kind": "link", "id": "rtl-policy", "href": "#rtl-policy", "children": ["Account policy"]}
+          ]},
+          {"kind": "action", "id": "rtl-action", "children": [
+            {"kind": "button", "id": "rtl-edit", "text": "Edit"}
+          ]}
+        ]},
+        {"kind": "content", "id": "rtl-content", "children": [
+          {"kind": "text", "id": "rtl-copy", "font": "Arial", "text": "راجع أذونات حساب AAPL قبل المتابعة."},
+          {"kind": "card", "id": "ltr-card", "dir": "ltr", "size": "sm", "children": [
+            {"kind": "header", "id": "ltr-header", "children": [
+              {"kind": "title", "id": "ltr-title", "inline": ["Local settings"]},
+              {"kind": "description", "id": "ltr-description", "inline": [
+                {"kind": "link", "id": "ltr-policy", "href": "#ltr-policy", "children": ["Privacy details"]}
+              ]},
+              {"kind": "action", "id": "ltr-action", "children": [
+                {"kind": "button", "id": "ltr-edit", "text": "Edit"}
+              ]}
+            ]},
+            {"kind": "footer", "id": "ltr-footer", "gap": 6, "children": [
+              {"kind": "button", "id": "ltr-save", "text": "Save"},
+              {"kind": "button", "id": "ltr-cancel", "text": "Cancel"}
+            ]}
+          ]}
+        ]},
+        {"kind": "footer", "id": "rtl-footer", "gap": 6, "children": [
+          {"kind": "button", "id": "rtl-save", "text": "Save"},
+          {"kind": "button", "id": "rtl-cancel", "text": "Cancel"}
+        ]}
+      ]
+    }
   ]
 }

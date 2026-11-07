@@ -236,3 +236,41 @@ fn source_anchor_dimensions_round_physical_edges_at_each_monitor_scale() {
         "rounding an isolated width loses the physical edge difference"
     );
 }
+
+#[test]
+fn context_cursor_uses_an_unlimited_shift_and_flips_alignment_at_the_window_edge() {
+    let position = Position {
+        side: Side::Right,
+        align: Align::Start,
+        side_offset: 0.0,
+        align_offset: 4.0,
+    };
+    for ((x, y), (expected_x, expected_y, expected_align)) in [
+        ((105.0, 64.0), (105.0, 68.0, Align::Start)),
+        ((603.0, 381.0), (491.0, 140.0, Align::End)),
+        ((61.0, 184.0), (61.0, 178.0, Align::Start)),
+        ((0.0, 0.0), (6.0, 5.0, Align::Start)),
+    ] {
+        let placement = Collision::ContextMenu
+            .resolve_without_arrow(
+                AnchorRect {
+                    x,
+                    y,
+                    ..Default::default()
+                },
+                (144.0, 237.0),
+                (640.0, 420.0),
+                position,
+                Direction::Ltr,
+                Direction::Ltr,
+            )
+            .unwrap()
+            .placement;
+        assert_eq!(
+            (placement.x, placement.y, placement.align),
+            (expected_x, expected_y, expected_align)
+        );
+        assert_eq!(placement.side, Side::Right);
+        assert!(!placement.anchor_hidden);
+    }
+}

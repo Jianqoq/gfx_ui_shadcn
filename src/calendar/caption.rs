@@ -1,0 +1,322 @@
+//! The caption label and its month/year controls share the calendar's civil date source.
+use super::{
+    CalendarCaption, CalendarDate as Date, CalendarLabel, grid::MonthView, model::NavigationReason,
+};
+use crate::{
+    bindings::Bindings,
+    native_select::{
+        NativeSelect, NativeSelectEvents, NativeSelectOption, NativeSelectOptionProps,
+        NativeSelectProps, NativeSelectState, NativeSelectValue,
+    },
+    theme::{FONT_FAMILY, alpha},
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget},
+    elements::{Rect, Svg, Text},
+    layout::StyleExt,
+    lib::taffy::{Dimension, Display},
+    macros::component,
+    prelude::*,
+    props::{BorderRadius, BorderWidths},
+    semantics::SemanticRole,
+    text::{TextWeight, TextWrap},
+};
+use std::rc::Rc;
+
+const DOWN: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>"#;
+
+#[component(hierarchy:root {label month year announcement},initialize:initialize)]
+pub(super) struct Caption {
+    #[child]
+    pub root: Rect,
+    #[child]
+    label: Text,
+    #[child]
+    month: Dropdown,
+    #[child]
+    year: Dropdown,
+    #[child]
+    announcement: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+
+impl Caption {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        view: &Rc<MonthView>,
+    ) -> gfx_ui::errors::Result<()> {
+        let b = &self.bindings;
+        let options = &view.config.props;
+        let label = options.caption_layout == CalendarCaption::Label;
+        let cell = view.dimension(b, |cell| cell);
+        self.root
+            .width(pct(100.))
+            .height(&cell)
+            .flex_shrink(0.)
+            .flex_direction(view.direction())
+            .align_items(align_center())
+            .justify_content(justify_center())
+            .gap(px(6.))
+            .automation_id(format!("month-{}.caption", view.index))
+            .semantic_role(SemanticRole::Group);
+        let padding = view.length(b, |cell| cell);
+        self.root.pad_left(&padding).pad_right(&padding);
+        let source = view.month.clone();
+        let locale = options.locale.clone();
+        let v = view.clone();
+        let text = b.value([source.dependency()], move || locale.caption(v.date()));
+        self.label
+            .display(if label { Display::Flex } else { Display::None })
+            .visible(label)
+            .semantic_role(SemanticRole::Status);
+        caption_text(&mut self.label, view);
+        self.label.text(&text);
+        self.announcement
+            .position(absolute())
+            .width(px(0.))
+            .height(px(0.))
+            .visible(!label)
+            .semantic_role(SemanticRole::Status)
+            .accessible_name(&text);
+        if !label {
+            self.month.configure(ctx, view, true)?;
+            self.year.configure(ctx, view, false)?;
+        } else {
+            self.month.root.display(Display::None).visible(false);
+            self.year.root.display(Display::None).visible(false);
+        }
+        Ok(())
+    }
+}
+
+#[component(hierarchy:root {text arrow select ring},initialize:initialize)]
+struct Dropdown {
+    #[child]
+    root: Rect,
+    #[child]
+    text: Text,
+    #[child]
+    arrow: Svg,
+    #[child]
+    select: NativeSelect,
+    #[child]
+    #[overlay]
+    ring: Rect,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+}
+
+impl Dropdown {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.bindings.attach(ctx, self.id())
+    }
+
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        view: &Rc<MonthView>,
+        month: bool,
+    ) -> gfx_ui::errors::Result<()> {
+        let b = &self.bindings;
+        let props = &view.config.props;
+        let with_select = if month {
+            props.caption_layout.months()
+        } else {
+            props.caption_layout.years()
+        };
+        let id = format!(
+            "month-{}.{}-dropdown",
+            view.index,
+            if month { "month" } else { "year" }
+        );
+        self.root
+            .automation_id(format!("{id}-frame"))
+            .width(Dimension::max_content())
+            .height(px(20.))
+            .flex_shrink(0.)
+            .flex_direction(view.direction())
+            .align_items(align_center())
+            .gap(px(4.));
+        caption_text(&mut self.text, view);
+        let locale = props.locale.clone();
+        let v = view.clone();
+        self.text.text(b.value([view.month.dependency()], move || {
+            let date = v.date();
+            if month {
+                locale.month(date, true)
+            } else {
+                locale.year(date.year())
+            }
+        }));
+        self.select.display(if with_select {
+            Display::Flex
+        } else {
+            Display::None
+        });
+        self.arrow.display(if with_select {
+            Display::Flex
+        } else {
+            Display::None
+        });
+        self.ring.display(if with_select {
+            Display::Flex
+        } else {
+            Display::None
+        });
+        if !with_select {
+            return Ok(());
+        }
+        self.text.exclude_from_semantics();
+        self.arrow.data(DOWN)?;
+        let tokens = view.theme.tokens.clone();
+        let t = tokens.clone();
+        self.arrow
+            .width(px(14.))
+            .height(px(14.))
+            .flex_shrink(0.)
+            .current_color(&b.cell([t.dependency()], move || t.get_val().muted_foreground))
+            .exclude_from_semantics();
+        self.arrow.interaction_handle().set_enabled(false);
+        let month_value = move |date: Date| {
+            if month {
+                i16::from(date.month()) - 1
+            } else {
+                date.year()
+            }
+        };
+        let v = view.clone();
+        let value = b.value([view.month.dependency()], move || {
+            NativeSelectValue::Single(Some(month_value(v.date()).to_string()))
+        });
+        let state = NativeSelectState::controlled(value.as_state().clone());
+        state.disabled.set(props.disable_navigation);
+        let label = props.locale.control_label(if month {
+            CalendarLabel::MonthDropdown
+        } else {
+            CalendarLabel::YearDropdown
+        });
+        let v = view.clone();
+        self.select.configure(
+            ctx,
+            &view.theme,
+            &state,
+            NativeSelectProps {
+                accessible_name: Some(&label),
+                ..Default::default()
+            },
+            NativeSelectEvents {
+                on_change: Some(Rc::new(move |event| {
+                    let value: i16 = event.value.parse()?;
+                    let date = v.date();
+                    let next = if month {
+                        Date::new(date.year(), (value + 1) as i8, 1)?
+                    } else {
+                        Date::new(value, date.month(), 1)?
+                    };
+                    let model = v.calendar.model()?;
+                    if model.matches_generation(v.config.generation) {
+                        model.navigate(next, NavigationReason::Programmatic)?;
+                    }
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        )?;
+        self.select.automation_id(id);
+        let focus = self.select.use_embedded_trigger();
+        let bounds = view.config.bounds;
+        let entries = if month {
+            0..=11
+        } else {
+            bounds.start.unwrap_or(Date::MIN).year()..=bounds.end.unwrap_or(Date::MAX).year()
+        };
+        let select = self.select.context();
+        let body = self.select.body_mut().handle();
+        let mut batch = body.batch();
+        for entry in entries {
+            let select = select.clone();
+            let locale = &view.config.props.locale;
+            let disabled = month.then(|| {
+                let m = view.month.clone();
+                let fallback = view.config.today;
+                b.cell([m.dependency()], move || {
+                    let year = m.get_ref().date.unwrap_or(fallback).year();
+                    Date::new(year, (entry + 1) as i8, 1).is_ok_and(|date| !bounds.contains(date))
+                })
+            });
+            let text = if month {
+                locale.month(
+                    Date::new(view.date().year(), (entry + 1) as i8, 1)
+                        .map_err(anyhow::Error::new)?,
+                    true,
+                )
+            } else {
+                locale.year(entry)
+            };
+            batch
+                .push_with::<NativeSelectOption, _>(move |option, ctx| {
+                    option.configure(
+                        ctx,
+                        &select,
+                        NativeSelectOptionProps {
+                            text: &text,
+                            value: Some(&entry.to_string()),
+                            disabled: disabled.as_ref().map(|d| d.as_state()),
+                            ..Default::default()
+                        },
+                    )?;
+                    Ok(())
+                })
+                .map_err(anyhow::Error::new)?;
+        }
+        body.submit(batch).map_err(anyhow::Error::new)?;
+        let t = tokens.clone();
+        let radius = b.cell([t.dependency()], move || {
+            BorderRadius::all(t.get_val().radius * 0.8)
+        });
+        // The installed recipe expands the frame's radius but leaves the dropdown
+        // border/shadow class unresolved. Expose a ring only for native keyboard focus.
+        self.root.border_radius(&radius);
+        let r = radius.clone();
+        self.ring
+            .position(absolute())
+            .inset_left(px(-3.))
+            .inset_right(px(-3.))
+            .inset_top(px(-3.))
+            .inset_bottom(px(-3.))
+            .border_widths(BorderWidths::all(3.))
+            .border_radius(&b.cell([r.dependency()], move || {
+                crate::button_group::ring_radius(r.get_val())
+            }))
+            .border_color(b.value([tokens.dependency(), focus.dependency()], move || {
+                Brush::Solid(if focus.get_val().focused {
+                    alpha(tokens.get_val().ring, 0.5)
+                } else {
+                    Color::TRANSPARENT
+                })
+            }))
+            .exclude_from_semantics();
+        self.ring.interaction_handle().set_enabled(false);
+        Ok(())
+    }
+}
+
+fn caption_text(text: &mut Text, view: &MonthView) {
+    let t = view.theme.tokens.clone();
+    text.family(FONT_FAMILY)
+        .font_size(14.)
+        .line_height(20.)
+        .weight(TextWeight::MEDIUM)
+        .color(gfx_ui::var::Derived::computed_eq(
+            [t.dependency()],
+            move || Brush::Solid(t.get_val().foreground),
+        ));
+    text.flex_shrink(0.);
+    text.wrap(TextWrap::None);
+}

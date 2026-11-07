@@ -127,3 +127,62 @@ fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target
         );
     });
 }
+
+#[test]
+fn thin_scrollbar_endpoint_moves_one_step_without_starting_a_thumb_drag() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        let mut area = crate::scroll_area::ScrollArea::<Rect>::build(ctx).unwrap();
+        let theme = Theme::default();
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(190.)).height(px(500.));
+        area.configure(ctx, &theme, Default::default()).unwrap();
+        area.inner
+            .vertical
+            .use_thin_skin(&theme, ScrollOrientation::Vertical);
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        let data = &area.inner.vertical.data;
+        data.press(95.).unwrap();
+        assert_eq!(area.context().snapshot().unwrap().offset.1, 40.);
+        data.start_drag(95., 70.).unwrap();
+        assert_eq!(area.context().snapshot().unwrap().offset.1, 40.);
+        data.end_drag().unwrap();
+        data.press(5.).unwrap();
+        assert_eq!(area.context().snapshot().unwrap().offset.1, 0.);
+    });
+}
+
+#[test]
+fn thin_scrollbar_in_a_rtl_ancestor_uses_the_preformatted_viewports_direction() {
+    use crate::direction::DirectionProvider;
+    use crate::scroll_area::ScrollArea;
+    gfx_ui::testing::with_build_context(|ctx| {
+        let mut wrapper = DirectionProvider::<ScrollArea<Rect>>::build(ctx).unwrap();
+        wrapper
+            .configure(ctx, Some(&StateCell::new(Direction::Rtl)))
+            .unwrap();
+        let theme = Theme::default();
+        let area = &mut wrapper.root;
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(400.)).height(px(80.));
+        area.configure(
+            ctx,
+            &theme,
+            crate::scroll_area::ScrollAreaProps {
+                horizontal_scrollbar: true,
+                direction: Direction::Ltr,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        area.inner
+            .horizontal
+            .use_thin_skin(&theme, ScrollOrientation::Horizontal);
+        let scroll = area.context();
+        let rail = area.inner.horizontal.data.clone();
+        crate::test_frames::idle(wrapper.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(rail.wheel(-1., 0.).unwrap());
+        assert_eq!(scroll.snapshot().unwrap().offset.0, 40.);
+        crate::test_frames::idle(wrapper.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(rail.motion.get_val().as_coeffs()[4] > 0.);
+    });
+}

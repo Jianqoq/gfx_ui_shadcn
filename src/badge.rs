@@ -1,25 +1,34 @@
+//! Native Badge and the same skin on caller-owned render roots.
+mod recipe;
+mod skin;
+
 pub use crate::style::Variant as BadgeVariant;
 use crate::{
-    bindings::Bindings,
-    theme::{FONT_FAMILY, Mode, Theme, alpha},
+    data,
+    source_whitespace::collapse_inline_literal,
+    theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
-    Brush, Color,
+    Color,
     build::{BuildContext, Widget},
-    elements::{Rect, Svg, Text},
+    elements::{DynChildren, Rect, Svg, SvgDocument, Text},
     layout::StyleExt,
     macros::component,
-    prelude::*,
-    props::{BorderRadius, BorderWidths},
-    text::TextWeight,
+    text::TextUnderline,
+    var::{State, StateCell},
 };
+pub use recipe::{BadgeRecipe, BadgeVisualState, badge_variants};
+use skin::Skin;
+
 #[derive(Clone, Copy, Default)]
 pub struct BadgeProps<'a> {
     pub label: &'a str,
     pub variant: BadgeVariant,
     pub icon: Option<&'a str>,
 }
-#[component(hierarchy:root {icon label},initialize:initialize)]
+
+/// Convenience Badge with a text label and an optional leading SVG.
+#[component(hierarchy:root {icon label},initialize:initialize,prepare:prepare)]
 pub struct Badge {
     #[child]
     pub root: Rect,
@@ -27,83 +36,168 @@ pub struct Badge {
     pub label: Text,
     #[child]
     pub icon: Svg,
-    #[default(Bindings::default())]
-    bindings: Bindings,
+    #[default(None)]
+    skin: Option<Skin>,
+    #[default(None)]
+    icon_data: Option<data::Provider>,
+    #[default(State::new(data::Attributes::default()))]
+    icon_attributes: State<data::Attributes>,
 }
+
 impl Badge {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.skin = Some(Skin::new(ctx, self.root.as_mut())?);
+        self.label.family(FONT_FAMILY);
+        self.icon.visible(false);
+        let provider = data::Provider::new(ctx, self.icon.as_ref())?;
+        provider.bind(ctx, &self.icon_attributes)?;
+        self.icon_data = Some(provider);
+        Ok(())
     }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.skin.as_mut().unwrap().prepare(ctx, self.root.as_mut())
+    }
+
     pub fn configure(
         &mut self,
         theme: &Theme,
         props: BadgeProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        self.bindings.clear();
-        self.root
-            .height(px(20.0))
-            .flex_shrink(0.0)
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .justify_content(justify_center())
-            .gap(px(4.0))
-            .pad_left(px(8.0))
-            .pad_right(px(8.0))
-            .border_radius(BorderRadius::all(26.0))
-            .border_widths(BorderWidths::all(1.0));
-        let t = theme.tokens.clone();
-        let v = props.variant;
-        self.root
-            .color(self.bindings.value([t.dependency()], move || {
-                let t = t.get_val();
-                Brush::Solid(match v {
-                    BadgeVariant::Default => t.primary,
-                    BadgeVariant::Secondary => t.secondary,
-                    BadgeVariant::Destructive => {
-                        alpha(t.destructive, if t.mode == Mode::Dark { 0.2 } else { 0.1 })
-                    }
-                    _ => Color::TRANSPARENT,
-                })
-            }));
-        let t = theme.tokens.clone();
-        self.root
-            .border_color(self.bindings.value([t.dependency()], move || {
-                Brush::Solid(if v == BadgeVariant::Outline {
-                    t.get_val().border
-                } else {
-                    Color::TRANSPARENT
-                })
-            }));
-        let t = theme.tokens.clone();
-        let color = self.bindings.cell([t.dependency()], move || {
-            let t = t.get_val();
-            match v {
-                BadgeVariant::Default => t.primary_foreground,
-                BadgeVariant::Secondary => t.secondary_foreground,
-                BadgeVariant::Destructive => t.destructive,
-                BadgeVariant::Link => t.primary,
-                _ => t.foreground,
-            }
+        // Parse before replacing the label, variant or registered icon marker.
+        let document = props
+            .icon
+            .map(|svg| SvgDocument::parse(svg, Color::BLACK))
+            .transpose()?;
+        self.skin.as_ref().unwrap().configure(
+            theme,
+            BadgeRenderProps {
+                variant: props.variant,
+                ..Default::default()
+            },
+        )?;
+        let label = collapse_inline_literal(props.label);
+        let has_label = !label.is_empty();
+        self.label.text(label).visible(has_label);
+        self.icon_attributes.set_if_changed(if document.is_some() {
+            BadgeIconEdge::Start.attributes()
+        } else {
+            data::Attributes::default()
         });
-        let c = color.clone();
-        self.label
-            .text(props.label.to_owned())
-            .family(FONT_FAMILY)
-            .font_size(12.0)
-            .line_height(16.0)
-            .weight(TextWeight::MEDIUM)
-            .color(
-                self.bindings
-                    .value([c.dependency()], move || Brush::Solid(c.get_val())),
-            );
-        self.icon
-            .visible(props.icon.is_some())
-            .width(px(12.0))
-            .height(px(12.0))
-            .current_color(&color);
-        if let Some(svg) = props.icon {
-            self.icon.data(svg)?;
+        self.icon.visible(document.is_some());
+        if let Some(document) = document {
+            self.icon.document(document);
         }
+        Ok(())
+    }
+}
+
+/// A render target with a Rect surface on its actual native root.
+pub trait BadgeSurface: Widget + StyleExt + 'static {
+    fn badge_surface_mut(&mut self) -> &mut Rect;
+}
+impl BadgeSurface for Rect {
+    fn badge_surface_mut(&mut self) -> &mut Rect {
+        self
+    }
+}
+impl BadgeSurface for DynChildren {
+    fn badge_surface_mut(&mut self) -> &mut Rect {
+        self.surface_mut()
+    }
+}
+
+#[derive(Clone, Copy, Default)]
+pub struct BadgeRenderProps<'a> {
+    pub variant: BadgeVariant,
+    pub variant_source: Option<&'a StateCell<BadgeVariant>>,
+    pub invalid: Option<&'a StateCell<bool>>,
+    /// Use the source's anchor-only hover selectors, including for an anchor placeholder.
+    /// Focus, URL and activation remain owned by the render target.
+    pub anchor: bool,
+}
+
+/// Compose the Badge recipe directly onto an authored native root and its children.
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
+pub struct BadgeRender<W: BadgeSurface = DynChildren> {
+    #[child]
+    pub root: W,
+    #[default(None)]
+    skin: Option<Skin>,
+}
+
+impl<W: BadgeSurface> BadgeRender<W> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.skin = Some(Skin::new(ctx, self.root.as_mut())?);
+        Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.skin.as_mut().unwrap().prepare(ctx, self.root.as_mut())
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: BadgeRenderProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        let skin = self.skin.as_mut().unwrap();
+        skin.prepare(ctx, self.root.as_mut())?;
+        skin.configure(theme, props)
+    }
+
+    /// Read the Link underline geometry. In-flow Text descendants are decorated automatically.
+    pub fn underline(&self) -> StateCell<Option<TextUnderline>> {
+        self.skin.as_ref().unwrap().underline()
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum BadgeIconEdge {
+    #[default]
+    Unmarked,
+    Start,
+    End,
+}
+impl BadgeIconEdge {
+    fn attributes(self) -> data::Attributes {
+        let attrs = data::Attributes::default();
+        match self {
+            Self::Unmarked => attrs,
+            Self::Start => attrs.with("icon", "inline-start"),
+            Self::End => attrs.with("icon", "inline-end"),
+        }
+    }
+}
+
+/// An SVG alias that supplies an optional Badge icon-edge marker on the actual SVG root.
+#[component(hierarchy:root,initialize:initialize)]
+pub struct BadgeIcon {
+    #[child]
+    pub root: Svg,
+    #[default(None)]
+    data: Option<data::Provider>,
+}
+
+impl BadgeIcon {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.data = Some(data::Provider::new(ctx, self.root.as_ref())?);
+        Ok(())
+    }
+
+    pub fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        svg: &str,
+        edge: BadgeIconEdge,
+    ) -> gfx_ui::errors::Result<()> {
+        let document = SvgDocument::parse(svg, Color::BLACK)?;
+        self.data
+            .as_ref()
+            .unwrap()
+            .bind(ctx, &State::new(edge.attributes()))?;
+        self.root.document(document);
         Ok(())
     }
 }

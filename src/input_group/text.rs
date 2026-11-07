@@ -38,12 +38,12 @@ impl InputGroupText {
         let tokens = theme.tokens.clone();
         // The source has no data-slot and no font-weight declaration. An addon's medium weight
         // must inherit, while standalone text retains its caller's normal/bold weight.
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {
                     font_size: Some(14.),
-                    line_height: Some(20.),
+                    line_height: Some(20.0.into()),
                     color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
                     ..Default::default()
                 }),

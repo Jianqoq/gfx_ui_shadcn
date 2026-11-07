@@ -1,0 +1,12 @@
+{
+  "name": "gfx-ui-shadcn-carousel-reference",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "embla-carousel-react": "8.5.2"
+  },
+  "overrides": {
+    "embla-carousel": "8.5.2",
+    "embla-carousel-reactive-utils": "8.5.2"
+  }
+}

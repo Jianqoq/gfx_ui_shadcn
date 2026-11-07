@@ -1,9 +1,71 @@
-//! Anchored popovers dismiss without taking ownership of the outside control's real click.
-use super::{DialogStatus, PopupKind, model::Model};
+//! Native input dismissal and pointer boundaries for anchored surfaces.
+use super::{DialogChangeReason, DialogContext, DialogStatus, PopupKind, model::Model};
 use gfx_ui::{
     build::BuildContext,
-    scene::event_ctx::{DismissPointerEvent, DismissScopeOptions},
+    interaction::component_event::{DismissRequested, DismissSource},
+    scene::{
+        event_ctx::{DismissPointerEvent, DismissScopeOptions, EventCtx},
+        focus_scope::FocusScopeReturnFocus,
+    },
+    var::batch,
 };
+
+impl<P: Clone + 'static> DialogContext<P> {
+    pub(crate) fn dismiss_from_event(
+        &self,
+        event: &mut EventCtx<DismissRequested>,
+    ) -> anyhow::Result<()> {
+        let model = self.model()?;
+        let kind = model.0.kind.get();
+        if let PopupKind::MenuBar(bar) = kind
+            && matches!(event.event.source, DismissSource::FocusOut { .. })
+            && let Some(focused) = event.focused_element()
+            && (focused == bar
+                || event
+                    .build_context()?
+                    .tree
+                    .node(focused)
+                    .is_ok_and(|node| node.ancestors().any(|ancestor| ancestor.id() == bar)))
+        {
+            // Peer triggers are part of the same composite even while a popup owns focus.
+            return Ok(());
+        }
+        let Some(reason) = model.dismiss_reason(event.event.source, event.focused_element()) else {
+            return Ok(());
+        };
+        if matches!(kind, PopupKind::MenuBar(_)) {
+            return batch(|| model.request_dismiss(reason));
+        }
+        if kind != PopupKind::ContextMenu || reason != DialogChangeReason::OutsidePress {
+            return model.request_dismiss(reason);
+        }
+
+        // Descendant close observers need the committed reason. Complete the parent's
+        // dismissal transaction before delivering notifications about its open state.
+        batch(|| model.request_dismiss(reason))?;
+        let lifecycle = &model.0.lifecycle;
+        if !model.effective_open()
+            && let Some(popup) = lifecycle.popup.get()
+        {
+            // When an outside press closes the root, its matching release can open a
+            // new menu before another frame. Release the scope while preserving return focus.
+            event.suspend_focus_scope(popup, FocusScopeReturnFocus::None);
+            event.deactivate_dismiss_scope(popup);
+            lifecycle.scope_options.take();
+            lifecycle.dismiss_options.take();
+        }
+        Ok(())
+    }
+
+    pub(crate) fn close_reason(&self) -> DialogChangeReason {
+        self.model()
+            .ok()
+            .filter(|model| !model.effective_open())
+            .map_or(DialogChangeReason::None, |model| {
+                model.0.lifecycle.reason.get()
+            })
+    }
+}
 impl<P: Clone + 'static> Model<P> {
     pub(super) fn request_dismiss(&self, reason: super::DialogChangeReason) -> anyhow::Result<()> {
         if !self.state().open.get_val() {
@@ -30,7 +92,12 @@ impl<P: Clone + 'static> Model<P> {
     pub(super) fn sync_dismiss_scope(&self, ctx: &mut BuildContext) {
         let l = &self.0.lifecycle;
         let Some(popup) = l.popup.get() else { return };
-        let active = self.0.kind.get() != PopupKind::Dialog
+        let separate_scope = match self.0.kind.get() {
+            PopupKind::Dialog => false,
+            PopupKind::Drawer => self.effective_modal() != super::DialogModal::Modal,
+            _ => true,
+        };
+        let active = separate_scope
             && self.effective_open()
             && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open);
         if !active {
@@ -41,9 +108,13 @@ impl<P: Clone + 'static> Model<P> {
         }
         let options = DismissScopeOptions {
             dismiss_on_outside_pointer: !self.pointer_dismissal_disabled(),
-            consume_outside_pointer: false,
+            consume_outside_pointer: matches!(
+                self.0.kind.get(),
+                PopupKind::Menu | PopupKind::MenuBar(_) | PopupKind::ContextMenu
+            ) && self.effective_modal() == super::DialogModal::Modal,
             restore_focus: false,
             outside_pointer_event: if self.0.kind.get().passive()
+                || self.0.kind.get().menu()
                 || self.effective_modal() == super::DialogModal::TrapFocus
             {
                 DismissPointerEvent::Press
@@ -58,18 +129,25 @@ impl<P: Clone + 'static> Model<P> {
             // Replace peers only on policy/ownership changes, not on motion or resize samples.
             let modal = self.effective_modal() == super::DialogModal::Modal;
             let active = self.state().trigger.get_val();
+            let bar = match self.0.kind.get() {
+                PopupKind::MenuBar(bar) => Some(bar),
+                _ => None,
+            };
             ctx.set_dismiss_scope_pointer_targets(
                 popup,
-                self.0
-                    .triggers
-                    .borrow()
-                    .iter()
-                    .filter(|(id, trigger)| {
-                        !trigger.disabled.get_val()
-                            && (!(modal || self.0.kind.get() == PopupKind::Tooltip)
-                                || Some(**id) == active)
-                    })
-                    .map(|(id, _)| *id),
+                bar.into_iter().chain(
+                    self.0
+                        .triggers
+                        .borrow()
+                        .iter()
+                        .filter(|(id, trigger)| {
+                            self.0.kind.get() != PopupKind::ContextMenu
+                                && !trigger.disabled.get_val()
+                                && (!(modal || self.0.kind.get() == PopupKind::Tooltip)
+                                    || Some(**id) == active)
+                        })
+                        .map(|(id, _)| *id),
+                ),
             );
             l.dismiss_options.set(Some(options));
             self.0.dismiss_dirty.set(false);

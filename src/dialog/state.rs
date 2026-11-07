@@ -17,11 +17,16 @@ pub enum DialogModal {
 pub enum DialogChangeReason {
     TriggerPress,
     TriggerHover,
+    ListNavigation,
+    SiblingOpen,
+    CancelOpen,
+    ItemPress,
     TriggerFocus,
     Disabled,
     OutsidePress,
     EscapeKey,
     ClosePress,
+    Swipe,
     FocusOut,
     ImperativeAction,
     #[default]

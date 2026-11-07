@@ -58,7 +58,9 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     surface
         .root
         .align_items(&scope.cell([p.dependency()], move || match p.get_val() {
-            Presentation::Dialog | Presentation::Alert { .. } => align_center(),
+            Presentation::Dialog | Presentation::Command | Presentation::Alert { .. } => {
+                align_center()
+            }
             Presentation::Right => align_end(),
             _ => align_start(),
         }));
@@ -71,6 +73,19 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
             _ => gfx_ui::lib::taffy::JustifyContent::FLEX_START,
         }));
     surface.root.flex_direction(flex_column());
+    let (p, v) = (presentation.clone(), viewport.clone());
+    surface
+        .popup
+        .margin_top(&scope.cell([p.dependency(), v.dependency()], move || {
+            LengthPercentageAuto::length(if p.get_val() == Presentation::Command {
+                v.get_val().1 / 3.
+            } else {
+                0.
+            })
+        }));
+    surface
+        .popup
+        .clip_children(presentation.get_val() == Presentation::Command);
     let (tokens, p) = (theme.tokens.clone(), presentation.clone());
     surface
         .popup
@@ -125,8 +140,12 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                 } else {
                     512.0
                 })
-            } else if p == Presentation::Dialog {
-                LengthPercentageAuto::length(dialog_width(w, style.get_val(), layout.max_width))
+            } else if matches!(p, Presentation::Dialog | Presentation::Command) {
+                LengthPercentageAuto::length(dialog_width(
+                    w,
+                    style.get_val(),
+                    layout.max_width.filter(|_| p == Presentation::Dialog),
+                ))
             } else if p.vertical() && w >= 640.0 {
                 LengthPercentageAuto::length(384.0)
             } else {
@@ -173,13 +192,13 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         .width(pct(100.0))
         .flex_direction(flex_column())
         .gap(&scope.cell([p.dependency(), style.dependency()], move || {
-            LengthPercentage::length(
-                if p.get_val().is_sheet() || style.get_val() == Style::Nova {
-                    16.0
-                } else {
-                    24.0
-                },
-            )
+            LengthPercentage::length(if p.get_val() == Presentation::Command {
+                0.0
+            } else if p.get_val().is_sheet() || style.get_val() == Style::Nova {
+                16.0
+            } else {
+                24.0
+            })
         }));
     let p = presentation.clone();
     surface
@@ -239,7 +258,11 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
                     Presentation::Bottom => Affine::translate((0.0, 40.0 * remaining)),
                     Presentation::Left => Affine::translate((-40.0 * remaining, 0.0)),
                     Presentation::Right => Affine::translate((40.0 * remaining, 0.0)),
-                    Presentation::Dialog | Presentation::Alert { .. } | Presentation::Tooltip => {
+                    Presentation::Dialog
+                    | Presentation::Command
+                    | Presentation::Alert { .. }
+                    | Presentation::Tooltip
+                    | Presentation::Drawer { .. } => {
                         let scale = 0.95 + 0.05 * paint.get_val();
                         let (w, h) = size.get_val();
                         Affine::translate((f64::from(w) * 0.5, f64::from(h) * 0.5))
@@ -259,12 +282,12 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         ),
     );
     let tokens = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         surface.popup.id(),
         scope.value([tokens.dependency()], move || TextStyle {
             family: Some(crate::theme::FONT_FAMILY),
             font_size: Some(14.0),
-            line_height: Some(20.0),
+            line_height: Some(20.0.into()),
             color: Some(Brush::Solid(tokens.get_val().popover_foreground)),
             ..Default::default()
         }),
@@ -286,7 +309,7 @@ fn dialog_width(viewport_width: f32, style: Style, limit: Option<f32>) -> f32 {
 }
 
 fn popup_padding(presentation: Presentation, style: Style, layout: DialogLayout) -> f32 {
-    if presentation.is_sheet() {
+    if presentation.is_sheet() || presentation == Presentation::Command {
         0.0
     } else if let Some(padding) = layout
         .padding

@@ -252,12 +252,12 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .flex_shrink(0.)
         .gap(px(0.));
     let t = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         s.id(),
         b.value([t.dependency()], move || TextStyle {
             family: Some(crate::theme::FONT_FAMILY),
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             color: Some(Brush::Solid(t.get_val().foreground)),
             ..Default::default()
         }),

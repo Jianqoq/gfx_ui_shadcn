@@ -1,0 +1,196 @@
+use super::Case;
+use gfx_ui_shadcn::{
+    calendar::*,
+    direction::Direction,
+    gfx_ui::{
+        Command as WindowCommand,
+        build::{BuildContext, Widget},
+        elements::Rect,
+        layout::StyleExt,
+        macros::component,
+        prelude::*,
+    },
+};
+use serde_json::{Value, json};
+use std::{rc::Rc, sync::Mutex};
+
+pub static READING: Mutex<Option<Value>> = Mutex::new(None);
+static EVENTS: Mutex<Vec<Value>> = Mutex::new(Vec::new());
+
+fn date(value: &str) -> CalendarDate {
+    value.parse().unwrap()
+}
+
+#[component(hierarchy:root {calendar})]
+pub struct Scene {
+    #[child]
+    root: Rect,
+    #[child]
+    calendar: Calendar,
+}
+
+impl Scene {
+    pub fn configure(&mut self, ctx: &mut BuildContext, case: &Case) -> anyhow::Result<()> {
+        let theme = case.theme();
+        self.root
+            .width(pct(100.))
+            .height(pct(100.))
+            .color(theme.tokens.get_val().background);
+        let mut props = CalendarProps {
+            today: Some(date("2025-10-15")),
+            ..Default::default()
+        };
+        let mut initial = date("2025-10-15");
+        let mut selected = CalendarSelection::None;
+        match case.kind.as_str() {
+            "single" => {
+                props.mode = CalendarMode::Single { required: false };
+                selected = CalendarSelection::Single(date("2025-10-20"));
+                props.disabled.push(CalendarMatcher::Weekdays(vec![
+                    CalendarWeekday::Sunday,
+                    CalendarWeekday::Saturday,
+                ]));
+                props.hidden.push(CalendarMatcher::Date(date("2025-10-09")));
+            }
+            "range" => {
+                props.mode = CalendarMode::Range {
+                    required: false,
+                    min: 2,
+                    max: Some(7),
+                    exclude_disabled: true,
+                };
+                selected = CalendarSelection::Range(CalendarRange::complete(
+                    date("2025-10-08"),
+                    date("2025-10-12"),
+                ));
+                props.number_of_months = 2;
+                props.week_rules = Some(CalendarWeekRules {
+                    starts_on: CalendarWeekday::Monday,
+                    first_week_contains: 4,
+                });
+                props.show_week_number = true;
+                props.fixed_weeks = true;
+                props
+                    .disabled
+                    .push(CalendarMatcher::Date(date("2025-10-15")));
+            }
+            "rtl" => {
+                props.mode = CalendarMode::Multiple {
+                    required: true,
+                    min: Some(1),
+                    max: Some(2),
+                };
+                initial = date("2026-01-15");
+                props.today = Some(initial);
+                selected = CalendarSelection::Multiple(vec![date("2026-01-13"), initial]);
+                props.direction = Direction::Rtl;
+                props.number_of_months = 2;
+                props.reverse_months = true;
+                props.iso_week = true;
+                props.show_outside_days = false;
+                props.auto_focus = true;
+            }
+            "dropdown" => {
+                props.mode = CalendarMode::Single { required: false };
+                props.caption_layout = CalendarCaption::Dropdown;
+                props.nav_layout = CalendarNavigationLayout::AfterCaption;
+                props.start_month = Some(date("2024-05-01"));
+                props.end_month = Some(date("2026-02-01"));
+            }
+            "static" => {
+                initial = date("2025-09-15");
+                props.nav_layout = CalendarNavigationLayout::AroundCaption;
+                props.show_week_number = true;
+                props.hide_weekdays = true;
+                props.footer = Some("Exchange calendar".into());
+            }
+            _ => anyhow::bail!("Unknown Calendar case {}", case.kind),
+        }
+        let state = CalendarState::new(initial).with_selection(selected);
+        self.calendar.configure(
+            ctx,
+            &theme,
+            &state,
+            props,
+            CalendarEvents {
+                on_select: Some(Rc::new(|selection, trigger| {
+                    EVENTS.lock().unwrap().push(json!([
+                        "select",
+                        selection_value(selection),
+                        trigger.date.to_string()
+                    ]));
+                    Ok(())
+                })),
+                on_month_change: Some(month_event("month")),
+                on_previous: Some(month_event("previous")),
+                on_next: Some(month_event("next")),
+                ..Default::default()
+            },
+        )?;
+        self.calendar
+            .root
+            .position(absolute())
+            .inset_top(px(20.))
+            .inset_left(px(24.))
+            .automation_id("calendar");
+        let c = self.calendar.context();
+        if case.kind == "single" {
+            for (id, month) in [
+                ("calendar.start-focus-test", "2026-02-01"),
+                ("calendar.jump-focus-test", "2026-04-01"),
+            ] {
+                let c = c.clone();
+                ctx.register_command(
+                    self.root.id(),
+                    &WindowCommand::new(id, "Set calendar month", move |_| {
+                        c.go_to_month(date(month))?;
+                        Ok(())
+                    }),
+                )?;
+            }
+        }
+        ctx.register_command(
+            self.root.id(),
+            &WindowCommand::new("calendar.read", "Read Calendar", move |_| {
+                let s = c.snapshot()?;
+                let slot = |day: CalendarDay| {
+                    let index = s
+                        .displayed_months
+                        .iter()
+                        .position(|month| *month == day.display_month)?;
+                    Some(format!("month-{index}.day-{}", day.date))
+                };
+                READING.lock().unwrap().replace(json!({
+                    "month":s.month.to_string(), "selected":selection_value(&s.selected),
+                    "logicalFocus":s.focused_day.and_then(slot), "tab":s.tab_day.and_then(slot),
+                    "events":&*EVENTS.lock().unwrap(),
+                }));
+                Ok(())
+            }),
+        )?;
+        Ok(())
+    }
+}
+
+fn month_event(event: &'static str) -> CalendarMonthHandler {
+    Rc::new(move |month| {
+        EVENTS
+            .lock()
+            .unwrap()
+            .push(json!([event, month.to_string()]));
+        Ok(())
+    })
+}
+fn selection_value(selection: &CalendarSelection) -> Value {
+    match selection {
+        CalendarSelection::None => Value::Null,
+        CalendarSelection::Single(day) => json!(day.to_string()),
+        CalendarSelection::Multiple(days) => {
+            json!(days.iter().map(ToString::to_string).collect::<Vec<_>>())
+        }
+        CalendarSelection::Range(range) => json!([
+            range.from.map(|d| d.to_string()),
+            range.to.map(|d| d.to_string())
+        ]),
+    }
+}

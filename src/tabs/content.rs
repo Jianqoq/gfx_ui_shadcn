@@ -279,11 +279,11 @@ impl<T: Clone + PartialEq + 'static> TabsContent<T> {
             .flex_grow(1.0);
         self.root.on_focused(ctx, |_| Ok(()));
         self.root.interaction_handle().set_activation_target(false);
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             TextStyle {
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 ..Default::default()
             },
         )?;

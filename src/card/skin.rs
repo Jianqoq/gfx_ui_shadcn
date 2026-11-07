@@ -1,17 +1,16 @@
-use super::context::{Kind, Part};
+use super::context::{CardPart, Kind, Part};
 use crate::{
     style::Style,
-    theme::{FONT_FAMILY, Theme, alpha},
+    theme::{Theme, alpha},
 };
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget},
+    build::BuildContext,
     elements::DynChildren,
     layout::StyleExt,
     lib::taffy::{self, GridPlacement, GridTemplateComponent, Line},
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow},
-    text::{TextStyle, TextWeight},
 };
 fn track(fraction: bool) -> GridTemplateComponent<String> {
     GridTemplateComponent::Single(taffy::TrackSizingFunction {
@@ -26,13 +25,21 @@ fn track(fraction: bool) -> GridTemplateComponent<String> {
 pub(super) fn install(
     ctx: &mut BuildContext,
     root: &mut DynChildren,
-    part: &Part,
+    node: &CardPart,
     theme: &Theme,
     border: bool,
 ) -> gfx_ui::errors::Result<()> {
+    let part = &node.part;
     let kind = part.kind();
     let bindings = &part.bindings;
     let facts = part.facts();
+    let flow = node.layout_direction();
+    let layout = flow.clone();
+    // The authored direction belongs to each retained layout node. Taffy's grid and flex
+    // algorithms then resolve logical columns and inline start directly.
+    root.layout_direction(&bindings.cell([layout.dependency()], move || {
+        layout.get_val().unwrap_or_default()
+    }));
     root.display(taffy::Display::Block);
     match kind {
         Kind::Card => {
@@ -94,6 +101,7 @@ pub(super) fn install(
         Kind::Header => {
             let space = spacing(part);
             root.display(grid())
+                .contain_inline_size(true)
                 .gap(px(4.0))
                 .align_items(align_start())
                 .pad_left(&space)
@@ -226,46 +234,9 @@ pub(super) fn install(
             bindings.value([t.dependency()], move || Brush::Solid(t.get_val().border)),
         );
     }
-    match kind {
-        Kind::Card | Kind::Description => {
-            let t = theme.tokens.clone();
-            let source = bindings.value([t.dependency()], move || TextStyle {
-                font_size: Some(14.0),
-                line_height: Some(20.0),
-                color: Some(Brush::Solid(if kind == Kind::Card {
-                    t.get_val().card_foreground
-                } else {
-                    t.get_val().muted_foreground
-                })),
-                ..Default::default()
-            });
-            ctx.provide_text_style(root.id(), source)?;
-        }
-        Kind::Title => {
-            let style = theme.style.clone();
-            let facts = part.facts();
-            let source = bindings.value([style.dependency(), facts.dependency()], move || {
-                let size = if facts.get_val().small { 14.0 } else { 16.0 };
-                TextStyle {
-                    family: Some(FONT_FAMILY),
-                    font_size: Some(size),
-                    line_height: Some(
-                        size * if style.get_val() == Style::Nova {
-                            1.375
-                        } else {
-                            1.5
-                        },
-                    ),
-                    weight: Some(TextWeight::MEDIUM),
-                    ..Default::default()
-                }
-            });
-            ctx.provide_text_style(root.id(), source)?;
-        }
-        _ => {}
-    }
-    Ok(())
+    super::typography::install(ctx, root, node, theme)
 }
+
 fn spacing(part: &Part) -> gfx_ui::var::DerivedCell<taffy::LengthPercentage> {
     let facts = part.facts();
     part.bindings.cell([facts.dependency()], move || {

@@ -1,0 +1,2738 @@
+{
+  "chromium": "156.0.8078.82",
+  "scenes": [
+    {
+      "scene": "nova-light-single",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": null,
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "selected-focus",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-20",
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-20",
+          "events": []
+        },
+        {
+          "phase": "next-day",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": []
+        },
+        {
+          "phase": "select",
+          "month": "2025-10-01",
+          "selection": "2025-10-21",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              "2025-10-21",
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              null,
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "skip-weekend",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-27",
+          "tab": "month-0.day-2025-10-27",
+          "browser_dom_focus": "month-0.day-2025-10-24",
+          "browser_day_focus": "month-0.day-2025-10-27",
+          "events": []
+        },
+        {
+          "phase": "next-month-key",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "month-0.day-2025-11-27",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ]
+          ]
+        },
+        {
+          "phase": "previous-button",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "previous",
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": "previous",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "previous",
+              "2025-10-01"
+            ]
+          ]
+        },
+        {
+          "phase": "next-button",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "next",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": "next",
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ],
+            [
+              "next",
+              "2025-11-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 817,
+      "maximum_geometry_error_px": 1.5e-05,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-light-range",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-08",
+            "2025-10-12"
+          ],
+          "focus": null,
+          "tab": "month-0.day-2025-10-08",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "restart",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-12",
+            null
+          ],
+          "focus": "month-0.day-2025-10-12",
+          "tab": "month-0.day-2025-10-12",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-12",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-12",
+                null
+              ],
+              "2025-10-12"
+            ]
+          ]
+        },
+        {
+          "phase": "exclude",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            null
+          ],
+          "focus": "month-0.day-2025-10-16",
+          "tab": "month-0.day-2025-10-16",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-16",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                null
+              ],
+              "2025-10-16"
+            ]
+          ]
+        },
+        {
+          "phase": "complete",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                "2025-10-19"
+              ],
+              "2025-10-19"
+            ]
+          ]
+        },
+        {
+          "phase": "hover",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": []
+        }
+      ],
+      "compared_bounds": 1095,
+      "maximum_geometry_error_px": 1.5e-05,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-light-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-13",
+          "tab": "month-1.day-2026-01-13",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-13",
+          "events": []
+        },
+        {
+          "phase": "rtl-arrow",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-13",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "max-resets",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": [
+            [
+              "select",
+              [
+                "2026-01-14"
+              ],
+              "2026-01-14"
+            ]
+          ]
+        },
+        {
+          "phase": "min-holds",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "week-start",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-12",
+          "tab": "month-1.day-2026-01-12",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-12",
+          "events": []
+        }
+      ],
+      "compared_bounds": 765,
+      "maximum_geometry_error_px": 1.5e-05,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-light-dropdown",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "year",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": "month-0.year-dropdown",
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ]
+          ]
+        },
+        {
+          "phase": "month",
+          "month": "2026-01-01",
+          "selection": null,
+          "focus": "month-0.month-dropdown",
+          "tab": "month-0.day-2026-01-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "phase": "limit",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ],
+            [
+              "next",
+              "2026-02-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 342,
+      "maximum_geometry_error_px": 0.017578,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-light-static",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-09-01",
+          "selection": null,
+          "focus": null,
+          "tab": null,
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "next",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "next",
+          "tab": null,
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "next",
+              "2025-10-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 104,
+      "maximum_geometry_error_px": 0.00293,
+      "maximum_static_cell_geometry_delta_px": 2.84375
+    },
+    {
+      "scene": "nova-dark-single",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": null,
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "selected-focus",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-20",
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-20",
+          "events": []
+        },
+        {
+          "phase": "next-day",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": []
+        },
+        {
+          "phase": "select",
+          "month": "2025-10-01",
+          "selection": "2025-10-21",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              "2025-10-21",
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              null,
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "skip-weekend",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-27",
+          "tab": "month-0.day-2025-10-27",
+          "browser_dom_focus": "month-0.day-2025-10-24",
+          "browser_day_focus": "month-0.day-2025-10-27",
+          "events": []
+        },
+        {
+          "phase": "next-month-key",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "month-0.day-2025-11-27",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ]
+          ]
+        },
+        {
+          "phase": "previous-button",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "previous",
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": "previous",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "previous",
+              "2025-10-01"
+            ]
+          ]
+        },
+        {
+          "phase": "next-button",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "next",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": "next",
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ],
+            [
+              "next",
+              "2025-11-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 817,
+      "maximum_geometry_error_px": 1.5e-05,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-range",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-08",
+            "2025-10-12"
+          ],
+          "focus": null,
+          "tab": "month-0.day-2025-10-08",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "restart",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-12",
+            null
+          ],
+          "focus": "month-0.day-2025-10-12",
+          "tab": "month-0.day-2025-10-12",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-12",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-12",
+                null
+              ],
+              "2025-10-12"
+            ]
+          ]
+        },
+        {
+          "phase": "exclude",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            null
+          ],
+          "focus": "month-0.day-2025-10-16",
+          "tab": "month-0.day-2025-10-16",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-16",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                null
+              ],
+              "2025-10-16"
+            ]
+          ]
+        },
+        {
+          "phase": "complete",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                "2025-10-19"
+              ],
+              "2025-10-19"
+            ]
+          ]
+        },
+        {
+          "phase": "hover",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": []
+        }
+      ],
+      "compared_bounds": 1095,
+      "maximum_geometry_error_px": 1.5e-05,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-13",
+          "tab": "month-1.day-2026-01-13",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-13",
+          "events": []
+        },
+        {
+          "phase": "rtl-arrow",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-13",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "max-resets",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": [
+            [
+              "select",
+              [
+                "2026-01-14"
+              ],
+              "2026-01-14"
+            ]
+          ]
+        },
+        {
+          "phase": "min-holds",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "week-start",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-12",
+          "tab": "month-1.day-2026-01-12",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-12",
+          "events": []
+        }
+      ],
+      "compared_bounds": 765,
+      "maximum_geometry_error_px": 1.5e-05,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-dropdown",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "year",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": "month-0.year-dropdown",
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ]
+          ]
+        },
+        {
+          "phase": "month",
+          "month": "2026-01-01",
+          "selection": null,
+          "focus": "month-0.month-dropdown",
+          "tab": "month-0.day-2026-01-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "phase": "limit",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ],
+            [
+              "next",
+              "2026-02-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 342,
+      "maximum_geometry_error_px": 0.017578,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-static",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-09-01",
+          "selection": null,
+          "focus": null,
+          "tab": null,
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "next",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "next",
+          "tab": null,
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "next",
+              "2025-10-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 104,
+      "maximum_geometry_error_px": 0.00293,
+      "maximum_static_cell_geometry_delta_px": 2.84375
+    },
+    {
+      "scene": "vega-light-single",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": null,
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "selected-focus",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-20",
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-20",
+          "events": []
+        },
+        {
+          "phase": "next-day",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": []
+        },
+        {
+          "phase": "select",
+          "month": "2025-10-01",
+          "selection": "2025-10-21",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              "2025-10-21",
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              null,
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "skip-weekend",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-27",
+          "tab": "month-0.day-2025-10-27",
+          "browser_dom_focus": "month-0.day-2025-10-24",
+          "browser_day_focus": "month-0.day-2025-10-27",
+          "events": []
+        },
+        {
+          "phase": "next-month-key",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "month-0.day-2025-11-27",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ]
+          ]
+        },
+        {
+          "phase": "previous-button",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "previous",
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": "previous",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "previous",
+              "2025-10-01"
+            ]
+          ]
+        },
+        {
+          "phase": "next-button",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "next",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": "next",
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ],
+            [
+              "next",
+              "2025-11-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 817,
+      "maximum_geometry_error_px": 0.0,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-range",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-08",
+            "2025-10-12"
+          ],
+          "focus": null,
+          "tab": "month-0.day-2025-10-08",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "restart",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-12",
+            null
+          ],
+          "focus": "month-0.day-2025-10-12",
+          "tab": "month-0.day-2025-10-12",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-12",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-12",
+                null
+              ],
+              "2025-10-12"
+            ]
+          ]
+        },
+        {
+          "phase": "exclude",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            null
+          ],
+          "focus": "month-0.day-2025-10-16",
+          "tab": "month-0.day-2025-10-16",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-16",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                null
+              ],
+              "2025-10-16"
+            ]
+          ]
+        },
+        {
+          "phase": "complete",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                "2025-10-19"
+              ],
+              "2025-10-19"
+            ]
+          ]
+        },
+        {
+          "phase": "hover",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": []
+        }
+      ],
+      "compared_bounds": 1095,
+      "maximum_geometry_error_px": 0.0,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-13",
+          "tab": "month-1.day-2026-01-13",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-13",
+          "events": []
+        },
+        {
+          "phase": "rtl-arrow",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-13",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "max-resets",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": [
+            [
+              "select",
+              [
+                "2026-01-14"
+              ],
+              "2026-01-14"
+            ]
+          ]
+        },
+        {
+          "phase": "min-holds",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "week-start",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-12",
+          "tab": "month-1.day-2026-01-12",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-12",
+          "events": []
+        }
+      ],
+      "compared_bounds": 765,
+      "maximum_geometry_error_px": 0.0,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-dropdown",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "year",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": "month-0.year-dropdown",
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ]
+          ]
+        },
+        {
+          "phase": "month",
+          "month": "2026-01-01",
+          "selection": null,
+          "focus": "month-0.month-dropdown",
+          "tab": "month-0.day-2026-01-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "phase": "limit",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ],
+            [
+              "next",
+              "2026-02-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 342,
+      "maximum_geometry_error_px": 0.017578,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-static",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-09-01",
+          "selection": null,
+          "focus": null,
+          "tab": null,
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "next",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "next",
+          "tab": null,
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "next",
+              "2025-10-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 104,
+      "maximum_geometry_error_px": 0.00293,
+      "maximum_static_cell_geometry_delta_px": 2.203125
+    },
+    {
+      "scene": "vega-dark-single",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": null,
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "selected-focus",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-20",
+          "tab": "month-0.day-2025-10-20",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-20",
+          "events": []
+        },
+        {
+          "phase": "next-day",
+          "month": "2025-10-01",
+          "selection": "2025-10-20",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": "month-0.day-2025-10-20",
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": []
+        },
+        {
+          "phase": "select",
+          "month": "2025-10-01",
+          "selection": "2025-10-21",
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              "2025-10-21",
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "clear",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-21",
+          "tab": "month-0.day-2025-10-21",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-21",
+          "events": [
+            [
+              "select",
+              null,
+              "2025-10-21"
+            ]
+          ]
+        },
+        {
+          "phase": "skip-weekend",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "month-0.day-2025-10-27",
+          "tab": "month-0.day-2025-10-27",
+          "browser_dom_focus": "month-0.day-2025-10-24",
+          "browser_day_focus": "month-0.day-2025-10-27",
+          "events": []
+        },
+        {
+          "phase": "next-month-key",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "month-0.day-2025-11-27",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ]
+          ]
+        },
+        {
+          "phase": "previous-button",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "previous",
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": "previous",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "previous",
+              "2025-10-01"
+            ]
+          ]
+        },
+        {
+          "phase": "next-button",
+          "month": "2025-11-01",
+          "selection": null,
+          "focus": "next",
+          "tab": "month-0.day-2025-11-27",
+          "browser_dom_focus": "next",
+          "browser_day_focus": "month-0.day-2025-11-27",
+          "events": [
+            [
+              "month",
+              "2025-11-01"
+            ],
+            [
+              "next",
+              "2025-11-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 817,
+      "maximum_geometry_error_px": 0.0,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-range",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-08",
+            "2025-10-12"
+          ],
+          "focus": null,
+          "tab": "month-0.day-2025-10-08",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "restart",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-12",
+            null
+          ],
+          "focus": "month-0.day-2025-10-12",
+          "tab": "month-0.day-2025-10-12",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-12",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-12",
+                null
+              ],
+              "2025-10-12"
+            ]
+          ]
+        },
+        {
+          "phase": "exclude",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            null
+          ],
+          "focus": "month-0.day-2025-10-16",
+          "tab": "month-0.day-2025-10-16",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-16",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                null
+              ],
+              "2025-10-16"
+            ]
+          ]
+        },
+        {
+          "phase": "complete",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": [
+            [
+              "select",
+              [
+                "2025-10-16",
+                "2025-10-19"
+              ],
+              "2025-10-19"
+            ]
+          ]
+        },
+        {
+          "phase": "hover",
+          "month": "2025-10-01",
+          "selection": [
+            "2025-10-16",
+            "2025-10-19"
+          ],
+          "focus": "month-0.day-2025-10-19",
+          "tab": "month-0.day-2025-10-19",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-0.day-2025-10-19",
+          "events": []
+        }
+      ],
+      "compared_bounds": 1095,
+      "maximum_geometry_error_px": 0.0,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-13",
+          "tab": "month-1.day-2026-01-13",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-13",
+          "events": []
+        },
+        {
+          "phase": "rtl-arrow",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-13",
+            "2026-01-15"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-13",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "max-resets",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": null,
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": [
+            [
+              "select",
+              [
+                "2026-01-14"
+              ],
+              "2026-01-14"
+            ]
+          ]
+        },
+        {
+          "phase": "min-holds",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-14",
+          "tab": "month-1.day-2026-01-14",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-14",
+          "events": []
+        },
+        {
+          "phase": "week-start",
+          "month": "2026-01-01",
+          "selection": [
+            "2026-01-14"
+          ],
+          "focus": "month-1.day-2026-01-12",
+          "tab": "month-1.day-2026-01-12",
+          "browser_dom_focus": "month-1.day-2026-01-14",
+          "browser_day_focus": "month-1.day-2026-01-12",
+          "events": []
+        }
+      ],
+      "compared_bounds": 765,
+      "maximum_geometry_error_px": 0.0,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-dropdown",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2025-10-15",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "year",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": "month-0.year-dropdown",
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ]
+          ]
+        },
+        {
+          "phase": "month",
+          "month": "2026-01-01",
+          "selection": null,
+          "focus": "month-0.month-dropdown",
+          "tab": "month-0.day-2026-01-01",
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-01-01"
+            ]
+          ]
+        },
+        {
+          "phase": "limit",
+          "month": "2026-02-01",
+          "selection": null,
+          "focus": null,
+          "tab": "month-0.day-2026-02-01",
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2026-02-01"
+            ],
+            [
+              "next",
+              "2026-02-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 342,
+      "maximum_geometry_error_px": 0.017578,
+      "maximum_static_cell_geometry_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-static",
+      "states": [
+        {
+          "phase": "initial",
+          "month": "2025-09-01",
+          "selection": null,
+          "focus": null,
+          "tab": null,
+          "browser_dom_focus": null,
+          "browser_day_focus": null,
+          "events": []
+        },
+        {
+          "phase": "next",
+          "month": "2025-10-01",
+          "selection": null,
+          "focus": "next",
+          "tab": null,
+          "browser_dom_focus": "next",
+          "browser_day_focus": null,
+          "events": [
+            [
+              "month",
+              "2025-10-01"
+            ],
+            [
+              "next",
+              "2025-10-01"
+            ]
+          ]
+        }
+      ],
+      "compared_bounds": 104,
+      "maximum_geometry_error_px": 0.00293,
+      "maximum_static_cell_geometry_delta_px": 2.203125
+    }
+  ],
+  "screenshots": [
+    {
+      "scene": "nova-light-single",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-light-single-initial.png": "4e1d3713de17bbffc61a296db89e552da0a08f3e28c097fb953990edba4c6882",
+        "native-calendar-nova-light-single-initial.png": "bd624eecfe504b891e8bd84f99094d2fd1eef1e098920ab031b9178fbb740e94"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ],
+        [
+          74,
+          212
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-single",
+      "phase": "select",
+      "sha256": {
+        "browser-calendar-nova-light-single-select.png": "5c6acb22b6e072d8f3c408f633d61f48ce18a0147f354cfa7283e8bdfb167f0a",
+        "native-calendar-nova-light-single-select.png": "c459c002845a7b78a5b2216f12d791b34d1775985e894c1161fbb45bed5d0e14"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ],
+        [
+          102,
+          212
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-single",
+      "phase": "next-month-key",
+      "sha256": {
+        "browser-calendar-nova-light-single-next-month-key.png": "d590597dea996611575390031253ed48d3c024be23a740ea2bc85293f83a02cb",
+        "native-calendar-nova-light-single-next-month-key.png": "01e0328c1743f7314e7ba61d9201af156af8cb75a9ecc73563bbbb0d1abb0676"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-range",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-light-range-initial.png": "5a6ae88f9e6c51fa5f040c7dc670bac5973669b3a02de10bdb249ad7a16c90bf",
+        "native-calendar-nova-light-range-initial.png": "7f9e58862400bed0e1573ef6072ff05cd698d15998732a2c6e412aa28aa6345d"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          140
+        ],
+        [
+          158,
+          140
+        ],
+        [
+          186,
+          140
+        ],
+        [
+          214,
+          140
+        ],
+        [
+          242,
+          140
+        ],
+        [
+          130,
+          176
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-range",
+      "phase": "complete",
+      "sha256": {
+        "browser-calendar-nova-light-range-complete.png": "fee307cda024a2d8f56d3c6a4b3075065eaa7d67ebb5a3d3629732b60cd0cac9",
+        "native-calendar-nova-light-range-complete.png": "3c31e32751001ecbb0d01fb21a6792d038e1f4863ca4b566c1774afb7e2ef77f"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ],
+        [
+          158,
+          176
+        ],
+        [
+          186,
+          176
+        ],
+        [
+          214,
+          176
+        ],
+        [
+          242,
+          176
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-light-rtl-initial.png": "f15231794b9cd7de2a1c0d3e3af8c2c1b1f01c0d557f116ed3acbed656fbe903",
+        "native-calendar-nova-light-rtl-initial.png": "c05e19bd5db794bd5bf80a37b923eec9925752cf983815e7e6d73e858c85fdc0"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          186,
+          436
+        ],
+        [
+          130,
+          436
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-rtl",
+      "phase": "max-resets",
+      "sha256": {
+        "browser-calendar-nova-light-rtl-max-resets.png": "900422bcb76f979c64731cbafc1d4426ed5e920e5355a0c0f129e8815e984fe7",
+        "native-calendar-nova-light-rtl-max-resets.png": "c6fc40e64155d253a7c51942c5d5709548b42bba0db3fc286eb42c55557a9e85"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          158,
+          436
+        ],
+        [
+          130,
+          436
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-dropdown",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-light-dropdown-initial.png": "8c6634030b0dc7acad9255d390349d1fcd6c3d1c4f2c4a6af135fbb15d9e16d5",
+        "native-calendar-nova-light-dropdown-initial.png": "44a064afb8432c5de7b1cc2f405308bd456ed188d2065f403343bee9b70526af"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-dropdown",
+      "phase": "year",
+      "sha256": {
+        "browser-calendar-nova-light-dropdown-year.png": "295d858374d5da6f7535ae1d395f1790193df71f851359a9418a12fba3a88b69",
+        "native-calendar-nova-light-dropdown-year.png": "798c3f51f96df9123f76afc768282d8aa8a42a4a78ca8040e944f1714dae6775"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-dropdown",
+      "phase": "limit",
+      "sha256": {
+        "browser-calendar-nova-light-dropdown-limit.png": "11bafcde89605d184143f52e2758ab3f87a9ac34e2bfa752867c1af5737b6faf",
+        "native-calendar-nova-light-dropdown-limit.png": "6c3af6598ba71ba40d474238cfc95afa6da2650a5c36052b65f70383d2757a7c"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-static",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-light-static-initial.png": "a6cb19e5aa019bccb9b6b340a016ea613ad1968b41be3e35ca078c09e248b3c7",
+        "native-calendar-nova-light-static-initial.png": "913477fa6ffc7d69230215c88bbe3657662f69961b07155164f85ed9584dae1b"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-light-static",
+      "phase": "next",
+      "sha256": {
+        "browser-calendar-nova-light-static-next.png": "7eac029c776da416e1975f19e12c3b039c918162aa39c745b40953205282732d",
+        "native-calendar-nova-light-static-next.png": "976c5eb0ff10e8f603b1a6007a13d65de18b49c6dd0b3f78a94a5ea83591428e"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-single",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-dark-single-initial.png": "fe9c05f2b5590f584f8560e262f6bce16a2a1f2a85b2532a57ba98810fd84fb5",
+        "native-calendar-nova-dark-single-initial.png": "dc403f0d2671892bec75d052c1cb879a594a01118abc0d3446ec79e62be1bccc"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ],
+        [
+          74,
+          212
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-single",
+      "phase": "select",
+      "sha256": {
+        "browser-calendar-nova-dark-single-select.png": "ed9279be719127f8625198394afa710204fb9bdb63b5168fb235475676f40cce",
+        "native-calendar-nova-dark-single-select.png": "66c1e6ee0694f9eb7d3096c175e5ac7d6f7e12fec23e68cf92c463827e00f5de"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ],
+        [
+          102,
+          212
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-single",
+      "phase": "next-month-key",
+      "sha256": {
+        "browser-calendar-nova-dark-single-next-month-key.png": "6e3ceac65c00b89d0eaddec35504096260ef08f273bd32b7789d11245369ebfd",
+        "native-calendar-nova-dark-single-next-month-key.png": "d21a5fb8caa8a676087355da560fe1345f3e8931f959b3b85ddfbac10a88a14f"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-range",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-dark-range-initial.png": "b403870965f6f91f13a4e59579727000e1f68dceb498742021580658d37bb581",
+        "native-calendar-nova-dark-range-initial.png": "3fe552be78435cd328f27e5f48da405e00ad28f17894c48f8f77d208ec490c27"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          140
+        ],
+        [
+          158,
+          140
+        ],
+        [
+          186,
+          140
+        ],
+        [
+          214,
+          140
+        ],
+        [
+          242,
+          140
+        ],
+        [
+          130,
+          176
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-range",
+      "phase": "complete",
+      "sha256": {
+        "browser-calendar-nova-dark-range-complete.png": "99c0857905bd18633312439cdf7bfc3b67a87ad5c884fa57f3d0938e9c20f26c",
+        "native-calendar-nova-dark-range-complete.png": "54ebc771e9625972253e83730d890e6b11be41bcf92cccfdd0ae82322d3f2218"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ],
+        [
+          158,
+          176
+        ],
+        [
+          186,
+          176
+        ],
+        [
+          214,
+          176
+        ],
+        [
+          242,
+          176
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-dark-rtl-initial.png": "633ecb38323ca940d3fe6cfc516922b4fd05a5896320d7fbc2df02533ec4281e",
+        "native-calendar-nova-dark-rtl-initial.png": "f3d3dddff2630eefaf85479ebeda5737c5397a14861056a72eaac6a0a20de318"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          186,
+          436
+        ],
+        [
+          130,
+          436
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "phase": "max-resets",
+      "sha256": {
+        "browser-calendar-nova-dark-rtl-max-resets.png": "83b838f574a1e2a93890d47bae3b00043ed8711faf864cd1f99c699c19249031",
+        "native-calendar-nova-dark-rtl-max-resets.png": "9a75b86e3eb62a2ecd993d3dce89ec4f40c5c13d79d5bfe737ad99ebe91e79ac"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          158,
+          436
+        ],
+        [
+          130,
+          436
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-dropdown",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-dark-dropdown-initial.png": "dc89d739cecf7bcf155320bccc9fbd916b709ec89f8248093aa3c65ef28ebe3b",
+        "native-calendar-nova-dark-dropdown-initial.png": "20f063becbff9afb596cc9b19c46cabb13988afa6b7e0d89ee98cef9bb19c1f6"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          130,
+          176
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-dropdown",
+      "phase": "year",
+      "sha256": {
+        "browser-calendar-nova-dark-dropdown-year.png": "4a9847657df1a456c2cfc4765ed65c1393a8256f4671773ddd5bec7d8182aec6",
+        "native-calendar-nova-dark-dropdown-year.png": "6d29620f76c682520f85f6a9677351c5db80f0a4c42a5cd3581455d8942fa503"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-dropdown",
+      "phase": "limit",
+      "sha256": {
+        "browser-calendar-nova-dark-dropdown-limit.png": "68031caec9b539cbbe72c41e0c85e2260a12d779fb3f8c30656ce29ee510af73",
+        "native-calendar-nova-dark-dropdown-limit.png": "4fbf684d3d26619917ff4c961160e2d5c40caa71a8918d8e5ff4def4a581c12c"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-static",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-nova-dark-static-initial.png": "37b06c239af064fc52be5d02cbdbf9defe009fd2fe8a82b745e6d1f594662277",
+        "native-calendar-nova-dark-static-initial.png": "3342612fd02cac0d15a983510472b595f1c28a1f91bb6eade05ce120c9693117"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "nova-dark-static",
+      "phase": "next",
+      "sha256": {
+        "browser-calendar-nova-dark-static-next.png": "0bb9be07b1b440431b313b0957792dcb3397e11b52e63a930cffc6b79da79134",
+        "native-calendar-nova-dark-static-next.png": "a593ed3f462b92d70d8deb405f40082255a302bf9753fb279f23818813f9af51"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-single",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-light-single-initial.png": "30a18d6d8bb4e4814fe4f063241dd6af48126d5d1df7ec1776523633279d889a",
+        "native-calendar-vega-light-single-initial.png": "24789c0f679f9e9c7b6f9b241def0a2307cee00afd3d6983e8d9b7a12d830ae4"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ],
+        [
+          84,
+          232
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-single",
+      "phase": "select",
+      "sha256": {
+        "browser-calendar-vega-light-single-select.png": "93b2b03698d10d5b7b57d9ead4d6fe72a8c20dd3b0eba1227f335f4807e9612f",
+        "native-calendar-vega-light-single-select.png": "4a1406fb9589c29f3b5830580a3a63f708a600bcec337064fc365427241b2a71"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ],
+        [
+          116,
+          232
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-single",
+      "phase": "next-month-key",
+      "sha256": {
+        "browser-calendar-vega-light-single-next-month-key.png": "8d039de515af00466dd9fd1a744d9c681196978e9e6deff33cc55558ce0b8fea",
+        "native-calendar-vega-light-single-next-month-key.png": "a8ca163088efd824bb2841eb2089e0d511e1efdd8e2a82ef02f2beed6d170616"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-range",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-light-range-initial.png": "e53abd14c9948df85681523baec8c2b382e7d564f66e77dbd8787b4dc5041e9c",
+        "native-calendar-vega-light-range-initial.png": "b94b7e43cf0b2b418f317c7f8125bc9aaa3d589ff84cc7ee644ebf9c2cac724c"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          152
+        ],
+        [
+          180,
+          152
+        ],
+        [
+          212,
+          152
+        ],
+        [
+          244,
+          152
+        ],
+        [
+          276,
+          152
+        ],
+        [
+          148,
+          192
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-range",
+      "phase": "complete",
+      "sha256": {
+        "browser-calendar-vega-light-range-complete.png": "c4424aab6e74c8e38cf46dfb8314c747c20141a14c723b0529656bda9edccbe5",
+        "native-calendar-vega-light-range-complete.png": "b4911a4671aae277549957a4800a29d21d085e7427eaa527f0b7a1162a74da9a"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ],
+        [
+          180,
+          192
+        ],
+        [
+          212,
+          192
+        ],
+        [
+          244,
+          192
+        ],
+        [
+          276,
+          192
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-light-rtl-initial.png": "74d48eadf620fe1e282fb3df99de5f40eba8adaf99668068fab4ef54aec5392b",
+        "native-calendar-vega-light-rtl-initial.png": "6dcbca55458187878709113cc51e729ca4232726a1be038d768edda129c4a97e"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          212,
+          476
+        ],
+        [
+          148,
+          476
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-rtl",
+      "phase": "max-resets",
+      "sha256": {
+        "browser-calendar-vega-light-rtl-max-resets.png": "b574cb8ed7496d3e862dff2a2a65438eee7df5098ac3804de3244d16bbcdde2d",
+        "native-calendar-vega-light-rtl-max-resets.png": "f49bba9f5edcbcd59661609839ca9920d98c6899ecb3349c1b1d918f88e3ba15"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          180,
+          476
+        ],
+        [
+          148,
+          476
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-dropdown",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-light-dropdown-initial.png": "ae032842db0c1d5aa7cb50f16ad6dac8d62d095eb1e9d9cdc1101a84b59fd38f",
+        "native-calendar-vega-light-dropdown-initial.png": "5b24da0300339fc3b929b7c1ff6e38f54ff9db3f053531d14797b3a9275a586b"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-dropdown",
+      "phase": "year",
+      "sha256": {
+        "browser-calendar-vega-light-dropdown-year.png": "80438b9efeccc2329721c82ad343310e3b5e3181a390bdead5c8793464b03b38",
+        "native-calendar-vega-light-dropdown-year.png": "a7826497e3540d3d4f63faced0fab92b2ce7a6724e8ca8c978a099bc8793db35"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-dropdown",
+      "phase": "limit",
+      "sha256": {
+        "browser-calendar-vega-light-dropdown-limit.png": "c1dfe893f473934a9cb1bbbbbdc3f403475da196ffe380679821318134b88222",
+        "native-calendar-vega-light-dropdown-limit.png": "9303965377941ba6b34a090aebb4ca78611d84cd4bc2bb1093b10479246c6780"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-static",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-light-static-initial.png": "94ed255e70dc08160ec13ae8d2fe41aeadbd5fdc9832dab92c23210b15ab16bc",
+        "native-calendar-vega-light-static-initial.png": "7123f23bb260a48b54f94e85e06194978dfff213e27e1b614a4f1da89ca0ed2a"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-light-static",
+      "phase": "next",
+      "sha256": {
+        "browser-calendar-vega-light-static-next.png": "5538f7ece6bd77c3f1e1e4fa13f4c04f4f682ebbd5d3c8bdeb3d2813a89e9399",
+        "native-calendar-vega-light-static-next.png": "e710784910c92aed081e1d9872c3dada232dd68620f3bc49d1cb0861c00820e0"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-single",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-dark-single-initial.png": "e8289a5ab510280c6e46a2dd8928a8db9490cacc7d900574e2da02d8f7a4806c",
+        "native-calendar-vega-dark-single-initial.png": "459aeb5f7c77628a1bdb52e1c2c8349911171a8fd5acecede51fc24f1917da78"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ],
+        [
+          84,
+          232
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-single",
+      "phase": "select",
+      "sha256": {
+        "browser-calendar-vega-dark-single-select.png": "c2d1e9d5496ab50675f6f4b56e48f49b89e02d53e3ecea16de80da9ae4936866",
+        "native-calendar-vega-dark-single-select.png": "fd7c6a569b2391a671e3535e940dc6f7b0d1264297ef78c1392c5dc5fee09d15"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ],
+        [
+          116,
+          232
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-single",
+      "phase": "next-month-key",
+      "sha256": {
+        "browser-calendar-vega-dark-single-next-month-key.png": "7e89316146b3debda6fd10e20aaa86f650c4a477b8f2b6da7b6ec8e48861cd0b",
+        "native-calendar-vega-dark-single-next-month-key.png": "b9281be4939861000e1bd7ca6fa38fc20d7638945564067e4f17bca4b406bd2a"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-range",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-dark-range-initial.png": "cdd27cc65b98db8961158e4c8608653b156dc7a398fe5487c49d8f2f2bcb877a",
+        "native-calendar-vega-dark-range-initial.png": "a30bb456c1ad44f0cb2494e7fd88ad89dc13deaab8150d6a78e6e80b54103343"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          152
+        ],
+        [
+          180,
+          152
+        ],
+        [
+          212,
+          152
+        ],
+        [
+          244,
+          152
+        ],
+        [
+          276,
+          152
+        ],
+        [
+          148,
+          192
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-range",
+      "phase": "complete",
+      "sha256": {
+        "browser-calendar-vega-dark-range-complete.png": "02779ec332b1bb526b652dea1ccbea883441881006fd291517ccfe0ba3a61db9",
+        "native-calendar-vega-dark-range-complete.png": "e457ee839e27bb1224758cd71200f469e00bef96166dacbf95f44f81a49fce65"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ],
+        [
+          180,
+          192
+        ],
+        [
+          212,
+          192
+        ],
+        [
+          244,
+          192
+        ],
+        [
+          276,
+          192
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-dark-rtl-initial.png": "7a74a790bdab9b1128c1126f52fb7263a9667ee2dccaa38084cfde4b07f22737",
+        "native-calendar-vega-dark-rtl-initial.png": "56218962204ca50a2d2144f1a4a69b1a8ace782a1138f7dda7e6cd177c857de6"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          212,
+          476
+        ],
+        [
+          148,
+          476
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "phase": "max-resets",
+      "sha256": {
+        "browser-calendar-vega-dark-rtl-max-resets.png": "8c7381d3b1984bf8f3dba315522c9baf0a74831b7b94b303a48d9b5582dd2915",
+        "native-calendar-vega-dark-rtl-max-resets.png": "d0312b05ec74f97e36ac5c0c3ee2f99b99f34a8235d901145dd6f77877b7b9fd"
+      },
+      "sample_points": [
+        [
+          677,
+          637
+        ],
+        [
+          180,
+          476
+        ],
+        [
+          148,
+          476
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-dropdown",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-dark-dropdown-initial.png": "5cc085a7dbf93e1748220a507174ca9765170e5f62932f093e7d44246f38325d",
+        "native-calendar-vega-dark-dropdown-initial.png": "8e2acff80ef901b9f59b053402ded41167500f201e97ae2aac34eeeb30aa7753"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ],
+        [
+          148,
+          192
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-dropdown",
+      "phase": "year",
+      "sha256": {
+        "browser-calendar-vega-dark-dropdown-year.png": "bb754883dc4a78c61471019c77a40ece13d0abfadaed2f4685c60a849fbae01a",
+        "native-calendar-vega-dark-dropdown-year.png": "5d02cde12f27e42d5f3941b3920d9e6d72f7410831ed1d73e14cc921d48830d4"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-dropdown",
+      "phase": "limit",
+      "sha256": {
+        "browser-calendar-vega-dark-dropdown-limit.png": "61a2a2a0169e872901fa189e5033c92b4b700ea45efc58d91ee4846e4a24b685",
+        "native-calendar-vega-dark-dropdown-limit.png": "15ecfd7f45c0d7440c0ebb2184cc32edfc17902d058c50ae1124bcc55a6e2987"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-static",
+      "phase": "initial",
+      "sha256": {
+        "browser-calendar-vega-dark-static-initial.png": "2fc31d1bdd8ccece12d3c02e62e2c6bb79edf006cc298c4950b3994b23d6a2a2",
+        "native-calendar-vega-dark-static-initial.png": "5ac33b0a77d4d6340a43c7fd0ee67edff8674f2d290686155bbb0340fbde30e2"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    },
+    {
+      "scene": "vega-dark-static",
+      "phase": "next",
+      "sha256": {
+        "browser-calendar-vega-dark-static-next.png": "7817630cda4d971faa26704283bd271bfeaf8e302c34c3ddc1b3586e3b8b58b1",
+        "native-calendar-vega-dark-static-next.png": "a3e5bb918bbc70e3d3e57039814f350025f207699cbaacd6c3e23ed4534763c8"
+      },
+      "sample_points": [
+        [
+          877,
+          637
+        ]
+      ],
+      "maximum_color_channel_delta": 0
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "2eb8a969f48738390440f2e09f7252ee11214c419905e2b58efe5f8fbad12a01",
+    "assets/MIT-React-Day-Picker.txt": "45d115f88e2b50de2113bafbc5e877f8e85dc9236d5d304a855ed4756f7e4439",
+    "examples/calendar.rs": "12f442d5fac8769a8dc5594d1b593854f557e83ac4d8d7cd6851fe7cc30f17aa",
+    "examples/calendar/capture.rs": "b711263a4f2f202f6576554e1f17b7ed99e44445a004ee506aba4bfca29a2fef",
+    "examples/calendar/scene.rs": "50867e5982a8737b010c6a6dd4f932ec63497aabf5a41d14f2636ecdbc43f866",
+    "reference/calendar-deps/package-lock.json": "51e3e695abad192db68f32d0d67b321b23ee887435606ee126c6017c84c4ec92",
+    "reference/calendar.html": "fc5487428bc047dfc750624cf2080f820df7adf42aa3d4c05e59b950a8d56422",
+    "reference/calendar.tsx": "3b8f600e65d019c58f487ab92491ba3bf3390cb5542cb30a0f8705dfcaa3d3cc",
+    "reference/capture-calendar.mjs": "7adcc7f72a2f76b68354ff59d8d24b411316ce12d5fc74d2a935d10c5eb51ab7",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/button.rs": "c79215f3fb12a9d7e2a7de327fe7ae821854668e018e1bba78a2bbf1bed8c05d",
+    "src/button/appearance.rs": "692eb372122afd09a20fb1948eaf45813538fd9b6e20b9cdbcf6797c0b1e8caa",
+    "src/calendar.rs": "26d6d732f45c4243506d18cd8503d3df2f032c6e5572bdf2a0e243494b1d7325",
+    "src/calendar/caption.rs": "8e0f9b77e5bc0e8217655f0dbd397d4ea805c6c7141dc6240dc49bf61b94f262",
+    "src/calendar/dates.rs": "5eb7f40871bff36567020087c3a78887ab8987f36f58b162fc13497685656e0c",
+    "src/calendar/day.rs": "fb378b192864cd48552f14b9cfb5c948760c3b6a3c480df67c5f7480a857871f",
+    "src/calendar/grid.rs": "094e8784390c8da4cd7f620417ce78499e9be76d34ee08738f9e02889013cafe",
+    "src/calendar/grid/cell.rs": "bbafda2d1e3721c9915a0f6a24cc456e09c6afa26e139cec38e324d8500643a8",
+    "src/calendar/locale.rs": "860e6733545e7a89d5296d567f2bc036ba2097009f2c35e0ff959ad017f4b8b7",
+    "src/calendar/model.rs": "36fec7696c3fead28f228d1216016789e3223c8a9a8c114e8e7c87267f761fca",
+    "src/calendar/model/focus.rs": "e3e890e0daaba8b928c30ea9b8cf6ab16147e9fc10c1970c5cada2ad0db7a11a",
+    "src/calendar/root.rs": "ae6474986e114de3cb67792155375c0df05f42ed8cf70a7297a48cb6ee862d61",
+    "src/calendar/selection.rs": "24fef41736f5c7e5054db6ea8f45df999878c7f1a66c1d550155b8673f1a234c",
+    "src/calendar/tests.rs": "0f451f0cf8ae5bc87f8ff1d3e537373a635b7541e00ef756f32e6251a1ddd67a",
+    "src/native_select/root.rs": "4bbd646cb0dd1feb2ba8a5e916e7d7538e1b924c50d8aa67f7901b4f96fe7756",
+    "tools/compare_calendar.py": "fb26accb2de09a50664028ad3f1edcc0935b82f8dbe70880e1e1426a88646340",
+    "upstream/base/calendar.tsx": "0a492edf3888b88a5505786c48165159285cfde7e6c52eb5e4c2fdc44b09ba21",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  }
+}

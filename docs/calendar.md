@@ -1,0 +1,96 @@
+# Native Calendar
+
+Calendar and CalendarDayButton are native gfx_ui components. Add their sources to a Rust
+project with `cargo gfx-ui-shadcn add calendar`. Calendar accepts a live month, a live
+selection, a typed date matcher and a locale. The default locale formats Gregorian
+dates in English. An application can supply its own captions, day names, labels and
+week rules. [Pinned shadcn source](../upstream/base/calendar.tsx) ·
+[DayPicker documentation](https://daypicker.dev/docs/selection-modes)
+
+```rust
+use gfx_ui_shadcn::calendar::{CalendarDate, CalendarEvents, CalendarMode, CalendarProps, CalendarState};
+
+let october: CalendarDate = "2025-10-01".parse()?;
+let state = CalendarState::new(october);
+calendar.configure(
+    ctx,
+    &theme,
+    &state,
+    CalendarProps {
+        mode: CalendarMode::Range { required: false, min: 2, max: Some(14), exclude_disabled: true },
+        number_of_months: 2,
+        show_week_number: true,
+        ..Default::default()
+    },
+    CalendarEvents::default(),
+)?;
+```
+
+Dates use Jiff civil days. The optional time zone resolves today's date. Month navigation,
+range lengths and selection operate on dates across DST changes. A controlled source
+publishes through `CalendarState::controlled_month` or `controlled_selection`; the
+corresponding event reports the proposal. [Jiff civil dates](https://docs.rs/jiff/0.2.38/jiff/civil/struct.Date.html)
+
+## Native contracts
+
+- Month navigation updates retained day slots. Native focus tracks the civil day
+  separately from its slot. Keyboard navigation preserves the focused day across
+  selection and transfers focus when the target moves. External month changes clear
+  focus when its date leaves the grid. A root focus check runs after committed layout
+  when availability or month changes require it.
+- The frame reads the viewport before layout, including the first frame, and switches
+  from stacked months to a row at 768 px. Absolute previous and next buttons paint
+  above the caption. The space between them passes pointer targeting to the caption.
+- Hidden dates preserve their grid space. Their content and accessible targets are
+  absent. Empty weeks and optional rows are removed from layout and semantics.
+- Day buttons reuse the Button's native activation and Motion. A reactive
+  `ButtonStyle` supplies selected, range and focus colors to the same paint binding.
+  The dropdown trigger uses NativeSelect's own keyboard, pointer, option and popup
+  model. Its calendar caption supplies the text and chevron.
+
+## Comparison
+
+The pinned wrapper uses React DayPicker 9.8.1. The fixture installs the exact locked
+date packages separately from the Rust library. Compare Nova and Vega in light and
+dark themes on Windows DX12 and Chromium with `tools/compare_calendar.py`.
+
+```powershell
+npm ci --prefix reference/calendar-deps --legacy-peer-deps
+node reference/capture-calendar.mjs
+cargo build --release --locked --example calendar --features dx12
+$env:SHADCN_CAPTURE = '1'
+foreach ($style in @('nova', 'vega')) {
+    $env:SHADCN_STYLE = $style
+    foreach ($mode in @('light', 'dark')) {
+        $env:SHADCN_MODE = $mode
+        foreach ($case in @('single', 'range', 'rtl', 'dropdown', 'static')) {
+            $env:SHADCN_CASE = $case
+            & target/release/examples/calendar.exe
+            if ($LASTEXITCODE -ne 0) { throw "Calendar capture failed" }
+        }
+    }
+}
+python tools/compare_calendar.py
+```
+
+The comparison checks date cells, selected and disabled states, names, navigation and
+selection events, actual dropdown option order and availability, keyboard focus, and
+layout. The 20 scenes cover 100 states and 12,492 measured bounds. The largest
+ordinary geometry difference was 0.017578 px. Static cell geometry differed by up to
+2.84375 px. Sampled surface colors matched across 48 pairs of screenshots, and the
+initial arrows pointed in the same directions. The report retains source and image hashes. [Comparison report](calendar-native.json)
+
+The pinned DayButton updates DayPicker's logical focus but drops its DOM ref. The
+browser test records both, then focuses the logical target before exercising Enter.
+Native navigation transfers actual focus and keeps it through a selection update.
+Native keyboard focus also remains visible on a month or year dropdown. The installed
+browser dropdown class resolves to a borderless 20 px trigger with an invisible input.
+
+Static day boxes use native flex sizing with their text line boxes. Their intrinsic
+width and height can differ slightly from Chromium. Interactive day and grid geometry
+is compared separately. Arbitrary replacement
+parts and date adapters, exact AfterCaption tab order, month transition animation, touch
+and other platforms remain open in the full parity audit.
+
+![Native Nova Calendar range](screenshots/native-calendar-nova-dark-range-complete.png)
+![Pinned browser Nova Calendar range](screenshots/browser-calendar-nova-dark-range-complete.png)

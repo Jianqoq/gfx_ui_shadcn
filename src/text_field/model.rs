@@ -217,6 +217,7 @@ impl Editor {
         ctx: &mut gfx_ui::build::BuildContext,
         key: &gfx_ui::input::Key,
         modifiers: gfx_ui::input::ModifiersState,
+        repeat: bool,
     ) -> anyhow::Result<bool> {
         let Some(handler) = &self.events.on_key_down else {
             return Ok(false);
@@ -229,6 +230,7 @@ impl Editor {
                 key,
                 modifiers,
                 composing: self.composing(),
+                repeat,
                 value: &value,
                 selection: self.handle.selection().get(),
             },

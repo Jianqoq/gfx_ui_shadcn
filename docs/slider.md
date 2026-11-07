@@ -1,10 +1,11 @@
 # Slider: native parts, controller and source oracles
 
 The pinned official Slider exports one wrapper. It uses Base UI Root/Control/Track/Indicator/Thumb
-with edge-aligned thumbs and the installed Nova/Vega recipes. The port is in_progress, with no
-native_module entry and no source-install eligibility. Numeric semantics and retained
-native Root/Control/Track/Indicator/Thumb parts are implemented. Full native window interaction,
-form and raster acceptance are still required. The registry deliberately remains gated.
+with edge-aligned thumbs and the installed Nova/Vega recipes. The native module is `src/slider.rs`
+and the CLI can install its source and required dependencies. Installation is distinct from
+verification: the port remains `in_progress`. Numeric semantics, retained native parts, pointer
+transactions and form projection have bounded evidence. Locale/format, full Field interaction,
+raster/motion and high-DPI acceptance still need completion.
 
 ## Authoritative evidence
 
@@ -114,11 +115,66 @@ Controlled values, cancellation/reentrancy, owner retirement, field/form behavio
 locale/value text, hidden-input step sanitization versus ARIA raw values, thumb-count changes,
 custom sizing, motion and high-DPI rendering need native
 semantic tests and actual-window comparison against the recorded source. Numeric success alone
-must not mark the component verified or unlock source installation.
+must not mark the component verified. Source-install support is checked separately by the copied-source
+consumer; it is not a whole-component fidelity claim.
 
 The Base UI attribution is preserved in `upstream/LICENSE.base-ui`; its relevant numeric source
-headers also identify that origin. Source installation must preserve this license when the
-completed Slider becomes eligible. No legacy gfx_components implementation is used.
+headers also identify that origin. Source installation preserves this license. No legacy
+gfx_components implementation is used.
+
+## Signed zero and the numeric boundary
+
+The official clamp is `Math.max(min, Math.min(value, max))`. Rust's floating-point min/max
+do not implement its NaN and signed-zero rules. A failed-first retained-tree regression found
+that raw `+0` with a `-0` lower bound became `-0`, before any model or accessibility writeback.
+The shared numeric clamp now propagates NaN and chooses ECMAScript's zero sign at each operation.
+Its max-first/min-last order remains intact. Finite public property validation is unchanged.
+
+`tests/slider_zero.rs` checks both zero signs against each domain edge, the actual numeric thumb
+metadata and unchanged authored properties. Arrays still bypass scalar clamping, preserve their
+zero signs and update the existing thumb nodes without remounting. A private regression covers
+NaN arguments, infinite intermediates and inverted neighbouring bounds.
+
+## Readable values and locale evidence
+
+The published SDK `99dbb6b8776418bef8e82731a4f3b1bdb7f00515` adds independent
+`semantic_value_text` / `SemanticsHandle::set_value_text` metadata. Native range controls can keep
+their raw numeric value, range and actions while exposing readable value text. Clearing that
+text is distinct from an explicitly empty string. This is the required accessibility seam;
+it does not implement Slider locale/format by itself.
+
+`reference/capture-slider-value-text.mjs` runs the unmodified installed official wrapper.
+The frozen source-only oracle has 55 configurations in four Nova/Vega light/dark profiles:
+220 scenes / 1,028 states. It covers scalar/array/empty values, signed zero, decimal/currency/unit
+formatting, locale and numbering systems, precision/sign/rounding options and actual invalid
+configuration errors. Live updates preserve input identity, raw f64 bits, submitted values,
+focus and geometry, with no value-change callbacks from formatting.
+
+The pinned source keeps format options in `useValueAsRef`, whose current value updates in a
+layout effect. A prop-only render therefore reads the previous format options. The recorded
+`format` phase can still expose the old text; `clear` can expose the preceding currency options.
+Some initially unused invalid locales first throw when those previous options are consumed.
+The recorder observes actual inputs and errors; it does not prevalidate unused options with
+an independent formatter. Those results are preserved as source facts.
+
+Native Slider locale/format and these live formatting transitions remain unimplemented.
+The source-only file is integrity-checked supporting evidence, not a native visual capture or
+a reason to promote Slider's registry status. The signed-zero/readable-value foundation gate
+passes 1,158 component workspace Release tests in 104 suites, with five existing ignores,
+including the independent copied-source consumer. Documentation tests, formatting and strict
+workspace/all-target Release Clippy pass. The SDK's independent readable-value tests are
+included in its separate 1,751-test Release gate.
+
+```shell
+node reference/capture-slider-value-text.mjs
+cargo test --release --locked --features dx12 --test slider_zero
+```
+
+## Historical validation checkpoints
+
+The following sections retain evidence and status at each recorded revision. Older statements
+about source-install eligibility and test totals describe that checkpoint, not the current
+installation contract above. Captures retain their original scope and unresolved differences.
 
 ## Recorded foundation validation
 

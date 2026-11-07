@@ -1,0 +1,960 @@
+{
+  "chart_cases": 56,
+  "image_pairs": 112,
+  "largest_logical_box_delta": 0.5,
+  "largest_mean_channel_delta": 1.19303,
+  "cases": [
+    {
+      "profile": "nova-light-360",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.33612,
+        "fraction_over_32": 0.005966
+      },
+      "hover": {
+        "mean_channel_delta": 0.649,
+        "fraction_over_32": 0.010447
+      }
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.32086,
+        "fraction_over_32": 0.0059
+      },
+      "hover": {
+        "mean_channel_delta": 0.64014,
+        "fraction_over_32": 0.010501
+      }
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.4624,
+        "fraction_over_32": 0.008472
+      },
+      "hover": {
+        "mean_channel_delta": 0.80805,
+        "fraction_over_32": 0.012977
+      }
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.34786,
+        "fraction_over_32": 0.005815
+      },
+      "hover": {
+        "mean_channel_delta": 0.68355,
+        "fraction_over_32": 0.010374
+      }
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 7.62939453125e-06
+      },
+      "idle": {
+        "mean_channel_delta": 0.041,
+        "fraction_over_32": 1.8e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.29266,
+        "fraction_over_32": 0.003587
+      }
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.17152,
+        "fraction_over_32": 0.003563
+      },
+      "hover": {
+        "mean_channel_delta": 0.34974,
+        "fraction_over_32": 0.006099
+      }
+    },
+    {
+      "profile": "nova-light-360",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.07254,
+        "fraction_over_32": 5.4e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.25015,
+        "fraction_over_32": 0.002319
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.17456,
+        "fraction_over_32": 0.00314
+      },
+      "hover": {
+        "mean_channel_delta": 0.39392,
+        "fraction_over_32": 0.005913
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.16649,
+        "fraction_over_32": 0.00309
+      },
+      "hover": {
+        "mean_channel_delta": 0.38253,
+        "fraction_over_32": 0.005807
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.27824,
+        "fraction_over_32": 0.004438
+      },
+      "hover": {
+        "mean_channel_delta": 0.45169,
+        "fraction_over_32": 0.006767
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.21024,
+        "fraction_over_32": 0.002994
+      },
+      "hover": {
+        "mean_channel_delta": 0.39165,
+        "fraction_over_32": 0.005304
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 3.0517578125e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.04379,
+        "fraction_over_32": 3.1e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.19045,
+        "fraction_over_32": 0.002019
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.10122,
+        "fraction_over_32": 0.001593
+      },
+      "hover": {
+        "mean_channel_delta": 0.18715,
+        "fraction_over_32": 0.002944
+      }
+    },
+    {
+      "profile": "nova-light-700",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.45513,
+        "fraction_over_32": 7.8e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.52415,
+        "fraction_over_32": 0.001047
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.30438,
+        "fraction_over_32": 0.004909
+      },
+      "hover": {
+        "mean_channel_delta": 0.64264,
+        "fraction_over_32": 0.009656
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.26919,
+        "fraction_over_32": 0.00445
+      },
+      "hover": {
+        "mean_channel_delta": 0.60882,
+        "fraction_over_32": 0.009245
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.39823,
+        "fraction_over_32": 0.006401
+      },
+      "hover": {
+        "mean_channel_delta": 0.76138,
+        "fraction_over_32": 0.01131
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.41996,
+        "fraction_over_32": 0.004457
+      },
+      "hover": {
+        "mean_channel_delta": 0.75887,
+        "fraction_over_32": 0.009245
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 7.62939453125e-06
+      },
+      "idle": {
+        "mean_channel_delta": 0.03366,
+        "fraction_over_32": 3e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.31154,
+        "fraction_over_32": 0.003895
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.16579,
+        "fraction_over_32": 0.003424
+      },
+      "hover": {
+        "mean_channel_delta": 0.38511,
+        "fraction_over_32": 0.006371
+      }
+    },
+    {
+      "profile": "nova-dark-360",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.05854,
+        "fraction_over_32": 6e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.25799,
+        "fraction_over_32": 0.002615
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.16112,
+        "fraction_over_32": 0.002481
+      },
+      "hover": {
+        "mean_channel_delta": 0.38464,
+        "fraction_over_32": 0.005342
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.14308,
+        "fraction_over_32": 0.00228
+      },
+      "hover": {
+        "mean_channel_delta": 0.3707,
+        "fraction_over_32": 0.005146
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.28029,
+        "fraction_over_32": 0.003913
+      },
+      "hover": {
+        "mean_channel_delta": 0.46166,
+        "fraction_over_32": 0.006398
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.54049,
+        "fraction_over_32": 0.002376
+      },
+      "hover": {
+        "mean_channel_delta": 0.69659,
+        "fraction_over_32": 0.00487
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 3.0517578125e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.03661,
+        "fraction_over_32": 4.7e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.23198,
+        "fraction_over_32": 0.002429
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.10064,
+        "fraction_over_32": 0.001472
+      },
+      "hover": {
+        "mean_channel_delta": 0.20983,
+        "fraction_over_32": 0.00305
+      }
+    },
+    {
+      "profile": "nova-dark-700",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 1.1387,
+        "fraction_over_32": 7.8e-05
+      },
+      "hover": {
+        "mean_channel_delta": 1.19303,
+        "fraction_over_32": 0.001165
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.33612,
+        "fraction_over_32": 0.005966
+      },
+      "hover": {
+        "mean_channel_delta": 0.649,
+        "fraction_over_32": 0.010447
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.32086,
+        "fraction_over_32": 0.0059
+      },
+      "hover": {
+        "mean_channel_delta": 0.64014,
+        "fraction_over_32": 0.010501
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.4624,
+        "fraction_over_32": 0.008472
+      },
+      "hover": {
+        "mean_channel_delta": 0.80805,
+        "fraction_over_32": 0.012977
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.34786,
+        "fraction_over_32": 0.005815
+      },
+      "hover": {
+        "mean_channel_delta": 0.68355,
+        "fraction_over_32": 0.010374
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 7.62939453125e-06
+      },
+      "idle": {
+        "mean_channel_delta": 0.041,
+        "fraction_over_32": 1.8e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.29266,
+        "fraction_over_32": 0.003587
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.17152,
+        "fraction_over_32": 0.003563
+      },
+      "hover": {
+        "mean_channel_delta": 0.34974,
+        "fraction_over_32": 0.006099
+      }
+    },
+    {
+      "profile": "vega-light-360",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.07254,
+        "fraction_over_32": 5.4e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.25015,
+        "fraction_over_32": 0.002319
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.17456,
+        "fraction_over_32": 0.00314
+      },
+      "hover": {
+        "mean_channel_delta": 0.39392,
+        "fraction_over_32": 0.005913
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.16649,
+        "fraction_over_32": 0.00309
+      },
+      "hover": {
+        "mean_channel_delta": 0.38253,
+        "fraction_over_32": 0.005807
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.27824,
+        "fraction_over_32": 0.004438
+      },
+      "hover": {
+        "mean_channel_delta": 0.45169,
+        "fraction_over_32": 0.006767
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.21024,
+        "fraction_over_32": 0.002994
+      },
+      "hover": {
+        "mean_channel_delta": 0.39165,
+        "fraction_over_32": 0.005304
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 3.0517578125e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.04379,
+        "fraction_over_32": 3.1e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.19045,
+        "fraction_over_32": 0.002019
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.10122,
+        "fraction_over_32": 0.001593
+      },
+      "hover": {
+        "mean_channel_delta": 0.18715,
+        "fraction_over_32": 0.002944
+      }
+    },
+    {
+      "profile": "vega-light-700",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.45513,
+        "fraction_over_32": 7.8e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.52415,
+        "fraction_over_32": 0.001047
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.30438,
+        "fraction_over_32": 0.004909
+      },
+      "hover": {
+        "mean_channel_delta": 0.64264,
+        "fraction_over_32": 0.009656
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.26919,
+        "fraction_over_32": 0.00445
+      },
+      "hover": {
+        "mean_channel_delta": 0.60882,
+        "fraction_over_32": 0.009245
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.39823,
+        "fraction_over_32": 0.006401
+      },
+      "hover": {
+        "mean_channel_delta": 0.76138,
+        "fraction_over_32": 0.01131
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.5,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.41996,
+        "fraction_over_32": 0.004457
+      },
+      "hover": {
+        "mean_channel_delta": 0.75887,
+        "fraction_over_32": 0.009245
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 7.62939453125e-06
+      },
+      "idle": {
+        "mean_channel_delta": 0.03366,
+        "fraction_over_32": 3e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.31154,
+        "fraction_over_32": 0.003895
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.16579,
+        "fraction_over_32": 0.003424
+      },
+      "hover": {
+        "mean_channel_delta": 0.38511,
+        "fraction_over_32": 0.006371
+      }
+    },
+    {
+      "profile": "vega-dark-360",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 1.52587890625e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.05854,
+        "fraction_over_32": 6e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.25799,
+        "fraction_over_32": 0.002615
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "bar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.16112,
+        "fraction_over_32": 0.002481
+      },
+      "hover": {
+        "mean_channel_delta": 0.38464,
+        "fraction_over_32": 0.005342
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "stack",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.14308,
+        "fraction_over_32": 0.00228
+      },
+      "hover": {
+        "mean_channel_delta": 0.3707,
+        "fraction_over_32": 0.005146
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "line",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.28029,
+        "fraction_over_32": 0.003913
+      },
+      "hover": {
+        "mean_channel_delta": 0.46166,
+        "fraction_over_32": 0.006398
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "area",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.25,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.54049,
+        "fraction_over_32": 0.002376
+      },
+      "hover": {
+        "mean_channel_delta": 0.69659,
+        "fraction_over_32": 0.00487
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "pie",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 3.0517578125e-05
+      },
+      "idle": {
+        "mean_channel_delta": 0.03661,
+        "fraction_over_32": 4.7e-05
+      },
+      "hover": {
+        "mean_channel_delta": 0.23198,
+        "fraction_over_32": 0.002429
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "radar",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 0.10064,
+        "fraction_over_32": 0.001472
+      },
+      "hover": {
+        "mean_channel_delta": 0.20983,
+        "fraction_over_32": 0.00305
+      }
+    },
+    {
+      "profile": "vega-dark-700",
+      "kind": "radial",
+      "max_box_delta": {
+        "chart": 0.0,
+        "legend": 0.0,
+        "tooltip": 0.0
+      },
+      "idle": {
+        "mean_channel_delta": 1.1387,
+        "fraction_over_32": 7.8e-05
+      },
+      "hover": {
+        "mean_channel_delta": 1.19303,
+        "fraction_over_32": 0.001165
+      }
+    }
+  ]
+}

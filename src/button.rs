@@ -95,6 +95,13 @@ pub struct Button {
 }
 impl Button {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        // A CSS focus ring has no hit node; keep glyphs and the real button as input targets.
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        ctx.provide_text_selection_host(
+            self.root.id(),
+            Some(gfx_ui::elements::TextSelectionHost::Button),
+        )?;
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.input_group = Some(crate::input_group_context::Part::new(
@@ -188,6 +195,14 @@ impl Button {
         ctx.validate_owner(self.id())?;
         let size = props.size;
         let composed = matches!(appearance, Appearance::Composed(_));
+        let custom_colors = match &appearance {
+            Appearance::Custom(style) => style.color_dependencies(),
+            _ => Vec::new(),
+        };
+        let custom_metrics = match &appearance {
+            Appearance::Custom(style) => style.metrics_dependencies(),
+            _ => Vec::new(),
+        };
         let color_style = appearance.clone();
         let actual_focus = StateCell::new(ctx.scene.is_focused(self.id()));
         let map_colors =
@@ -314,7 +329,9 @@ impl Button {
                 invalid.dependency(),
                 expanded.dependency(),
                 actual_focus.dependency(),
-            ],
+            ]
+            .into_iter()
+            .chain(custom_colors),
             move || {
                 map_colors(
                     tokens.get_val(),
@@ -373,9 +390,13 @@ impl Button {
         let style = theme.style.clone();
         let reporter = custom_layout.then(|| ctx.error_reporter());
         let last = Cell::new(initial_layout);
-        let metrics = self
-            .bindings
-            .cell([tokens.dependency(), style.dependency()], move || {
+        // Geometry previously listened only to the theme. Application-owned metric sources
+        // must participate here; subscribing them to colors left layout stale or reshaped on hover.
+        let metrics = self.bindings.cell(
+            [tokens.dependency(), style.dependency()]
+                .into_iter()
+                .chain(custom_metrics),
+            move || {
                 let next = map_layout(style.get_val(), tokens.get_val().radius);
                 if let Some(reporter) = &reporter {
                     // Reject malformed live geometry before it reaches Taffy. Preserve the
@@ -388,7 +409,8 @@ impl Button {
                     last.set(next);
                 }
                 next
-            });
+            },
+        );
         let metric = |pick: fn(ButtonLayout) -> f32| {
             let m = metrics.clone();
             self.bindings

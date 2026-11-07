@@ -113,7 +113,6 @@ pub fn configure_case(
         let size = run["size"].as_f64().map(|value| value as f32);
         span.style = TextSpanStyle {
             font_size: size,
-            line_height: size.map(|size| size * 1.5),
             weight: run["weight"].as_u64().map(|value| TextWeight(value as u16)),
             color: run["color"]
                 .as_str()

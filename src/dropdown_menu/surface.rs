@@ -1,0 +1,612 @@
+use super::{
+    AnchorRect, DropdownMenuContext, DropdownMenuStatus, Placement, Position, Side,
+    model::MenuRecipe,
+};
+use crate::{
+    anchored::Collision,
+    anchored_view::{AnchoredContentProps, AnchoredLayout},
+    dialog::{DialogContext, PopupSurface, SurfaceSources},
+    direction::Direction,
+    native_alias::native_alias,
+    style::Style,
+    theme::{Theme, alpha},
+};
+use gfx_ui::{
+    Brush, Color,
+    build::{BuildContext, Widget, WidgetTraceNode},
+    elements::{DynChildren, Rect},
+    ids::ElementId,
+    interaction::component_event::DismissSource,
+    layout::StyleExt,
+    lib::{
+        peniko::kurbo::Affine,
+        taffy::{Dimension, LengthPercentageAuto, Overflow},
+    },
+    macros::{WidgetTrace, component},
+    prelude::*,
+    props::{BorderRadius, RectShadow, RectShadowLayer},
+    scene::scene_ctx::SceneCtx,
+    semantics::{SemanticOrientation, SemanticRole},
+    text::TextStyle,
+    var::StateCell,
+};
+use std::{cell::Cell, rc::Rc};
+
+#[derive(Clone)]
+pub(crate) struct SurfaceConfig {
+    pub menu: DropdownMenuContext,
+    pub nested: bool,
+    pub(super) recipe: MenuRecipe,
+    pub translucent: Option<StateCell<bool>>,
+    pub position: StateCell<Position>,
+    pub viewport: StateCell<Option<(f32, f32)>>,
+    pub layout_direction: StateCell<Direction>,
+}
+impl SurfaceConfig {
+    fn collision(&self) -> Collision {
+        match (self.recipe, self.nested) {
+            (MenuRecipe::Context | MenuRecipe::Menubar, true) => Collision::Popup,
+            (MenuRecipe::Context, false) => Collision::ContextMenu,
+            _ => Collision::Dropdown,
+        }
+    }
+}
+
+#[component(hierarchy:root {popup {viewport {scroller {body}}}})]
+struct Surface<C: Widget + StyleExt + 'static> {
+    #[child]
+    root: Rect,
+    #[child]
+    #[portal]
+    #[view_transform]
+    #[opacity]
+    popup: Rect,
+    #[child]
+    viewport: Rect,
+    #[child]
+    #[view_transform]
+    scroller: Rect,
+    #[child]
+    body: C,
+}
+
+#[derive(Default)]
+struct Scroll {
+    metrics: Cell<(f32, f32)>,
+    offset: Cell<f32>,
+    matrix: StateCell<Affine>,
+}
+impl Scroll {
+    fn set(&self, value: f32) -> f32 {
+        let (content, viewport) = self.metrics.get();
+        let next = value.clamp(0.0, (content - viewport).max(0.0));
+        let previous = self.offset.replace(next);
+        if next != previous {
+            self.matrix
+                .set_if_changed(Affine::translate((0.0, -f64::from(next))));
+        }
+        next - previous
+    }
+    fn move_by(&self, delta: f32) -> f32 {
+        self.set(self.offset.get() + delta)
+    }
+    fn reveal(&self, top: f32, height: f32) {
+        let offset = self.offset.get();
+        let bottom = top + height;
+        let viewport = self.metrics.get().1;
+        if top < offset || height >= viewport {
+            self.set(top);
+        } else if bottom > offset + viewport {
+            self.set(bottom - viewport);
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
+struct Fit {
+    anchor: AnchorRect,
+    viewport: (f32, f32),
+    natural: (f32, f32),
+    position: Position,
+    direction: Direction,
+    flow: Direction,
+    collision: Collision,
+}
+impl Fit {
+    fn height(self) -> anyhow::Result<f32> {
+        let Self {
+            anchor,
+            viewport,
+            natural,
+            position,
+            direction,
+            flow,
+            collision,
+        } = self;
+        if collision == Collision::ContextMenu {
+            let bias = if position.side.vertical() { 1.0 } else { 0.0 };
+            return Ok((viewport.1 - 10.0 - bias).max(0.0));
+        }
+        let placement = collision
+            .resolve_without_arrow(
+                anchor,
+                (natural.0.into(), natural.1.into()),
+                (viewport.0.into(), viewport.1.into()),
+                position,
+                direction,
+                flow,
+            )?
+            .placement;
+        let height = match placement.side {
+            Side::Top => anchor.y - position.side_offset - 5.0,
+            Side::Bottom => {
+                f64::from(viewport.1) - anchor.y - anchor.height - position.side_offset - 5.0
+            }
+            _ => f64::from(viewport.1) - 10.0,
+        };
+        Ok(height.max(0.0) as f32)
+    }
+}
+
+/// A native portal with a typed retained body. Width, clipping and positioning follow the
+/// measured anchor and viewport without rebuilding rows.
+#[derive(WidgetTrace)]
+pub struct DropdownMenuContent<C: Widget + StyleExt + 'static = DynChildren> {
+    #[widget_trace]
+    inner: Box<Surface<C>>,
+    layout: AnchoredLayout,
+    scroll: Rc<Scroll>,
+    max_height: StateCell<LengthPercentageAuto>,
+    fit: Option<Fit>,
+    last_focused: Option<ElementId>,
+    config: Option<SurfaceConfig>,
+    anchor: Option<StateCell<Option<AnchorRect>>>,
+}
+/// A submenu uses the same portal parts with a separate, intrinsic-width recipe.
+pub type DropdownMenuSubContent<C = DynChildren> = DropdownMenuContent<C>;
+
+impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
+    fn build_content(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
+        let mut inner = Surface::<C>::build(ctx)?;
+        let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
+        let scroll = Rc::new(Scroll::default());
+        let max_height = StateCell::new(LengthPercentageAuto::auto());
+        inner
+            .root
+            .position(absolute())
+            .inset_left(px(0.0))
+            .inset_top(px(0.0))
+            .width(px(0.0))
+            .height(px(0.0))
+            .overflow_x(Overflow::Clip)
+            .overflow_y(Overflow::Clip)
+            .color(Color::TRANSPARENT);
+        inner
+            .popup
+            .position(absolute())
+            .inset_left(px(0.0))
+            .inset_top(px(0.0))
+            .flex_direction(flex_column())
+            .translate(&layout.matrix())
+            .semantic_role(SemanticRole::Menu)
+            .semantic_orientation(SemanticOrientation::Vertical);
+        inner
+            .viewport
+            .flex_direction(flex_column())
+            .min_height(px(0.0))
+            .max_height(&max_height)
+            .overflow_x(Overflow::Hidden)
+            .overflow_y(Overflow::Scroll)
+            .clip_children(true)
+            .semantic_clips_children(true)
+            .color(Color::TRANSPARENT);
+        inner
+            .scroller
+            .flex_direction(flex_column())
+            .flex_shrink(0.0)
+            .color(Color::TRANSPARENT)
+            .translate(&scroll.matrix);
+        inner.body.flex_direction(flex_column()).pad(px(4.0));
+        let motion = scroll.clone();
+        inner.viewport.on_wheel(ctx, move |e| {
+            if !e.event.modifiers.control_key() {
+                let (_, y) = e.remaining_delta();
+                e.consume_delta(0.0, -motion.move_by(-y * 40.0) / 40.0);
+            }
+            Ok(())
+        });
+        let motion = scroll.clone();
+        inner.viewport.on_scroll_by(ctx, move |e| {
+            let (_, y) = e.remaining_delta();
+            e.consume_delta(0.0, -motion.move_by(-y));
+            Ok(())
+        });
+        inner.popup.interaction_handle().set_focus_target(true);
+        inner.popup.interaction_handle().set_tab_stop(false);
+        Ok(Box::new(Self {
+            inner,
+            layout,
+            scroll,
+            max_height,
+            fit: None,
+            last_focused: None,
+            config: None,
+            anchor: None,
+        }))
+    }
+    pub fn body_mut(&mut self) -> &mut Box<C> {
+        &mut self.inner.body
+    }
+    pub fn surface_mut(&mut self) -> &mut Rect {
+        self.inner.popup.as_mut()
+    }
+    pub fn popup_id(&self) -> ElementId {
+        self.inner.popup.id()
+    }
+    pub fn placement(&self) -> StateCell<Option<Placement>> {
+        self.layout.accepted.clone()
+    }
+    fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.layout.prepare(ctx)?;
+        self.inner.before_compute_layout(ctx, visible)
+    }
+    fn measured(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
+        let Some(config) = self.config.as_ref() else {
+            return Ok(false);
+        };
+        let Some(model) = config.menu.model() else {
+            return Ok(false);
+        };
+        let mut changed = self.layout.measure(ctx, self.inner.popup.as_ref())?;
+        let natural = self.inner.body.get_base().get_size();
+        let height = self.inner.viewport.get_base().get_size().1;
+        let build = ctx.build_context();
+        if let Some(anchor) = self.anchor.as_ref().and_then(StateCell::get_val) {
+            let fit = Fit {
+                anchor,
+                viewport: config
+                    .viewport
+                    .get_val()
+                    .or_else(|| build.viewport_size())
+                    .unwrap_or((960.0, 720.0)),
+                natural,
+                position: config.position.get_val(),
+                direction: self.layout.direction().get_val(),
+                flow: config.layout_direction.get_val(),
+                collision: config.collision(),
+            };
+            if self.fit != Some(fit) {
+                self.max_height
+                    .set_if_changed(LengthPercentageAuto::length(fit.height()?));
+                self.fit = Some(fit);
+            }
+        }
+        self.scroll.metrics.set((natural.1, height));
+        changed |= self.scroll.set(self.scroll.offset.get()) != 0.0;
+        let focused = build.focused_element().filter(|id| model.is_row(*id));
+        if self.last_focused != focused {
+            self.last_focused = focused;
+            if let Some(id) = focused {
+                changed |= self.reveal(ctx, id)?;
+            }
+        }
+        if let Some(edge) = model.entry.get()
+            && matches!(
+                config.menu.status(),
+                DropdownMenuStatus::Entering | DropdownMenuStatus::Open
+            )
+        {
+            let target = model.focus_edge(&ctx.build_context(), edge)?;
+            if let Some(id) = target
+                && ctx.request_focus(id, edge != super::model::EntryFocus::Popup)
+            {
+                if model.is_row(id) {
+                    changed |= self.reveal(ctx, id)?;
+                }
+                model.entry.set(None);
+            }
+        }
+        Ok(changed)
+    }
+    fn reveal(&self, ctx: &SceneCtx, id: ElementId) -> anyhow::Result<bool> {
+        let mut top = 0.0;
+        let old = self.scroll.offset.get();
+        for node in ctx.tree.node(id)?.ancestors() {
+            if node.id() == self.inner.viewport.id() {
+                self.scroll.reveal(top, ctx.tree.layout(id)?.size.height);
+                break;
+            }
+            top += ctx.tree.layout(node.id())?.location.y;
+        }
+        Ok(old != self.scroll.offset.get())
+    }
+    fn projected(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
+        self.layout.project(self.inner.popup.as_ref());
+        Ok(())
+    }
+    fn hit(
+        &self,
+        out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        point: (f32, f32),
+        clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
+    ) -> gfx_ui::errors::Result<bool> {
+        self.inner.hit_test(out, point, clip)
+    }
+    fn portal_hit(
+        &self,
+        out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
+        point: (f32, f32),
+    ) -> gfx_ui::errors::Result<bool> {
+        if self.config.as_ref().is_some_and(|c| c.menu.is_open()) {
+            self.inner.hit_test_portals(out, point)
+        } else {
+            Ok(false)
+        }
+    }
+}
+native_alias!([<C:Widget+StyleExt+'static>] DropdownMenuContent<C> => Surface<C>,
+    build:DropdownMenuContent::build_content,before:DropdownMenuContent::before,hit:DropdownMenuContent::hit,
+    after:DropdownMenuContent::measured,projected:DropdownMenuContent::projected,portal_hit:DropdownMenuContent::portal_hit);
+
+impl DropdownMenuContent<DynChildren> {
+    pub fn body(&self) -> gfx_ui::elements::DynChildrenHandle {
+        self.inner.body.handle()
+    }
+}
+impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for DropdownMenuContent<C> {
+    type Config = SurfaceConfig;
+
+    fn configure_surface(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &DialogContext,
+        sources: SurfaceSources<'_>,
+        config: &SurfaceConfig,
+    ) -> gfx_ui::errors::Result<()> {
+        self.layout.set_collision(config.collision());
+        self.layout.configure(
+            ctx,
+            self.inner.root.as_mut(),
+            self.inner.popup.as_mut(),
+            AnchoredContentProps {
+                anchor: sources.anchor,
+                position: config.position.get_val(),
+                position_source: Some(&config.position),
+                progress: Some(sources.progress),
+                viewport: None,
+                layout_direction: Some(&config.layout_direction),
+            },
+            (0.0, 0.0),
+            Some(&config.viewport),
+        )?;
+        let b = &self.layout.bindings;
+        let model = config.menu.validate(ctx)?;
+        let id = self.popup_id();
+        model.bind_popup(id, b);
+        self.config = Some(config.clone());
+        self.anchor = Some(sources.anchor.clone());
+        let popup = &mut self.inner.popup;
+        let nested = config.nested;
+        if config.recipe == MenuRecipe::Context || nested {
+            popup
+                .width(Dimension::auto())
+                .min_width(px(match config.recipe {
+                    MenuRecipe::Dropdown => 96.0,
+                    MenuRecipe::Context => 144.0,
+                    MenuRecipe::Menubar => 128.0,
+                }));
+        } else {
+            let minimum = if config.recipe == MenuRecipe::Menubar {
+                144.0
+            } else {
+                128.0
+            };
+            let anchor = sources.anchor.clone();
+            popup.width(&b.cell([anchor.dependency()], move || {
+                Dimension::length(
+                    anchor
+                        .get_val()
+                        .map_or(minimum, |a| (a.width as f32).max(minimum)),
+                )
+            }));
+        }
+        let tokens = theme.tokens.clone();
+        if let Some(translucent) = &config.translucent {
+            let blur = translucent.clone();
+            popup.backdrop_blur(&b.cell([blur.dependency()], move || {
+                if blur.get_val() { 40.0 } else { 0.0 }
+            }));
+            let saturation = translucent.clone();
+            popup.backdrop_saturation(&b.cell([saturation.dependency()], move || {
+                if saturation.get_val() { 1.5 } else { 1.0 }
+            }));
+            let translucent = translucent.clone();
+            popup.color(
+                b.value([tokens.dependency(), translucent.dependency()], move || {
+                    let color = tokens.get_val().popover;
+                    Brush::Solid(if translucent.get_val() {
+                        alpha(color, 0.7)
+                    } else {
+                        color
+                    })
+                }),
+            );
+        } else {
+            popup.color(b.value([tokens.dependency()], move || {
+                Brush::Solid(tokens.get_val().popover)
+            }));
+        }
+        let (tokens, style) = (theme.tokens.clone(), theme.style.clone());
+        let radius = b.cell([tokens.dependency(), style.dependency()], move || {
+            BorderRadius::all(
+                tokens.get_val().radius
+                    * if style.get_val() == Style::Nova {
+                        1.0
+                    } else {
+                        0.8
+                    },
+            )
+        });
+        popup.border_radius(&radius);
+        self.inner.viewport.border_radius(&radius);
+        let tokens = theme.tokens.clone();
+        popup.shadows(b.value([tokens.dependency()], move || {
+            let shadow = |y, blur, spread| {
+                RectShadowLayer::new(
+                    RectShadow::new(0.0, y, blur).outer().spread(spread),
+                    Color::rgba(0, 0, 0, 0.1),
+                )
+            };
+            let (first, second) = if nested {
+                (shadow(10.0, 7.5, -3.0), shadow(4.0, 3.0, -4.0))
+            } else {
+                (shadow(4.0, 3.0, -1.0), shadow(2.0, 2.0, -2.0))
+            };
+            vec![
+                RectShadowLayer::new(
+                    RectShadow::new(0.0, 0.0, 0.0).outer().spread(1.0),
+                    alpha(tokens.get_val().foreground, 0.1),
+                ),
+                first,
+                second,
+            ]
+        }));
+        let tokens = theme.tokens.clone();
+        ctx.provide_default_text_style(
+            id,
+            b.value([tokens.dependency()], move || TextStyle {
+                family: Some(crate::theme::FONT_FAMILY),
+                font_size: Some(14.0),
+                line_height: Some(20.0.into()),
+                color: Some(Brush::Solid(tokens.get_val().popover_foreground)),
+                ..Default::default()
+            }),
+        )?;
+        let menu = config.menu.clone();
+        popup.on_keyboard_input(ctx, move |e, modifiers| {
+            if e.is_focused(id)
+                && let Some(model) = menu.model()
+            {
+                model.keyboard(e, modifiers, None)?;
+            }
+            Ok(())
+        });
+        if nested {
+            let menu = config.menu.clone();
+            popup.on_dismiss_requested(ctx, move |event| {
+                if event.event.source != DismissSource::OutsidePointer {
+                    return Ok(());
+                }
+                // The native dismiss stack delivers only to its topmost popup. Close any
+                // enclosing menus outside the same press while keeping the nearest hit ancestor.
+                let mut current = menu.model();
+                let mut outside = None;
+                let pointer = event.pointer();
+                while let Some(model) = current {
+                    let parent = model
+                        .parent
+                        .borrow()
+                        .as_ref()
+                        .and_then(DropdownMenuContext::model);
+                    let Some(parent) = parent else { break };
+                    let state = parent.dialog.state()?;
+                    if parent.popup.get().is_some_and(|id| pointer.is_within(id))
+                        || (parent.parent.borrow().is_none()
+                            && parent
+                                .bar
+                                .borrow()
+                                .as_ref()
+                                .and_then(super::bar::MenubarContext::model)
+                                .is_some_and(|bar| pointer.is_within(bar.id)))
+                        || state
+                            .trigger
+                            .get_val()
+                            .is_some_and(|id| pointer.is_within(id))
+                    {
+                        break;
+                    }
+                    outside = Some(parent.clone());
+                    current = Some(parent);
+                }
+                if let Some(model) = outside {
+                    model.dialog.dismiss_from_event(event)?;
+                }
+                Ok(())
+            });
+            context.register_hover_popup(ctx, id, &self.layout.bounds, &self.layout.accepted, b)?;
+            let link = context.clone();
+            popup.on_hovered(ctx, move |_| link.hover_popup_enter(id));
+            let link = context.clone();
+            popup.on_hovered_out(ctx, move |e| link.hover_popup_leave(id, e.pointer()));
+        }
+        Ok(())
+    }
+    fn panel(&mut self) -> &mut Rect {
+        self.inner.popup.as_mut()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn submenu_height_tracks_the_selected_fallback_axis() {
+        let fit = Fit {
+            anchor: AnchorRect {
+                x: 94.0,
+                y: 80.0,
+                width: 12.0,
+                height: 32.0,
+            },
+            viewport: (200.0, 300.0),
+            natural: (144.0, 128.0),
+            position: Position {
+                side: Side::Right,
+                align: crate::anchored::Align::Start,
+                side_offset: 0.0,
+                align_offset: 4.0,
+            },
+            direction: Direction::Ltr,
+            flow: Direction::Ltr,
+            collision: Collision::Popup,
+        };
+        // Neither side fits horizontally. A context submenu can fall below the row.
+        assert_eq!(fit.height().unwrap(), 183.0);
+        assert_eq!(
+            Fit {
+                collision: Collision::Dropdown,
+                ..fit
+            }
+            .height()
+            .unwrap(),
+            290.0
+        );
+    }
+
+    #[test]
+    fn tall_content_uses_the_usable_side_and_focus_reveal_clamps_to_the_scrollport() {
+        let fit = Fit {
+            anchor: AnchorRect {
+                x: 20.0,
+                y: 150.0,
+                width: 60.0,
+                height: 32.0,
+            },
+            viewport: (400.0, 210.0),
+            natural: (128.0, 420.0),
+            position: Position::default(),
+            direction: Direction::Ltr,
+            flow: Direction::Ltr,
+            collision: Collision::Dropdown,
+        };
+        assert_eq!(fit.height().unwrap(), 141.0);
+        let scroll = Scroll::default();
+        scroll.metrics.set((420.0, 141.0));
+        scroll.reveal(382.0, 28.0);
+        assert_eq!(scroll.offset.get(), 269.0);
+        assert_eq!(scroll.move_by(400.0), 10.0);
+        scroll.reveal(4.0, 28.0);
+        assert_eq!(scroll.offset.get(), 4.0);
+    }
+}

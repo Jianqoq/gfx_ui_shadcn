@@ -1,0 +1,49 @@
+{
+  "anchors": [
+    {
+      "box": {
+        "height": 57.0,
+        "width": 182.8203125,
+        "x": 48.0,
+        "y": 149.0
+      },
+      "href": "#release-notes",
+      "id": "light-inline-link",
+      "name": "the release notes and the deployment checklist"
+    },
+    {
+      "box": {
+        "height": 17.0,
+        "width": 101.814453125,
+        "x": 69.4150390625,
+        "y": 402.0
+      },
+      "href": null,
+      "id": "light-inline-placeholder",
+      "name": "status indicator"
+    },
+    {
+      "box": {
+        "height": 57.0,
+        "width": 182.8203125,
+        "x": 568.0,
+        "y": 149.0
+      },
+      "href": "#release-notes",
+      "id": "dark-inline-link",
+      "name": "the release notes and the deployment checklist"
+    },
+    {
+      "box": {
+        "height": 17.0,
+        "width": 101.814453125,
+        "x": 589.4150390625,
+        "y": 402.0
+      },
+      "href": null,
+      "id": "dark-inline-placeholder",
+      "name": "status indicator"
+    }
+  ],
+  "keyboard": true
+}

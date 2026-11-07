@@ -142,6 +142,53 @@ impl<P: Clone + 'static> DialogContext<P> {
     pub fn unmount(&self) -> anyhow::Result<()> {
         self.model()?.force_unmount()
     }
+    pub(crate) fn request_change(
+        &self,
+        open: bool,
+        reason: DialogChangeReason,
+        trigger: Option<ElementId>,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        self.model()?.request(open, reason, trigger, None, source)
+    }
+    pub(crate) fn set_instant_source(&self, source: Option<StateCell<bool>>) -> anyhow::Result<()> {
+        self.model()?.0.lifecycle.instant_source.replace(source);
+        Ok(())
+    }
+    pub(crate) fn change_reason(&self) -> DialogChangeReason {
+        self.model().map_or(DialogChangeReason::None, |model| {
+            model.0.lifecycle.reason.get()
+        })
+    }
+    pub(crate) fn is_context_menu_root(&self) -> bool {
+        self.0.upgrade().is_some_and(|model| {
+            model.alive.get() && model.kind.get() == super::PopupKind::ContextMenu
+        })
+    }
+    pub(crate) fn set_context_menu_anchor(
+        &self,
+        anchor: crate::anchored::AnchorRect,
+    ) -> anyhow::Result<()> {
+        let model = self.model()?;
+        anyhow::ensure!(
+            model.0.kind.get() == super::PopupKind::ContextMenu,
+            "Virtual point requires a context menu"
+        );
+        model.0.anchor.set_if_changed(Some(anchor));
+        Ok(())
+    }
+    pub(crate) fn register_action_trigger(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        disabled: StateCell<bool>,
+        expanded: StateCell<bool>,
+        bindings: &Bindings,
+    ) -> anyhow::Result<()> {
+        self.validate(ctx)?
+            .register_trigger(ctx, id, None, disabled, bindings, expanded);
+        Ok(())
+    }
     pub(crate) fn validate_window(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.validate(ctx).map(|_| ())
     }
@@ -245,6 +292,9 @@ impl<P: Clone + 'static> Model<P> {
             .map(|(id, t)| (*id, t.expanded.clone()))
             .collect();
         self.publish_anchor();
+        if self.0.kind.get().menu() {
+            self.associate();
+        }
         batch(|| {
             for (id, value) in values {
                 value.set_if_changed(open && active == Some(id));
@@ -253,6 +303,16 @@ impl<P: Clone + 'static> Model<P> {
         self.invalidate();
     }
     pub fn publish_anchor(&self) {
+        if self.0.kind.get() == super::PopupKind::ContextMenu {
+            // Base stores its virtual reference on the root. Changing or retiring a trigger
+            // neither moves the open menu nor invalidates its point.
+            if self.0.anchor.get_val().is_none() {
+                self.0
+                    .anchor
+                    .set(Some(crate::anchored::AnchorRect::default()));
+            }
+            return;
+        }
         let id = self.state().trigger.get_val();
         let value = id.and_then(|id| {
             self.0
@@ -278,7 +338,14 @@ impl<P: Clone + 'static> Model<P> {
             }
             DismissSource::FocusOut { origin }
                 if !self.pointer_dismissal_disabled()
-                    && self.0.kind.get() == super::PopupKind::Popover =>
+                    && (matches!(
+                        self.0.kind.get(),
+                        super::PopupKind::Popover
+                            | super::PopupKind::Menu
+                            | super::PopupKind::MenuBar(_)
+                            | super::PopupKind::Submenu
+                    ) || (self.0.kind.get() == super::PopupKind::Drawer
+                        && self.effective_modal() == super::DialogModal::NonModal)) =>
             {
                 if !matches!(origin, FocusOrigin::KeyboardNavigation { .. })
                     && focused.is_some_and(|id| self.0.triggers.borrow().contains_key(&id))
@@ -394,8 +461,12 @@ impl<P: Clone + 'static> Model<P> {
         self.live_scope_options()
     }
     pub fn effective_modal(&self) -> super::DialogModal {
-        if self.0.presentation.get_val().is_alert() {
+        if self.0.presentation.get_val().is_alert()
+            || self.0.kind.get() == super::PopupKind::ContextMenu
+        {
             super::DialogModal::Modal
+        } else if self.0.kind.get() == super::PopupKind::Submenu {
+            super::DialogModal::NonModal
         } else {
             self.state().modal.get_val()
         }
@@ -431,6 +502,28 @@ impl<P: Clone + 'static> Model<P> {
             options.dismiss_on_focus_out =
                 !options.trap_focus && !self.pointer_dismissal_disabled();
         }
+        let kind = self.0.kind.get();
+        if matches!(kind, super::PopupKind::Menu | super::PopupKind::MenuBar(_)) {
+            // Base's menu backdrop controls pointer input. Its sequential focus stays in
+            // document order, so Tab and Shift+Tab dismiss even when the pointer is modal.
+            options.trap_focus = mode == super::DialogModal::TrapFocus;
+            options.isolate_semantics = options.trap_focus;
+            options.block_background_pointer = mode == super::DialogModal::Modal;
+            options.pointer_passthrough = match kind {
+                super::PopupKind::MenuBar(bar) => Some(bar),
+                _ => state.trigger.get_val(),
+            };
+            options.tab_anchor = if options.trap_focus {
+                None
+            } else {
+                state.trigger.get_val()
+            };
+            options.dismiss_on_focus_out =
+                !options.trap_focus && !self.pointer_dismissal_disabled();
+        }
+        if self.0.kind.get() == super::PopupKind::ContextMenu {
+            options.block_background_pointer = true;
+        }
         options
     }
     pub fn final_focus_target(
@@ -440,12 +533,26 @@ impl<P: Clone + 'static> Model<P> {
         inside: bool,
     ) -> gfx_ui::scene::focus_scope::FocusScopeReturnFocus {
         let policy = self.0.props.borrow().final_focus.clone();
-        policy.final_target(&self.focus_context(popup, focused), inside)
+        let mut context = self.focus_context(popup, focused);
+        if self.0.kind.get() == super::PopupKind::ContextMenu {
+            // The virtual reference is not a DOM-style trigger. Return to the previously
+            // focused widget, which can be distinct from the authored pointer area.
+            context.trigger = None;
+        }
+        policy.final_target(&context, inside)
     }
     pub fn associate(&self) {
         let handle = self.0.popup_semantics.borrow().clone();
         if let Some(handle) = handle {
-            match self.0.title.get() {
+            let title = if matches!(
+                self.0.kind.get(),
+                super::PopupKind::Menu | super::PopupKind::MenuBar(_) | super::PopupKind::Submenu
+            ) {
+                self.state().trigger.get_val()
+            } else {
+                self.0.title.get()
+            };
+            match title {
                 Some(id) => handle.set_labelled_by([id]),
                 None => handle.set_labelled_by([]),
             }

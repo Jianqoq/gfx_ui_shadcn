@@ -1,0 +1,140 @@
+# Native document selection
+
+Install one `TextSelectionDocument` on the actual native application root:
+
+```rust
+use gfx_ui_shadcn::gfx_ui::elements::TextSelectionDocument;
+
+// During native setup, with ctx and the application's root in scope:
+let document = TextSelectionDocument::new(ctx, root.as_ref())?;
+let selection = document.selection();
+```
+
+Ordinary native Text descendants join automatically after their normal preparation.
+Membership follows authored tree order, including retained dynamic children; it is
+not the order in which widgets were allocated. No per-label registration, copied
+text buffer, replacement glyph layout, focus surface or component pointer adapter
+is required. The root owns the document lifetime even if the application drops its
+handle. Removing that root retires pointer observers, commands and highlights,
+including when external handles survive. Reinstalling on the same root is
+idempotent; a different live root in the same window is rejected.
+
+The [runnable example](../examples/badge_selection_commands.rs) uses real Badge,
+Button, TextLink and Input components. It exercises forward/reverse primary drags,
+Shift-click extension, actual keyboard focus, Copy and Select all in Nova/Vega
+light/dark. The source installer also compiles and runs the same document API in
+an independent consumer, over its copied Button sources.
+
+## Host identity and authored policy
+
+Rendered host identity is separate from authored selection style. An ARIA role
+does not make a span into a native button or linked anchor.
+
+- Button declares its actual root as `TextSelectionHost::Button`.
+- TextLink declares Link while it has an href; a placeholder clears that kind.
+- TextControl declares its entire root Isolate. The editor, placeholder, caret and
+  other private content never become independent document fragments.
+- Label and FieldLabel publish the source Label's select-none declaration on their
+  actual root at mount. Normal component reconfiguration preserves a caller's
+  explicit Text declaration on the root or a child. Clearing a child declaration
+  restores inheritance from that root.
+
+A caller can override a subtree's user-select policy on its actual owner:
+
+```rust
+use gfx_ui_shadcn::gfx_ui::elements::{TextSelectionStyle, TextUserSelect};
+
+ctx.provide_text_selection_style(
+    button.id(),
+    TextSelectionStyle {
+        user_select: Some(TextUserSelect::Text),
+        ..Default::default()
+    },
+)?;
+
+// Restore inherited/default policy without erasing intrinsic Button identity:
+ctx.provide_text_selection_style(button.id(), TextSelectionStyle::default())?;
+```
+
+An absent declaration inherits. Explicit Text can override inherited None.
+A Button permits initiating a pointer range only under explicit Text, including
+an inherited declaration. A linked anchor requires Alt even with Text. Those
+initiation rules are distinct from programmatic range membership. Isolate is a
+separate selection authority, not a declaration that a descendant can override.
+
+Fragment boundaries use the shared `TextSelectionSeparator`: LF is the default
+for native blockified text, an empty literal joins inline continuations, and
+AfterText represents a trailing atomic boundary. A component with richer inline
+formatting must declare its real fragment boundaries; registration cannot infer
+them from unrelated layout boxes.
+
+## Native command and lifetime ownership
+
+Copy and Select all are fallback native commands on the application root. They
+do not intercept raw keyboard events or add label Tab stops. Authored commands on
+the active route win, including an input's disabled Copy claim; a collapsed input
+must not copy an unrelated retained document range. Existing modal boundaries
+still apply. A document outside the active modal does not acquire authority
+inside that modal.
+
+Editable Text and explicitly standalone selectable Text retain their own
+selection authority. A failed attempt to opt into standalone commands must leave
+the prior document membership and command registration intact. Failed document
+installation cannot leave half a command pair registered or retire an unrelated
+document installed later. The SDK regressions cover those atomic transitions.
+
+## Input and preparation invariants
+
+Pure focus paint must have `PointerEvents::None`. Native Rects participate in hit
+testing even when their paint is transparent and they have no event callback.
+The former Button focus ring covered its Text and became the frontmost hit,
+preventing an allowed document drag from starting. Making that decorative layer
+pointer-inert fixes the real input target; searching behind arbitrary overlays
+would hide the cause and could bypass intentional input surfaces. The same rule
+now applies to the pure focus rings in Button, Checkbox, Switch, Questionnaire
+choices, RadioGroupItem, SelectTrigger, TabsTrigger, TextControl and TextLink.
+Resize targets and other interactive overlays retain their own hit behavior.
+
+The [regression suite](../tests/document_selection.rs) checks a real Button hit,
+normal mixed-component ranges, input placeholders and rejected Link
+reconfiguration. The true-window acceptance additionally focuses Link with Tab
+before dragging, so visible focus paint cannot mask its glyph target.
+
+Isolating only an editor's value buffer was insufficient: an empty Input's
+separate placeholder Text could join the document. Isolating the actual
+TextControl root fixes that ownership boundary for both populated and empty
+editors. This is a root fix, not filtering a particular placeholder string.
+
+Stable preparation reuses cached topology and membership revisions. It does not
+scan/reconcile every member or cancel an accepted drag each frame. Changed text
+IDs reconcile only the affected leaves, retaining the source-update allocation.
+Pointer movement uses existing prepared glyph geometry and does not shape text
+or copy selected strings. Clipboard extraction happens when Copy is invoked.
+There is no extra selection timer or animation driver.
+
+## Evidence and remaining work
+
+The pinned Chromium policy oracle contains 26 cases in each Nova/Vega light/dark
+profile: 104 cases total. It distinguishes actual pointer initiation from
+programmatic selection, and includes inherited None/Text, child overrides,
+native hosts, role-only spans, placeholders and linked-anchor Alt behavior.
+
+A separate [Label/FieldLabel oracle](../reference/capture-document-label-selection.mjs)
+records 48 actual source cases. The native differential regression compares their
+programmatic membership, including ancestor, host and child declarations. In the
+associated FieldLabel scene, a child Text override can leave no pointer selection
+after the label focuses its input, even though a programmatic range contains the
+caption. That recorded focus/selection distinction remains a pointer-integration
+gate; the new default policy and membership tests do not claim to resolve it.
+
+[Native policy light](screenshots/native-badge-selection-policy-nova-light.png) ·
+[Native policy dark](screenshots/native-badge-selection-policy-nova-dark.png) ·
+[Native mixed document range](screenshots/native-badge-selection-commands-vega-light.png)
+
+This is not full browser selection parity. Selected-glyph foreground still uses
+the original glyph color; the examples verify range/background and extraction,
+not that foreground parity. Whitespace-start and general container-to-glyph
+resolution, automatic handoff between independent read-only surfaces,
+partial-click atomic user-select:all, rendered portal order/ancestry, and the
+remaining source hosts need broader integration. The full-label All source case
+does not prove atomic selection. Button, Badge and the full port remain in progress.

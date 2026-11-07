@@ -97,6 +97,7 @@ fn key(
                 key: &Key::Named(key),
                 modifiers: ModifiersState::empty(),
                 composing: false,
+                repeat: false,
                 value: "",
                 selection: TextSelection::default(),
             },
@@ -263,6 +264,7 @@ fn chips_availability_and_outside_inputs_do_not_acquire_multiselect_keyboard_beh
                     key: &Key::Named(NamedKey::Backspace),
                     modifiers: ModifiersState::empty(),
                     composing: false,
+                    repeat: false,
                     value: "",
                     selection: TextSelection::default()
                 })

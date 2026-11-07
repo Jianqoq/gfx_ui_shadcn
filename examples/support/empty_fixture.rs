@@ -155,7 +155,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui::errors::Result<
                         family: Some(FONT_FAMILY),
                         color: Some(gfx_ui::Brush::Solid(theme.tokens.get_val().foreground)),
                         font_size: Some(14.0),
-                        line_height: Some(20.0),
+                        line_height: Some(20.0.into()),
                         weight: Some(TextWeight::NORMAL),
                         ..Default::default()
                     },

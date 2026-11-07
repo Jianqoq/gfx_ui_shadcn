@@ -15,7 +15,13 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     let s = c.snapshot()?;
     let axis = value.data.orientation.get_val();
     let horizontal = axis == ScrollOrientation::Horizontal;
-    let rtl = horizontal && c.0.viewport_direction.get_val() == Direction::Rtl;
+    // A pre sets its CSS direction independently of the surrounding text direction.
+    let behavior_direction = if value.data.thin.get() {
+        s.direction
+    } else {
+        c.0.viewport_direction.get_val()
+    };
+    let rtl = horizontal && behavior_direction == Direction::Rtl;
     let css_rtl = s.direction == Direction::Rtl;
     let root = ctx.tree.layout(value.inner.root.id())?;
     let thumb = ctx.tree.layout(value.inner.thumb.id())?;

@@ -1,0 +1,103 @@
+# Code Block
+
+The pinned Base Code Block has native Root, Header, Title, Actions, CopyButton, Content,
+Line, and Footer parts. Content accepts either a string or authored lines with styled spans.
+The pinned component delegates syntax colors to the caller. A syntax highlighter can supply
+`CodeBlockSpan` values without changing selection or clipboard content.
+
+```rust
+use gfx_ui_shadcn::code_block::{
+    CodeBlock, CodeBlockContent, CodeBlockContentOptions, CodeBlockContentState,
+    CodeBlockLine, CodeBlockLineVariant, CodeBlockState,
+};
+use gfx_ui_shadcn::{gfx_ui::build::{BuildContext, Widget}, theme::Theme};
+
+fn example(ctx: &mut BuildContext, theme: &Theme) -> anyhow::Result<Box<CodeBlock>> {
+    let mut block = CodeBlock::build(ctx)?;
+    block.configure(ctx, theme, &CodeBlockState::default())?;
+    let theme = theme.clone();
+    let state = CodeBlockContentState::new(
+        vec![
+            CodeBlockLine::new("fn main() {"),
+            CodeBlockLine::new("    run();").with_variant(CodeBlockLineVariant::Added),
+            CodeBlockLine::new("}"),
+        ],
+        CodeBlockContentOptions { line_numbers: true, start_line: 98, ..Default::default() },
+    );
+    block.root.handle().push_with::<CodeBlockContent, _>(move |body, ctx| {
+        body.configure(ctx, &theme, &state, "Rust source")
+    })?;
+    Ok(block)
+}
+```
+
+Use `cargo gfx-ui-shadcn add code-block` to copy the component source and dependencies.
+`examples/code_block.rs` includes the header, footer, Copy button, and Wrap action.
+For custom buttons inside `CodeBlockActions`, pass its `button_style` to
+`Button::configure_with_style` to inherit the action area's foreground and floating surface.
+
+## Native behavior
+
+- One native text buffer owns selection, styling and wrapping. A line's number and diff marker
+  are outside the selectable and accessible text. Wrapped fragments share one source line
+  number. Empty source lines retain their logical boundaries.
+- The preformatted viewport accepts keyboard focus by default, including without overflow.
+  Floating actions reveal on hover or focus within. A caller with a coarse-pointer surface can
+  opt into the always-visible behavior. After the first committed layout, opacity changes
+  use native Motion. Direct actions stay above the code for painting and hit testing
+  while retaining their authored Tab order.
+- Thin scrollbar gutters participate in layout only while content overflows. Reset the previous
+  gutters on source or wrap changes before measuring the new content. This prevents two stale
+  gutters from sustaining each other's overflow. The scroll fade uses a composited alpha mask
+  driven by the actual offset and distance to each edge.
+- Copy writes the current supplied value. Its successful acknowledgement changes the native
+  accessible name and icon for two seconds. Repeated activations during that interval keep the
+  original expiry. The expiry is owned by the native button.
+
+Code content and KbdGroup now resolve the same pinned UI mono named fallback stack from
+loaded fonts. Selection runs during configuration. This replaces the duplicate Windows-only
+Consolas constant and the unrelated generic fallback on other platforms, without metric,
+spacing, shaping or scroll offsets.
+
+## Browser comparison
+
+```powershell
+node reference/capture-code-block.mjs
+cargo build --release --locked --example code_block --features dx12
+$env:SHADCN_CAPTURE = '1'
+$env:SHADCN_TEST_CLIPBOARD = '1'
+foreach ($style in @('nova', 'vega')) {
+    $env:SHADCN_STYLE = $style
+    foreach ($mode in @('light', 'dark')) {
+        $env:SHADCN_MODE = $mode
+        foreach ($case in @('plain', 'sectioned', 'diff', 'vertical', 'rtl', 'empty')) {
+            $env:SHADCN_CASE = $case
+            & target/release/examples/code_block.exe
+            if ($LASTEXITCODE -ne 0) { throw 'Code Block capture failed' }
+        }
+    }
+}
+python tools/compare_code_block.py
+```
+
+The fixtures check both styles and themes, horizontal and vertical overflow, footer spacing,
+explicit diff lines, wrapped markers, selected text, keyboard scrolling, Copy acknowledgement and
+expiry, and RTL chrome with LTR code. Across 24 scenes and 50 states, the maximum measured
+layout difference was 0.007812 px. The maximum scroll difference was 0.5 px from CSSOM
+integer rounding. [Recorded comparison](code-block-native.json)
+
+SDK `99dbb6b8776418bef8e82731a4f3b1bdb7f00515` is independently rechecked in
+[the current native report](code-block-native-current.json): 24 freshly executed scenes /
+48 states, 292 bounds and 40 screenshot pairs. Maximum geometry difference is 0.007812px,
+scroll difference 0.5px and sampled RGB difference one level. All captured native PNGs are
+byte-identical to the retained native images; the report records their hashes and the new
+executable/source identities. This run deliberately omits Copy acknowledgement and expiry
+because the user's clipboard contains image/rich data; it does not overwrite that clipboard
+or relabel the earlier 50-state report as new evidence. These are bounded checks, not full
+Code Block parity.
+
+Remaining fidelity work includes the separate polite live announcement, automatic platform
+coarse-pointer detection, drag selection autoscroll, held scrollbar endpoint repeat, and broader text and scrollbar
+rasterization on different systems.
+
+![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

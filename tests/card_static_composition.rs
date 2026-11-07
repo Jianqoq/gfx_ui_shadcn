@@ -92,7 +92,7 @@ fn all_card_parts_in_a_static_external_hierarchy_match_the_official_source() {
                 TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(20.0.into()),
                     weight: Some(TextWeight::NORMAL),
                     ..Default::default()
                 },

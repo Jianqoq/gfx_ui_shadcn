@@ -1,0 +1,270 @@
+[
+  {
+    "phase": "tooltip",
+    "boxes": {
+      "group": [
+        24,
+        64,
+        114.359375,
+        20
+      ],
+      "ctrl": [
+        24,
+        64,
+        28.75,
+        20
+      ],
+      "command": [
+        24,
+        100,
+        32.25,
+        20
+      ],
+      "composed": [
+        24,
+        136,
+        63.796875,
+        20
+      ],
+      "literal": [
+        28,
+        138,
+        15.796875,
+        16
+      ],
+      "nested": [
+        47.796875,
+        140,
+        12,
+        12
+      ],
+      "authored": [
+        63.796875,
+        141,
+        20,
+        10
+      ],
+      "context": [
+        24,
+        172,
+        200,
+        36
+      ],
+      "tooltip": [
+        32,
+        180,
+        28.625,
+        20
+      ],
+      "controls": [
+        24,
+        224,
+        110.640625,
+        32
+      ],
+      "toggle": [
+        24,
+        272,
+        121.65625,
+        32
+      ],
+      "join-first": [
+        56.75,
+        64,
+        7.703125,
+        20
+      ],
+      "join-second": [
+        106.65625,
+        64,
+        7.703125,
+        20
+      ]
+    },
+    "styles": {
+      "composed": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "literal": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "nested": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "tooltip": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.145 0 0)",
+        "background": "oklab(0.145 0 0 / 0.1)",
+        "pointer": "none",
+        "select": "none"
+      }
+    },
+    "raw_text": {
+      "font_family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+      "fonts": [
+        {
+          "family": "Consolas",
+          "post_script": "Consolas"
+        }
+      ]
+    }
+  },
+  {
+    "phase": "plain",
+    "boxes": {
+      "group": [
+        24,
+        64,
+        114.359375,
+        20
+      ],
+      "ctrl": [
+        24,
+        64,
+        28.75,
+        20
+      ],
+      "command": [
+        24,
+        100,
+        32.25,
+        20
+      ],
+      "composed": [
+        24,
+        136,
+        63.796875,
+        20
+      ],
+      "literal": [
+        28,
+        138,
+        15.796875,
+        16
+      ],
+      "nested": [
+        47.796875,
+        140,
+        12,
+        12
+      ],
+      "authored": [
+        63.796875,
+        141,
+        20,
+        10
+      ],
+      "context": [
+        24,
+        172,
+        200,
+        36
+      ],
+      "tooltip": [
+        32,
+        180,
+        28.625,
+        20
+      ],
+      "controls": [
+        24,
+        224,
+        110.640625,
+        32
+      ],
+      "toggle": [
+        24,
+        272,
+        121.65625,
+        32
+      ],
+      "join-first": [
+        56.75,
+        64,
+        7.703125,
+        20
+      ],
+      "join-second": [
+        106.65625,
+        64,
+        7.703125,
+        20
+      ]
+    },
+    "styles": {
+      "composed": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "literal": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "nested": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "tooltip": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.708 0 0)",
+        "background": "oklch(0.269 0 0)",
+        "pointer": "none",
+        "select": "none"
+      }
+    },
+    "raw_text": {
+      "font_family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+      "fonts": [
+        {
+          "family": "Consolas",
+          "post_script": "Consolas"
+        }
+      ]
+    }
+  }
+]

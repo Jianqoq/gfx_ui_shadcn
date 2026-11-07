@@ -1,5 +1,10 @@
-use super::{AlertContext, context::ActionMembership};
-use crate::{bindings::Bindings, style::Style};
+use super::{AlertContext, structure::ACTION_SLOT};
+use crate::{
+    bindings::Bindings,
+    data::{Attributes, Provider},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
+    style::Style,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
@@ -7,37 +12,48 @@ use gfx_ui::{
     lib::taffy::{Dimension, LengthPercentageAuto},
     macros::component,
     prelude::*,
+    var::State,
 };
-/// Arbitrary retained controls, positioned at the Alert's top/end edge.
-#[component(hierarchy:root,initialize:initialize)]
+/// Arbitrary retained controls with physical top and right insets.
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct AlertAction {
     #[child]
     pub root: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
-    #[default(ActionMembership::default())]
-    membership: ActionMembership,
+    #[default(None)]
+    attributes: Option<Provider>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl AlertAction {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
-        let membership = self.membership.clone();
-        ctx.on_unmount(self.id(), move |_| {
-            membership.clear();
-            Ok(())
-        })?;
+        let attributes = Provider::new(ctx, self.root.as_ref())?;
+        attributes.bind(
+            ctx,
+            &State::new(Attributes::default().with("slot", ACTION_SLOT)),
+        )?;
+        self.attributes = Some(attributes);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
         &mut self,
         ctx: &mut BuildContext,
         scope: &AlertContext,
     ) -> gfx_ui::errors::Result<()> {
+        self.attributes.as_ref().unwrap().validate(ctx)?;
+        scope.validate(ctx)?;
         let Some(owner) = scope.owner() else {
             return Err(anyhow::anyhow!("AlertAction requires its Alert context").into());
         };
         // Queued factories configure before attachment. Validate known ancestry, but let the
-        // candidate transaction attach a detached root; actual removal retires membership.
+        // candidate transaction attach a detached root. Layout discovers the actual slot marker.
         let mut parent = ctx.tree.parent(self.id())?;
         if parent.is_some() {
             while let Some(id) = parent {
@@ -51,7 +67,11 @@ impl AlertAction {
             }
         }
         self.bindings.clear();
-        self.membership.join(scope, self.id());
+        let direction = self.direction.as_ref().unwrap().source();
+        self.root
+            .layout_direction(&self.bindings.cell([direction.dependency()], move || {
+                direction.get_val().unwrap_or_default()
+            }));
         self.root
             .position(absolute())
             .width(Dimension::fit_content())

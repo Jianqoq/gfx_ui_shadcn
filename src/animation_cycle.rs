@@ -87,6 +87,43 @@ pub(crate) fn bind_restarting<W: Widget + StyleExt>(
     });
     phase
 }
+/// An owner-bound cycle whose policy can be rebound without discarding its animation or
+/// caller-owned input and animation registrations.
+pub(crate) struct RetainedCycle {
+    pub phase: StateCell<f32>,
+    pub bindings: Bindings,
+    policy: StateCell<MotionPolicy>,
+}
+
+impl RetainedCycle {
+    pub fn new<W: Widget + StyleExt>(
+        ctx: &mut BuildContext,
+        widget: &mut W,
+        period: Duration,
+    ) -> gfx_ui::errors::Result<Self> {
+        let bindings = Bindings::default();
+        bindings.attach(ctx, widget.id())?;
+        let policy = StateCell::new(MotionPolicy::Instant);
+        let phase = bind(ctx, widget, &bindings, &policy, period);
+        Ok(Self {
+            phase,
+            bindings,
+            policy,
+        })
+    }
+
+    pub fn bind_policy(&self, scope: &Bindings, policy: &StateCell<MotionPolicy>) {
+        let output = self.policy.clone();
+        scope.watch(policy, move |value| output.set_if_changed(value));
+    }
+}
+
+impl Drop for RetainedCycle {
+    fn drop(&mut self) {
+        self.bindings.clear();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

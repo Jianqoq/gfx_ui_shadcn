@@ -211,7 +211,7 @@ impl CollapsibleContext {
     pub fn snapshot(&self) -> anyhow::Result<CollapsibleSnapshot> {
         Ok(self.model()?.0.snapshot.get_val())
     }
-    pub(super) fn changes(&self) -> anyhow::Result<StateCell<CollapsibleSnapshot>> {
+    pub(crate) fn changes(&self) -> anyhow::Result<StateCell<CollapsibleSnapshot>> {
         Ok(self.model()?.0.snapshot.clone())
     }
     /// Native search/programmatic proposal, equivalent to the primitive's reason:none path.
