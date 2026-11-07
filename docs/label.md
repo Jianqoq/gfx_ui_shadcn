@@ -1,0 +1,123 @@
+# Native Label and FieldLabel
+
+The actual Label owner now provides its text recipe to native descendants:
+14px / 500 / 14px for Label, and 14px / 500 / 19.25px for FieldLabel.
+The Field recipe's leading-snug overrides standalone Label's leading-none.
+Both the convenience Text and arbitrary static or late native children use the
+same declaration. Family, tracking, wrapping and alignment inherit normally.
+
+The former implementation styled only its convenience Text. Custom children
+inherited an unrelated outer 32px/40px body, while the convenience Text ignored
+an application style on the actual Label root. Moving the recipe to that root
+fixes both directions of inheritance; it is not a font-size adjustment in the
+acceptance scene. FieldLabel's dynamic content host also retains the source's
+8px gap between direct children.
+
+## Application styles
+
+Provide body defaults at an application or theme surface, then configure the
+Label and author its content:
+
+```rust
+theme.provide_text_style(ctx, app_root.id())?;
+label.configure(ctx, &theme, LabelProps {
+    has_custom_content: true,
+    ..Default::default()
+})?;
+label.content.handle().push_with::<Text, _>(|text, _| {
+    text.text("Account name".to_owned());
+    Ok(())
+})?;
+```
+
+An application can replace the declaration on the actual host with a live
+native TextStyle:
+
+```rust
+use gfx_ui_shadcn::gfx_ui::{
+    text::{TextStyle, TextWeight},
+    var::State,
+};
+
+let style = State::new(TextStyle {
+    font_size: Some(18.0),
+    line_height: Some(26.0),
+    weight: Some(TextWeight(600)),
+    ..Default::default()
+});
+ctx.provide_text_style(label.id(), &style)?;
+style.set(TextStyle {
+    font_size: Some(20.0),
+    line_height: Some(28.0),
+    weight: Some(TextWeight::BOLD),
+    ..Default::default()
+});
+```
+
+Missing fields inherit outer declarations. This replaces that owner's whole
+declaration; it does not merge into a second CSS cascade at the same owner.
+Configure first, then supply the application declaration. Reconfiguring the
+component installs its recipe again. Explicit setters on individual Text
+children remain independent and survive normal component reconfiguration.
+
+Parent color is read outside the Label's owner, preventing a feedback loop with
+its own declaration. A parent's authored brush is preserved; an unscoped Label
+uses theme foreground. FieldContext invalid state retains its existing error
+foreground. The normal native text engine handles inheritance and paint-only
+color changes; no component walks Text descendants, reshapes glyphs on hover,
+or runs another animation clock.
+
+Family is no longer forced on the convenience Text. The window's explicit
+default_font and an application/theme body declaration supply the font when no
+closer owner overrides it. Actual owner removal retires readings and producers.
+A removed Label rejects configuration before changing its retained properties.
+
+## Evidence
+
+[Native scene](../examples/label_typography.rs) ·
+[Official source capture](../reference/capture-label-typography.mjs) ·
+[Semantic regressions](../tests/label_typography.rs) ·
+[Pixel and layout comparison](../tools/compare_label_typography.py)
+
+Six failing-first native regressions cover root defaults, authored live host
+metrics, inherited family, explicit child metrics, late dynamic content,
+retired-owner rejection and FieldLabel's child gap. The real Nova/Vega
+light/dark windows additionally retain the same owners across parent recoloring,
+child insertion and live root sizing.
+
+[Native inherited ink](screenshots/native-label-typography-nova-light-append.png) ·
+[Unmodified browser](screenshots/browser-label-typography-nova-light-append.png) ·
+[Native dark](screenshots/native-label-typography-nova-dark-append.png)
+
+The unmodified browser default is always captured. A separate explicitly named
+font-optical-sizing:none control isolates the portable font optical-axis gap.
+Across its 168 source/native boxes the maximum difference is 0.02636719 logical
+pixels. Chromium quantizes sibling advances to 1/64px; native Taffy layout stays
+fractional. All 312 actual ink checks pass, including the untouched browser.
+
+This does not establish complete optical or Label parity. At 18px/600 the
+unmodified browser's Root override width is 115.21875px; changing only its optical
+sizing to none produces 117px, versus native 116.99121px. The unmodified source
+retains 16 width mismatches across the four profiles/states. The comparator's
+default strict invocation still rejects them. Its --matched-optical option
+verifies the separate control and reports every remaining default mismatch.
+
+The pinned official Cosmic Text attributes do not expose an optical-axis
+declaration. [Official Attrs source](https://github.com/pop-os/cosmic-text/blob/5ea7aae78611652a6c88ba84d8ef3e3099fb32cf/src/attrs.rs)
+No font-specific spacing compensation or dependency fork is introduced.
+Arbitrary-content geometry/overflow, complete label naming and association
+order, pointer/focus timing, portals and broader raster review remain open;
+Label and Field remain in progress.
+
+Reproduce with:
+
+```shell
+node reference/capture-label-typography.mjs
+cargo build --release --features dx12 --example label_typography
+```
+
+Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
+SHADCN_MODE=light/dark pair. The pixel tool uses Pillow only for verification;
+install tools/requirements.txt in the capture Python environment. Run
+python tools/compare_label_typography.py artifacts for the strict default,
+or add --matched-optical to verify and report the controlled comparison.

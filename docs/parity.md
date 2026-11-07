@@ -306,7 +306,13 @@ focus-visible on a second descendant, disabled-state changes and first-label sel
 reconfiguration no longer removes events from caller-owned custom controls. These fixes address
 association and event ownership at their source, rather than altering the acceptance fixture.
 
-Label remains `in_progress`: full arbitrary-content style inheritance/overflow, multi-label
+Host typography now covers the convenience label and arbitrary native Text descendants, including
+late content. Family and parent ink inherit, root-level live declarations reach both paths, explicit
+child metrics survive reconfiguration, and the dynamic FieldLabel content preserves its 8px gap.
+Four actual windows and source captures verify 168 controlled boxes and 312 ink samples; the
+untouched default still has 16 optical-axis width mismatches. [Label evidence](label.md).
+
+Label remains `in_progress`: full arbitrary-content geometry/overflow, multi-label
 composition, implicit target ordering after arbitrary retained topology reorders, exact pointer-down
 focus timing and stationary-pointer cursor updates still require work or verification. Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
@@ -374,14 +380,14 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
-| field | in_progress | src/field.rs | 8 | 13 |
+| field | in_progress | src/field.rs | 10 | 67 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | verified | src/kbd.rs | 2 | 26 |
-| label | in_progress | src/label.rs | 4 | 7 |
+| label | in_progress | src/label.rs | 6 | 61 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |

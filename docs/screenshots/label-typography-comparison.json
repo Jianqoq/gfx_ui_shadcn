@@ -1,0 +1,167 @@
+{
+  "matched_boxes": 168,
+  "matched_maximum_delta": 0.0263671875,
+  "ink_checks": 312,
+  "unmodified_default_mismatches": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "initial",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "recolor",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "append",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "phase": "resize",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 128.9375,
+      "controlled": 131.40625,
+      "native": 131.396484375
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "initial",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "recolor",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "append",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phase": "resize",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 128.9375,
+      "controlled": 131.40625,
+      "native": 131.396484375
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "initial",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "recolor",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "append",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phase": "resize",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 128.9375,
+      "controlled": 131.40625,
+      "native": 131.396484375
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "initial",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "recolor",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "append",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 115.21875,
+      "controlled": 117,
+      "native": 116.9912109375
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phase": "resize",
+      "id": "alternate-text",
+      "axis": "width",
+      "browser": 128.9375,
+      "controlled": 131.40625,
+      "native": 131.396484375
+    }
+  ]
+}

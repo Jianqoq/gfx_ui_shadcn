@@ -101,6 +101,9 @@ Root-cause fixes and actual comparison images for native UI text: [Text clarity]
 
 Native typed Tabs and actual official-browser interaction/layout evidence: [Tabs](docs/tabs.md).
 
+Native Label/FieldLabel host typography, arbitrary descendants and actual parent-color evidence:
+[Labels](docs/label.md).
+
 
 Native Bubble parts and independent source evidence: [Bubble](docs/bubble.md).
 

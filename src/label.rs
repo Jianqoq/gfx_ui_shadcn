@@ -1,11 +1,9 @@
 //! Native HTML-style label skin with shared, deferred control association.
 mod link;
-use crate::{
-    bindings::Bindings,
-    theme::{FONT_FAMILY, Theme},
-};
+mod typography;
+use crate::{bindings::Bindings, theme::Theme};
 use gfx_ui::{
-    Brush, Color,
+    Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     ids::ElementId,
@@ -15,10 +13,10 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::TextWeight,
     var::StateCell,
 };
 pub use link::LabelLink;
+pub(crate) use typography::Typography;
 
 #[derive(Clone, Copy, Default)]
 pub struct LabelProps<'a> {
@@ -44,6 +42,8 @@ pub struct Label {
     pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    typography: Option<Typography>,
     #[default(LabelLink::default())]
     link: LabelLink,
     #[default(StateCell::new(false))]
@@ -54,9 +54,11 @@ pub struct Label {
 impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.link.attach(ctx, self.id())?;
+        self.typography = Some(Typography::new(ctx, self.id())?);
         self.bindings.attach(ctx, self.id())
     }
-    fn prepare(&mut self, _: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.typography.as_ref().unwrap().prepare(ctx)?;
         self.prepare_cursor();
         Ok(())
     }
@@ -86,8 +88,13 @@ impl Label {
         if props.target == Some(self.id()) {
             return Err(anyhow::anyhow!("A label cannot target itself").into());
         }
+        self.typography.as_ref().unwrap().prepare(ctx)?;
         self.root.drop_events(ctx)?;
         self.bindings.clear();
+        self.typography
+            .as_ref()
+            .unwrap()
+            .configure(ctx, &self.bindings, theme, 14.0, None)?;
         self.link.rebind(props.target, props.has_custom_content);
         self.root
             .color(Color::TRANSPARENT)
@@ -105,16 +112,7 @@ impl Label {
             .gap(px(8.0));
         self.text
             .text(props.text.to_owned())
-            .visible(!props.text.is_empty())
-            .family(FONT_FAMILY)
-            .font_size(14.0)
-            .line_height(14.0)
-            .weight(TextWeight::MEDIUM);
-        let tokens = theme.tokens.clone();
-        self.text
-            .color(self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(tokens.get_val().foreground)
-            }));
+            .visible(!props.text.is_empty());
         self.content
             .visible(props.has_custom_content)
             .flex_direction(flex_row())
