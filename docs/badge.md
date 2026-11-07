@@ -158,5 +158,30 @@ leaf writes so a reentrant clear cannot leave a superseded disjoint highlight be
 unrelated member does not collapse/reselect retained text. This is shared selection infrastructure,
 not a Badge-specific copy buffer or a temporary drawing workaround.
 
-Default pointer/keyboard registration, native selection policy inherited through rendered hosts,
+Default pointer selection registration, native selection policy inherited through rendered hosts,
 selection-paint comparison and the broader formatting review remain open. Badge is still in progress.
+
+## Shared selection commands checkpoint
+
+The same native model now supplies stable Copy / Select all commands, registered on an actual
+document root with `BuildContext::register_fallback_command`. It adds no focus target or raw key
+interceptor. Authored commands on the active route have priority over document defaults, including
+when the authored input's copy action is disabled. Owner availability, modal boundaries, keymap
+profiles and event retirement use the existing native command route.
+
+The source-backed model regression checks Copy availability against all 48 browser-extracted
+ranges, including literal breaks and empty atomic boundaries, without dirtying text layout.
+`has_selection` queries live endpoints and separator rules without allocating selected-text Strings.
+Commands keep only weak authority; retained actions disable when their final group retires.
+A failed-first regression also fixed empty-to-populated source updates leaving Select all disabled
+when there was no current range. This is state reconciliation, not a rendering workaround.
+
+The [native command example](../examples/badge_selection_commands.rs) runs real keyboard and
+clipboard operations in Nova/Vega light/dark. It verifies shared selection without label focus,
+input command priority, an empty input blocking stale document copy, a retained document range,
+and Copy disabling after clear. It restores the prior text clipboard. Its static labels reconcile
+once after native text preparation, and caret animation does not cause source reconciliation.
+
+These captures prove command routing and clipboard behavior. Automatic document membership,
+ordinary pointer/keyboard selection policy and selected-glyph foreground paint remain required
+before Badge can be promoted to verified parity.

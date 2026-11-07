@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "no label focus target",
+    "shared select all",
+    "shared clipboard copy",
+    "input priority",
+    "disabled input claim",
+    "retained document selection",
+    "clear disables copy"
+  ],
+  "mode": "light",
+  "style": "nova"
+}

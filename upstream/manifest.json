@@ -300,7 +300,8 @@
         "direct_authored_svg_uses_badge_geometry_and_hit_policy",
         "badge_variant_recipes_match_browser_hover_invalid_and_focus_colors",
         "badge_render_geometry_and_semantics_match_the_installed_reference",
-        "tests/badge_selection_model.rs"
+        "tests/badge_selection_model.rs",
+        "examples/badge_selection_commands.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-badges-nova-light.png",
@@ -335,7 +336,15 @@
         "docs/screenshots/browser-badge-selection-nova-dark.png",
         "docs/screenshots/browser-badge-selection-vega-light.png",
         "docs/screenshots/browser-badge-selection-vega-dark.png",
-        "tests/fixtures/badge-selection-browser.json"
+        "tests/fixtures/badge-selection-browser.json",
+        "docs/screenshots/native-badge-selection-commands-nova-light.png",
+        "docs/screenshots/native-badge-selection-commands-nova-light.json",
+        "docs/screenshots/native-badge-selection-commands-nova-dark.png",
+        "docs/screenshots/native-badge-selection-commands-nova-dark.json",
+        "docs/screenshots/native-badge-selection-commands-vega-light.png",
+        "docs/screenshots/native-badge-selection-commands-vega-light.json",
+        "docs/screenshots/native-badge-selection-commands-vega-dark.png",
+        "docs/screenshots/native-badge-selection-commands-vega-dark.json"
       ],
       "status": "in_progress",
       "recipe_exports": [

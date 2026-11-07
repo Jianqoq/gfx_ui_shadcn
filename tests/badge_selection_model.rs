@@ -79,6 +79,12 @@ fn badge_text_range_model_matches_the_pinned_browser_across_all_profiles() {
             group
                 .replace_members(members.iter().map(|(_, m)| m.clone()).collect())
                 .unwrap();
+            let commands = group.commands();
+            ctx.register_fallback_command(badge.id(), &commands.copy)
+                .unwrap();
+            ctx.register_fallback_command(badge.id(), &commands.select_all)
+                .unwrap();
+            assert!(!commands.copy.is_enabled() && commands.select_all.is_enabled());
             for case in report["cases"].as_array().unwrap() {
                 let point = |key: &str| {
                     let p = &case[key];
@@ -101,6 +107,9 @@ fn badge_text_range_model_matches_the_pinned_browser_across_all_profiles() {
                     report["mode"],
                     case["id"]
                 );
+                let available = !case["selected"].as_str().unwrap().is_empty();
+                assert_eq!(group.has_selection(), available);
+                assert_eq!(commands.copy.is_enabled(), available);
                 assert!(
                     members
                         .iter()
@@ -108,6 +117,7 @@ fn badge_text_range_model_matches_the_pinned_browser_across_all_profiles() {
                 );
             }
             group.clear();
+            assert!(!commands.copy.is_enabled());
             assert!(
                 members
                     .iter()
