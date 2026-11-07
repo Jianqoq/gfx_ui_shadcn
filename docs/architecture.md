@@ -1111,3 +1111,8 @@ keep logical edges rather than inheriting a frozen physical left/right fallback.
 currentColor projections share the SDK's native cached ancestry
 protocol; Card does not reimplement a cascade or traverse caller-owned Text children. See card.md
 for live-update/override regressions and the retained actual-window/browser alignment comparison.
+
+Checkbox and Switch share the same optional explicit-name rule as Input/Textarea. Their native
+checkable installation clears a retired empty declaration while preserving Label relations.
+Naming is separate from configuration validity; foreign-owner validation still precedes mutation.
+The composed Card form example verifies retained native controls across live palette/size changes.

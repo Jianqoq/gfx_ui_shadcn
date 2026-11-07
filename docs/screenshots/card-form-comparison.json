@@ -1,0 +1,18 @@
+{
+  "profiles": 4,
+  "retained_states": 52,
+  "part_and_control_boxes": 572,
+  "label_relationships": 156,
+  "max_box_delta": 0.009765625,
+  "reference_sha256": "8d355a0f7ac84e7afb50cecdae9ffbe1d5c8407152314b9e576a5b2ca89e9eed",
+  "scope": [
+    "Label pointer activation",
+    "Checkbox Space / Switch Enter",
+    "actual input and checked state",
+    "save disabled state and action count",
+    "focus order",
+    "live light/dark and Card size changes",
+    "retained control identity"
+  ],
+  "not_claimed": "Native AutomationSnapshot.name is authored metadata; platform-computed accessible-name equivalence and glyph raster equivalence are separate gates."
+}

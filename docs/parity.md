@@ -379,12 +379,12 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
-| button | in_progress | src/button.rs | 12 | 23 |
+| button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 27 | 106 |
+| card | in_progress | src/card.rs | 28 | 136 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
-| checkbox | in_progress | src/checkbox.rs | 3 | 3 |
+| checkbox | in_progress | src/checkbox.rs | 7 | 33 |
 | code-block | in_progress | src/code_block.rs | 4 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 17 | 72 |
@@ -399,10 +399,10 @@ component to verified parity.
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
-| input | in_progress | src/input.rs | 6 | 26 |
+| input | in_progress | src/input.rs | 7 | 56 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | verified | src/kbd.rs | 2 | 26 |
-| label | in_progress | src/label.rs | 12 | 97 |
+| label | in_progress | src/label.rs | 14 | 127 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
@@ -424,7 +424,7 @@ component to verified parity.
 | slider | in_progress | src/slider.rs | 4 | 0 |
 | sonner | in_progress | src/sonner.rs | 5 | 9 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | in_progress | src/switch.rs | 3 | 3 |
+| switch | in_progress | src/switch.rs | 5 | 33 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
 | textarea | in_progress | src/textarea.rs | 3 | 4 |
@@ -1240,3 +1240,9 @@ Logical Start resolves at the native Text leaf. The cached native style
 reader excludes its own declaration. Four real DX12/browser theme profiles cover 24 retained
 states, 144 matching part boxes and 96 font/alignment/ink pairs (at most one pixel ink delta).
 Broader Card content/text-fallback gates remain in progress; see card.md.
+
+Card form composition now has 52 real retained source/native interaction states across both
+installed styles and modes. Input editing, Label forwarding, checkable keyboard actions, Save/Reset
+and live palette/size changes match, with 572 boxes within 0.009765625px. This removed an invented
+explicit-name requirement from Checkbox/Switch; shared install clears retired declarations while
+keeping Label relations. Platform-computed name and raster gates remain distinct; see card.md.

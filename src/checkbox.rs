@@ -85,9 +85,6 @@ impl Checkbox {
         props: CheckboxProps<'_>,
         events: CheckableEvents,
     ) -> gfx_ui::errors::Result<()> {
-        if props.accessible_name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Checkbox requires an accessible name").into());
-        }
         let mixed = props
             .indeterminate
             .cloned()

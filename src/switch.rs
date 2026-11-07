@@ -111,9 +111,6 @@ impl Switch {
         props: SwitchProps<'_>,
         events: CheckableEvents,
     ) -> gfx_ui::errors::Result<()> {
-        if props.accessible_name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Switch requires an accessible name").into());
-        }
         self.model.as_ref().unwrap().configure(
             ctx,
             state,

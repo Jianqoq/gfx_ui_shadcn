@@ -1,0 +1,7058 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/card.tsx": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": true,
+          "focused": null,
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "typed",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_space",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_enter",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "save",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "save",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "small",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 256.640625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 80,
+                "width": 512,
+                "height": 43.25
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 36,
+                "y": 80,
+                "width": 433.734375,
+                "height": 19.25
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 36,
+                "y": 103.25,
+                "width": 433.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 473.734375,
+                "y": 80,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 135.25,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 267.640625,
+                "width": 512,
+                "height": 57
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 36,
+                "y": 157.25,
+                "width": 488,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 36,
+                "y": 205.25,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 36,
+                "y": 237.25,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 408.171875,
+                "y": 280.640625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "theme",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "mode",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 256.640625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 80,
+                "width": 512,
+                "height": 43.25
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 36,
+                "y": 80,
+                "width": 433.734375,
+                "height": 19.25
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 36,
+                "y": 103.25,
+                "width": 433.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 473.734375,
+                "y": 80,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 135.25,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 267.640625,
+                "width": 512,
+                "height": 57
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 36,
+                "y": 157.25,
+                "width": 488,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 36,
+                "y": 205.25,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 36,
+                "y": 237.25,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 408.171875,
+                "y": 280.640625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "default",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": true,
+          "focused": "reset",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": true,
+          "focused": null,
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "typed",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_space",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_enter",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "save",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "save",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "small",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "nova",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 256.640625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 80,
+                "width": 512,
+                "height": 43.25
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 36,
+                "y": 80,
+                "width": 433.734375,
+                "height": 19.25
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 36,
+                "y": 103.25,
+                "width": 433.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 473.734375,
+                "y": 80,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 135.25,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 267.640625,
+                "width": 512,
+                "height": 57
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 36,
+                "y": 157.25,
+                "width": 488,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 36,
+                "y": 205.25,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 36,
+                "y": 237.25,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 408.171875,
+                "y": 280.640625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "theme",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "mode",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 256.640625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 80,
+                "width": 512,
+                "height": 43.25
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 36,
+                "y": 80,
+                "width": 433.734375,
+                "height": 19.25
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 36,
+                "y": 103.25,
+                "width": 433.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 473.734375,
+                "y": 80,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 135.25,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 267.640625,
+                "width": 512,
+                "height": 57
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 36,
+                "y": 157.25,
+                "width": 488,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 36,
+                "y": 205.25,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 36,
+                "y": 237.25,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 408.171875,
+                "y": 280.640625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "default",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "nova",
+            "mode": "light"
+          },
+          "save_disabled": true,
+          "focused": "reset",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 512,
+                "height": 279.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 512,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 425.734375,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 84,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 512,
+                "height": 120.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 282.390625,
+                "width": 512,
+                "height": 65
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 168,
+                "width": 480,
+                "height": 32
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 216,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 248,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 299.390625,
+                "width": 115.828125,
+                "height": 32
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": true,
+          "focused": null,
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "typed",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_space",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_enter",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "save",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "save",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "small",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 286.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 88,
+                "width": 512,
+                "height": 45
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 88,
+                "width": 425.734375,
+                "height": 21
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 113,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 88,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 149,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 289.390625,
+                "width": 512,
+                "height": 53
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 171,
+                "width": 480,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 223,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 255,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 306.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "theme",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "mode",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 286.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 88,
+                "width": 512,
+                "height": 45
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 88,
+                "width": 425.734375,
+                "height": 21
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 113,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 88,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 149,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 289.390625,
+                "width": 512,
+                "height": 53
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 171,
+                "width": 480,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 223,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 255,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 306.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "default",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": true,
+          "focused": "reset",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": true,
+          "focused": null,
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "typed",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_space",
+          "data": {
+            "name": "Atlas",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "check_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "private",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_label",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_enter",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "switch_again",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "notifications",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "save",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "save",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "small",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "vega",
+            "mode": "dark"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 286.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 88,
+                "width": 512,
+                "height": 45
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 88,
+                "width": 425.734375,
+                "height": 21
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 113,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 88,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 149,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 289.390625,
+                "width": 512,
+                "height": 53
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 171,
+                "width": 480,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 223,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 255,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 306.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "theme",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "sm",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "mode",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 286.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 88,
+                "width": 512,
+                "height": 45
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 88,
+                "width": 425.734375,
+                "height": 21
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 113,
+                "width": 425.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 469.734375,
+                "y": 88,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 149,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 289.390625,
+                "width": 512,
+                "height": 53
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 40,
+                "y": 171,
+                "width": 480,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 40,
+                "y": 223,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 40,
+                "y": 255,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 404.171875,
+                "y": 306.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "default",
+          "data": {
+            "name": "Atlas",
+            "private": true,
+            "notifications": true,
+            "saves": 1,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": false,
+          "focused": "size",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "data": {
+            "name": "",
+            "private": false,
+            "notifications": false,
+            "saves": 0,
+            "size": "default",
+            "style": "vega",
+            "mode": "light"
+          },
+          "save_disabled": true,
+          "focused": "reset",
+          "controls": [
+            {
+              "id": "name",
+              "label": "name-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "private",
+              "label": "private-label",
+              "declared_name": null,
+              "disabled": false
+            },
+            {
+              "id": "notifications",
+              "label": "notifications-label",
+              "declared_name": null,
+              "disabled": false
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 512,
+                "height": 329.390625
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 512,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 409.734375,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 409.734375,
+                "height": 20
+              }
+            },
+            {
+              "id": "action",
+              "box": {
+                "x": 461.734375,
+                "y": 96,
+                "width": 50.265625,
+                "height": 24
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 512,
+                "height": 124.390625
+              }
+            },
+            {
+              "id": "footer",
+              "box": {
+                "x": 24,
+                "y": 316.390625,
+                "width": 512,
+                "height": 61
+              }
+            },
+            {
+              "id": "name",
+              "box": {
+                "x": 48,
+                "y": 190,
+                "width": 464,
+                "height": 36
+              }
+            },
+            {
+              "id": "private",
+              "box": {
+                "x": 48,
+                "y": 242,
+                "width": 16,
+                "height": 16
+              }
+            },
+            {
+              "id": "notifications",
+              "box": {
+                "x": 48,
+                "y": 274,
+                "width": 32,
+                "height": 18.390625
+              }
+            },
+            {
+              "id": "save",
+              "box": {
+                "x": 396.171875,
+                "y": 341.390625,
+                "width": 115.828125,
+                "height": 36
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

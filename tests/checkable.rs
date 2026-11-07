@@ -136,38 +136,6 @@ fn rebinding_checkable_retires_old_disabled_and_validation_sources() {
 }
 
 #[test]
-fn checkable_controls_reject_missing_accessible_names() {
-    with_build_context(|ctx| {
-        let theme = Theme::default();
-        let state = CheckableState::default();
-        let mut checkbox = Checkbox::build(ctx).unwrap();
-        let mut switch = Switch::build(ctx).unwrap();
-        assert!(
-            checkbox
-                .configure(
-                    ctx,
-                    &theme,
-                    &state,
-                    CheckboxProps::default(),
-                    CheckableEvents::default()
-                )
-                .is_err()
-        );
-        assert!(
-            switch
-                .configure(
-                    ctx,
-                    &theme,
-                    &state,
-                    SwitchProps::default(),
-                    CheckableEvents::default()
-                )
-                .is_err()
-        );
-    });
-}
-
-#[test]
 fn checkable_readonly_metadata_is_live_and_independent_from_disability_and_value() {
     with_build_context(|ctx| {
         let state = CheckableState::new(true);

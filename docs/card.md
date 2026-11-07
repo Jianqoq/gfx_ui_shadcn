@@ -399,3 +399,33 @@ The final SDK revision also reruns the original 20 DX12 scenes: all 800 part box
 anchors, 144 live spacing boxes, 12 container-query boxes and 86 structural paint samples retain
 their official-source match (maximum box delta 0.028137px). The nested opposite-direction geometry
 is part of this existing source oracle, as well as the new direct text-alignment regression.
+
+## Composed native controls
+
+The Card form example authors Input, Checkbox, Switch, Label and Button into the seven independent
+parts. It uses only public native APIs. Application-owned input, checkedness, action count and
+Card size remain separate from presentation. Label pointer activation, Input editing/Tab,
+Checkbox Space, Switch Enter, Save disabled state, actions and Reset are compared with the pinned
+installed components. Palette and default/small size changes retain the actual control identities
+and their state. Nova and Vega are tested as separate official install products; changing a CSS
+wrapper does not turn one installed source component into the other.
+
+This review found an unrelated but blocking composition error in Checkbox/Switch: both rejected
+an omitted explicit name even though the source permits external Label naming. The shared native
+checkable installation now clears an omitted/whitespace explicit declaration, retaining its Label
+relations. The old invented constraint and its missing-name rejection test are removed. Three
+failed-first regressions cover default configuration, Label associations and retired-name cleanup;
+real foreign-window atomic-failure coverage remains.
+
+The four source/native profiles compare 52 retained interaction states, 156 live Label relations
+and 572 actual part/control boxes. All state, focus, disabled and relation records match; maximum
+box difference is 0.009765625px. Native AutomationSnapshot.name is authored metadata; this
+comparison does not claim platform-computed accessible-name or glyph-raster equivalence.
+
+Run cargo run --release --features dx12 --example card_form. To reproduce the source comparison,
+run node reference/capture-card-form.mjs, capture all four native profiles with SHADCN_CAPTURE=1,
+then python tools/compare_card_form.py docs/screenshots.
+
+[Native Card form](screenshots/native-card-form-nova-light-initial.png) ·
+[Official Card form](screenshots/browser-card-form-nova-light-initial.png) ·
+[Interaction/layout report](screenshots/card-form-comparison.json).
