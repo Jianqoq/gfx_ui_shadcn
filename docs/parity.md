@@ -296,7 +296,7 @@ passing functional acceptance is not a pixel-parity completion claim.
 Label is now a retained native container with scalar text and arbitrary custom-content paths,
 matching the official 14px/500/14px text recipe. It shares LabelLink with FieldLabel. Explicit target
 changes update both controls' accessible relationships in place. Without an explicit target, the
-first committed connected descendant is associated; the native/browser scene verifies that a
+first live connected descendant in current authored order is associated; the native/browser scene verifies that a
 second checkbox neither steals the label nor prevents its own independent click.
 
 Five integration regressions cover theme/layout identity, reassignment/removal of associations,
@@ -312,9 +312,18 @@ child metrics survive reconfiguration, and the dynamic FieldLabel content preser
 Four actual windows and source captures verify 168 controlled boxes and 312 ink samples; the
 untouched default still has 16 optical-axis width mismatches. [Label evidence](label.md).
 
+Implicit targets now follow live committed authored order after retained reordering, insertion,
+removal and reparenting. The root cause was mount-event membership: an event could precede
+attachment and never ran again for topology changes. One native safe preparation hook now projects
+registered candidates after commit/rollback and caches structure, membership and presence revisions.
+Ten new regressions cover Label/FieldLabel ordering and owner/presence edges. Four actual native
+windows match 24 pinned browser association and pointer/Tab focus states; original controls retain
+their identities. This establishes the covered topology/interaction cases, not complete form or
+portal parity. [Association evidence](label.md#current-implicit-association).
+
 Label remains `in_progress`: full arbitrary-content geometry/overflow, multi-label
-composition, implicit target ordering after arbitrary retained topology reorders, exact pointer-down
-focus timing and stationary-pointer cursor updates still require work or verification. Explicit
+composition, general portal association, exact pointer-down focus timing and stationary-pointer
+cursor updates still require work or verification. Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
 that the complete HTML label/form association behavior has been ported. The common LabelLink mount
 now publishes the source Label's select-none recipe for both Label and FieldLabel, while retaining
@@ -380,14 +389,14 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
-| field | in_progress | src/field.rs | 10 | 67 |
+| field | in_progress | src/field.rs | 12 | 67 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | verified | src/kbd.rs | 2 | 26 |
-| label | in_progress | src/label.rs | 6 | 61 |
+| label | in_progress | src/label.rs | 9 | 75 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |

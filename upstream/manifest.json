@@ -1347,7 +1347,9 @@
         "tests/typography.rs",
         "tests/document_label_policy.rs",
         "tests/label_typography.rs",
-        "examples/label_typography.rs"
+        "examples/label_typography.rs",
+        "tests/label_association_order.rs",
+        "src/label/link/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
@@ -1656,7 +1658,10 @@
         "examples/labels.rs",
         "tests/document_label_policy.rs",
         "tests/label_typography.rs",
-        "examples/label_typography.rs"
+        "examples/label_typography.rs",
+        "tests/label_association_order.rs",
+        "src/label/link/tests.rs",
+        "examples/label_order.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-labels.png",
@@ -1719,7 +1724,21 @@
         "docs/screenshots/browser-label-typography-vega-dark-append-no-optical.png",
         "docs/screenshots/native-label-typography-vega-dark-resize.png",
         "docs/screenshots/browser-label-typography-vega-dark-resize.png",
-        "docs/screenshots/browser-label-typography-vega-dark-resize-no-optical.png"
+        "docs/screenshots/browser-label-typography-vega-dark-resize-no-optical.png",
+        "tests/fixtures/label-order-browser.json",
+        "docs/screenshots/label-order-comparison.json",
+        "docs/screenshots/native-label-order-nova-light.png",
+        "docs/screenshots/browser-label-order-nova-light.png",
+        "docs/screenshots/native-label-order-nova-light.json",
+        "docs/screenshots/native-label-order-nova-dark.png",
+        "docs/screenshots/browser-label-order-nova-dark.png",
+        "docs/screenshots/native-label-order-nova-dark.json",
+        "docs/screenshots/native-label-order-vega-light.png",
+        "docs/screenshots/browser-label-order-vega-light.png",
+        "docs/screenshots/native-label-order-vega-light.json",
+        "docs/screenshots/native-label-order-vega-dark.png",
+        "docs/screenshots/browser-label-order-vega-dark.png",
+        "docs/screenshots/native-label-order-vega-dark.json"
       ],
       "status": "in_progress",
       "implemented_exports": [

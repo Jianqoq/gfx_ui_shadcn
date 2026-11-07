@@ -53,7 +53,7 @@ pub struct Label {
 }
 impl Label {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.link.attach(ctx, self.id())?;
+        self.link.attach(ctx, self.root.as_ref())?;
         self.typography = Some(Typography::new(ctx, self.id())?);
         self.bindings.attach(ctx, self.id())
     }

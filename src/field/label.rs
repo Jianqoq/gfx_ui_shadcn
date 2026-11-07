@@ -58,7 +58,7 @@ pub struct FieldLabel {
 }
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.link.attach(ctx, self.id())?;
+        self.link.attach(ctx, self.root.as_ref())?;
         self.typography = Some(Typography::new(ctx, self.id())?);
         // A painted focus ring is decoration, never a hit layer above the wrapped native control.
         self.ring.set_enabled(false);

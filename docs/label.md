@@ -105,8 +105,8 @@ verifies the separate control and reports every remaining default mismatch.
 The pinned official Cosmic Text attributes do not expose an optical-axis
 declaration. [Official Attrs source](https://github.com/pop-os/cosmic-text/blob/5ea7aae78611652a6c88ba84d8ef3e3099fb32cf/src/attrs.rs)
 No font-specific spacing compensation or dependency fork is introduced.
-Arbitrary-content geometry/overflow, complete label naming and association
-order, pointer/focus timing, portals and broader raster review remain open;
+Arbitrary-content geometry/overflow, complete label naming, general portal association,
+pointer/focus timing and broader raster review remain open;
 Label and Field remain in progress.
 
 Reproduce with:
@@ -121,3 +121,65 @@ SHADCN_MODE=light/dark pair. The pixel tool uses Pillow only for verification;
 install tools/requirements.txt in the capture Python environment. Run
 python tools/compare_label_typography.py artifacts for the strict default,
 or add --matched-optical to verify and report the controlled comparison.
+
+
+## Current implicit association
+
+The implicit target is the first connected native control in current authored
+descendant order, including disabled or CSS-hidden controls. Source render-null
+absence removes a subtree from that order. A control moved outside the Label is
+no longer an implicit candidate; moving it back uses its new position. Explicit
+targets retain their separate policy. FieldLabel shares the same implementation.
+
+The previous implementation added descendants in on_mounted callbacks. Such an
+event could precede attachment, could occur before Label configuration, and did
+not run again when retained controls were moved. Even the initial real-window
+association could therefore be missing. The root fix registers authorized control
+identities immediately and projects their current topology in the native
+layout-input preparation phase, after dynamic candidate commit or rollback.
+Failed candidates retain the existing ownership check and cleanup path.
+
+The projection is cached by topology, registration and source-presence revisions.
+It reuses one traversal stack and retained output vector, and reads the native
+authored child iterator directly. Stable layout, hover, unrelated theme changes
+and painting do not rebuild the descendant order or allocate child vectors.
+There is no extra layout pass or independent animation clock. Removing the Label
+retires the link; a retired or foreign-window link rejects new connections before
+replacing an existing control's accessible relationship.
+
+[Order regressions](../tests/label_association_order.rs) cover retained reordering
+and identity, insertion/removal, pre-configuration registration, a disabled first
+control, reparenting out/back, and FieldLabel's shared path. Three additional
+[boundary regressions](../src/label/link/tests.rs) cover live source absence versus
+CSS visibility, retired links and foreign-window links.
+
+The [native window](../examples/label_order.rs) and
+[unmodified browser capture](../reference/capture-label-order.mjs) exercise six
+states in Nova/Vega light/dark: initial, reordered, inserted, removed, restored
+and disabled. They compare the actual associated control, a direct second-control
+click, physical caption clicks, Tab order and retained identities. The
+[differential tool](../tools/compare_label_order.py) matches all 24 association and
+focus states. Source hashes and the native report's reference digest reject stale
+evidence. Browser screenshots wait for finite CSS transitions to finish.
+
+[Native disabled state](screenshots/native-label-order-nova-light.png) ·
+[Official disabled state](screenshots/browser-label-order-nova-light.png) ·
+[Behavior report](screenshots/label-order-comparison.json).
+
+Reproduce with:
+
+```shell
+node reference/capture-label-order.mjs
+cargo build --release --locked --features dx12 --example label_order
+```
+
+Run the native example with SHADCN_CAPTURE=1 for each SHADCN_STYLE=nova/vega
+and SHADCN_MODE=light/dark pair, then:
+
+```shell
+python tools/compare_label_order.py artifacts
+```
+
+These results cover the listed source topology and interaction cases. They do
+not establish multi-label naming, arbitrary physical portal association, full
+custom-content overflow, pointer-down timing or complete component parity.

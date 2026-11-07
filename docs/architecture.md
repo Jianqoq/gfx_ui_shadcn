@@ -1076,3 +1076,14 @@ so a covering open button cannot intercept a higher action while Tab/layout orde
 Group scrolling changes only the retained child view transform. Actual Source geometry and
 native pointer/keyboard acceptance are independent from remaining dashed/shimmer/mask/snap gates;
 see [Attachment](attachment.md). The component remains in progress.
+
+## Current Label control order
+
+Label and FieldLabel register authorized control identities independently of mount-event timing.
+The live implicit target is projected only after dynamic candidate commit/rollback, using authored
+descendant order. Disabled and CSS-hidden controls remain candidates; source-null subtrees and
+controls reparented outside the label do not. Explicit association remains independent. Cache
+projection by tree structure, registration and source-presence revisions and reuse retained
+buffers; stable frames must not walk the subtree. Do not turn focus/metadata changes into another
+layout pass. Label retirement retires its window-scoped link. See label.md for source/native
+evidence, root cause and remaining broader association gates.

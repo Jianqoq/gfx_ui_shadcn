@@ -1,4 +1,5 @@
 //! Shared native label association, candidate publication and retirement.
+mod order;
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -6,6 +7,7 @@ use gfx_ui::{
     semantics::SemanticTargets,
     var::StateCell,
 };
+use order::Order;
 use std::{cell::RefCell, rc::Rc};
 /// Connect a static or dynamically built native control to its parent label after commit.
 #[derive(Clone, Default)]
@@ -15,7 +17,7 @@ pub struct LabelLink {
     explicit_target: StateCell<bool>,
     requested_target: StateCell<Option<ElementId>>,
     implicit_allowed: StateCell<bool>,
-    descendant_controls: Rc<RefCell<Vec<ElementId>>>,
+    order: Rc<RefCell<Order>>,
     focused_control: StateCell<Option<(ElementId, bool)>>,
     focus_visible: StateCell<bool>,
     active: StateCell<bool>,
@@ -24,8 +26,10 @@ impl LabelLink {
     pub(crate) fn attach(
         &self,
         ctx: &mut BuildContext,
-        id: ElementId,
+        root: &impl Widget,
     ) -> gfx_ui::errors::Result<()> {
+        let id = root.id();
+        self.order.borrow_mut().attach(ctx, root)?;
         // Both source Label roots carry select-none. Publish it once at mount so normal
         // reconfiguration cannot erase an explicit caller override on the root or child.
         ctx.provide_text_selection_style(
@@ -39,11 +43,27 @@ impl LabelLink {
         let link = self.clone();
         ctx.on_unmount(id, move |_| {
             link.active.set(false);
-            link.descendant_controls.borrow_mut().clear();
+            link.order.borrow_mut().retire();
             link.target.set(None);
             link.focused_control.set(None);
             link.focus_visible.set(false);
             Ok(())
+        })?;
+        let link = self.clone();
+        let redraw = root.get_base().get_redraw_signal();
+        ctx.on_layout_inputs_prepared(id, move |ctx| {
+            // Dynamic candidates have committed or rolled back before this safe phase. A mount
+            // event may precede attachment and cannot describe later reorders or reparenting.
+            let changed = link.order.borrow_mut().prepare(ctx, id)?;
+            if !changed {
+                return Ok(false);
+            }
+            let previous = link.target.get_val();
+            link.refresh_target();
+            if previous != link.target.get_val() {
+                redraw.set(true);
+            }
+            Ok(false)
         })?;
         Ok(())
     }
@@ -60,7 +80,7 @@ impl LabelLink {
         } else if self.explicit_target.get_val() {
             self.requested_target.get_val()
         } else if self.implicit_allowed.get_val() {
-            self.descendant_controls.borrow().first().copied()
+            self.order.borrow().descendants.first().copied()
         } else {
             None
         };
@@ -71,7 +91,7 @@ impl LabelLink {
         self.focus_visible.set_if_changed(
             self.active.get_val()
                 && self.focused_control.get_val().is_some_and(|(id, visible)| {
-                    visible && self.descendant_controls.borrow().contains(&id)
+                    visible && self.order.borrow().descendants.contains(&id)
                 }),
         );
     }
@@ -132,6 +152,7 @@ impl LabelLink {
         control: &mut W,
         text_input: bool,
     ) -> gfx_ui::errors::Result<()> {
+        self.order.borrow().validate(ctx)?;
         let id = control.id();
         if self.label.get_val() == Some(id) {
             return Err(anyhow::anyhow!("A label cannot associate itself as its control").into());
@@ -140,9 +161,7 @@ impl LabelLink {
         // Register/authorize ownership before changing metadata. A rejected dynamic candidate must
         // leave the committed control's original label intact, not merely restore the parent link.
         ctx.on_unmount(id, move |_| {
-            link.descendant_controls
-                .borrow_mut()
-                .retain(|&candidate| candidate != id);
+            link.order.borrow_mut().remove(id);
             if link.requested_target.get_val() == Some(id) {
                 link.requested_target.set(None);
             }
@@ -150,8 +169,11 @@ impl LabelLink {
             link.refresh_target();
             Ok(())
         })?;
+        // Register after native candidate authorization and before publishing relationships.
+        // Target projection runs after the candidate transaction, never from its setup callback.
+        self.order.borrow_mut().register(id);
         // Relationship snapshots read current facts directly; no per-control subscription or
-        // vector rebuild is needed during paint, hover, layout or an unrelated theme change.
+        // vector rebuild is needed during paint, hover, stable layout or an unrelated theme change.
         let target = self.target.clone();
         let label = self.label.clone();
         let active = self.active.clone();
@@ -162,19 +184,6 @@ impl LabelLink {
                 Vec::new()
             }
         }));
-        let link = self.clone();
-        control.on_mounted(ctx, move |event| {
-            if link.active.get_val() {
-                if let Some(label) = link.label.get_val()
-                    && event.is_layout_descendant(id, label)
-                    && !link.descendant_controls.borrow().contains(&id)
-                {
-                    link.descendant_controls.borrow_mut().push(id);
-                }
-                link.refresh_target();
-            }
-            Ok(())
-        });
         let link = self.clone();
         control.on_focused(ctx, move |e| {
             if link.active.get_val() {
@@ -194,42 +203,4 @@ impl LabelLink {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::{
-        label::{Label, LabelProps},
-        theme::Theme,
-    };
-    use gfx_ui::elements::Rect;
-    #[test]
-    fn removing_an_explicit_target_disconnects_a_plain_label() {
-        gfx_ui::testing::with_build_context(|ctx| {
-            let target = Rect::build(ctx).unwrap();
-            let mut label = Label::build(ctx).unwrap();
-            let theme = Theme::default();
-            label
-                .configure(
-                    ctx,
-                    &theme,
-                    LabelProps {
-                        text: "Connected",
-                        target: Some(target.id()),
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            assert_eq!(label.link.target.get_val(), Some(target.id()));
-            label
-                .configure(
-                    ctx,
-                    &theme,
-                    LabelProps {
-                        text: "Plain",
-                        ..Default::default()
-                    },
-                )
-                .unwrap();
-            assert_eq!(label.link.target.get_val(), None);
-        });
-    }
-}
+mod tests;
