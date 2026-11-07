@@ -1087,3 +1087,20 @@ projection by tree structure, registration and source-presence revisions and reu
 buffers; stable frames must not walk the subtree. Do not turn focus/metadata changes into another
 layout pass. Label retirement retires its window-scoped link. See label.md for source/native
 evidence, root cause and remaining broader association gates.
+
+
+## Composed native label ownership
+
+LabelLink owns a shared model, while the window registry stores weak contributions and one
+focus/blur observer pair per control. Native observer APIs must not grant focusability. Repeated
+connections reuse live handler scopes, and a control reconfiguration may reinstall retired groups.
+Label removal removes only that label's contribution. Empty control entries remain until actual
+control retirement so reconnecting does not accumulate callbacks. Window teardown cannot retain
+labels through control callbacks. Publish ordered relationships independently of authored names.
+
+Input/textarea accessible_name is an optional explicit declaration, not a configuration validity
+requirement. Empty/whitespace clears a retired declaration and leaves native label relationships
+available. A control configured before any viewport defers only its initial responsive seed until
+the first real size is available in preparation, before child text measurement. Do not compensate
+for the missing seed with font offsets or a default guessed viewport. See label.md for root causes,
+source/native evidence, focused regressions and remaining platform/name gates.

@@ -1349,7 +1349,8 @@
         "tests/label_typography.rs",
         "examples/label_typography.rs",
         "tests/label_association_order.rs",
-        "src/label/link/tests.rs"
+        "src/label/link/tests.rs",
+        "tests/label_multiple.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
@@ -1532,13 +1533,38 @@
       "semantic_tests": [
         "tests/inputs.rs",
         "src/text_field/tests.rs",
-        "tests/input_group_sizing.rs"
+        "tests/input_group_sizing.rs",
+        "tests/label_multiple.rs",
+        "tests/input_label_names.rs",
+        "examples/label_multiple.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-inputs.png",
         "docs/screenshots/native-inputs-editing.png",
         "docs/screenshots/native-inputs-scroll.png",
-        "docs/screenshots/browser-inputs.png"
+        "docs/screenshots/browser-inputs.png",
+        "tests/fixtures/label-multiple-browser.json",
+        "docs/screenshots/label-multiple-comparison.json",
+        "docs/screenshots/native-label-multiple-nova-light.json",
+        "docs/screenshots/native-label-multiple-nova-light-initial.png",
+        "docs/screenshots/browser-label-multiple-nova-light-initial.png",
+        "docs/screenshots/native-label-multiple-nova-light-typed.png",
+        "docs/screenshots/browser-label-multiple-nova-light-typed.png",
+        "docs/screenshots/native-label-multiple-nova-dark.json",
+        "docs/screenshots/native-label-multiple-nova-dark-initial.png",
+        "docs/screenshots/browser-label-multiple-nova-dark-initial.png",
+        "docs/screenshots/native-label-multiple-nova-dark-typed.png",
+        "docs/screenshots/browser-label-multiple-nova-dark-typed.png",
+        "docs/screenshots/native-label-multiple-vega-light.json",
+        "docs/screenshots/native-label-multiple-vega-light-initial.png",
+        "docs/screenshots/browser-label-multiple-vega-light-initial.png",
+        "docs/screenshots/native-label-multiple-vega-light-typed.png",
+        "docs/screenshots/browser-label-multiple-vega-light-typed.png",
+        "docs/screenshots/native-label-multiple-vega-dark.json",
+        "docs/screenshots/native-label-multiple-vega-dark-initial.png",
+        "docs/screenshots/browser-label-multiple-vega-dark-initial.png",
+        "docs/screenshots/native-label-multiple-vega-dark-typed.png",
+        "docs/screenshots/browser-label-multiple-vega-dark-typed.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -1661,7 +1687,10 @@
         "examples/label_typography.rs",
         "tests/label_association_order.rs",
         "src/label/link/tests.rs",
-        "examples/label_order.rs"
+        "examples/label_order.rs",
+        "tests/label_multiple.rs",
+        "tests/input_label_names.rs",
+        "examples/label_multiple.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-labels.png",
@@ -1738,7 +1767,29 @@
         "docs/screenshots/native-label-order-vega-light.json",
         "docs/screenshots/native-label-order-vega-dark.png",
         "docs/screenshots/browser-label-order-vega-dark.png",
-        "docs/screenshots/native-label-order-vega-dark.json"
+        "docs/screenshots/native-label-order-vega-dark.json",
+        "tests/fixtures/label-multiple-browser.json",
+        "docs/screenshots/label-multiple-comparison.json",
+        "docs/screenshots/native-label-multiple-nova-light.json",
+        "docs/screenshots/native-label-multiple-nova-light-initial.png",
+        "docs/screenshots/browser-label-multiple-nova-light-initial.png",
+        "docs/screenshots/native-label-multiple-nova-light-typed.png",
+        "docs/screenshots/browser-label-multiple-nova-light-typed.png",
+        "docs/screenshots/native-label-multiple-nova-dark.json",
+        "docs/screenshots/native-label-multiple-nova-dark-initial.png",
+        "docs/screenshots/browser-label-multiple-nova-dark-initial.png",
+        "docs/screenshots/native-label-multiple-nova-dark-typed.png",
+        "docs/screenshots/browser-label-multiple-nova-dark-typed.png",
+        "docs/screenshots/native-label-multiple-vega-light.json",
+        "docs/screenshots/native-label-multiple-vega-light-initial.png",
+        "docs/screenshots/browser-label-multiple-vega-light-initial.png",
+        "docs/screenshots/native-label-multiple-vega-light-typed.png",
+        "docs/screenshots/browser-label-multiple-vega-light-typed.png",
+        "docs/screenshots/native-label-multiple-vega-dark.json",
+        "docs/screenshots/native-label-multiple-vega-dark-initial.png",
+        "docs/screenshots/browser-label-multiple-vega-dark-initial.png",
+        "docs/screenshots/native-label-multiple-vega-dark-typed.png",
+        "docs/screenshots/browser-label-multiple-vega-dark-typed.png"
       ],
       "status": "in_progress",
       "implemented_exports": [
@@ -2918,7 +2969,8 @@
       "native_module": "src/textarea.rs",
       "semantic_tests": [
         "tests/inputs.rs",
-        "src/text_field/tests.rs"
+        "src/text_field/tests.rs",
+        "tests/input_label_names.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-inputs.png",

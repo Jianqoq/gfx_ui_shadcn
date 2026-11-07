@@ -1,0 +1,79 @@
+{
+  "capture_completed": true,
+  "mode": "dark",
+  "native_declared_name": null,
+  "phases": [
+    {
+      "focused": null,
+      "font_size": 16.0,
+      "label_names": [
+        "Account name",
+        "Legal name"
+      ],
+      "labels": [
+        "first",
+        "second"
+      ],
+      "phase": "initial",
+      "value": ""
+    },
+    {
+      "focused": "input",
+      "font_size": 16.0,
+      "label_names": [
+        "Account name",
+        "Legal name"
+      ],
+      "labels": [
+        "first",
+        "second"
+      ],
+      "phase": "first_click",
+      "value": ""
+    },
+    {
+      "focused": "input",
+      "font_size": 16.0,
+      "label_names": [
+        "Account name",
+        "Legal name"
+      ],
+      "labels": [
+        "first",
+        "second"
+      ],
+      "phase": "typed",
+      "value": "Alice"
+    },
+    {
+      "focused": "input",
+      "font_size": 16.0,
+      "label_names": [
+        "Account name",
+        "Legal name"
+      ],
+      "labels": [
+        "first",
+        "second"
+      ],
+      "phase": "second_click",
+      "value": "Alice"
+    },
+    {
+      "focused": "other",
+      "font_size": 16.0,
+      "label_names": [
+        "Account name",
+        "Legal name"
+      ],
+      "labels": [
+        "first",
+        "second"
+      ],
+      "phase": "tab",
+      "value": "Alice"
+    }
+  ],
+  "reference_sha256": "34d26894855c7795356d713f6f01667ca72bd3697f550a23e6b40dc8415813f7",
+  "style": "nova"
+}

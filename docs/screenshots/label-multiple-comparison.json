@@ -1,0 +1,52 @@
+{
+  "profiles": 4,
+  "association_pointer_typing_tab_states": 20,
+  "differences": [],
+  "reference_sha256": "34d26894855c7795356d713f6f01667ca72bd3697f550a23e6b40dc8415813f7",
+  "name_boundary_observations": [
+    {
+      "profile": [
+        "nova",
+        "light"
+      ],
+      "browser_computed_name": "Account name Legal name",
+      "native_declared_name": null
+    },
+    {
+      "profile": [
+        "nova",
+        "dark"
+      ],
+      "browser_computed_name": "Account name Legal name",
+      "native_declared_name": null
+    },
+    {
+      "profile": [
+        "vega",
+        "light"
+      ],
+      "browser_computed_name": "Account name Legal name",
+      "native_declared_name": null
+    },
+    {
+      "profile": [
+        "vega",
+        "dark"
+      ],
+      "browser_computed_name": "Account name Legal name",
+      "native_declared_name": null
+    }
+  ],
+  "full_component_parity": false,
+  "scope": [
+    "ordered label IDs and their names",
+    "actual pointer/typing/Tab outcomes",
+    "retained input and edited value",
+    "actual responsive input font size"
+  ],
+  "not_compared": [
+    "platform-computed accessible names: native declared name is a different field",
+    "full raster equality",
+    "arbitrary content and portal association"
+  ]
+}

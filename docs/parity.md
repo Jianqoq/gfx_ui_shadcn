@@ -321,8 +321,14 @@ windows match 24 pinned browser association and pointer/Tab focus states; origin
 their identities. This establishes the covered topology/interaction cases, not complete form or
 portal parity. [Association evidence](label.md#current-implicit-association).
 
-Label remains `in_progress`: full arbitrary-content geometry/overflow, multi-label
-composition, general portal association, exact pointer-down focus timing and stationary-pointer
+Multiple Label/FieldLabel contributions now compose on one control in current authored order;
+reassignment, removal, repeated connection and window isolation no longer erase other labels.
+Nine native regressions and four actual windows cover the shared aggregate and focus policy.
+Input/textarea also accept omitted explicit names, and initial narrow viewports apply the real
+16px rule before text measurement. [Composition evidence](label.md#composed-label-relationships).
+
+Label remains `in_progress`: full arbitrary-content geometry/overflow, platform-derived naming,
+general portal association, exact pointer-down focus timing and stationary-pointer
 cursor updates still require work or verification. Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
 that the complete HTML label/form association behavior has been ported. The common LabelLink mount
@@ -389,14 +395,14 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
-| field | in_progress | src/field.rs | 12 | 67 |
+| field | in_progress | src/field.rs | 13 | 67 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
-| input | in_progress | src/input.rs | 3 | 4 |
+| input | in_progress | src/input.rs | 6 | 26 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | verified | src/kbd.rs | 2 | 26 |
-| label | in_progress | src/label.rs | 9 | 75 |
+| label | in_progress | src/label.rs | 12 | 97 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
@@ -421,7 +427,7 @@ component to verified parity.
 | switch | in_progress | src/switch.rs | 3 | 3 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
-| textarea | in_progress | src/textarea.rs | 2 | 4 |
+| textarea | in_progress | src/textarea.rs | 3 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |

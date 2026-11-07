@@ -183,3 +183,94 @@ python tools/compare_label_order.py artifacts
 These results cover the listed source topology and interaction cases. They do
 not establish multi-label naming, arbitrary physical portal association, full
 custom-content overflow, pointer-down timing or complete component parity.
+
+
+## Composed label relationships
+
+Several labels may describe one editable control. Connect each label to that
+control using the existing native LabelLink API. The published list follows
+current authored tree order, independently of connection-call order:
+
+```rust
+first.configure(ctx, &theme, LabelProps {
+    text: "Account name", target: Some(input.id()), ..Default::default()
+})?;
+second.configure(ctx, &theme, LabelProps {
+    text: "Legal name", target: Some(input.id()), ..Default::default()
+})?;
+second.link().connect_text_input(ctx, input.as_mut())?;
+first.link().connect_text_input(ctx, input.as_mut())?;
+```
+
+Reordering retained labels reorders their relationship. Reassigning or removing
+one label preserves other labels on the old control. A repeated connection does
+not duplicate a contribution. FieldLabel participates in the same aggregate.
+A detached label cannot name a control in a separate tree. These relationships
+follow the source's [HTML label contract](https://html.spec.whatwg.org/multipage/forms.html#the-label-element).
+
+Previously each connection replaced the control's entire labelled_by source.
+The root fix is one window-owned aggregate, with weak label/model entries and
+per-control contributions. Authored paths and same-tree membership are cached by
+structure, registration and source-presence versions. Stable frames do not sort
+labels, walk descendant trees or recalculate font metrics. Snapshot reads visit
+only that control's connected contributions.
+
+Each control owns one native focus/blur observer pair and one retirement callback.
+Scope markers reuse live observers and recover after a control reconfigures its
+events. An empty control slot remains until the control retires; dropping it when
+its last label disappears would reinstall another observer pair on reconnection.
+Removing a label drops its weak contribution without leaving a closure that owns
+the label. Native observer APIs preserve authored focus and activation capability:
+the former Widget::on_focused/on_blurred path inadvertently made passive roots
+focusable. This is a root policy/lifetime fix, not an activation workaround.
+
+Input and Textarea now allow omitted explicit names, as their pinned source does.
+An empty/whitespace accessible_name clears an old explicit declaration. It does
+not invent a name or remove label relationships. The previous required-name check
+prevented ordinary Label composition and even default editor props. Three
+[failing-first regressions](../tests/input_label_names.rs) cover defaults, linked
+naming and clearing a previous explicit name. The old rejection regression now
+uses a genuine foreign-window configuration error to preserve its atomicity check.
+
+The actual narrow-window capture also found 14px input text where the source uses
+16px below 768px. Configuration can precede the first viewport. A pending initial
+seed now consumes the real size before child measurement; known viewports still
+seed immediately and later resize events keep their existing path. No viewport
+size, font spacing or Taffy geometry is fabricated. The new regression covers both
+styles, Input/Textarea and the 767.5/768px boundary.
+
+[Association regressions](../tests/label_multiple.rs) ·
+[Native window](../examples/label_multiple.rs) ·
+[Official browser capture](../reference/capture-label-multiple.mjs) ·
+[Strict differential](../tools/compare_label_multiple.py).
+
+Four actual Nova/Vega light/dark windows compare 20 states: initial, first-label
+click, typing, second-label click and Tab. They retain the same input and edited
+value, compare label IDs/names, focus and the actual native/browser font size.
+The existing 24-state retained-order window matrix is rerun after the model refactor.
+
+[Native typed state](screenshots/native-label-multiple-nova-light-typed.png) ·
+[Official typed state](screenshots/browser-label-multiple-nova-light-typed.png) ·
+[Behavior report](screenshots/label-multiple-comparison.json).
+
+The browser also records its computed name, Account name Legal name. Native
+AutomationSnapshot.name is the authored declaration, which is absent in this
+scene; labelled_by separately carries both named Label nodes. Those are different
+fields. This checkpoint does not verify platform-computed accessible-name
+equivalence, full raster equality, arbitrary-content naming/overflow, automatic
+association discovery or general portal behavior. Label, Input, Textarea and Field
+remain in progress.
+
+Reproduce with:
+
+```shell
+node reference/capture-label-multiple.mjs
+cargo build --release --locked --features dx12 --example label_multiple
+```
+
+Run the native example with SHADCN_CAPTURE=1 and each SHADCN_STYLE=nova/vega,
+SHADCN_MODE=light/dark pair, then:
+
+```shell
+python tools/compare_label_multiple.py artifacts
+```

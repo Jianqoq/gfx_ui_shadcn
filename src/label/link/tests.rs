@@ -31,7 +31,7 @@ fn removing_an_explicit_target_disconnects_a_plain_label() {
                     },
                 )
                 .unwrap();
-            assert_eq!(label.link.target.get_val(), target);
+            assert_eq!(label.link.model.target.get_val(), target);
         }
     });
 }
@@ -83,7 +83,7 @@ impl Scene {
     }
     fn target(&mut self, ctx: &mut BuildContext) -> Option<ElementId> {
         let snapshot = settled_semantic_snapshot(self, ctx, (400., 100.)).unwrap();
-        let target = self.label.link.target.get_val();
+        let target = self.label.link.model.target.get_val();
         let label = snapshot
             .nodes
             .iter()

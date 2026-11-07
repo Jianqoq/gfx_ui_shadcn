@@ -25,6 +25,7 @@ use gfx_ui::{
 use std::{rc::Rc, time::Duration};
 #[derive(Clone, Copy, Default)]
 pub struct TextFieldProps<'a> {
+    /// Explicit native aria-label. Empty leaves naming to label relationships or the host.
     pub accessible_name: &'a str,
     pub placeholder: &'a str,
 }
@@ -120,6 +121,8 @@ pub struct TextControl {
     part: Option<crate::input_group_context::Part>,
     #[default(None)]
     data: Option<crate::data::Provider>,
+    #[default(None)]
+    pending_viewport: Option<StateCell<bool>>,
     #[default(Rc::new(std::cell::RefCell::new(std::rc::Weak::new())))]
     pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
@@ -150,6 +153,13 @@ impl TextControl {
         self.bindings.attach(ctx, self.id())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        // Configure can precede the first viewport. Seed once before child text measurement,
+        // rather than keeping the desktop fallback until a later real resize event.
+        if let Some(size) = ctx.viewport_size()
+            && let Some(narrow) = self.pending_viewport.take()
+        {
+            narrow.set_if_changed(size.0 < 768.0);
+        }
         self.availability.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
@@ -166,9 +176,6 @@ impl TextControl {
         // Numeric element IDs alone cannot establish native control ownership.
         if self.window.as_ref() != Some(ctx.tree.scope()) {
             return Err(anyhow::anyhow!("Text field belongs to another window").into());
-        }
-        if props.accessible_name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Input requires an accessible name").into());
         }
         self.data.as_ref().unwrap().bind(
             ctx,
@@ -201,6 +208,7 @@ impl TextControl {
         // A popup/factory can mount after the last resize. Seed from this frame's viewport;
         // the event below then handles actual future resizes without replaying old events.
         let narrow = StateCell::new(ctx.viewport_size().is_some_and(|size| size.0 < 768.0));
+        self.pending_viewport = ctx.viewport_size().is_none().then(|| narrow.clone());
         let small = narrow.clone();
         self.root.on_viewport_resize_before_layout(ctx, move |e| {
             small.set_if_changed(e.event.width < 768.0);
@@ -568,9 +576,16 @@ impl TextControl {
                 ))
             },
         ));
+        // The official controls allow omitted aria-label, including ordinary Label composition.
+        // Clear a retired explicit declaration instead of rejecting or manufacturing a field name.
+        let semantics = self.root.semantics_handle();
+        if props.accessible_name.trim().is_empty() {
+            semantics.clear_name();
+        } else {
+            semantics.set_name(props.accessible_name);
+        }
         self.root
             .semantic_role(SemanticRole::TextField)
-            .accessible_name(props.accessible_name)
             .semantic_value(&model.display)
             .semantic_invalid(&state.invalid)
             .semantic_read_only(&state.read_only)
