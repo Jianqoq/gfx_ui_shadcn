@@ -14,6 +14,8 @@ let browser;
 try {
  browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});
  const page=await browser.newPage({viewport:{width:480,height:300},deviceScaleFactor:1}),reports=[],errors=[];
+ const cdp=await page.context().newCDPSession(page);
+ await cdp.send("DOM.enable");await cdp.send("CSS.enable");
  page.on("pageerror",error=>errors.push(error.message));
  for(const style of ["nova","vega"])for(const mode of ["light","dark"]) {
   await page.goto(`http://127.0.0.1:4237/text-style.html?style=${style}&mode=${mode}`);
@@ -40,7 +42,12 @@ try {
     }),boxes:["card","header","title","description","content","label"].map(id=>({
      id,box:box(document.querySelector(`[data-testid="${id}"]`).getBoundingClientRect())}))};
    });
+   const {root}=await cdp.send("DOM.getDocument");
    for(const row of state.rows) {
+    const {nodeId}=await cdp.send("DOM.querySelector",{nodeId:root.nodeId,selector:`[data-text="${row.part}"]`});
+    const {fonts}=await cdp.send("CSS.getPlatformFontsForNode",{nodeId});
+    row.fonts=fonts.map(font=>({family:font.familyName,post_script:font.postScriptName}));
+    row.fonts.sort((a,b)=>a.family.localeCompare(b.family)||a.post_script.localeCompare(b.post_script));
     assert.equal(row.family,custom?"serif":"Inter");assert.equal(row.weight,custom?700:500);
     assert.equal(row.font_size,row.part==="title"?16:14);
     if(custom)assert.deepEqual(row.color,[20,60,180]);

@@ -16,7 +16,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::{Family, TextStyle},
+    text::TextStyle,
     var::State,
 };
 use skin::Skin;
@@ -97,12 +97,12 @@ impl KbdGroup {
                 flow.get_val().unwrap_or_default()
             }));
         self.direction = Some(direction);
-        // KbdGroup renders kbd too: the pinned preflight supplies a monospace family.
+        // KbdGroup renders kbd too: preserve the pinned preflight's UI mono fallback stack.
         // Nested Kbd overrides it with font-sans, while caller Text declarations still win.
         ctx.provide_default_text_style(
             self.id(),
             TextStyle {
-                family: Some(Family::Monospace),
+                family: Some(crate::theme::ui_monospace_family(ctx.font_system)),
                 ..Default::default()
             },
         )?;

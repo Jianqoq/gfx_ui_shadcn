@@ -310,7 +310,7 @@ struct DirectedGroup {
     second: Text,
 }
 #[test]
-fn groups_inherit_layout_direction_and_keep_the_source_keyboard_font_default() {
+fn groups_inherit_layout_direction_and_preserve_authored_font_overrides() {
     with_build_context(|ctx| {
         let mut group = DirectedGroup::build(ctx).unwrap();
         group
@@ -322,13 +322,6 @@ fn groups_inherit_layout_direction_and_keep_the_source_keyboard_font_default() {
         settled_semantic_snapshot(group.as_mut(), ctx, (160., 40.)).unwrap();
         assert!(
             group.first.get_base().world_bounds().x0 > group.second.get_base().world_bounds().x0
-        );
-        assert_eq!(
-            group.first.get_buffer().lines[0]
-                .attrs_list()
-                .defaults()
-                .family,
-            gfx_ui::lib::cosmic_text::Family::Monospace
         );
         group.second.family(crate::theme::FONT_FAMILY);
         settled_semantic_snapshot(group.as_mut(), ctx, (160., 40.)).unwrap();

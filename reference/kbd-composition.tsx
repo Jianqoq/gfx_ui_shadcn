@@ -7,9 +7,9 @@ export function KbdComposition({style,mode,tokens}) {
   const [tooltip,setTooltip]=React.useState(true);
   const [actions,setActions]=React.useState(0);
   const text={fontSize:16,lineHeight:"24px",fontWeight:500};
-  return <main className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...tokens,width:480,height:360,padding:24,display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16,background:"var(--background)",color:"var(--foreground)"}}>
+  return <main className={`style-${style} ${mode==="dark"?"dark":""}`} style={{...tokens,width:480,height:360,padding:24,display:"flex",flexDirection:"column",alignItems:"flex-start",gap:16,background:"var(--background)",color:"var(--foreground)",fontSize:14,lineHeight:"20px"}}>
     <h2 style={text}>Keyboard hints</h2>
-    <KbdGroup data-testid="group"><Kbd data-testid="ctrl">Ctrl</Kbd><Kbd>Shift</Kbd><Kbd>K</Kbd></KbdGroup>
+    <KbdGroup data-testid="group"><Kbd data-testid="ctrl">Ctrl</Kbd><span data-testid="join-first">+</span><Kbd>Shift</Kbd><span data-testid="join-second">+</span><Kbd>K</Kbd></KbdGroup>
     <Kbd data-testid="command"><Command/>K</Kbd>
     <Kbd data-testid="composed"><span data-testid="literal">Alt</span><span style={{display:"flex",alignItems:"center"}}><Command data-testid="nested"/></span><Command data-testid="authored" style={{width:20,height:10,color:"rgb(234,87,56)"}}/></Kbd>
     <div data-testid="context" data-slot={tooltip?"tooltip-content":undefined} style={{width:200,height:36,padding:8,display:"flex",alignItems:"center",background:"var(--foreground)"}}><Kbd data-testid="tooltip">Esc</Kbd></div>

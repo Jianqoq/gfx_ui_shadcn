@@ -14,7 +14,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::AutomationValue,
-        text::TextWeight,
+        text::{TextStyle, TextWeight},
         var::{State, StateCell},
     },
     kbd::{Kbd, KbdGroup, KbdProps},
@@ -25,9 +25,20 @@ use serde_json::json;
 use std::time::Duration;
 
 const COMMAND: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3-3h12a3 3 0 1 0-3-3"/></svg>"#;
-const PARTS: [&str; 11] = [
-    "group", "ctrl", "command", "composed", "literal", "nested", "authored", "context", "tooltip",
-    "controls", "toggle",
+const PARTS: [&str; 13] = [
+    "group",
+    "ctrl",
+    "command",
+    "composed",
+    "literal",
+    "nested",
+    "authored",
+    "context",
+    "tooltip",
+    "controls",
+    "toggle",
+    "join-first",
+    "join-second",
 ];
 fn profile() -> (Mode, Style) {
     (
@@ -84,6 +95,15 @@ impl WidgetInit for Page {
         let (mode, style) = profile();
         let theme = Theme::new(mode, style);
         theme.provide_text_style(ctx, self.id())?;
+        // Author the same body context as the browser scene; KbdGroup's raw text inherits it.
+        ctx.provide_text_style(
+            self.id(),
+            TextStyle {
+                font_size: Some(14.),
+                line_height: Some(20.),
+                ..Default::default()
+            },
+        )?;
         self.root
             .width(pct(100.))
             .height(pct(100.))
@@ -97,7 +117,20 @@ impl WidgetInit for Page {
             .font_size(16.)
             .line_height(24.)
             .weight(TextWeight::MEDIUM);
-        for label in ["Ctrl", "Shift", "K"] {
+        for (index, label) in ["Ctrl", "Shift", "K"].into_iter().enumerate() {
+            if index > 0 {
+                self.group
+                    .root
+                    .handle()
+                    .push_with::<Text, _>(move |text, _| {
+                        text.text("+".to_owned()).automation_id(if index == 1 {
+                            "join-first"
+                        } else {
+                            "join-second"
+                        });
+                        Ok(())
+                    })?;
+            }
             let theme = theme.clone();
             self.group
                 .root

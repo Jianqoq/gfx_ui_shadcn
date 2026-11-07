@@ -40,8 +40,8 @@ def main():
                     error = max(abs(x - y) for x, y in zip(a, c, strict=True))
                     paint.append((error, scene, phase, key, a, c))
     worst = max(geometries)
-    assert len(geometries) == 88 and len(paint) == 24
-    print(f"88 layout boxes; maximum difference {worst[0]:.6f}px: {worst[1:4]}")
+    assert len(geometries) == 104 and len(paint) == 24
+    print(f"104 layout boxes; maximum difference {worst[0]:.6f}px: {worst[1:4]}")
     print(f"24 background samples; maximum channel difference {max(paint)[0]}")
     assert worst[0] <= 0.05, worst
     assert max(paint)[0] <= 1, max(paint)

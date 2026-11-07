@@ -22,15 +22,10 @@ use gfx_ui::{
     prelude::*,
     rendering::backend::{Brush as PaintBrush, Canvas, PaintColor, Radius, kurbo::Rect as Bounds},
     scene::scene_ctx::SceneCtx,
-    text::{Family, RichText, TextAlign, TextSpan, TextSpanStyle, TextWrap},
+    text::{RichText, TextAlign, TextSpan, TextSpanStyle, TextWrap},
     var::StateCell,
 };
 use std::{fmt::Write, rc::Rc};
-
-#[cfg(target_os = "windows")]
-const CODE_FONT: Family = Family::Name("Consolas");
-#[cfg(not(target_os = "windows"))]
-const CODE_FONT: Family = Family::Monospace;
 
 #[component(hierarchy:root {numbers text markers})]
 pub struct CodeBlockBodySurface {
@@ -89,6 +84,7 @@ impl CodeBlockBody {
         self.document_key = None;
         self.wrapped = None;
         self.projection = None;
+        let family = crate::theme::ui_monospace_family(ctx.font_system);
         let b = &self.bindings;
         let options = state.options.clone();
         let f = facts.clone();
@@ -146,7 +142,7 @@ impl CodeBlockBody {
             &mut self.inner.text,
             &mut self.inner.markers,
         ] {
-            text.family(CODE_FONT)
+            text.family(family)
                 .font_size(&font)
                 .line_height(&line_height)
                 .flex_shrink(0.);

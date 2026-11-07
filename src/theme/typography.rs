@@ -1,6 +1,38 @@
 //! Native equivalent of the imported shadcn body font/foreground defaults.
 use super::{FONT_FAMILY, Theme};
 use gfx_ui::{Brush, build::BuildContext, ids::ElementId, text::TextStyle};
+
+/// Resolve the pinned preflight/font-mono named fallback stack against loaded fonts.
+/// A plain generic monospace declaration may select a different face and advance.
+/// Resolve once during native configuration; no per-frame scan or metric compensation.
+pub(crate) fn ui_monospace_family(
+    fonts: &gfx_ui::lib::cosmic_text::FontSystem,
+) -> gfx_ui::text::Family {
+    use gfx_ui::lib::cosmic_text::{Family, fontdb::Query};
+    for name in [
+        "SFMono-Regular",
+        "Menlo",
+        "Monaco",
+        "Consolas",
+        "Liberation Mono",
+        "Courier New",
+    ] {
+        if fonts
+            .db()
+            .query(&Query {
+                families: &[Family::Name(name)],
+                ..Default::default()
+            })
+            .is_some()
+        {
+            return gfx_ui::text::Family::Name(name);
+        }
+    }
+    gfx_ui::text::Family::Monospace
+}
+#[cfg(test)]
+#[path = "typography_tests.rs"]
+mod tests;
 impl Theme {
     /// Provide theme font family and foreground to arbitrary native descendants. Preserve outer
     /// size/line-height/weight declarations and explicit child overrides. Call at an application or

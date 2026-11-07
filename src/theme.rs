@@ -2,6 +2,7 @@
 mod typography;
 use crate::style::Style;
 use gfx_ui::{Color, text::Family, var::StateCell};
+pub(crate) use typography::ui_monospace_family;
 
 pub const FONT_INTER: &[u8] = include_bytes!("../assets/Inter.ttf");
 pub const FONT_FAMILY: Family = Family::Name("Inter");

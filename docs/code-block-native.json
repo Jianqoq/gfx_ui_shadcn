@@ -1128,7 +1128,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-light-plain-focus.png": "065f7471097fc9259ba9054f57c8c06a05145b8d136b43a6ebb3bc683d36d1c7",
-        "native-code-block-nova-light-plain-focus.png": "106ea9ac3c72b677de527293317a9103253fd39a7d1827ee1bae5bd57042a027"
+        "native-code-block-nova-light-plain-focus.png": "0f965d6bbf34f114460a8f3de58d236ffcfaa87d372435c6936fc4c963452ef7"
       }
     },
     {
@@ -1146,7 +1146,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-light-plain-end-x.png": "00bf51519ad73f439dd66ef6248b67a07fc3214a592703dcb38b45a22103b513",
-        "native-code-block-nova-light-plain-end-x.png": "fa90335e8c369a32fcfe4883e09fe9a9c791f930f4577c97c365075b5d1cea3a"
+        "native-code-block-nova-light-plain-end-x.png": "916b9ce9964251d4056d5e15f8dbcc654793c8d86db33950f1691cc937e4bb95"
       }
     },
     {
@@ -1164,7 +1164,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-light-plain-copied.png": "1a5ad471b5be9ac444425f8584ac083ea9129e0a733d5f9f06596d29cc5bdc8c",
-        "native-code-block-nova-light-plain-copied.png": "3b12d1836cc9c4a19772163b1cdc5f6e0d8ada5f91b100591e96319154e2421f"
+        "native-code-block-nova-light-plain-copied.png": "f11418bd2f27aa0e5a4a7d6db3cb98a9a503f9d2678d7bb25bdc853ccc5a5d92"
       }
     },
     {
@@ -1182,7 +1182,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-light-sectioned-initial.png": "3b897c8359c47d76d3d874a6d2dcd276479238a8fabe1a58214d60482bd4f3e8",
-        "native-code-block-nova-light-sectioned-initial.png": "b58349047d12d8d18d3bcaff0dc97cee076951379bf7abfc258a364c11586174"
+        "native-code-block-nova-light-sectioned-initial.png": "8ab35c09cc5dc22a330730b167a4851c0076b98b140e372ff4770cf60c5364ad"
       }
     },
     {
@@ -1212,7 +1212,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-nova-light-diff-initial.png": "ffd31ce3e3c5559e0297c124aa2c5830e02fbe163a645dbd975067dfe06cd47b",
-        "native-code-block-nova-light-diff-initial.png": "638cbc9e63fe6d546bf12f0d2b2b5cc86ecf8fe4fc8e10c91f672b2c45f99724"
+        "native-code-block-nova-light-diff-initial.png": "5a7399118dd5c77c61ce4907e3f14fdb60803b6976e489ed57789fe11853998c"
       }
     },
     {
@@ -1242,7 +1242,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-nova-light-diff-wrapped.png": "b13c36bd1c8e32b44a9418dcf2e0fc46b29cf956254e990c2bd431772845d42c",
-        "native-code-block-nova-light-diff-wrapped.png": "f86b3015a2385abcdea366efa258df57e5501a5b350474ef8c9302524922818f"
+        "native-code-block-nova-light-diff-wrapped.png": "f9d55c7dd96d19f6023a49991032d62258b8ca2685abb547aae901b098ef59d0"
       }
     },
     {
@@ -1278,7 +1278,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-light-vertical-end-y.png": "fd8d9a91f68b40e0f5914d46fe513ad353c79a1fb62c9fa4b4404ef33f7b0d45",
-        "native-code-block-nova-light-vertical-end-y.png": "a08880e4d615eee22f98e2ebed0a929a050c5af1ed891bf278a36c610e540ed6"
+        "native-code-block-nova-light-vertical-end-y.png": "a67aa0f48b86b2af2cd3546b7eae3b486709d32c45a557bd9582e99d91f3ac5e"
       }
     },
     {
@@ -1296,7 +1296,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-light-rtl-initial.png": "b154a902c14ce0cb9dfc50513759611c68aff3d954f32e497ec55dda6db66f0b",
-        "native-code-block-nova-light-rtl-initial.png": "fc1b968c801b9cd00ea562fef375dafc0f912a632f9b5c3a45cf53d3a1a315b8"
+        "native-code-block-nova-light-rtl-initial.png": "ba85f38d5dc60cc23e5150aca721f9a8b9bdcee9156c5caefef22188dd77e0a7"
       }
     },
     {
@@ -1350,7 +1350,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-dark-plain-focus.png": "b8835e3b3a30b74ef17996f3deb1bff4cdb82519a6b18c3716e494828af3ad78",
-        "native-code-block-nova-dark-plain-focus.png": "b6e7fe0cfdacd4d47c848064a150f26948e219fe3dbb20ca9eb9383c8469da0c"
+        "native-code-block-nova-dark-plain-focus.png": "7094062dd37f47a8f8ec790f2d78b529cd340f2326280f1e101d0e871503a652"
       }
     },
     {
@@ -1368,7 +1368,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-dark-plain-end-x.png": "8262053ed4799fd3893c3c9af266e0359f914277af03023f27af91a2a28027ea",
-        "native-code-block-nova-dark-plain-end-x.png": "d796a1bf93bca607d05c0152c3c744fdbc6159e9e3a8c8eb2432957a1a442cc4"
+        "native-code-block-nova-dark-plain-end-x.png": "9f497a1f247579fb5f6cdc656c1624d540d29829f2a5ed6d5d759faefc4d8e0d"
       }
     },
     {
@@ -1386,7 +1386,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-dark-sectioned-initial.png": "60ed8cc078a71d8bb0783a68575270f11dc8a93f3865c4adc60dc3804513d45f",
-        "native-code-block-nova-dark-sectioned-initial.png": "c5c3405c898443d71ad78ceb7b466b410319e4316c6fd65359a79b37aebcb6aa"
+        "native-code-block-nova-dark-sectioned-initial.png": "616ce10413bebb5e63d3a5ca72c533226d662953c98a7ba33ec59c705d285e00"
       }
     },
     {
@@ -1416,7 +1416,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-nova-dark-diff-initial.png": "c0a31cdbf410f5b03e38d9cc9971d68333dee3b2c8be8479392f6d7876c8b982",
-        "native-code-block-nova-dark-diff-initial.png": "a5612bfc162298d0838f603d5e3459ead070c549c2eb218044f046f779b4d0e0"
+        "native-code-block-nova-dark-diff-initial.png": "891bf08d769e01da12dd184b3cda7f5d9333cbdad3b5d438c15aeb4d69a0423e"
       }
     },
     {
@@ -1446,7 +1446,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-nova-dark-diff-wrapped.png": "af1736332eced4f401c4b94525707d12d790b7cb943bccd0094932dad7dcb529",
-        "native-code-block-nova-dark-diff-wrapped.png": "8e71a22e54a068d920afecb2e343eb95c13e18a155a30fabf94a3644007989bf"
+        "native-code-block-nova-dark-diff-wrapped.png": "95e4dec4c640070ff5b882c8cca7fa7e3322fc00424cb8bfa8560d9660d720c3"
       }
     },
     {
@@ -1482,7 +1482,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-dark-vertical-end-y.png": "956895f9c22337174d378bcc1e9a10d43accd3e805baf615378109d50a09dca3",
-        "native-code-block-nova-dark-vertical-end-y.png": "23eb47308560780fb7bf57f0c7c38abba5fca45107b1ab76dd15962129ab7196"
+        "native-code-block-nova-dark-vertical-end-y.png": "bad6b30deed6367c2f1151654a7ee51695afe578b74a982c343984a981086c6a"
       }
     },
     {
@@ -1500,7 +1500,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-nova-dark-rtl-initial.png": "82e180fd1167e2e2385fd67c0da61ed4c36049458af0f5e92a395871dce29411",
-        "native-code-block-nova-dark-rtl-initial.png": "6d6047cdbea48ab1762c8496e5eded3edab5740c7dbd141f7e3f45545d64bb0f"
+        "native-code-block-nova-dark-rtl-initial.png": "d19ee3b287aeb96167d5038a3f1becbe44465f3f9f23913e861351b284aabf6b"
       }
     },
     {
@@ -1554,7 +1554,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-light-plain-focus.png": "996e2e55dc3c08602661f25ff5a65aea36a510ec937e43b13b108a02e5637d84",
-        "native-code-block-vega-light-plain-focus.png": "e60cb9714cc8f3006b99fe6b52509d6505662012eac5695ad0924fe23005d9d3"
+        "native-code-block-vega-light-plain-focus.png": "46f73a3e9b350e789d27eab191d4988c06a2523e0e4aaf722e09ce4d01985106"
       }
     },
     {
@@ -1572,7 +1572,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-light-plain-end-x.png": "146a6fc266cb914b3f74eb5fbbcc94245e43b7a5fd0e7a6a2d8458489a976955",
-        "native-code-block-vega-light-plain-end-x.png": "3130c065507895ec411aa02c218201259b7a904dc0d5a0214459861fe56a687a"
+        "native-code-block-vega-light-plain-end-x.png": "891bf14a308888fb57238bd720a1fc3997e4840e2960b43c5611f3928eb11dbc"
       }
     },
     {
@@ -1590,7 +1590,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-light-sectioned-initial.png": "e8e4a211ef1c02a046e4357ad15fc7d556ed8ad0d58315c77ddad97a32abb49a",
-        "native-code-block-vega-light-sectioned-initial.png": "d0eb1822b9c11675195bd8cc87c3367c1ce2428d3f1047d273bb5160a904d303"
+        "native-code-block-vega-light-sectioned-initial.png": "c4ecf7a09b6f48c754768d5f383fdacbc2a28bcaa09e20bd6dc8886d53b6ab87"
       }
     },
     {
@@ -1620,7 +1620,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-vega-light-diff-initial.png": "68ccb4a14a6082326268448f95d2772939b059a2dc8efa0ea005dad18d513947",
-        "native-code-block-vega-light-diff-initial.png": "30a6833e1ba625f48f11211886192c8b3c3ae32ba253e51aac3ea38b4414d674"
+        "native-code-block-vega-light-diff-initial.png": "71756b8ccbe280fed6096552f3ff36153004f80bf2ff511fa3119a3b98f7c95d"
       }
     },
     {
@@ -1650,7 +1650,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-vega-light-diff-wrapped.png": "791ef0fa250c8332c4384cb2a4ef1cc969a257e493fe1fe7ae143388f8bb459b",
-        "native-code-block-vega-light-diff-wrapped.png": "5cf4132e9ddcc4d6ddb476791ca0b892edc786535fed78dd444a9f0316a80836"
+        "native-code-block-vega-light-diff-wrapped.png": "518e5ae46dcc655fc744685cb5b16526745124d528c7b056bac92b14db0d535f"
       }
     },
     {
@@ -1686,7 +1686,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-light-vertical-end-y.png": "1210b2a943de76a2a9d2d15776661d63f80fc552ab95e567e2880d8be314b49c",
-        "native-code-block-vega-light-vertical-end-y.png": "1dc54f4dfdab5029d44094b82b051844cae3e8a2b7fd73190ceed61b41dc25ee"
+        "native-code-block-vega-light-vertical-end-y.png": "72c109b70ee9e50c7476f47de23268d691bf9d4f77153b5631045576afc069c4"
       }
     },
     {
@@ -1704,7 +1704,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-light-rtl-initial.png": "76ad0af63ee4c14d23e66c85831f0e7135dcbb5aee4c1852ec3f5b69538d47cd",
-        "native-code-block-vega-light-rtl-initial.png": "4df2c867b56ef0332f4b521be5641c0108c588a0a4f60f3d3a76a878afcdc6b7"
+        "native-code-block-vega-light-rtl-initial.png": "3a4a45ba1ae7afcd614e0ed1fc8d02877f98ed90b49d3e9e360ae43e39fc1b59"
       }
     },
     {
@@ -1758,7 +1758,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-dark-plain-focus.png": "a7993f0bfacb8bef841d4c6b3d881bf39524a3617e3a639e10f0136646b7b52a",
-        "native-code-block-vega-dark-plain-focus.png": "a1784166c01d58e4fae3bb166fd13b0e8056271948c1058d25f807bc830bb69e"
+        "native-code-block-vega-dark-plain-focus.png": "848bee3f165b51a218b922939dd742859c43dc330cbabf7bbcb655b0ce9c8be4"
       }
     },
     {
@@ -1776,7 +1776,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-dark-plain-end-x.png": "7d3535356a874ddf3a777dba7d94e7b85235232f017d749abea8e605c265056f",
-        "native-code-block-vega-dark-plain-end-x.png": "fec11bede89034fe5c9c315a691da5bbcebde22228702e371b37063f4f88c960"
+        "native-code-block-vega-dark-plain-end-x.png": "4e6c3e435af3f7cd14ce6d27ec962546046c3dd133ec474bdb2a7f4646eb17e6"
       }
     },
     {
@@ -1794,7 +1794,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-dark-sectioned-initial.png": "e3abbe142400054a234f01b5437c81994a2e41dae665cc992d4b030e1c038000",
-        "native-code-block-vega-dark-sectioned-initial.png": "721ac7b524dbb1914a5f399ce04819edfcc5198a67f6a5673ade3bdb52c32e81"
+        "native-code-block-vega-dark-sectioned-initial.png": "59a6508a6dbcdf6afffb9e77077e5f9ceeeb366188216518a2bd3bb5367781cd"
       }
     },
     {
@@ -1824,7 +1824,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-vega-dark-diff-initial.png": "9476fa7150b97f7932f04233b57fb9c946394a3df8c0107978d9d40fd3ca6df1",
-        "native-code-block-vega-dark-diff-initial.png": "869c482a1f44f12a57a1f9cf0913ab044f49bbba9ebf447d8d778328a5590618"
+        "native-code-block-vega-dark-diff-initial.png": "52c9ed5afe5eb1ee05f4151fa4d8c4e3bbe560ecb53b8eaca4d2b14d5caf9fd1"
       }
     },
     {
@@ -1854,7 +1854,7 @@
       "maximum_color_channel_delta": 1,
       "sha256": {
         "browser-code-block-vega-dark-diff-wrapped.png": "54fb5ce47ab09ce018295ab47e014b64667610ed21d9c84bc2140ce47d9edb64",
-        "native-code-block-vega-dark-diff-wrapped.png": "45c85033f9fc9e28de83c86bd6538c3c3b5d6236d85454f2fe43fc716a87965f"
+        "native-code-block-vega-dark-diff-wrapped.png": "7d9dcfdf19cad960a7154a66554dd3dc90ca18cdfbd6f67a8c2f496d3bbcc379"
       }
     },
     {
@@ -1890,7 +1890,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-dark-vertical-end-y.png": "510626135f796e64cc4a71aeb982dc05c4aaab1c27b6bc3c90200000d728a00b",
-        "native-code-block-vega-dark-vertical-end-y.png": "757c8905af893cfc01612e95b4b1e275e51e17a620d4817e00da37903f131028"
+        "native-code-block-vega-dark-vertical-end-y.png": "0e3ae0ff66bc0d9d1a848a78a78ab97a089243cb764e867f7e8187d1e4a9dc32"
       }
     },
     {
@@ -1908,7 +1908,7 @@
       "maximum_color_channel_delta": 0,
       "sha256": {
         "browser-code-block-vega-dark-rtl-initial.png": "264f4541cb4949cb432801472e70bd66ea49f9696f47fd8e4cd744e91b5498ce",
-        "native-code-block-vega-dark-rtl-initial.png": "f3c28180f120a1cd81ddbb660ad2e07acf038d4340eb692fc884f05ff89e4dd8"
+        "native-code-block-vega-dark-rtl-initial.png": "89996ebbbe26d2c580c630c4cb706c056bb18f6ea04f6f67b7cbd5f7f9a705f6"
       }
     },
     {
@@ -1931,7 +1931,7 @@
     }
   ],
   "sources": {
-    "Cargo.lock": "2eb8a969f48738390440f2e09f7252ee11214c419905e2b58efe5f8fbad12a01",
+    "Cargo.lock": "5c3be35d67877c48a2c640d93a4a15fc896b3498927c93b7f7bdd106888fb77c",
     "examples/code_block.rs": "17b8315fabed5e345ebe0ec368d6b408d5bece38845ec1836d703260324db27b",
     "examples/code_block/capture.rs": "75d819468865f949fb85eecb59e0485458bb5339e6bfb441b7f2c740f6984e24",
     "examples/code_block/scene.rs": "1c69bcd3d617666d3815011957174b1920e960485456d6056d2b563ed00d1852",
@@ -1939,23 +1939,25 @@
     "reference/code-block.html": "5ba4f2a28966965b1dabbfa973fda8a08f0b2045fcd03445b8ea948e8961ea57",
     "reference/code-block.tsx": "ce3967c16ae633ec29093a13294deb7b6fb7f3a7b3366e42ccd8ca5ded4e5abd",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
-    "src/button.rs": "c79215f3fb12a9d7e2a7de327fe7ae821854668e018e1bba78a2bbf1bed8c05d",
-    "src/button/appearance.rs": "692eb372122afd09a20fb1948eaf45813538fd9b6e20b9cdbcf6797c0b1e8caa",
+    "src/button.rs": "66ace487abfcc277a0ec52cec7b9e984bb3b433d3a6552d92263afdc21762ada",
+    "src/button/appearance.rs": "a758d136ef3cf0ef8fb7988f47f17bd9af26d087725192a9465e19d452783c3e",
     "src/code_block.rs": "7329f8fc631b18bd0474c050cfb7dc8fb0eeee244f67741e2d0683cee35cf1a7",
-    "src/code_block/chrome.rs": "127771669259bd23783901bb54908691b206699e1da70a537adfc0e2c15f4b15",
+    "src/code_block/chrome.rs": "df9c170850ef8dcfbb0b754fa34e9f3aafa781b18363429c4de60445fdb44691",
     "src/code_block/content.rs": "03d17c0d8e68dff1d290089e908fa17ffbb8ce102aa78a723ada187f40ee613c",
-    "src/code_block/content/body.rs": "3f6d77c0eb416cff07f81e8d169dfa9c9b74de7344073c3381bb4d4a8ac575e9",
+    "src/code_block/content/body.rs": "6ea92b80f80262d83035df5b90ba9572ffc8c9af66345310c90f2e54d12b069f",
     "src/code_block/content/fade.rs": "22d14ef41deaffc0de05fd38ea19c96ef649af0af3bff58134a461eb18b8b788",
     "src/code_block/copy.rs": "3830d4f3117396faf8291d9f9d6d35fec3b5eab3818d03cd15325fa166764e4e",
     "src/code_block/document.rs": "ff490c1dd4260ebbe318e956ad5bbacca8fbd7d72e8fa0deffc0703cd08c5310",
     "src/code_block/family.rs": "4883cbbe09e99550b43537a0f382de7ceb47f7652a715ce38458822e78a04f4a",
     "src/code_block/tests.rs": "7e4d5100c08aa00cdf9f08e9ce3ff1d20ffc81e6933d72b9beeb0aa9394dbddc",
-    "src/scroll_area/area.rs": "7e9ab636e7fa21d9ddac71d9de6adc0d27f86261637337e8c8f8c7754550f9a3",
+    "src/scroll_area/area.rs": "33d0ad4e80c287ca1ac13460be8dce8fd8079e2488cd629188339145095d75e5",
     "src/scroll_area/bar.rs": "d5612d31cd0a73553a16067a49a76347ca633cc72655c5f57a472afef81d9d22",
     "src/scroll_area/bar/layout.rs": "4f38cb22e311938db8fd6664f367e2646858ef2156a824a7c6232c4d0b81b5dc",
     "src/scroll_area/bar/tests.rs": "56e82e120233d600f9b33710efd4aa09ae0c12ab3217375949d5ad0e9126c991",
     "src/scroll_area/bar/thin.rs": "e907ab2cab1084bae59f92cde07329e5f6cf4b458a40faa6ad0694ddceeb9236",
-    "tools/compare_code_block.py": "6883f46cb10ebce51101e642cad77c2b9fcddef1b80cc6aa169529d856ab3b39",
+    "src/theme.rs": "bceb1af1e930261a4669dbf40fcbe61e2e6c1f6964a8ca3b6f8dc468f36aa24a",
+    "src/theme/typography.rs": "29b346841257538fd90b6d39af7bb0dafc8f3030ef8d70d17929a805cf571d23",
+    "tools/compare_code_block.py": "704d8c267c82d6ed61ba38372e73e4918f064c653c0882a7fa51bd84b4b8ab2f",
     "upstream/base/code-block.tsx": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a",
     "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",

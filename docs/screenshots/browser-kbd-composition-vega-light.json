@@ -5,7 +5,7 @@
       "group": [
         24,
         64,
-        90.953125,
+        114.359375,
         20
       ],
       "ctrl": [
@@ -67,6 +67,18 @@
         272,
         121.65625,
         32
+      ],
+      "join-first": [
+        56.75,
+        64,
+        7.703125,
+        20
+      ],
+      "join-second": [
+        106.65625,
+        64,
+        7.703125,
+        20
       ]
     },
     "styles": {
@@ -110,6 +122,15 @@
         "pointer": "none",
         "select": "none"
       }
+    },
+    "raw_text": {
+      "font_family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+      "fonts": [
+        {
+          "family": "Consolas",
+          "post_script": "Consolas"
+        }
+      ]
     }
   },
   {
@@ -118,7 +139,7 @@
       "group": [
         24,
         64,
-        90.953125,
+        114.359375,
         20
       ],
       "ctrl": [
@@ -180,6 +201,18 @@
         272,
         121.65625,
         32
+      ],
+      "join-first": [
+        56.75,
+        64,
+        7.703125,
+        20
+      ],
+      "join-second": [
+        106.65625,
+        64,
+        7.703125,
+        20
       ]
     },
     "styles": {
@@ -223,6 +256,15 @@
         "pointer": "none",
         "select": "none"
       }
+    },
+    "raw_text": {
+      "font_family": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
+      "fonts": [
+        {
+          "family": "Consolas",
+          "post_script": "Consolas"
+        }
+      ]
     }
   }
 ]

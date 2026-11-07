@@ -979,7 +979,8 @@
         "src/code_block/tests.rs",
         "examples/code_block/capture.rs",
         "cli/tests/source_install.rs",
-        "tools/compare_code_block.py"
+        "tools/compare_code_block.py",
+        "src/theme/typography_tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-code-block-nova-light-diff-wrapped.png",
@@ -1846,7 +1847,9 @@
       "native_module": "src/kbd.rs",
       "semantic_tests": [
         "tests/layout_parts.rs",
-        "src/kbd/tests.rs"
+        "src/kbd/tests.rs",
+        "tests/kbd_ui_font.rs",
+        "src/theme/typography_tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-layout-parts.png",

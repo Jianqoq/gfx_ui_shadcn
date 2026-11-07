@@ -75,6 +75,12 @@
           ],
           "family": "Inter",
           "font_size": 16.0,
+          "fonts": [
+            {
+              "family": "Inter",
+              "post_script": "Inter-Regular"
+            }
+          ],
           "line_height": 24.0,
           "part": "title",
           "weight": 500
@@ -93,6 +99,12 @@
           ],
           "family": "Inter",
           "font_size": 14.0,
+          "fonts": [
+            {
+              "family": "Inter",
+              "post_script": "Inter-Regular"
+            }
+          ],
           "line_height": 14.0,
           "part": "label",
           "weight": 500
@@ -172,6 +184,7 @@
           ],
           "family": "serif",
           "font_size": 16.0,
+          "fonts": [],
           "line_height": 24.0,
           "part": "title",
           "weight": 700
@@ -190,6 +203,7 @@
           ],
           "family": "serif",
           "font_size": 14.0,
+          "fonts": [],
           "line_height": 14.0,
           "part": "label",
           "weight": 700
@@ -269,6 +283,7 @@
           ],
           "family": "Inter",
           "font_size": 16.0,
+          "fonts": [],
           "line_height": 24.0,
           "part": "title",
           "weight": 500
@@ -287,6 +302,7 @@
           ],
           "family": "Inter",
           "font_size": 14.0,
+          "fonts": [],
           "line_height": 14.0,
           "part": "label",
           "weight": 500
@@ -366,6 +382,7 @@
           ],
           "family": "serif",
           "font_size": 16.0,
+          "fonts": [],
           "line_height": 24.0,
           "part": "title",
           "weight": 700
@@ -384,6 +401,7 @@
           ],
           "family": "serif",
           "font_size": 14.0,
+          "fonts": [],
           "line_height": 14.0,
           "part": "label",
           "weight": 700
@@ -463,6 +481,12 @@
           ],
           "family": "serif",
           "font_size": 16.0,
+          "fonts": [
+            {
+              "family": "Times New Roman",
+              "post_script": "TimesNewRomanPS-BoldMT"
+            }
+          ],
           "line_height": 24.0,
           "part": "title",
           "weight": 700
@@ -481,6 +505,12 @@
           ],
           "family": "serif",
           "font_size": 14.0,
+          "fonts": [
+            {
+              "family": "Times New Roman",
+              "post_script": "TimesNewRomanPS-BoldMT"
+            }
+          ],
           "line_height": 14.0,
           "part": "label",
           "weight": 700
@@ -560,6 +590,7 @@
           ],
           "family": "Inter",
           "font_size": 16.0,
+          "fonts": [],
           "line_height": 24.0,
           "part": "title",
           "weight": 500
@@ -578,6 +609,7 @@
           ],
           "family": "Inter",
           "font_size": 14.0,
+          "fonts": [],
           "line_height": 14.0,
           "part": "label",
           "weight": 500

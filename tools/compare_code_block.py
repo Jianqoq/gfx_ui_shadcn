@@ -108,7 +108,8 @@ def main(freeze):
         paths += [
             "src/code_block.rs", "src/scroll_area/area.rs", "src/scroll_area/bar.rs", "src/scroll_area/bar/thin.rs",
             "src/scroll_area/bar/layout.rs", "src/scroll_area/bar/tests.rs",
-            "src/button.rs", "src/button/appearance.rs", "Cargo.lock", "examples/code_block.rs",
+            "src/button.rs", "src/button/appearance.rs", "src/theme.rs", "src/theme/typography.rs",
+            "Cargo.lock", "examples/code_block.rs",
             "reference/code-block.html", "reference/code-block.tsx", "reference/capture-code-block.mjs",
             "reference/package-lock.json", "upstream/base/code-block.tsx", "upstream/styles/nova.css",
             "upstream/styles/vega.css", "upstream/build/shadcn-tailwind-4.23.0.css", "tools/compare_code_block.py",

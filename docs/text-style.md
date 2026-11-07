@@ -89,13 +89,25 @@ retaining the authored ink. Neither action rebuilds either part.
 The four Nova/Vega light/dark profiles cover 24 retained source/native states,
 144 part boxes and 48 actual text-attribute rows. The comparator checks family,
 weight, size, line height, resolved color, text/part geometry and screenshot
-foreground presence. Generic serif ink visibly differs between native and Chromium:
-matching declared families and line boxes does not establish matching resolved font
-faces. Generic font selection, glyph rasters and glyph widths remain separate gates.
+foreground presence. The comparison additionally checks screenshot ink widths in all 48 text rows.
+The original 21px serif title-width error came from SDK initialization pointing
+both serif and sans-serif at the first proportional face, Agency FB on the test
+machine. It now preserves resolvable mappings and independently repairs missing
+families from the official font database defaults. Native glyph font IDs and
+Chromium's actual platform-font records agree on Times New Roman in the retained
+serif state. Headless and actual windows now use the same initialization policy.
 
-The release workspace gate passed 1,147 tests with five existing ignored cases,
+Native after_prepare can precede lazy shaping, so actual font IDs are asserted
+in the retained palette state, where the glyph buffer is already shaped. Other
+available shaped records are checked as well. Sixteen actual font-family sets
+match; the eight retained serif PostScript face records also match.
+The 144 part boxes still match exactly and all screenshot ink-width differences
+are at most two pixels. Variable-font optical axes, broader script/platform
+fallback and glyph-raster equality remain separate gates.
+
+The release workspace gate passed 1,150 tests with five existing ignored cases,
 including the independent copied-source consumer. The native SDK gate passed
-1,723 tests with two existing ignored cases. Documentation tests, formatting
+1,728 tests with two existing ignored cases. Documentation tests, formatting
 and strict all-target Clippy passed in both affected repositories.
 
 ![Native authored root text](screenshots/native-text-style-nova-light-styled.png)

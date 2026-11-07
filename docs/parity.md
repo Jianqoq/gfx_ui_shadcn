@@ -385,7 +385,7 @@ component to verified parity.
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 7 | 33 |
-| code-block | in_progress | src/code_block.rs | 4 | 8 |
+| code-block | in_progress | src/code_block.rs | 5 | 8 |
 | collapsible | in_progress | src/collapsible.rs | 12 | 4 |
 | combobox | in_progress | src/combobox.rs | 17 | 72 |
 | command | in_progress | src/command.rs | 6 | 64 |
@@ -401,7 +401,7 @@ component to verified parity.
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 7 | 56 |
 | item | in_progress | src/item.rs | 18 | 15 |
-| kbd | verified | src/kbd.rs | 2 | 26 |
+| kbd | verified | src/kbd.rs | 4 | 26 |
 | label | in_progress | src/label.rs | 16 | 151 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
@@ -1253,3 +1253,13 @@ clearing fields restores current defaults, and reconfiguration keeps the origina
 Four real DX12/browser profiles cover 24 retained states, 144 identical part boxes and
 48 matching actual text-attribute rows, with screenshot foreground checks. Relative line-height
 authoring and glyph-raster equivalence remain distinct gates. See [text styles](text-style.md).
+
+Generic font selection now preserves valid mappings instead of assigning arbitrary first faces.
+The serif window regression replaced Agency FB with the source's actual Times New Roman and
+removed a 21px title-width error. Headless and native windows share the same policy.
+The four text-style profiles verify 16 selected font-family sets, eight matching retained
+serif PostScript faces, 144 exact part boxes and at most two pixels of ink-width delta.
+KbdGroup's named UI mono stack separately replaces an unrelated generic choice; two raw +
+separators retain source geometry within 0.031250px across 104 boxes. Code Block shares
+the source-order selector. No font metric offset, renderer coverage change or dependency
+fork is involved. Variable-font optical axes and broader fallback coverage remain open.

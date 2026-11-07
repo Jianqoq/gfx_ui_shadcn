@@ -54,6 +54,11 @@ For custom buttons inside `CodeBlockActions`, pass its `button_style` to
   accessible name and icon for two seconds. Repeated activations during that interval keep the
   original expiry. The expiry is owned by the native button.
 
+Code content and KbdGroup now resolve the same pinned UI mono named fallback stack from
+loaded fonts. Selection runs during configuration. This replaces the duplicate Windows-only
+Consolas constant and the unrelated generic fallback on other platforms, without metric,
+spacing, shaping or scroll offsets.
+
 ## Browser comparison
 
 ```powershell

@@ -33,8 +33,13 @@ do not accept pointer hits. A child may explicitly set PointerEvents::Auto to re
 targeting. An otherwise enabled native Button still supports Tab and keyboard activation inside
 a pointer-inert hint. Kbd itself supplies no activation behavior, role or keyboard handler.
 
-KbdGroup retains the pinned preflight's monospace default for raw text; nested Kbd supplies its
-own Inter declaration. Both components observe native ancestor layout direction without offsets.
+KbdGroup retains the pinned preflight's UI mono fallback stack for raw text; nested Kbd supplies
+its own Inter declaration. The shared theme selector resolves available SFMono-Regular, Menlo,
+Monaco, Consolas, Liberation Mono and Courier New in source order, then uses the real generic
+monospace fallback. Collapsing that list to an unrelated generic face produced a 1.376953px
+width error in the two raw plus signs on the Windows reference machine. Source-order font
+selection fixes the cause without altering size, tracking, gap or glyph coverage. Code Block
+uses the same selector rather than a separate Windows-only font constant. Both components observe native ancestor layout direction without offsets.
 The regression reverses real child positions under an outer RTL provider, and preserves an
 explicit Inter declaration on an individual group child.
 
@@ -61,8 +66,11 @@ explicit-auto controls, then use Shift+Tab/Space to activate the inert control t
 The differential tool checks actual composed boxes and flat background pixels, not a drawing mockup.
 
 Manual review of the light/dark native and Chromium captures found the source composition and
-paint aligned. Across Nova/Vega, 88 real boxes differ by at most 0.019531px, and 24 flat background
-samples differ by at most one RGB channel step. The independent source-install test copies Kbd
+paint aligned. Across Nova/Vega, 104 real boxes differ by at most 0.031250px, and 24 flat background
+samples differ by at most one RGB channel step. The acceptance includes raw + separators inside the group, and both scenes explicitly author
+the same 14px/20px body context. A Windows regression checks actual shaped Consolas font IDs
+for raw group text while nested Kbd keeps Inter; separate tests cover source-order selection
+and unavailable named families. The independent source-install test copies Kbd
 and its private skin into a consumer workspace, compiles it against the pinned Git renderer, and
 executes dynamic-child composition there. Font edge rasterization remains renderer-specific.
 

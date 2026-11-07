@@ -4,7 +4,10 @@
   "part_boxes": 144,
   "text_rows": 48,
   "max_box_delta": 0.0,
-  "reference_sha256": "079d1183367c77d60800084bb6a63a47fdc05fc3156f5906207cccbd38090a64",
-  "scope": "Actual font declarations, retained identity, per-field default restoration, live palette and screenshot foreground presence.",
-  "not_claimed": "Generic-serif face selection, glyph raster or exact glyph width equivalence, relative line-height authoring, all-component style API completeness."
+  "max_ink_width_delta": 2,
+  "actual_font_sets": 16,
+  "serif_font_sets": 8,
+  "reference_sha256": "be7398c53e775e6ac453b4821a1601579f52bfe87806b8045933ee4da9db7f6f",
+  "scope": "Actual selected generic-serif faces, font declarations, retained identity, per-field default restoration, live palette, screenshot foreground and ink widths.",
+  "not_claimed": "All-script/platform fallback coverage, glyph raster equality, variable-font optical axes, relative line-height authoring, all-component style API completeness."
 }

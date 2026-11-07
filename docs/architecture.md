@@ -654,6 +654,18 @@ observe a half-configured Root/Item. These rules are covered through public comp
 semantic frame boundaries, not a browser runtime or legacy component adapter.
 
 
+### Named UI mono fonts
+
+The pinned preflight and font-mono recipes contain a named fallback stack. Resolve available
+SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono and Courier New in source order, then
+retain the native generic monospace fallback. KbdGroup and Code Block share this selection
+at initialization/configuration; palette updates and ordinary frames do not scan the database.
+Do not replace the stack with an arbitrary generic face or compensate its advances with
+font size, letter spacing or box offsets. The raw KbdGroup + separators exposed that error:
+the source selected Consolas while the native generic choice produced a 1.376953px group
+width error. Source-order selection now matches within 0.031250px across 104 real boxes.
+Explicit leaf/author declarations retain their normal native priority.
+
 ### Inherited native text defaults
 
 `Theme::provide_text_style(ctx, owner)` supplies Inter and reactive theme foreground at an application
