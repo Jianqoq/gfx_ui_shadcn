@@ -23,6 +23,18 @@ fn alias_priority_absence_empty_values_and_live_sources_follow_retained_ownershi
         outer.set(Attributes::default().with("size", ""));
         assert!(reading.matches(ctx, node.id(), "size", ""));
         assert!(!reading.matches(ctx, node.id(), "size", "default"));
+
+        outer.set(Attributes::default().without("size"));
+        assert!(!reading.contains(ctx, node.id(), "size"));
+        assert!(
+            reading
+                .matching_values(ctx, "size", &["default", ""])
+                .is_empty()
+        );
+        inner.set(Attributes::default().with("size", "later"));
+        assert_eq!(reading.value(ctx, node.id(), "size"), None);
+        outer.set(Attributes::default());
+        assert!(reading.matches(ctx, node.id(), "size", "later"));
         ctx.remove(node.id()).unwrap();
         assert!(!reading.matches(ctx, node.id(), "size", ""));
         assert!(node.configure(ctx, &inner).is_err());

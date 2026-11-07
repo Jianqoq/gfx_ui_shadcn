@@ -14,11 +14,10 @@ The screenshot below is native gfx_ui rendering, not an HTML view.
 
 ![Native foundation](screenshots/native-foundation.png)
 
-Known foundation gaps: remaining transition cases and system reduced-motion integration,
-broader Badge typography, Card composition and raster cases,
-full form and label composition, and native/browser pixel parity still need review. Static separator roles now
-reach native accessibility, but their complete parity gate remains open. The source
-inventory is fixed; these gaps are work remaining, not exceptions to the completion target.
+Remaining foundation work includes transition cases and system reduced-motion integration,
+broader Badge typography, Card composition and raster cases, and full form and label composition.
+The standalone [Separator](separator.md) passed layout, paint and accessibility review.
+Other component families retain their own parity gates.
 
 ## Native checkable controls and progress
 
@@ -342,7 +341,7 @@ component to verified parity.
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 22 | 188 |
-| separator | in_progress | src/separator.rs | 1 | 0 |
+| separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
 | skeleton | in_progress | src/skeleton.rs | 1 | 2 |

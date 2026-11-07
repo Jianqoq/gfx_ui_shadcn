@@ -2315,10 +2315,21 @@
       ],
       "native_module": "src/separator.rs",
       "semantic_tests": [
-        "vertical_separator_stretches_without_changing_centered_siblings"
+        "vertical_separator_stretches_without_changing_centered_siblings",
+        "default_source_metadata_is_on_the_actual_native_root",
+        "dropping_a_separator_does_not_invalidate_another_native_root",
+        "live_marker_override_removal_and_restoration_settle_in_the_same_frame",
+        "source_replacement_and_retirement_preserve_authored_style_and_accessible_orientation",
+        "authored_render_root_preserves_content_and_authored_semantics_without_a_wrapper",
+        "alias_priority_absence_empty_values_and_live_sources_follow_retained_ownership"
       ],
-      "visual_captures": [],
-      "status": "in_progress",
+      "visual_captures": [
+        "docs/screenshots/browser-separators-nova-light.png",
+        "docs/screenshots/native-separators-nova-light.png",
+        "docs/screenshots/browser-separators-vega-dark-vertical.png",
+        "docs/screenshots/native-separators-vega-dark-vertical.png"
+      ],
+      "status": "verified",
       "recipe_exports": []
     },
     {

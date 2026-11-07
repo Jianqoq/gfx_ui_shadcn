@@ -15,16 +15,22 @@ use std::{
     collections::{BTreeMap, HashMap},
     rc::{Rc, Weak},
 };
-/// Unprefixed data-* keys. Absence and the empty string are different values.
+/// Unprefixed data-* keys. A missing declaration, an explicit removal and an empty string
+/// have distinct effects when aliases provide the same key.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Attributes(BTreeMap<String, String>);
+pub struct Attributes(BTreeMap<String, Option<String>>);
 impl Attributes {
     pub fn with(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
-        self.0.insert(key.into(), value.into());
+        self.0.insert(key.into(), Some(value.into()));
+        self
+    }
+    /// Suppress this key on the actual root, including values from lower-priority aliases.
+    pub fn without(mut self, key: impl Into<String>) -> Self {
+        self.0.insert(key.into(), None);
         self
     }
     pub fn get(&self, key: &str) -> Option<&str> {
-        self.0.get(key).map(String::as_str)
+        self.0.get(key).and_then(Option::as_deref)
     }
 }
 struct Index {
@@ -363,7 +369,7 @@ impl Reading {
             .collect()
     }
 
-    fn read<T>(
+    pub(crate) fn read<T>(
         &self,
         ctx: &BuildContext,
         id: ElementId,
@@ -393,8 +399,8 @@ fn effective_attribute<T>(
         .filter_map(Weak::upgrade)
         .filter(|entry| entry.alive.get())
     {
-        if let Some(value) = entry.values.borrow().get(key) {
-            return Some(read(value));
+        if let Some(value) = entry.values.borrow().0.get(key) {
+            return value.as_deref().map(read);
         }
     }
     None

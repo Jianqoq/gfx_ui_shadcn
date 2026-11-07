@@ -765,6 +765,14 @@ of the same element. Whole-window/node removal retires parts even when callers r
 Popup grouping stops at each actual Content portal, so logical nesting does not leak outer selectors.
 Family rules remain separate from common membership/cache ownership and from skin declarations.
 
+An outer data attribute declaration may explicitly suppress the same key on the actual native root.
+`Attributes::default()` inherits lower-priority values, `with(key, "")` declares a present empty
+attribute, and `without(key)` makes the effective attribute absent. Matching and value reads
+share this resolution rule. Separator uses the effective orientation marker for its layout while
+publishing semantic orientation from the component input. Normal preparation resolves the
+marker before visiting the real root. The final input check catches later committed changes and
+uses weak owner state so a retired wrapper cannot invalidate a subsequent frame.
+
 Alert opts its layout-owning structural part into the SDK's post-prepare input check. The part
 records the facts used by its preparation. After all dynamic children have committed, the shared
 index resolves the current facts and compares them to the recorded values. This matters when an
