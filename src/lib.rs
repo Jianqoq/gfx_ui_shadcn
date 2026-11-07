@@ -56,6 +56,7 @@ mod motion;
 mod native_alias;
 pub mod native_select;
 pub mod navigation_menu;
+mod number_format;
 mod owner;
 pub mod pagination;
 mod part_index;

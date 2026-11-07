@@ -1,0 +1,23 @@
+{
+  "version": "49.0.0",
+  "release": "release-49",
+  "commit": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+  "source": "https://raw.githubusercontent.com/unicode-org/cldr/96e54b273d2da4ec6fbad350ba19ff23fa24a588/common/main/root.xml",
+  "source_sha256": "7447cc014ec93a1425a2ab51e3d2b5cc48e6865c95350caa0fca36cbebcc93e6",
+  "archive": "https://codeload.github.com/unicode-org/cldr/zip/96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+  "archive_sha256": "b40d8a6dc156a1538cf217184d399756f70727cea02ca9a9a99761df353c9156",
+  "subsets": {
+    "root-number-symbols.xml": "faef633cc98b87255196b175d1100cd7b6e57cbe7315d52410efbe4a00221dd0",
+    "digits.json": "0390acd195ac7201087a42b7105089f98f97d29f631464ef851ecfa4aa6a683a",
+    "symbol-overrides.json": "5d580e672e8d643ad55cc702ee96f5822c4fa634192d65a88e14d8a4c6c47ed3",
+    "number-locales.json": "9c2019d023b8279b207a99f8ff32136d26c0eb08cd94d45257c504835b60dd23",
+    "locale-policies.json": "3051a6de5aa0daa335eb53c4a21c3a66badbb9b35cb819aebce103111f72c004"
+  },
+  "generated_sha256": "9f856839603d8cdebd21cbcf843020c76bb387a07ce29f924cc5d9e41c2dba03",
+  "license_sha256": "65eb33419e22a297550a811b5b535f5e532f9a7e0114b516c0ea18afd53c3804",
+  "available_locales": {
+    "source": "https://registry.npmjs.org/cldr-numbers-full/-/cldr-numbers-full-49.0.0.tgz",
+    "integrity": "sha512-8Ww1u18Sbl7h8UA1tJ7pKFuzV4wKLYHk20wRJE8wewNKS0Ex83DoYawoIrLfzTGWjUt41rjrBRJv9TC3THiznA==",
+    "path": "package/main/*/numbers.json"
+  }
+}

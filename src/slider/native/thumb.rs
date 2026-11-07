@@ -63,6 +63,7 @@ pub(super) struct Thumb {
     theme: Option<Theme>,
     bindings: Bindings,
     configured: Option<(super::super::model::ThumbReading, Style, bool)>,
+    value_text_revision: Option<u64>,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Thumb>> {
     let inner = Surface::build(ctx)?;
@@ -75,6 +76,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Thumb>> {
         theme: None,
         bindings,
         configured: None,
+        value_text_revision: None,
     }))
 }
 impl Thumb {
@@ -91,6 +93,7 @@ impl Thumb {
         self.inner.visual.drop_events(ctx)?;
         self.inner.numeric.surface_mut().drop_events(ctx)?;
         self.model = Some(model.clone());
+        self.value_text_revision = None;
         self.part = Some(part.clone());
         self.theme = Some(theme.clone());
         part.id.set(Some(self.inner.numeric.id()));
@@ -231,42 +234,55 @@ impl Thumb {
     }
 }
 fn before(v: &mut Thumb, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
-    if let (Some(model), Some(part), Some(theme)) = (&v.model, &v.part, &v.theme)
-        && let Some(s) = model.model()?.thumb_reading(part.ordinal)?
-    {
-        let style = theme.style.get_val();
-        let shown = part.visible.get_val();
-        if v.configured == Some((s, style, shown)) {
-            return v.inner.before_compute_layout(ctx, visible);
+    if let (Some(context), Some(part), Some(theme)) = (&v.model, &v.part, &v.theme) {
+        let model = context.model()?;
+        let reading = model.thumb_reading(part.ordinal)?;
+        // A locale can change readable text while the numeric/geometry cache stays valid.
+        let revision = model.value_text_revision();
+        if v.value_text_revision != Some(revision) {
+            let semantics = v.inner.numeric.semantics_handle();
+            match model.value_text(part.ordinal) {
+                Some(text) => {
+                    semantics.set_value_text(text);
+                }
+                None => {
+                    semantics.clear_value_text();
+                }
+            }
+            v.value_text_revision = Some(revision);
         }
-        v.configured = Some((s, style, shown));
-        v.inner.root.semantics_handle().set_excluded(!shown);
-        let size = if theme.style.get_val() == Style::Nova {
-            12.
-        } else {
-            16.
-        };
-        v.inner.root.width(px(size)).height(px(size));
-        v.inner
-            .numeric
-            .surface_mut()
-            .semantic_value(s.value)
-            .semantic_numeric_range(
-                SemanticNumericRange::new(s.scale.min, s.scale.max).map_err(anyhow::Error::new)?,
-            )
-            .semantic_orientation(if s.orientation == SliderOrientation::Vertical {
-                SemanticOrientation::Vertical
-            } else {
-                SemanticOrientation::Horizontal
-            })
-            .semantic_disabled(s.disabled);
-        // The source div remains hoverable with its nested input disabled. Disable focus
-        // and proposals separately, preserving the div's hover paint and pointer tracking.
-        v.inner
-            .numeric
-            .surface_mut()
-            .interaction_handle()
-            .set_focus_target(!s.disabled && shown);
+        if let Some(s) = reading {
+            let style = theme.style.get_val();
+            let shown = part.visible.get_val();
+            if v.configured == Some((s, style, shown)) {
+                return v.inner.before_compute_layout(ctx, visible);
+            }
+            v.configured = Some((s, style, shown));
+            v.inner.root.semantics_handle().set_excluded(!shown);
+            let size = if style == Style::Nova { 12. } else { 16. };
+            v.inner.root.width(px(size)).height(px(size));
+            v.inner
+                .numeric
+                .surface_mut()
+                .semantic_value(s.value)
+                .semantic_numeric_range(
+                    SemanticNumericRange::new(s.scale.min, s.scale.max)
+                        .map_err(anyhow::Error::new)?,
+                )
+                .semantic_orientation(if s.orientation == SliderOrientation::Vertical {
+                    SemanticOrientation::Vertical
+                } else {
+                    SemanticOrientation::Horizontal
+                })
+                .semantic_disabled(s.disabled);
+            // The div remains hoverable with its nested input disabled. Keep numeric focus
+            // availability independent of pointer paint and of the readable-value channel.
+            v.inner
+                .numeric
+                .surface_mut()
+                .interaction_handle()
+                .set_focus_target(!s.disabled && shown);
+        }
     }
     v.inner.before_compute_layout(ctx, visible)
 }

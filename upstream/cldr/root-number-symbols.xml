@@ -1,0 +1,273 @@
+<?xml version='1.0' encoding='utf-8'?>
+<number-symbols>
+  <symbols numberSystem="adlm">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="ahom">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="arab">
+    <decimal>٫</decimal>
+    <group>٬</group>
+    <list>؛</list>
+    <percentSign>٪؜</percentSign>
+    <plusSign>؜+</plusSign>
+    <minusSign>؜-</minusSign>
+    <approximatelySign>~</approximatelySign>
+    <exponential>اس</exponential>
+    <superscriptingExponent>×</superscriptingExponent>
+    <perMille>؉</perMille>
+    <infinity>∞</infinity>
+    <nan>NaN</nan>
+    <timeSeparator>:</timeSeparator>
+  </symbols>
+  <symbols numberSystem="arabext">
+    <decimal>٫</decimal>
+    <group>٬</group>
+    <list>؛</list>
+    <percentSign>٪</percentSign>
+    <plusSign>‎+‎</plusSign>
+    <minusSign>‎-‎</minusSign>
+    <approximatelySign>~</approximatelySign>
+    <exponential>×۱۰^</exponential>
+    <superscriptingExponent>×</superscriptingExponent>
+    <perMille>؉</perMille>
+    <infinity>∞</infinity>
+    <nan>NaN</nan>
+    <timeSeparator>٫</timeSeparator>
+  </symbols>
+  <symbols numberSystem="bali">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="beng">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="bhks">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="brah">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="cakm">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="cham">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="deva">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="diak">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="fullwide">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="gara">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="gong">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="gonm">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="gujr">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="gukh">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="guru">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="hanidec">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="hmng">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="hmnp">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="java">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="kali">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="kawi">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="khmr">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="knda">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="krai">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="lana">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="lanatham">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="laoo">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="latn">
+    <decimal>.</decimal>
+    <group>,</group>
+    <list>;</list>
+    <percentSign>%</percentSign>
+    <plusSign>+</plusSign>
+    <minusSign>-</minusSign>
+    <approximatelySign>~</approximatelySign>
+    <exponential>E</exponential>
+    <superscriptingExponent>×</superscriptingExponent>
+    <perMille>‰</perMille>
+    <infinity>∞</infinity>
+    <nan>NaN</nan>
+    <timeSeparator>:</timeSeparator>
+  </symbols>
+  <symbols numberSystem="lepc">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="limb">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mathbold">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mathdbl">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mathmono">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mathsanb">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mathsans">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mlym">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="modi">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mong">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mroo">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mtei">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mymr">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mymrepka">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mymrpao">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mymrshan">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="mymrtlng">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="nagm">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="newa">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="nkoo">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="olck">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="onao">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="orya">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="osma">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="outlined">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="rohg">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="saur">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="segment">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="shrd">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="sind">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="sinh">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="sora">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="sund">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="sunu">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="takr">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="talu">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="tamldec">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="telu">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="thai">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="tibt">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="tirh">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="tnsa">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="tols">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="vaii">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="wara">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+  <symbols numberSystem="wcho">
+    <alias source="locale" path="../symbols[@numberSystem='latn']" />
+  </symbols>
+</number-symbols>

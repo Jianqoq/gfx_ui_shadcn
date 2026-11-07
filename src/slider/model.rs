@@ -46,6 +46,7 @@ struct Inner {
     dirty: Cell<bool>,
     configuration: RefCell<Option<Configuration>>,
     view: State<Option<SliderSnapshot>>,
+    value_text: RefCell<super::value_text::Reading>,
     gesture: RefCell<Option<gesture::Gesture>>,
     dragging: Cell<bool>,
     captured: StateCell<bool>,
@@ -95,6 +96,7 @@ impl Model {
             dirty: Cell::new(true),
             configuration: RefCell::default(),
             view: State::new(None),
+            value_text: RefCell::default(),
             gesture: RefCell::default(),
             dragging: Cell::new(false),
             captured: StateCell::new(false),
@@ -149,12 +151,15 @@ impl Model {
         self.validate(ctx)?;
         let scale = state.scale.get_val();
         let raw = state.value().unwrap_or(SliderValue::Scalar(scale.min));
-        raw.values(scale)?;
+        let values = raw.values(scale)?;
+        let mut value_text = super::value_text::Reading::default();
+        value_text.prepare(&state.locale.get_ref(), &values, state.thumb_count(&raw))?;
         self.0.bindings.clear();
         self.stop();
         self.0
             .generation
             .set(self.0.generation.get().wrapping_add(1));
+        self.0.value_text.borrow_mut().replace(value_text);
         self.0.configuration.replace(Some(Configuration {
             state: state.clone(),
             events,
@@ -203,8 +208,13 @@ impl Model {
         let scale = state.scale.get_val();
         let value = state.value().unwrap_or(SliderValue::Scalar(scale.min));
         let values = value.values(scale)?;
+        let thumb_count = state.thumb_count(&value);
+        self.0
+            .value_text
+            .borrow_mut()
+            .prepare(&state.locale.get_ref(), &values, thumb_count)?;
         let snapshot = SliderSnapshot {
-            thumb_count: state.thumb_count(&value),
+            thumb_count,
             value,
             values,
             scale,
@@ -297,6 +307,12 @@ impl Model {
         }
         Ok(applied)
     }
+    pub fn value_text_revision(&self) -> u64 {
+        self.0.value_text.borrow().revision()
+    }
+    pub fn value_text(&self, ordinal: usize) -> Option<String> {
+        self.0.value_text.borrow().text(ordinal)
+    }
     pub fn thumb_reading(&self, ordinal: usize) -> anyhow::Result<Option<ThumbReading>> {
         self.prepare()?;
         let view = self.0.view.get_ref();
@@ -344,5 +360,6 @@ impl Model {
         self.stop();
         self.0.bindings.clear();
         self.0.configuration.borrow_mut().take();
+        self.0.value_text.borrow_mut().replace(Default::default());
     }
 }

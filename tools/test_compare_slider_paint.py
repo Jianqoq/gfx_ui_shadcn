@@ -1,5 +1,6 @@
-"""Evidence checker regressions using one real native report, not synthetic component proof."""
+"""Checker rejection tests with coherent synthetic packets; these are not native component proof."""
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -9,7 +10,17 @@ import compare_slider_paint as checker
 
 class PaintEvidence(unittest.TestCase):
     def setUp(self):
-        self.original = json.loads((checker.ROOT / "docs/screenshots/slider-native-paint-overlap.json").read_text())
+        source = json.loads(checker.SOURCE.read_text(encoding="utf-8"))
+        scene = next(scene for scene in source["reports"]
+                     if scene["name"] == "overlap" and scene["style"] == "nova" and scene["mode"] == "light")
+        # A historical native capture can legitimately retain an older oracle identity.
+        # Unit rejection paths need a coherent packet, not that mutable cross-version pairing.
+        self.original = copy.deepcopy(scene)
+        self.original.update(capture_completed=True,
+            reference_sha256=hashlib.sha256(checker.SOURCE.read_bytes()).hexdigest())
+        for phase in self.original["phases"]:
+            phase["frame"] = None
+        (checker.ROOT / "artifacts").mkdir(exist_ok=True)
         self.directory = tempfile.TemporaryDirectory(prefix="slider-paint-check-", dir=checker.ROOT / "artifacts")
         self.addCleanup(self.directory.cleanup)
         self.path = Path(self.directory.name).resolve()
@@ -20,11 +31,8 @@ class PaintEvidence(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
         return path
 
-    def test_actual_native_packet_matches_and_incomplete_matrix_is_rejected(self):
+    def test_coherent_semantic_packet_matches_and_incomplete_matrix_is_rejected(self):
         path = self.packet(self.original)
-        for phase in self.original["phases"]:
-            if phase["frame"]:
-                self.assertTrue((checker.ROOT / phase["frame"]).is_file())
         self.assertEqual(checker.compare([path], False)["recorded_scope_differences"], 0)
         with self.assertRaises(ValueError):
             checker.compare([path], True)

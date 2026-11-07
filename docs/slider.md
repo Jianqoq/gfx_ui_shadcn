@@ -4,7 +4,7 @@ The pinned official Slider exports one wrapper. It uses Base UI Root/Control/Tra
 with edge-aligned thumbs and the installed Nova/Vega recipes. The native module is `src/slider.rs`
 and the CLI can install its source and required dependencies. Installation is distinct from
 verification: the port remains `in_progress`. Numeric semantics, retained native parts, pointer
-transactions and form projection have bounded evidence. Locale/format, full Field interaction,
+transactions and form projection have bounded evidence. Explicit format options, full Field interaction,
 raster/motion and high-DPI acceptance still need completion.
 
 ## Authoritative evidence
@@ -157,10 +157,41 @@ Some initially unused invalid locales first throw when those previous options ar
 The recorder observes actual inputs and errors; it does not prevalidate unused options with
 an independent formatter. Those results are preserved as source facts.
 
-Native Slider locale/format and these live formatting transitions remain unimplemented.
-The source-only file is integrity-checked supporting evidence, not a native visual capture or
-a reason to promote Slider's registry status. The signed-zero/readable-value foundation gate
-passes 1,158 component workspace Release tests in 104 suites, with five existing ignores,
+Native default decimal descriptions and live language preferences now use the independent
+readable-value channel. Set `SliderState.locale` with `NumberLocale::from("de-DE")` or an ordered
+`NumberLocale::new(["de-DE", "en-US"])`; its empty default uses the platform locale. Constructors
+keep their existing signatures; direct `SliderState` struct literals must include the new field.
+The descriptions cache locale preparation and value bits separately from the numeric
+view, preserve negative zero, and never rewrite actions, form entries, focus, authored track sizes
+or thumb identity. Invalid replacement configuration is rejected before replacing subscriptions.
+The actual native projection covers 120 initial/language states across four profiles, plus four
+expected invalid-locale errors. Scalar/single/empty/longer arrays retain the source's lazy
+validation and absent default descriptions. Two-value empty format options are equivalent to this
+default policy; general explicit format options are not implemented yet.
+
+See [the default formatter's data, algorithms and independent oracles](number-format.md).
+The source-only 220-scene file remains broader evidence than the implemented default seam.
+Currency/unit/percent/notation/digit options, custom aria-valuetext and the live explicit-format
+reference-effect behavior above remain open gates. Slider stays in_progress.
+
+The [fresh native readable-value report](screenshots/slider-value-text-native.json) records
+60 actual windows / 120 states / 120 captures on the current renderer. The maximum geometry delta
+from the official source is 0.015236px (inside the existing 0.025px Taffy boundary); each window's
+before/after native PNG bytes are identical. The report binds the executable, exact official
+oracle and current source hashes. It does not claim browser raster or explicit format-option parity.
+
+This checkpoint passes 1,179 workspace Release tests in 105 suites (five existing ignores),
+including the independent copied-source consumer, plus documentation validation, formatting,
+strict workspace/all-target Release Clippy and 18 Python acceptance-tool regressions. The complete
+source inventory remains 64 components / 387 runtime exports, with five fully verified components.
+
+The paint-checker unit tests previously coupled a historical native packet to a later source
+oracle, so freshness rejection prevented the intended validation checks from running. They now
+use explicitly synthetic coherent semantic packets for checker rejection tests. Historical
+captures retain their original hashes; no old native evidence is relabelled as current.
+
+The earlier signed-zero/readable-value foundation checkpoint passed 1,158 component workspace
+Release tests in 104 suites, with five existing ignores,
 including the independent copied-source consumer. Documentation tests, formatting and strict
 workspace/all-target Release Clippy pass. The SDK's independent readable-value tests are
 included in its separate 1,751-test Release gate.

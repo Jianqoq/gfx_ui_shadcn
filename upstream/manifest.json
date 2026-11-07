@@ -3325,7 +3325,9 @@
         "src/slider/model/tests.rs",
         "src/slider/native/tests.rs",
         "src/slider/native/pointer.rs",
-        "tests/slider_zero.rs"
+        "tests/slider_zero.rs",
+        "tests/slider_value_text.rs",
+        "src/number_format/tests.rs"
       ],
       "visual_captures": [],
       "status": "in_progress",
@@ -3805,7 +3807,20 @@
     "reference/slider-value-text.tsx": "34d33ee1418d539c3f29444a42288c3129a3ceba51518a2543dd2f76d3aff63a",
     "reference/capture-slider-value-text.mjs": "8958aa6a369242aef7b8eb57be7f46aac24e159446a9019897d398f0c74cc006",
     "tests/fixtures/slider-value-text-cases.json": "cf3c5737b45f5611477547318c8883e02c656669899e5c7438b43541b4014481",
-    "tests/fixtures/slider-value-text-browser.json": "081646c088c22e9cb606b824a46dcfa78382de706acf51a80281a3962e4c0213"
+    "tests/fixtures/slider-value-text-browser.json": "081646c088c22e9cb606b824a46dcfa78382de706acf51a80281a3962e4c0213",
+    "assets/Unicode-CLDR-LICENSE.txt": "65eb33419e22a297550a811b5b535f5e532f9a7e0114b516c0ea18afd53c3804",
+    "upstream/cldr/manifest.json": "ae506b8e996b0675df656db4acc07e5ab8f1d65614d15465cd48606d95e2470f",
+    "upstream/cldr/number-locales.json": "9c2019d023b8279b207a99f8ff32136d26c0eb08cd94d45257c504835b60dd23",
+    "upstream/cldr/root-number-symbols.xml": "faef633cc98b87255196b175d1100cd7b6e57cbe7315d52410efbe4a00221dd0",
+    "upstream/cldr/digits.json": "0390acd195ac7201087a42b7105089f98f97d29f631464ef851ecfa4aa6a683a",
+    "upstream/cldr/symbol-overrides.json": "5d580e672e8d643ad55cc702ee96f5822c4fa634192d65a88e14d8a4c6c47ed3",
+    "upstream/cldr/locale-policies.json": "3051a6de5aa0daa335eb53c4a21c3a66badbb9b35cb819aebce103111f72c004",
+    "src/number_format/data.rs": "9f856839603d8cdebd21cbcf843020c76bb387a07ce29f924cc5d9e41c2dba03",
+    "tools/generate_number_symbols.py": "dd8e80cdf70ea9d2cbaf2ab49e807754ab1b3d60f84cdf8a85b09a49c09bea01",
+    "tools/generate_cldr_number_defaults.py": "72c8ed4b55a53d1c12988afe75610f1b6dd93dd4d8f188cfe46d9543480801ad",
+    "reference/capture-number-defaults.mjs": "16654747257c315bcd3693abde72631be849a4d4edc2302b238868530eb7bd7c",
+    "tests/fixtures/number-defaults-browser.json": "18051d48cdd8d32796ba209d1d81aad597b50ecea09c59fc4e189448e6b4b832",
+    "tests/fixtures/number-defaults-cldr.json": "a9ead66f5885482be95143fb057b24d0ee394c737b0bb3c417c540689c63520e"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",

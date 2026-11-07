@@ -14,6 +14,8 @@ pub use state::{
     SliderOrientation, SliderSnapshot, SliderState,
 };
 mod model;
+mod value_text;
+pub use crate::number_format::NumberLocale;
 pub use model::SliderContext;
 
 mod native;

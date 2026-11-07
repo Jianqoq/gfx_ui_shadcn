@@ -25,6 +25,8 @@ pub struct SliderState {
     pub collision: StateCell<SliderCollisionBehavior>,
     /// CSS-like placement direction; behavior inherits the independent DirectionProvider.
     pub css_direction: StateCell<Direction>,
+    /// Language preferences for readable numeric values; raw values and form entries stay numeric.
+    pub locale: State<super::NumberLocale>,
 }
 impl Default for SliderState {
     fn default() -> Self {
@@ -36,6 +38,7 @@ impl Default for SliderState {
             orientation: StateCell::default(),
             collision: StateCell::default(),
             css_direction: StateCell::default(),
+            locale: State::default(),
         }
     }
 }
@@ -104,6 +107,9 @@ impl SliderState {
                 bindings.on_retire(move || drop(watch));
             }
         }
+        let locale_changed = changed.clone();
+        let locale_watch = self.locale.watch(move || locale_changed());
+        bindings.on_retire(move || drop(locale_watch));
         macro_rules! watch {
             ($source:expr) => {{
                 let callback = changed.clone();

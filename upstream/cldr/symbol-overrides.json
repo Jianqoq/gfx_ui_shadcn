@@ -1,0 +1,346 @@
+{
+  "ast/arab": {
+    "plus": "‏+",
+    "minus": "‏-"
+  },
+  "az/arab": {
+    "group": ",",
+    "plus": "+",
+    "minus": "-"
+  },
+  "az/arabext": {
+    "decimal": ",",
+    "plus": "+",
+    "minus": "-"
+  },
+  "bqi/arabext": {
+    "plus": "+‎",
+    "minus": "‎−"
+  },
+  "ckb/arab": {
+    "plus": "‏+",
+    "minus": "‏-"
+  },
+  "eu/arab": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "fa/arabext": {
+    "plus": "‎+",
+    "minus": "‎−"
+  },
+  "fr/arab": {
+    "plus": "‏+",
+    "minus": "‏−"
+  },
+  "fr/arabext": {
+    "plus": "‎+",
+    "minus": "‎−"
+  },
+  "gd/arabext": {
+    "minus": "-"
+  },
+  "ha-NE/arab": {
+    "decimal": ".",
+    "group": ",",
+    "plus": "+",
+    "minus": "-"
+  },
+  "ha-NE/arabext": {
+    "decimal": ".",
+    "plus": "+",
+    "minus": "-"
+  },
+  "ha/arab": {
+    "decimal": ".",
+    "group": ",",
+    "plus": "+",
+    "minus": "-"
+  },
+  "ha/arabext": {
+    "decimal": ".",
+    "plus": "+",
+    "minus": "-"
+  },
+  "ig/arab": {
+    "plus": "‏+",
+    "minus": "‏-"
+  },
+  "km/khmr": {
+    "decimal": ",",
+    "group": "."
+  },
+  "ko/arab": {
+    "plus": "‏+",
+    "minus": "‏-"
+  },
+  "ks-Deva/arab": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "ks-Deva/arabext": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "mn/mong": {
+    "decimal": ",",
+    "group": " "
+  },
+  "ms/arabext": {
+    "decimal": "."
+  },
+  "no/arab": {
+    "group": " ",
+    "minus": "؜−"
+  },
+  "no/arabext": {
+    "decimal": ",",
+    "group": " ",
+    "minus": "‎−‎"
+  },
+  "nqo/nkoo": {
+    "group": "،"
+  },
+  "oc-ES/adlm": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/bali": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/beng": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/brah": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/cakm": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/cham": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/deva": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/fullwide": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/gong": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/gonm": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/gujr": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/guru": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/hanidec": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/hmnp": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/java": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/kali": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/khmr": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/knda": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/lana": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/lanatham": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/laoo": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/lepc": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/limb": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/mlym": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/mong": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/mtei": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/mymr": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/mymrshan": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/nkoo": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/olck": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/orya": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/osma": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/rohg": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/saur": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/shrd": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/sora": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/sund": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/takr": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/talu": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/tamldec": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/telu": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/thai": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/tibt": {
+    "decimal": ".",
+    "group": ","
+  },
+  "oc-ES/vaii": {
+    "decimal": ".",
+    "group": ","
+  },
+  "pa/arab": {
+    "decimal": ".",
+    "group": ",",
+    "plus": "+",
+    "minus": "-"
+  },
+  "pa/arabext": {
+    "group": ",",
+    "plus": "+",
+    "minus": "-"
+  },
+  "sd-Deva/arab": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "sd-Deva/arabext": {
+    "decimal": ".",
+    "plus": "+",
+    "minus": "-"
+  },
+  "sd/arab": {
+    "decimal": "."
+  },
+  "sd/arabext": {
+    "decimal": ".",
+    "group": "،"
+  },
+  "sd/deva": {
+    "group": "،"
+  },
+  "sv/arab": {
+    "group": " ",
+    "minus": "؜−"
+  },
+  "sv/arabext": {
+    "decimal": ",",
+    "group": " ",
+    "minus": "‎−‎"
+  },
+  "to/arab": {
+    "plus": "‏+",
+    "minus": "‏-"
+  },
+  "ur/arab": {
+    "decimal": "،",
+    "group": ",",
+    "plus": "+"
+  },
+  "uz-Cyrl/arab": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "uz-Cyrl/arabext": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "uz/arabext": {
+    "plus": "+",
+    "minus": "-"
+  },
+  "zh-Hant/arab": {
+    "minus": "-"
+  },
+  "zh-Hant/arabext": {
+    "plus": "+‎"
+  }
+}
