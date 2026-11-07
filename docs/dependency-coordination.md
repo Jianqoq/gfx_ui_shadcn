@@ -74,3 +74,30 @@ The accepted App baseline above is unchanged until the App reports its new exact
 integration results. A separate renderer shadow correction is being investigated from 6e73e4dc;
 its final combination must preserve the password SDK changes. Dependency changes require new
 validation, never replacement hashes on an older capture.
+
+## Popup shadow integration checkpoint — 2026-11-07
+
+This integration starts from the published password Input baseline `f4f4012` and pins renderer
+`bd68c421982c2ac558d03c039c7492e176870f4c`, extending `2a967fb` with Tileink
+`1fb6f7602bc99d5a19dfec421b19e56c532a059b`. It preserves protected Text/Input semantics and
+the App's resting/current pixel references, Select parts and remembered movable Dialogs.
+No component implementation or default Motion recipe changes in this checkpoint.
+
+Tileink transports filter/backdrop sampling and mask geometry through scene placement, including
+the first retained scale, and rebases compact offscreen draw/path matrices as
+`T(-surface_origin) * presentation`. Geometry/brush/glyph payloads stay local; inverses and scan
+allocation follow the rebased matrix. This fixes missing or displaced half-open Popover shadows
+without enlarging padding, disabling clipping or changing Motion. Physical filter parameters
+retain their existing contract; a new procedural-filter coordinate-frame ABI is outside this fix.
+
+The dependency commits are initially local review candidates. They must not be described as
+published or accepted until their release/native validation and the authorized remote publication
+are complete. Historical password screenshots keep their original source hashes and limitations.
+
+The exact SDK Git combination passes 3,164 release tests (six existing ignores); Tileink passes
+1,044 all-target release tests (228 existing opt-in ignores) and all 1,712 SVG outputs are
+byte-identical to the original baseline. The component workspace, including its copied-source
+consumer, passes release verification with five existing ignores. Formatting and strict all-target
+release Clippy pass. The isolated checkout restores ignored official reference inputs only after
+verifying their frozen SHA-256 values; no test is skipped or changed to accept missing evidence.
+App integration and publication are separate checkpoints still to be reported by the App chat.
