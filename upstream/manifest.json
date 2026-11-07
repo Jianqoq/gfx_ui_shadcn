@@ -344,7 +344,12 @@
         "docs/screenshots/native-badge-selection-commands-vega-light.png",
         "docs/screenshots/native-badge-selection-commands-vega-light.json",
         "docs/screenshots/native-badge-selection-commands-vega-dark.png",
-        "docs/screenshots/native-badge-selection-commands-vega-dark.json"
+        "docs/screenshots/native-badge-selection-commands-vega-dark.json",
+        "tests/fixtures/badge-selection-policy-browser.json",
+        "docs/screenshots/native-badge-selection-drag-nova-light.png",
+        "docs/screenshots/native-badge-selection-drag-nova-dark.png",
+        "docs/screenshots/native-badge-selection-drag-vega-light.png",
+        "docs/screenshots/native-badge-selection-drag-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": [

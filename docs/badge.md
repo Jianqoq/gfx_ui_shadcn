@@ -176,12 +176,40 @@ Commands keep only weak authority; retained actions disable when their final gro
 A failed-first regression also fixed empty-to-populated source updates leaving Select all disabled
 when there was no current range. This is state reconciliation, not a rendering workaround.
 
-The [native command example](../examples/badge_selection_commands.rs) runs real keyboard and
-clipboard operations in Nova/Vega light/dark. It verifies shared selection without label focus,
-input command priority, an empty input blocking stale document copy, a retained document range,
-and Copy disabling after clear. It restores the prior text clipboard. Its static labels reconcile
-once after native text preparation, and caret animation does not cause source reconciliation.
+The [native command example](../examples/badge_selection_commands.rs) runs real primary-pointer
+drags, Shift-click, keyboard and clipboard operations in Nova/Vega light/dark. Forward and reverse
+drags cross the actual prepared Badge labels; Shift keeps the original document anchor. Labels
+remain unfocusable. Input commands retain priority, a collapsed input blocks stale document copy,
+and clearing the document disables Copy. The scenario restores the prior text clipboard. Static
+labels reconcile once after native preparation; caret animation does not scan source content.
 
-These captures prove command routing and clipboard behavior. Automatic document membership,
-ordinary pointer/keyboard selection policy and selected-glyph foreground paint remain required
-before Badge can be promoted to verified parity.
+The shared SDK transaction also preserves word/line granularity across buffers. Semantic
+regressions cover reentrant cancellation, superseded ranges, invalid hits and custom word callbacks
+replacing their own rule or text. Pointer moves reuse native glyph geometry without reshaping or
+copying selected-text Strings. Event-time modifiers survive queued button dispatch. This fixes
+shared input/state ownership, not a Badge-local drag implementation.
+
+## Rendered-host selection policy oracle
+
+The [policy capture](../reference/capture-badge-selection-policy.mjs) tests 18 caller-authored host
+cases in all four source profiles. It records both actual pointer selection and programmatic
+Selection ranges; those are different capabilities.
+
+| Actual source host / caller policy | Ordinary pointer | Programmatic range |
+|---|---|---|
+| Span, including a span with role=button | Selects text | Selects text |
+| Anchor without href | Selects text | Selects text |
+| Linked anchor | Requires Alt, even with draggable=false or user-select:text | Selects text |
+| Button | Requires explicit user-select:text on the host or child | Selects text |
+| user-select:none without a child override | Excluded | Excluded |
+| Span with user-select:none; child user-select:text | Selects text | Selects text |
+| Draggable span under source preflight | Excluded, including Alt | Excluded |
+
+The user-select:all case verifies the full-label drag only; it is not evidence for atomic selection
+on a partial click. The fixture records browser version, platform, actual tag, inherited computed
+policy, draggable state and the pinned source commit.
+
+The native example deliberately supplies two passive members and their owner-scoped input adapter.
+It proves cross-buffer gestures and command ownership. Automatic document membership, inherited
+rendered-host policy and selected-glyph foreground paint remain open before Badge can be promoted
+to verified parity. No browser runtime, duplicated text buffer or extra label focus target is used.

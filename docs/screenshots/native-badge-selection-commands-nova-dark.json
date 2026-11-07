@@ -1,5 +1,8 @@
 {
   "checks": [
+    "forward primary drag",
+    "reverse primary drag",
+    "Shift-click anchor",
     "no label focus target",
     "shared select all",
     "shared clipboard copy",

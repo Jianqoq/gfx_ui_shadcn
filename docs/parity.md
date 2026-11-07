@@ -119,6 +119,9 @@ passive, anchor and button roots, raw and aliased SVGs, both icon edges, RTL, in
 state, unwrapped clipping, in-flow Link decoration with originating color, anonymous literal
 whitespace and icon-only layout, actual focus outlines and live padding and radius transitions.
 [Badge evidence and remaining work](badge.md)
+The native document model now accepts real cross-buffer drags and Shift-click while preserving
+input command ownership. A 72-case source policy oracle separates pointer initiation from
+programmatic selection; automatic membership, host policy and selection foreground remain open.
 
 ## Ratio containers and keyboard hints
 
@@ -345,7 +348,7 @@ component to verified parity.
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
-| badge | in_progress | src/badge.rs | 8 | 41 |
+| badge | in_progress | src/badge.rs | 8 | 46 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
