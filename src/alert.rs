@@ -97,7 +97,7 @@ impl Alert {
         self.direction = Some(direction);
 
         let foreground = self.context.foreground();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             id,
             structure
                 .bindings

@@ -1,0 +1,2362 @@
+{
+  "commit": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/card.tsx": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "styled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "restyled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette_reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "styled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "restyled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette_reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 16,
+              "line_height": 22,
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 68,
+                "width": 432,
+                "height": 108
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 84,
+                "width": 432,
+                "height": 46
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 40,
+                "y": 84,
+                "width": 400,
+                "height": 22
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 40,
+                "y": 110,
+                "width": 400,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 146,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 40,
+                "y": 146,
+                "width": 400,
+                "height": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "styled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "restyled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette_reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "styled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                250,
+                250,
+                250
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "restyled",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette",
+          "rows": [
+            {
+              "part": "title",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "serif",
+              "weight": 700,
+              "color": [
+                20,
+                60,
+                180
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        },
+        {
+          "phase": "palette_reset",
+          "rows": [
+            {
+              "part": "title",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 16,
+              "line_height": 24,
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "part": "label",
+              "family": "Inter",
+              "weight": 500,
+              "color": [
+                10,
+                10,
+                10
+              ],
+              "font_size": 14,
+              "line_height": 14,
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ],
+          "boxes": [
+            {
+              "id": "card",
+              "box": {
+                "x": 24,
+                "y": 72,
+                "width": 432,
+                "height": 134
+              }
+            },
+            {
+              "id": "header",
+              "box": {
+                "x": 24,
+                "y": 96,
+                "width": 432,
+                "height": 48
+              }
+            },
+            {
+              "id": "title",
+              "box": {
+                "x": 48,
+                "y": 96,
+                "width": 384,
+                "height": 24
+              }
+            },
+            {
+              "id": "description",
+              "box": {
+                "x": 48,
+                "y": 124,
+                "width": 384,
+                "height": 20
+              }
+            },
+            {
+              "id": "content",
+              "box": {
+                "x": 24,
+                "y": 168,
+                "width": 432,
+                "height": 14
+              }
+            },
+            {
+              "id": "label",
+              "box": {
+                "x": 48,
+                "y": 168,
+                "width": 384,
+                "height": 14
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

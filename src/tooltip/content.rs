@@ -239,7 +239,7 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
             Brush::Solid(t.get_val().foreground)
         }));
         let t = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.popup_id(),
             b.value([t.dependency()], move || TextStyle {
                 font_size: Some(12.0),

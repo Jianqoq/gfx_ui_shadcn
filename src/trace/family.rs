@@ -225,7 +225,7 @@ pub(super) fn foreground(
     let policy = theme.motion.clone();
     let policy = scope.cell([policy.dependency()], move || timing(policy.get_val(), 150));
     let color = motion::bind(ctx, owner, scope, target.as_state(), policy.as_state());
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         owner,
         scope.value([color.dependency()], move || TextStyle {
             color: Some(Brush::Solid(color.get_val())),

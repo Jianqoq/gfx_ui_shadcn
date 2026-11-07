@@ -133,7 +133,7 @@ impl<W: Widget + StyleExt + 'static> Command<W> {
                 Brush::Solid(tokens.get_val().popover)
             }));
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {

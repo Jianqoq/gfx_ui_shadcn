@@ -102,7 +102,7 @@ impl DropdownMenuItem {
         self.indicator.current_color(&fg);
         self.reversed.current_color(&fg);
         let paint = fg.as_state().clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             b.value([paint.dependency()], move || TextStyle {
                 family: Some(FONT_FAMILY),

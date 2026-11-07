@@ -179,7 +179,7 @@ impl<C: Widget + StyleExt + 'static> Details<C> {
             }));
         let tokens = theme.tokens.clone();
         let direction = self.direction.as_ref().unwrap().source();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.inner.id(),
             self.bindings
                 .value([tokens.dependency(), direction.dependency()], move || {

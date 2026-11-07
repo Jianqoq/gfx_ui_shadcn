@@ -66,7 +66,7 @@ impl BreadcrumbLink {
             self.root.interaction_state(),
             theme.tokens.clone(),
         );
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings.value(
                 [

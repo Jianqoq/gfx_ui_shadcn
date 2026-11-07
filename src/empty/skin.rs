@@ -58,7 +58,7 @@ pub(super) fn install(
                 },
             ));
             // No border width or background is invented: border-dashed alone paints no border.
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 TextStyle {
                     align: Some(TextAlign::Center),
@@ -86,7 +86,7 @@ pub(super) fn install(
                     16.0
                 })
             }));
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.0),
@@ -98,7 +98,7 @@ pub(super) fn install(
         Kind::Title => {
             root.display(taffy::Display::Block);
             let style = theme.style.clone();
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 bindings.value([style.dependency()], move || {
                     let nova = style.get_val() == Style::Nova;
@@ -118,7 +118,7 @@ pub(super) fn install(
         Kind::Description => {
             root.display(taffy::Display::Block);
             let tokens = theme.tokens.clone();
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 bindings.value([tokens.dependency()], move || TextStyle {
                     font_size: Some(14.0),
@@ -173,7 +173,7 @@ pub(super) fn install(
             ));
             let tokens = theme.tokens.clone();
             let text_variant = variant.clone();
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 bindings.value(
                     [tokens.dependency(), text_variant.dependency()],

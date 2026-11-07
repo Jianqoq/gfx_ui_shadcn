@@ -76,7 +76,7 @@ pub(super) fn install(
         }));
         let t = theme.tokens.clone();
         let a = f.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             root.id(),
             b.value([t.dependency(), a.dependency()], move || {
                 let small = kind == Kind::Fallback && a.get_val().small;

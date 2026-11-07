@@ -42,7 +42,7 @@ pub(super) fn install(
                     ..Default::default()
                 },
             );
-            ctx.provide_text_style(root.id(), source)?;
+            ctx.provide_default_text_style(root.id(), source)?;
         }
         Kind::Title => {
             let style = theme.style.clone();
@@ -75,10 +75,10 @@ pub(super) fn install(
                     }
                 },
             );
-            ctx.provide_text_style(root.id(), source)?;
+            ctx.provide_default_text_style(root.id(), source)?;
         }
-        // These parts inherit the Card's text defaults and may already own an authored
-        // TextStyle declaration. Installing a second source here would replace it.
+        // These parts have no local text recipe; inherit the Card and preserve the
+        // caller's own declarations. Defaults and authored fields have separate ownership.
         _ => {}
     }
     Ok(())

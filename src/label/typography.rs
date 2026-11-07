@@ -35,7 +35,7 @@ impl Typography {
         let inherited = self.inherited.source();
         let tokens = theme.tokens.clone();
         let invalid = invalid.cloned().unwrap_or_default();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.owner,
             bindings.value(
                 [

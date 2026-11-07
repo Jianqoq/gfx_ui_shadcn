@@ -250,7 +250,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         },
     ));
     let tokens = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         surface.popup.id(),
         scope.value([tokens.dependency()], move || TextStyle {
             family: Some(crate::theme::FONT_FAMILY),

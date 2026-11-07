@@ -275,7 +275,7 @@ impl<W: Widget + StyleExt + 'static> DrawerHeader<W> {
             .pad_bottom(px(0.0))
             .gap(&gap);
         let (viewport, geometry) = (controller.viewport.clone(), controller.geometry.clone());
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             b.value([viewport.dependency(), geometry.dependency()], move || {
                 TextStyle {

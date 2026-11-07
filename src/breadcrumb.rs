@@ -101,7 +101,7 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
                     }),
             );
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {
@@ -181,7 +181,7 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbPage<W> {
             .accessible_name(accessible_name);
         self.root.semantics_handle().set_disabled(true);
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {

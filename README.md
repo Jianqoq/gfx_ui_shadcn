@@ -53,7 +53,9 @@ theme.provide_text_style(ctx, root.id())?;
 ```
 
 Native Text descendants inherit Inter and reactive foreground while retaining surrounding font
-size, line height and weight. Component recipes and explicit child setters override individual fields.
+size, line height and weight. Component recipes use a separate default layer; authored same-owner
+fields override just the supplied properties and survive reconfiguration. Explicit child setters
+retain priority. [Authored native text styles](docs/text-style.md) includes a runnable example.
 Accordion Content supplies its own 14px/20px text-sm metrics while preserving inherited foreground. Dynamic children receive current defaults
 when they mount; changing a theme updates retained text without recreating their local state.
 

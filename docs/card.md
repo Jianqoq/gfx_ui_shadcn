@@ -44,7 +44,9 @@ class. A separately authored numeric border width has independent layout behavio
 The real DynChildren surface paints background, rounded clips, ring and shadow at the same root
 ID, with no surface/copy/body/rule layout wrappers. The ring reserves no border space; the Footer
 border does reserve space. Shared inherited text declarations preserve each descendant's explicit
-font/line-height/color setters. Later caller padding setters likewise override the default recipe
+font/line-height/color setters. Component defaults and authored root fields have independent
+sources: changing only family retains CardTitle's size/line height/weight, and a recipe
+reconfiguration preserves the application's live source. See [native text styles](text-style.md). Later caller padding setters likewise override the default recipe
 through actual structural updates.
 
 Structural facts come from actual layout ancestry in a weak, window/tree-local typed registry.

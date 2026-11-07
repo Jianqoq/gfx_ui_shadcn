@@ -309,7 +309,7 @@ impl Skin {
         let underline_colors = colors.clone();
         let config = inputs.clone();
         let hover = observers.hovered.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             owner,
             bindings.value(
                 [

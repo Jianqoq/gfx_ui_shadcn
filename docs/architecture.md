@@ -658,7 +658,12 @@ semantic frame boundaries, not a browser runtime or legacy component adapter.
 
 `Theme::provide_text_style(ctx, owner)` supplies Inter and reactive theme foreground at an application
 or themed surface root. It preserves the host's inherited size/line-height/weight; it must not invent
-a body reset over those declarations. Component and explicit child declarations remain authoritative.
+a body reset over those declarations. Component recipes use native default declarations; authored
+same-owner Some fields overlay only those fields, independently of registration order. Reconfiguring
+or rebinding a recipe preserves the application's source. Explicit child declarations retain highest
+per-field priority. Missing authored fields resume the current default before outer inheritance.
+This fixes root family overrides erasing unrelated component typography, using gfx_ui's shared
+registry and cached native ancestry rather than a component-local cascade. See text-style.md.
 The provider is an owned derived value retained by gfx_ui until replacement/removal, with no additional
 bridge or stale theme watcher. Parent defaults continue through arbitrary native children and late
 dynamic factories. Panel-specific styles are separate: Accordion provides only 14px/20px text-sm,

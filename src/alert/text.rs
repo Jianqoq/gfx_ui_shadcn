@@ -86,7 +86,7 @@ impl AlertTitle {
             &mut self.content,
             None,
         )?);
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             id,
             TextStyle {
                 weight: Some(TextWeight::MEDIUM),
@@ -177,7 +177,7 @@ impl AlertDescription {
         let direct = structure.facts();
         let direct_color = scope.description_color();
         let muted = scope.muted_foreground();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings.value(
                 [

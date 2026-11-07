@@ -232,7 +232,7 @@ pub(super) fn trigger<
     s.arrow
         .current_color(&b.cell([t.dependency()], move || t.get_val().muted_foreground));
     let c = colors.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         s.root.id(),
         b.value([c.dependency()], move || TextStyle {
             family: Some(FONT_FAMILY),

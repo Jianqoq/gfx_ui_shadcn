@@ -473,7 +473,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
             ]
         }));
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             id,
             b.value([tokens.dependency()], move || TextStyle {
                 family: Some(crate::theme::FONT_FAMILY),

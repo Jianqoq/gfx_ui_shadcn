@@ -204,7 +204,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxChips<T> {
             Color::rgba(0, 0, 0, 0.05),
         );
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || gfx_ui::text::TextStyle {

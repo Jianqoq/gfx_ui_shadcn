@@ -84,7 +84,7 @@ impl Model {
         // The source Panel declares text-sm; inner native content inherits it while its own
         // explicit Text/Input recipes remain authoritative. Foreground/family inherit the theme
         // scope, as browser body styles do, rather than forcing a color on this Panel.
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             root.id(),
             gfx_ui::text::TextStyle {
                 font_size: Some(14.0),

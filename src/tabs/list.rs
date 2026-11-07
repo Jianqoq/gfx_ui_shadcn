@@ -244,7 +244,7 @@ impl<T: Clone + PartialEq + 'static> TabsList<T> {
                 BorderRadius::all(r.get_val().radius)
             }));
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {

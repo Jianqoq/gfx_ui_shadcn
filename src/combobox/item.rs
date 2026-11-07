@@ -174,7 +174,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             }));
         let t = theme.tokens.clone();
         let h = n.highlighted();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             b.value([t.dependency(), h.dependency()], move || TextStyle {
                 font_size: Some(14.),

@@ -242,7 +242,7 @@ impl<W: Widget + StyleExt + 'static, R: PanelRecipe> AnchoredPanel<W, R> {
                 ]
             }));
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.popup_id(),
             b.value([tokens.dependency()], move || TextStyle {
                 family: Some(crate::theme::FONT_FAMILY),

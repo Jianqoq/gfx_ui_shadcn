@@ -48,7 +48,7 @@ impl TextLink {
         let state = self.control.state.clone();
         let tokens = theme.tokens.clone();
         let recipe = self.recipe.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             self.bindings.value(
                 [state.dependency(), tokens.dependency(), recipe.dependency()],

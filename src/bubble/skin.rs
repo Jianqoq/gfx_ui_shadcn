@@ -150,7 +150,7 @@ pub(super) fn content(
     let r = recipe.clone();
     root.surface_mut()
         .border_color(scope.value([r.dependency()], move || Brush::Solid(r.get_val().border)));
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         scope.value([recipe.dependency()], move || TextStyle {
             font_size: Some(14.0),
@@ -236,7 +236,7 @@ pub(super) fn reactions(
             Brush::Solid(tokens.get_val().card)
         }),
     );
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         TextStyle {
             font_size: Some(14.0),

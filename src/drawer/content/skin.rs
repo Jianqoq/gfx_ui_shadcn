@@ -292,7 +292,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         .min_width(px(0.0))
         .min_height(px(0.0));
     let tokens = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         surface.body.id(),
         scope.value([tokens.dependency()], move || TextStyle {
             family: Some(FONT_FAMILY),

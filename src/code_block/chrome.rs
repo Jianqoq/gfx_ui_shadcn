@@ -251,7 +251,7 @@ fn text_style(
                 ..Default::default()
             }
         });
-    ctx.provide_text_style(id, style)?;
+    ctx.provide_default_text_style(id, style)?;
     Ok(())
 }
 

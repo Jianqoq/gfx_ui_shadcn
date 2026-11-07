@@ -106,7 +106,7 @@ impl Skin {
             .color(part.bindings.value([source.dependency()], move || {
                 Brush::Solid(source.get_val().0)
             }));
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             owner,
             part.bindings
                 .value([colors.dependency()], move || TextStyle {

@@ -651,7 +651,7 @@ impl<W: SidebarMenuLabel> DialogAction for MenuView<W> {
         let a = active.clone();
         let s = size.clone();
         let sub = sub_size.clone().unwrap_or_default();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.body.id(),
             b.value(
                 [

@@ -1,0 +1,10 @@
+{
+  "profiles": 4,
+  "retained_phases": 24,
+  "part_boxes": 144,
+  "text_rows": 48,
+  "max_box_delta": 0.0,
+  "reference_sha256": "079d1183367c77d60800084bb6a63a47fdc05fc3156f5906207cccbd38090a64",
+  "scope": "Actual font declarations, retained identity, per-field default restoration, live palette and screenshot foreground presence.",
+  "not_claimed": "Generic-serif face selection, glyph raster or exact glyph width equivalence, relative line-height authoring, all-component style API completeness."
+}

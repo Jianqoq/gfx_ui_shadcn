@@ -54,11 +54,12 @@ style.set(TextStyle {
 });
 ```
 
-Missing fields inherit outer declarations. This replaces that owner's whole
-declaration; it does not merge into a second CSS cascade at the same owner.
-Configure first, then supply the application declaration. Reconfiguring the
-component installs its recipe again. Explicit setters on individual Text
-children remain independent and survive normal component reconfiguration.
+Missing authored fields retain the same owner's Label recipe before inheriting
+outer declarations. This replaces only the owner's authored source; the recipe
+and application source have independent lifetimes. Registration order is irrelevant,
+and reconfiguring the Label preserves its authored source. Clearing authored fields
+restores current defaults. Explicit Text child setters remain independent.
+See [Authored native text styles](text-style.md) for the shared native cascade.
 
 Parent color is read outside the Label's owner, preventing a feedback loop with
 its own declaration. A parent's authored brush is preserved; an unscoped Label

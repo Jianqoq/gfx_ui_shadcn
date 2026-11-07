@@ -143,7 +143,7 @@ pub(super) fn root(
         }));
     let t = theme.tokens.clone();
     let z = size;
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         b.value([t.dependency(), z.dependency()], move || {
             let small = z.get_val() != AttachmentSize::Default;
@@ -199,7 +199,7 @@ pub(super) fn plain(
             });
             root.pad_left(&horizontal).pad_right(&horizontal);
             let f = facts;
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 b.value([f.dependency()], move || TextStyle {
                     line_height: Some(f.get_val().font_size * 1.25),
@@ -215,7 +215,7 @@ pub(super) fn plain(
                 .clip_children(true);
             let t = theme.tokens.clone();
             let f = facts;
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 b.value([t.dependency(), f.dependency()], move || TextStyle {
                     weight: (kind == Kind::Title).then_some(TextWeight::MEDIUM),
@@ -324,7 +324,7 @@ pub(super) fn media(
         }));
     let f = facts.clone();
     let t = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         root.id(),
         b.value([f.dependency(), t.dependency()], move || TextStyle {
             color: Some(Brush::Solid(if f.get_val().error {

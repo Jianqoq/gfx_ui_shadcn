@@ -123,7 +123,7 @@ impl<W: Widget + StyleExt + 'static> CommandGroup<W> {
                 Brush::Solid(tokens.get_val().muted_foreground)
             }));
         let tokens = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             id,
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {
@@ -272,7 +272,7 @@ impl<W: Widget + StyleExt + 'static> CommandItem<W> {
             }
         });
         let color = foreground.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             id,
             b.value([color.dependency()], move || TextStyle {
                 font_size: Some(14.),

@@ -80,7 +80,7 @@ pub(super) fn container(
             });
             root.align_items(&alignment).justify_items(&alignment);
             let f = facts.clone();
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 b.value([f.dependency()], move || TextStyle {
                     align: Some(

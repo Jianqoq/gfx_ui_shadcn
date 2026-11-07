@@ -193,7 +193,7 @@ impl InputGroupAddon {
             .surface_mut()
             .border_color(b.value([t.dependency()], move || Brush::Solid(t.get_val().border)));
         let t = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             b.value([t.dependency()], move || TextStyle {
                 font_size: Some(14.0),

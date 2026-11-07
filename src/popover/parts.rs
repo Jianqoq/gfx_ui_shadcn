@@ -41,7 +41,7 @@ impl<W: Widget + StyleExt + 'static> PopoverHeader<W> {
                     4.0
                 })
             }));
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             TextStyle {
                 family: Some(FONT_FAMILY),
@@ -73,7 +73,7 @@ macro_rules! text_part {
             ) -> gfx_ui::errors::Result<()> {
                 self.bindings.clear();
                 let tokens = theme.tokens.clone();
-                ctx.provide_text_style(
+                ctx.provide_default_text_style(
                     self.id(),
                     self.bindings
                         .value([tokens.dependency()], move || TextStyle {

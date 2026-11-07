@@ -99,7 +99,7 @@ impl KbdGroup {
         self.direction = Some(direction);
         // KbdGroup renders kbd too: the pinned preflight supplies a monospace family.
         // Nested Kbd overrides it with font-sans, while caller Text declarations still win.
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             TextStyle {
                 family: Some(Family::Monospace),

@@ -61,7 +61,7 @@ fn layout(
         }
         Layout::GroupContent => {
             root.width(pct(100.0));
-            ctx.provide_text_style(
+            ctx.provide_default_text_style(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.0),
@@ -394,7 +394,7 @@ impl<W: Widget + StyleExt + 'static> SidebarGroupLabel<W> {
                 BorderRadius::all(t.get_val().radius * 0.8)
             }));
         let t = theme.tokens.clone();
-        ctx.provide_text_style(
+        ctx.provide_default_text_style(
             self.id(),
             b.value([t.dependency()], move || TextStyle {
                 family: Some(FONT_FAMILY),

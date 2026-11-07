@@ -446,7 +446,7 @@ fn sidebar_text(
     theme: &Theme,
 ) -> gfx_ui::errors::Result<()> {
     let t = theme.tokens.clone();
-    ctx.provide_text_style(
+    ctx.provide_default_text_style(
         id,
         bindings.value([t.dependency()], move || TextStyle {
             family: Some(FONT_FAMILY),
