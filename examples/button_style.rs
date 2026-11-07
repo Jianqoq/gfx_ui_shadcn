@@ -25,8 +25,13 @@ const WIDTH: u32 = 340;
 
 struct RunButtonStyle {
     hover: StateCell<Color>,
+    scale: StateCell<f32>,
 }
 impl ButtonStyle for RunButtonStyle {
+    fn metrics_dependencies(&self) -> Vec<Dependency> {
+        vec![self.scale.dependency()]
+    }
+
     fn color_dependencies(&self) -> Vec<Dependency> {
         vec![self.hover.dependency()]
     }
@@ -46,20 +51,27 @@ impl ButtonStyle for RunButtonStyle {
     }
 
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
-        base.height = 40.0;
-        base.padding_left = 18.0;
-        base.padding_right = 18.0;
-        base.radius = 6.0;
+        let scale = self.scale.get_val();
+        base.height = 40.0 * scale;
+        base.padding_left = 18.0 * scale;
+        base.padding_right = 18.0 * scale;
+        base.radius = 6.0 * scale;
+        base.font *= scale;
+        base.line *= scale;
+        base.icon *= scale;
+        base.gap *= scale;
         base
     }
 }
 
-#[component(hierarchy:root {run toggle})]
+#[component(hierarchy:root {run density toggle})]
 struct Scene {
     #[child]
     root: Rect,
     #[child]
     run: Button,
+    #[child]
+    density: Button,
     #[child]
     toggle: Button,
 }
@@ -82,6 +94,15 @@ impl WidgetInit for Scene {
             .semantic_value(&activations);
         let disabled = StateCell::new(false);
         let hover = StateCell::new(Color::rgb(37, 99, 235));
+        let scale = StateCell::new(1.0);
+        let density = scale.clone();
+        ctx.register_command(
+            self.root.id(),
+            &Command::new("button.density", "Increase density scale", move |_| {
+                density.set_if_changed(1.2);
+                Ok(())
+            }),
+        )?;
         let color = hover.clone();
         ctx.register_command(
             self.root.id(),
@@ -103,9 +124,25 @@ impl WidgetInit for Scene {
                 changed.set(count.get().to_string());
                 Ok(())
             }),
-            RunButtonStyle { hover },
+            RunButtonStyle {
+                hover,
+                scale: scale.clone(),
+            },
         )?;
         self.run.automation_id("run");
+        self.density.configure(
+            ctx,
+            &theme,
+            ButtonProps {
+                label: "Toggle density",
+                ..Default::default()
+            },
+            ButtonEvents::new(move |_| {
+                scale.set(if scale.get_val() > 1.0 { 1.0 } else { 1.2 });
+                Ok(())
+            }),
+        )?;
+        self.density.automation_id("density");
         let toggle = disabled.clone();
         self.toggle.configure(
             ctx,
@@ -177,6 +214,16 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     image.save("artifacts/native-button-style-focus.png")?;
     anyhow::ensure!(pixel(&image, idle.x + idle.width / 2.0, idle.y - 1.5) == [0, 142, 88]);
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    let owner = run.snapshot().await?.id;
+    ui.invoke_command("button.density").await?;
+    ui.wait_until_idle(Duration::from_secs(4)).await?;
+    let resized = run.snapshot().await?;
+    anyhow::ensure!(resized.id == owner && resized.focused);
+    anyhow::ensure!(resized.bounds.height == 48.0);
+    capture(&ui, "roomy", resized.bounds).await?;
+    ui.find_by_id("density").await?.click().await?;
+    ui.wait_until_idle(Duration::from_secs(4)).await?;
+    anyhow::ensure!(run.snapshot().await?.id == owner && run.snapshot().await?.bounds == idle);
     ui.find_by_id("toggle").await?.click().await?;
     let disabled = capture(&ui, "disabled", idle).await?;
     anyhow::ensure!(
@@ -193,7 +240,9 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
             == Some(&AutomationValue::Text("2".to_owned())),
         "Custom styling changed pointer, keyboard or disabled activation"
     );
-    println!("Button style verified through idle, hover, press, keyboard focus, and disabled.");
+    println!(
+        "Button style verified paint, live geometry, retained focus, pointer/keyboard activation and disabled."
+    );
     Ok(())
 }
 
@@ -206,7 +255,7 @@ fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Custom Button style".into(),
         width: WIDTH,
-        height: 160,
+        height: 236,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,

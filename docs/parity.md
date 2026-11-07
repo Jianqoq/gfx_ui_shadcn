@@ -101,6 +101,9 @@ browser tests assert pointer hold outside, Space vs Enter pressed visuals and po
 The browser matrix caught dark Outline/Ghost selector precedence errors; regression tests now
 cover the actual computed styles. Failed SVG reconfiguration is atomic and covered by regression.
 Instance-local styles can override the resolved color and layout values through ButtonStyle.
+Application geometry sources now refresh padding, font/icon metrics and square sizing through a
+separate metrics dependency list; paint changes do not reshape the button. Invalid live geometry
+retains the last valid layout and recovers, and teardown retires both dependency sets.
 The native example and source-installed test exercise the public interface. [Custom Button styles](button-style.md)
 Button remains `in_progress`: full composition and native/browser font metrics still need review.
 
@@ -346,7 +349,7 @@ component to verified parity.
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
-| button | in_progress | src/button.rs | 9 | 16 |
+| button | in_progress | src/button.rs | 10 | 19 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 25 | 52 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |

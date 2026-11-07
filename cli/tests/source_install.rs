@@ -189,6 +189,7 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(manifest.contains("jiff"));
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
+use gfx_ui::var::StateCell;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
 use widgets::kbd::{Kbd, KbdGroup, KbdProps};
 use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
@@ -369,10 +370,13 @@ fn verify_questionnaire(ctx: &mut BuildContext, theme: &Theme) {
     }));
     assert!(context.submit(ctx).unwrap());
 }
-struct CompactButton;
+struct CompactButton(StateCell<f32>);
 impl ButtonStyle for CompactButton {
+    fn metrics_dependencies(&self) -> Vec<gfx_ui::var::Dependency> {
+        vec![self.0.dependency()]
+    }
     fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
-        base.height = 26.0;
+        base.height = self.0.get_val();
         base
     }
 }
@@ -486,7 +490,8 @@ fn main() {
         assert!(file.context().open(None).unwrap());
         assert!(bar.context().has_open_menu());
         let mut button = Button::build(ctx).unwrap();
-        button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton).unwrap();
+        let button_height = StateCell::new(26.0);
+        button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton(button_height.clone())).unwrap();
         let mut key = Kbd::build(ctx).unwrap();
         key.configure(&theme, KbdProps { label: "K", ..Default::default() }).unwrap();
         let child = key.root.handle().push_with::<gfx_ui::elements::Text,_>(|text,_| {text.text("Alt".to_owned());Ok(())}).unwrap().0;
@@ -497,6 +502,10 @@ fn main() {
         let mut group = KbdGroup::build(ctx).unwrap();
         group.configure();
         assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 26.0));
+        let button_id = button.id();
+        button_height.set(40.0);
+        assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 40.0));
+        assert_eq!(button.id(), button_id);
         let mut card = Card::build(ctx).unwrap();
         card.configure(ctx, &theme, CardProps::default()).unwrap();
         let mut form=NativeForm::build(ctx).unwrap();

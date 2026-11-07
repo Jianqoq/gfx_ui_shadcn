@@ -91,10 +91,17 @@ impl ButtonLayout {
 /// An instance-local style. The default implementations preserve the resolved theme values.
 ///
 /// Methods must be side-effect-free. Colors react to theme and visual state. Geometry
-/// reacts to theme and recipe size and is independent of hover, press and focus.
+/// reacts to theme, recipe size and declared application metrics dependencies. Hover, press
+/// and focus do not resolve geometry.
 pub trait ButtonStyle: 'static {
     /// Additional application state read by colors. Changes retarget paint without relayout.
     fn color_dependencies(&self) -> Vec<Dependency> {
+        Vec::new()
+    }
+
+    /// Additional application state read by metrics. Kept separate from paint dependencies
+    /// so recoloring and pointer input cannot accidentally invalidate text or layout.
+    fn metrics_dependencies(&self) -> Vec<Dependency> {
         Vec::new()
     }
 

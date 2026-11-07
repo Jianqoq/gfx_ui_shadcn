@@ -89,7 +89,7 @@ Native Sonner notifications with multiple placements, a retained history and a w
 
 Native Chart composition, with grouped and stacked bars, lines, areas, pies, radar, and radial bars. [Chart](docs/chart.md)
 
-Application-owned Button styles can override colors and layout through a Rust type. [Custom Button styles](docs/button-style.md)
+Application-owned Button styles can override colors and layout through a Rust type, with independent live paint and geometry dependencies. [Custom Button styles](docs/button-style.md)
 
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 

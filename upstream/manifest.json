@@ -510,7 +510,8 @@
         "tests/typography.rs",
         "src/button/shadow.rs",
         "examples/button_shadows.rs",
-        "tests/button_style.rs"
+        "tests/button_style.rs",
+        "tests/button_style_geometry.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
@@ -528,7 +529,10 @@
         "docs/screenshots/native-button-shadows-vega.png",
         "docs/screenshots/native-button-shadows-active-vega.png",
         "docs/screenshots/browser-button-shadows-vega.png",
-        "docs/screenshots/browser-button-shadows-active-vega.png"
+        "docs/screenshots/browser-button-shadows-active-vega.png",
+        "docs/screenshots/native-button-style-idle.png",
+        "docs/screenshots/native-button-style-hover.png",
+        "docs/screenshots/native-button-style-roomy.png"
       ],
       "status": "in_progress",
       "recipe_exports": [
