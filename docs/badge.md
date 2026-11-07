@@ -131,8 +131,32 @@ reparenting.
 [Native underline comparison](screenshots/native-badges-nova-light-decoration-hover.png) ·
 [Chromium underline comparison](screenshots/browser-badges-nova-light-decoration-hover.png)
 
-The verification covers the default installed themes on Windows. In a Chromium
-pointer probe, dragging across the passive Badge selected its text. The same
-standard drag in the anchor and button fixture cases produced no selected text.
-Matching those selection interactions, broader typography, complex inline
-formatting and raster review remain open.
+The verification covers the default installed themes on Windows. The dedicated four-profile
+selection oracle confirms dragging across passive spans and anchor placeholders selects text;
+linked anchors and buttons retain their native drag behavior. The shared native range model now
+matches the extracted text. Default input registration and selection-paint parity remain open,
+alongside broader typography and complex inline formatting.
+
+## Shared selection model checkpoint
+
+The ordinary-pointer oracle now runs all four Nova/Vega light/dark profiles from the pinned
+installed Badge. Passive spans and anchor placeholders allow text selection. A linked anchor
+and a button use their native drag behavior instead. The source capture also records 12 forward,
+backward, cross-node and empty-boundary text ranges per profile, including atomic and absolute
+children. [Capture driver](../reference/capture-badge-selection.mjs)
+
+Rendered separators are not simply text-node concatenation. Blockified items contribute LF even
+between empty endpoint fragments. An atomic item's trailing break appears only when that item's
+text participates. The shared native TextSelectionGroup represents literal and AfterText boundaries
+and projects a logical range onto the existing TextSelectionHandles. It does not create a second
+text buffer or reshape glyphs. The independent consumer test runs all 48 source ranges on real
+Badge children and checks that their layouts remain clean. [Native model regression](../tests/badge_selection_model.rs)
+
+Membership and range updates preserve live native owners, retire removed highlights, reject
+invalid UTF-8 boundaries atomically, and reconcile source-text changes. Publication owns unfinished
+leaf writes so a reentrant clear cannot leave a superseded disjoint highlight behind. Appending an
+unrelated member does not collapse/reselect retained text. This is shared selection infrastructure,
+not a Badge-specific copy buffer or a temporary drawing workaround.
+
+Default pointer/keyboard registration, native selection policy inherited through rendered hosts,
+selection-paint comparison and the broader formatting review remain open. Badge is still in progress.

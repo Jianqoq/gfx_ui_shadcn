@@ -299,7 +299,8 @@
         "badge_render_reconfiguration_retires_inputs_without_replacing_its_host",
         "direct_authored_svg_uses_badge_geometry_and_hit_policy",
         "badge_variant_recipes_match_browser_hover_invalid_and_focus_colors",
-        "badge_render_geometry_and_semantics_match_the_installed_reference"
+        "badge_render_geometry_and_semantics_match_the_installed_reference",
+        "tests/badge_selection_model.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-badges-nova-light.png",
@@ -329,7 +330,12 @@
         "docs/screenshots/native-badges-vega-dark-focus.png",
         "docs/screenshots/browser-badges-vega-dark-focus.png",
         "docs/screenshots/native-badges-vega-dark-live.png",
-        "docs/screenshots/browser-badges-vega-dark-live.png"
+        "docs/screenshots/browser-badges-vega-dark-live.png",
+        "docs/screenshots/browser-badge-selection-nova-light.png",
+        "docs/screenshots/browser-badge-selection-nova-dark.png",
+        "docs/screenshots/browser-badge-selection-vega-light.png",
+        "docs/screenshots/browser-badge-selection-vega-dark.png",
+        "tests/fixtures/badge-selection-browser.json"
       ],
       "status": "in_progress",
       "recipe_exports": [
