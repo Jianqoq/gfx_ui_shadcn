@@ -1,0 +1,95 @@
+[
+  {
+    "name": "typing",
+    "source": "empty",
+    "ops": [
+      "type:a",
+      "type:b",
+      "type:c",
+      "Control+z",
+      "Control+Shift+z"
+    ]
+  },
+  {
+    "name": "typing-then-backspace",
+    "source": "empty",
+    "ops": [
+      "type:a",
+      "type:b",
+      "type:c",
+      "Backspace",
+      "Control+z",
+      "Control+Shift+z"
+    ]
+  },
+  {
+    "name": "cursor-break",
+    "source": "empty",
+    "ops": [
+      "type:a",
+      "type:b",
+      "type:c",
+      "Home",
+      "End",
+      "type:d",
+      "Control+z",
+      "Control+z"
+    ]
+  },
+  {
+    "name": "backspace",
+    "source": "ascii",
+    "ops": [
+      "End",
+      "Backspace",
+      "Backspace",
+      "Control+z",
+      "Control+Shift+z"
+    ]
+  },
+  {
+    "name": "delete-forward",
+    "source": "ascii",
+    "ops": [
+      "Home",
+      "Delete",
+      "Delete",
+      "Control+z",
+      "Control+Shift+z"
+    ]
+  },
+  {
+    "name": "replace-selection",
+    "source": "ascii",
+    "ops": [
+      "Control+a",
+      "type:a",
+      "type:b",
+      "type:c",
+      "Control+z",
+      "Control+Shift+z"
+    ]
+  },
+  {
+    "name": "delete-then-type",
+    "source": "ascii",
+    "ops": [
+      "End",
+      "Backspace",
+      "type:Z",
+      "Control+z",
+      "Control+z"
+    ]
+  },
+  {
+    "name": "readonly-navigation",
+    "source": "readonly",
+    "ops": [
+      "ArrowRight",
+      "End",
+      "Control+a",
+      "ArrowLeft",
+      "End"
+    ]
+  }
+]

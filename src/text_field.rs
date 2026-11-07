@@ -9,9 +9,19 @@ pub struct TextFieldState {
     pub required: StateCell<bool>,
     pub disabled: StateCell<bool>,
     pub read_only: StateCell<bool>,
+    /// Native password presentation. The source/form value stays real; drawing, selection
+    /// extraction and accessibility follow this live policy without replacing the editor.
+    pub obscured: StateCell<bool>,
     pub invalid: StateCell<bool>,
 }
 impl TextFieldState {
+    /// An ordinary editable input with password presentation enabled initially.
+    pub fn password(value: impl Into<String>) -> Self {
+        Self {
+            obscured: StateCell::new(true),
+            ..Self::new(value)
+        }
+    }
     pub fn new(value: impl Into<String>) -> Self {
         let value = value.into();
         Self {
@@ -97,6 +107,7 @@ impl Mode {
 }
 
 mod form;
+mod history;
 mod model;
 pub(crate) use model::{EditPolicy, Editor, Insertion};
 mod events;
@@ -106,4 +117,10 @@ mod view;
 pub(crate) use view::EditorProjection;
 pub use view::{TextControl, TextFieldProps};
 #[cfg(test)]
+mod availability_tests;
+#[cfg(test)]
+mod password_tests;
+#[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod value_tests;

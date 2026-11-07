@@ -1,5 +1,8 @@
 //! Editing transactions, composition and bounded history; no layout or input-event routing.
-use super::{Mode, TextChange, TextChangeReason, TextFieldEvents, TextFieldState};
+use super::{
+    Mode, TextChange, TextChangeReason, TextFieldEvents, TextFieldState,
+    history::{History, Kind, Snapshot},
+};
 use crate::bindings::Bindings;
 use gfx_ui::{
     elements::{TextEditHandle, TextSelection},
@@ -8,32 +11,10 @@ use gfx_ui::{
 };
 use std::{
     cell::{Cell, RefCell},
-    collections::VecDeque,
     rc::Rc,
 };
 use unicode_properties::UnicodeEmoji;
 use unicode_segmentation::UnicodeSegmentation;
-#[derive(Clone)]
-struct Snapshot {
-    text: String,
-    selection: TextSelection,
-}
-#[derive(Clone)]
-struct Edit {
-    before: Snapshot,
-    after: Snapshot,
-}
-#[derive(Default)]
-struct History {
-    undo: VecDeque<Edit>,
-    redo: Vec<Edit>,
-}
-impl History {
-    fn clear(&mut self) {
-        self.undo.clear();
-        self.redo.clear();
-    }
-}
 struct Composition {
     base: Snapshot,
 }
@@ -50,6 +31,26 @@ enum Publication {
     Edit,
     FormattedPaste,
     History,
+    Typing,
+    Backward,
+    Forward,
+}
+impl Publication {
+    fn insertion(reason: TextChangeReason) -> Self {
+        if reason == TextChangeReason::Input {
+            Self::Typing
+        } else {
+            Self::Edit
+        }
+    }
+    fn kind(self) -> Kind {
+        match self {
+            Self::Typing => Kind::Insert,
+            Self::Backward => Kind::Backward,
+            Self::Forward => Kind::Forward,
+            _ => Kind::Isolated,
+        }
+    }
 }
 
 /// A composite can constrain one retained editor while keeping its native commands and history.
@@ -83,6 +84,8 @@ pub(crate) struct Editor {
     pub display: State<String>,
     pub focused: StateCell<bool>,
     pub revision: StateCell<u64>,
+    pub history_available: StateCell<(bool, bool)>,
+    pub selection_available: StateCell<bool>,
     pub active: StateCell<bool>,
     pub handle: TextEditHandle,
     pub mode: Mode,
@@ -137,12 +140,22 @@ impl Editor {
         policy: Option<Rc<dyn EditPolicy>>,
     ) -> Rc<Self> {
         debug_assert!(policy.is_none() || mode == Mode::SingleLine);
-        handle.replace(&mode.source(&state.value.get_ref()));
+        let value = mode.source(&state.value.get_ref());
+        handle.replace(&value);
+        // Input initially places its caret at the end; Textarea starts at the beginning.
+        // This is independent of focus, readonly or disabled presentation.
+        if mode == Mode::SingleLine {
+            handle
+                .selection()
+                .set(TextSelection::collapsed(cursor(&value, value.len())));
+        }
         let this = Rc::new(Self {
             state: state.clone(),
             display: State::new(handle.text()),
             focused: StateCell::new(false),
             revision: StateCell::new(0),
+            history_available: StateCell::new((false, false)),
+            selection_available: StateCell::new(handle.selection().has_selection()),
             active: StateCell::new(true),
             handle,
             mode,
@@ -152,6 +165,11 @@ impl Editor {
             composition: RefCell::default(),
             publishing: Cell::new(false),
         });
+        let selected = this.selection_available.clone();
+        let selection_watcher = this.handle.selection().watch(move |range| {
+            selected.set_if_changed(range.has_range());
+        });
+        scope.on_retire(move || drop(selection_watcher));
         let editor = this.clone();
         let watcher = state.value.watch(move || {
             if editor.active.get_val() && !editor.publishing.get() {
@@ -167,18 +185,30 @@ impl Editor {
         self.composition.borrow_mut().take();
         let text = self.mode.source(&self.state.value.get_ref());
         let previous = (self.policy.is_some() && self.focused.get_val()).then(|| self.snapshot());
-        if self.handle.replace(&text) {
-            self.history.borrow_mut().clear();
-            if let Some(previous) = previous {
-                self.handle
-                    .selection()
-                    .set(TextSelection::collapsed(cursor(&text, text.len())));
-                self.adjust_selection(previous.selection, Some(&previous.text));
-            }
+        // An explicit external reset is a new editing session even for an identical value.
+        // Otherwise an empty reset could keep an older secret available through Undo.
+        self.history.borrow_mut().clear();
+        if self.replace_value(&text)
+            && let Some(previous) = previous
+        {
+            self.adjust_selection(previous.selection, Some(&previous.text));
         }
+        self.refresh_history();
         self.refresh();
     }
+    fn replace_value(&self, text: &str) -> bool {
+        let changed = self.handle.replace(text);
+        // Browser value assignment collapses to the new end only when the value changes.
+        // Keeping this rule here avoids disabled/password-specific selection workarounds.
+        if changed {
+            self.handle
+                .selection()
+                .set(TextSelection::collapsed(cursor(text, text.len())));
+        }
+        changed
+    }
     pub fn focus(&self) {
+        self.close_typing();
         if let Some(policy) = &self.policy {
             self.handle
                 .selection()
@@ -250,7 +280,16 @@ impl Editor {
         self.handle.selection().set(snapshot.selection);
         self.refresh();
     }
+    fn refresh_history(&self) {
+        let availability = self.history.borrow().available();
+        // Publish one atomic pair outside history borrows: command observers can edit reentrantly.
+        self.history_available.set_if_changed(availability);
+    }
+    pub fn close_typing(&self) {
+        self.history.borrow_mut().seal();
+    }
     pub fn selection_changed(&self) {
+        self.close_typing();
         self.revision.set(self.revision.get_val().wrapping_add(1));
     }
     pub fn refresh(&self) {
@@ -328,12 +367,10 @@ impl Editor {
             return Ok(false);
         }
         if publication != Publication::History {
-            let mut history = self.history.borrow_mut();
-            history.redo.clear();
-            history.undo.push_back(Edit { before, after });
-            if history.undo.len() > 100 {
-                history.undo.pop_front();
-            }
+            self.history
+                .borrow_mut()
+                .record(before, after, publication.kind());
+            self.refresh_history();
         }
         self.refresh();
         Ok(true)
@@ -348,7 +385,7 @@ impl Editor {
             return self.insert_with_policy(policy.as_ref(), before, value, reason);
         }
         self.handle.insert(&self.mode.inserted(value));
-        self.publish(before, reason, Publication::Edit)
+        self.publish(before, reason, Publication::insertion(reason))
     }
     pub fn set_value(&self, value: &str) -> anyhow::Result<bool> {
         if !self.editable() {
@@ -364,7 +401,7 @@ impl Editor {
                 TextChangeReason::SetValue,
             );
         }
-        self.handle.replace(&self.mode.source(value));
+        self.replace_value(&self.mode.source(value));
         self.publish(before, TextChangeReason::SetValue, Publication::Edit)
     }
     fn insert_with_policy(
@@ -392,7 +429,7 @@ impl Editor {
             Insertion::ReplaceSelection(text) => {
                 self.handle.selection().set(selection);
                 self.handle.insert(&text);
-                Publication::Edit
+                Publication::insertion(reason)
             }
             Insertion::FormattedPaste { text, selection } => {
                 self.handle.replace(&text);
@@ -437,7 +474,15 @@ impl Editor {
             }
         }
         self.handle.insert("");
-        self.publish(before, TextChangeReason::Input, Publication::Edit)
+        self.publish(
+            before,
+            TextChangeReason::Input,
+            if backward {
+                Publication::Backward
+            } else {
+                Publication::Forward
+            },
+        )
     }
     pub fn cut(&self) -> anyhow::Result<bool> {
         if !self.editable() {
@@ -459,10 +504,12 @@ impl Editor {
         Ok(())
     }
     pub fn move_cursor(&self, font: &mut FontSystem, motion: Motion, extend: bool) {
-        if !self.active.get_val() || self.state.disabled.get_val() {
+        if !self.active.get_val() || self.state.disabled.get_val() || self.state.read_only.get_val()
+        {
             return;
         }
         self.cancel_composition();
+        self.close_typing();
         let previous = self.handle.selection().get();
         // A non-extending horizontal key collapses an existing browser input range at its
         // corresponding edge before the composite projects the next selected character.
@@ -494,14 +541,8 @@ impl Editor {
             return Ok(false);
         }
         self.cancel_composition();
-        let entry = {
-            let h = self.history.borrow();
-            if redo {
-                h.redo.last().cloned()
-            } else {
-                h.undo.back().cloned()
-            }
-        };
+        self.close_typing();
+        let entry = self.history.borrow().next(redo);
         let Some(entry) = entry else {
             return Ok(false);
         };
@@ -518,14 +559,8 @@ impl Editor {
         )? {
             return Ok(false);
         }
-        let mut h = self.history.borrow_mut();
-        if redo {
-            h.redo.pop();
-            h.undo.push_back(entry);
-        } else {
-            h.undo.pop_back();
-            h.redo.push(entry);
-        }
+        self.history.borrow_mut().commit(redo);
+        self.refresh_history();
         Ok(true)
     }
     pub fn cancel_composition(&self) {

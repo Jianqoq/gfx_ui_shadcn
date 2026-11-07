@@ -1841,7 +1841,11 @@
         "tests/label_multiple.rs",
         "tests/input_label_names.rs",
         "examples/label_multiple.rs",
-        "examples/card_form.rs"
+        "examples/card_form.rs",
+        "tests/password.rs",
+        "src/text_field/password_tests.rs",
+        "src/text_field/availability_tests.rs",
+        "src/text_field/value_tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-inputs.png",
@@ -1899,7 +1903,10 @@
         "docs/screenshots/native-card-form-vega-dark-small.png",
         "docs/screenshots/browser-card-form-vega-dark-small.png",
         "docs/screenshots/native-card-form-vega-dark-theme.png",
-        "docs/screenshots/browser-card-form-vega-dark-theme.png"
+        "docs/screenshots/browser-card-form-vega-dark-theme.png",
+        "tests/fixtures/password-browser.json",
+        "tests/fixtures/password-browser-optical-none.json",
+        "docs/screenshots/password-native.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -3527,7 +3534,8 @@
       "semantic_tests": [
         "tests/inputs.rs",
         "src/text_field/tests.rs",
-        "tests/input_label_names.rs"
+        "tests/input_label_names.rs",
+        "src/text_field/value_tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-inputs.png",

@@ -213,6 +213,11 @@ read-only input, long-text caret scrolling and textarea resizing. The light/dark
 matches the reference geometry. Callback cancellation, reentrant changes, retired sources and
 failed reconfiguration are covered independently of the rendered fixture.
 
+The [password checkpoint](password-input.md) adds protected native presentation, live concealment,
+source/form values, Unicode selection and reset privacy. Independent Input/Textarea value-assignment
+and grouped-undo sequences exercise the same shared editor. Default optical-sizing differences
+remain explicitly unmatched; the separate optical-none comparison does not hide that boundary.
+
 Both remain `in_progress`: full input types/attributes and validation/form composition, full platform
 editing/deletion/IME presentation, constrained textarea
 scrolling, exact Vega shadows/transitions, inherited styles and system caret/motion policy still
@@ -399,7 +404,7 @@ component to verified parity.
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
-| input | in_progress | src/input.rs | 7 | 56 |
+| input | in_progress | src/input.rs | 11 | 59 |
 | item | in_progress | src/item.rs | 19 | 15 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | in_progress | src/label.rs | 16 | 276 |
@@ -427,7 +432,7 @@ component to verified parity.
 | switch | in_progress | src/switch.rs | 5 | 33 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
-| textarea | in_progress | src/textarea.rs | 3 | 4 |
+| textarea | in_progress | src/textarea.rs | 4 | 4 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 2 | 12 |
 | toggle | in_progress | src/toggle.rs | 2 | 10 |

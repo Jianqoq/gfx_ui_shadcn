@@ -34,6 +34,7 @@ pub(super) fn install(
     let edit = model.clone();
     root.on_blurred(ctx, move |e| {
         edit.focused.set(false);
+        edit.close_typing();
         edit.cancel_composition();
         edit.handle.selection().set_visible(false);
         e.cancel_ime_composition()?;
@@ -72,6 +73,9 @@ pub(super) fn install(
         {
             return Ok(());
         }
+        // A keyboard gesture retires the previous pointer click sequence even when it only
+        // moves the caret. Otherwise the next independent click becomes a double/triple click.
+        edit.handle.selection().reset_pointer_sequence();
         let key = e.event.logical_key.clone();
         let repeat = e.event.repeat;
         let consumed = edit.intercept_key(&mut e.build_context()?, &key, modifiers, repeat)?;
@@ -182,6 +186,7 @@ pub(super) fn install(
     let edit = model.clone();
     scope.watch(&state.disabled, move |disabled| {
         if disabled {
+            edit.close_typing();
             edit.cancel_composition();
             edit.focused.set(false);
             edit.handle.selection().set_visible(false);
@@ -190,6 +195,7 @@ pub(super) fn install(
     let edit = model.clone();
     scope.watch(&state.read_only, move |read_only| {
         if read_only {
+            edit.close_typing();
             edit.cancel_composition();
         }
     });
@@ -225,6 +231,7 @@ fn install_commands(
             if !edit.active.get_val() || edit.state.disabled.get_val() {
                 return Ok(());
             }
+            edit.handle.selection().reset_pointer_sequence();
             if mutates {
                 e.cancel_ime_composition()?;
                 edit.cancel_composition();
@@ -255,9 +262,29 @@ fn install_commands(
         let active = model.active.clone();
         let disabled = model.state.disabled.clone();
         let ro = model.state.read_only.clone();
+        let obscured = model.state.obscured.clone();
+        let history = model.history_available.clone();
+        let selected = model.selection_available.clone();
         let available = scope.cell(
-            [active.dependency(), disabled.dependency(), ro.dependency()],
-            move || active.get_val() && !disabled.get_val() && (!mutates || !ro.get_val()),
+            [
+                active.dependency(),
+                disabled.dependency(),
+                ro.dependency(),
+                obscured.dependency(),
+                history.dependency(),
+                selected.dependency(),
+            ],
+            move || {
+                active.get_val()
+                    && !disabled.get_val()
+                    && (!mutates || !ro.get_val())
+                    && match operation {
+                        0 => history.get_val().0,
+                        1 => history.get_val().1,
+                        2 | 3 => selected.get_val() && !obscured.get_val(),
+                        _ => true,
+                    }
+            },
         );
         scope.watch(available.as_state(), move |value| {
             enabled.set_if_changed(value)

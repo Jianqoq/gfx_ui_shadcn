@@ -1,0 +1,1223 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "reference/capture-input-history.mjs": "917d55d36eccedbef29e2d8f3fa2b97cbfc3c3f67298b7717e9bd29df0167acd",
+    "reference/password.html": "df96c064962e42b69ecc0b32a6deedcddcb50343bc8f204d72fd6d8c8202703c",
+    "reference/password.tsx": "f369303a53c26f517ba1abd471a65f622af9a86ba2af3cb610e73a0d447ec596",
+    "tests/fixtures/password-cases.json": "a24e9c3d12b762339310650e5b18ff2b6126d752e54c00a03ada54424622ec72",
+    "tests/fixtures/input-history-cases.json": "739409875c66e4fea5f772cb77f056b41fa726c934e7c25d3c489a661e9fe7f3",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "reference/node_modules/@base-ui/react/input/Input.mjs": "510430464202869e25189142ed992d31b1d85bcc50415b212ea024d30fdff5d6",
+    "reference/node_modules/@base-ui/react/field/control/FieldControl.mjs": "d56bb916a2b0f2d411e4ef6fdf665efcf9868a07209b9d321ddc4457ebf22813"
+  },
+  "reports": [
+    {
+      "hidden": true,
+      "name": "typing",
+      "source": "empty",
+      "phases": [
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            ""
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "",
+            "abc"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "typing-then-backspace",
+      "source": "empty",
+      "phases": [
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Backspace",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "ab"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "ab",
+            "abc",
+            "ab"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "cursor-break",
+      "source": "empty",
+      "phases": [
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Home",
+          "value": "abc",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "End",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "type:d",
+          "value": "abcd",
+          "selection": [
+            4,
+            4
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "abcd"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "abcd",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "abcd",
+            "abc",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "backspace",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "End",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": []
+        },
+        {
+          "op": "Backspace",
+          "value": "alpha beta 4",
+          "selection": [
+            12,
+            12
+          ],
+          "events": [
+            "alpha beta 4"
+          ]
+        },
+        {
+          "op": "Backspace",
+          "value": "alpha beta ",
+          "selection": [
+            11,
+            11
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta "
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta ",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "alpha beta ",
+          "selection": [
+            11,
+            11
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta ",
+            "alpha beta 42",
+            "alpha beta "
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "delete-forward",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "Home",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": []
+        },
+        {
+          "op": "Delete",
+          "value": "lpha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42"
+          ]
+        },
+        {
+          "op": "Delete",
+          "value": "pha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42",
+            "pha beta 42"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42",
+            "pha beta 42",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "pha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42",
+            "pha beta 42",
+            "alpha beta 42",
+            "pha beta 42"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "replace-selection",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "Control+a",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            13
+          ],
+          "events": []
+        },
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            13
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "alpha beta 42",
+            "abc"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "delete-then-type",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "End",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": []
+        },
+        {
+          "op": "Backspace",
+          "value": "alpha beta 4",
+          "selection": [
+            12,
+            12
+          ],
+          "events": [
+            "alpha beta 4"
+          ]
+        },
+        {
+          "op": "type:Z",
+          "value": "alpha beta 4Z",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta 4Z"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta 4Z",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta 4Z",
+            "alpha beta 42"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "name": "readonly-navigation",
+      "source": "readonly",
+      "phases": [
+        {
+          "op": "ArrowRight",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": []
+        },
+        {
+          "op": "End",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": []
+        },
+        {
+          "op": "Control+a",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            12
+          ],
+          "events": []
+        },
+        {
+          "op": "ArrowLeft",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            12
+          ],
+          "events": []
+        },
+        {
+          "op": "End",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            12
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "typing",
+      "source": "empty",
+      "phases": [
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            ""
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "",
+            "abc"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "typing-then-backspace",
+      "source": "empty",
+      "phases": [
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Backspace",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "ab"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "ab",
+            "abc",
+            "ab"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "cursor-break",
+      "source": "empty",
+      "phases": [
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Home",
+          "value": "abc",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "End",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "type:d",
+          "value": "abcd",
+          "selection": [
+            4,
+            4
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "abcd"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "abcd",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "abcd",
+            "abc",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "backspace",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "End",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": []
+        },
+        {
+          "op": "Backspace",
+          "value": "alpha beta 4",
+          "selection": [
+            12,
+            12
+          ],
+          "events": [
+            "alpha beta 4"
+          ]
+        },
+        {
+          "op": "Backspace",
+          "value": "alpha beta ",
+          "selection": [
+            11,
+            11
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta "
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta ",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "alpha beta ",
+          "selection": [
+            11,
+            11
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta ",
+            "alpha beta 42",
+            "alpha beta "
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "delete-forward",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "Home",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": []
+        },
+        {
+          "op": "Delete",
+          "value": "lpha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42"
+          ]
+        },
+        {
+          "op": "Delete",
+          "value": "pha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42",
+            "pha beta 42"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42",
+            "pha beta 42",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "pha beta 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": [
+            "lpha beta 42",
+            "pha beta 42",
+            "alpha beta 42",
+            "pha beta 42"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "replace-selection",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "Control+a",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            13
+          ],
+          "events": []
+        },
+        {
+          "op": "type:a",
+          "value": "a",
+          "selection": [
+            1,
+            1
+          ],
+          "events": [
+            "a"
+          ]
+        },
+        {
+          "op": "type:b",
+          "value": "ab",
+          "selection": [
+            2,
+            2
+          ],
+          "events": [
+            "a",
+            "ab"
+          ]
+        },
+        {
+          "op": "type:c",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            0,
+            13
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+Shift+z",
+          "value": "abc",
+          "selection": [
+            3,
+            3
+          ],
+          "events": [
+            "a",
+            "ab",
+            "abc",
+            "alpha beta 42",
+            "abc"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "delete-then-type",
+      "source": "ascii",
+      "phases": [
+        {
+          "op": "End",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": []
+        },
+        {
+          "op": "Backspace",
+          "value": "alpha beta 4",
+          "selection": [
+            12,
+            12
+          ],
+          "events": [
+            "alpha beta 4"
+          ]
+        },
+        {
+          "op": "type:Z",
+          "value": "alpha beta 4Z",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta 4Z"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta 4Z",
+            "alpha beta 42"
+          ]
+        },
+        {
+          "op": "Control+z",
+          "value": "alpha beta 42",
+          "selection": [
+            13,
+            13
+          ],
+          "events": [
+            "alpha beta 4",
+            "alpha beta 4Z",
+            "alpha beta 42"
+          ]
+        }
+      ]
+    },
+    {
+      "hidden": false,
+      "name": "readonly-navigation",
+      "source": "readonly",
+      "phases": [
+        {
+          "op": "ArrowRight",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": []
+        },
+        {
+          "op": "End",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            0
+          ],
+          "events": []
+        },
+        {
+          "op": "Control+a",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            12
+          ],
+          "events": []
+        },
+        {
+          "op": "ArrowLeft",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            12
+          ],
+          "events": []
+        },
+        {
+          "op": "End",
+          "value": "Read only 42",
+          "selection": [
+            0,
+            12
+          ],
+          "events": []
+        }
+      ]
+    }
+  ]
+}

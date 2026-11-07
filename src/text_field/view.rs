@@ -360,6 +360,7 @@ impl TextControl {
             .flex_direction(flex_column());
         self.text
             .text(mode.source(&state.value.get_ref()))
+            .obscured(&state.obscured)
             .family(FONT_FAMILY)
             .font_size(&font)
             .weight(TextWeight::NORMAL);
@@ -589,6 +590,7 @@ impl TextControl {
             .semantic_value(&model.display)
             .semantic_invalid(&state.invalid)
             .semantic_read_only(&state.read_only)
+            .semantic_protected(&state.obscured)
             .semantic_multiline(mode == Mode::Multiline)
             .cursor_icon(CursorIcon::Text);
         self.root.interaction_handle().set_focus_target(true);

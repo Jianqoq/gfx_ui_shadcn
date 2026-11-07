@@ -42,6 +42,7 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
         read_only: state.read_only.clone(),
         required: state.required.clone(),
         invalid: state.invalid.clone(),
+        ..Default::default()
     };
     let c = context.clone();
     let key = context.clone();

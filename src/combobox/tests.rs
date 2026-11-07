@@ -148,7 +148,8 @@ fn native_editor_history_is_owned_by_the_editor_when_combobox_observes_query_cha
             editor.undo(false).unwrap(),
             "Combobox must not publish over the native editing transaction and discard its undo history"
         );
-        assert_eq!(&*state.input_value.get_ref(), "b");
+        // The independently verified native typing group undoes both adjacent characters.
+        assert_eq!(&*state.input_value.get_ref(), "");
         assert!(editor.undo(true).unwrap());
         assert_eq!(&*state.input_value.get_ref(), "bl");
     });

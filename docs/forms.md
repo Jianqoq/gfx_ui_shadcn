@@ -6,6 +6,10 @@ control-only gap: callers no longer have to independently collect values, find i
 reset text inputs or special-case Enter in each form. It uses gfx_ui primitives; no browser or
 old component library participates in the implementation.
 
+Password Input uses the same form adapter and always submits its real accepted value, not
+its display/accessibility mask. External reset clears unfinished preedit and old undo history
+even when the new value is identical. See [password Input](password-input.md).
+
 ## Interface and invariants
 
 Build a Form and explicitly associate controls using its weak FormContext. The layout location

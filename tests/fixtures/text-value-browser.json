@@ -1,0 +1,376 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "reference/text-value.html": "851d1e4a7c24845a9dd56228dbee829488e40bfe340672527c129a37ab5f1568",
+    "reference/text-value.tsx": "139f985760bf83ff8b21eb5046b25674d68e4a79637e34c828f705c28581e26e",
+    "reference/capture-text-value.mjs": "a24be524aea7eccdb0667d52b89beb08da44608af0c84ee1494a1623a0315baa",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/base/textarea.tsx": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a",
+    "reference/generated/nova/input.tsx": "2f29eb0211cc678a40e08f5ec02dd4c5c94e539f46345d80c14ab791390d9fc9",
+    "reference/generated/nova/textarea.tsx": "24346d4aaa1af92b8137925fedd47f498fcca2b13c2f7f20828d8118148c3923",
+    "reference/node_modules/@base-ui/react/input/Input.mjs": "510430464202869e25189142ed992d31b1d85bcc50415b212ea024d30fdff5d6",
+    "reference/node_modules/@base-ui/react/field/control/FieldControl.mjs": "d56bb916a2b0f2d411e4ef6fdf665efcf9868a07209b9d321ddc4457ebf22813"
+  },
+  "reports": [
+    {
+      "kind": "input",
+      "state": "editable",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": "Initial",
+            "selection": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "op": "unicode",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "op": "same",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "lines",
+          "input": "one\r\nline",
+          "state": {
+            "value": "oneline",
+            "selection": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "op": "empty",
+          "input": "",
+          "state": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "state": "readonly",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": "Initial",
+            "selection": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "op": "unicode",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "op": "same",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "lines",
+          "input": "one\r\nline",
+          "state": {
+            "value": "oneline",
+            "selection": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "op": "empty",
+          "input": "",
+          "state": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "input",
+      "state": "disabled",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": "Initial",
+            "selection": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "op": "unicode",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "op": "same",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "lines",
+          "input": "one\r\nline",
+          "state": {
+            "value": "oneline",
+            "selection": [
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "op": "empty",
+          "input": "",
+          "state": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "textarea",
+      "state": "editable",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": "Initial",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "unicode",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "op": "same",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "lines",
+          "input": "one\r\nline",
+          "state": {
+            "value": "one\nline",
+            "selection": [
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "op": "empty",
+          "input": "",
+          "state": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "textarea",
+      "state": "readonly",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": "Initial",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "unicode",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "op": "same",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "lines",
+          "input": "one\r\nline",
+          "state": {
+            "value": "one\nline",
+            "selection": [
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "op": "empty",
+          "input": "",
+          "state": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "textarea",
+      "state": "disabled",
+      "phases": [
+        {
+          "op": "initial",
+          "state": {
+            "value": "Initial",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "unicode",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "op": "same",
+          "input": "A😀B",
+          "state": {
+            "value": "A😀B",
+            "selection": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "lines",
+          "input": "one\r\nline",
+          "state": {
+            "value": "one\nline",
+            "selection": [
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "op": "empty",
+          "input": "",
+          "state": {
+            "value": "",
+            "selection": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
