@@ -74,6 +74,70 @@ fn frame(scene: &mut Scene, ctx: &mut BuildContext) {
     frames::idle(scene, ctx, (400., 300.)).unwrap();
 }
 #[test]
+fn authored_title_size_keeps_the_sources_unitless_leading() {
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            let theme = Theme::new(Mode::Light, style);
+            let mut scene = Scene::build(ctx).unwrap();
+            configure(&mut scene, ctx, &theme);
+            let size = State::new(TextStyle {
+                font_size: Some(18.),
+                ..Default::default()
+            });
+            ctx.provide_text_style(scene.title.id(), &size).unwrap();
+            for font in [18., 24.] {
+                size.update(|style| style.font_size = Some(font));
+                frame(&mut scene, ctx);
+                let ratio = if style == Style::Nova { 1.375 } else { 1.5 };
+                assert_eq!(scene.heading.get_font_size(), font);
+                assert_eq!(
+                    scene.heading.get_line_height(),
+                    font * ratio,
+                    "the default leading was frozen to the recipe's original font size"
+                );
+            }
+        });
+    }
+}
+#[test]
+fn authored_label_size_and_live_child_size_keep_leading_none_relative() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        configure(&mut scene, ctx, &Theme::default());
+        ctx.provide_text_style(
+            scene.label.id(),
+            TextStyle {
+                font_size: Some(18.),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        frame(&mut scene, ctx);
+        assert_eq!(scene.label.text.get_line_height(), 18.);
+        let child = gfx_ui_shadcn::gfx_ui::var::StateCell::new(24.);
+        scene.label.text.font_size(&child);
+        let id = scene.label.text.id();
+        for font in [24., 28.] {
+            child.set(font);
+            frame(&mut scene, ctx);
+            assert_eq!(
+                scene.label.text.get_line_height(),
+                font,
+                "inherited unitless leading must use the descendant's effective font size"
+            );
+        }
+        scene.label.text.line_height(26.);
+        child.set(32.);
+        frame(&mut scene, ctx);
+        assert_eq!(scene.label.text.get_line_height(), 26.);
+        scene.label.text.inherit_text_style();
+        frame(&mut scene, ctx);
+        assert_eq!(scene.label.text.id(), id);
+        assert_eq!(scene.label.text.get_font_size(), 18.);
+        assert_eq!(scene.label.text.get_line_height(), 18.);
+    });
+}
+#[test]
 fn root_family_override_preserves_card_title_recipe_size_line_height_and_weight() {
     for style in [Style::Nova, Style::Vega] {
         with_build_context(|ctx| {

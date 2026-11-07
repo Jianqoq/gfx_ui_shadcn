@@ -187,7 +187,7 @@ impl AlertDescription {
                 ],
                 move || TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(20.0.into()),
                     wrap: Some(TextWrap::Word),
                     color: Some(Brush::Solid(if direct.get_val().direct_description {
                         direct_color.get_val()

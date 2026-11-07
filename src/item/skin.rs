@@ -83,7 +83,7 @@ pub(super) fn plain(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.),
-                    line_height: Some(19.25),
+                    line_height: Some(19.25.into()),
                     weight: Some(TextWeight::MEDIUM),
                     wrap: Some(TextWrap::Word),
                     ..Default::default()
@@ -105,7 +105,7 @@ pub(super) fn plain(
                     let size = if facts.get_val().xs { 12. } else { 14. };
                     TextStyle {
                         font_size: Some(size),
-                        line_height: Some(size * 1.5),
+                        line_height: Some((size * 1.5).into()),
                         weight: Some(TextWeight::NORMAL),
                         align: Some(TextAlign::Left),
                         wrap: Some(TextWrap::Word),
@@ -381,7 +381,7 @@ pub(super) fn item(
         root.id(),
         TextStyle {
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             ..Default::default()
         },
     )?;

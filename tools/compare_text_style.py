@@ -1,79 +1,153 @@
-"""Compare actual native sparse root declarations to pinned official browser components."""
+"""Compare native leading to default source and a separately authored optical-none condition."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
+
 from png_pixels import read_png
-repo=Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("directory",nargs="?",type=Path,default=repo/"artifacts")
-args=parser.parse_args()
-source_path=repo/"tests/fixtures/text-style-browser.json"
-source=json.loads(source_path.read_text(encoding="utf-8"))
-assert source["commit"]==json.loads((repo/"upstream/manifest.json").read_text(encoding="utf-8"))["commit"]
-for name,digest in source["sources"].items():
-    assert hashlib.sha256((repo/name).read_bytes()).hexdigest()==digest
-def delta(a,b):
-    return max(abs(a[key]-value) for key,value in b.items())
-def ink_bounds(pixels,box,color):
-    columns=[x for x in range(round(box["x"]),int(box["x"]+box["width"]))
-        if any(max(abs(a-b) for a,b in zip(pixels(x,y)[:3],color,strict=True))<50
-            for y in range(round(box["y"]),int(box["y"]+box["height"])))]
-    assert columns, (box,color)
-    return columns[0],columns[-1]+1
-phases=boxes=rows=0
-maximum=max_ink_width_delta=0.
-font_sets=serif_font_sets=0
-for expected in source["reports"]:
-    style,mode=expected["style"],expected["mode"]
-    actual=json.loads((args.directory/f"native-text-style-{style}-{mode}.json").read_text(encoding="utf-8"))
-    assert (actual["style"],actual["mode"],actual["capture_completed"])==(style,mode,True)
-    for phase,oracle in zip(actual["phases"],expected["phases"],strict=True):
-        name=phase["phase"]
-        assert name==oracle["phase"]
-        ink={}
-        for prefix in ["native","browser"]:
-            size,pixels=read_png(args.directory/f"{prefix}-text-style-{style}-{mode}-{name}.png")
-            assert size==(480,300)
-            sample_rows=phase["rows"] if prefix=="native" else oracle["rows"]
-            for row in sample_rows:
-                ink[prefix,row["part"]]=ink_bounds(pixels,row["box"],row["color"])
-        actual_boxes={row["id"]:row["box"] for row in phase["boxes"]}
-        for row in oracle["boxes"]:
-            error=delta(actual_boxes[row["id"]],row["box"])
-            assert error<.03,(style,mode,name,row["id"],error)
-            maximum=max(maximum,error)
-            boxes+=1
-        for row,reference in zip(phase["rows"],oracle["rows"],strict=True):
-            for key in ["part","family","weight","font_size","line_height","color"]:
-                assert row[key]==reference[key],(style,mode,name,key,row,reference)
-            error=delta(row["box"],reference["box"])
-            assert error<.03,(style,mode,name,row["part"],error)
-            maximum=max(maximum,error)
-            native_ink=ink["native",row["part"]]
-            browser_ink=ink["browser",row["part"]]
-            width_error=abs((native_ink[1]-native_ink[0])-(browser_ink[1]-browser_ink[0]))
-            assert width_error<=2,(style,mode,name,row["part"],"ink width",native_ink,browser_ink,width_error)
-            max_ink_width_delta=max(max_ink_width_delta,width_error)
-            # after_prepare can precede lazy shaping. The palette-only state retains an
-            # already-shaped buffer and must expose the actual selected native face.
-            if name=="palette":
-                assert row["fonts"], (style,mode,name,row["part"],"missing shaped font")
+
+REPO = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("directory", nargs="?", type=Path, default=REPO / "artifacts")
+args = parser.parse_args()
+
+
+def reference(suffix, condition):
+    path = REPO / f"tests/fixtures/text-style-browser{suffix}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["condition"] == condition
+    assert data["commit"] == json.loads(
+        (REPO / "upstream/manifest.json").read_text(encoding="utf-8")
+    )["commit"]
+    for name, digest in data["sources"].items():
+        assert hashlib.sha256((REPO / name).read_bytes()).hexdigest() == digest
+    return data, hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def delta(actual, expected):
+    return max(abs(actual[key] - value) for key, value in expected.items())
+
+
+def ink_bounds(pixels, box, color):
+    columns = [
+        x
+        for x in range(round(box["x"]), int(box["x"] + box["width"]))
+        if any(
+            max(abs(a - b) for a, b in zip(pixels(x, y)[:3], color, strict=True)) < 50
+            for y in range(round(box["y"]), int(box["y"] + box["height"]))
+        )
+    ]
+    assert columns, (box, color)
+    return columns[0], columns[-1] + 1
+
+
+def widths(image, rows):
+    size, pixels = read_png(image)
+    assert size == (480, 300)
+    result = {}
+    for row in rows:
+        left, right = ink_bounds(pixels, row["box"], row["color"])
+        result[row["part"]] = right - left
+    return result
+
+
+source, digest = reference("", "default-auto")
+matched, matched_digest = reference("-optical-none", "optical-none")
+phases = boxes = rows = font_sets = serif_font_sets = 0
+maximum = auto_ink_delta = none_ink_delta = 0.
+worst_auto = None
+for expected, isolated in zip(source["reports"], matched["reports"], strict=True):
+    style, mode = expected["style"], expected["mode"]
+    assert (style, mode) == (isolated["style"], isolated["mode"])
+    actual = json.loads(
+        (args.directory / f"native-text-style-{style}-{mode}.json").read_text(encoding="utf-8")
+    )
+    assert (actual["style"], actual["mode"], actual["capture_completed"]) == (style, mode, True)
+    for phase, oracle, none in zip(
+        actual["phases"], expected["phases"], isolated["phases"], strict=True
+    ):
+        name = phase["phase"]
+        assert name == oracle["phase"] == none["phase"]
+        native_ink = widths(
+            args.directory / f"native-text-style-{style}-{mode}-{name}.png", phase["rows"]
+        )
+        auto_ink = widths(
+            args.directory / f"browser-text-style-{style}-{mode}-{name}.png", oracle["rows"]
+        )
+        matched_ink = widths(
+            args.directory / f"browser-text-style-optical-none-{style}-{mode}-{name}.png",
+            none["rows"],
+        )
+        actual_boxes = {row["id"]: row["box"] for row in phase["boxes"]}
+        for condition in (oracle, none):
+            for part in condition["boxes"]:
+                error = delta(actual_boxes[part["id"]], part["box"])
+                assert error < .03, (style, mode, name, part["id"], error)
+                maximum = max(maximum, error)
+        boxes += len(oracle["boxes"])
+        for row, normal, isolated_row in zip(
+            phase["rows"], oracle["rows"], none["rows"], strict=True
+        ):
+            for condition in (normal, isolated_row):
+                for key in ("part", "family", "weight", "font_size", "line_height", "color"):
+                    assert row[key] == condition[key], (style, mode, name, key, row, condition)
+                error = delta(row["box"], condition["box"])
+                assert error < .03, (style, mode, name, row["part"], error)
+                maximum = max(maximum, error)
+            part = row["part"]
+            default_error = abs(native_ink[part] - auto_ink[part])
+            if worst_auto is None or default_error > auto_ink_delta:
+                worst_auto = {
+                    "style": style, "mode": mode, "phase": name, "part": part,
+                    "native_width": native_ink[part], "default_browser_width": auto_ink[part],
+                }
+            auto_ink_delta = max(auto_ink_delta, default_error)
+            matched_error = abs(native_ink[part] - matched_ink[part])
+            assert matched_error <= 2, (
+                style, mode, name, part, "optical-none ink width",
+                native_ink[part], matched_ink[part], matched_error,
+            )
+            none_ink_delta = max(none_ink_delta, matched_error)
+            # after_prepare can precede lazy shaping. Palette retains a shaped buffer.
+            if name == "palette":
+                assert row["fonts"], (style, mode, name, part, "missing shaped font")
             if row["fonts"]:
-                actual_families={font["family"] for font in row["fonts"]}
-                source_families={font["family"] for font in reference["fonts"]}
-                assert actual_families==source_families,(style,mode,name,row["part"],row["fonts"],reference["fonts"])
-                if row["family"]=="serif":
-                    assert row["fonts"]==reference["fonts"],(style,mode,name,row["part"],row["fonts"],reference["fonts"])
-                    serif_font_sets+=1
-                font_sets+=1
-            rows+=1
-        phases+=1
-report={"profiles":len(source["reports"]),"retained_phases":phases,"part_boxes":boxes,"text_rows":rows,
-    "max_box_delta":maximum,"max_ink_width_delta":max_ink_width_delta,"actual_font_sets":font_sets,"serif_font_sets":serif_font_sets,"reference_sha256":hashlib.sha256(source_path.read_bytes()).hexdigest(),
-    "scope":"Actual selected generic-serif faces, font declarations, retained identity, per-field default restoration, live palette, screenshot foreground and ink widths.",
-    "not_claimed":"All-script/platform fallback coverage, glyph raster equality, variable-font optical axes, relative line-height authoring, all-component style API completeness."}
-assert (phases,boxes,rows)==(24,144,48),report
-assert font_sets>=8 and serif_font_sets>=8,report
-(args.directory/"text-style-comparison.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-print(json.dumps(report,indent=2))
+                for condition in (normal, isolated_row):
+                    assert {font["family"] for font in row["fonts"]} == {
+                        font["family"] for font in condition["fonts"]
+                    }, (style, mode, name, part, row["fonts"], condition["fonts"])
+                    if row["family"] == "serif":
+                        assert row["fonts"] == condition["fonts"]
+                if row["family"] == "serif":
+                    serif_font_sets += 1
+                font_sets += 1
+            rows += 1
+        phases += 1
+
+report = {
+    "profiles": len(source["reports"]), "retained_phases": phases,
+    "part_boxes_per_condition": boxes, "text_rows_per_condition": rows,
+    "max_box_delta": maximum,
+    "default_auto_max_ink_width_delta": auto_ink_delta,
+    "default_auto_ink_bound_passes": auto_ink_delta <= 2,
+    "worst_default_auto_ink": worst_auto,
+    "matched_optical_none_max_ink_width_delta": none_ink_delta,
+    "actual_font_sets": font_sets, "serif_font_sets": serif_font_sets,
+    "reference_sha256": digest, "optical_none_reference_sha256": matched_digest,
+    "scope": (
+        "Retained identity, sparse declarations, root/descendant size inheritance, "
+        "small-size leading, palette and font-family selection compared with default source. "
+        "Ink bounds separately verified against an explicitly labelled optical-none condition."
+    ),
+    "not_claimed": (
+        "Default optical-auto font parity, glyph raster equality, broader script/platform "
+        "fallback and all-component style API completeness. Official Cosmic Text still "
+        "has no optical-size input; the default source captures remain unmodified."
+    ),
+}
+assert (phases, boxes, rows) == (48, 288, 96), report
+assert font_sets >= 8 and serif_font_sets >= 8, report
+(args.directory / "text-style-comparison.json").write_text(
+    json.dumps(report, indent=2) + "\n", encoding="utf-8"
+)
+print(json.dumps(report, indent=2))

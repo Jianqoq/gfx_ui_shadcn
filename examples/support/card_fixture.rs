@@ -381,7 +381,7 @@ pub fn populate(root: &mut DynChildren, style: Style, group: &str) -> gfx_ui::er
                     TextStyle {
                         family: Some(FONT_FAMILY),
                         font_size: Some(14.0),
-                        line_height: Some(20.0),
+                        line_height: Some(20.0.into()),
                         weight: Some(TextWeight::NORMAL),
                         color: Some(Brush::Solid(theme.tokens.get_val().foreground)),
                         ..Default::default()

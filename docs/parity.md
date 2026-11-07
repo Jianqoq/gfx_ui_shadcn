@@ -381,7 +381,7 @@ component to verified parity.
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 13 | 53 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 30 | 160 |
+| card | in_progress | src/card.rs | 30 | 285 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 7 | 33 |
@@ -402,7 +402,7 @@ component to verified parity.
 | input | in_progress | src/input.rs | 7 | 56 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
-| label | in_progress | src/label.rs | 16 | 151 |
+| label | in_progress | src/label.rs | 16 | 276 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
@@ -1250,15 +1250,19 @@ keeping Label relations. Platform-computed name and raster gates remain distinct
 Native component/default typography and authored root declarations now have independent
 per-field ownership. A family-only override retains local size, line height and weight;
 clearing fields restores current defaults, and reconfiguration keeps the original author source.
-Four real DX12/browser profiles cover 24 retained states, 144 identical part boxes and
-48 matching actual text-attribute rows, with screenshot foreground checks. Relative line-height
-authoring and glyph-raster equivalence remain distinct gates. See [text styles](text-style.md).
+Four real DX12/browser profiles cover 48 retained states, 288 identical part boxes and
+96 matching text-attribute rows per browser condition. CardTitle/Label unitless leading
+now follows root/descendant font-size changes and small variants. Exact pixel and native
+normal policies remain separate. The unmodified source's optical-auto ink difference is
+reported independently; see [text styles](text-style.md).
 
 Generic font selection now preserves valid mappings instead of assigning arbitrary first faces.
 The serif window regression replaced Agency FB with the source's actual Times New Roman and
 removed a 21px title-width error. Headless and native windows share the same policy.
-The four text-style profiles verify 16 selected font-family sets, eight matching retained
-serif PostScript faces, 144 exact part boxes and at most two pixels of ink-width delta.
+The expanded text-style profiles verify 18 selected font-family sets and eight matching
+retained serif PostScript faces. The separately labelled optical-none condition has at most
+two pixels of ink-width delta. Default optical-auto source screenshots remain untouched and
+measure up to 14px difference at 28px Inter; that general font-axis contract is still open.
 KbdGroup's named UI mono stack separately replaces an unrelated generic choice; two raw +
 separators retain source geometry within 0.031250px across 104 boxes. Code Block shares
 the source-order selector. No font metric offset, renderer coverage change or dependency

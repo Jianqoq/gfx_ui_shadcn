@@ -160,7 +160,7 @@ pub(super) fn bind<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         scope.value([c.dependency()], move || TextStyle {
             color: Some(Brush::Solid(c.get_val().foreground)),
             font_size: Some(14.0),
-            line_height: Some(20.0),
+            line_height: Some(20.0.into()),
             weight: Some(TextWeight(500)),
             ..Default::default()
         }),

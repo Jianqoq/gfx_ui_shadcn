@@ -88,7 +88,7 @@ impl Model {
             root.id(),
             gfx_ui::text::TextStyle {
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 ..Default::default()
             },
         )?;

@@ -40,7 +40,7 @@ impl Scene {
         let body = State::new(TextStyle {
             family: Some(FONT_FAMILY),
             font_size: Some(32.),
-            line_height: Some(40.),
+            line_height: Some(40.0.into()),
             weight: Some(TextWeight::NORMAL),
             color: Some(Brush::Solid(theme.tokens.get_val().foreground)),
             ..Default::default()
@@ -104,7 +104,7 @@ impl Scene {
         self.alternate.text.automation_id("alternate-text");
         let override_style = State::new(TextStyle {
             font_size: Some(18.),
-            line_height: Some(26.),
+            line_height: Some(26.0.into()),
             weight: Some(TextWeight(600)),
             ..Default::default()
         });
@@ -145,7 +145,7 @@ impl Scene {
             &Command::new("label.resize", "Change root metrics", move |_| {
                 override_style.set_if_changed(TextStyle {
                     font_size: Some(20.),
-                    line_height: Some(28.),
+                    line_height: Some(28.0.into()),
                     weight: Some(TextWeight::BOLD),
                     ..Default::default()
                 });

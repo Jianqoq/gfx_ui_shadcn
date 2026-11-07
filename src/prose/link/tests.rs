@@ -35,7 +35,7 @@ fn a_text_link_inherits_metrics_and_resolves_only_real_prose_ancestry() {
             surface.id(),
             TextStyle {
                 font_size: Some(22.0),
-                line_height: Some(30.0),
+                line_height: Some(30.0.into()),
                 ..Default::default()
             },
         )

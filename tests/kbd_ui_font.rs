@@ -36,7 +36,7 @@ fn raw_group_text_uses_the_source_ui_mono_stack_and_nested_kbd_keeps_inter() {
             scene.id(),
             TextStyle {
                 font_size: Some(14.),
-                line_height: Some(20.),
+                line_height: Some(20.0.into()),
                 ..Default::default()
             },
         )

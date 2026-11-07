@@ -30,7 +30,7 @@ fn wrapped_links_own_native_semantics_but_do_not_capture_the_gaps_between_fragme
             body.id(),
             TextStyle {
                 font_size: Some(14.),
-                line_height: Some(21.),
+                line_height: Some(21.0.into()),
                 ..Default::default()
             },
         )

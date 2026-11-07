@@ -276,7 +276,7 @@ impl<W: Widget + StyleExt + 'static> CommandItem<W> {
             id,
             b.value([color.dependency()], move || TextStyle {
                 font_size: Some(14.),
-                line_height: Some(20.),
+                line_height: Some(20.0.into()),
                 color: Some(Brush::Solid(color.get_val())),
                 ..Default::default()
             }),

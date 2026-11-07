@@ -45,7 +45,7 @@ pub(super) fn apply(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.),
-                    line_height: Some(20.),
+                    line_height: Some(20.0.into()),
                     ..Default::default()
                 },
             )?;
@@ -107,7 +107,7 @@ pub(super) fn apply(
                 root.id(),
                 bindings.value([t.dependency()], move || TextStyle {
                     font_size: Some(12.),
-                    line_height: Some(16.),
+                    line_height: Some(16.0.into()),
                     weight: Some(TextWeight::MEDIUM),
                     color: Some(Brush::Solid(t.get_val().muted_foreground)),
                     ..Default::default()

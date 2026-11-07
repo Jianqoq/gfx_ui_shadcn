@@ -478,7 +478,7 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
             b.value([tokens.dependency()], move || TextStyle {
                 family: Some(crate::theme::FONT_FAMILY),
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 color: Some(Brush::Solid(tokens.get_val().popover_foreground)),
                 ..Default::default()
             }),

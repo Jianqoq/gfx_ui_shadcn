@@ -103,7 +103,7 @@ impl Alert {
                 .bindings
                 .value([foreground.dependency()], move || TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(20.0.into()),
                     align: Some(TextAlign::Left),
                     wrap: Some(TextWrap::Word),
                     color: Some(Brush::Solid(foreground.get_val())),

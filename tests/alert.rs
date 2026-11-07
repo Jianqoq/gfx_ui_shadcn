@@ -293,7 +293,7 @@ fn alert_prose_inherits_metrics_and_direct_tint_after_attachment() {
             notice.wrapper.id(),
             TextStyle {
                 font_size: Some(17.0),
-                line_height: Some(25.0),
+                line_height: Some(25.0.into()),
                 color: Some(Brush::Solid(accent)),
                 ..Default::default()
             },

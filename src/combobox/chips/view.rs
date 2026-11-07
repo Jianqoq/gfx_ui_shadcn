@@ -210,7 +210,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxChips<T> {
                 .value([tokens.dependency()], move || gfx_ui::text::TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(14.),
-                    line_height: Some(20.),
+                    line_height: Some(20.0.into()),
                     color: Some(Brush::Solid(tokens.get_val().foreground)),
                     ..Default::default()
                 }),

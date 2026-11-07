@@ -83,7 +83,7 @@ pub(super) fn install(
                 TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(if small { 12.0 } else { 14.0 }),
-                    line_height: Some(if small { 16.0 } else { 20.0 }),
+                    line_height: Some((if small { 16.0 } else { 20.0 }).into()),
                     color: Some(Brush::Solid(if kind == Kind::Badge {
                         t.get_val().primary_foreground
                     } else {

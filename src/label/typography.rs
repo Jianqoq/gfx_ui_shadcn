@@ -4,7 +4,7 @@ use gfx_ui::{
     Brush,
     build::BuildContext,
     ids::ElementId,
-    text::{TextColorReading, TextColorScope, TextStyle, TextWeight},
+    text::{TextColorReading, TextColorScope, TextLineHeight, TextStyle, TextWeight},
     var::StateCell,
 };
 
@@ -28,7 +28,7 @@ impl Typography {
         ctx: &mut BuildContext,
         bindings: &Bindings,
         theme: &Theme,
-        line_height: f32,
+        line_height: TextLineHeight,
         invalid: Option<&StateCell<bool>>,
     ) -> gfx_ui::errors::Result<()> {
         self.prepare(ctx)?;

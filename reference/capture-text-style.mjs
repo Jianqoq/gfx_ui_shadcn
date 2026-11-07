@@ -6,6 +6,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import "./generate.mjs";
 const repo=path.resolve(import.meta.dirname,".."),artifacts=path.join(repo,"artifacts");
+const opticalNone=process.argv.includes("--optical-none"),suffix=opticalNone?"-optical-none":"";
 await fs.mkdir(artifacts,{recursive:true});
 const server=await createServer({root:import.meta.dirname,configFile:path.join(import.meta.dirname,"vite.config.mjs"),
  cacheDir:path.join(artifacts,".vite-text-style"),optimizeDeps:{entries:[path.join(import.meta.dirname,"text-style.html")]},
@@ -20,10 +21,15 @@ try {
  for(const style of ["nova","vega"])for(const mode of ["light","dark"]) {
   await page.goto(`http://127.0.0.1:4237/text-style.html?style=${style}&mode=${mode}`);
   await page.getByTestId("card").waitFor();await page.evaluate(()=>document.fonts.ready);
+  // Keep unmodified optical:auto as independent evidence. This separately labelled
+  // authored condition isolates leading from the upstream engine's missing opsz input.
+  if(opticalNone)await page.locator("main").evaluate(node=>node.style.fontOpticalSizing="none");
   const original=await page.getByTestId("card").elementHandle(),phases=[];
-  for(const [phase,action,custom] of [
-   ["initial",null,false],["styled","apply",true],["reset","reset",false],
-   ["restyled","apply",true],["palette","palette",true],["palette_reset","reset",false]
+  for(const [phase,action,custom,step] of [
+   ["initial",null,false,0],["styled","apply",true,0],["reset","reset",false,0],
+   ["restyled","apply",true,0],["palette","palette",true,0],["palette_reset","reset",false,0],
+   ["sized","size",false,1],["resized","size",false,2],["child","size",false,3],
+   ["small","size",false,4],["small_sized","size",false,5],["size_reset","size",false,6]
   ]) {
    if(action)await page.getByTestId(action).click();
    await page.mouse.move(460,280);
@@ -49,11 +55,12 @@ try {
     row.fonts=fonts.map(font=>({family:font.familyName,post_script:font.postScriptName}));
     row.fonts.sort((a,b)=>a.family.localeCompare(b.family)||a.post_script.localeCompare(b.post_script));
     assert.equal(row.family,custom?"serif":"Inter");assert.equal(row.weight,custom?700:500);
-    assert.equal(row.font_size,row.part==="title"?16:14);
+    const font=step===3?28:step===1||step===5?18:step===2?24:row.part==="title"&&step!==4?16:14;
+    assert.equal(row.font_size,font);
     if(custom)assert.deepEqual(row.color,[20,60,180]);
    }
    assert.equal(await original.evaluate(node=>node===document.querySelector('[data-testid="card"]')),true);
-   await page.screenshot({path:path.join(artifacts,`browser-text-style-${style}-${mode}-${phase}.png`)});
+   await page.screenshot({path:path.join(artifacts,`browser-text-style${suffix}-${style}-${mode}-${phase}.png`)});
    phases.push({phase,...state});
   }
   reports.push({style,mode,phases});await original.dispose();
@@ -62,7 +69,7 @@ try {
  const sources=Object.fromEntries(await Promise.all(["upstream/base/card.tsx","upstream/base/label.tsx"].map(async file=>
   [file,createHash("sha256").update(await fs.readFile(path.join(repo,file))).digest("hex")])));
  const {commit}=JSON.parse(await fs.readFile(path.join(repo,"upstream/manifest.json"),"utf8"));
- await fs.writeFile(path.join(repo,"tests/fixtures/text-style-browser.json"),JSON.stringify({
-  commit,browser:browser.version(),sources,reports},null,2)+"\n");
- console.log("24 retained source authored root text states verified in Chromium.");
+ await fs.writeFile(path.join(repo,`tests/fixtures/text-style-browser${suffix}.json`),JSON.stringify({
+  commit,browser:browser.version(),condition:opticalNone?"optical-none":"default-auto",sources,reports},null,2)+"\n");
+ console.log(`48 retained source authored root/child font states verified in Chromium (${opticalNone?"optical-none":"default-auto"}).`);
 }finally{await browser?.close();await server.close();}

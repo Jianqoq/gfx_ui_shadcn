@@ -65,7 +65,7 @@ fn layout(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(20.0.into()),
                     ..Default::default()
                 },
             )?;
@@ -399,7 +399,7 @@ impl<W: Widget + StyleExt + 'static> SidebarGroupLabel<W> {
             b.value([t.dependency()], move || TextStyle {
                 family: Some(FONT_FAMILY),
                 font_size: Some(12.0),
-                line_height: Some(16.0),
+                line_height: Some(16.0.into()),
                 color: Some(Brush::Solid(alpha(t.get_val().sidebar_foreground, 0.7))),
                 weight: Some(TextWeight::MEDIUM),
                 ..Default::default()

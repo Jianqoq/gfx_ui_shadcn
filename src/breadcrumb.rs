@@ -106,7 +106,7 @@ impl<W: Widget + StyleExt + 'static> BreadcrumbList<W> {
             self.bindings
                 .value([tokens.dependency()], move || TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(20.0.into()),
                     wrap: Some(TextWrap::WordOrGlyph),
                     color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
                     ..Default::default()

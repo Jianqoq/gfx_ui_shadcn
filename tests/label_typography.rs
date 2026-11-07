@@ -43,7 +43,7 @@ fn setup(ctx: &mut BuildContext) -> (Box<Scene>, Theme) {
         TextStyle {
             family: Some(FONT_FAMILY),
             font_size: Some(32.),
-            line_height: Some(40.),
+            line_height: Some(40.0.into()),
             weight: Some(TextWeight::NORMAL),
             ..Default::default()
         },
@@ -107,7 +107,7 @@ fn authored_host_metrics_update_both_scalar_and_custom_children() {
         let (mut scene, _) = setup(ctx);
         let custom = State::new(TextStyle {
             font_size: Some(20.),
-            line_height: Some(28.),
+            line_height: Some(28.0.into()),
             weight: Some(TextWeight::BOLD),
             ..Default::default()
         });
@@ -121,7 +121,7 @@ fn authored_host_metrics_update_both_scalar_and_custom_children() {
         }
         custom.set(TextStyle {
             font_size: Some(18.),
-            line_height: Some(24.),
+            line_height: Some(24.0.into()),
             weight: Some(TextWeight::NORMAL),
             ..Default::default()
         });

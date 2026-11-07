@@ -1,7 +1,8 @@
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
     card::{
-        Card, CardContent, CardDescription, CardHeader, CardProps, CardSectionProps, CardTitle,
+        Card, CardContent, CardDescription, CardHeader, CardProps, CardSectionProps, CardSize,
+        CardTitle,
     },
     gfx_ui::{
         Brush, Color,
@@ -13,12 +14,12 @@ use gfx_ui_shadcn::{
         prelude::*,
         semantics::{AutomationValue, SemanticValue},
         text::{Family, TextColorReading, TextColorScope, TextStyle, TextWeight},
-        var::{Derived, State},
+        var::{Derived, State, StateCell},
     },
     label::{Label, LabelProps},
     theme::{Mode, Theme},
 };
-#[component(hierarchy:root {controls {apply reset palette} card {header {title {heading} description {copy}} content {label}}},after_prepare:record_metrics)]
+#[component(hierarchy:root {controls {apply reset palette size} card {header {title {heading} description {copy}} content {label}}},after_prepare:record_metrics)]
 pub struct Scene {
     #[child]
     pub root: Rect,
@@ -30,6 +31,8 @@ pub struct Scene {
     pub reset: Button,
     #[child]
     pub palette: Button,
+    #[child]
+    pub size: Button,
     #[child]
     pub card: Card,
     #[child]
@@ -72,7 +75,15 @@ impl Scene {
                 AutomationValue::Text(metrics.get_ref().clone())
             }));
         self.controls.gap(px(8.)).flex_direction(flex_row());
-        self.card.configure(ctx, theme, CardProps::default())?;
+        let card_size = StateCell::new(CardSize::Default);
+        self.card.configure(
+            ctx,
+            theme,
+            CardProps {
+                size_source: Some(&card_size),
+                ..Default::default()
+            },
+        )?;
         self.header
             .configure(ctx, theme, CardSectionProps::default())?;
         self.title.configure(ctx, theme)?;
@@ -106,9 +117,35 @@ impl Scene {
         }
         self.label.automation_id("label");
         // The same sparse source can style independent owners without copying either recipe.
-        let authored = State::new(TextStyle::default());
-        ctx.provide_text_style(self.title.id(), &authored)?;
-        ctx.provide_text_style(self.label.id(), &authored)?;
+        let custom = StateCell::new(false);
+        let size_step = StateCell::new(0u8);
+        let (chosen_custom, chosen_size) = (custom.clone(), size_step.clone());
+        let authored =
+            Derived::computed_eq([custom.dependency(), size_step.dependency()], move || {
+                let step = chosen_size.get_val();
+                let custom = chosen_custom.get_val();
+                TextStyle {
+                    font_size: match step {
+                        1 | 5 => Some(18.),
+                        2 | 3 => Some(24.),
+                        _ => None,
+                    },
+                    family: custom.then_some(Family::Serif),
+                    weight: custom.then_some(TextWeight::BOLD),
+                    color: custom.then_some(Brush::Solid(Color::rgb(20, 60, 180))),
+                    ..Default::default()
+                }
+            });
+        // Each provider owns a clone of the shared producer, not only its current state.
+        ctx.provide_text_style(self.title.id(), authored.clone())?;
+        ctx.provide_text_style(self.label.id(), authored)?;
+        let chosen_size = size_step.clone();
+        let child = Derived::computed_eq([size_step.dependency()], move || TextStyle {
+            font_size: (chosen_size.get_val() == 3).then_some(28.),
+            ..Default::default()
+        });
+        ctx.provide_text_style(self.heading.id(), child.clone())?;
+        ctx.provide_text_style(self.label.text.id(), child)?;
         self.colors = vec![
             ctx.text_color_reader(self.title.id(), TextColorScope::SelfAndAncestors)?,
             ctx.text_color_reader(self.label.id(), TextColorScope::SelfAndAncestors)?,
@@ -117,8 +154,11 @@ impl Scene {
             (&mut self.apply, "apply", "Customize"),
             (&mut self.reset, "reset", "Reset"),
             (&mut self.palette, "palette", "Theme"),
+            (&mut self.size, "size", "Size"),
         ] {
-            let source = authored.clone();
+            let chosen_custom = custom.clone();
+            let chosen_size = size_step.clone();
+            let card_size = card_size.clone();
             let selected = theme.clone();
             button.configure(
                 ctx,
@@ -131,13 +171,17 @@ impl Scene {
                 },
                 ButtonEvents::new(move |_| {
                     match id {
-                        "apply" => source.set(TextStyle {
-                            family: Some(Family::Serif),
-                            weight: Some(TextWeight::BOLD),
-                            color: Some(Brush::Solid(Color::rgb(20, 60, 180))),
-                            ..Default::default()
-                        }),
-                        "reset" => source.set(TextStyle::default()),
+                        "apply" => chosen_custom.set(true),
+                        "reset" => chosen_custom.set(false),
+                        "size" => {
+                            let step = (chosen_size.get_val() + 1) % 7;
+                            chosen_size.set(step);
+                            card_size.set_if_changed(if matches!(step, 4 | 5) {
+                                CardSize::Sm
+                            } else {
+                                CardSize::Default
+                            });
+                        }
                         _ => selected.set_mode(if selected.tokens.get_val().mode == Mode::Light {
                             Mode::Dark
                         } else {

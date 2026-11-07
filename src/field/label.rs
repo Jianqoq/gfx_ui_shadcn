@@ -89,7 +89,7 @@ impl FieldLabel {
             ctx,
             &self.bindings,
             theme,
-            19.25,
+            gfx_ui::text::TextLineHeight::Multiple(1.375),
             Some(&field.invalid),
         )?;
         self.link.rebind(props.target, props.has_custom_content);

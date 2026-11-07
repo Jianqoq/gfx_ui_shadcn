@@ -286,6 +286,20 @@ window test holds the Header at 280px and changes its padding. The content width
 crosses the 230px breakpoint and updates the caller's paint on the same marker.
 The two color panels can update independently. [CSS container size queries](https://www.w3.org/TR/css-conditional-5/#size-container)
 
+## Relative leading
+
+CardTitle retains the source's unitless leading declaration: 1.375 in Nova and 1.5
+in Vega, including the small Card. Card/CardDescription text-sm defaults retain
+20/14 leading. A caller changing only font size therefore keeps the same rule
+instead of the original configured pixel height. Explicit descendant fonts resolve
+that inherited rule against their own effective size.
+
+The retained [text-style matrix](text-style.md) adds root 18/24px, child 28px,
+small and small-with-authored-size cases. Default-source line declarations and all
+288 part boxes per condition match exactly across four profiles. This does not
+close the independent [optical-size font boundary](cosmic-text-optical-sizing.md)
+or arbitrary styled inline-content review.
+
 ## Evidence and remaining work
 
 `tests/fixtures/card-cases.json` drives both the official browser scene and the actual native

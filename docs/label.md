@@ -1,7 +1,9 @@
 # Native Label and FieldLabel
 
 The actual Label owner now provides its text recipe to native descendants:
-14px / 500 / 14px for Label, and 14px / 500 / 19.25px for FieldLabel.
+14px / 500 / 14px for Label, and 14px / 500 / 19.25px for FieldLabel at the
+default font size. The native recipes preserve unitless factors 1.0 and 1.375,
+so root or explicit child font-size changes recompute leading at the actual Text.
 The Field recipe's leading-snug overrides standalone Label's leading-none.
 Both the convenience Text and arbitrary static or late native children use the
 same declaration. Family, tracking, wrapping and alignment inherit normally.
@@ -41,14 +43,14 @@ use gfx_ui_shadcn::gfx_ui::{
 
 let style = State::new(TextStyle {
     font_size: Some(18.0),
-    line_height: Some(26.0),
+    line_height: Some(26.0.into()),
     weight: Some(TextWeight(600)),
     ..Default::default()
 });
 ctx.provide_text_style(label.id(), &style)?;
 style.set(TextStyle {
     font_size: Some(20.0),
-    line_height: Some(28.0),
+    line_height: Some(28.0.into()),
     weight: Some(TextWeight::BOLD),
     ..Default::default()
 });

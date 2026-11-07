@@ -43,7 +43,7 @@ fn mounted_host(ctx: &mut gfx_ui::build::BuildContext) -> (Box<Host>, ComboboxSt
         host.id(),
         gfx_ui::text::TextStyle {
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             ..Default::default()
         },
     )

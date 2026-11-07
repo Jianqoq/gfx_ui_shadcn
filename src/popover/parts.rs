@@ -46,7 +46,7 @@ impl<W: Widget + StyleExt + 'static> PopoverHeader<W> {
             TextStyle {
                 family: Some(FONT_FAMILY),
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 ..Default::default()
             },
         )?;
@@ -79,7 +79,7 @@ macro_rules! text_part {
                         .value([tokens.dependency()], move || TextStyle {
                             family: Some(FONT_FAMILY),
                             font_size: Some(14.0),
-                            line_height: Some(20.0),
+                            line_height: Some(20.0.into()),
                             weight: Some(if $title {
                                 TextWeight::MEDIUM
                             } else {

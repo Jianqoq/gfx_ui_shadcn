@@ -51,7 +51,7 @@ pub(super) fn root(
         root.id(),
         b.value([t.dependency()], move || TextStyle {
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             align: Some(TextAlign::Left),
             color: Some(Brush::Solid(t.get_val().muted_foreground)),
             ..Default::default()

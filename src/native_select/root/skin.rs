@@ -257,7 +257,7 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         b.value([t.dependency()], move || TextStyle {
             family: Some(crate::theme::FONT_FAMILY),
             font_size: Some(14.),
-            line_height: Some(20.),
+            line_height: Some(20.0.into()),
             color: Some(Brush::Solid(t.get_val().foreground)),
             ..Default::default()
         }),

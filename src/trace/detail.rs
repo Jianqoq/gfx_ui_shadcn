@@ -186,7 +186,7 @@ impl<C: Widget + StyleExt + 'static> Details<C> {
                     TextStyle {
                         color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
                         font_size: Some(14.0),
-                        line_height: Some(22.75),
+                        line_height: Some(22.75.into()),
                         wrap: Some(TextWrap::WordOrGlyph),
                         align: Some(if direction.get_val() == Direction::Rtl {
                             TextAlign::Right

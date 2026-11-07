@@ -1931,7 +1931,7 @@
     }
   ],
   "sources": {
-    "Cargo.lock": "5c3be35d67877c48a2c640d93a4a15fc896b3498927c93b7f7bdd106888fb77c",
+    "Cargo.lock": "cb8e1aa36f2d5a60e1176dff52a69ae6a87e8ae553ae37ed37aa685f1dcc9995",
     "examples/code_block.rs": "17b8315fabed5e345ebe0ec368d6b408d5bece38845ec1836d703260324db27b",
     "examples/code_block/capture.rs": "75d819468865f949fb85eecb59e0485458bb5339e6bfb441b7f2c740f6984e24",
     "examples/code_block/scene.rs": "1c69bcd3d617666d3815011957174b1920e960485456d6056d2b563ed00d1852",
@@ -1942,7 +1942,7 @@
     "src/button.rs": "66ace487abfcc277a0ec52cec7b9e984bb3b433d3a6552d92263afdc21762ada",
     "src/button/appearance.rs": "a758d136ef3cf0ef8fb7988f47f17bd9af26d087725192a9465e19d452783c3e",
     "src/code_block.rs": "7329f8fc631b18bd0474c050cfb7dc8fb0eeee244f67741e2d0683cee35cf1a7",
-    "src/code_block/chrome.rs": "df9c170850ef8dcfbb0b754fa34e9f3aafa781b18363429c4de60445fdb44691",
+    "src/code_block/chrome.rs": "34a317c2c1162d85aeb9decfdc1db6bb91da6959814cacde2a7abdcefaf2015d",
     "src/code_block/content.rs": "03d17c0d8e68dff1d290089e908fa17ffbb8ce102aa78a723ada187f40ee613c",
     "src/code_block/content/body.rs": "6ea92b80f80262d83035df5b90ba9572ffc8c9af66345310c90f2e54d12b069f",
     "src/code_block/content/fade.rs": "22d14ef41deaffc0de05fd38ea19c96ef649af0af3bff58134a461eb18b8b788",

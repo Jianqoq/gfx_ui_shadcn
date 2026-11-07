@@ -9,13 +9,19 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         .map(|id| (id, original.unique_node_by_automation_id(id).unwrap().id))
         .collect();
     let mut phases = Vec::new();
-    for (phase, action, custom) in [
-        ("initial", None, false),
-        ("styled", Some("apply"), true),
-        ("reset", Some("reset"), false),
-        ("restyled", Some("apply"), true),
-        ("palette", Some("palette"), true),
-        ("palette_reset", Some("reset"), false),
+    for (phase, action, custom, step) in [
+        ("initial", None, false, 0),
+        ("styled", Some("apply"), true, 0),
+        ("reset", Some("reset"), false, 0),
+        ("restyled", Some("apply"), true, 0),
+        ("palette", Some("palette"), true, 0),
+        ("palette_reset", Some("reset"), false, 0),
+        ("sized", Some("size"), false, 1),
+        ("resized", Some("size"), false, 2),
+        ("child", Some("size"), false, 3),
+        ("small", Some("size"), false, 4),
+        ("small_sized", Some("size"), false, 5),
+        ("size_reset", Some("size"), false, 6),
     ] {
         if let Some(action) = action {
             ui.find_by_id(action).await?.click().await?;
@@ -39,15 +45,20 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             let title = row["part"] == "title";
             anyhow::ensure!(row["family"] == if custom { "serif" } else { "Inter" });
             anyhow::ensure!(row["weight"] == if custom { 700 } else { 500 });
-            anyhow::ensure!(row["font_size"] == if title { 16. } else { 14. });
-            anyhow::ensure!(
-                row["line_height"]
-                    == if title {
-                        if style == "nova" { 22. } else { 24. }
-                    } else {
-                        14.
-                    }
-            );
+            let font = match step {
+                1 | 5 => 18.,
+                2 => 24.,
+                3 => 28.,
+                _ if title && step != 4 => 16.,
+                _ => 14.,
+            };
+            anyhow::ensure!(row["font_size"] == font);
+            let leading = if title {
+                if style == "nova" { 1.375 } else { 1.5 }
+            } else {
+                1.0
+            };
+            anyhow::ensure!(row["line_height"] == font * leading);
             let b = snapshot
                 .unique_node_by_automation_id(&format!("{}-text", row["part"].as_str().unwrap()))
                 .unwrap()

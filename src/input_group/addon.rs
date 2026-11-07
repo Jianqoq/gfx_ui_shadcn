@@ -197,7 +197,7 @@ impl InputGroupAddon {
             self.id(),
             b.value([t.dependency()], move || TextStyle {
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 weight: Some(TextWeight::MEDIUM),
                 color: Some(Brush::Solid(t.get_val().muted_foreground)),
                 ..Default::default()

@@ -178,7 +178,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxItem<T> {
             self.id(),
             b.value([t.dependency(), h.dependency()], move || TextStyle {
                 font_size: Some(14.),
-                line_height: Some(20.),
+                line_height: Some(20.0.into()),
                 color: Some(Brush::Solid(if h.get_val() {
                     t.get_val().accent_foreground
                 } else {

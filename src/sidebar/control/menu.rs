@@ -669,7 +669,7 @@ impl<W: SidebarMenuLabel> DialogAction for MenuView<W> {
                     TextStyle {
                         family: Some(FONT_FAMILY),
                         font_size: Some(if small { 12.0 } else { 14.0 }),
-                        line_height: Some(if small { 16.0 } else { 20.0 }),
+                        line_height: Some((if small { 16.0 } else { 20.0 }).into()),
                         color: Some(Brush::Solid(visual.get_val().foreground)),
                         weight: Some(if !is_sub && a.get_val() {
                             TextWeight::MEDIUM

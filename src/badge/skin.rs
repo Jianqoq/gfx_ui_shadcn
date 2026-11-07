@@ -327,7 +327,7 @@ impl Skin {
                             .is_some_and(|brush| !matches!(brush, Brush::Solid(_)));
                     TextStyle {
                         font_size: Some(12.0),
-                        line_height: Some(16.0),
+                        line_height: Some(16.0.into()),
                         weight: Some(TextWeight::MEDIUM),
                         wrap: Some(TextWrap::None),
                         color: (!inherits_non_css_brush)

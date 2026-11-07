@@ -90,7 +90,7 @@ pub(super) fn install(
                 root.id(),
                 TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(20.0.into()),
                     ..Default::default()
                 },
             )?;
@@ -106,7 +106,7 @@ pub(super) fn install(
                     TextStyle {
                         family: Some(FONT_FAMILY),
                         font_size: Some(size),
-                        line_height: Some(if nova { 20.0 } else { 28.0 }),
+                        line_height: Some((if nova { 20.0 } else { 28.0 }).into()),
                         // Native tracking is already in em, exactly like Tailwind tracking-tight.
                         weight: Some(TextWeight::MEDIUM),
                         letter_spacing: Some(-0.025),
@@ -122,7 +122,7 @@ pub(super) fn install(
                 root.id(),
                 bindings.value([tokens.dependency()], move || TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(22.75),
+                    line_height: Some(22.75.into()),
                     color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
                     ..Default::default()
                 }),

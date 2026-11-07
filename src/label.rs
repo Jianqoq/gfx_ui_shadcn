@@ -91,10 +91,13 @@ impl Label {
         self.typography.as_ref().unwrap().prepare(ctx)?;
         self.root.drop_events(ctx)?;
         self.bindings.clear();
-        self.typography
-            .as_ref()
-            .unwrap()
-            .configure(ctx, &self.bindings, theme, 14.0, None)?;
+        self.typography.as_ref().unwrap().configure(
+            ctx,
+            &self.bindings,
+            theme,
+            gfx_ui::text::TextLineHeight::Multiple(1.0),
+            None,
+        )?;
         self.link.rebind(props.target, props.has_custom_content);
         self.root
             .color(Color::TRANSPARENT)

@@ -283,7 +283,7 @@ impl<T: Clone + PartialEq + 'static> TabsContent<T> {
             self.id(),
             TextStyle {
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 ..Default::default()
             },
         )?;

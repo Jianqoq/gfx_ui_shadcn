@@ -107,7 +107,7 @@ impl DropdownMenuItem {
             b.value([paint.dependency()], move || TextStyle {
                 family: Some(FONT_FAMILY),
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 color: Some(Brush::Solid(paint.get_val())),
                 ..Default::default()
             }),

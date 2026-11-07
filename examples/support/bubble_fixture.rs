@@ -120,7 +120,7 @@ impl Scene {
             theme.tokens.map_state(|t| TextStyle {
                 family: Some(gfx_ui_shadcn::theme::FONT_FAMILY),
                 font_size: Some(14.0),
-                line_height: Some(20.0),
+                line_height: Some(20.0.into()),
                 color: Some(gfx_ui::Brush::Solid(t.foreground)),
                 ..Default::default()
             }),

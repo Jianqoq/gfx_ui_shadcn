@@ -183,7 +183,7 @@ fn card_content_keeps_caller_typography_inside_an_rtl_card() {
             scene.content.id(),
             TextStyle {
                 font_size: Some(19.0),
-                line_height: Some(29.0),
+                line_height: Some(29.0.into()),
                 ..Default::default()
             },
         )

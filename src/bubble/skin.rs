@@ -154,7 +154,7 @@ pub(super) fn content(
         root.id(),
         scope.value([recipe.dependency()], move || TextStyle {
             font_size: Some(14.0),
-            line_height: Some(22.75),
+            line_height: Some(22.75.into()),
             color: recipe.get_val().foreground.map(Brush::Solid),
             ..Default::default()
         }),
@@ -240,7 +240,7 @@ pub(super) fn reactions(
         root.id(),
         TextStyle {
             font_size: Some(14.0),
-            line_height: Some(20.0),
+            line_height: Some(20.0.into()),
             ..Default::default()
         },
     )?;

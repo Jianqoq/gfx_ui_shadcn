@@ -43,7 +43,7 @@ fn theme_foreground_scope_preserves_outer_metrics_authored_controls_and_late_tex
             outer.id(),
             TextStyle {
                 font_size: Some(30.0),
-                line_height: Some(44.0),
+                line_height: Some(44.0.into()),
                 ..Default::default()
             },
         )

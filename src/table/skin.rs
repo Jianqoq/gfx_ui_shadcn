@@ -199,7 +199,7 @@ pub(super) fn install(
         b.value([t.dependency(), a.dependency()], move || TextStyle {
             family: None,
             font_size: matches!(kind, Kind::Table | Kind::Caption).then_some(14.0),
-            line_height: matches!(kind, Kind::Table | Kind::Caption).then_some(20.0),
+            line_height: matches!(kind, Kind::Table | Kind::Caption).then_some(20.0.into()),
             weight: if kind == Kind::Head || kind == Kind::Footer || a.get_val().footer {
                 Some(TextWeight::MEDIUM)
             } else {

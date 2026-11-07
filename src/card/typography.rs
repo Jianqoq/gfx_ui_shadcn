@@ -9,7 +9,7 @@ use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
     elements::DynChildren,
-    text::{TextAlign, TextAlignDirection, TextStyle, TextWeight},
+    text::{TextAlign, TextAlignDirection, TextLineHeight, TextStyle, TextWeight},
 };
 pub(super) fn install(
     ctx: &mut BuildContext,
@@ -29,7 +29,7 @@ pub(super) fn install(
                 [t.dependency(), flow.dependency(), inherited.dependency()],
                 move || TextStyle {
                     font_size: Some(14.0),
-                    line_height: Some(20.0),
+                    line_height: Some(TextLineHeight::Multiple(20.0 / 14.0)),
                     // Keep logical start inheritable; a nested direction resolves at the native
                     // Text leaf. A physical fallback freezes the outer RTL/LTR edge.
                     align: inherited.get_ref().align.or(Some(TextAlign::Start)),
@@ -60,13 +60,13 @@ pub(super) fn install(
                     TextStyle {
                         family: Some(FONT_FAMILY),
                         font_size: Some(size),
-                        line_height: Some(
-                            size * if style.get_val() == Style::Nova {
+                        line_height: Some(TextLineHeight::Multiple(
+                            if style.get_val() == Style::Nova {
                                 1.375
                             } else {
                                 1.5
                             },
-                        ),
+                        )),
                         weight: Some(TextWeight::MEDIUM),
                         // Authored physical/center alignment still wins over the logical default.
                         align: inherited.get_ref().align.or(Some(TextAlign::Start)),

@@ -112,7 +112,7 @@ impl Skin {
                 .value([colors.dependency()], move || TextStyle {
                     family: Some(FONT_FAMILY),
                     font_size: Some(12.),
-                    line_height: Some(16.),
+                    line_height: Some(16.0.into()),
                     weight: Some(TextWeight::MEDIUM),
                     color: Some(Brush::Solid(colors.get_val().1)),
                     ..Default::default()

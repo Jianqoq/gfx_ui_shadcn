@@ -1,13 +1,24 @@
 {
   "profiles": 4,
-  "retained_phases": 24,
-  "part_boxes": 144,
-  "text_rows": 48,
+  "retained_phases": 48,
+  "part_boxes_per_condition": 288,
+  "text_rows_per_condition": 96,
   "max_box_delta": 0.0,
-  "max_ink_width_delta": 2,
-  "actual_font_sets": 16,
+  "default_auto_max_ink_width_delta": 14,
+  "default_auto_ink_bound_passes": false,
+  "worst_default_auto_ink": {
+    "style": "nova",
+    "mode": "dark",
+    "phase": "child",
+    "part": "title",
+    "native_width": 224,
+    "default_browser_width": 210
+  },
+  "matched_optical_none_max_ink_width_delta": 2,
+  "actual_font_sets": 18,
   "serif_font_sets": 8,
-  "reference_sha256": "be7398c53e775e6ac453b4821a1601579f52bfe87806b8045933ee4da9db7f6f",
-  "scope": "Actual selected generic-serif faces, font declarations, retained identity, per-field default restoration, live palette, screenshot foreground and ink widths.",
-  "not_claimed": "All-script/platform fallback coverage, glyph raster equality, variable-font optical axes, relative line-height authoring, all-component style API completeness."
+  "reference_sha256": "df9b8c12843066e4accf4801e594bb1f6d98edde2c16efe3191723e8525d5960",
+  "optical_none_reference_sha256": "9336ff779c4e127610885562b94cb545d7a8f53ca64ac31cdf63cc0ace5b98bf",
+  "scope": "Retained identity, sparse declarations, root/descendant size inheritance, small-size leading, palette and font-family selection compared with default source. Ink bounds separately verified against an explicitly labelled optical-none condition.",
+  "not_claimed": "Default optical-auto font parity, glyph raster equality, broader script/platform fallback and all-component style API completeness. Official Cosmic Text still has no optical-size input; the default source captures remain unmodified."
 }

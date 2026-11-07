@@ -230,7 +230,7 @@ pub(super) fn foreground(
         scope.value([color.dependency()], move || TextStyle {
             color: Some(Brush::Solid(color.get_val())),
             font_size: line.then_some(14.0),
-            line_height: line.then_some(20.0),
+            line_height: line.then_some(20.0.into()),
             ..Default::default()
         }),
     )?;

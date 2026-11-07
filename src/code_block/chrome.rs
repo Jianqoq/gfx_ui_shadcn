@@ -245,7 +245,7 @@ fn text_style(
             TextStyle {
                 family: Some(FONT_FAMILY),
                 font_size: Some(facts.font_size()),
-                line_height: Some(if facts.small() { 16. } else { 20. }),
+                line_height: Some((if facts.small() { 16. } else { 20. }).into()),
                 weight: (kind == Kind::Title).then_some(TextWeight::MEDIUM),
                 color: Some(Brush::Solid(color)),
                 ..Default::default()
