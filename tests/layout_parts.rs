@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
     },
-    kbd::{Kbd, KbdContext, KbdGroup, KbdProps},
+    kbd::{Kbd, KbdGroup, KbdProps},
     theme::{Mode, Theme},
 };
 #[test]
@@ -58,7 +58,7 @@ fn aspect_ratio_keeps_arbitrary_dynamic_children_without_clipping_or_remounting(
     });
 }
 #[test]
-fn keyboard_hints_have_static_text_and_correct_sizes_in_both_contexts() {
+fn keyboard_hints_have_static_text_and_correct_sizes_across_themes() {
     with_build_context(|ctx| {
         let theme = Theme::default();
         let mut key = Kbd::build(ctx).unwrap();
@@ -72,7 +72,7 @@ fn keyboard_hints_have_static_text_and_correct_sizes_in_both_contexts() {
         .unwrap();
         let s = semantic_snapshot(&mut *key, ctx, (200.0, 60.0)).unwrap();
         assert!(s.nodes.iter().all(|n| !n.focusable && !n.clickable));
-        assert_eq!(key.root.get_size(), (20.0, 20.0));
+        assert_eq!(key.root.get_base().get_size(), (20.0, 20.0));
         assert_eq!(key.label.get_buffer().lines[0].text(), "K");
         for mode in [Mode::Light, Mode::Dark] {
             theme.set_mode(mode);
@@ -80,14 +80,13 @@ fn keyboard_hints_have_static_text_and_correct_sizes_in_both_contexts() {
                 &theme,
                 KbdProps {
                     label: "Shift",
-                    context: KbdContext::Tooltip,
                     ..Default::default()
                 },
             )
             .unwrap();
             semantic_snapshot(&mut *key, ctx, (200.0, 60.0)).unwrap();
-            assert_eq!(key.root.get_size().1, 20.0);
-            assert!(key.root.get_size().0 > 20.0);
+            assert_eq!(key.root.get_base().get_size().1, 20.0);
+            assert!(key.root.get_base().get_size().0 > 20.0);
         }
     });
 }
@@ -132,22 +131,14 @@ fn keyboard_hint_group_preserves_each_child_and_icon_errors_are_atomic() {
                 KbdProps {
                     label: "Lost",
                     icon: Some("<broken"),
-                    ..Default::default()
                 }
             )
             .is_err()
         );
         assert_eq!(key.label.get_buffer().lines[0].text(), "Keep");
-        // Custom composed content is an explicit slot, not a hidden replacement of the default label.
-        key.configure(
-            &theme,
-            KbdProps {
-                content: true,
-                ..Default::default()
-            },
-        )
-        .unwrap();
-        key.content
+        // Caller content shares the actual source root with optional convenience parts.
+        key.configure(&theme, KbdProps::default()).unwrap();
+        key.root
             .handle()
             .push_with::<Text, _>(|text, _| {
                 text.text("F12".to_owned());
@@ -155,7 +146,7 @@ fn keyboard_hint_group_preserves_each_child_and_icon_errors_are_atomic() {
             })
             .unwrap();
         semantic_snapshot(&mut *key, ctx, (300.0, 60.0)).unwrap();
-        assert_eq!(key.content.len(), 1);
+        assert_eq!(key.root.len(), 1);
     });
 }
 
@@ -196,7 +187,7 @@ fn keyboard_hints_fit_content_without_overriding_the_parents_vertical_alignment(
             )
             .unwrap();
         semantic_snapshot(&mut *row, ctx, (300.0, 100.0)).unwrap();
-        assert_eq!(row.key.root.get_size(), (20.0, 20.0));
+        assert_eq!(row.key.root.get_base().get_size(), (20.0, 20.0));
         assert_eq!(row.key.root.get_base().world_bounds().y0, 20.0);
     });
 }

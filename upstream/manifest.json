@@ -1515,13 +1515,38 @@
       ],
       "native_module": "src/kbd.rs",
       "semantic_tests": [
-        "tests/layout_parts.rs"
+        "tests/layout_parts.rs",
+        "src/kbd/tests.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-layout-parts.png",
-        "docs/screenshots/browser-layout-parts.png"
+        "docs/screenshots/browser-layout-parts.png",
+        "docs/screenshots/native-kbd-composition-nova-light-tooltip.png",
+        "docs/screenshots/native-kbd-composition-nova-light-plain.png",
+        "docs/screenshots/native-kbd-composition-nova-light.json",
+        "docs/screenshots/browser-kbd-composition-nova-light-tooltip.png",
+        "docs/screenshots/browser-kbd-composition-nova-light-plain.png",
+        "docs/screenshots/browser-kbd-composition-nova-light.json",
+        "docs/screenshots/native-kbd-composition-nova-dark-tooltip.png",
+        "docs/screenshots/native-kbd-composition-nova-dark-plain.png",
+        "docs/screenshots/native-kbd-composition-nova-dark.json",
+        "docs/screenshots/browser-kbd-composition-nova-dark-tooltip.png",
+        "docs/screenshots/browser-kbd-composition-nova-dark-plain.png",
+        "docs/screenshots/browser-kbd-composition-nova-dark.json",
+        "docs/screenshots/native-kbd-composition-vega-light-tooltip.png",
+        "docs/screenshots/native-kbd-composition-vega-light-plain.png",
+        "docs/screenshots/native-kbd-composition-vega-light.json",
+        "docs/screenshots/browser-kbd-composition-vega-light-tooltip.png",
+        "docs/screenshots/browser-kbd-composition-vega-light-plain.png",
+        "docs/screenshots/browser-kbd-composition-vega-light.json",
+        "docs/screenshots/native-kbd-composition-vega-dark-tooltip.png",
+        "docs/screenshots/native-kbd-composition-vega-dark-plain.png",
+        "docs/screenshots/native-kbd-composition-vega-dark.json",
+        "docs/screenshots/browser-kbd-composition-vega-dark-tooltip.png",
+        "docs/screenshots/browser-kbd-composition-vega-dark-plain.png",
+        "docs/screenshots/browser-kbd-composition-vega-dark.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

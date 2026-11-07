@@ -125,9 +125,12 @@ caller-overridable slot marker. The 70-case matrix agrees exactly with the stock
 contains 38 Chromium matches and 32 documented, accepted Taffy differences. AspectRatio is
 verified with those exceptions. [Source contract and matrix](aspect-ratio.md)
 
-Kbd covers compact labels/icons, grouping and tooltip-context colors without overriding row
-alignment. It remains in progress pending arbitrary-content text inheritance and
-pointer-events:none across custom interactive descendants.
+Kbd and KbdGroup now use the actual source roots for arbitrary composition, inherited text/SVG
+styling, live ancestor Tooltip selectors, slot attributes and RTL layout. Pointer-inert hints keep
+keyboard activation and allow explicit Auto children. Four native/browser interaction scenes,
+seven regression tests and the independent source-install consumer verify the supported
+Nova/Vega contract. The 88-box difference is at most 0.019531px; 24 background samples differ by
+at most one channel step. Kbd is verified. [Source contract and captures](kbd.md)
 
 ![Native layout parts](screenshots/native-layout-parts.png)
 
@@ -365,7 +368,7 @@ component to verified parity.
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
-| kbd | in_progress | src/kbd.rs | 1 | 2 |
+| kbd | verified | src/kbd.rs | 2 | 26 |
 | label | in_progress | src/label.rs | 3 | 6 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |

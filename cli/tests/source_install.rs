@@ -113,8 +113,10 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(
         root,
-        &["add", "-p", "app", "button", "card", "dialog"],
+        &["add", "-p", "app", "button", "card", "dialog", "kbd"],
     ));
+    assert!(app.join("src/widgets/kbd/skin.rs").is_file());
+    assert!(!app.join("src/widgets/kbd/tests.rs").exists());
     assert!(!app.join("src/widgets/drawer.rs").exists());
     success(installed(root, &["add", "-p", "app", "drawer"]));
     success(installed(root, &["add", "-p", "app", "sidebar"]));
@@ -188,6 +190,7 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     fs::write(app.join("src/main.rs"), r#"
 pub mod widgets;
 use widgets::{button::{Button, ButtonProps, ButtonEvents, ButtonLayout, ButtonStyle, ButtonSize}, card::{Card, CardProps}, dialog::Dialog, theme::Theme};
+use widgets::kbd::{Kbd, KbdGroup, KbdProps};
 use widgets::context_menu::{ContextMenu, ContextMenuState, ContextMenuTrigger};
 use widgets::calendar::{Calendar, CalendarDate, CalendarMode, CalendarProps, CalendarSelection, CalendarState};
 use widgets::command::{Command, CommandInput, CommandItem, CommandItemProps, CommandList, CommandState};
@@ -484,6 +487,15 @@ fn main() {
         assert!(bar.context().has_open_menu());
         let mut button = Button::build(ctx).unwrap();
         button.configure_with_style(ctx, &theme, ButtonProps { label: "Owned source", ..Default::default() }, ButtonEvents::default(), CompactButton).unwrap();
+        let mut key = Kbd::build(ctx).unwrap();
+        key.configure(&theme, KbdProps { label: "K", ..Default::default() }).unwrap();
+        let child = key.root.handle().push_with::<gfx_ui::elements::Text,_>(|text,_| {text.text("Alt".to_owned());Ok(())}).unwrap().0;
+        settled_semantic_snapshot(key.as_mut(), ctx, (160.,40.)).unwrap();
+        assert_eq!(key.id(),key.root.id());
+        assert!(key.root.contains(child));
+        assert_eq!(key.get_base().get_size().1,20.);
+        let mut group = KbdGroup::build(ctx).unwrap();
+        group.configure();
         assert!(settled_semantic_snapshot(button.as_mut(), ctx, (200., 88.)).unwrap().nodes.iter().any(|node| node.name.as_deref() == Some("Owned source") && node.bounds.height == 26.0));
         let mut card = Card::build(ctx).unwrap();
         card.configure(ctx, &theme, CardProps::default()).unwrap();

@@ -1,6 +1,7 @@
 //! Matching native keyboard hints and responsive arbitrary-content ratio containers.
 use gfx_ui_shadcn::{
     aspect_ratio::AspectRatio,
+    data::{Attributes, DataAttributes},
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -12,7 +13,7 @@ use gfx_ui_shadcn::{
         props::BorderRadius,
         text::TextWeight,
     },
-    kbd::{Kbd, KbdContext, KbdGroup, KbdProps},
+    kbd::{Kbd, KbdGroup, KbdProps},
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
 };
 const COMMAND: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>"#;
@@ -50,7 +51,7 @@ struct Panel {
     #[child]
     icon: Kbd,
     #[child]
-    tooltip: Rect,
+    tooltip: DataAttributes<Rect>,
     #[child]
     tooltip_key: Kbd,
     #[child]
@@ -61,7 +62,12 @@ struct Panel {
     square: AspectRatio,
 }
 impl Panel {
-    fn configure(&mut self, mode: Mode, prefix: &str) -> anyhow::Result<()> {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        mode: Mode,
+        prefix: &str,
+    ) -> anyhow::Result<()> {
         let theme = Theme::default();
         theme.tokens.set(Tokens::neutral(mode));
         self.root
@@ -108,10 +114,14 @@ impl Panel {
             KbdProps {
                 label: "K",
                 icon: Some(COMMAND),
-                ..Default::default()
             },
         )?;
+        self.tooltip.configure(
+            ctx,
+            &gfx_ui::var::State::new(Attributes::default().with("slot", "tooltip-content")),
+        )?;
         self.tooltip
+            .root
             .width(px(200.0))
             .height(px(36.0))
             .flex_direction(flex_row())
@@ -123,7 +133,6 @@ impl Panel {
             &theme,
             KbdProps {
                 label: "Esc",
-                context: KbdContext::Tooltip,
                 ..Default::default()
             },
         )?;
@@ -157,13 +166,13 @@ struct LayoutParts {
 }
 impl WidgetInit for LayoutParts {
     type Args<'a> = ();
-    fn init(self: &mut Box<Self>, _: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         self.root
             .width(pct(100.0))
             .height(pct(100.0))
             .flex_direction(flex_row());
-        self.light.configure(Mode::Light, "light")?;
-        self.dark.configure(Mode::Dark, "dark")?;
+        self.light.configure(ctx, Mode::Light, "light")?;
+        self.dark.configure(ctx, Mode::Dark, "dark")?;
         Ok(())
     }
 }

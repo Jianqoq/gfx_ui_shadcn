@@ -80,11 +80,12 @@ ratios select automatic sizing, matching invalid/degenerate CSS rather than reta
 The optional generic root preserves caller-owned decoration and arbitrary composed content without
 another layout wrapper. All layout is delegated to official Taffy. Upstream intrinsic/automatic
 minimum sizing differences are recorded in `aspect-ratio.md`; do not vendor, patch or maintain a
-Taffy fork, and do not compensate through component-local height probes. Kbd uses Taffy's fit-content width, not align-self:start:
-the latter incorrectly top-aligned hints inside a vertically centered row. Both fixes address their
-layout root causes. KbdGroup retains arbitrary hint children and supplies only group alignment/gap.
-Kbd parses icon replacements before retiring old bindings; its tooltip colors use the official
-context selectors and remain reactive to theme changes. Arbitrary custom content remains caller-owned.
+Taffy fork, and do not compensate through component-local height probes. Kbd uses one DynChildren
+root with fit-content width, not align-self:start: the latter incorrectly top-aligned hints in a
+centered row. Native text/SVG defaults inherit across arbitrary caller-owned content. The Tooltip
+selector follows actual ancestor attributes; source slots and pointer-inert defaults apply on the
+same root, while explicit child declarations keep priority. Icon parsing precedes model changes,
+and reconfiguration retires only incoming theme ownership. See [keyboard hints](kbd.md).
 
 Skeleton and Spinner retain one reusable cycle per actual root. Effective visibility and
 `Theme.motion` determine whether it runs. Hidden widgets and Instant policy cancel the timeline

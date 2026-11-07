@@ -1,133 +1,117 @@
-//! Static keyboard hints with the official group anatomy and tooltip-context colors.
+//! Keyboard hints on one native root, with caller-owned children and source ancestry rules.
+mod skin;
+#[cfg(test)]
+mod tests;
 use crate::{
     bindings::Bindings,
-    theme::{FONT_FAMILY, Mode, Theme, Tokens, alpha},
+    data::{Attributes, Provider},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
+    theme::Theme,
 };
 use gfx_ui::{
-    Brush, Color,
+    Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect, Svg, SvgDocument, Text},
+    elements::{DynChildren, Svg, SvgDocument, Text},
     layout::StyleExt,
     macros::component,
     prelude::*,
-    props::BorderRadius,
     semantics::SemanticRole,
-    text::{TextWeight, TextWrap},
+    text::{Family, TextStyle},
+    var::State,
 };
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum KbdContext {
-    #[default]
-    Default,
-    Tooltip,
-}
-impl KbdContext {
-    fn colors(self, t: Tokens) -> (Color, Color) {
-        match self {
-            Self::Default => (t.muted, t.muted_foreground),
-            Self::Tooltip => (
-                alpha(t.background, if t.mode == Mode::Dark { 0.1 } else { 0.2 }),
-                t.background,
-            ),
-        }
-    }
-}
+use skin::Skin;
+
 #[derive(Clone, Copy, Default)]
 pub struct KbdProps<'a> {
     pub label: &'a str,
     pub icon: Option<&'a str>,
-    pub context: KbdContext,
-    /// Show the arbitrary content slot alongside optional label/icon parts.
-    pub content: bool,
 }
-#[component(hierarchy:root {icon label content},initialize:initialize)]
+
+/// Optional convenience icon/text share the actual root with arbitrary static or dynamic content.
+#[component(hierarchy:root {icon label},initialize:initialize,prepare:prepare)]
 pub struct Kbd {
     #[child]
-    pub root: Rect,
+    pub root: DynChildren,
     #[child]
     pub icon: Svg,
     #[child]
     pub label: Text,
-    #[child]
-    pub content: DynChildren,
-    #[default(Bindings::default())]
-    bindings: Bindings,
+    #[default(None)]
+    skin: Option<Skin>,
 }
 impl Kbd {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.skin = Some(Skin::new(ctx, self.root.as_mut())?);
+        self.icon.visible(false);
+        self.label.visible(false);
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.skin.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(&mut self, theme: &Theme, props: KbdProps<'_>) -> gfx_ui::errors::Result<()> {
-        // Parse before retirement: a bad icon must not replace the existing text or theme binding.
+        // Validate assets before changing any live binding or caller-owned content.
         let document = props
             .icon
-            .map(|s| SvgDocument::parse(s, props.context.colors(theme.tokens.get_val()).1))
+            .map(|s| SvgDocument::parse(s, Color::BLACK))
             .transpose()?;
-        self.bindings.clear();
-        self.root
-            .height(px(20.0))
-            .min_width(px(20.0))
-            // Fit-content controls width without overriding vertical alignment in a row.
-            .width(gfx_ui::lib::taffy::Dimension::fit_content())
-            .flex_shrink(0.0)
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .justify_content(justify_center())
-            .gap(px(4.0))
-            .pad_left(px(4.0))
-            .pad_right(px(4.0));
-        let t = theme.tokens.clone();
-        self.root
-            .border_radius(&self.bindings.cell([t.dependency()], move || {
-                BorderRadius::all(t.get_val().radius * 0.6)
-            }));
-        let t = theme.tokens.clone();
-        let context = props.context;
-        self.root
-            .color(self.bindings.value([t.dependency()], move || {
-                Brush::Solid(context.colors(t.get_val()).0)
-            }));
-        let t = theme.tokens.clone();
-        let color = self
-            .bindings
-            .cell([t.dependency()], move || context.colors(t.get_val()).1);
-        let c = color.clone();
+        self.skin.as_ref().unwrap().configure(theme)?;
+        let label = crate::source_whitespace::collapse_inline_literal(props.label);
         self.label
-            .text(props.label.to_owned())
-            .family(FONT_FAMILY)
-            .font_size(12.0)
-            .line_height(16.0)
-            .weight(TextWeight::MEDIUM)
-            .visible(!props.label.is_empty())
+            .visible(!label.is_empty())
             .semantic_role(SemanticRole::Label)
-            .accessible_name(props.label)
-            .color(
-                self.bindings
-                    .value([c.dependency()], move || Brush::Solid(c.get_val())),
-            );
-        self.label.wrap(TextWrap::None);
-        self.icon
-            .visible(document.is_some())
-            .width(px(12.0))
-            .height(px(12.0))
-            .flex_shrink(0.0)
-            .current_color(&color);
+            .accessible_name(label.as_str())
+            .text(label);
+        self.icon.visible(document.is_some());
         if let Some(document) = document {
             self.icon.document(document);
         }
-        self.content
-            .visible(props.content)
-            .flex_direction(flex_row())
-            .align_items(align_center())
-            .gap(px(4.0));
         Ok(())
     }
 }
-#[component(hierarchy:root)]
+
+#[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct KbdGroup {
     #[child]
     pub root: DynChildren,
+    #[default(None)]
+    _slot: Option<Provider>,
+    #[default(Bindings::default())]
+    bindings: Bindings,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl KbdGroup {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let slot = Provider::new(ctx, self.root.as_ref())?;
+        slot.bind(
+            ctx,
+            &State::new(Attributes::default().with("slot", "kbd-group")),
+        )?;
+        self._slot = Some(slot);
+        self.bindings.attach(ctx, self.id())?;
+        let direction = use_layout_direction(ctx, self.root.as_ref())?;
+        let flow = direction.source();
+        self.root
+            .layout_direction(&self.bindings.cell([flow.dependency()], move || {
+                flow.get_val().unwrap_or_default()
+            }));
+        self.direction = Some(direction);
+        // KbdGroup renders kbd too: the pinned preflight supplies a monospace family.
+        // Nested Kbd overrides it with font-sans, while caller Text declarations still win.
+        ctx.provide_text_style(
+            self.id(),
+            TextStyle {
+                family: Some(Family::Monospace),
+                ..Default::default()
+            },
+        )?;
+        self.configure();
+        Ok(())
+    }
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
+    }
     pub fn configure(&mut self) {
         self.root
             .flex_direction(flex_row())

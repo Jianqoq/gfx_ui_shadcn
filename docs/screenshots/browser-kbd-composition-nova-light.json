@@ -1,0 +1,228 @@
+[
+  {
+    "phase": "tooltip",
+    "boxes": {
+      "group": [
+        24,
+        64,
+        90.953125,
+        20
+      ],
+      "ctrl": [
+        24,
+        64,
+        28.75,
+        20
+      ],
+      "command": [
+        24,
+        100,
+        32.25,
+        20
+      ],
+      "composed": [
+        24,
+        136,
+        63.796875,
+        20
+      ],
+      "literal": [
+        28,
+        138,
+        15.796875,
+        16
+      ],
+      "nested": [
+        47.796875,
+        140,
+        12,
+        12
+      ],
+      "authored": [
+        63.796875,
+        141,
+        20,
+        10
+      ],
+      "context": [
+        24,
+        172,
+        200,
+        36
+      ],
+      "tooltip": [
+        32,
+        180,
+        28.625,
+        20
+      ],
+      "controls": [
+        24,
+        224,
+        110.640625,
+        32
+      ],
+      "toggle": [
+        24,
+        272,
+        113.125,
+        28
+      ]
+    },
+    "styles": {
+      "composed": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "literal": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "nested": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "tooltip": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(1 0 0)",
+        "background": "oklab(1 0 0 / 0.2)",
+        "pointer": "none",
+        "select": "none"
+      }
+    }
+  },
+  {
+    "phase": "plain",
+    "boxes": {
+      "group": [
+        24,
+        64,
+        90.953125,
+        20
+      ],
+      "ctrl": [
+        24,
+        64,
+        28.75,
+        20
+      ],
+      "command": [
+        24,
+        100,
+        32.25,
+        20
+      ],
+      "composed": [
+        24,
+        136,
+        63.796875,
+        20
+      ],
+      "literal": [
+        28,
+        138,
+        15.796875,
+        16
+      ],
+      "nested": [
+        47.796875,
+        140,
+        12,
+        12
+      ],
+      "authored": [
+        63.796875,
+        141,
+        20,
+        10
+      ],
+      "context": [
+        24,
+        172,
+        200,
+        36
+      ],
+      "tooltip": [
+        32,
+        180,
+        28.625,
+        20
+      ],
+      "controls": [
+        24,
+        224,
+        110.640625,
+        32
+      ],
+      "toggle": [
+        24,
+        272,
+        113.125,
+        28
+      ]
+    },
+    "styles": {
+      "composed": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "literal": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "nested": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "rgba(0, 0, 0, 0)",
+        "pointer": "none",
+        "select": "none"
+      },
+      "tooltip": {
+        "font": "Inter",
+        "size": "12px",
+        "line": "16px",
+        "weight": "500",
+        "color": "oklch(0.556 0 0)",
+        "background": "oklch(0.97 0 0)",
+        "pointer": "none",
+        "select": "none"
+      }
+    }
+  }
+]

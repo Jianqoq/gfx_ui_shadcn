@@ -1,3 +1,4 @@
+import {KbdComposition} from "./kbd-composition";
 import {InputGroupParts} from "./input-group-parts";
 import {InputGroups} from "./input-groups";
 import {NativeSelects} from "./native-selects";
@@ -338,6 +339,7 @@ const scenes: Record<string, () => React.ReactNode> = {
     const mode = parameters.get("mode") || "light";
     return <LoadingComposition style={style} mode={mode} tokens={theme(mode)}/>;
   },
+  "kbd-composition": () => {const mode=parameters.get("mode") || "light"; return <KbdComposition style={style} mode={mode} tokens={theme(mode)}/>;},
   "inputs": () => <TextInputs/>,
   "field": () => <FieldFeedback/>,
   "fields": () => <Fields/>,
