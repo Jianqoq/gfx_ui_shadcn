@@ -4,7 +4,7 @@ use gfx_ui_shadcn::{
         AlertTitle, AlertVariant,
     },
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
-    data::DataAttributes,
+    data::{Attributes, DataAttributes},
     gfx_ui::{
         Brush,
         build::{BuildContext, Widget},
@@ -13,10 +13,11 @@ use gfx_ui_shadcn::{
         macros::component,
         prelude::*,
         semantics::SemanticRole,
-        testing::{semantic_snapshot, with_build_context},
+        testing::{semantic_snapshot, settled_semantic_snapshot, with_build_context},
         text::{TextColorScope, TextStyle},
-        var::State,
+        var::{State, StateCell},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     prose::{Paragraph, TextNode},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -401,13 +402,13 @@ fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sou
             next.tokens.get_val().card_foreground
         );
         assert!(!scope.has_icon());
-        assert!(scope.has_action());
         new_state.variant.set(AlertVariant::Destructive);
         assert_eq!(
             scope.foreground().get_val(),
             next.tokens.get_val().destructive
         );
         semantic_snapshot(n.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(scope.has_action());
         assert_eq!(
             ids,
             (n.root.id(), n.title.id(), n.description.id(), n.button.id())
@@ -604,17 +605,11 @@ fn dynamic_action_removal_restores_padding_even_when_the_alert_owner_is_retained
         handle
             .set_with::<ActionButton, _>(move |action, c| Ok(action.configure(c, &t, &context)?))
             .unwrap();
-        // This headless helper prepares one frame without paint. Mount/unmount publishes the
-        // parent's padding after its prepare visit; native Rect paint requests the second pass.
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
+        settled_semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
         assert!(scope.has_action());
         assert_eq!(n.title.get_base().world_bounds().width(), 216.0);
         handle.clear().unwrap();
-        // This headless helper prepares one frame without paint. Mount/unmount publishes the
-        // parent's padding after its prepare visit; native Rect paint requests the second pass.
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
-        semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
+        settled_semantic_snapshot(n.as_mut(), ctx, (300.0, 120.0)).unwrap();
         assert!(!scope.has_action());
         assert_eq!(n.title.get_base().world_bounds().width(), 278.0);
     });
@@ -659,6 +654,189 @@ fn long_alert_text_wraps_inside_its_real_grid_column() {
             assert_eq!(n.root.get_base().world_bounds().height(), height);
         }
     });
+}
+
+#[component(hierarchy:root {title wrapper {marker}})]
+struct AuthoredSlotNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    marker: DataAttributes<Rect>,
+}
+
+#[test]
+fn authored_action_slot_reserves_padding_and_tracks_live_attributes() {
+    with_build_context(|ctx| {
+        let mut notice = AuthoredSlotNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(
+                &Theme::default(),
+                &AlertState::default(),
+                AlertProps::default(),
+            )
+            .unwrap();
+        notice.root.width(px(300.0));
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Authored action")
+            .unwrap();
+        notice.wrapper.visible(false);
+        let attributes = State::new(Attributes::default().with("slot", "alert-action"));
+        notice.marker.configure(ctx, &attributes).unwrap();
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 216.0);
+
+        attributes.set(Attributes::default().with("slot", "other"));
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(!scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 278.0);
+
+        attributes.set(Attributes::default().with("slot", "alert-action"));
+        semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        let elsewhere = Rect::build(ctx).unwrap();
+        ctx.tree
+            .add_child(elsewhere.id(), notice.marker.id())
+            .unwrap();
+        notice.root.before_compute_layout(ctx, true).unwrap();
+        assert!(!scope.has_action());
+    });
+}
+
+#[component(hierarchy:root {title slot description})]
+struct LateRefreshNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    slot: DynSlot,
+    #[child]
+    description: AlertDescription,
+}
+
+#[test]
+fn queued_authored_action_mount_and_removal_share_the_same_settled_frame_as_padding() {
+    with_build_context(|ctx| {
+        let mut notice = LateRefreshNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(
+                &Theme::default(),
+                &AlertState::default(),
+                AlertProps::default(),
+            )
+            .unwrap();
+        notice.root.width(px(300.0));
+        let scope = notice.root.context().clone();
+        notice
+            .title
+            .configure(ctx, &scope, "Queued custom slot")
+            .unwrap();
+        // The description visits the selector after the slot commits, before the global check.
+        // Its refresh must not hide the fact that the Alert already consumed the old padding.
+        notice
+            .description
+            .configure(ctx, &scope, "After the slot")
+            .unwrap();
+        notice.slot.position(absolute()).inset(px(0.0));
+        settled_semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert_eq!(notice.title.get_base().world_bounds().width(), 278.0);
+
+        let slot = notice.slot.handle();
+        slot.set_with::<DataAttributes<Rect>, _>(|child, ctx| {
+            child.configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "alert-action")),
+            )?;
+            child.visible(false);
+            Ok(())
+        })
+        .unwrap();
+        settled_semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 216.0);
+
+        slot.clear().unwrap();
+        settled_semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        assert!(!scope.has_action());
+        assert_eq!(notice.title.get_base().world_bounds().width(), 278.0);
+    });
+}
+
+#[component(hierarchy:layout {notice})]
+struct DirectionNotice {
+    #[child]
+    layout: LayoutDirectionProvider<Rect>,
+    #[child]
+    notice: Notice,
+}
+
+#[test]
+fn rtl_alert_mirrors_grid_columns_and_keeps_the_action_at_the_physical_right() {
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            ctx.default_font = FONT_FAMILY;
+            let mut view = DirectionNotice::build(ctx).unwrap();
+            let direction = StateCell::new(LayoutDirection::Ltr);
+            view.layout.configure(ctx, &direction).unwrap();
+            view.layout.width(px(472.0));
+            view.notice
+                .configure(ctx, &Theme::new(Mode::Light, style), &AlertState::default())
+                .unwrap();
+            view.notice.root.width(px(472.0));
+            let ids = (
+                view.notice.title.id(),
+                view.notice.root.icon.id(),
+                view.notice.action.id(),
+            );
+            let (leading, title_ltr, width, inset) = if style == Style::Nova {
+                (11.0, 35.0, 364.0, 9.0)
+            } else {
+                (17.0, 43.0, 356.0, 13.0)
+            };
+            for flow in [
+                LayoutDirection::Ltr,
+                LayoutDirection::Rtl,
+                LayoutDirection::Ltr,
+            ] {
+                direction.set_if_changed(flow);
+                settled_semantic_snapshot(view.as_mut(), ctx, (472.0, 140.0)).unwrap();
+                let rtl = flow == LayoutDirection::Rtl;
+                let icon = view.notice.root.icon.get_base().world_bounds();
+                let title = view.notice.title.get_base().world_bounds();
+                let action = view.notice.action.get_base().world_bounds();
+                assert_eq!(
+                    icon.x0,
+                    if rtl { 383.0 } else { leading },
+                    "{style:?} {flow:?} icon"
+                );
+                assert_eq!(title.x0, if rtl { leading } else { title_ltr });
+                assert_eq!(title.width(), width);
+                assert_eq!(472.0 - action.x1, inset);
+                assert_eq!(
+                    ids,
+                    (
+                        view.notice.title.id(),
+                        view.notice.root.icon.id(),
+                        view.notice.action.id()
+                    )
+                );
+            }
+
+            view.notice.root.layout_direction(LayoutDirection::Ltr);
+            direction.set(LayoutDirection::Rtl);
+            settled_semantic_snapshot(view.as_mut(), ctx, (472.0, 140.0)).unwrap();
+            assert_eq!(view.notice.root.icon.get_base().world_bounds().x0, leading);
+        });
+    }
 }
 
 #[test]

@@ -1,4 +1,4 @@
-//! Stable inherited colors and structural action membership; hidden mounted actions still count.
+//! Stable palette, configuration and prepared source selector values.
 use crate::style::Style;
 use gfx_ui::{
     Color,
@@ -9,7 +9,6 @@ use gfx_ui::{
 };
 use std::{
     cell::{Cell, RefCell},
-    collections::HashSet,
     rc::Rc,
 };
 #[derive(Default)]
@@ -23,7 +22,6 @@ struct Scope {
     convenience_icon: Cell<bool>,
     authored_icon: Cell<bool>,
     action: StateCell<bool>,
-    actions: RefCell<HashSet<ElementId>>,
 }
 #[derive(Clone, Default)]
 pub struct AlertContext(Rc<Scope>);
@@ -40,6 +38,7 @@ impl AlertContext {
     pub fn has_icon(&self) -> bool {
         self.0.icon.get_val()
     }
+    /// Effective action-slot presence from the latest native layout preparation.
     pub fn has_action(&self) -> bool {
         self.0.action.get_val()
     }
@@ -72,9 +71,12 @@ impl AlertContext {
         self.0.convenience_icon.set(icon);
         self.update_icon();
     }
-    pub(super) fn set_authored_icon(&self, icon: bool) {
-        self.0.authored_icon.set(icon);
-        self.update_icon();
+    pub(super) fn set_structure(&self, authored_icon: bool, action: bool) {
+        batch(|| {
+            self.0.authored_icon.set(authored_icon);
+            self.update_icon();
+            self.0.action.set_if_changed(action);
+        });
     }
     fn update_icon(&self) {
         self.0
@@ -92,43 +94,5 @@ impl AlertContext {
     }
     pub(super) fn has_action_source(&self) -> StateCell<bool> {
         self.0.action.clone()
-    }
-    fn action(&self, id: ElementId, present: bool) {
-        let any = {
-            let mut actions = self.0.actions.borrow_mut();
-            if present {
-                actions.insert(id);
-            } else {
-                actions.remove(&id);
-            }
-            !actions.is_empty()
-        };
-        self.0.action.set_if_changed(any);
-    }
-    fn same(&self, other: &Self) -> bool {
-        Rc::ptr_eq(&self.0, &other.0)
-    }
-}
-#[derive(Clone, Default)]
-pub(super) struct ActionMembership(Rc<RefCell<Option<(AlertContext, ElementId)>>>);
-impl ActionMembership {
-    pub fn join(&self, context: &AlertContext, id: ElementId) {
-        if self
-            .0
-            .borrow()
-            .as_ref()
-            .is_some_and(|(old, key)| old.same(context) && *key == id)
-        {
-            return;
-        }
-        self.clear();
-        *self.0.borrow_mut() = Some((context.clone(), id));
-        context.action(id, true);
-    }
-    pub fn clear(&self) {
-        let old = self.0.borrow_mut().take();
-        if let Some((context, id)) = old {
-            context.action(id, false);
-        }
     }
 }

@@ -189,7 +189,7 @@ impl AlertDescription {
                     font_size: Some(14.0),
                     line_height: Some(20.0),
                     wrap: Some(TextWrap::Word),
-                    color: Some(Brush::Solid(if direct.get_val() {
+                    color: Some(Brush::Solid(if direct.get_val().direct_description {
                         direct_color.get_val()
                     } else {
                         muted.get_val()

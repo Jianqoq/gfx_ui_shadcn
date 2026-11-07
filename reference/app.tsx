@@ -15,6 +15,7 @@ import {Popovers} from "./popovers";
 import {Directions} from "./directions";
 import {AlertDialogs} from "./alert-dialogs";
 import {AlertProse} from "./alert-prose";
+import {AlertLayout} from "./alert-layout";
 import {Sheets} from "./sheets";
 import {Collapsibles} from "./collapsibles";
 import {Empties} from "./empties";
@@ -321,6 +322,7 @@ const scenes: Record<string, () => React.ReactNode> = {
   "toggles": () => <Toggles/>,
   "alerts": () => <Alerts/>,
   "alert-prose": () => <AlertProse style={style} theme={theme}/>,
+  "alert-layout": () => <AlertLayout style={style} theme={theme}/>,
   "groups": () => <Groups/>,
   "labels": () => <Labels/>,
   "foundation": () => <Foundation/>,

@@ -233,15 +233,18 @@ impl Provider {
         }
         Ok(provider)
     }
-    pub fn bind(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
+    pub(crate) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         let entry = &self.0;
         anyhow::ensure!(
             &entry.scope == ctx.tree.scope(),
             "Native data provider belongs to another window"
         );
         anyhow::ensure!(entry.alive.get(), "Native data provider has retired");
-        ctx.validate_owner(entry.id)?;
-        entry.bind_source(source);
+        ctx.validate_owner(entry.id)
+    }
+    pub fn bind(&self, ctx: &BuildContext, source: &State<Attributes>) -> anyhow::Result<()> {
+        self.validate(ctx)?;
+        self.0.bind_source(source);
         Ok(())
     }
 }

@@ -296,7 +296,7 @@ component to verified parity.
 | --- | --- | --- | --- | --- |
 | accordion | in_progress | src/accordion.rs | 7 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
-| alert | in_progress | src/alert.rs | 2 | 12 |
+| alert | in_progress | src/alert.rs | 2 | 16 |
 | aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
@@ -417,8 +417,20 @@ Alert, AlertTitle, AlertDescription and AlertAction are implemented directly wit
 SVG, Text and caller-owned dynamic content. The source's default/destructive palettes, direct
 muted/destructive description colors, 16px SVG, two-row icon span, 14px/20px text, 500 title weight,
 border/radius, optional name and Alert live-region role are retained. Nova and Vega use their real
-padding/gaps/action insets. Mounted-but-hidden actions continue to reserve the source's 72px right
-padding; actual removal and failed candidate construction retire membership.
+padding, gaps and action insets.
+
+The old action padding followed a configured AlertAction instance. The source uses an actual
+descendant selector. Alert now observes effective `data-slot="alert-action"` values, including
+caller-authored DataAttributes and overrides on a typed AlertAction. Display-hidden descendants
+keep the 72px physical right padding. A slot change, detachment or real removal releases it.
+Rejected construction never becomes a source match. The native window rechecks committed selector
+facts against the values consumed during preparation, so a later slot commit cannot expose an
+intermediate frame with stale padding.
+
+The authored LayoutDirectionProvider supplies the visual direction of the grid and action row.
+RTL mirrors logical grid columns, preserves physical left text alignment and keeps the action
+at its physical top-right inset. The Alert root accepts an explicit native direction override.
+Direction changes keep the icon, title and action owners live.
 
 The old grid predicate read only the convenience icon prop, so it missed caller-authored SVGs.
 The Alert now detects actual direct SVG children, including SVGs in typed aliases. It rechecks
@@ -429,7 +441,7 @@ currentColor and 2px painted translation as a caller-authored SVG. Explicit SVG 
 precedence and the paint offset leaves layout coordinates and row heights unchanged. Native Text
 without explicit typography can inherit the Alert's foreground and 14px/20px defaults.
 
-Thirteen release tests cover external composition, actual grid geometry, responsive word
+Sixteen release tests cover external composition, actual grid geometry, responsive word
 wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
 removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
 implicit Tab focus. Nova and Vega native windows and Chromium assert the default SVG box, authored
@@ -456,8 +468,21 @@ The browser and DX12 scenes cover both styles and modes. The 32 measured boxes m
 The reference `capture-alerts.mjs` also checks direct and nested description colors and link
 activation on the installed official component.
 
-Alert remains in_progress. Source-balanced and pretty wrapping, arbitrary slot overrides and
-broader RTL and raster fidelity still require implementation or review.
+The `alert_layout` example and installed browser scene exercise a live RTL switch, action clicks,
+hidden and overridden markers, and a queued custom action marker in Nova and Vega light and dark.
+The 104 measured boxes match within 0.014px and the rendered RTL text starts at the same physical
+left edge within 1px. Use the same capture environment as the prose example and compare with
+`tools/compare_alert_layout.py`.
+
+Alert remains in_progress. Source-balanced and pretty wrapping, broader slot selector coverage,
+RTL text ordering and raster fidelity still require implementation or review. The RTL captures
+show that Chromium moves the sentence-ending period to the leading edge while native Text
+retains its automatic paragraph direction.
+
+![Native Nova RTL Alert](screenshots/native-alert-layout-nova-light-rtl.png)
+![Official Nova RTL Alert](screenshots/browser-alert-layout-nova-light-rtl.png)
+![Native Vega RTL Alert](screenshots/native-alert-layout-vega-dark-rtl.png)
+![Official Vega RTL Alert](screenshots/browser-alert-layout-vega-dark-rtl.png)
 
 ![Native Nova Alert with prose](screenshots/native-alert-prose-nova-light.png)
 ![Official Nova Alert with prose](screenshots/browser-alert-prose-nova-light.png)

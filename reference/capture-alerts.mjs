@@ -52,6 +52,70 @@ export async function captureAlerts(page,artifacts){
     assert.deepEqual(structure.plain,nova?[1,11,9]:[1,17,13]);
   }
   await captureAlertProse(page,artifacts);
+  await captureAlertLayout(page,artifacts);
+}
+
+async function captureAlertLayout(page, artifacts) {
+  await page.setViewportSize({width:520,height:240});
+  for (const style of ["nova","vega"]) for (const mode of ["light","dark"]) {
+    const name = `browser-alert-layout-${style}-${mode}`;
+    await page.goto(`http://127.0.0.1:4185/?scene=alert-layout&style=${style}&mode=${mode}`,
+      {waitUntil:"networkidle"});
+    await page.getByTestId("layout-alert").waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const phases = {};
+    async function read(phase) {
+      phases[phase] = await page.getByTestId("layout-alert").evaluate(alert => {
+        const origin = alert.getBoundingClientRect();
+        const box = node => {
+          const r = node.getBoundingClientRect();
+          return [r.x-origin.x,r.y-origin.y,r.width,r.height];
+        };
+        const part = name => alert.querySelector(`[data-testid="layout-${name}"]`);
+        const action = part("action");
+        return {
+          origin: [origin.x,origin.y],
+          root: box(alert),
+          icon: box(part("icon")),
+          title: box(part("title")),
+          description: box(part("description")),
+          action: getComputedStyle(action).display === "none" ? null : box(action),
+          rightPadding: parseFloat(getComputedStyle(alert).paddingRight),
+          alignment: getComputedStyle(part("title")).textAlign,
+        };
+      });
+      return phases[phase];
+    }
+    const leading = style === "nova" ? 11 : 17;
+    const ltr = await read("ltr");
+    assert.equal(ltr.icon[0],leading);
+    assert.equal(ltr.title[0],style==="nova"?35:43);
+    await page.getByTestId("layout-direction").click();
+    await page.mouse.move(500,225);
+    const rtl = await read("rtl");
+    assert.equal(rtl.icon[0],383);
+    assert.equal(rtl.title[0],leading);
+    assert.equal(rtl.alignment,"left");
+    assert.deepEqual(rtl.action,ltr.action);
+    await page.screenshot({path:path.join(artifacts,`${name}-rtl.png`),animations:"disabled"});
+    await page.getByTestId("layout-undo").click();
+    assert.equal(await page.getByTestId("layout-status").textContent(),"Restored");
+
+    await page.getByTestId("layout-visibility").click();
+    const hidden = await read("hidden");
+    assert.equal(hidden.action,null);
+    assert.equal(hidden.rightPadding,72);
+    assert.deepEqual(hidden.title,rtl.title);
+    await page.getByTestId("layout-marker").click();
+    const unmarked = await read("unmarked");
+    assert.equal(unmarked.rightPadding,style==="nova"?10:16);
+    assert.equal(unmarked.title[2],style==="nova"?426:412);
+    await page.getByTestId("layout-custom").click();
+    assert.deepEqual(await read("custom"),hidden);
+    await page.getByTestId("layout-custom").click();
+    assert.deepEqual(await read("removed"),unmarked);
+    await fs.writeFile(path.join(artifacts,`${name}.json`),JSON.stringify(phases,null,2)+"\n");
+  }
 }
 
 async function captureAlertProse(page, artifacts) {

@@ -5,6 +5,7 @@ mod structure;
 mod text;
 use crate::{
     bindings::Bindings,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     part_index::Part,
     style::Style,
     theme::{Theme, alpha},
@@ -64,6 +65,8 @@ pub struct Alert {
     context: AlertContext,
     #[default(None)]
     structure: Option<Part<Alerts>>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl Alert {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -72,19 +75,26 @@ impl Alert {
         self.icon.visible(false);
         self.bindings.attach(ctx, id)?;
 
-        let structure = Part::new(
+        let mut structure = Part::<Alerts>::new(
             ctx,
             self.root.as_ref(),
             Kind::Root {
                 convenience_icon: self.icon.id(),
             },
         )?;
+        structure.verify_layout_inputs(ctx)?;
         let scope = self.context.clone();
-        structure
-            .bindings
-            .watch(&structure.facts(), move |has_icon| {
-                scope.set_authored_icon(has_icon)
-            });
+        structure.bindings.watch(&structure.facts(), move |facts| {
+            scope.set_structure(facts.authored_icon, facts.action);
+        });
+
+        let direction = use_layout_direction(ctx, self.root.as_ref())?;
+        let flow = direction.source();
+        self.root
+            .layout_direction(&structure.bindings.cell([flow.dependency()], move || {
+                flow.get_val().unwrap_or_default()
+            }));
+        self.direction = Some(direction);
 
         let foreground = self.context.foreground();
         ctx.provide_text_style(
@@ -119,6 +129,7 @@ impl Alert {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.structure.as_ref().unwrap().prepare(ctx)
     }
     pub fn context(&self) -> &AlertContext {

@@ -765,6 +765,12 @@ of the same element. Whole-window/node removal retires parts even when callers r
 Popup grouping stops at each actual Content portal, so logical nesting does not leak outer selectors.
 Family rules remain separate from common membership/cache ownership and from skin declarations.
 
+Alert opts its layout-owning structural part into the SDK's post-prepare input check. The part
+records the facts used by its preparation. After all dynamic children have committed, the shared
+index resolves the current facts and compares them to the recorded values. This matters when an
+intervening part already refreshed the index before the final check. A real change retries the
+same frame before layout and paint. Stable revisions reuse the existing cache.
+
 AlertDialog uses Dialog's actual controller, timeline and host. Presentation forces its effective
 modal/no-pointer-dismiss policy without rewriting application state; Action stays an ordinary
 Button and Cancel uses Close. The distinct native role reaches accessibility. Independent parts,

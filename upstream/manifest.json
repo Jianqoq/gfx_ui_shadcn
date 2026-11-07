@@ -188,7 +188,11 @@
         "docs/screenshots/browser-alert-prose-nova-light.png",
         "docs/screenshots/browser-alert-prose-vega-dark-hover.png",
         "docs/screenshots/native-alert-prose-nova-light.png",
-        "docs/screenshots/native-alert-prose-vega-dark-hover.png"
+        "docs/screenshots/native-alert-prose-vega-dark-hover.png",
+        "docs/screenshots/browser-alert-layout-nova-light-rtl.png",
+        "docs/screenshots/native-alert-layout-nova-light-rtl.png",
+        "docs/screenshots/browser-alert-layout-vega-dark-rtl.png",
+        "docs/screenshots/native-alert-layout-vega-dark-rtl.png"
       ],
       "status": "in_progress",
       "recipe_exports": []
