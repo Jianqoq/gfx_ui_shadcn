@@ -119,16 +119,15 @@ whitespace and icon-only layout, actual focus outlines and live padding and radi
 
 ## Ratio containers and keyboard hints
 
-AspectRatio and both Kbd exports now have native parts, nine semantic/layout/edge regressions and
-matching light/dark native/browser scenes. AspectRatio preserves arbitrary content and overflow,
-uses automatic sizing for invalid/degenerate ratios and derives either dimension without forcing
-full width. A 70-case standards-mode official capture records expected content minimums,
-percentage/intrinsic sizes, empty containers, both box models, overflow and Block/Flex/Grid parents.
-It is reference evidence, not a claim of native equality for every case. Official Taffy still has
-known sizing differences; they remain upstream limitations, without a maintained Taffy fork. Kbd
-covers compact labels/icons, grouping and tooltip-context colors without overriding row alignment.
-Both entries remain `in_progress`: intrinsic/min-content extremes, full arbitrary-content text
-inheritance and Kbd pointer-events:none across custom interactive descendants still need review.
+AspectRatio keeps arbitrary content and overflow on a single root. It supports automatic sizing
+for degenerate ratios, either dimension driving the other, both authored sizing boxes and a
+caller-overridable slot marker. The 70-case matrix agrees exactly with the stock Taffy tree. It
+contains 38 Chromium matches and 32 documented, accepted Taffy differences. AspectRatio is
+verified with those exceptions. [Source contract and matrix](aspect-ratio.md)
+
+Kbd covers compact labels/icons, grouping and tooltip-context colors without overriding row
+alignment. It remains in progress pending arbitrary-content text inheritance and
+pointer-events:none across custom interactive descendants.
 
 ![Native layout parts](screenshots/native-layout-parts.png)
 
@@ -157,9 +156,21 @@ application policy.
 The Nova and Vega light/dark comparison covers four sampled animation frames, direct child
 layout, an overlap, overflow and live inherited color. Across 112 layout boxes the largest
 difference was 0.000011px. Across 144 Skeleton surface and child samples the largest RGB delta
-was one. The manual review covered the actual shape, opacity and overflow. Skeleton is verified
-for the supported visual styles. Spinner remains in progress. Its ink centroid differed by
-at most 0.117px, and its narrow SVG's measured stroke coverage differed by up to 14.0%.
+was one. The manual review covered the actual shape, opacity and overflow.
+
+Spinner uses the pinned Lucide vector unchanged. The old native 0.25px flattening tolerance
+reduced its 10px stroke from 16.25px² to 15.04px² before rasterization. The renderer now
+limits SVG curve tolerance to 0.05px. The native pixel coverage is within 0.4% of the source
+outline across the sampled frames. Chromium's pixel coverage still differs by up to 7.3%,
+with at most a 0.127px shift in the stroke centroid. The remaining difference is in the
+rasterized edges. The reviewed shape, rotation center, stroke width, color and layout match
+the source. The renderer's GPU regression covers 10px, 16px and 32px across three DPI scales
+and three rotations on the retained and immediate paths.
+
+Chromium exposes a named, polite, atomic status with a one-second animation. Windows UI
+Automation reports `StatusBar`, `Loading` and `LiveSetting=Polite` with no focus or invoke
+action. The native accessibility mapping separately verifies the atomic flag. Skeleton and
+Spinner are verified for the supported Nova/Vega profiles.
 
 Run `node reference/capture-loading-composition.mjs`, then the release `loading_composition`
 example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
@@ -325,7 +336,7 @@ component to verified parity.
 | accordion | in_progress | src/accordion.rs | 7 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | in_progress | src/alert.rs | 2 | 16 |
-| aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
+| aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
 | badge | in_progress | src/badge.rs | 4 | 24 |
@@ -376,7 +387,7 @@ component to verified parity.
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | in_progress | src/slider.rs | 4 | 0 |
 | sonner | in_progress | src/sonner.rs | 5 | 9 |
-| spinner | in_progress | src/spinner.rs | 4 | 6 |
+| spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | in_progress | src/switch.rs | 3 | 3 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |

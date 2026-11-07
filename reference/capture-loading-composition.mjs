@@ -22,12 +22,29 @@ try {
     headless: true,
   });
   const page = await browser.newPage({ viewport: { width: 360, height: 220 }, deviceScaleFactor: 1 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Accessibility.enable");
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
       await page.goto(`http://127.0.0.1:4221/?scene=loading-composition&style=${style}&mode=${mode}`);
-      await page.getByRole("status", { name: "Loading" }).waitFor();
+      const spinner = page.getByRole("status", { name: "Loading" });
+      await spinner.waitFor();
+      const { root: documentNode } = await cdp.send("DOM.getDocument");
+      const { nodeId } = await cdp.send("DOM.querySelector", {
+        nodeId: documentNode.nodeId, selector: '[data-testid="spinner"]',
+      });
+      const { nodes: [status] } = await cdp.send("Accessibility.getPartialAXTree", {
+        nodeId, fetchRelatives: false,
+      });
+      const properties = Object.fromEntries(status.properties.map(({ name, value }) => [name, value.value]));
+      assert.equal(status.role.value, "status");
+      assert.equal(status.name.value, "Loading");
+      assert.equal(properties.live, "polite");
+      assert.equal(properties.atomic, true);
+      assert.notEqual(properties.focusable, true);
+      assert.equal(await spinner.evaluate(node => node.getAnimations()[0].effect.getTiming().duration), 1000);
       await page.evaluate(() => document.fonts.ready);
       const file = path.join(artifacts, `browser-loading-composition-${style}-${mode}`);
       const frames = [];
@@ -52,7 +69,6 @@ try {
         frames.push(frame);
         await page.screenshot({ path: `${file}-${pulse}.png` });
       }
-      const spinner = page.getByRole("status", { name: "Loading" });
       const ink = () => spinner.evaluate(node => getComputedStyle(node).stroke);
       assert.equal(await ink(), "rgb(37, 94, 195)");
       await page.getByTestId("recolor").click();

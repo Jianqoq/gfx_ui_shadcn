@@ -206,13 +206,17 @@
       ],
       "native_module": "src/aspect_ratio.rs",
       "semantic_tests": [
-        "tests/layout_parts.rs"
+        "tests/layout_parts.rs",
+        "aspect_ratio_publishes_its_source_slot_on_the_caller_root",
+        "examples/aspect_ratio_constraints.rs",
+        "reference/capture-aspect-ratio.mjs",
+        "tools/compare_aspect_ratio.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-layout-parts.png",
         "docs/screenshots/browser-layout-parts.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
@@ -2599,7 +2603,9 @@
         "tests/loading.rs",
         "loading_slot_markers_belong_to_the_actual_roots_and_allow_authored_overrides",
         "examples/loading.rs",
-        "examples/loading_composition.rs"
+        "examples/loading_composition.rs",
+        "reference/capture-loading-composition.mjs",
+        "tools/compare_loading_composition.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-loading.png",
@@ -2609,7 +2615,7 @@
         "docs/screenshots/native-loading-composition-vega-dark-1000.png",
         "docs/screenshots/browser-loading-composition-vega-dark-1000.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

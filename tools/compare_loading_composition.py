@@ -44,7 +44,7 @@ def colors(browser, native, boxes, name):
 
 
 def spinner_ink(pixel, center_x, center_y, ink):
-    # Compare paint direction and center without requiring the same SVG edge coverage algorithm.
+    # Recover foreground coverage from the observed color on the solid background.
     # The spinner viewport is 10px wide, so its inscribed vector fits left of the fixed sibling.
     cx, cy = int(center_x), int(center_y)
     background = pixel(cx - 8, cy)
@@ -60,13 +60,13 @@ def spinner_ink(pixel, center_x, center_y, ink):
             mass += alpha
             mx += alpha * x
             my += alpha * y
-    assert mass > 12.0
+    assert mass > 0.0, "the spinner did not paint"
     return mass, (mx / mass, my / mass)
 
 
 def compare():
     bounds = samples = color_delta = 0
-    geometry_delta = ink_shift = coverage_delta = 0.0
+    geometry_delta = ink_shift = coverage_delta = outline_delta = 0.0
     for style in ("nova", "vega"):
         for mode in ("light", "dark"):
             scene = f"loading-composition-{style}-{mode}"
@@ -89,6 +89,11 @@ def compare():
                 count, maximum = colors(original, rendered, expected["boxes"], (scene, phase))
                 samples += count
                 color_delta = max(color_delta, maximum)
+            # The pinned Loader2 path covers 288° at radius 9 with a 2-unit stroke and
+            # two semicircular caps. Raster edge differences may change individual pixels.
+            # The summed native coverage must preserve the SVG's actual stroke area.
+            width, height = browser[0]["boxes"]["spinner"][2:]
+            expected_ink = (math.radians(288) * 9 * 2 + math.pi) * (min(width, height) / 24) ** 2
             for phase, ink in [(p, INK) for p in FRAMES] + [("recolor", RECOLOR)]:
                 boxes = browser[FRAMES.index(phase)]["boxes"] if phase != "recolor" else browser[-1]["boxes"]
                 cx, cy = center(boxes["spinner"])
@@ -98,11 +103,14 @@ def compare():
                 )
                 shift = math.dist(browser_center, native_center)
                 assert shift <= 0.25, (scene, phase, browser_center, native_center)
+                error = abs(after - expected_ink) / expected_ink
+                assert error <= 0.02, (scene, phase, f"native ink {after:.3f} vs SVG area {expected_ink:.3f}")
                 ink_shift = max(ink_shift, shift)
+                outline_delta = max(outline_delta, error)
                 coverage_delta = max(coverage_delta, abs(before - after) / before)
     print(f"{bounds} boxes (max {geometry_delta:.6f}px), {samples} opacity samples (max RGB delta "
-          f"{color_delta}), Spinner ink centroid max {ink_shift:.3f}px and coverage delta "
-          f"{coverage_delta:.1%}")
+          f"{color_delta}), Spinner ink centroid max {ink_shift:.3f}px, coverage delta "
+          f"{coverage_delta:.1%} vs Chromium and {outline_delta:.1%} vs SVG geometry")
 
 
 if __name__ == "__main__":
