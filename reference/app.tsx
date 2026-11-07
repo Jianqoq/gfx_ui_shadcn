@@ -51,6 +51,7 @@ import { Input } from "./generated/components/input";
 import { Label } from "./generated/components/label";
 import { Textarea } from "./generated/components/textarea";
 import { Field, FieldLabel, FieldTitle, FieldDescription, FieldContent, FieldSet, FieldLegend, FieldGroup, FieldSeparator, FieldError } from "./generated/components/field";
+import { LoadingComposition } from "./loading-composition";
 import "./generated/reference.css";
 const vars = THEMES.find(t => t.name === "neutral")!.cssVars!;
 function theme(mode="light") { return Object.fromEntries(Object.entries(vars[mode]).map(([k,v]) => [`--${k}`, v])); }
@@ -333,6 +334,10 @@ const scenes: Record<string, () => React.ReactNode> = {
   "buttons": () => <Buttons/>,
   "layout": () => <LayoutParts/>,
   "loading": () => <Loading/>,
+  "loading-composition": () => {
+    const mode = parameters.get("mode") || "light";
+    return <LoadingComposition style={style} mode={mode} tokens={theme(mode)}/>;
+  },
   "inputs": () => <TextInputs/>,
   "field": () => <FieldFeedback/>,
   "fields": () => <Fields/>,

@@ -86,18 +86,23 @@ layout root causes. KbdGroup retains arbitrary hint children and supplies only g
 Kbd parses icon replacements before retiring old bindings; its tooltip colors use the official
 context selectors and remain reactive to theme changes. Arbitrary custom content remains caller-owned.
 
-Skeleton and Spinner share one reusable linear cycle per widget. Effective visibility events and
-`Theme.motion` determine whether it runs; hidden widgets and Instant policy cancel the timeline
-and reset the visual to its initial frame. Reconfiguration removes old timelines, and unmount
-retires the trigger. A real native-window acceptance test hides all loading nodes, waits for idle,
-changes motion while hidden, restores them and verifies that animation resumes. This tests the
-actual lifecycle; no-window semantic snapshots do not deliver window visibility events.
+Skeleton and Spinner retain one reusable cycle per actual root. Effective visibility and
+`Theme.motion` determine whether it runs. Hidden widgets and Instant policy cancel the timeline
+and reset the visual to its initial frame. Theme reconfiguration changes the input subscriptions
+without replacing the cycle or clearing caller-owned events and animations. Unmount retires
+the trigger. The real native-window lifecycle test verifies idle after hiding or disabling
+motion, then verifies resumption after showing and re-enabling it.
 
-Skeleton's two-second pulse applies cubic-bezier(.4,0,.6,1) separately to each half, matching the
-browser's 1/.75/.5/.75/1 opacity samples. The opacity scope includes arbitrary retained content.
-Spinner uses the official Lucide Loader2 vector and a one-second rotation of its inner SVG; its
-outer size and Status semantic bounds remain stable. Its icon tree is parsed once per configure,
-not per frame. Native Status/Alert live-region semantics come from the pinned gfx_ui revision.
+Skeleton's DynChildren is the surface and the direct parent of both runtime and statically
+declared children. Its two-second pulse applies cubic-bezier(.4,0,.6,1) separately to each half.
+The native opacity group composites overlaps before applying alpha, including content outside
+the layout box. The scope crosses component aliases so layout and paint agree on child ownership.
+
+Spinner uses the official Lucide Loader2 vector and Status semantics on one SVG root. The
+one-second rotation uses the center of its resolved layout, including a non-square viewport
+when flex layout shrinks it. Its vector source and animation survive reconfiguration. Native
+currentColor reads the nearest text-color declaration. A solid color is used directly, with theme
+foreground as the fallback. Rotation changes the presentation transform without rebuilding SVG paint or layout.
 
 The editing surfaces use gfx_ui's TextEditHandle, sharing its actual shaped buffer and selection.
 This separates text mutation/navigation from the shadcn skin and avoids cloning a second buffer

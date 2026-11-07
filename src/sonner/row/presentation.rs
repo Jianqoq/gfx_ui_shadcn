@@ -290,7 +290,7 @@ impl SonnerRow {
         };
         self.spinner
             .configure(ctx, &spinner_theme, Default::default())?;
-        self.spinner.icon.current_color(&ink);
+        self.spinner.root.current_color(&ink);
         Ok(())
     }
 }

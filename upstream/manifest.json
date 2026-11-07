@@ -2523,13 +2523,21 @@
       ],
       "native_module": "src/skeleton.rs",
       "semantic_tests": [
-        "tests/loading.rs"
+        "tests/loading.rs",
+        "loading_slot_markers_belong_to_the_actual_roots_and_allow_authored_overrides",
+        "examples/loading.rs",
+        "examples/loading_composition.rs",
+        "pulse_has_the_css_extrema_and_each_half_has_its_own_timing_function"
       ],
       "visual_captures": [
         "docs/screenshots/native-loading.png",
-        "docs/screenshots/browser-loading.png"
+        "docs/screenshots/browser-loading.png",
+        "docs/screenshots/native-loading-composition-nova-light-1000.png",
+        "docs/screenshots/browser-loading-composition-nova-light-1000.png",
+        "docs/screenshots/native-loading-composition-vega-dark-1000.png",
+        "docs/screenshots/browser-loading-composition-vega-dark-1000.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
@@ -2588,11 +2596,18 @@
       ],
       "native_module": "src/spinner.rs",
       "semantic_tests": [
-        "tests/loading.rs"
+        "tests/loading.rs",
+        "loading_slot_markers_belong_to_the_actual_roots_and_allow_authored_overrides",
+        "examples/loading.rs",
+        "examples/loading_composition.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-loading.png",
-        "docs/screenshots/browser-loading.png"
+        "docs/screenshots/browser-loading.png",
+        "docs/screenshots/native-loading-composition-nova-light-1000.png",
+        "docs/screenshots/browser-loading-composition-nova-light-1000.png",
+        "docs/screenshots/native-loading-composition-vega-dark-1000.png",
+        "docs/screenshots/browser-loading-composition-vega-dark-1000.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

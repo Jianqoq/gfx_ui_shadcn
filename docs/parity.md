@@ -136,13 +136,42 @@ inheritance and Kbd pointer-events:none across custom interactive descendants st
 
 ## Native loading indicators
 
-Skeleton and Spinner now have native implementations, arbitrary Skeleton content, semantic/edge
-regressions and a matching light/dark reference scene. The real-window test verifies idle after
-hiding or disabling motion and resumption after showing. Browser samples and native unit tests
-cover the pulse's per-half easing; Spinner rotates its vector without changing layout or reparsing
-SVG data every frame. Its native Status role announces a polite atomic message without focus.
-Both entries remain `in_progress`: full surrounding-color inheritance, overflowing Skeleton content during opacity grouping, and
-system motion-policy integration still need review; the final registry gate remains unchanged.
+Skeleton's DynChildren is the surface and direct layout root. Use `skeleton.root.handle()` for
+runtime children or declare static children under Skeleton. Style the layout via `root` and
+the paint via `root.surface_mut()` after configuring the theme. Both child forms share the
+same opacity group, including ordinary content beyond the box. An authored Button remains
+a separate Tab stop and responds to Space and click during the pulse. The default slot marker
+can be overridden, removed and restored through DataAttributes on that same root.
+
+Spinner's SVG and Status semantics occupy the same root. Use `spinner.root.current_color`
+for explicit paint. The default reads the nearest text color when it is solid and uses theme
+foreground as the fallback. The narrow-row test resolves a 10 × 16px box with an authored zero
+minimum width. The actual center stays fixed under rotation. The icon source is retained
+across themes and SVG paint stays cached across rotation frames.
+
+The native window lifecycle test verifies idle after hiding or explicitly setting Instant
+motion, and animation resumes after showing with motion enabled. The pinned CSS retains its
+decorative animation under Chromium's reduced-motion emulation. Instant is an explicit native
+application policy.
+
+The Nova and Vega light/dark comparison covers four sampled animation frames, direct child
+layout, an overlap, overflow and live inherited color. Across 112 layout boxes the largest
+difference was 0.000011px. Across 144 Skeleton surface and child samples the largest RGB delta
+was one. The manual review covered the actual shape, opacity and overflow. Skeleton is verified
+for the supported visual styles. Spinner remains in progress. Its ink centroid differed by
+at most 0.117px, and its narrow SVG's measured stroke coverage differed by up to 14.0%.
+
+Run `node reference/capture-loading-composition.mjs`, then the release `loading_composition`
+example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
+Compare with `python tools/compare_loading_composition.py`.
+
+![Native Nova light at half opacity](screenshots/native-loading-composition-nova-light-1000.png)
+
+![Official Nova light at half opacity](screenshots/browser-loading-composition-nova-light-1000.png)
+
+![Native Vega dark at half opacity](screenshots/native-loading-composition-vega-dark-1000.png)
+
+![Official Vega dark at half opacity](screenshots/browser-loading-composition-vega-dark-1000.png)
 
 ![Native loading indicators](screenshots/native-loading.png)
 
@@ -344,10 +373,10 @@ component to verified parity.
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | in_progress | src/sheet.rs | 8 | 97 |
 | sidebar | in_progress | src/sidebar.rs | 4 | 6 |
-| skeleton | in_progress | src/skeleton.rs | 1 | 2 |
+| skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | in_progress | src/slider.rs | 4 | 0 |
 | sonner | in_progress | src/sonner.rs | 5 | 9 |
-| spinner | in_progress | src/spinner.rs | 1 | 2 |
+| spinner | in_progress | src/spinner.rs | 4 | 6 |
 | switch | in_progress | src/switch.rs | 3 | 3 |
 | table | in_progress | src/table.rs | 3 | 8 |
 | tabs | in_progress | src/tabs.rs | 4 | 16 |
