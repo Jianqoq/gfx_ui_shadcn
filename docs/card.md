@@ -351,3 +351,51 @@ distinguish hidden elements from retained source-absent siblings.
 ![Official installed Card](screenshots/browser-cards-nova-composition.png)
 
 ![Native edge images and Vega shadow](screenshots/native-cards-vega-media.png)
+
+## Authored alignment inheritance
+
+Card, Title and Description previously installed physical left/right alignment as part of their
+direction fallback. Unlike the pinned source, that shadowed an authored parent text-align such
+as Center, Left or Right. Their recipes now preserve sparse native ancestor alignment and use
+logical Start only when none is declared. The native Text leaf resolves Start/End against its
+inherited alignment direction, so a nested LTR Card does not inherit a frozen outer right edge.
+The alignment direction does not override glyph bidi shaping. Header, Content, Action and
+Footer retain their existing declarations. Nearest local container styles and explicit Text setters
+keep priority. Clearing/replacing a parent style and changing the unscoped direction preserve the
+same Card and Text nodes. This fixes the cascade root cause; no typography offset, descendant
+mutation or Taffy modification is involved.
+
+The SDK's complete-style and currentColor readers share a cached native ancestry/lifetime protocol.
+These Card readers exclude their own owner to avoid self-feedback. Stable frames reuse sources and
+subscriptions; color-only changes do not change the resolved alignment or reshape text. The text
+recipe lives in its own module, separately from layout and surface decoration.
+
+Run the [native example](../examples/card_alignment.rs) with:
+
+```powershell
+cargo run --release --features dx12 --example card_alignment
+```
+
+Its physical controls change the authored parent's alignment and restore the RTL/LTR default.
+Five integration regressions cover both styles, both directions, physical alignments, live updates,
+default restoration, nearer/explicit overrides, nested opposite directions and unscoped Latin/Arabic
+text. The official source scene is generated from the
+same pinned installed components: run node reference/capture-card-alignment.mjs, capture the four
+native style/mode combinations, then python tools/compare_card_alignment.py docs/screenshots.
+The native fixture records buffer alignment/font size after child preparation, and the comparator
+checks final screenshot ink directly. It does not read uncommitted text geometry during preparation.
+
+The 24 retained source/native states match all 144 part boxes exactly and all 96 actual font sizes
+and alignment values. The 96 screenshot ink pairs differ by at most one physical pixel horizontally;
+glyph bearings/rasterization are not CSS line boxes. This does not claim glyph raster equivalence
+or exact variable-font optical widths. Card's broader remaining fidelity gates still apply.
+
+[Native centered composition](screenshots/native-card-alignment-nova-light-initial.png) ·
+[Official centered composition](screenshots/browser-card-alignment-nova-light-initial.png) ·
+[Native restored RTL default](screenshots/native-card-alignment-vega-dark-default_rtl.png) ·
+[Comparison report](screenshots/card-alignment-comparison.json).
+
+The final SDK revision also reruns the original 20 DX12 scenes: all 800 part boxes, 16 inline
+anchors, 144 live spacing boxes, 12 container-query boxes and 86 structural paint samples retain
+their official-source match (maximum box delta 0.028137px). The nested opposite-direction geometry
+is part of this existing source oracle, as well as the new direct text-alignment regression.

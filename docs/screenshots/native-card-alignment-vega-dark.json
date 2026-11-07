@@ -1,0 +1,637 @@
+{
+  "capture_completed": true,
+  "mode": "dark",
+  "phases": [
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 184.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 48.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 96.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 212.0
+          },
+          "id": "footer"
+        }
+      ],
+      "phase": "initial",
+      "rows": [
+        {
+          "align": "center",
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "font_size": 16.0,
+          "part": "title"
+        },
+        {
+          "align": "center",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "font_size": 14.0,
+          "part": "description"
+        },
+        {
+          "align": "center",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 168.0
+          },
+          "font_size": 14.0,
+          "part": "content"
+        },
+        {
+          "align": "center",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 212.0
+          },
+          "font_size": 14.0,
+          "part": "footer"
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 184.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 48.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 96.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 212.0
+          },
+          "id": "footer"
+        }
+      ],
+      "phase": "left",
+      "rows": [
+        {
+          "align": "left",
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "font_size": 16.0,
+          "part": "title"
+        },
+        {
+          "align": "left",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "font_size": 14.0,
+          "part": "description"
+        },
+        {
+          "align": "left",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 168.0
+          },
+          "font_size": 14.0,
+          "part": "content"
+        },
+        {
+          "align": "left",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 212.0
+          },
+          "font_size": 14.0,
+          "part": "footer"
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 184.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 48.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 96.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 212.0
+          },
+          "id": "footer"
+        }
+      ],
+      "phase": "right",
+      "rows": [
+        {
+          "align": "right",
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "font_size": 16.0,
+          "part": "title"
+        },
+        {
+          "align": "right",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "font_size": 14.0,
+          "part": "description"
+        },
+        {
+          "align": "right",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 168.0
+          },
+          "font_size": 14.0,
+          "part": "content"
+        },
+        {
+          "align": "right",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 212.0
+          },
+          "font_size": 14.0,
+          "part": "footer"
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 184.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 48.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 96.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 212.0
+          },
+          "id": "footer"
+        }
+      ],
+      "phase": "center",
+      "rows": [
+        {
+          "align": "center",
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "font_size": 16.0,
+          "part": "title"
+        },
+        {
+          "align": "center",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "font_size": 14.0,
+          "part": "description"
+        },
+        {
+          "align": "center",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 168.0
+          },
+          "font_size": 14.0,
+          "part": "content"
+        },
+        {
+          "align": "center",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 212.0
+          },
+          "font_size": 14.0,
+          "part": "footer"
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 184.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 48.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 96.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 212.0
+          },
+          "id": "footer"
+        }
+      ],
+      "phase": "default_rtl",
+      "rows": [
+        {
+          "align": "right",
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "font_size": 16.0,
+          "part": "title"
+        },
+        {
+          "align": "right",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "font_size": 14.0,
+          "part": "description"
+        },
+        {
+          "align": "right",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 168.0
+          },
+          "font_size": 14.0,
+          "part": "content"
+        },
+        {
+          "align": "right",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 212.0
+          },
+          "font_size": 14.0,
+          "part": "footer"
+        }
+      ]
+    },
+    {
+      "boxes": [
+        {
+          "box": {
+            "height": 184.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "card"
+        },
+        {
+          "box": {
+            "height": 48.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 96.0
+          },
+          "id": "header"
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "id": "title"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "id": "description"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 168.0
+          },
+          "id": "content"
+        },
+        {
+          "box": {
+            "height": 20.0,
+            "width": 432.0,
+            "x": 24.0,
+            "y": 212.0
+          },
+          "id": "footer"
+        }
+      ],
+      "phase": "default_ltr",
+      "rows": [
+        {
+          "align": "left",
+          "box": {
+            "height": 24.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 96.0
+          },
+          "font_size": 16.0,
+          "part": "title"
+        },
+        {
+          "align": "left",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 124.0
+          },
+          "font_size": 14.0,
+          "part": "description"
+        },
+        {
+          "align": "left",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 168.0
+          },
+          "font_size": 14.0,
+          "part": "content"
+        },
+        {
+          "align": "left",
+          "box": {
+            "height": 20.0,
+            "width": 384.0,
+            "x": 48.0,
+            "y": 212.0
+          },
+          "font_size": 14.0,
+          "part": "footer"
+        }
+      ]
+    }
+  ],
+  "style": "vega"
+}

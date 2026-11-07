@@ -1104,3 +1104,10 @@ available. A control configured before any viewport defers only its initial resp
 the first real size is available in preparation, before child text measurement. Do not compensate
 for the missing seed with font offsets or a default guessed viewport. See label.md for root causes,
 source/native evidence, focused regressions and remaining platform/name gates.
+
+Card's native text declarations preserve an authored ancestor alignment before using logical Start.
+The actual Text leaf resolves its inherited alignment direction; nested RTL/LTR scopes therefore
+keep logical edges rather than inheriting a frozen physical left/right fallback. Full-style and
+currentColor projections share the SDK's native cached ancestry
+protocol; Card does not reimplement a cascade or traverse caller-owned Text children. See card.md
+for live-update/override regressions and the retained actual-window/browser alignment comparison.

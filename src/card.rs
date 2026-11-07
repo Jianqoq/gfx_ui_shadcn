@@ -13,6 +13,7 @@ mod skin;
 mod spacing_tests;
 #[cfg(test)]
 mod tests;
+mod typography;
 /// Native text children for mixed inline content and literal source text.
 pub use crate::prose::{InlineText, TextNode};
 use crate::theme::Theme;

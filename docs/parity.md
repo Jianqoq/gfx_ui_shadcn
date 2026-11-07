@@ -381,7 +381,7 @@ component to verified parity.
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
 | button | in_progress | src/button.rs | 12 | 23 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
-| card | in_progress | src/card.rs | 25 | 52 |
+| card | in_progress | src/card.rs | 27 | 106 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
 | chart | in_progress | src/chart.rs | 8 | 7 |
 | checkbox | in_progress | src/checkbox.rs | 3 | 3 |
@@ -1233,3 +1233,10 @@ Calendar and CalendarDayButton use retained civil-date grids, native Button and 
 The Windows and Chromium reference runs cover selection modes, keyboard focus, bounded navigation,
 responsive month flow, RTL and actual dropdown options. The current coverage and differences
 are recorded in [Calendar](calendar.md). The calendar entry remains `in_progress`.
+
+Card alignment inheritance now preserves authored Center/Left/Right across both directions,
+live source changes, default restoration, nested opposite directions and local/explicit overrides.
+Logical Start resolves at the native Text leaf. The cached native style
+reader excludes its own declaration. Four real DX12/browser theme profiles cover 24 retained
+states, 144 matching part boxes and 96 font/alignment/ink pairs (at most one pixel ink delta).
+Broader Card content/text-fallback gates remain in progress; see card.md.

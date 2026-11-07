@@ -1,18 +1,16 @@
 use super::context::{CardPart, Kind, Part};
 use crate::{
-    layout_direction::LayoutDirection,
     style::Style,
-    theme::{FONT_FAMILY, Theme, alpha},
+    theme::{Theme, alpha},
 };
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget},
+    build::BuildContext,
     elements::DynChildren,
     layout::StyleExt,
     lib::taffy::{self, GridPlacement, GridTemplateComponent, Line},
     prelude::*,
     props::{BorderRadius, BorderWidths, RectShadow},
-    text::{TextAlign, TextStyle, TextWeight},
 };
 fn track(fraction: bool) -> GridTemplateComponent<String> {
     GridTemplateComponent::Single(taffy::TrackSizingFunction {
@@ -236,59 +234,7 @@ pub(super) fn install(
             bindings.value([t.dependency()], move || Brush::Solid(t.get_val().border)),
         );
     }
-    match kind {
-        Kind::Card | Kind::Description => {
-            let t = theme.tokens.clone();
-            let source = bindings.value([t.dependency(), flow.dependency()], move || TextStyle {
-                font_size: Some(14.0),
-                line_height: Some(20.0),
-                align: start_alignment(flow.get_val()),
-                color: Some(Brush::Solid(if kind == Kind::Card {
-                    t.get_val().card_foreground
-                } else {
-                    t.get_val().muted_foreground
-                })),
-                ..Default::default()
-            });
-            ctx.provide_text_style(root.id(), source)?;
-        }
-        Kind::Title => {
-            let style = theme.style.clone();
-            let facts = part.facts();
-            let source = bindings.value(
-                [style.dependency(), facts.dependency(), flow.dependency()],
-                move || {
-                    let size = if facts.get_val().small { 14.0 } else { 16.0 };
-                    TextStyle {
-                        family: Some(FONT_FAMILY),
-                        font_size: Some(size),
-                        line_height: Some(
-                            size * if style.get_val() == Style::Nova {
-                                1.375
-                            } else {
-                                1.5
-                            },
-                        ),
-                        weight: Some(TextWeight::MEDIUM),
-                        align: start_alignment(flow.get_val()),
-                        ..Default::default()
-                    }
-                },
-            );
-            ctx.provide_text_style(root.id(), source)?;
-        }
-        // These parts inherit the Card's text defaults and may already own an authored
-        // TextStyle declaration. Installing a second source here would replace it.
-        _ => {}
-    }
-    Ok(())
-}
-
-fn start_alignment(direction: Option<LayoutDirection>) -> Option<TextAlign> {
-    direction.map(|direction| match direction {
-        LayoutDirection::Ltr => TextAlign::Left,
-        LayoutDirection::Rtl => TextAlign::Right,
-    })
+    super::typography::install(ctx, root, node, theme)
 }
 
 fn spacing(part: &Part) -> gfx_ui::var::DerivedCell<taffy::LengthPercentage> {

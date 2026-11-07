@@ -9,6 +9,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
+    text::{TextStyle, TextStyleReading, TextStyleScope},
     var::{DerivedCell, State, StateCell},
 };
 use std::collections::{HashMap, HashSet};
@@ -165,6 +166,7 @@ pub(super) struct CardPart {
     attributes: Provider,
     layout: LayoutDirectionReading,
     header: Option<HeaderContainer>,
+    inherited_text: Option<TextStyleReading>,
 }
 
 impl CardPart {
@@ -185,6 +187,9 @@ impl CardPart {
         }
         attributes.bind(ctx, &State::new(values))?;
         let layout = use_layout_direction(ctx, root)?;
+        let inherited_text = matches!(kind, Kind::Card | Kind::Title | Kind::Description)
+            .then(|| ctx.text_style_reader(root.id(), TextStyleScope::Ancestors))
+            .transpose()?;
         let header = (kind == Kind::Header)
             .then(|| HeaderContainer::new(ctx, root))
             .transpose()?;
@@ -193,16 +198,27 @@ impl CardPart {
             attributes,
             layout,
             header,
+            inherited_text,
         })
     }
 
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.part.prepare(ctx)?;
         self.layout.prepare(ctx)?;
+        if let Some(inherited) = &self.inherited_text {
+            inherited.prepare(ctx)?;
+        }
         if let Some(header) = &self.header {
             header.prepare(ctx)?;
         }
         Ok(())
+    }
+
+    pub fn inherited_text(&self) -> State<TextStyle> {
+        self.inherited_text
+            .as_ref()
+            .expect("text-bearing Card part")
+            .source()
     }
 
     pub fn layout_direction(&self) -> StateCell<Option<LayoutDirection>> {

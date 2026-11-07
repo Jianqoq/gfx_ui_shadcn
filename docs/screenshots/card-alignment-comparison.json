@@ -1,0 +1,12 @@
+{
+  "profiles": 4,
+  "retained_phases": 24,
+  "part_boxes": 144,
+  "actual_ink_pairs": 96,
+  "max_box_delta": 0.0,
+  "max_ink_alignment_error": 1.0,
+  "max_ink_position_delta": 1,
+  "reference_sha256": "f7e0461e1d4eb28bf476f98bc12cde81f450891a139ee74416a5b6ce8ea8a568",
+  "scope": "Physical Left/Center/Right inheritance, live default restoration, actual font size, screenshot ink placement and retained Card identity.",
+  "not_claimed": "Glyph raster equivalence, exact optical font widths or other unfinished Card fidelity gates."
+}
