@@ -92,6 +92,8 @@ fn colors(t: Tokens, interaction: Interaction, checked: bool, invalid: bool) -> 
 }
 impl Switch {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.model = Some(checkable::Model::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }

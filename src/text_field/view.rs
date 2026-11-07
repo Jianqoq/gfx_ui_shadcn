@@ -93,7 +93,7 @@ pub struct TextControl {
     #[child]
     #[overlay]
     ring: Rect,
-    // The focus ring is an overlay hit layer; the resize target must stay in front of it.
+    // The resize affordance stays visually above focus paint and editor content.
     #[child]
     #[overlay]
     pub resize: Svg,
@@ -132,6 +132,13 @@ impl TextControl {
         self.group = Some(item);
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        // The input owns its value/selection; placeholders and caret paint are not DOM text.
+        ctx.provide_text_selection_host(
+            self.root.id(),
+            Some(gfx_ui::elements::TextSelectionHost::Isolate),
+        )?;
         self.window = Some(ctx.tree.scope().clone());
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.part = Some(crate::input_group_context::Part::new(

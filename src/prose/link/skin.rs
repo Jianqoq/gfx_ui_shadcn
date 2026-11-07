@@ -11,6 +11,8 @@ use gfx_ui::{
 };
 impl TextLink {
     pub(super) fn initialize_skin(&mut self) {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.root
             .color(Color::TRANSPARENT)
             .min_width(px(0.0))

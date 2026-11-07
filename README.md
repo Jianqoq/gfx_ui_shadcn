@@ -91,6 +91,9 @@ Native Chart composition, with grouped and stacked bars, lines, areas, pies, rad
 
 Application-owned Button styles can override colors and layout through a Rust type, with independent live paint and geometry dependencies. [Custom Button styles](docs/button-style.md)
 
+A root-owned native document automatically shares ordinary Text ranges across components,
+while preserving editor and command ownership. [Document selection](docs/document-selection.md)
+
 Native AlertDialog confirmation policies and responsive parts: [Alert Dialog](docs/alert-dialog.md).
 
 Root-cause fixes and actual comparison images for native UI text: [Text clarity](docs/text-clarity.md).

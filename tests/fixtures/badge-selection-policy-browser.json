@@ -247,6 +247,138 @@
         },
         {
           "request": {
+            "id": "button-ancestor-text",
+            "label": "custom-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none",
+            "label": "custom-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none-child-text",
+            "label": "custom-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-text-host-none",
+            "label": "custom-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "link-ancestor-text",
+            "label": "link-default-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "A",
+          "role": null,
+          "href": "#default",
+          "draggable": true,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "default",
+          "selected": "",
+          "programmatic": "default"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none",
+            "label": "plain-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none-child-text",
+            "label": "plain-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Verified",
+          "selected": "Verified",
+          "programmatic": "Verified"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-text-host-none",
+            "label": "plain-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
             "id": "draggable-span",
             "label": "plain-label",
             "draggable": true
@@ -535,6 +667,138 @@
           "hostSelect": "none",
           "childSelect": "none",
           "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "button-ancestor-text",
+            "label": "custom-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none",
+            "label": "custom-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none-child-text",
+            "label": "custom-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-text-host-none",
+            "label": "custom-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "link-ancestor-text",
+            "label": "link-default-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "A",
+          "role": null,
+          "href": "#default",
+          "draggable": true,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "default",
+          "selected": "",
+          "programmatic": "default"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none",
+            "label": "plain-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none-child-text",
+            "label": "plain-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Verified",
+          "selected": "Verified",
+          "programmatic": "Verified"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-text-host-none",
+            "label": "plain-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
           "selected": "",
           "programmatic": ""
         },
@@ -833,6 +1097,138 @@
         },
         {
           "request": {
+            "id": "button-ancestor-text",
+            "label": "custom-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none",
+            "label": "custom-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none-child-text",
+            "label": "custom-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-text-host-none",
+            "label": "custom-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "link-ancestor-text",
+            "label": "link-default-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "A",
+          "role": null,
+          "href": "#default",
+          "draggable": true,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "default",
+          "selected": "",
+          "programmatic": "default"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none",
+            "label": "plain-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none-child-text",
+            "label": "plain-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Verified",
+          "selected": "Verified",
+          "programmatic": "Verified"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-text-host-none",
+            "label": "plain-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
             "id": "draggable-span",
             "label": "plain-label",
             "draggable": true
@@ -1121,6 +1517,138 @@
           "hostSelect": "none",
           "childSelect": "none",
           "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "button-ancestor-text",
+            "label": "custom-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none",
+            "label": "custom-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "button-ancestor-none-child-text",
+            "label": "custom-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Custom button",
+          "selected": "Custom button",
+          "programmatic": "Custom button"
+        },
+        {
+          "request": {
+            "id": "button-ancestor-text-host-none",
+            "label": "custom-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "BUTTON",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Custom button",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "link-ancestor-text",
+            "label": "link-default-label",
+            "ancestorSelect": "text"
+          },
+          "tag": "A",
+          "role": null,
+          "href": "#default",
+          "draggable": true,
+          "hostSelect": "text",
+          "childSelect": "text",
+          "text": "default",
+          "selected": "",
+          "programmatic": "default"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none",
+            "label": "plain-label",
+            "ancestorSelect": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
+          "selected": "",
+          "programmatic": ""
+        },
+        {
+          "request": {
+            "id": "span-ancestor-none-child-text",
+            "label": "plain-label",
+            "ancestorSelect": "none",
+            "childSelect": "text"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "text",
+          "text": "Verified",
+          "selected": "Verified",
+          "programmatic": "Verified"
+        },
+        {
+          "request": {
+            "id": "span-ancestor-text-host-none",
+            "label": "plain-label",
+            "ancestorSelect": "text",
+            "select": "none"
+          },
+          "tag": "SPAN",
+          "role": null,
+          "href": null,
+          "draggable": false,
+          "hostSelect": "none",
+          "childSelect": "none",
+          "text": "Verified",
           "selected": "",
           "programmatic": ""
         },

@@ -301,7 +301,8 @@
         "badge_variant_recipes_match_browser_hover_invalid_and_focus_colors",
         "badge_render_geometry_and_semantics_match_the_installed_reference",
         "tests/badge_selection_model.rs",
-        "examples/badge_selection_commands.rs"
+        "examples/badge_selection_commands.rs",
+        "tests/document_selection.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-badges-nova-light.png",
@@ -349,7 +350,11 @@
         "docs/screenshots/native-badge-selection-drag-nova-light.png",
         "docs/screenshots/native-badge-selection-drag-nova-dark.png",
         "docs/screenshots/native-badge-selection-drag-vega-light.png",
-        "docs/screenshots/native-badge-selection-drag-vega-dark.png"
+        "docs/screenshots/native-badge-selection-drag-vega-dark.png",
+        "docs/screenshots/native-badge-selection-policy-nova-light.png",
+        "docs/screenshots/native-badge-selection-policy-nova-dark.png",
+        "docs/screenshots/native-badge-selection-policy-vega-light.png",
+        "docs/screenshots/native-badge-selection-policy-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": [
@@ -525,7 +530,9 @@
         "src/button/shadow.rs",
         "examples/button_shadows.rs",
         "tests/button_style.rs",
-        "tests/button_style_geometry.rs"
+        "tests/button_style_geometry.rs",
+        "tests/document_selection.rs",
+        "examples/badge_selection_commands.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-foundation.png",
@@ -546,7 +553,11 @@
         "docs/screenshots/browser-button-shadows-active-vega.png",
         "docs/screenshots/native-button-style-idle.png",
         "docs/screenshots/native-button-style-hover.png",
-        "docs/screenshots/native-button-style-roomy.png"
+        "docs/screenshots/native-button-style-roomy.png",
+        "docs/screenshots/native-badge-selection-policy-nova-light.png",
+        "docs/screenshots/native-badge-selection-policy-nova-dark.png",
+        "docs/screenshots/native-badge-selection-policy-vega-light.png",
+        "docs/screenshots/native-badge-selection-policy-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": [
@@ -1333,7 +1344,8 @@
         "src/field/label/tests.rs",
         "src/label/link.rs",
         "examples/fields.rs",
-        "tests/typography.rs"
+        "tests/typography.rs",
+        "tests/document_label_policy.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-field-feedback.png",
@@ -1347,7 +1359,8 @@
         "docs/screenshots/browser-fields.png",
         "docs/screenshots/browser-fields-disabled.png",
         "docs/screenshots/browser-fields-narrow.png",
-        "docs/screenshots/browser-fields-vega.png"
+        "docs/screenshots/browser-fields-vega.png",
+        "tests/fixtures/document-label-selection-browser.json"
       ],
       "status": "in_progress",
       "implemented_exports": [
@@ -1584,7 +1597,8 @@
       "semantic_tests": [
         "tests/labels.rs",
         "src/label/link.rs",
-        "examples/labels.rs"
+        "examples/labels.rs",
+        "tests/document_label_policy.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-labels.png",
@@ -1592,7 +1606,8 @@
         "docs/screenshots/native-labels-vega.png",
         "docs/screenshots/browser-labels.png",
         "docs/screenshots/browser-labels-enabled.png",
-        "docs/screenshots/browser-labels-vega.png"
+        "docs/screenshots/browser-labels-vega.png",
+        "tests/fixtures/document-label-selection-browser.json"
       ],
       "status": "in_progress",
       "implemented_exports": [

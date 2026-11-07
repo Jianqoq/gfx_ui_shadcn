@@ -120,8 +120,10 @@ state, unwrapped clipping, in-flow Link decoration with originating color, anony
 whitespace and icon-only layout, actual focus outlines and live padding and radius transitions.
 [Badge evidence and remaining work](badge.md)
 The native document model now accepts real cross-buffer drags and Shift-click while preserving
-input command ownership. A 72-case source policy oracle separates pointer initiation from
-programmatic selection; automatic membership, host policy and selection foreground remain open.
+input command ownership. A 104-case source policy oracle separates pointer initiation from
+programmatic selection. One root-owned native document automatically admits prepared text,
+resolves inherited host policy and fences Input pseudo-content. Selection foreground, general
+whitespace starts, atomic All and portal integration remain open. [Document selection](document-selection.md).
 
 ## Ratio containers and keyboard hints
 
@@ -308,7 +310,11 @@ Label remains `in_progress`: full arbitrary-content style inheritance/overflow, 
 composition, implicit target ordering after arbitrary retained topology reorders, exact pointer-down
 focus timing and stationary-pointer cursor updates still require work or verification. Explicit
 ordered multi-label relationships remain available through the renderer API; they are not a claim
-that the complete HTML label/form association behavior has been ported. Font rasterization remains
+that the complete HTML label/form association behavior has been ported. The common LabelLink mount
+now publishes the source Label's select-none recipe for both Label and FieldLabel, while retaining
+explicit caller overrides through reconfiguration. Three document regressions include 48 actual
+source programmatic ranges. The associated-label child override's pointer/focus interaction still
+requires integration; membership parity does not imply pointer parity. Font rasterization remains
 part of the full native/browser parity review.
 
 ![Native labels](screenshots/native-labels.png)
@@ -348,11 +354,11 @@ component to verified parity.
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
-| badge | in_progress | src/badge.rs | 8 | 46 |
+| badge | in_progress | src/badge.rs | 9 | 50 |
 | breadcrumb | in_progress | src/breadcrumb.rs | 7 | 64 |
 | bubble | in_progress | src/bubble.rs | 3 | 8 |
 | button-group | in_progress | src/button_group.rs | 2 | 7 |
-| button | in_progress | src/button.rs | 10 | 19 |
+| button | in_progress | src/button.rs | 12 | 23 |
 | calendar | in_progress | src/calendar.rs | 5 | 11 |
 | card | in_progress | src/card.rs | 25 | 52 |
 | carousel | in_progress | src/carousel.rs | 4 | 8 |
@@ -368,14 +374,14 @@ component to verified parity.
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
 | dropdown-menu | in_progress | src/dropdown_menu.rs | 5 | 8 |
 | empty | in_progress | src/empty.rs | 6 | 6 |
-| field | in_progress | src/field.rs | 7 | 12 |
+| field | in_progress | src/field.rs | 8 | 13 |
 | hover-card | in_progress | src/hover_card.rs | 4 | 8 |
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 3 | 4 |
 | item | in_progress | src/item.rs | 18 | 15 |
 | kbd | verified | src/kbd.rs | 2 | 26 |
-| label | in_progress | src/label.rs | 3 | 6 |
+| label | in_progress | src/label.rs | 4 | 7 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
 | menubar | in_progress | src/menubar.rs | 5 | 24 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |

@@ -26,6 +26,15 @@ impl LabelLink {
         ctx: &mut BuildContext,
         id: ElementId,
     ) -> gfx_ui::errors::Result<()> {
+        // Both source Label roots carry select-none. Publish it once at mount so normal
+        // reconfiguration cannot erase an explicit caller override on the root or child.
+        ctx.provide_text_selection_style(
+            id,
+            gfx_ui::elements::TextSelectionStyle {
+                user_select: Some(gfx_ui::elements::TextUserSelect::None),
+                ..Default::default()
+            },
+        )?;
         self.label.set(Some(id));
         let link = self.clone();
         ctx.on_unmount(id, move |_| {

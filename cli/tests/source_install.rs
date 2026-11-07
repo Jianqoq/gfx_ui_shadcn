@@ -205,7 +205,7 @@ struct NativeSplit {
     #[child] divider: ResizableHandle,
     #[child] right: ResizablePanel,
 }
-use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::px};
+use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::{px, flex_row}};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
 use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
 #[component(hierarchy:root {form {input otp}})]
@@ -437,9 +437,26 @@ fn verify_palette(ctx: &mut BuildContext, theme: &Theme) {
     assert!(snapshot.nodes.iter().any(|node| node.role == gfx_ui::semantics::SemanticRole::EditableComboBox
         && node.expanded == Some(true) && node.active_descendant.is_some()));
 }
+fn verify_document(ctx: &mut BuildContext, theme: &Theme) {
+    let mut root = gfx_ui::elements::DynChildren::build(ctx).unwrap();
+    root.width(px(320.)).height(px(80.)).flex_direction(flex_row());
+    let document = gfx_ui::elements::TextSelectionDocument::new(ctx, root.as_ref()).unwrap();
+    for label in ["One", "Two"] {
+        let theme=theme.clone();
+        root.handle().push_with::<Button,_>(move |button,ctx| {
+            button.configure(ctx,&theme,ButtonProps {label,..Default::default()},ButtonEvents::default())
+        }).unwrap();
+    }
+    settled_semantic_snapshot(root.as_mut(),ctx,(320.,80.)).unwrap();
+    document.selection().select_all().unwrap();
+    assert_eq!(document.selection().selected_text().as_deref(),Some("One\nTwo"));
+    ctx.remove(root.id()).unwrap();
+    assert!(!document.is_alive());
+}
 fn main() {
     let popup = with_build_context(|ctx| {
         let theme = Theme::default();
+        verify_document(ctx, &theme);
         verify_transcript(ctx, &theme);
         verify_palette(ctx, &theme);
         verify_trace(ctx, &theme);

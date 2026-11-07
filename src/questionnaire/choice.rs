@@ -138,6 +138,8 @@ pub struct QuestionnaireChoice {
 }
 impl QuestionnaireChoice {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.descriptions = Some(Rc::new(DescriptionScope {
             owner: Owner::new(ctx, self.root.as_ref(), "QuestionnaireChoice")?,
             members: RefCell::default(),

@@ -1,8 +1,6 @@
 //! Shared Badge selection using real prepared text buffers and owner-scoped pointer input.
 #[path = "badge_selection_commands/capture.rs"]
 mod capture;
-#[path = "badge_selection_commands/pointer.rs"]
-mod pointer;
 #[path = "badge_selection_commands/scene.rs"]
 mod scene;
 
@@ -21,8 +19,8 @@ struct Demo {
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Shared Badge selection".into(),
-        width: 400,
-        height: 180,
+        width: 640,
+        height: 220,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,

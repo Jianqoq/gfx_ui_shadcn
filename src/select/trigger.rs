@@ -73,6 +73,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = Surface::build(ctx)?;
+        inner
+            .ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Trigger")?;
         let fieldset = crate::fieldset::Reading::new(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();

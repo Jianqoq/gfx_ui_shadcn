@@ -103,6 +103,7 @@ impl TextLink {
             )
             .into());
         }
+        ctx.validate_owner(self.id())?;
         self.bindings.clear();
         self.root.drop_events(ctx)?;
         self.context = context.cloned();
@@ -150,6 +151,10 @@ impl TextLink {
             .interaction_handle()
             .set_activation_target(actionable);
         self.root.interaction_handle().set_focus_target(actionable);
+        ctx.provide_text_selection_host(
+            self.id(),
+            actionable.then_some(gfx_ui::elements::TextSelectionHost::Link),
+        )?;
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {

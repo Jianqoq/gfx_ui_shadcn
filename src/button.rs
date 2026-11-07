@@ -95,6 +95,13 @@ pub struct Button {
 }
 impl Button {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        // A CSS focus ring has no hit node; keep glyphs and the real button as input targets.
+        self.ring
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        ctx.provide_text_selection_host(
+            self.root.id(),
+            Some(gfx_ui::elements::TextSelectionHost::Button),
+        )?;
         self.availability = Some(crate::fieldset::Reading::new(ctx, self.root.as_ref())?);
         self.data = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.input_group = Some(crate::input_group_context::Part::new(

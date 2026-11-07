@@ -133,9 +133,9 @@ reparenting.
 
 The verification covers the default installed themes on Windows. The dedicated four-profile
 selection oracle confirms dragging across passive spans and anchor placeholders selects text;
-linked anchors and buttons retain their native drag behavior. The shared native range model now
-matches the extracted text. Default input registration and selection-paint parity remain open,
-alongside broader typography and complex inline formatting.
+linked anchors and buttons retain their native drag behavior. A root-owned native document now
+automatically admits prepared text and applies inherited None/Text and actual host policy.
+Selected-glyph foreground parity remains open, alongside broader typography and complex inline formatting.
 
 ## Shared selection model checkpoint
 
@@ -158,8 +158,9 @@ leaf writes so a reentrant clear cannot leave a superseded disjoint highlight be
 unrelated member does not collapse/reselect retained text. This is shared selection infrastructure,
 not a Badge-specific copy buffer or a temporary drawing workaround.
 
-Default pointer selection registration, native selection policy inherited through rendered hosts,
-selection-paint comparison and the broader formatting review remain open. Badge is still in progress.
+The native document now owns ordinary pointer registration and inherited selection policy for
+prepared Text, Button, TextLink and isolated editors. Selected-glyph foreground, general
+whitespace targeting and the broader formatting review remain open. Badge is still in progress.
 
 ## Shared selection commands checkpoint
 
@@ -180,8 +181,9 @@ The [native command example](../examples/badge_selection_commands.rs) runs real 
 drags, Shift-click, keyboard and clipboard operations in Nova/Vega light/dark. Forward and reverse
 drags cross the actual prepared Badge labels; Shift keeps the original document anchor. Labels
 remain unfocusable. Input commands retain priority, a collapsed input blocks stale document copy,
-and clearing the document disables Copy. The scenario restores the prior text clipboard. Static
-labels reconcile once after native preparation; caret animation does not scan source content.
+and clearing the document disables Copy. The scenario restores the prior text clipboard.
+Ordinary labels join the root-owned TextSelectionDocument automatically. Stable preparation
+reuses membership revisions; a changed label reconciles its own native range without a source scan.
 
 The shared SDK transaction also preserves word/line granularity across buffers. Semantic
 regressions cover reentrant cancellation, superseded ranges, invalid hits and custom word callbacks
@@ -191,7 +193,7 @@ shared input/state ownership, not a Badge-local drag implementation.
 
 ## Rendered-host selection policy oracle
 
-The [policy capture](../reference/capture-badge-selection-policy.mjs) tests 18 caller-authored host
+The [policy capture](../reference/capture-badge-selection-policy.mjs) tests 26 caller-authored host
 cases in all four source profiles. It records both actual pointer selection and programmatic
 Selection ranges; those are different capabilities.
 
@@ -200,7 +202,7 @@ Selection ranges; those are different capabilities.
 | Span, including a span with role=button | Selects text | Selects text |
 | Anchor without href | Selects text | Selects text |
 | Linked anchor | Requires Alt, even with draggable=false or user-select:text | Selects text |
-| Button | Requires explicit user-select:text on the host or child | Selects text |
+| Button | Requires explicit user-select:text, including an inherited declaration | Selects text |
 | user-select:none without a child override | Excluded | Excluded |
 | Span with user-select:none; child user-select:text | Selects text | Selects text |
 | Draggable span under source preflight | Excluded, including Alt | Excluded |
@@ -209,7 +211,15 @@ The user-select:all case verifies the full-label drag only; it is not evidence f
 on a partial click. The fixture records browser version, platform, actual tag, inherited computed
 policy, draggable state and the pinned source commit.
 
-The native example deliberately supplies two passive members and their owner-scoped input adapter.
-It proves cross-buffer gestures and command ownership. Automatic document membership, inherited
-rendered-host policy and selected-glyph foreground paint remain open before Badge can be promoted
-to verified parity. No browser runtime, duplicated text buffer or extra label focus target is used.
+The native example contains real Badge, Button, TextLink and Input components under one
+TextSelectionDocument. Its 18 checks per profile include inherited membership, forward/reverse
+drags, Shift-click, command priority, explicit Button Text policy, style reset, linked-anchor Alt,
+a keyboard-focused Link, a placeholder and live source changes. The native document replaces the
+former component-local pointer adapter and manual member list. Pure focus paint is pointer-inert;
+Input pseudo-content is fenced by the actual editor root. The source-installed consumer exercises
+the same API. [Shared document contract and remaining work](document-selection.md)
+
+The 104 source policy cases include ancestor declarations and child overrides. Selected-glyph
+foreground paint, general whitespace starts, atomic All, independent-surface handoff, portal
+ancestry and broader formatting remain open before verified parity. No browser runtime,
+duplicated text buffer or extra label focus target is used.

@@ -24,6 +24,14 @@ const cases=[
   {id:"button-text",label:"custom-label",select:"text"},
   {id:"button-child-text",label:"custom-label",childSelect:"text"},
   {id:"button-none",label:"custom-label",select:"none"},
+  {id:"button-ancestor-text",label:"custom-label",ancestorSelect:"text"},
+  {id:"button-ancestor-none",label:"custom-label",ancestorSelect:"none"},
+  {id:"button-ancestor-none-child-text",label:"custom-label",ancestorSelect:"none",childSelect:"text"},
+  {id:"button-ancestor-text-host-none",label:"custom-label",ancestorSelect:"text",select:"none"},
+  {id:"link-ancestor-text",label:"link-default-label",ancestorSelect:"text"},
+  {id:"span-ancestor-none",label:"plain-label",ancestorSelect:"none"},
+  {id:"span-ancestor-none-child-text",label:"plain-label",ancestorSelect:"none",childSelect:"text"},
+  {id:"span-ancestor-text-host-none",label:"plain-label",ancestorSelect:"text",select:"none"},
   {id:"draggable-span",label:"plain-label",draggable:true},
   {id:"draggable-span-alt",label:"plain-label",draggable:true,alt:true},
   {id:"non-draggable-span",label:"plain-label",draggable:false},
@@ -53,6 +61,7 @@ try {
       const before=await page.evaluate(spec=>{
         const label=document.querySelector('[data-testid="'+spec.label+'"]');
         const host=label.closest('[data-slot="badge"]');
+        if(spec.ancestorSelect) host.parentElement.style.userSelect=spec.ancestorSelect;
         if(spec.select) host.style.userSelect=spec.select;
         if(spec.childSelect) label.style.userSelect=spec.childSelect;
         if(spec.role) host.setAttribute("role",spec.role);
@@ -91,6 +100,10 @@ try {
     link:[false,true],"link-alt":[true,true],"link-not-draggable":[false,true],
     "link-text":[false,true],"link-none-alt":[false,false],button:[false,true],
     "button-text":[true,true],"button-child-text":[true,true],"button-none":[false,false],
+    "button-ancestor-text":[true,true],"button-ancestor-none":[false,false],
+    "button-ancestor-none-child-text":[true,true],"button-ancestor-text-host-none":[false,false],
+    "link-ancestor-text":[false,true],"span-ancestor-none":[false,false],
+    "span-ancestor-none-child-text":[true,true],"span-ancestor-text-host-none":[false,false],
     "draggable-span":[false,false],"draggable-span-alt":[false,false],"non-draggable-span":[true,true],
   };
   for(const report of reports) for(const c of report.cases) {
