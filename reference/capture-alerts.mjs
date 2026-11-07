@@ -51,4 +51,59 @@ export async function captureAlerts(page,artifacts){
     assert.deepEqual(structure.nested,nova?[1,11,9,24,24,11,35]:[1,17,13,24,24,17,39]);
     assert.deepEqual(structure.plain,nova?[1,11,9]:[1,17,13]);
   }
+  await captureAlertProse(page,artifacts);
+}
+
+async function captureAlertProse(page, artifacts) {
+  const ids = ["rich-alert","rich-title","rich-direct","rich-first","rich-last","rich-nested",
+    "title-link","description-link"];
+  await page.setViewportSize({width:520,height:300});
+  for (const style of ["nova","vega"]) for (const mode of ["light","dark"]) {
+    const name = `browser-alert-prose-${style}-${mode}`;
+    await page.goto(`http://127.0.0.1:4185/?scene=alert-prose&style=${style}&mode=${mode}`,
+      {waitUntil:"networkidle"});
+    await page.getByTestId("rich-alert").waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const read = () => page.evaluate(ids => Object.fromEntries(ids.map(id => {
+      const node=document.querySelector(`[data-testid="${id}"]`);
+      const {x,y,width,height}=node.getBoundingClientRect(),s=getComputedStyle(node);
+      return [id,{box:{x,y,width,height},color:s.color,size:s.fontSize,weight:s.fontWeight,
+        line:s.lineHeight,underline:s.textDecorationLine,offset:s.textUnderlineOffset,
+        margin:s.marginBottom,href:node.getAttribute("href")}];
+    })), ids);
+    await page.mouse.move(500,280);
+    const idle = await read();
+    assert.equal(idle["rich-title"].weight,"500");
+    assert.equal(idle["rich-direct"].line,"20px");
+    assert.equal(idle["rich-first"].margin,"16px");
+    assert.equal(idle["rich-last"].margin,"0px");
+    assert.notEqual(idle["rich-direct"].color,idle["rich-nested"].color);
+    for (const id of ["title-link","description-link"]) {
+      assert.equal(idle[id].underline,"underline");
+      assert.equal(idle[id].offset,"3px");
+    }
+    await page.screenshot({path:path.join(artifacts,`${name}.png`),animations:"disabled"});
+    await page.getByTestId("description-link").hover();
+    const hover = await read();
+    const foreground = await page.locator("main").evaluate(node=>getComputedStyle(node).color);
+    assert.equal(hover["description-link"].color,foreground);
+    assert.deepEqual(hover["description-link"].box,idle["description-link"].box);
+    await page.screenshot({path:path.join(artifacts,`${name}-hover.png`),animations:"disabled"});
+
+    await page.mouse.move(500,280);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.getByTestId("title-link").evaluate(a=>document.activeElement===a),true);
+    await page.keyboard.press("Space");
+    assert.equal(await page.getByTestId("rich-route").textContent(),"Ready");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.getByTestId("rich-route").textContent(),"#settings");
+    await page.getByTestId("description-link").click();
+    assert.equal(await page.getByTestId("rich-route").textContent(),"#guide");
+    await page.getByTestId("rich-toggle").click();
+    await page.mouse.move(500,280);
+    const normal = await read();
+    assert.equal(normal["rich-direct"].color,normal["rich-nested"].color);
+    for (const id of ids) assert.deepEqual(normal[id].box,idle[id].box);
+    await fs.writeFile(path.join(artifacts,`${name}.json`),JSON.stringify({idle,hover,normal},null,2)+"\n");
+  }
 }

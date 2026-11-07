@@ -5,7 +5,7 @@ Its root has the native Paragraph accessibility role, no default focus or activa
 full block width, transparent paint and zero preflight margin. Typed content keeps its own
 layout and interaction declarations. Only intrinsic DynChildren/DynSlot hosts use block flow.
 
-An Accordion Content context supplies its descendant recipe:
+An Accordion Content context supplies its descendant recipe.
 
 ```rust
 let prose = panel.context().prose()?;
@@ -14,19 +14,27 @@ paragraph.content.text("Native paragraph".to_owned());
 ```
 
 This applies the source `[&_p:not(:last-child)]:mb-4` rule: a paragraph receives 16px bottom
-margin only within that owner's actual native ancestry and when it has a following element
-sibling. Ordinary and hidden siblings count, exactly as in the pinned browser source. Appending,
-removing and reordering real dynamic children updates the result. Supplying a logical context
-from an unrelated ancestor does not style the paragraph. A paragraph without a context has no
-recipe margin. Reconfiguring replaces the recipe; a later explicit StyleExt margin declaration
-remains authoritative even after topology changes.
+margin only within that owner's actual native ancestry and when it has a following source element
+sibling. Ordinary and display-hidden siblings count. Literal text and render-null nodes do not
+affect the last-child selector, and assembly hosts expose their authored children. Appending,
+removing and reordering real dynamic children updates the result. A later explicit StyleExt
+margin declaration remains authoritative even after topology changes.
 
 Contexts are weak and window-local. Configuration rejects foreign/retired contexts before
 replacing the current binding; equal numeric element IDs in different windows do not identify
 the same owner. A cleanup Drop lease retires the source on node removal and on whole-window
 context destruction, even if application code retains the source widget. An already-bound
 paragraph clears the retired source's spacing on its next preparation. Resolution is cached by
-native structural generation and source liveness, with changed-value publication only.
+native structural generation, source element revision and scope liveness, with changed-value
+publication only.
+
+Alert title and description opt into automatic descendant recipes. Paragraph, TextLink and
+InlineText discover those rules through their actual layout ancestry, including nested authored
+containers. A title supplies link decoration and a description also supplies paragraph spacing.
+The nearest applicable declaration wins per property. Existing explicit-only scopes still use the
+supplied context. The window owns the automatic registry, and weak registrations retire with
+the native owner, a rejected construction candidate or the Rust provider. Registry revisions
+allow replacement or retirement to update already mounted readers even without a topology change.
 
 `src/prose/tests.rs` covers real sibling order, hidden/ordinary nodes, dynamic mutation, semantic
 role, ancestry, explicit overrides, window isolation and retained-widget teardown. The official
@@ -107,8 +115,8 @@ source and anchor callbacks intact. Source changes replace inner native nodes; t
 owner remains stable. Hover/focus/theme changes do not call configure or recreate those nodes.
 Application navigation is supplied once through TextLinkEvents; the library never opens URLs.
 
-The descendant recipe remains weak and window-local. Accordion content decorates descendant
-anchors at a 3px underline offset and foreground hover. `ItemDescription::prose_context()` supplies
+The descendant recipe remains weak and window-local. Accordion content and Alert prose decorate
+descendant anchors at a 3px underline offset and foreground hover. `ItemDescription::prose_context()` supplies
 the pinned direct-child recipe: 4px offset and primary hover. Nested groups are explicitly retained
 in the content tree, so their anchors do not accidentally acquire a direct-child rule. Actual
 native ancestry still gates the formatting host; unrelated/retired/foreign contexts cannot style

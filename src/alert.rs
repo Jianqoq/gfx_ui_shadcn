@@ -24,7 +24,7 @@ use gfx_ui::{
     text::{TextAlign, TextStyle, TextWrap},
     var::StateCell,
 };
-use structure::Alerts;
+use structure::{Alerts, Kind};
 pub use text::{AlertDescription, AlertTextProps, AlertTitle};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum AlertVariant {
@@ -68,11 +68,17 @@ pub struct Alert {
 impl Alert {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let id = self.id();
-        self.context.set_owner(id);
+        self.context.set_owner(ctx, id);
         self.icon.visible(false);
         self.bindings.attach(ctx, id)?;
 
-        let structure = Part::new(ctx, self.root.as_ref(), self.icon.id())?;
+        let structure = Part::new(
+            ctx,
+            self.root.as_ref(),
+            Kind::Root {
+                convenience_icon: self.icon.id(),
+            },
+        )?;
         let scope = self.context.clone();
         structure
             .bindings

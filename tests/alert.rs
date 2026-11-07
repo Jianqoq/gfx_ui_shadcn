@@ -6,17 +6,20 @@ use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
     data::DataAttributes,
     gfx_ui::{
+        Brush,
         build::{BuildContext, Widget},
-        elements::{DynSlot, Rect, Svg},
+        elements::{DynSlot, Rect, Svg, Text},
         layout::StyleExt,
         macros::component,
         prelude::*,
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
+        text::{TextColorScope, TextStyle},
         var::State,
     },
+    prose::{Paragraph, TextNode},
     style::Style,
-    theme::{FONT_INTER, Mode, Theme},
+    theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0Z"/></svg>"#;
 #[component(hierarchy:root {title description action {button}})]
@@ -242,6 +245,124 @@ fn alert_nested_svg_preserves_its_own_layout_without_activating_the_grid() {
     });
 }
 
+#[component(hierarchy:root {wrapper {title {custom_title}} description {first last literal}})]
+struct ProseNotice {
+    #[child]
+    root: Alert,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    title: AlertTitle,
+    #[child]
+    custom_title: Text,
+    #[child]
+    description: AlertDescription,
+    #[child]
+    first: Paragraph,
+    #[child]
+    last: Paragraph,
+    #[child]
+    literal: TextNode,
+}
+
+#[test]
+fn alert_prose_inherits_metrics_and_direct_tint_after_attachment() {
+    use gfx_ui_shadcn::gfx_ui::lib::taffy::LengthPercentageAuto;
+
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        ctx.default_font = FONT_FAMILY;
+        let theme = Theme::default();
+        let state = AlertState::default();
+        state.variant.set(AlertVariant::Destructive);
+        let mut notice = ProseNotice::build(ctx).unwrap();
+        notice
+            .root
+            .configure(&theme, &state, AlertProps::default())
+            .unwrap();
+        notice.root.width(px(360.0));
+        let scope = notice.root.context().clone();
+        notice.title.configure(ctx, &scope, "").unwrap();
+        notice.custom_title.text("Inherited title".to_owned());
+        notice.first.content.text("First paragraph.".to_owned());
+        notice.last.content.text("Last paragraph.".to_owned());
+        notice.literal.set_text("Trailing literal text").unwrap();
+        let accent = gfx_ui_shadcn::gfx_ui::Color::rgba(24, 86, 120, 1.0);
+        ctx.provide_text_style(
+            notice.wrapper.id(),
+            TextStyle {
+                font_size: Some(17.0),
+                line_height: Some(25.0),
+                color: Some(Brush::Solid(accent)),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let owner = notice.id();
+        let description = notice.description.id();
+        ctx.tree.remove_child(owner, description).unwrap();
+        notice.description.configure(ctx, &scope, "").unwrap();
+        ctx.tree.add_child(owner, description).unwrap();
+
+        semantic_snapshot(notice.as_mut(), ctx, (360.0, 220.0)).unwrap();
+        let title_color = ctx
+            .text_color_reader(notice.custom_title.id(), TextColorScope::Ancestors)
+            .unwrap();
+        let color = ctx
+            .text_color_reader(notice.first.content.id(), TextColorScope::Ancestors)
+            .unwrap();
+        assert_eq!(*title_color.source().get_ref(), Some(Brush::Solid(accent)));
+        assert_eq!(notice.custom_title.get_font_size(), 17.0);
+        assert_eq!(notice.custom_title.get_line_height(), 25.0);
+        assert_eq!(notice.first.content.get_font_size(), 14.0);
+        assert_eq!(notice.first.content.get_line_height(), 20.0);
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.description_color().get_val()))
+        );
+        assert_eq!(
+            ctx.tree
+                .taffy_style(notice.first.id())
+                .unwrap()
+                .margin
+                .bottom,
+            LengthPercentageAuto::length(16.0)
+        );
+        assert_eq!(
+            ctx.tree
+                .taffy_style(notice.last.id())
+                .unwrap()
+                .margin
+                .bottom,
+            LengthPercentageAuto::length(0.0)
+        );
+
+        state.variant.set(AlertVariant::Default);
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.muted_foreground().get_val()))
+        );
+        state.variant.set(AlertVariant::Destructive);
+        ctx.tree
+            .add_child(notice.wrapper.id(), description)
+            .unwrap();
+        notice.description.before_compute_layout(ctx, true).unwrap();
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.muted_foreground().get_val()))
+        );
+        ctx.tree.add_child(owner, description).unwrap();
+        notice.description.before_compute_layout(ctx, true).unwrap();
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            *color.source().get_ref(),
+            Some(Brush::Solid(scope.description_color().get_val()))
+        );
+    });
+}
+
 #[test]
 fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sources() {
     with_build_context(|ctx| {
@@ -294,6 +415,38 @@ fn live_variant_theme_and_root_replacement_keep_part_identity_and_retire_old_sou
         assert_eq!(n.title.get_base().world_bounds().x0, 11.0);
     });
 }
+#[test]
+fn a_foreign_alert_context_cannot_replace_live_parts_even_with_the_same_numeric_owner() {
+    with_build_context(|ctx| {
+        let mut notice = Notice::build(ctx).unwrap();
+        notice
+            .configure(ctx, &Theme::default(), &AlertState::default())
+            .unwrap();
+        with_build_context(|other| {
+            let foreign = Notice::build(other).unwrap();
+            assert_eq!(notice.id(), foreign.id());
+            let scope = foreign.root.context();
+            assert!(notice.title.configure(ctx, scope, "Foreign title").is_err());
+            assert!(
+                notice
+                    .description
+                    .configure(ctx, scope, "Foreign description")
+                    .is_err()
+            );
+            assert!(notice.action.configure(ctx, scope).is_err());
+        });
+        let snapshot = semantic_snapshot(notice.as_mut(), ctx, (300.0, 140.0)).unwrap();
+        for name in ["Download ready", "Your report is ready.", "Undo"] {
+            assert!(
+                snapshot
+                    .nodes
+                    .iter()
+                    .any(|node| node.name.as_deref() == Some(name))
+            );
+        }
+    });
+}
+
 #[test]
 fn live_text_replacement_empty_text_and_custom_children_preserve_the_composed_parts() {
     with_build_context(|ctx| {

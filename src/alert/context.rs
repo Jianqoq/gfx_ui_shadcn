@@ -2,7 +2,9 @@
 use crate::style::Style;
 use gfx_ui::{
     Color,
+    build::BuildContext,
     ids::ElementId,
+    layout::LayoutTreeScope,
     var::{StateCell, batch},
 };
 use std::{
@@ -12,7 +14,7 @@ use std::{
 };
 #[derive(Default)]
 struct Scope {
-    owner: Cell<Option<ElementId>>,
+    owner: RefCell<Option<(ElementId, LayoutTreeScope)>>,
     foreground: StateCell<Color>,
     description: StateCell<Color>,
     muted: StateCell<Color>,
@@ -41,11 +43,21 @@ impl AlertContext {
     pub fn has_action(&self) -> bool {
         self.0.action.get_val()
     }
-    pub(super) fn set_owner(&self, id: ElementId) {
-        self.0.owner.set(Some(id));
+    pub(super) fn set_owner(&self, ctx: &BuildContext, id: ElementId) {
+        self.0.owner.replace(Some((id, ctx.tree.scope().clone())));
     }
     pub(super) fn owner(&self) -> Option<ElementId> {
-        self.0.owner.get()
+        self.0.owner.borrow().as_ref().map(|(id, _)| *id)
+    }
+    pub(super) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+        if let Some((id, window)) = self.0.owner.borrow().as_ref() {
+            anyhow::ensure!(
+                window == ctx.tree.scope(),
+                "Alert context belongs to another window"
+            );
+            anyhow::ensure!(ctx.tree.has_node(*id), "Alert context has retired");
+        }
+        Ok(())
     }
     pub(super) fn set_colors(&self, foreground: Color, description: Color, muted: Color) {
         // Publish one palette before observers run; a reentrant replacement must not see or

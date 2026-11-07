@@ -1,4 +1,5 @@
-use super::ProseContext;
+use super::{ProseContext, context::Descendants};
+use crate::data;
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -10,9 +11,10 @@ use gfx_ui::{
     semantics::SemanticRole,
     var::StateCell,
 };
+use std::rc::Rc;
 /// A native paragraph block. Its typed content retains its own layout and inline declarations.
-/// A supplied content context applies the source's non-last-child spacing; without one, the
-/// preflight paragraph has no margin. StyleExt edits the paragraph, not the child control.
+/// The nearest inherited prose rule or a supplied context can add non-last-child spacing.
+/// StyleExt edits the paragraph itself; its typed child keeps its layout and input behavior.
 #[component(hierarchy:root {content},initialize:initialize,prepare:prepare)]
 pub struct Paragraph<W: Widget + StyleExt + 'static = Text> {
     #[child]
@@ -23,14 +25,23 @@ pub struct Paragraph<W: Widget + StyleExt + 'static = Text> {
     window: Option<LayoutTreeScope>,
     #[default(None)]
     context: Option<ProseContext>,
+    #[default(Descendants::default())]
+    descendants: Descendants,
+    #[default(None)]
+    source: Option<data::Reading>,
     #[default(StateCell::new(LengthPercentageAuto::length(0.0)))]
     spacing: StateCell<LengthPercentageAuto>,
     #[default(None)]
-    prepared: Option<(u64, bool)>,
+    prepared: Option<((u64, u64, bool), u64)>,
 }
 impl<W: Widget + StyleExt + 'static> Paragraph<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.window = Some(ctx.tree.scope().clone());
+        self.descendants = Descendants::new(ctx, self.root.as_ref());
+        self.source = Some(data::Reading::new(
+            ctx,
+            Rc::downgrade(&self.root.get_base().get_redraw_signal()),
+        ));
         self.root
             .display(Display::Block)
             .width(pct(100.0))
@@ -70,19 +81,23 @@ impl<W: Widget + StyleExt + 'static> Paragraph<W> {
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
-        let active = self.context.as_ref().is_some_and(ProseContext::is_alive);
-        let key = (ctx.tree.structure_generation(), active);
+        let explicit = self.context.as_ref();
+        let data = self.source.as_ref().unwrap();
+        let key = (self.descendants.key(ctx, explicit), data.revision());
         if self.prepared == Some(key) {
             return Ok(());
         }
-        let following = match ctx.tree.parent(self.id())? {
-            Some(parent) => ctx.tree.node(parent)?.child_ids().last() != Some(self.id()),
-            None => false,
-        };
-        let spacing = match self.context.as_ref().filter(|_| following) {
-            Some(context) => context.paragraph_spacing(ctx, self.id())?,
-            None => 0.0,
-        };
+        let id = self.id();
+        let mut spacing = self.descendants.paragraph_spacing(ctx, id, explicit)?;
+        if spacing != 0.0 {
+            let last = match data.source_parent(ctx, id)? {
+                Some(parent) => data.source_child_edges(ctx, parent)?.map(|(_, last)| last),
+                None => None,
+            };
+            if last.is_none_or(|last| last == id) || !data.is_mounted(ctx, id) {
+                spacing = 0.0;
+            }
+        }
         // Bind once and publish changed values. An application's later margin setter can
         // override this native recipe without being overwritten by another topology pass.
         self.spacing

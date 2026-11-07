@@ -36,38 +36,31 @@ impl TextLink {
         theme: &Theme,
         actionable: bool,
     ) -> gfx_ui::errors::Result<()> {
-        let scoped = self.scoped.clone();
         let recipe = self.recipe.clone();
-        self.label.underline(&self.bindings.cell(
-            [scoped.dependency(), recipe.dependency()],
-            move || {
-                scoped.get_val().then(|| {
-                    TextUnderline::new(recipe.get_val().offset(), 1.)
-                        .expect("source offsets are finite")
+        self.label
+            .underline(&self.bindings.cell([recipe.dependency()], move || {
+                recipe.get_val().map(|recipe| {
+                    TextUnderline::new(recipe.offset(), 1.).expect("source offsets are finite")
                 })
-            },
-        ));
-        let scoped = self.scoped.clone();
+            }));
         let state = self.control.state.clone();
         let tokens = theme.tokens.clone();
         let recipe = self.recipe.clone();
         ctx.provide_text_style(
             self.id(),
             self.bindings.value(
-                [
-                    scoped.dependency(),
-                    state.dependency(),
-                    tokens.dependency(),
-                    recipe.dependency(),
-                ],
+                [state.dependency(), tokens.dependency(), recipe.dependency()],
                 move || TextStyle {
-                    color: (scoped.get_val() && state.get_val().hovered).then(|| {
-                        Brush::Solid(if recipe.get_val().primary_hover() {
-                            tokens.get_val().primary
-                        } else {
-                            tokens.get_val().foreground
-                        })
-                    }),
+                    color: recipe
+                        .get_val()
+                        .filter(|_| state.get_val().hovered)
+                        .map(|recipe| {
+                            Brush::Solid(if recipe.primary_hover() {
+                                tokens.get_val().primary
+                            } else {
+                                tokens.get_val().foreground
+                            })
+                        }),
                     ..Default::default()
                 },
             ),

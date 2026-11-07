@@ -296,7 +296,7 @@ component to verified parity.
 | --- | --- | --- | --- | --- |
 | accordion | in_progress | src/accordion.rs | 7 | 36 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
-| alert | in_progress | src/alert.rs | 1 | 8 |
+| alert | in_progress | src/alert.rs | 2 | 12 |
 | aspect-ratio | in_progress | src/aspect_ratio.rs | 1 | 2 |
 | attachment | in_progress | src/attachment.rs | 2 | 12 |
 | avatar | in_progress | src/avatar.rs | 2 | 6 |
@@ -429,16 +429,40 @@ currentColor and 2px painted translation as a caller-authored SVG. Explicit SVG 
 precedence and the paint offset leaves layout coordinates and row heights unchanged. Native Text
 without explicit typography can inherit the Alert's foreground and 14px/20px defaults.
 
-Eleven release tests cover external composition, actual grid geometry, responsive word wrapping,
-live text and source replacement, invalid SVG/size atomicity, hidden actions, queued removal and
-rollback, coherent palette delivery, stable nodes and the absence of implicit Tab focus. Nova and
-Vega native windows and Chromium assert the default SVG box, authored resize and title movement.
-The native scenarios also check identity and action-title widths before and after Undo. Chromium
-records the pinned source bounds, tracks, padding, text and action positions.
+Thirteen release tests cover external composition, actual grid geometry, responsive word
+wrapping, live text and source replacement, invalid SVG/size atomicity, hidden actions, queued
+removal and rollback, coherent palette delivery, stable nodes, context isolation and the absence of
+implicit Tab focus. Nova and Vega native windows and Chromium assert the default SVG box, authored
+resize and title movement. The native scenarios also check identity and action-title widths before
+and after Undo. Chromium records the pinned source bounds, tracks, padding, text and action positions.
 
-Alert remains in_progress. Arbitrary rich text and link decoration/interaction, part-level
-inheritance for custom title and description content, text-balance/text-pretty line breaking and
+Part typography used to target only the convenience Text leaf. The actual title now supplies
+inheritable 500 weight, and the description supplies its 14px/20px typography and muted foreground.
+A description configured before attachment picks up the destructive 90%-alpha foreground when it
+becomes a direct source child. Moving it under an authored container restores the muted color.
+Title text inherits its real ancestor's color and type metrics. Explicit native Text declarations
+remain authoritative for their fields.
+
+Authored Paragraph, TextLink and InlineText use the nearest Alert prose rule. Non-last paragraph
+siblings in a description receive 16px bottom spacing. Literal text and assembly-only hosts
+preserve source element order. Title and description links gain the 3px underline offset and hover
+foreground through the existing text painter and input owners. Hover and variant changes preserve
+the measured boxes, and the application callback handles both keyboard and pointer navigation.
+
+The browser and DX12 scenes cover both styles and modes. The 32 measured boxes match within
+0.013px, and all 12 sampled underline rows agree in position with RGB deltas at most 2. Run the
+`alert_prose` example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and
+`SHADCN_MODE=light|dark`, then use `tools/compare_alert_prose.py` with the Chromium captures.
+The reference `capture-alerts.mjs` also checks direct and nested description colors and link
+activation on the installed official component.
+
+Alert remains in_progress. Source-balanced and pretty wrapping, arbitrary slot overrides and
 broader RTL and raster fidelity still require implementation or review.
+
+![Native Nova Alert with prose](screenshots/native-alert-prose-nova-light.png)
+![Official Nova Alert with prose](screenshots/browser-alert-prose-nova-light.png)
+![Native Vega Alert prose hover](screenshots/native-alert-prose-vega-dark-hover.png)
+![Official Vega Alert prose hover](screenshots/browser-alert-prose-vega-dark-hover.png)
 
 ![Native Nova Alert](screenshots/native-alerts.png)
 

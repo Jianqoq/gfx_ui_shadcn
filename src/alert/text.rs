@@ -1,17 +1,21 @@
-use super::AlertContext;
-use crate::{bindings::Bindings, theme::FONT_FAMILY};
+use super::{
+    AlertContext,
+    structure::{Alerts, Kind},
+};
+use crate::{bindings::Bindings, data::Provider, part_index::Part, prose::ProseScope};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     layout::StyleExt,
-    lib::taffy::{GridPlacement, Line},
+    lib::taffy::{Display, GridPlacement, Line},
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::{TextWeight, TextWrap},
-    var::State,
+    text::{TextStyle, TextWeight, TextWrap},
+    var::{State, StateCell},
 };
+
 #[derive(Clone, Copy, Default)]
 pub struct AlertTextProps<'a> {
     pub text: &'a str,
@@ -19,6 +23,7 @@ pub struct AlertTextProps<'a> {
     pub value: Option<&'a State<String>>,
     pub custom: bool,
 }
+
 impl<'a> From<&'a str> for AlertTextProps<'a> {
     fn from(text: &'a str) -> Self {
         Self {
@@ -27,6 +32,35 @@ impl<'a> From<&'a str> for AlertTextProps<'a> {
         }
     }
 }
+
+struct AlertProse {
+    _scope: ProseScope,
+    _literal: Provider,
+    _content: Provider,
+}
+
+impl AlertProse {
+    fn new(
+        ctx: &mut BuildContext,
+        root: &mut Rect,
+        text: &mut Text,
+        content: &mut DynChildren,
+        paragraph_spacing: Option<f32>,
+    ) -> gfx_ui::errors::Result<Self> {
+        root.display(Display::Block)
+            .color(Color::TRANSPARENT)
+            .semantic_role(SemanticRole::Label);
+        text.width(pct(100.0)).visible(false);
+        content.display(Display::Block).visible(false);
+        text.selectable(ctx)?;
+        Ok(Self {
+            _scope: ProseScope::descendants(ctx, root, paragraph_spacing)?,
+            _literal: Provider::children_host(ctx, text)?,
+            _content: Provider::children_host(ctx, content)?,
+        })
+    }
+}
+
 #[component(hierarchy:root {text content},initialize:initialize)]
 pub struct AlertTitle {
     #[child]
@@ -37,30 +71,62 @@ pub struct AlertTitle {
     pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    prose: Option<AlertProse>,
 }
+
 impl AlertTitle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        let id = self.id();
+        self.bindings.attach(ctx, id)?;
+        self.prose = Some(AlertProse::new(
+            ctx,
+            &mut self.root,
+            &mut self.text,
+            &mut self.content,
+            None,
+        )?);
+        ctx.provide_text_style(
+            id,
+            TextStyle {
+                weight: Some(TextWeight::MEDIUM),
+                ..Default::default()
+            },
+        )?;
+        Ok(())
     }
+
     pub fn configure<'a>(
         &mut self,
         ctx: &mut BuildContext,
         scope: &AlertContext,
         props: impl Into<AlertTextProps<'a>>,
     ) -> gfx_ui::errors::Result<()> {
-        configure(
-            ctx,
+        ctx.validate_owner(self.id())?;
+        scope.validate(ctx)?;
+        self.bindings.clear();
+        let icon = scope.has_icon_source();
+        self.root
+            .grid_column(self.bindings.value([icon.dependency()], move || Line {
+                start: if icon.get_val() {
+                    GridPlacement::Line(2.into())
+                } else {
+                    GridPlacement::Auto
+                },
+                end: GridPlacement::Auto,
+            }));
+        configure_content(
             &mut self.root,
             &mut self.text,
             &mut self.content,
             &self.bindings,
-            scope,
             props.into(),
-            true,
-        )
+        );
+        Ok(())
     }
 }
-#[component(hierarchy:root {text content},initialize:initialize)]
+
+#[component(hierarchy:root {text content},initialize:initialize,prepare:prepare)]
 pub struct AlertDescription {
     #[child]
     pub root: Rect,
@@ -70,89 +136,95 @@ pub struct AlertDescription {
     pub content: DynChildren,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(None)]
+    prose: Option<AlertProse>,
+    #[default(None)]
+    structure: Option<Part<Alerts>>,
 }
+
 impl AlertDescription {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        self.prose = Some(AlertProse::new(
+            ctx,
+            &mut self.root,
+            &mut self.text,
+            &mut self.content,
+            Some(16.0),
+        )?);
+        self.structure = Some(Part::new(ctx, self.root.as_ref(), Kind::Description)?);
+        Ok(())
     }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.structure.as_ref().unwrap().prepare(ctx)
+    }
+
     pub fn configure<'a>(
         &mut self,
         ctx: &mut BuildContext,
         scope: &AlertContext,
         props: impl Into<AlertTextProps<'a>>,
     ) -> gfx_ui::errors::Result<()> {
-        configure(
-            ctx,
+        ctx.validate_owner(self.id())?;
+        scope.validate(ctx)?;
+        let structure = self.structure.as_ref().unwrap();
+        structure.validate(ctx)?;
+        structure.bindings.clear();
+        structure.bind_scope_source(&StateCell::new(scope.owner()));
+
+        self.bindings.clear();
+        let direct = structure.facts();
+        let direct_color = scope.description_color();
+        let muted = scope.muted_foreground();
+        ctx.provide_text_style(
+            self.id(),
+            self.bindings.value(
+                [
+                    direct.dependency(),
+                    direct_color.dependency(),
+                    muted.dependency(),
+                ],
+                move || TextStyle {
+                    font_size: Some(14.0),
+                    line_height: Some(20.0),
+                    wrap: Some(TextWrap::Word),
+                    color: Some(Brush::Solid(if direct.get_val() {
+                        direct_color.get_val()
+                    } else {
+                        muted.get_val()
+                    })),
+                    ..Default::default()
+                },
+            ),
+        )?;
+        configure_content(
             &mut self.root,
             &mut self.text,
             &mut self.content,
             &self.bindings,
-            scope,
             props.into(),
-            false,
-        )
+        );
+        Ok(())
     }
 }
-#[allow(clippy::too_many_arguments)]
-fn configure(
-    ctx: &mut BuildContext,
+
+fn configure_content(
     root: &mut Rect,
     text: &mut Text,
     content: &mut DynChildren,
     bindings: &Bindings,
-    scope: &AlertContext,
     props: AlertTextProps<'_>,
-    title: bool,
-) -> gfx_ui::errors::Result<()> {
-    let direct = ctx.tree.parent(root.id())? == scope.owner();
-    bindings.clear();
-    root.color(Color::TRANSPARENT)
-        .flex_direction(flex_column())
-        .semantic_role(SemanticRole::Label);
-    // Core Text defaults to no wrapping. CSS block text wraps at words; preserving the default
-    // inflated the grid's min-content width and painted long descriptions beyond the alert.
-    text.wrap(TextWrap::Word);
-    text.family(FONT_FAMILY)
-        .font_size(14.0)
-        .line_height(20.0)
-        .weight(if title {
-            TextWeight::MEDIUM
-        } else {
-            TextWeight::NORMAL
-        })
-        .width(pct(100.0));
+) {
     if let Some(value) = props.value {
         text.text(value);
         root.accessible_name(value);
         let source = value.clone();
-        text.visible(&bindings.cell([source.dependency()], move || {
-            !source.get().borrow().is_empty()
-        }));
+        text.visible(&bindings.cell([source.dependency()], move || !source.get_ref().is_empty()));
     } else {
         text.text(props.text.to_owned())
             .visible(!props.text.is_empty());
         root.accessible_name(props.text);
     }
-    let color = if title {
-        scope.foreground()
-    } else if direct {
-        scope.description_color()
-    } else {
-        scope.muted_foreground()
-    };
-    text.color(bindings.value([color.dependency()], move || Brush::Solid(color.get_val())));
-    if title {
-        let icon = scope.has_icon_source();
-        root.grid_column(bindings.value([icon.dependency()], move || Line {
-            start: if icon.get_val() {
-                GridPlacement::Line(2.into())
-            } else {
-                GridPlacement::Auto
-            },
-            end: GridPlacement::Auto,
-        }));
-    }
-    content.visible(props.custom).flex_direction(flex_column());
-    text.selectable(ctx)?;
-    Ok(())
+    content.visible(props.custom);
 }

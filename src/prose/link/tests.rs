@@ -58,7 +58,7 @@ fn a_text_link_inherits_metrics_and_resolves_only_real_prose_ancestry() {
         assert_eq!(link.role, SemanticRole::Link);
         assert_eq!(link.url.as_deref(), Some("#docs"));
         assert!(link.focusable && link.invokable && !link.disabled);
-        assert!(!surface.link.scoped.get_val());
+        assert!(!surface.link.recipe.get_val().is_some());
         assert_eq!(surface.link.label.get_font_size(), 22.0);
         assert_eq!(surface.link.label.get_line_height(), 30.0);
         let scope = ProseScope::new(ctx, surface.id(), 16.0).unwrap();
@@ -73,9 +73,41 @@ fn a_text_link_inherits_metrics_and_resolves_only_real_prose_ancestry() {
             )
             .unwrap();
         frame(&mut surface, ctx);
-        assert!(surface.link.scoped.get_val());
+        assert!(surface.link.recipe.get_val().is_some());
     });
 }
+#[component(hierarchy:root {wrapper {link}})]
+struct AlertHeading {
+    #[child]
+    root: crate::alert::AlertTitle,
+    #[child]
+    wrapper: Rect,
+    #[child]
+    link: TextLink,
+}
+
+#[test]
+fn alert_title_styles_a_nested_text_link_without_an_explicit_prose_context() {
+    with_build_context(|ctx| {
+        let mut heading = AlertHeading::build(ctx).unwrap();
+        heading
+            .root
+            .configure(ctx, &crate::alert::AlertContext::default(), "")
+            .unwrap();
+        heading
+            .link
+            .configure(ctx, &Theme::default(), None, props(Some("#docs")), events())
+            .unwrap();
+        settled_semantic_snapshot(heading.as_mut(), ctx, (400.0, 100.0)).unwrap();
+        assert!(heading.link.recipe.get_val().is_some());
+
+        let outside = Rect::build(ctx).unwrap();
+        ctx.tree.add_child(outside.id(), heading.link.id()).unwrap();
+        heading.link.before_compute_layout(ctx, true).unwrap();
+        assert!(!heading.link.recipe.get_val().is_some());
+    });
+}
+
 #[test]
 fn destinations_and_placeholders_reconfigure_the_same_native_node_without_stale_capabilities() {
     with_build_context(|ctx| {
@@ -241,13 +273,13 @@ fn replacing_prose_context_clears_styles_and_removed_links_reject_reconfiguratio
             )
             .unwrap();
         frame(&mut surface, ctx);
-        assert!(surface.link.scoped.get_val());
+        assert!(surface.link.recipe.get_val().is_some());
         surface
             .link
             .configure(ctx, &theme, None, props(None), TextLinkEvents::default())
             .unwrap();
         frame(&mut surface, ctx);
-        assert!(!surface.link.scoped.get_val());
+        assert!(!surface.link.recipe.get_val().is_some());
         ctx.remove(surface.link.id()).unwrap();
         assert!(
             surface

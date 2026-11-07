@@ -2,7 +2,10 @@
 use super::{anchor::AnchorSurface, content::InlineContent, owner::InlineOwner};
 use crate::{
     bindings::Bindings,
-    prose::{ProseContext, TextLinkEvents, context::LinkRecipe},
+    prose::{
+        ProseContext, TextLinkEvents,
+        context::{Descendants, LinkRecipe},
+    },
     theme::Theme,
 };
 use gfx_ui::{
@@ -31,9 +34,10 @@ pub(super) struct InlineBody {
     anchors: Vec<AnchorSurface>,
     bindings: Bindings,
     context: Option<ProseContext>,
+    descendants: Descendants,
     recipe: StateCell<Option<LinkRecipe>>,
     formatter: Option<gfx_ui::ids::ElementId>,
-    prepared: Option<(u64, bool)>,
+    prepared: Option<(u64, u64, bool)>,
     scroll: super::scroll::InlineScroll,
     owner: Option<InlineOwner>,
 }
@@ -135,12 +139,14 @@ impl Widget for InlineBody {
             ctx.add_child(root.id(), text.id())?;
             let bindings = Bindings::default();
             bindings.attach(ctx, root.id())?;
+            let descendants = Descendants::new(ctx, root.as_ref());
             Ok(Box::new(Self {
                 root,
                 text,
                 anchors: Vec::new(),
                 bindings,
                 context: None,
+                descendants,
                 recipe: StateCell::new(None),
                 formatter: None,
                 prepared: None,
@@ -154,15 +160,12 @@ impl Widget for InlineBody {
         self.text.bind_interaction_transform(t);
     }
     fn before_compute_layout(&mut self, ctx: &mut BuildContext, v: bool) -> Result<bool> {
-        let alive = self.context.as_ref().is_some_and(ProseContext::is_alive);
-        let key = (ctx.tree.structure_generation(), alive);
+        let explicit = self.context.as_ref();
+        let key = self.descendants.key(ctx, explicit);
         if self.prepared != Some(key) {
-            let recipe = self
-                .context
-                .as_ref()
-                .map(|context| context.link_recipe(ctx, self.formatter.unwrap_or(self.id())))
-                .transpose()?
-                .flatten();
+            let recipe =
+                self.descendants
+                    .link_recipe(ctx, self.formatter.unwrap_or(self.id()), explicit)?;
             self.recipe.set_if_changed(recipe);
             self.prepared = Some(key);
         }

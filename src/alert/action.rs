@@ -33,6 +33,8 @@ impl AlertAction {
         ctx: &mut BuildContext,
         scope: &AlertContext,
     ) -> gfx_ui::errors::Result<()> {
+        ctx.validate_owner(self.id())?;
+        scope.validate(ctx)?;
         let Some(owner) = scope.owner() else {
             return Err(anyhow::anyhow!("AlertAction requires its Alert context").into());
         };
