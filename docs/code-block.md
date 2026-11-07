@@ -86,6 +86,16 @@ expiry, and RTL chrome with LTR code. Across 24 scenes and 50 states, the maximu
 layout difference was 0.007812 px. The maximum scroll difference was 0.5 px from CSSOM
 integer rounding. [Recorded comparison](code-block-native.json)
 
+SDK `99dbb6b8776418bef8e82731a4f3b1bdb7f00515` is independently rechecked in
+[the current native report](code-block-native-current.json): 24 freshly executed scenes /
+48 states, 292 bounds and 40 screenshot pairs. Maximum geometry difference is 0.007812px,
+scroll difference 0.5px and sampled RGB difference one level. All captured native PNGs are
+byte-identical to the retained native images; the report records their hashes and the new
+executable/source identities. This run deliberately omits Copy acknowledgement and expiry
+because the user's clipboard contains image/rich data; it does not overwrite that clipboard
+or relabel the earlier 50-state report as new evidence. These are bounded checks, not full
+Code Block parity.
+
 Remaining fidelity work includes the separate polite live announcement, automatic platform
 coarse-pointer detection, drag selection autoscroll, held scrollbar endpoint repeat, and broader text and scrollbar
 rasterization on different systems.

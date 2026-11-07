@@ -1,0 +1,2126 @@
+{
+  "browser": "156.0.8078.82",
+  "sdk_revision": "99dbb6b8776418bef8e82731a4f3b1bdb7f00515",
+  "scope": "Fresh actual native windows: layout, focus, selection, scrolling, wrap and sampled paint. Clipboard acknowledgement and expiry were not rerun.",
+  "full_component_parity": false,
+  "omitted": [
+    {
+      "scene": "nova-light-plain",
+      "phases": [
+        "copied",
+        "expired"
+      ],
+      "reason": "Preserve existing image/rich clipboard data; no clipboard writes in this run."
+    }
+  ],
+  "native_executable_sha256": "8ee350946b586b20860d67fe37f280c1f70dec8e65c7ba9c88b0557f1071ba17",
+  "scenes": [
+    {
+      "scene": "nova-light-plain",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            157.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            115.0
+          ]
+        },
+        {
+          "phase": "focus",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            157.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            115.0
+          ]
+        },
+        {
+          "phase": "end-x",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            157.900390625,
+            0.0
+          ],
+          "maximum": [
+            157.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            115.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.099609
+    },
+    {
+      "scene": "nova-light-sectioned",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        },
+        {
+          "phase": "selected",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "nova-light-diff",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            168.04296875,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            113.5
+          ]
+        },
+        {
+          "phase": "wrapped",
+          "focus": "wrap",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            152.5
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.007812,
+      "maximum_scroll_delta_px": 0.042969
+    },
+    {
+      "scene": "nova-light-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            214.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "end-y",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            214.5
+          ],
+          "maximum": [
+            0.0,
+            214.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "home",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            214.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.5
+    },
+    {
+      "scene": "nova-light-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 8,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "nova-light-empty",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": null,
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            46.75
+          ]
+        }
+      ],
+      "compared_bounds": 3,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-plain",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            157.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            115.0
+          ]
+        },
+        {
+          "phase": "focus",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            157.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            115.0
+          ]
+        },
+        {
+          "phase": "end-x",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            157.900390625,
+            0.0
+          ],
+          "maximum": [
+            157.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            115.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.099609
+    },
+    {
+      "scene": "nova-dark-sectioned",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        },
+        {
+          "phase": "selected",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-diff",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            168.04296875,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            113.5
+          ]
+        },
+        {
+          "phase": "wrapped",
+          "focus": "wrap",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            152.5
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.007812,
+      "maximum_scroll_delta_px": 0.042969
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            214.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "end-y",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            214.5
+          ],
+          "maximum": [
+            0.0,
+            214.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "home",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            214.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.5
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 8,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "nova-dark-empty",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": null,
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            46.75
+          ]
+        }
+      ],
+      "compared_bounds": 3,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-plain",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            165.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            123.0
+          ]
+        },
+        {
+          "phase": "focus",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            165.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            123.0
+          ]
+        },
+        {
+          "phase": "end-x",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            165.900390625,
+            0.0
+          ],
+          "maximum": [
+            165.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            123.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.099609
+    },
+    {
+      "scene": "vega-light-sectioned",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        },
+        {
+          "phase": "selected",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-diff",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            172.04296875,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            115.5
+          ]
+        },
+        {
+          "phase": "wrapped",
+          "focus": "wrap",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            154.5
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.007812,
+      "maximum_scroll_delta_px": 0.042969
+    },
+    {
+      "scene": "vega-light-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            222.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "end-y",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            222.5
+          ],
+          "maximum": [
+            0.0,
+            222.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "home",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            222.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.5
+    },
+    {
+      "scene": "vega-light-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 8,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "vega-light-empty",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": null,
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            54.75
+          ]
+        }
+      ],
+      "compared_bounds": 3,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-plain",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            165.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            123.0
+          ]
+        },
+        {
+          "phase": "focus",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            165.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            123.0
+          ]
+        },
+        {
+          "phase": "end-x",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            165.900390625,
+            0.0
+          ],
+          "maximum": [
+            165.900390625,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            123.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.099609
+    },
+    {
+      "scene": "vega-dark-sectioned",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        },
+        {
+          "phase": "selected",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-diff",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            172.04296875,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            115.5
+          ]
+        },
+        {
+          "phase": "wrapped",
+          "focus": "wrap",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            330.0,
+            154.5
+          ]
+        }
+      ],
+      "compared_bounds": 16,
+      "maximum_geometry_delta_px": 0.007812,
+      "maximum_scroll_delta_px": 0.042969
+    },
+    {
+      "scene": "vega-dark-vertical",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            222.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "end-y",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            222.5
+          ],
+          "maximum": [
+            0.0,
+            222.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        },
+        {
+          "phase": "home",
+          "focus": "content",
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            222.5
+          ],
+          "viewport": [
+            418.0,
+            128.0
+          ]
+        }
+      ],
+      "compared_bounds": 15,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.5
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": "Copy",
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            129.75
+          ]
+        }
+      ],
+      "compared_bounds": 8,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    },
+    {
+      "scene": "vega-dark-empty",
+      "states": [
+        {
+          "phase": "initial",
+          "focus": null,
+          "copy": null,
+          "selection": "",
+          "scroll": [
+            0.0,
+            0.0
+          ],
+          "maximum": [
+            0.0,
+            0.0
+          ],
+          "viewport": [
+            428.0,
+            54.75
+          ]
+        }
+      ],
+      "compared_bounds": 3,
+      "maximum_geometry_delta_px": 0.0,
+      "maximum_scroll_delta_px": 0.0
+    }
+  ],
+  "screenshots": [
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-plain-initial.png": "1fb339b4ce4e6e7cf01ace3b903ff2e905831214af3da1438371ca29f2e53db4",
+        "native-code-block-nova-light-plain-initial.png": "7bbe6188882d4cdb675dae8e84020f08aa3296e3d52ebef5bf42b80b4c2261e8"
+      },
+      "scene": "nova-light-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-plain-initial.png": "1fb339b4ce4e6e7cf01ace3b903ff2e905831214af3da1438371ca29f2e53db4",
+        "docs/screenshots/native-code-block-nova-light-plain-initial.png": "7bbe6188882d4cdb675dae8e84020f08aa3296e3d52ebef5bf42b80b4c2261e8"
+      }
+    },
+    {
+      "phase": "focus",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-plain-focus.png": "065f7471097fc9259ba9054f57c8c06a05145b8d136b43a6ebb3bc683d36d1c7",
+        "native-code-block-nova-light-plain-focus.png": "0f965d6bbf34f114460a8f3de58d236ffcfaa87d372435c6936fc4c963452ef7"
+      },
+      "scene": "nova-light-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-plain-focus.png": "065f7471097fc9259ba9054f57c8c06a05145b8d136b43a6ebb3bc683d36d1c7",
+        "docs/screenshots/native-code-block-nova-light-plain-focus.png": "0f965d6bbf34f114460a8f3de58d236ffcfaa87d372435c6936fc4c963452ef7"
+      }
+    },
+    {
+      "phase": "end-x",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-plain-end-x.png": "00bf51519ad73f439dd66ef6248b67a07fc3214a592703dcb38b45a22103b513",
+        "native-code-block-nova-light-plain-end-x.png": "916b9ce9964251d4056d5e15f8dbcc654793c8d86db33950f1691cc937e4bb95"
+      },
+      "scene": "nova-light-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-plain-end-x.png": "00bf51519ad73f439dd66ef6248b67a07fc3214a592703dcb38b45a22103b513",
+        "docs/screenshots/native-code-block-nova-light-plain-end-x.png": "916b9ce9964251d4056d5e15f8dbcc654793c8d86db33950f1691cc937e4bb95"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-sectioned-initial.png": "3b897c8359c47d76d3d874a6d2dcd276479238a8fabe1a58214d60482bd4f3e8",
+        "native-code-block-nova-light-sectioned-initial.png": "8ab35c09cc5dc22a330730b167a4851c0076b98b140e372ff4770cf60c5364ad"
+      },
+      "scene": "nova-light-sectioned",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-sectioned-initial.png": "3b897c8359c47d76d3d874a6d2dcd276479238a8fabe1a58214d60482bd4f3e8",
+        "docs/screenshots/native-code-block-nova-light-sectioned-initial.png": "8ab35c09cc5dc22a330730b167a4851c0076b98b140e372ff4770cf60c5364ad"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          73
+        ],
+        [
+          35,
+          92
+        ],
+        [
+          35,
+          112
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-nova-light-diff-initial.png": "ffd31ce3e3c5559e0297c124aa2c5830e02fbe163a645dbd975067dfe06cd47b",
+        "native-code-block-nova-light-diff-initial.png": "5a7399118dd5c77c61ce4907e3f14fdb60803b6976e489ed57789fe11853998c"
+      },
+      "scene": "nova-light-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-diff-initial.png": "ffd31ce3e3c5559e0297c124aa2c5830e02fbe163a645dbd975067dfe06cd47b",
+        "docs/screenshots/native-code-block-nova-light-diff-initial.png": "5a7399118dd5c77c61ce4907e3f14fdb60803b6976e489ed57789fe11853998c"
+      }
+    },
+    {
+      "phase": "wrapped",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          73
+        ],
+        [
+          35,
+          92
+        ],
+        [
+          35,
+          151
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-nova-light-diff-wrapped.png": "b13c36bd1c8e32b44a9418dcf2e0fc46b29cf956254e990c2bd431772845d42c",
+        "native-code-block-nova-light-diff-wrapped.png": "f9d55c7dd96d19f6023a49991032d62258b8ca2685abb547aae901b098ef59d0"
+      },
+      "scene": "nova-light-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-diff-wrapped.png": "b13c36bd1c8e32b44a9418dcf2e0fc46b29cf956254e990c2bd431772845d42c",
+        "docs/screenshots/native-code-block-nova-light-diff-wrapped.png": "f9d55c7dd96d19f6023a49991032d62258b8ca2685abb547aae901b098ef59d0"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-vertical-initial.png": "3a6dca90ab8098acc053f10c18b9a6de4a807982672c16ec164b70cdec7aabba",
+        "native-code-block-nova-light-vertical-initial.png": "95042f8a3725c3d42bde05395f7e35477cac7cb5ed77a6d6d878204e4634f1ec"
+      },
+      "scene": "nova-light-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-vertical-initial.png": "3a6dca90ab8098acc053f10c18b9a6de4a807982672c16ec164b70cdec7aabba",
+        "docs/screenshots/native-code-block-nova-light-vertical-initial.png": "95042f8a3725c3d42bde05395f7e35477cac7cb5ed77a6d6d878204e4634f1ec"
+      }
+    },
+    {
+      "phase": "end-y",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-vertical-end-y.png": "fd8d9a91f68b40e0f5914d46fe513ad353c79a1fb62c9fa4b4404ef33f7b0d45",
+        "native-code-block-nova-light-vertical-end-y.png": "a67aa0f48b86b2af2cd3546b7eae3b486709d32c45a557bd9582e99d91f3ac5e"
+      },
+      "scene": "nova-light-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-vertical-end-y.png": "fd8d9a91f68b40e0f5914d46fe513ad353c79a1fb62c9fa4b4404ef33f7b0d45",
+        "docs/screenshots/native-code-block-nova-light-vertical-end-y.png": "a67aa0f48b86b2af2cd3546b7eae3b486709d32c45a557bd9582e99d91f3ac5e"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-rtl-initial.png": "b154a902c14ce0cb9dfc50513759611c68aff3d954f32e497ec55dda6db66f0b",
+        "native-code-block-nova-light-rtl-initial.png": "ba85f38d5dc60cc23e5150aca721f9a8b9bdcee9156c5caefef22188dd77e0a7"
+      },
+      "scene": "nova-light-rtl",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-rtl-initial.png": "b154a902c14ce0cb9dfc50513759611c68aff3d954f32e497ec55dda6db66f0b",
+        "docs/screenshots/native-code-block-nova-light-rtl-initial.png": "ba85f38d5dc60cc23e5150aca721f9a8b9bdcee9156c5caefef22188dd77e0a7"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-light-empty-initial.png": "331f352fa2eeb1d5cf7dfd2261babed985a2779f16c3008890a270e8c02be028",
+        "native-code-block-nova-light-empty-initial.png": "e1ddc953fdcd9f5f4d9e0e83e48aee1be98d36c75bf47983578ed8c55152f1d2"
+      },
+      "scene": "nova-light-empty",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-light-empty-initial.png": "331f352fa2eeb1d5cf7dfd2261babed985a2779f16c3008890a270e8c02be028",
+        "docs/screenshots/native-code-block-nova-light-empty-initial.png": "e1ddc953fdcd9f5f4d9e0e83e48aee1be98d36c75bf47983578ed8c55152f1d2"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-plain-initial.png": "9743a3a9e5a58331da3aedbfb24f9d985f55a78adcd84b2492853ada8939dc75",
+        "native-code-block-nova-dark-plain-initial.png": "ed4caccbaf7c0a4c28fd42542c1cf2d649cffab8fc949ea79db743b371e29599"
+      },
+      "scene": "nova-dark-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-plain-initial.png": "9743a3a9e5a58331da3aedbfb24f9d985f55a78adcd84b2492853ada8939dc75",
+        "docs/screenshots/native-code-block-nova-dark-plain-initial.png": "ed4caccbaf7c0a4c28fd42542c1cf2d649cffab8fc949ea79db743b371e29599"
+      }
+    },
+    {
+      "phase": "focus",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-plain-focus.png": "b8835e3b3a30b74ef17996f3deb1bff4cdb82519a6b18c3716e494828af3ad78",
+        "native-code-block-nova-dark-plain-focus.png": "7094062dd37f47a8f8ec790f2d78b529cd340f2326280f1e101d0e871503a652"
+      },
+      "scene": "nova-dark-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-plain-focus.png": "b8835e3b3a30b74ef17996f3deb1bff4cdb82519a6b18c3716e494828af3ad78",
+        "docs/screenshots/native-code-block-nova-dark-plain-focus.png": "7094062dd37f47a8f8ec790f2d78b529cd340f2326280f1e101d0e871503a652"
+      }
+    },
+    {
+      "phase": "end-x",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-plain-end-x.png": "8262053ed4799fd3893c3c9af266e0359f914277af03023f27af91a2a28027ea",
+        "native-code-block-nova-dark-plain-end-x.png": "9f497a1f247579fb5f6cdc656c1624d540d29829f2a5ed6d5d759faefc4d8e0d"
+      },
+      "scene": "nova-dark-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-plain-end-x.png": "8262053ed4799fd3893c3c9af266e0359f914277af03023f27af91a2a28027ea",
+        "docs/screenshots/native-code-block-nova-dark-plain-end-x.png": "9f497a1f247579fb5f6cdc656c1624d540d29829f2a5ed6d5d759faefc4d8e0d"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-sectioned-initial.png": "60ed8cc078a71d8bb0783a68575270f11dc8a93f3865c4adc60dc3804513d45f",
+        "native-code-block-nova-dark-sectioned-initial.png": "616ce10413bebb5e63d3a5ca72c533226d662953c98a7ba33ec59c705d285e00"
+      },
+      "scene": "nova-dark-sectioned",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-sectioned-initial.png": "60ed8cc078a71d8bb0783a68575270f11dc8a93f3865c4adc60dc3804513d45f",
+        "docs/screenshots/native-code-block-nova-dark-sectioned-initial.png": "616ce10413bebb5e63d3a5ca72c533226d662953c98a7ba33ec59c705d285e00"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          73
+        ],
+        [
+          35,
+          92
+        ],
+        [
+          35,
+          112
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-nova-dark-diff-initial.png": "c0a31cdbf410f5b03e38d9cc9971d68333dee3b2c8be8479392f6d7876c8b982",
+        "native-code-block-nova-dark-diff-initial.png": "891bf08d769e01da12dd184b3cda7f5d9333cbdad3b5d438c15aeb4d69a0423e"
+      },
+      "scene": "nova-dark-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-diff-initial.png": "c0a31cdbf410f5b03e38d9cc9971d68333dee3b2c8be8479392f6d7876c8b982",
+        "docs/screenshots/native-code-block-nova-dark-diff-initial.png": "891bf08d769e01da12dd184b3cda7f5d9333cbdad3b5d438c15aeb4d69a0423e"
+      }
+    },
+    {
+      "phase": "wrapped",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          73
+        ],
+        [
+          35,
+          92
+        ],
+        [
+          35,
+          151
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-nova-dark-diff-wrapped.png": "af1736332eced4f401c4b94525707d12d790b7cb943bccd0094932dad7dcb529",
+        "native-code-block-nova-dark-diff-wrapped.png": "95e4dec4c640070ff5b882c8cca7fa7e3322fc00424cb8bfa8560d9660d720c3"
+      },
+      "scene": "nova-dark-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-diff-wrapped.png": "af1736332eced4f401c4b94525707d12d790b7cb943bccd0094932dad7dcb529",
+        "docs/screenshots/native-code-block-nova-dark-diff-wrapped.png": "95e4dec4c640070ff5b882c8cca7fa7e3322fc00424cb8bfa8560d9660d720c3"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-vertical-initial.png": "1bed80ae25199d2b330122b9edf09a415121521118ab87f636f0057d234d70b8",
+        "native-code-block-nova-dark-vertical-initial.png": "f42fe5c9180ed0d91fe277823e345522712fcd6f8ce00c9a879ab77254c06e74"
+      },
+      "scene": "nova-dark-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-vertical-initial.png": "1bed80ae25199d2b330122b9edf09a415121521118ab87f636f0057d234d70b8",
+        "docs/screenshots/native-code-block-nova-dark-vertical-initial.png": "f42fe5c9180ed0d91fe277823e345522712fcd6f8ce00c9a879ab77254c06e74"
+      }
+    },
+    {
+      "phase": "end-y",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-vertical-end-y.png": "956895f9c22337174d378bcc1e9a10d43accd3e805baf615378109d50a09dca3",
+        "native-code-block-nova-dark-vertical-end-y.png": "bad6b30deed6367c2f1151654a7ee51695afe578b74a982c343984a981086c6a"
+      },
+      "scene": "nova-dark-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-vertical-end-y.png": "956895f9c22337174d378bcc1e9a10d43accd3e805baf615378109d50a09dca3",
+        "docs/screenshots/native-code-block-nova-dark-vertical-end-y.png": "bad6b30deed6367c2f1151654a7ee51695afe578b74a982c343984a981086c6a"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-rtl-initial.png": "82e180fd1167e2e2385fd67c0da61ed4c36049458af0f5e92a395871dce29411",
+        "native-code-block-nova-dark-rtl-initial.png": "d19ee3b287aeb96167d5038a3f1becbe44465f3f9f23913e861351b284aabf6b"
+      },
+      "scene": "nova-dark-rtl",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-rtl-initial.png": "82e180fd1167e2e2385fd67c0da61ed4c36049458af0f5e92a395871dce29411",
+        "docs/screenshots/native-code-block-nova-dark-rtl-initial.png": "d19ee3b287aeb96167d5038a3f1becbe44465f3f9f23913e861351b284aabf6b"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-nova-dark-empty-initial.png": "27040ea3e160403736486eac85037c6777b156c62e7e90e071fabb6d3bc811c1",
+        "native-code-block-nova-dark-empty-initial.png": "7a62d2d24cb65856a1aa13349eb8e9ce0b425fb066505ffbf8056f7c640b6647"
+      },
+      "scene": "nova-dark-empty",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-nova-dark-empty-initial.png": "27040ea3e160403736486eac85037c6777b156c62e7e90e071fabb6d3bc811c1",
+        "docs/screenshots/native-code-block-nova-dark-empty-initial.png": "7a62d2d24cb65856a1aa13349eb8e9ce0b425fb066505ffbf8056f7c640b6647"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-plain-initial.png": "d7d38d182d3a2777bd782c1fe01cccf86a3eb367bdbf4611730796aff63f4cd0",
+        "native-code-block-vega-light-plain-initial.png": "ed9f6fc29ad9be0e80d95d2f53e3e64cb39c23b097d2100aca91fd2ff29ed67b"
+      },
+      "scene": "vega-light-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-plain-initial.png": "d7d38d182d3a2777bd782c1fe01cccf86a3eb367bdbf4611730796aff63f4cd0",
+        "docs/screenshots/native-code-block-vega-light-plain-initial.png": "ed9f6fc29ad9be0e80d95d2f53e3e64cb39c23b097d2100aca91fd2ff29ed67b"
+      }
+    },
+    {
+      "phase": "focus",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-plain-focus.png": "996e2e55dc3c08602661f25ff5a65aea36a510ec937e43b13b108a02e5637d84",
+        "native-code-block-vega-light-plain-focus.png": "46f73a3e9b350e789d27eab191d4988c06a2523e0e4aaf722e09ce4d01985106"
+      },
+      "scene": "vega-light-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-plain-focus.png": "996e2e55dc3c08602661f25ff5a65aea36a510ec937e43b13b108a02e5637d84",
+        "docs/screenshots/native-code-block-vega-light-plain-focus.png": "46f73a3e9b350e789d27eab191d4988c06a2523e0e4aaf722e09ce4d01985106"
+      }
+    },
+    {
+      "phase": "end-x",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-plain-end-x.png": "146a6fc266cb914b3f74eb5fbbcc94245e43b7a5fd0e7a6a2d8458489a976955",
+        "native-code-block-vega-light-plain-end-x.png": "891bf14a308888fb57238bd720a1fc3997e4840e2960b43c5611f3928eb11dbc"
+      },
+      "scene": "vega-light-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-plain-end-x.png": "146a6fc266cb914b3f74eb5fbbcc94245e43b7a5fd0e7a6a2d8458489a976955",
+        "docs/screenshots/native-code-block-vega-light-plain-end-x.png": "891bf14a308888fb57238bd720a1fc3997e4840e2960b43c5611f3928eb11dbc"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-sectioned-initial.png": "e8e4a211ef1c02a046e4357ad15fc7d556ed8ad0d58315c77ddad97a32abb49a",
+        "native-code-block-vega-light-sectioned-initial.png": "c4ecf7a09b6f48c754768d5f383fdacbc2a28bcaa09e20bd6dc8886d53b6ab87"
+      },
+      "scene": "vega-light-sectioned",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-sectioned-initial.png": "e8e4a211ef1c02a046e4357ad15fc7d556ed8ad0d58315c77ddad97a32abb49a",
+        "docs/screenshots/native-code-block-vega-light-sectioned-initial.png": "c4ecf7a09b6f48c754768d5f383fdacbc2a28bcaa09e20bd6dc8886d53b6ab87"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          75
+        ],
+        [
+          35,
+          94
+        ],
+        [
+          35,
+          114
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-vega-light-diff-initial.png": "68ccb4a14a6082326268448f95d2772939b059a2dc8efa0ea005dad18d513947",
+        "native-code-block-vega-light-diff-initial.png": "71756b8ccbe280fed6096552f3ff36153004f80bf2ff511fa3119a3b98f7c95d"
+      },
+      "scene": "vega-light-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-diff-initial.png": "68ccb4a14a6082326268448f95d2772939b059a2dc8efa0ea005dad18d513947",
+        "docs/screenshots/native-code-block-vega-light-diff-initial.png": "71756b8ccbe280fed6096552f3ff36153004f80bf2ff511fa3119a3b98f7c95d"
+      }
+    },
+    {
+      "phase": "wrapped",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          75
+        ],
+        [
+          35,
+          94
+        ],
+        [
+          35,
+          153
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-vega-light-diff-wrapped.png": "791ef0fa250c8332c4384cb2a4ef1cc969a257e493fe1fe7ae143388f8bb459b",
+        "native-code-block-vega-light-diff-wrapped.png": "518e5ae46dcc655fc744685cb5b16526745124d528c7b056bac92b14db0d535f"
+      },
+      "scene": "vega-light-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-diff-wrapped.png": "791ef0fa250c8332c4384cb2a4ef1cc969a257e493fe1fe7ae143388f8bb459b",
+        "docs/screenshots/native-code-block-vega-light-diff-wrapped.png": "518e5ae46dcc655fc744685cb5b16526745124d528c7b056bac92b14db0d535f"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-vertical-initial.png": "a12619cc7054f6e2b8f7886169dbedaf0996afcc9fe2618d5f3ca2b300d6d542",
+        "native-code-block-vega-light-vertical-initial.png": "8306e35b9cd2dacd62805353c2ded880eac96f108723b21101604b8a83daf045"
+      },
+      "scene": "vega-light-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-vertical-initial.png": "a12619cc7054f6e2b8f7886169dbedaf0996afcc9fe2618d5f3ca2b300d6d542",
+        "docs/screenshots/native-code-block-vega-light-vertical-initial.png": "8306e35b9cd2dacd62805353c2ded880eac96f108723b21101604b8a83daf045"
+      }
+    },
+    {
+      "phase": "end-y",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-vertical-end-y.png": "1210b2a943de76a2a9d2d15776661d63f80fc552ab95e567e2880d8be314b49c",
+        "native-code-block-vega-light-vertical-end-y.png": "72c109b70ee9e50c7476f47de23268d691bf9d4f77153b5631045576afc069c4"
+      },
+      "scene": "vega-light-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-vertical-end-y.png": "1210b2a943de76a2a9d2d15776661d63f80fc552ab95e567e2880d8be314b49c",
+        "docs/screenshots/native-code-block-vega-light-vertical-end-y.png": "72c109b70ee9e50c7476f47de23268d691bf9d4f77153b5631045576afc069c4"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-rtl-initial.png": "76ad0af63ee4c14d23e66c85831f0e7135dcbb5aee4c1852ec3f5b69538d47cd",
+        "native-code-block-vega-light-rtl-initial.png": "3a4a45ba1ae7afcd614e0ed1fc8d02877f98ed90b49d3e9e360ae43e39fc1b59"
+      },
+      "scene": "vega-light-rtl",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-rtl-initial.png": "76ad0af63ee4c14d23e66c85831f0e7135dcbb5aee4c1852ec3f5b69538d47cd",
+        "docs/screenshots/native-code-block-vega-light-rtl-initial.png": "3a4a45ba1ae7afcd614e0ed1fc8d02877f98ed90b49d3e9e360ae43e39fc1b59"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-light-empty-initial.png": "1a97a0a3ca3978c92853b78214be1dbd8b446b3222899179c54d96009f6b4151",
+        "native-code-block-vega-light-empty-initial.png": "5589dcdb9822b14871b55ceef642e019088d55862e8d4b9224a06c7d97633538"
+      },
+      "scene": "vega-light-empty",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-light-empty-initial.png": "1a97a0a3ca3978c92853b78214be1dbd8b446b3222899179c54d96009f6b4151",
+        "docs/screenshots/native-code-block-vega-light-empty-initial.png": "5589dcdb9822b14871b55ceef642e019088d55862e8d4b9224a06c7d97633538"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-plain-initial.png": "d4793f8edf2e0276f76baddc116550b21ecc509f86b36024ff164f082fe83200",
+        "native-code-block-vega-dark-plain-initial.png": "444875e36f401130e74886b45fcb4a999c3184ab558672aa8631daa19db8d7a4"
+      },
+      "scene": "vega-dark-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-plain-initial.png": "d4793f8edf2e0276f76baddc116550b21ecc509f86b36024ff164f082fe83200",
+        "docs/screenshots/native-code-block-vega-dark-plain-initial.png": "444875e36f401130e74886b45fcb4a999c3184ab558672aa8631daa19db8d7a4"
+      }
+    },
+    {
+      "phase": "focus",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-plain-focus.png": "a7993f0bfacb8bef841d4c6b3d881bf39524a3617e3a639e10f0136646b7b52a",
+        "native-code-block-vega-dark-plain-focus.png": "848bee3f165b51a218b922939dd742859c43dc330cbabf7bbcb655b0ce9c8be4"
+      },
+      "scene": "vega-dark-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-plain-focus.png": "a7993f0bfacb8bef841d4c6b3d881bf39524a3617e3a639e10f0136646b7b52a",
+        "docs/screenshots/native-code-block-vega-dark-plain-focus.png": "848bee3f165b51a218b922939dd742859c43dc330cbabf7bbcb655b0ce9c8be4"
+      }
+    },
+    {
+      "phase": "end-x",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-plain-end-x.png": "7d3535356a874ddf3a777dba7d94e7b85235232f017d749abea8e605c265056f",
+        "native-code-block-vega-dark-plain-end-x.png": "4e6c3e435af3f7cd14ce6d27ec962546046c3dd133ec474bdb2a7f4646eb17e6"
+      },
+      "scene": "vega-dark-plain",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-plain-end-x.png": "7d3535356a874ddf3a777dba7d94e7b85235232f017d749abea8e605c265056f",
+        "docs/screenshots/native-code-block-vega-dark-plain-end-x.png": "4e6c3e435af3f7cd14ce6d27ec962546046c3dd133ec474bdb2a7f4646eb17e6"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-sectioned-initial.png": "e3abbe142400054a234f01b5437c81994a2e41dae665cc992d4b030e1c038000",
+        "native-code-block-vega-dark-sectioned-initial.png": "59a6508a6dbcdf6afffb9e77077e5f9ceeeb366188216518a2bd3bb5367781cd"
+      },
+      "scene": "vega-dark-sectioned",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-sectioned-initial.png": "e3abbe142400054a234f01b5437c81994a2e41dae665cc992d4b030e1c038000",
+        "docs/screenshots/native-code-block-vega-dark-sectioned-initial.png": "59a6508a6dbcdf6afffb9e77077e5f9ceeeb366188216518a2bd3bb5367781cd"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          75
+        ],
+        [
+          35,
+          94
+        ],
+        [
+          35,
+          114
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-vega-dark-diff-initial.png": "9476fa7150b97f7932f04233b57fb9c946394a3df8c0107978d9d40fd3ca6df1",
+        "native-code-block-vega-dark-diff-initial.png": "52c9ed5afe5eb1ee05f4151fa4d8c4e3bbe560ecb53b8eaca4d2b14d5caf9fd1"
+      },
+      "scene": "vega-dark-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-diff-initial.png": "9476fa7150b97f7932f04233b57fb9c946394a3df8c0107978d9d40fd3ca6df1",
+        "docs/screenshots/native-code-block-vega-dark-diff-initial.png": "52c9ed5afe5eb1ee05f4151fa4d8c4e3bbe560ecb53b8eaca4d2b14d5caf9fd1"
+      }
+    },
+    {
+      "phase": "wrapped",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ],
+        [
+          35,
+          75
+        ],
+        [
+          35,
+          94
+        ],
+        [
+          35,
+          153
+        ]
+      ],
+      "maximum_color_channel_delta": 1,
+      "sha256": {
+        "browser-code-block-vega-dark-diff-wrapped.png": "54fb5ce47ab09ce018295ab47e014b64667610ed21d9c84bc2140ce47d9edb64",
+        "native-code-block-vega-dark-diff-wrapped.png": "7d9dcfdf19cad960a7154a66554dd3dc90ca18cdfbd6f67a8c2f496d3bbcc379"
+      },
+      "scene": "vega-dark-diff",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-diff-wrapped.png": "54fb5ce47ab09ce018295ab47e014b64667610ed21d9c84bc2140ce47d9edb64",
+        "docs/screenshots/native-code-block-vega-dark-diff-wrapped.png": "7d9dcfdf19cad960a7154a66554dd3dc90ca18cdfbd6f67a8c2f496d3bbcc379"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-vertical-initial.png": "d8f8832178be374fad3d8c6515ee51e8f39069532d665b088dd646176eae10b6",
+        "native-code-block-vega-dark-vertical-initial.png": "abe12aef716866130f9d7e5fec01c79e5ebed0b4c60583bed6c7573fcdaeb25b"
+      },
+      "scene": "vega-dark-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-vertical-initial.png": "d8f8832178be374fad3d8c6515ee51e8f39069532d665b088dd646176eae10b6",
+        "docs/screenshots/native-code-block-vega-dark-vertical-initial.png": "abe12aef716866130f9d7e5fec01c79e5ebed0b4c60583bed6c7573fcdaeb25b"
+      }
+    },
+    {
+      "phase": "end-y",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-vertical-end-y.png": "510626135f796e64cc4a71aeb982dc05c4aaab1c27b6bc3c90200000d728a00b",
+        "native-code-block-vega-dark-vertical-end-y.png": "0e3ae0ff66bc0d9d1a848a78a78ab97a089243cb764e867f7e8187d1e4a9dc32"
+      },
+      "scene": "vega-dark-vertical",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-vertical-end-y.png": "510626135f796e64cc4a71aeb982dc05c4aaab1c27b6bc3c90200000d728a00b",
+        "docs/screenshots/native-code-block-vega-dark-vertical-end-y.png": "0e3ae0ff66bc0d9d1a848a78a78ab97a089243cb764e867f7e8187d1e4a9dc32"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-rtl-initial.png": "264f4541cb4949cb432801472e70bd66ea49f9696f47fd8e4cd744e91b5498ce",
+        "native-code-block-vega-dark-rtl-initial.png": "89996ebbbe26d2c580c630c4cb706c056bb18f6ea04f6f67b7cbd5f7f9a705f6"
+      },
+      "scene": "vega-dark-rtl",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-rtl-initial.png": "264f4541cb4949cb432801472e70bd66ea49f9696f47fd8e4cd744e91b5498ce",
+        "docs/screenshots/native-code-block-vega-dark-rtl-initial.png": "89996ebbbe26d2c580c630c4cb706c056bb18f6ea04f6f67b7cbd5f7f9a705f6"
+      }
+    },
+    {
+      "phase": "initial",
+      "sample_points": [
+        [
+          518,
+          388
+        ],
+        [
+          54,
+          40
+        ]
+      ],
+      "maximum_color_channel_delta": 0,
+      "sha256": {
+        "browser-code-block-vega-dark-empty-initial.png": "8f28ef19a83f23fc47f66eb52ada4deb6befcbfe7ddcf20da79d9aa106be44d8",
+        "native-code-block-vega-dark-empty-initial.png": "c52ea523750ed84e17bb4089875ae61cb94ac8706d65a6550a9a0a15de061843"
+      },
+      "scene": "vega-dark-empty",
+      "retained_images": {
+        "docs/screenshots/browser-code-block-vega-dark-empty-initial.png": "8f28ef19a83f23fc47f66eb52ada4deb6befcbfe7ddcf20da79d9aa106be44d8",
+        "docs/screenshots/native-code-block-vega-dark-empty-initial.png": "c52ea523750ed84e17bb4089875ae61cb94ac8706d65a6550a9a0a15de061843"
+      }
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "c54dff611df8e7612c1f94f6e47ad2a0cb924c6c145b0b460d9b01a659ef5d30",
+    "examples/code_block.rs": "17b8315fabed5e345ebe0ec368d6b408d5bece38845ec1836d703260324db27b",
+    "examples/code_block/capture.rs": "75d819468865f949fb85eecb59e0485458bb5339e6bfb441b7f2c740f6984e24",
+    "examples/code_block/scene.rs": "1c69bcd3d617666d3815011957174b1920e960485456d6056d2b563ed00d1852",
+    "reference/capture-code-block.mjs": "eadece33357ff40b19016e9fc6fa63009df16851b99956aeeacffb4d9d6b9dd4",
+    "reference/code-block.html": "5ba4f2a28966965b1dabbfa973fda8a08f0b2045fcd03445b8ea948e8961ea57",
+    "reference/code-block.tsx": "ce3967c16ae633ec29093a13294deb7b6fb7f3a7b3366e42ccd8ca5ded4e5abd",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/button.rs": "66ace487abfcc277a0ec52cec7b9e984bb3b433d3a6552d92263afdc21762ada",
+    "src/button/appearance.rs": "a758d136ef3cf0ef8fb7988f47f17bd9af26d087725192a9465e19d452783c3e",
+    "src/code_block.rs": "7329f8fc631b18bd0474c050cfb7dc8fb0eeee244f67741e2d0683cee35cf1a7",
+    "src/code_block/chrome.rs": "34a317c2c1162d85aeb9decfdc1db6bb91da6959814cacde2a7abdcefaf2015d",
+    "src/code_block/content.rs": "03d17c0d8e68dff1d290089e908fa17ffbb8ce102aa78a723ada187f40ee613c",
+    "src/code_block/content/body.rs": "6ea92b80f80262d83035df5b90ba9572ffc8c9af66345310c90f2e54d12b069f",
+    "src/code_block/content/fade.rs": "22d14ef41deaffc0de05fd38ea19c96ef649af0af3bff58134a461eb18b8b788",
+    "src/code_block/copy.rs": "3830d4f3117396faf8291d9f9d6d35fec3b5eab3818d03cd15325fa166764e4e",
+    "src/code_block/document.rs": "ff490c1dd4260ebbe318e956ad5bbacca8fbd7d72e8fa0deffc0703cd08c5310",
+    "src/code_block/family.rs": "4883cbbe09e99550b43537a0f382de7ceb47f7652a715ce38458822e78a04f4a",
+    "src/code_block/tests.rs": "7e4d5100c08aa00cdf9f08e9ce3ff1d20ffc81e6933d72b9beeb0aa9394dbddc",
+    "src/scroll_area/area.rs": "33d0ad4e80c287ca1ac13460be8dce8fd8079e2488cd629188339145095d75e5",
+    "src/scroll_area/bar.rs": "d5612d31cd0a73553a16067a49a76347ca633cc72655c5f57a472afef81d9d22",
+    "src/scroll_area/bar/layout.rs": "4f38cb22e311938db8fd6664f367e2646858ef2156a824a7c6232c4d0b81b5dc",
+    "src/scroll_area/bar/tests.rs": "56e82e120233d600f9b33710efd4aa09ae0c12ab3217375949d5ad0e9126c991",
+    "src/scroll_area/bar/thin.rs": "e907ab2cab1084bae59f92cde07329e5f6cf4b458a40faa6ad0694ddceeb9236",
+    "src/theme.rs": "bceb1af1e930261a4669dbf40fcbe61e2e6c1f6964a8ca3b6f8dc468f36aa24a",
+    "src/theme/typography.rs": "29b346841257538fd90b6d39af7bb0dafc8f3030ef8d70d17929a805cf571d23",
+    "tools/compare_code_block.py": "704d8c267c82d6ed61ba38372e73e4918f064c653c0882a7fa51bd84b4b8ab2f",
+    "upstream/base/code-block.tsx": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  }
+}

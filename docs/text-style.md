@@ -135,14 +135,22 @@ reports both results and explicitly records default-auto ink fidelity as false.
 See [the upstream optical-size boundary](cosmic-text-optical-sizing.md).
 The matched condition does not establish default font parity or glyph-raster equality.
 
-The SDK release gate passed 1,744 tests with two existing ignored cases. The component
-workspace passed 1,155 tests with five existing ignored cases, including the independent
-copied-source consumer. Documentation tests, formatting and strict all-target release
-Clippy passed in both repositories.
+The typography checkpoint at SDK `df44bdacc56f5562fdca6264df6d720bd4ed2968` passed
+1,744 SDK tests and 1,155 component tests. The current SDK
+`99dbb6b8776418bef8e82731a4f3b1bdb7f00515` adds the independent readable numeric value
+channel; its release gate passes 1,751 tests with two existing ignores. The component
+workspace now passes 1,158 tests in 104 suites with five existing ignores, including the
+independent copied-source consumer. Documentation tests, formatting and strict all-target
+release Clippy pass.
 
-The new SDK also re-runs Kbd's four real windows (104 boxes within 0.031250px,
+The typography checkpoint also re-ran Kbd's four real windows (104 boxes within 0.031250px,
 eight non-square icon viewports matching painted bounds exactly) and Code Block's
-24 scenes / 50 states (302 bounds within 0.007812px; 41 screenshot pairs).
+24 scenes / 50 states (302 bounds within 0.007812px; 41 screenshot pairs). These retained
+captures identify that checkpoint's exact inputs; a later SDK pin does not relabel them.
+The current SDK is separately checked against 24 actual Code Block windows / 48 states,
+292 bounds and 40 image pairs in [this report](code-block-native-current.json). Its two
+clipboard-writing states were omitted to preserve the user's existing image/rich data;
+the older complete Copy/expiry evidence remains associated with its original revision.
 The complete registry, broader fallback, remaining component recipes and App migration
 remain in progress.
 

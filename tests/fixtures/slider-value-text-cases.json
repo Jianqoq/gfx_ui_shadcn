@@ -1,0 +1,594 @@
+[
+  {
+    "name": "scalar",
+    "value": 35.125
+  },
+  {
+    "name": "single",
+    "value": [
+      35.125
+    ]
+  },
+  {
+    "name": "range",
+    "value": [
+      20.125,
+      70.875
+    ]
+  },
+  {
+    "name": "three",
+    "value": [
+      10.125,
+      45.875,
+      85.25
+    ]
+  },
+  {
+    "name": "empty",
+    "value": []
+  },
+  {
+    "name": "scalar-empty-format",
+    "value": 35.125,
+    "format": {}
+  },
+  {
+    "name": "single-empty-format",
+    "value": [
+      35.125
+    ],
+    "format": {}
+  },
+  {
+    "name": "de-decimal",
+    "value": [
+      1234.5678,
+      5678.9
+    ],
+    "max": 10000,
+    "step": 0.0001,
+    "locale": "de-DE",
+    "format": {}
+  },
+  {
+    "name": "fr-grouping",
+    "value": [
+      1234.5,
+      5678.9
+    ],
+    "max": 10000,
+    "step": 0.01,
+    "locale": "fr-FR"
+  },
+  {
+    "name": "arabic-digits",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "locale": "ar-EG",
+    "format": {}
+  },
+  {
+    "name": "indian-grouping",
+    "value": [
+      1234567.5,
+      7654321.25
+    ],
+    "max": 10000000,
+    "locale": "hi-IN",
+    "format": {}
+  },
+  {
+    "name": "bengali-digits",
+    "value": [
+      1234.5,
+      5678.9
+    ],
+    "max": 10000,
+    "locale": "bn",
+    "format": {}
+  },
+  {
+    "name": "fallback-list",
+    "value": [
+      1234.5,
+      5678.9
+    ],
+    "max": 10000,
+    "locale": [
+      "xx-YY",
+      "fr-FR"
+    ],
+    "format": {}
+  },
+  {
+    "name": "extension-digits",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "locale": "ar-EG-u-nu-latn",
+    "format": {}
+  },
+  {
+    "name": "override-digits",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "locale": "ar-EG-u-nu-latn",
+    "format": {
+      "numberingSystem": "arab"
+    }
+  },
+  {
+    "name": "fraction-and-integer",
+    "value": [
+      0.125,
+      70.875
+    ],
+    "format": {
+      "minimumIntegerDigits": 4,
+      "minimumFractionDigits": 2,
+      "maximumFractionDigits": 2
+    }
+  },
+  {
+    "name": "significant",
+    "value": [
+      0.00123456,
+      70.875
+    ],
+    "step": 1e-8,
+    "format": {
+      "minimumSignificantDigits": 3,
+      "maximumSignificantDigits": 4
+    }
+  },
+  {
+    "name": "no-grouping",
+    "value": [
+      1234.5,
+      5678.9
+    ],
+    "max": 10000,
+    "format": {
+      "useGrouping": false
+    }
+  },
+  {
+    "name": "min2-grouping",
+    "value": [
+      1234.5,
+      5678.9
+    ],
+    "max": 10000,
+    "format": {
+      "useGrouping": "min2"
+    }
+  },
+  {
+    "name": "percent",
+    "value": [
+      0.125,
+      0.875
+    ],
+    "max": 1,
+    "step": 0.001,
+    "format": {
+      "style": "percent",
+      "maximumFractionDigits": 1
+    }
+  },
+  {
+    "name": "usd",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "format": {
+      "style": "currency",
+      "currency": "usd"
+    }
+  },
+  {
+    "name": "yen",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "locale": "ja-JP",
+    "format": {
+      "style": "currency",
+      "currency": "JPY"
+    }
+  },
+  {
+    "name": "kwd",
+    "value": [
+      20.1254,
+      70.8754
+    ],
+    "locale": "ar-KW",
+    "format": {
+      "style": "currency",
+      "currency": "KWD"
+    }
+  },
+  {
+    "name": "currency-code",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "format": {
+      "style": "currency",
+      "currency": "USD",
+      "currencyDisplay": "code"
+    }
+  },
+  {
+    "name": "currency-name",
+    "value": [
+      1,
+      20.125
+    ],
+    "format": {
+      "style": "currency",
+      "currency": "USD",
+      "currencyDisplay": "name"
+    }
+  },
+  {
+    "name": "currency-narrow",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "locale": "en-CA",
+    "format": {
+      "style": "currency",
+      "currency": "USD",
+      "currencyDisplay": "narrowSymbol"
+    }
+  },
+  {
+    "name": "currency-accounting",
+    "value": -1234.5,
+    "min": -10000,
+    "max": 10000,
+    "format": {
+      "style": "currency",
+      "currency": "USD",
+      "currencySign": "accounting"
+    }
+  },
+  {
+    "name": "unknown-currency",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "format": {
+      "style": "currency",
+      "currency": "ZZZ"
+    }
+  },
+  {
+    "name": "unit-long",
+    "value": [
+      1,
+      20.125
+    ],
+    "locale": "fr-FR",
+    "format": {
+      "style": "unit",
+      "unit": "meter-per-second",
+      "unitDisplay": "long"
+    }
+  },
+  {
+    "name": "unit-short",
+    "value": [
+      1,
+      20.125
+    ],
+    "locale": "de-DE",
+    "format": {
+      "style": "unit",
+      "unit": "kilobyte",
+      "unitDisplay": "short"
+    }
+  },
+  {
+    "name": "unit-narrow",
+    "value": [
+      1,
+      20.125
+    ],
+    "format": {
+      "style": "unit",
+      "unit": "meter",
+      "unitDisplay": "narrow"
+    }
+  },
+  {
+    "name": "scientific",
+    "value": [
+      1234.5,
+      5678900
+    ],
+    "max": 10000000,
+    "format": {
+      "notation": "scientific",
+      "maximumFractionDigits": 2
+    }
+  },
+  {
+    "name": "engineering",
+    "value": [
+      1234.5,
+      5678900
+    ],
+    "max": 10000000,
+    "format": {
+      "notation": "engineering",
+      "maximumFractionDigits": 2
+    }
+  },
+  {
+    "name": "compact-short",
+    "value": [
+      1234.5,
+      5678900
+    ],
+    "max": 10000000,
+    "format": {
+      "notation": "compact",
+      "compactDisplay": "short"
+    }
+  },
+  {
+    "name": "compact-long",
+    "value": [
+      1234.5,
+      5678900
+    ],
+    "max": 10000000,
+    "locale": "de-DE",
+    "format": {
+      "notation": "compact",
+      "compactDisplay": "long"
+    }
+  },
+  {
+    "name": "negative-zero",
+    "value": [
+      0,
+      0
+    ],
+    "min": -100,
+    "max": 100,
+    "format": {
+      "signDisplay": "always"
+    },
+    "negativeZeroFirst": true
+  },
+  {
+    "name": "except-zero",
+    "value": [
+      0,
+      0
+    ],
+    "min": -100,
+    "max": 100,
+    "format": {
+      "signDisplay": "exceptZero"
+    },
+    "negativeZeroFirst": true
+  },
+  {
+    "name": "round-floor",
+    "value": [
+      -1.235,
+      1.235
+    ],
+    "min": -100,
+    "max": 100,
+    "format": {
+      "minimumFractionDigits": 2,
+      "maximumFractionDigits": 2,
+      "roundingMode": "floor"
+    }
+  },
+  {
+    "name": "round-half-even",
+    "value": [
+      1.225,
+      1.235
+    ],
+    "format": {
+      "minimumFractionDigits": 2,
+      "maximumFractionDigits": 2,
+      "roundingMode": "halfEven"
+    }
+  },
+  {
+    "name": "round-increment",
+    "value": [
+      1.225,
+      1.235
+    ],
+    "format": {
+      "minimumFractionDigits": 2,
+      "maximumFractionDigits": 2,
+      "roundingIncrement": 5
+    }
+  },
+  {
+    "name": "priority-more",
+    "value": [
+      1.23456,
+      70.875
+    ],
+    "format": {
+      "maximumFractionDigits": 2,
+      "maximumSignificantDigits": 2,
+      "roundingPriority": "morePrecision"
+    }
+  },
+  {
+    "name": "priority-less",
+    "value": [
+      1.23456,
+      70.875
+    ],
+    "format": {
+      "maximumFractionDigits": 2,
+      "maximumSignificantDigits": 2,
+      "roundingPriority": "lessPrecision"
+    }
+  },
+  {
+    "name": "strip-integer-zero",
+    "value": [
+      1,
+      1.25
+    ],
+    "format": {
+      "minimumFractionDigits": 2,
+      "maximumFractionDigits": 2,
+      "trailingZeroDisplay": "stripIfInteger"
+    }
+  },
+  {
+    "name": "out-of-domain",
+    "value": [
+      -15.25,
+      125.75
+    ]
+  },
+  {
+    "name": "step-sanitized",
+    "value": [
+      0.41,
+      0.83
+    ],
+    "min": 0.03,
+    "max": 0.95,
+    "step": 0.1,
+    "format": {
+      "minimumFractionDigits": 2
+    }
+  },
+  {
+    "name": "disabled-range",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "disabled": true,
+    "format": {
+      "style": "currency",
+      "currency": "USD"
+    }
+  },
+  {
+    "name": "vertical-range",
+    "value": [
+      20.125,
+      70.875
+    ],
+    "orientation": "vertical",
+    "locale": "de-DE",
+    "format": {
+      "style": "percent",
+      "maximumFractionDigits": 1
+    }
+  },
+  {
+    "name": "unused-invalid-locale-scalar",
+    "value": 35.125,
+    "locale": "bad_locale",
+    "phase_error": {
+      "op": "clear",
+      "name": "RangeError"
+    }
+  },
+  {
+    "name": "unused-invalid-locale-three",
+    "value": [
+      10.125,
+      45.875,
+      85.25
+    ],
+    "locale": "bad_locale",
+    "phase_error": {
+      "op": "clear",
+      "name": "RangeError"
+    }
+  },
+  {
+    "name": "unused-invalid-currency-empty",
+    "value": [],
+    "format": {
+      "style": "currency"
+    }
+  },
+  {
+    "name": "negative-zero-scalar",
+    "value": 0,
+    "min": 0,
+    "max": 100,
+    "negativeZero": true,
+    "format": {
+      "signDisplay": "always"
+    }
+  },
+  {
+    "name": "invalid-locale",
+    "value": [
+      20,
+      70
+    ],
+    "locale": "bad_locale",
+    "error": "RangeError"
+  },
+  {
+    "name": "invalid-currency",
+    "value": [
+      20,
+      70
+    ],
+    "format": {
+      "style": "currency"
+    },
+    "error": "TypeError"
+  },
+  {
+    "name": "invalid-unit",
+    "value": [
+      20,
+      70
+    ],
+    "format": {
+      "style": "unit",
+      "unit": "not-a-unit"
+    },
+    "error": "RangeError"
+  },
+  {
+    "name": "invalid-digits",
+    "value": [
+      20,
+      70
+    ],
+    "format": {
+      "minimumFractionDigits": 5,
+      "maximumFractionDigits": 2
+    },
+    "error": "RangeError"
+  }
+]

@@ -3324,7 +3324,8 @@
         "src/slider/math/tests.rs",
         "src/slider/model/tests.rs",
         "src/slider/native/tests.rs",
-        "src/slider/native/pointer.rs"
+        "src/slider/native/pointer.rs",
+        "tests/slider_zero.rs"
       ],
       "visual_captures": [],
       "status": "in_progress",
@@ -3799,7 +3800,12 @@
     "tests/fixtures/lucide-icons.json": "1baa89cca5c61d5d90aa39cdb7c10b823f5829106c34a23cb76de5824f900f59",
     "assets/lucide/LICENSE": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
     "tests/fixtures/text-style-browser.json": "df9b8c12843066e4accf4801e594bb1f6d98edde2c16efe3191723e8525d5960",
-    "tests/fixtures/text-style-browser-optical-none.json": "9336ff779c4e127610885562b94cb545d7a8f53ca64ac31cdf63cc0ace5b98bf"
+    "tests/fixtures/text-style-browser-optical-none.json": "9336ff779c4e127610885562b94cb545d7a8f53ca64ac31cdf63cc0ace5b98bf",
+    "reference/slider-value-text.html": "c3665da73cd63cb8f4b072c234dc7074b1cb1d2d00fec6180f4504ee71b2ee4e",
+    "reference/slider-value-text.tsx": "34d33ee1418d539c3f29444a42288c3129a3ceba51518a2543dd2f76d3aff63a",
+    "reference/capture-slider-value-text.mjs": "8958aa6a369242aef7b8eb57be7f46aac24e159446a9019897d398f0c74cc006",
+    "tests/fixtures/slider-value-text-cases.json": "cf3c5737b45f5611477547318c8883e02c656669899e5c7438b43541b4014481",
+    "tests/fixtures/slider-value-text-browser.json": "081646c088c22e9cb606b824a46dcfa78382de706acf51a80281a3962e4c0213"
   },
   "behavior_packages": {
     "@base-ui/react": "1.6.0",
