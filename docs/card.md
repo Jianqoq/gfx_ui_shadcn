@@ -111,8 +111,9 @@ inset for the text inside its full-width surface.
 ## Authored attributes and source presence
 
 The seven parts publish their source slots and Card publishes its live size. Wrap any part
-in DataAttributes to apply authored values on the same native node. Use an empty value to
-replace the default explicitly. Clearing the outer key reveals the part's current default.
+in DataAttributes to apply authored values on the same native node. An empty value
+is an explicit attribute. Use `Attributes::without` to remove the effective attribute and
+an empty declaration set to reveal the component default.
 For example, this uses the small recipe through the effective attribute.
 
 ```rust
@@ -139,6 +140,47 @@ index. It visits matching providers and their ancestors once per revision and le
 frames untouched. First and last image rules filter source-absent subtrees and project the
 children of native assembly hosts into their source order. CSS-hidden elements remain present.
 Each parent with direct images resolves its two source-element edges once.
+
+## Structure on the first committed frame
+
+A queued child can commit after its ancestor consumed the Card facts. A later Card part may
+even refresh the shared index before the layout pass. The old Card could present one frame
+with previous padding, grid tracks or title metrics while the new structure was already live.
+
+Card parts now check the facts they consumed against the committed structure after
+preparation. A changed fact retries preparation within that frame before layout and paint.
+The checks use the existing cached structural index and weak part ownership.
+A newly queued nested factory still becomes eligible at its normal native frame boundary.
+Once its child commits, the same frame uses the new selector values.
+
+Three regressions assert the first settled frame after a hidden Footer marker mounts or
+retires, an inset leading image mounts or retires, and a later sibling publishes size, Action,
+Description and Footer attributes. The image test also checks the rounded hit shape at an
+inset corner. The attribute test places a CardContent after the publisher so the shared
+cache refreshes before the final comparison.
+
+The real-window scene cycles default, small with a visible Footer, small with a hidden Footer,
+and restored default. It verifies the same retained title and action on both sides and exercises
+Tab, Space and pointer activation. The four Nova and Vega light and dark scenes compare
+136 live boxes and 40 structural paint samples, with at most one RGB unit of paint difference.
+
+The unmodified browser's implicit Title and Description columns differ by at most
+0.592773px when the Action slot is removed. Its 16px Inter title advance is 134.890625px.
+Disabling only browser optical sizing in a separately labeled isolation run raises that
+advance to 136.0625px. The implicit column moves by about half the change as its two auto
+tracks share the available space. Under the isolated condition the maximum layout delta is
+0.013672px. The default source comparison and captures remain separate. The native font
+axis difference is tracked with [the shared text evidence](empty.md).
+
+Run `node reference/capture-card-structure.mjs`, then the `card_structure` release example
+with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
+`python tools/compare_card_structure.py` reports both the original and isolated results.
+
+[Native Nova default Card](screenshots/native-card-structure-nova-light-initial.png) ·
+[Chromium Nova default Card](screenshots/browser-card-structure-nova-light-initial.png)
+
+[Native Vega expanded Card](screenshots/native-card-structure-vega-dark-expanded.png) ·
+[Chromium Vega expanded Card](screenshots/browser-card-structure-vega-dark-expanded.png)
 
 ## Inline content and literal text
 

@@ -593,7 +593,10 @@
         "card_direction_scope_follows_reparenting_and_retires_replaced_sources",
         "card_content_keeps_caller_typography_inside_an_rtl_card",
         "card_header_contributes_only_its_empty_grid_inline_size",
-        "ancestor_queries_skip_their_own_container_and_follow_reparenting"
+        "ancestor_queries_skip_their_own_container_and_follow_reparenting",
+        "committed_footer_slot_updates_card_padding_in_its_first_frame",
+        "committed_leading_image_and_card_use_the_same_first_frame",
+        "late_card_attributes_settle_already_prepared_grid_padding_and_title"
       ],
       "visual_captures": [
         "docs/screenshots/native-cards-nova-composition.png",
@@ -643,7 +646,11 @@
         "docs/screenshots/native-cards-vega-containment.png",
         "docs/screenshots/browser-cards-vega-containment.png",
         "docs/screenshots/native-cards-vega-containment-compact.png",
-        "docs/screenshots/browser-cards-vega-containment-compact.png"
+        "docs/screenshots/browser-cards-vega-containment-compact.png",
+        "docs/screenshots/browser-card-structure-nova-light-initial.png",
+        "docs/screenshots/native-card-structure-nova-light-initial.png",
+        "docs/screenshots/browser-card-structure-vega-dark-expanded.png",
+        "docs/screenshots/native-card-structure-vega-dark-expanded.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

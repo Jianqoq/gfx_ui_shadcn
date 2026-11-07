@@ -5,6 +5,8 @@ mod context;
 mod direction_tests;
 mod media;
 #[cfg(test)]
+mod selector_frames;
+#[cfg(test)]
 mod selector_tests;
 mod skin;
 #[cfg(test)]

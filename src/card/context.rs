@@ -173,7 +173,10 @@ impl CardPart {
         root: &mut impl Widget,
         kind: Kind,
     ) -> gfx_ui::errors::Result<Self> {
-        let part = Part::new(ctx, root, kind)?;
+        let mut part = Part::new(ctx, root, kind)?;
+        // Any part can supply inherited spacing to caller-authored styles. Reconcile the
+        // committed facts if a later child or sibling changes what this part already used.
+        part.verify_layout_inputs(ctx)?;
         let attributes = Provider::new(ctx, root)?;
         let mut values =
             Attributes::default().with("slot", kind.slot().expect("Card export has a slot"));

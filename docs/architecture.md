@@ -773,11 +773,11 @@ publishing semantic orientation from the component input. Normal preparation res
 marker before visiting the real root. The final input check catches later committed changes and
 uses weak owner state so a retired wrapper cannot invalidate a subsequent frame.
 
-Alert opts its layout-owning structural part into the SDK's post-prepare input check. The part
-records the facts used by its preparation. After all dynamic children have committed, the shared
-index resolves the current facts and compares them to the recorded values. This matters when an
-intervening part already refreshed the index before the final check. A real change retries the
-same frame before layout and paint. Stable revisions reuse the existing cache.
+Alert and Card opt their layout-owning structural parts into the SDK's post-prepare input
+check. Each part records the facts used by its preparation. After dynamic children commit,
+the shared index resolves the current facts and compares them to the recorded values.
+An intervening refresh cannot conceal a difference from the facts a part consumed earlier.
+A real change retries the same frame before layout and paint. Stable revisions reuse the cache.
 
 AlertDialog uses Dialog's actual controller, timeline and host. Presentation forces its effective
 modal/no-pointer-dismiss policy without rewriting application state; Action stays an ordinary
