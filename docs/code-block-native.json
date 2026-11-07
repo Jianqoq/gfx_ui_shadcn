@@ -1931,7 +1931,7 @@
     }
   ],
   "sources": {
-    "Cargo.lock": "cb8e1aa36f2d5a60e1176dff52a69ae6a87e8ae553ae37ed37aa685f1dcc9995",
+    "Cargo.lock": "c2a063df6686a598637d4005829a387f3f132bf0d7387233582d2b5ddc815a65",
     "examples/code_block.rs": "17b8315fabed5e345ebe0ec368d6b408d5bece38845ec1836d703260324db27b",
     "examples/code_block/capture.rs": "75d819468865f949fb85eecb59e0485458bb5339e6bfb441b7f2c740f6984e24",
     "examples/code_block/scene.rs": "1c69bcd3d617666d3815011957174b1920e960485456d6056d2b563ed00d1852",

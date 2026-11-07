@@ -1939,7 +1939,8 @@
         "src/focus_outline/tests.rs",
         "tools/compare_inline_outlines.py",
         "examples/support/item_inline_focus.rs",
-        "tools/compare_inline_modality.py"
+        "tools/compare_inline_modality.py",
+        "tests/item_rich_description.rs"
       ],
       "visual_captures": [
         "docs/screenshots/native-items-nova-light-outline.png",

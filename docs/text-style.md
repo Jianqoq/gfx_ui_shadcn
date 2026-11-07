@@ -62,9 +62,9 @@ The native declaration preserves three different policies:
 | `TextLineHeight::Multiple(1.375)` | A unitless factor inherited unchanged and resolved against the consuming Text's effective font size. |
 | `TextLineHeight::Normal` | Native default-font ascent, descent and leading. |
 
-CardTitle uses 1.375 in Nova and 1.5 in Vega, including the small variant. Label uses
-1.0; FieldLabel uses 1.375. Card and CardDescription's text-sm defaults retain the
-20/14 ratio. Previously these recipes computed pixels during configuration, so a later
+CardTitle uses 1.375 in Nova and 1.5 in Vega, including the small variant. ItemTitle uses
+1.375 and ItemDescription uses 1.5 in both profiles. Label uses 1.0; FieldLabel uses 1.375.
+Card and CardDescription's text-sm defaults retain the 20/14 ratio. Previously these recipes computed pixels during configuration, so a later
 font-size-only override kept the old height. This is a native declaration/root-cause
 fix, not a component offset.
 
@@ -76,9 +76,20 @@ resumes inheritance without replacing content or selection.
 Stable frames reuse ancestry and subscriptions and do not reshape unchanged text.
 Color-only changes retain measurement. Invalid winning declarations or a relative
 product that overflows/underflows to zero reject preparation until corrected.
+
+`TextSpanStyle::line_height` accepts the same declaration. A missing span height inherits
+its owner's uncomputed rule; a local font size then resolves the inherited multiplier.
+A local pixel height remains fixed, and Normal uses the span's effective font attributes.
+A raw policy change still invalidates rich formatting when the owner's computed pixels
+happen to be equal. Invalid span products are rejected before changing authoritative
+characters. Style-only updates preserve edited text, line endings and retained character
+storage; selection callbacks publish after prepared inputs are consumed, preserving newer
+reentrant source changes.
+
 Fixed-pixel declarations elsewhere retain their existing semantics during the API
-migration; this does not claim that every component recipe or styled inline span has
-already been audited for relative leading.
+migration; this does not claim that every component recipe has been audited for relative
+leading. Item's real mixed-font and link fixtures now author only the font size supplied
+by the source scene; they no longer compute a matching pixel height themselves.
 
 ## Choosing the customization entry point
 
@@ -108,7 +119,7 @@ the palette. Size cycles 18px, 24px, an explicit 28px descendant, the small Card
 Four Nova/Vega light/dark profiles cover 48 retained states, 288 part boxes and 96
 text rows **per browser condition**. Default-source font declarations, line heights,
 resolved color and full-width part/text geometry match, with zero box difference.
-Eighteen available shaped font-family sets and eight retained serif PostScript
+Sixty-six available shaped font-family sets and ten retained serif PostScript
 records match. Native after_prepare can precede lazy shaping, so the retained
 palette state must expose actual font IDs; other available records are checked too.
 
@@ -124,15 +135,15 @@ reports both results and explicitly records default-auto ink fidelity as false.
 See [the upstream optical-size boundary](cosmic-text-optical-sizing.md).
 The matched condition does not establish default font parity or glyph-raster equality.
 
-The SDK release gate passed 1,734 tests with two existing ignored cases. The component
-workspace passed 1,153 tests with five existing ignored cases, including the independent
+The SDK release gate passed 1,744 tests with two existing ignored cases. The component
+workspace passed 1,155 tests with five existing ignored cases, including the independent
 copied-source consumer. Documentation tests, formatting and strict all-target release
 Clippy passed in both repositories.
 
 The new SDK also re-runs Kbd's four real windows (104 boxes within 0.031250px,
 eight non-square icon viewports matching painted bounds exactly) and Code Block's
 24 scenes / 50 states (302 bounds within 0.007812px; 41 screenshot pairs).
-The complete registry, broader fallback, styled inline leading and App migration
+The complete registry, broader fallback, remaining component recipes and App migration
 remain in progress.
 
 ![Native authored root text](screenshots/native-text-style-nova-light-styled.png)

@@ -60,7 +60,6 @@ fn configure(page: &mut Page, ctx: &mut BuildContext, spec: &Value) {
                 run["text"].as_str().unwrap(),
                 TextSpanStyle {
                     font_size: size,
-                    line_height: size.map(|v| v * 1.5),
                     weight: run["weight"].as_u64().map(|v| TextWeight(v as u16)),
                     ..Default::default()
                 },

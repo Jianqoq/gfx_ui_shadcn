@@ -400,7 +400,7 @@ component to verified parity.
 | input-group | in_progress | src/input_group.rs | 7 | 2 |
 | input-otp | in_progress | src/input_otp.rs | 2 | 8 |
 | input | in_progress | src/input.rs | 7 | 56 |
-| item | in_progress | src/item.rs | 18 | 15 |
+| item | in_progress | src/item.rs | 19 | 15 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | in_progress | src/label.rs | 16 | 276 |
 | marker | in_progress | src/marker.rs | 3 | 8 |
