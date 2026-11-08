@@ -1,0 +1,314 @@
+{
+  "mode": "dark",
+  "rows": [
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 72.0
+      },
+      "id": "offset-middle",
+      "indicator": {
+        "height": 4.0,
+        "width": 186.0,
+        "x": 24.0,
+        "y": 104.0
+      },
+      "owner": "AutomationNodeId(4294967300)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 104.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 140.0
+      },
+      "id": "above-maximum",
+      "indicator": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 172.0
+      },
+      "owner": "AutomationNodeId(4294967306)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 172.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 208.0
+      },
+      "id": "below-minimum",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 240.0
+      },
+      "owner": "AutomationNodeId(4294967312)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 240.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 276.0
+      },
+      "id": "complete",
+      "indicator": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 308.0
+      },
+      "owner": "AutomationNodeId(4294967318)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 308.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 344.0
+      },
+      "id": "indeterminate",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 376.0
+      },
+      "owner": "AutomationNodeId(4294967324)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 376.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 412.0
+      },
+      "id": "fraction",
+      "indicator": {
+        "height": 4.0,
+        "width": 9.300000190734863,
+        "x": 24.0,
+        "y": 444.0
+      },
+      "owner": "AutomationNodeId(4294967330)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 444.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 480.0
+      },
+      "id": "negative",
+      "indicator": {
+        "height": 4.0,
+        "width": 93.0,
+        "x": 24.0,
+        "y": 512.0
+      },
+      "owner": "AutomationNodeId(4294967336)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 512.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 72.0
+      },
+      "id": "zero",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 104.0
+      },
+      "owner": "AutomationNodeId(4294967342)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 104.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 140.0
+      },
+      "id": "nan",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 172.0
+      },
+      "owner": "AutomationNodeId(4294967348)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 172.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 208.0
+      },
+      "id": "infinity",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 240.0
+      },
+      "owner": "AutomationNodeId(4294967354)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 240.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 276.0
+      },
+      "id": "negative-infinity",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 308.0
+      },
+      "owner": "AutomationNodeId(4294967360)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 308.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 344.0
+      },
+      "id": "equal-bounds",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 376.0
+      },
+      "owner": "AutomationNodeId(4294967366)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 376.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 412.0
+      },
+      "id": "overflow-domain",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 444.0
+      },
+      "owner": "AutomationNodeId(4294967372)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 444.0
+      }
+    },
+    {
+      "box": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 480.0
+      },
+      "id": "unnamed",
+      "indicator": {
+        "height": 4.0,
+        "width": 167.39999389648438,
+        "x": 444.0,
+        "y": 480.0
+      },
+      "owner": "AutomationNodeId(4294967378)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 480.0
+      }
+    }
+  ],
+  "style": "nova"
+}

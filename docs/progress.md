@@ -1,0 +1,95 @@
+# Progress source-value fidelity
+
+Progress remains in_progress. This checkpoint fixes the value contract against the pinned
+shadcn Base source and Base UI 1.6.0; it does not claim complete Progress composition or styling.
+
+## Values, status and geometry
+
+The authored value and the indicator's percentage are distinct. Base computes the indicator as
+(value - min) * 100 / (max - min), in that exact IEEE-754 operation order. It does not clamp the
+authored value or declare an above-maximum value complete. Complete requires a finite value
+equal to max. A null or nonfinite value has indeterminate status, but a nonfinite authored value
+is retained in ProgressReading and visible value text. Null displays no value.
+
+The default display formats the raw value as a percentage, not the normalized indicator ratio.
+For example min=10, max=20, value=15 displays 15% with a 50% indicator; value=25 displays 25%
+and remains progressing. A negative or nonfinite calculated CSS width is omitted. The native
+indicator uses Auto in that case and ordinary flex shrinking for an above-maximum valid width.
+Equal bounds and overflowing arithmetic retain the source's NaN result rather than inventing
+zero or using an unrelated numerically stabilized ratio.
+
+These are root fixes to the reading, width declaration and native semantic publication. No
+fixture offsets, source-oracle changes, dependency forks or data rewriting are involved.
+The previous normalization tests described an invented contract; differential source tests
+replace those expectations while retaining domain-validation and subscription-retirement coverage.
+
+Native numeric automation accepts finite values only. It therefore clears the numeric property
+for null/NaN/infinities and retains the readable value text. Default null value text is
+"indeterminate progress". Finite automation values preserve the raw input, including values
+outside the declared range. The official unnamed root is accepted without inventing a label.
+
+A separate failed-first boundary regression caught narrowing the percentage before division:
+a finite f64 percentage can exceed f32::MAX while its ratio remains representable. Divide in
+f64 first, then validate the native ratio. An unrepresentable native dimension remains Auto
+rather than publishing infinity. This guard is a native numeric boundary, not browser fidelity
+for astronomical widths. Even a finite ratio near f32::MAX can overflow official Taffy when
+multiplied by host width; that separate upstream range limit remains unchanged. The regression
+checks the actual declared native style before layout, while ordinary ranges have real-window
+geometry and paint evidence.
+
+## Evidence and boundaries
+
+reference/capture-progress-reading.mjs executes the generated official component in real
+Chromium with the unmodified Nova/Vega recipe, both palettes and the exact native Inter asset.
+The shared inputs include offset ranges, under/overflow values, completion, null, nonfinite
+values, a rounding half, negative values, equal endpoints and an extreme finite domain.
+The browser fixture binds raw source hashes and records status, value text, accessibility
+attributes and actual indicator geometry. The first capture preceded the native fix and
+reproduced three failing regressions; the final two-column geometry capture keeps the same
+source values. Tests never regenerate expectations from native code.
+
+Remaining work includes arbitrary caller-authored part composition and root/label associations,
+state attributes, consumer style precedence, locale/Intl format options, custom aria-value text,
+layout-direction and transition behavior, invalid browser domain handling and complete raster/
+DPR review. The current native convenience template and English default numeric formatting are
+not full translations of those contracts. Reversed/nonfinite native domains are still rejected;
+the documented boundary is not evidence of source parity.
+
+The full registry remains 64 components with five verified. This checkpoint does not promote
+Progress, Empty or the entire port.
+
+## Final verification — 2026-11-08
+
+The workspace passes 1,207 library/integration Release tests in 112 suites, with the five
+pre-existing ignores. The real copied-source consumer compiles and runs. Formatting and strict
+workspace/all-target Release Clippy pass. The inventory and its source-name/count regressions
+also pass after the final metadata line-ending normalization.
+
+Four actual native windows and four official Chromium profiles use the final Rust implementation
+and unchanged browser optical sizing. Fourteen readings per profile produce 168 box comparisons
+(maximum difference 0.009369 logical px) and 280 exact track-color samples. These are geometry
+and solid-paint checks, not whole-page text-raster equality.
+
+[The measured comparison](screenshots/progress-reading-comparison.json) and
+[source/executable proof](screenshots/progress-reading-native.json) retain exact input, binary,
+reference and screenshot hashes. Earlier Controls and Empty evidence keeps its own source/version.
+
+~~~powershell
+cargo test --workspace --release --features dx12 --lib --tests
+cargo fmt --all --check
+cargo clippy --workspace --release --features dx12 --all-targets -- -D warnings
+node reference/capture-progress-reading.mjs
+$env:SHADCN_CAPTURE='1'
+foreach ($styleName in @('nova','vega')) {
+    foreach ($modeName in @('light','dark')) {
+        $env:SHADCN_STYLE=$styleName
+        $env:SHADCN_MODE=$modeName
+        cargo run --release --features dx12 --example progress_reading
+    }
+}
+python tools/compare_progress_reading.py
+~~~
+
+![Actual native Progress](screenshots/native-progress-reading-nova-light.png)
+
+![Pinned official browser Progress](screenshots/browser-progress-reading-nova-light.png)

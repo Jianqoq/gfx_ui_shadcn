@@ -246,3 +246,30 @@ The latest App report is main 777aa5f615de3e12e60dba81138aba416073c118 and Worke
 3a7aec03/f9120a83/1fb6f760 dependency baseline. It reports 551 UI, 53 Host and 662 Engine/Library
 Release tests plus 32 native regressions. Those are its unchanged-baseline results, not validation
 of this candidate. Await its accepted/deferred disposition; do not rewrite its manifests or locks.
+
+## App disposition for balanced Empty — 2026-11-08
+
+The authorized App chat acknowledged fac55d1a08dc0e838ee573bfa400093d3835d5ff /
+f43de35a0b95555d417f4260ce30fac17f20f450 / 3691b054d103f4e7f2e57ea114cb92a2a50f7733
+and explicitly holds the upgrade while validating the newly approved New backtest and Manual
+playback UI against its real Engine. Its accepted 3a7aec03/f9120a83/1fb6f760 baseline remains.
+A later isolated integration may validate the candidate; no repetition of the accepted baseline
+or intermediate notification is needed. App manifests and all three locks are unchanged here.
+The independent Progress follow-up continues on that published candidate, without changing SDK
+or Tileink pins and without folding the separate RGBA picker into it.
+
+## Progress source-reading candidate — 2026-11-08
+
+This follow-up extends published component fac55d1a, keeping the same renderer
+f43de35a0b95555d417f4260ce30fac17f20f450 and Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733. Its independent branch is
+codex/progress-source-readings. ProgressReading now retains authored values and computes fill
+separately; out-of-range inputs no longer become clamped display/automation values or falsely
+complete. Native readable value text is present and unnamed roots are accepted. No SDK API,
+App manifest or App lock changes are made in this follow-up.
+
+The final component workspace passes 1,207 Release tests in 112 suites, actual source installation,
+formatting and strict all-target Clippy. Four actual native/browser profiles compare 168 boxes
+(maximum 0.009369px) and 280 exact color samples. Complete composition, Intl, state attributes,
+direction and transition gates remain in_progress. The earlier App hold still applies; the exact
+published commit is sent only as a verified candidate for a later isolated dependency upgrade.

@@ -1,0 +1,30 @@
+{
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "readings": 14
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "readings": 14
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "readings": 14
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "readings": 14
+    }
+  ],
+  "boxes": 168,
+  "track_samples": 280,
+  "max_box_delta": 0.009368896484375,
+  "max_rgb_delta": 0,
+  "status": "in_progress",
+  "scope": "Source-value and indicator-geometry checkpoint; no complete composition, Intl, direction, transition, or full raster claim."
+}

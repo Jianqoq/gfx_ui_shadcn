@@ -2672,15 +2672,26 @@
       ],
       "native_module": "src/progress.rs",
       "semantic_tests": [
-        "progress_normalizes_domains_clamps_values_and_treats_nonfinite_as_indeterminate",
-        "native_progress_publishes_clamped_value_and_clears_numeric_value_when_indeterminate",
-        "progress_handles_extreme_finite_domains_and_half_up_percent_formatting",
-        "progress_rebinding_retires_old_values_and_style_updates_track_size_in_place"
+        "invalid_progress_domains_preserve_the_accepted_source_and_semantics",
+        "progress_rebinding_retires_old_values_and_style_updates_track_size_in_place",
+        "official_progress_readings_preserve_raw_values_and_separate_fill_percentage",
+        "actual_progress_semantics_keep_source_values_and_readable_text_through_transitions",
+        "source_allows_an_unnamed_progress_root_without_inventing_label_text",
+        "official_progress_reading_inputs_and_behavior_sources_remain_hash_pinned",
+        "native_indicator_narrows_the_ratio_after_dividing_and_never_publishes_infinite_dimensions"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
         "docs/screenshots/native-controls-interaction.png",
-        "docs/screenshots/browser-controls.png"
+        "docs/screenshots/browser-controls.png",
+        "docs/screenshots/native-progress-reading-nova-light.png",
+        "docs/screenshots/browser-progress-reading-nova-light.png",
+        "docs/screenshots/native-progress-reading-nova-dark.png",
+        "docs/screenshots/browser-progress-reading-nova-dark.png",
+        "docs/screenshots/native-progress-reading-vega-light.png",
+        "docs/screenshots/browser-progress-reading-vega-light.png",
+        "docs/screenshots/native-progress-reading-vega-dark.png",
+        "docs/screenshots/browser-progress-reading-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

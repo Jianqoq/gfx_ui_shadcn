@@ -24,11 +24,12 @@ its children. Checkable controls use an opacity surface for body and glyph/thumb
 validation/focus ring outside that scope's bounded clip. Ring alpha includes disabled opacity.
 Native acceptance checks both body pixels and pixels outside the disabled invalid control.
 
-Progress computes one clamped reading shared by all its parts. None/non-finite values are
-indeterminate and clear previous numeric semantics. Valid equal endpoints produce 0% and complete;
-reversed or non-finite domains are rejected before retiring bindings. Extreme finite domains use
-scaled differences to avoid arithmetic overflow. Default percent formatting rounds halves up and
-uses tabular figures. The same state renders a 4px Nova track and 6px Vega track without remounting.
+Progress retains the authored value separately from its indicator ratio. Completion requires a
+finite value equal to max; neither the displayed number nor automation value is clamped. The source's
+IEEE-754 arithmetic is retained, including NaN geometry for equal/overflowing domains. Nonfinite
+numeric automation is cleared while its readable text remains. Invalid native domains are rejected
+before retiring accepted bindings. See [Progress](progress.md) for the failed-first official-source
+regressions and the remaining composition, Intl and animation fidelity requirements.
 
 Browser references generate installed components from immutable official source/style files using
 the hash-verified upstream style-map creation and AST transformation functions, and pin Base UI.

@@ -1,4 +1,4 @@
-//! Base Progress anatomy with one normalized reading for paint, text and native semantics.
+//! Base Progress keeps the authored value distinct from the indicator's normalized geometry.
 use crate::{
     bindings::Bindings,
     theme::{FONT_FAMILY, Theme},
@@ -34,36 +34,28 @@ impl ProgressReading {
         Ok(Self::in_domain(value, SemanticNumericRange::new(min, max)?))
     }
     fn in_domain(value: Option<f64>, domain: SemanticNumericRange) -> Self {
-        let Some(value) = value.filter(|v| v.is_finite()) else {
-            return Self {
-                value: None,
-                percent: None,
-                status: ProgressStatus::Indeterminate,
-            };
-        };
-        let (min, max) = (domain.min(), domain.max());
-        let value = value.clamp(min, max);
-        // Halving preserves the normalized fraction when a valid finite domain's subtraction overflows.
-        let scale = if (max - min).is_finite() { 1.0 } else { 0.5 };
-        let percent = if max == min {
-            0.0
-        } else {
-            (value * scale - min * scale) / (max * scale - min * scale) * 100.0
-        };
+        let finite = value.filter(|v| v.is_finite());
         Self {
-            value: Some(value),
-            percent: Some(percent.clamp(0.0, 100.0)),
-            status: if value == max {
-                ProgressStatus::Complete
-            } else {
-                ProgressStatus::Progressing
+            value,
+            // Base normalizes only geometry. Preserve its operation order and IEEE-754
+            // results; clamping here also changed value text and falsely reported completion.
+            percent: finite
+                .map(|value| (value - domain.min()) * 100.0 / (domain.max() - domain.min())),
+            status: match finite {
+                Some(value) if value == domain.max() => ProgressStatus::Complete,
+                Some(_) => ProgressStatus::Progressing,
+                None => ProgressStatus::Indeterminate,
             },
         }
     }
     pub fn formatted(self) -> String {
-        self.percent
-            .map(|p| format!("{:.0}%", p.round()))
-            .unwrap_or_default()
+        match self.value {
+            None => String::new(),
+            Some(value) if value.is_nan() => "NaN%".into(),
+            Some(f64::INFINITY) => "∞%".into(),
+            Some(f64::NEG_INFINITY) => "-∞%".into(),
+            Some(value) => format!("{:.0}%", value.round()),
+        }
     }
 }
 pub type ProgressFormatter = Rc<dyn Fn(ProgressReading) -> String>;
@@ -171,11 +163,18 @@ impl ProgressIndicator {
         let reading = reading.clone();
         self.root
             .height(pct(100.0))
-            .flex_shrink(0.0)
+            .flex_shrink(1.0)
             .width(&self.bindings.cell([reading.dependency()], move || {
-                gfx_ui::lib::taffy::Dimension::percent(
-                    reading.get_val().percent.unwrap_or(0.0) as f32 / 100.0,
-                )
+                // A negative/nonfinite CSS width is omitted, not replaced by a painted zero.
+                reading
+                    .get_val()
+                    .percent
+                    // Divide in f64 before narrowing; a finite ratio can have a percentage
+                    // above f32::MAX. Reject unrepresentable native dimensions after conversion.
+                    .map(|percent| (percent / 100.0) as f32)
+                    .filter(|fraction| fraction.is_finite() && *fraction >= 0.0)
+                    .map(gfx_ui::lib::taffy::Dimension::percent)
+                    .unwrap_or_else(gfx_ui::lib::taffy::Dimension::auto)
             }))
             .color(self.bindings.value([tokens.dependency()], move || {
                 Brush::Solid(tokens.get_val().primary)
@@ -251,9 +250,6 @@ impl Progress {
     ) -> gfx_ui::errors::Result<()> {
         let domain = SemanticNumericRange::new(props.min, props.max).map_err(anyhow::Error::new)?;
         let name = props.accessible_name.unwrap_or(props.label);
-        if name.trim().is_empty() {
-            return Err(anyhow::anyhow!("Progress requires an accessible name or label").into());
-        }
         self.bindings.clear();
         let source = value.clone();
         let reading = self.bindings.cell([source.dependency()], move || {
@@ -279,12 +275,19 @@ impl Progress {
         self.value.visible(props.show_value);
         self.track.configure(theme, &reading);
         let semantics = self.root.semantics_handle();
-        // Indeterminate must clear the old numeric value; a painted zero would falsely report 0%.
         self.bindings.watch(value, move |value| {
-            match ProgressReading::in_domain(value, domain).value {
+            let reading = ProgressReading::in_domain(value, domain);
+            // Native automation requires finite numbers. Keep nonfinite authored inputs in
+            // the reading/text, but clear the platform numeric value rather than inventing 0.
+            match value.filter(|value| value.is_finite()) {
                 Some(value) => semantics.set_value(value),
                 None => semantics.clear_value(),
             }
+            semantics.set_value_text(if value.is_none() {
+                "indeterminate progress".to_owned()
+            } else {
+                reading.formatted()
+            });
         });
         Ok(())
     }

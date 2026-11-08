@@ -1,0 +1,80 @@
+[
+  {
+    "id": "offset-middle",
+    "value": 15,
+    "min": 10,
+    "max": 20
+  },
+  {
+    "id": "above-maximum",
+    "value": 25,
+    "min": 10,
+    "max": 20
+  },
+  {
+    "id": "below-minimum",
+    "value": 5,
+    "min": 10,
+    "max": 20
+  },
+  {
+    "id": "complete",
+    "value": 20,
+    "min": 10,
+    "max": 20
+  },
+  {
+    "id": "indeterminate",
+    "value": null,
+    "min": 10,
+    "max": 20
+  },
+  {
+    "id": "fraction",
+    "value": 2.5,
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "negative",
+    "value": -10,
+    "min": -20,
+    "max": 20
+  },
+  {
+    "id": "zero",
+    "value": 0,
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "nan",
+    "value": "NaN",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "infinity",
+    "value": "Infinity",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "negative-infinity",
+    "value": "-Infinity",
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "equal-bounds",
+    "value": 10,
+    "min": 10,
+    "max": 10
+  },
+  {
+    "id": "overflow-domain",
+    "value": 0,
+    "min": -1.7976931348623157e+308,
+    "max": 1.7976931348623157e+308
+  }
+]
