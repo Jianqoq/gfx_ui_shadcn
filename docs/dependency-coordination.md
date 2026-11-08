@@ -9,7 +9,20 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
-## Accepted App baseline
+## Current App-accepted baseline — 2026-11-08
+
+The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with
+shadcn 66205215a3e8aac3c22eef2a21e4ffd3382066be and renderer
+4dd503b26dbd26d32d9f0bafdcd336a3818e9e7b, Tileink 1fb6f760 and Motion ed9807a0.
+It confirmed direct ColorPicker reuse, controlled submit repair, renderer-owned inspector and
+legacy component removal. Its reported final UI/Host/backend/native/launcher validation belongs
+to that exact App combination, not to the larger Progress candidate below.
+
+[The combined Progress candidate](progress-integration.md) separately preserves both renderer
+feature histories via fc3fdf625e10fd7d3ade1a6291c1474454ecbba6. It is verified here but remains
+on HOLD for App adoption. No App manifest, lockfile or working-tree change is made here.
+
+## Historical App baseline
 
 - shadcn `234d52f71f341ba4835bdf801596b2619414afd5`, merged from the stable `1026719`
   baseline and the App extensions on `f26663bc`.
@@ -471,3 +484,27 @@ matching submit-reentrancy / built-in Devtools integration. Its acknowledgement 
 duplicate Picker has been removed. This unit candidate does not change that accepted integration
 branch, the App manifests, or any App lockfile. Await the App's next verified matching revision
 pair before integrating its independent fixes into this candidate line.
+
+## Built-in inspector and RGBA integration
+
+The integration baseline retains main 3a7aec0 and imports the published RGBA extension 1bfe6736.
+Renderer 4dd503b26dbd26d32d9f0bafdcd336a3818e9e7b removes gfx_components and supplies the complete
+inspector internally. The library continues to depend only on gfx_ui. Controlled text submit now
+releases its source borrow before callbacks. ColorPicker remains a custom extension outside the
+64 official registry entries. Progress/Currency/Unit candidates remain on HOLD and are not part
+of this revision. App integration validates the direct Git pair and all three native lockfiles.
+
+Validation for this pair: 1,219 workspace Release tests across 110 suites, five existing ignores;
+formatting and strict all-target workspace Release Clippy pass. The ColorPicker tests pass again
+(22 tests) after the current-toolchain array-chunk cleanup; four evidence-tool unit tests pass.
+Isolated-worktree browser source dependencies were restored by their pinned SHA256 values;
+no oracle assertions or recorded captures were changed. Native App light/dark picker commit/cancel
+and the renderer-owned inspector window are validated by the consumer. Full registry completion
+and unrelated Progress/Currency/Unit work remain outside this integration.
+
+## Combined Progress/ColorPicker/inspector candidate — 2026-11-08
+
+The independent codex/progress-integration branch merges 16fb9cd with 66205215 and pins the
+combined fc3fdf62 renderer, Tileink 3691b054 and Motion ed9807a0. Full tests and sixteen actual
+native windows pass; detailed measurements and immutable source identities are recorded in
+[the combined candidate report](progress-integration.md). Existing App adoption remains HOLD.

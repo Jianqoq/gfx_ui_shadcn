@@ -12,6 +12,34 @@ fn configured(
     (root, model)
 }
 #[test]
+fn explicit_interaction_cancel_retires_capture_without_committing_or_replacing_value() {
+    with_build_context(|ctx| {
+        let state = SliderState::new(SliderValue::Scalar(20.));
+        let commits = Rc::new(Cell::new(0));
+        let output = commits.clone();
+        let (_root, model) = configured(
+            ctx,
+            &state,
+            SliderEvents {
+                on_value_committed: Some(Rc::new(move |_| {
+                    output.set(output.get() + 1);
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        );
+        model.press(0, true, 20.).unwrap();
+        model.move_to(40.).unwrap();
+        model.context().cancel_interaction().unwrap();
+        assert!(!model.snapshot().unwrap().dragging);
+        assert!(!model.captured().get_val());
+        assert!(!model.move_to(90.).unwrap());
+        model.release(false).unwrap();
+        assert_eq!(state.value(), Some(SliderValue::Scalar(40.)));
+        assert_eq!(commits.get(), 0);
+    });
+}
+#[test]
 fn absent_default_uses_first_configured_min_and_scalar_keeps_two_physical_thumbs() {
     with_build_context(|ctx| {
         let state = SliderState::default();

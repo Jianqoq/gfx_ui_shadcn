@@ -1,0 +1,447 @@
+{
+  "frames": [
+    {
+      "rows": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 92.0
+          },
+          "id": "default",
+          "indicator": {
+            "height": 4.0,
+            "width": 148.8000030517578,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "owner": "AutomationNodeId(4294967299)",
+          "track": {
+            "height": 4.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 92.0
+          },
+          "id": "authored",
+          "indicator": {
+            "height": 20.0,
+            "width": 72.0,
+            "x": 444.0,
+            "y": 130.0
+          },
+          "owner": "AutomationNodeId(4294967306)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 196.0
+          },
+          "id": "modern",
+          "indicator": {
+            "height": 20.0,
+            "width": 72.0,
+            "x": 24.0,
+            "y": 234.0
+          },
+          "owner": "AutomationNodeId(4294967313)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 228.0
+          },
+          "value_text": "80%"
+        }
+      ],
+      "time": 0.0
+    },
+    {
+      "rows": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 92.0
+          },
+          "id": "default",
+          "indicator": {
+            "height": 4.0,
+            "width": 184.0041961669922,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "owner": "AutomationNodeId(4294967299)",
+          "track": {
+            "height": 4.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 92.0
+          },
+          "id": "authored",
+          "indicator": {
+            "height": 20.0,
+            "width": 97.55143737792969,
+            "x": 444.0,
+            "y": 130.0
+          },
+          "owner": "AutomationNodeId(4294967306)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 196.0
+          },
+          "id": "modern",
+          "indicator": {
+            "height": 20.0,
+            "width": 97.55143737792969,
+            "x": 24.0,
+            "y": 234.0
+          },
+          "owner": "AutomationNodeId(4294967313)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 228.0
+          },
+          "value_text": "80%"
+        }
+      ],
+      "time": 37.5
+    },
+    {
+      "rows": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 92.0
+          },
+          "id": "default",
+          "indicator": {
+            "height": 4.0,
+            "width": 264.20355224609375,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "owner": "AutomationNodeId(4294967299)",
+          "track": {
+            "height": 4.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 92.0
+          },
+          "id": "authored",
+          "indicator": {
+            "height": 20.0,
+            "width": 155.7606201171875,
+            "x": 444.0,
+            "y": 130.0
+          },
+          "owner": "AutomationNodeId(4294967306)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 196.0
+          },
+          "id": "modern",
+          "indicator": {
+            "height": 20.0,
+            "width": 155.7606201171875,
+            "x": 24.0,
+            "y": 234.0
+          },
+          "owner": "AutomationNodeId(4294967313)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 228.0
+          },
+          "value_text": "80%"
+        }
+      ],
+      "time": 75.0
+    },
+    {
+      "rows": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 92.0
+          },
+          "id": "default",
+          "indicator": {
+            "height": 4.0,
+            "width": 291.5539245605469,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "owner": "AutomationNodeId(4294967299)",
+          "track": {
+            "height": 4.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 92.0
+          },
+          "id": "authored",
+          "indicator": {
+            "height": 20.0,
+            "width": 175.61172485351562,
+            "x": 444.0,
+            "y": 130.0
+          },
+          "owner": "AutomationNodeId(4294967306)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 196.0
+          },
+          "id": "modern",
+          "indicator": {
+            "height": 20.0,
+            "width": 175.61172485351562,
+            "x": 24.0,
+            "y": 234.0
+          },
+          "owner": "AutomationNodeId(4294967313)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 228.0
+          },
+          "value_text": "80%"
+        }
+      ],
+      "time": 112.5
+    },
+    {
+      "rows": [
+        {
+          "box": {
+            "height": 36.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 92.0
+          },
+          "id": "default",
+          "indicator": {
+            "height": 4.0,
+            "width": 297.6000061035156,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "owner": "AutomationNodeId(4294967299)",
+          "track": {
+            "height": 4.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 92.0
+          },
+          "id": "authored",
+          "indicator": {
+            "height": 20.0,
+            "width": 180.0,
+            "x": 444.0,
+            "y": 130.0
+          },
+          "owner": "AutomationNodeId(4294967306)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 444.0,
+            "y": 124.0
+          },
+          "value_text": "80%"
+        },
+        {
+          "box": {
+            "height": 64.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 196.0
+          },
+          "id": "modern",
+          "indicator": {
+            "height": 20.0,
+            "width": 180.0,
+            "x": 24.0,
+            "y": 234.0
+          },
+          "owner": "AutomationNodeId(4294967313)",
+          "track": {
+            "height": 32.0,
+            "width": 372.0,
+            "x": 24.0,
+            "y": 228.0
+          },
+          "value_text": "80%"
+        }
+      ],
+      "time": 150.0
+    }
+  ],
+  "initial": [
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 92.0
+      },
+      "id": "default",
+      "indicator": {
+        "height": 4.0,
+        "width": 148.8000030517578,
+        "x": 24.0,
+        "y": 124.0
+      },
+      "owner": "AutomationNodeId(4294967299)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 124.0
+      },
+      "value_text": "40%"
+    },
+    {
+      "box": {
+        "height": 64.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 92.0
+      },
+      "id": "authored",
+      "indicator": {
+        "height": 20.0,
+        "width": 72.0,
+        "x": 444.0,
+        "y": 130.0
+      },
+      "owner": "AutomationNodeId(4294967306)",
+      "track": {
+        "height": 32.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 124.0
+      },
+      "value_text": "40%"
+    },
+    {
+      "box": {
+        "height": 64.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 196.0
+      },
+      "id": "modern",
+      "indicator": {
+        "height": 20.0,
+        "width": 72.0,
+        "x": 24.0,
+        "y": 234.0
+      },
+      "owner": "AutomationNodeId(4294967313)",
+      "track": {
+        "height": 32.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 228.0
+      },
+      "value_text": "40%"
+    }
+  ],
+  "mode": "light",
+  "style": "nova"
+}

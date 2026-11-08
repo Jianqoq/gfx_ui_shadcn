@@ -1,0 +1,522 @@
+[
+  {
+    "style": "nova",
+    "mode": "light",
+    "browser": "156.0.8078.82",
+    "phases": [
+      {
+        "phase": "balanced",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 203.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 264.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "auto",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 203.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now. Add a task",
+              "to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 264.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here when you",
+              "upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "restored",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 203.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 264.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "mode": "dark",
+    "browser": "156.0.8078.82",
+    "phases": [
+      {
+        "phase": "balanced",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 203.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 264.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "auto",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 203.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now. Add a task",
+              "to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 264.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here when you",
+              "upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "restored",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 203.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 264.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "light",
+    "browser": "156.0.8078.82",
+    "phases": [
+      {
+        "phase": "balanced",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 207.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 268.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "auto",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 207.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now. Add a task",
+              "to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 268.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here when you",
+              "upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "restored",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 207.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 268.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "mode": "dark",
+    "browser": "156.0.8078.82",
+    "phases": [
+      {
+        "phase": "balanced",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 207.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 268.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "auto",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 207.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now. Add a task",
+              "to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 268.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here when you",
+              "upload a document."
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "restored",
+        "rows": [
+          {
+            "id": "empty",
+            "box": {
+              "x": 100,
+              "y": 80,
+              "width": 400,
+              "height": 320
+            },
+            "lines": []
+          },
+          {
+            "id": "message",
+            "box": {
+              "x": 170,
+              "y": 207.25,
+              "width": 260,
+              "height": 45.5
+            },
+            "lines": [
+              "No tasks to show right now.",
+              "Add a task to get started."
+            ]
+          },
+          {
+            "id": "detail",
+            "box": {
+              "x": 170,
+              "y": 268.75,
+              "width": 260,
+              "height": 40
+            },
+            "lines": [
+              "Your files will appear here",
+              "when you upload a document."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

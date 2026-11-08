@@ -1,0 +1,112 @@
+{
+  "mode": "dark",
+  "owners_retained": true,
+  "phases": [
+    {
+      "phase": "balanced",
+      "rows": [
+        {
+          "box": {
+            "height": 320.0,
+            "width": 400.0,
+            "x": 100.0,
+            "y": 80.0
+          },
+          "id": "empty",
+          "owner": "AutomationNodeId(4294967299)"
+        },
+        {
+          "box": {
+            "height": 45.5,
+            "width": 260.0,
+            "x": 170.0,
+            "y": 207.25
+          },
+          "id": "message",
+          "owner": "AutomationNodeId(4294967304)"
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 260.0,
+            "x": 170.0,
+            "y": 268.75
+          },
+          "id": "detail",
+          "owner": "AutomationNodeId(4294967306)"
+        }
+      ]
+    },
+    {
+      "phase": "auto",
+      "rows": [
+        {
+          "box": {
+            "height": 320.0,
+            "width": 400.0,
+            "x": 100.0,
+            "y": 80.0
+          },
+          "id": "empty",
+          "owner": "AutomationNodeId(4294967299)"
+        },
+        {
+          "box": {
+            "height": 45.5,
+            "width": 260.0,
+            "x": 170.0,
+            "y": 207.25
+          },
+          "id": "message",
+          "owner": "AutomationNodeId(4294967304)"
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 260.0,
+            "x": 170.0,
+            "y": 268.75
+          },
+          "id": "detail",
+          "owner": "AutomationNodeId(4294967306)"
+        }
+      ]
+    },
+    {
+      "phase": "restored",
+      "rows": [
+        {
+          "box": {
+            "height": 320.0,
+            "width": 400.0,
+            "x": 100.0,
+            "y": 80.0
+          },
+          "id": "empty",
+          "owner": "AutomationNodeId(4294967299)"
+        },
+        {
+          "box": {
+            "height": 45.5,
+            "width": 260.0,
+            "x": 170.0,
+            "y": 207.25
+          },
+          "id": "message",
+          "owner": "AutomationNodeId(4294967304)"
+        },
+        {
+          "box": {
+            "height": 40.0,
+            "width": 260.0,
+            "x": 170.0,
+            "y": 268.75
+          },
+          "id": "detail",
+          "owner": "AutomationNodeId(4294967306)"
+        }
+      ]
+    }
+  ],
+  "style": "vega"
+}

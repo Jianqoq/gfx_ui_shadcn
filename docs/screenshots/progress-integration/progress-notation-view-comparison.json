@@ -1,0 +1,11 @@
+{
+  "profiles": 4,
+  "frames_per_profile": 4,
+  "cases": 8,
+  "boxes": 384,
+  "text_pairs": 256,
+  "solid_samples": 384,
+  "max_box_delta": 0,
+  "status": "in_progress",
+  "scope": "Notation displays, raw inputs, Value callbacks and stable owners. Explicit locale matcher, platform AT and DPR/raster gates remain."
+}

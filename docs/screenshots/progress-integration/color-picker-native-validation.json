@@ -1,0 +1,346 @@
+[
+  {
+    "scene": "nova-light",
+    "capture_id": "bc6aa186516a437095312f0023550b94",
+    "executable_sha256": "8001d307e4f401ac59659dbee201ff9782af96e684f995c7d168346c8b9af894",
+    "phases": 20,
+    "samples": [
+      {
+        "point": [
+          94,
+          155
+        ],
+        "actual": [
+          191,
+          143,
+          143
+        ],
+        "expected": [
+          191,
+          143,
+          143
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          174,
+          200
+        ],
+        "actual": [
+          127,
+          63,
+          63
+        ],
+        "expected": [
+          127,
+          63,
+          63
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          253,
+          245
+        ],
+        "actual": [
+          63,
+          16,
+          16
+        ],
+        "expected": [
+          63,
+          16,
+          16
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          253,
+          155
+        ],
+        "actual": [
+          191,
+          48,
+          48
+        ],
+        "expected": [
+          191,
+          48,
+          48
+        ],
+        "maximum_error": 0
+      }
+    ],
+    "pictures": [
+      {
+        "path": "artifacts/native-color-picker-nova-light.png",
+        "sha256": "aa1fc23a7d1f8fd9c8bd3ca70523684c335259b5e31057c98162e70ea017c9d5"
+      },
+      {
+        "path": "artifacts/native-color-picker-nova-light-sv.png",
+        "sha256": "b4c879ca929c9d2c487364a9236d93e4344ae11a6d72f2aae327b1cc5f65b222"
+      }
+    ]
+  },
+  {
+    "scene": "nova-dark",
+    "capture_id": "80131afbf9094509a1ffc0279c22c8e8",
+    "executable_sha256": "8001d307e4f401ac59659dbee201ff9782af96e684f995c7d168346c8b9af894",
+    "phases": 20,
+    "samples": [
+      {
+        "point": [
+          94,
+          155
+        ],
+        "actual": [
+          191,
+          143,
+          143
+        ],
+        "expected": [
+          191,
+          143,
+          143
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          174,
+          200
+        ],
+        "actual": [
+          127,
+          63,
+          63
+        ],
+        "expected": [
+          127,
+          63,
+          63
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          253,
+          245
+        ],
+        "actual": [
+          63,
+          16,
+          16
+        ],
+        "expected": [
+          63,
+          16,
+          16
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          253,
+          155
+        ],
+        "actual": [
+          191,
+          48,
+          48
+        ],
+        "expected": [
+          191,
+          48,
+          48
+        ],
+        "maximum_error": 0
+      }
+    ],
+    "pictures": [
+      {
+        "path": "artifacts/native-color-picker-nova-dark.png",
+        "sha256": "497ece7d03e6167c965f85f713e918b5425950dd4ea5b0d20bb725119ec973e4"
+      },
+      {
+        "path": "artifacts/native-color-picker-nova-dark-sv.png",
+        "sha256": "39602b65aa33558efcdabd07286a1557a086015079cc2a9a975c06d95d0dcb64"
+      }
+    ]
+  },
+  {
+    "scene": "vega-light",
+    "capture_id": "422e2ff19ec34b539550b3f0250b5661",
+    "executable_sha256": "8001d307e4f401ac59659dbee201ff9782af96e684f995c7d168346c8b9af894",
+    "phases": 20,
+    "samples": [
+      {
+        "point": [
+          97,
+          165
+        ],
+        "actual": [
+          191,
+          143,
+          143
+        ],
+        "expected": [
+          191,
+          143,
+          143
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          174,
+          210
+        ],
+        "actual": [
+          127,
+          63,
+          63
+        ],
+        "expected": [
+          127,
+          63,
+          63
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          250,
+          255
+        ],
+        "actual": [
+          63,
+          16,
+          16
+        ],
+        "expected": [
+          63,
+          16,
+          16
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          250,
+          165
+        ],
+        "actual": [
+          191,
+          48,
+          48
+        ],
+        "expected": [
+          191,
+          48,
+          48
+        ],
+        "maximum_error": 0
+      }
+    ],
+    "pictures": [
+      {
+        "path": "artifacts/native-color-picker-vega-light.png",
+        "sha256": "76d9edfede61de0f04822a04307434e12a57677b585b2e41b0a54b5681cc9c4b"
+      },
+      {
+        "path": "artifacts/native-color-picker-vega-light-sv.png",
+        "sha256": "3f50020cd85d9381758f68011b49713768abfc6691dda157c219e4fbdb8bc3c2"
+      }
+    ]
+  },
+  {
+    "scene": "vega-dark",
+    "capture_id": "72cabcf00d394631bacd4c81f0726f07",
+    "executable_sha256": "8001d307e4f401ac59659dbee201ff9782af96e684f995c7d168346c8b9af894",
+    "phases": 20,
+    "samples": [
+      {
+        "point": [
+          97,
+          165
+        ],
+        "actual": [
+          191,
+          143,
+          143
+        ],
+        "expected": [
+          191,
+          143,
+          143
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          174,
+          210
+        ],
+        "actual": [
+          127,
+          63,
+          63
+        ],
+        "expected": [
+          127,
+          63,
+          63
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          250,
+          255
+        ],
+        "actual": [
+          63,
+          16,
+          16
+        ],
+        "expected": [
+          63,
+          16,
+          16
+        ],
+        "maximum_error": 0
+      },
+      {
+        "point": [
+          250,
+          165
+        ],
+        "actual": [
+          191,
+          48,
+          48
+        ],
+        "expected": [
+          191,
+          48,
+          48
+        ],
+        "maximum_error": 0
+      }
+    ],
+    "pictures": [
+      {
+        "path": "artifacts/native-color-picker-vega-dark.png",
+        "sha256": "44dd29a96fd775d685267315e03f367b5edb6952703b48ab1a67c63bb7f6d873"
+      },
+      {
+        "path": "artifacts/native-color-picker-vega-dark-sv.png",
+        "sha256": "10f7bfeb7841132477e4d713de2789cb4f435fb13519dbf0b149102a3c73a056"
+      }
+    ]
+  }
+]

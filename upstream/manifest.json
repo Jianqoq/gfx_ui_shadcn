@@ -1619,7 +1619,8 @@
         "docs/screenshots/browser-empty-nova.png",
         "docs/screenshots/browser-empty-vega.png",
         "docs/screenshots/browser-empty-layout-nova.png",
-        "docs/screenshots/browser-empty-layout-vega.png"
+        "docs/screenshots/browser-empty-layout-vega.png",
+        "docs/screenshots/progress-integration-native.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
@@ -3087,7 +3088,8 @@
         "docs/screenshots/browser-progress-notation-vega-light-initial.png",
         "docs/screenshots/browser-progress-notation-vega-light-large.png",
         "docs/screenshots/browser-progress-notation-vega-light-negative.png",
-        "docs/screenshots/progress-notation-view-comparison.json"
+        "docs/screenshots/progress-notation-view-comparison.json",
+        "docs/screenshots/progress-integration-native.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
