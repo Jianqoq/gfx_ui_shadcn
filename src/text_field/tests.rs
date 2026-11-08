@@ -252,3 +252,42 @@ fn composite_key_policy_sees_ime_and_selection_and_can_publish_without_editor_bo
         assert!(calls.borrow().last().unwrap().1);
     });
 }
+#[test]
+fn submit_callback_can_replace_its_controlled_value_without_borrowing_the_source() {
+    for mode in [Mode::SingleLine, Mode::Multiline] {
+        for fail in [false, true] {
+            with_build_context(|ctx| {
+                let mut text = Text::build(ctx).unwrap();
+                let state = TextFieldState::new("#2a84d680");
+                let source = state.value.clone();
+                let calls = Rc::new(std::cell::Cell::new(0));
+                let called = calls.clone();
+                let scope = Bindings::default();
+                let model = Editor::new(
+                    &scope,
+                    &state,
+                    text.editing_handle(),
+                    mode,
+                    TextFieldEvents {
+                        on_submit: Some(Rc::new(move |value| {
+                            assert_eq!(value, "#2a84d680");
+                            source.set("#2A84D680".into());
+                            called.set(called.get() + 1);
+                            anyhow::ensure!(!fail, "commit rejected");
+                            Ok(())
+                        })),
+                        ..Default::default()
+                    },
+                    None,
+                );
+                assert_eq!(model.submit().is_err(), fail);
+                assert_eq!(&*state.value.get_ref(), "#2A84D680");
+                assert_eq!(model.handle.text(), "#2A84D680");
+                assert_eq!(calls.get(), 1);
+                scope.clear();
+                model.submit().unwrap();
+                assert_eq!(calls.get(), 1, "a retired input must not submit");
+            });
+        }
+    }
+}

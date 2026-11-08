@@ -9,7 +9,10 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
-## Accepted App baseline
+Latest acceptance is recorded in **Published and App-accepted popup shadow pair** below.
+The earlier baseline and capability checkpoints remain historical records.
+
+## Historical App baseline
 
 - shadcn `234d52f71f341ba4835bdf801596b2619414afd5`, merged from the stable `1026719`
   baseline and the App extensions on `f26663bc`.
@@ -138,3 +141,47 @@ gates are recorded in docs/empty.md and its immutable capture report.
 Publication of this candidate does not change the accepted App pair above. The authorized App
 chat owns integration, three lockfiles and main advancement, including any concurrent ButtonStyle
 extension. RGBA picker publication remains a separate branch and is not silently folded in here.
+
+App integration and publication are separate checkpoints still to be reported by the App chat.
+
+## Published and App-accepted popup shadow pair — 2026-11-07
+
+The authorized App chat subsequently confirmed publication and acceptance of:
+
+- shadcn `4a2b87f0a2ad08bd3ac2ff40ea7388573070a835`
+  on `codex/popup-shadow-integration`;
+- renderer `bd68c421982c2ac558d03c039c7492e176870f4c`
+  on `codex/popover-shadow`;
+- Tileink `1fb6f7602bc99d5a19dfec421b19e56c532a059b`
+  on `codex/popover-shadow`.
+
+The App verified each remote head. Its three lockfiles resolve this exact combination without
+duplicate renderer versions or local path overrides. Its final validation reports 521 UI Release
+tests (28 existing native opt-in ignores), 37 Host tests (two existing opt-in ignores), 16 native
+window regressions plus the folder-header follow-up, formatting, strict all-target UI/Host
+Release Clippy and the connected release launcher. These are App-reported results, not reruns here.
+
+This acceptance supersedes the pre-publication state described in the preceding checkpoint.
+It preserves the password Input and explicit same-value reset, resting/current pixel references,
+Select parts, remembered Dialog positions and the popup-shadow repair. Password adaptation now
+uses the public InputState::password; only the Appearance RGBA editor remains a legacy exception.
+The RGBA branch starts from this exact published component revision. New dependency validation
+produces new captures; prior password and other component capture hashes are never replaced.
+
+
+## Built-in inspector and RGBA integration
+
+The integration baseline retains main 3a7aec0 and imports the published RGBA extension 1bfe6736.
+Renderer 4dd503b26dbd26d32d9f0bafdcd336a3818e9e7b removes gfx_components and supplies the complete
+inspector internally. The library continues to depend only on gfx_ui. Controlled text submit now
+releases its source borrow before callbacks. ColorPicker remains a custom extension outside the
+64 official registry entries. Progress/Currency/Unit candidates remain on HOLD and are not part
+of this revision. App integration validates the direct Git pair and all three native lockfiles.
+
+Validation for this pair: 1,219 workspace Release tests across 110 suites, five existing ignores;
+formatting and strict all-target workspace Release Clippy pass. The ColorPicker tests pass again
+(22 tests) after the current-toolchain array-chunk cleanup; four evidence-tool unit tests pass.
+Isolated-worktree browser source dependencies were restored by their pinned SHA256 values;
+no oracle assertions or recorded captures were changed. Native App light/dark picker commit/cancel
+and the renderer-owned inspector window are validated by the consumer. Full registry completion
+and unrelated Progress/Currency/Unit work remain outside this integration.

@@ -23,6 +23,7 @@ pub mod checkable;
 pub mod checkbox;
 pub mod code_block;
 pub mod collapsible;
+pub mod color_picker;
 pub mod combobox;
 pub mod command;
 pub mod context_menu;

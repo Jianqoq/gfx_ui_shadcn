@@ -597,7 +597,10 @@ impl Editor {
         if self.editable()
             && let Some(f) = &self.events.on_submit
         {
-            f(&self.state.value.get_ref())?;
+            // Controlled submit handlers can synchronously normalize or replace this source.
+            // Release its borrow before application code runs rather than deferring the commit.
+            let value = self.state.value.get_ref().clone();
+            f(&value)?;
         }
         Ok(())
     }
