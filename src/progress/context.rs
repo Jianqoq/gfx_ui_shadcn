@@ -26,13 +26,15 @@ pub(super) struct Model {
     alive: Cell<bool>,
     revision: Cell<u64>,
     semantics: SemanticsHandle,
+    failure: RefCell<Option<String>>,
+    redraw: Rc<Cell<bool>>,
 }
 impl Model {
     fn publish(
         &self,
         value: Option<f64>,
         domain: (f64, f64),
-        format: Option<&super::ProgressFormatter>,
+        format: &super::format::Formatter,
         aria: Option<&super::ProgressAriaFormatter>,
         override_text: Option<&str>,
     ) {
@@ -42,11 +44,21 @@ impl Model {
         let ticket = self.revision.get().wrapping_add(1);
         self.revision.set(ticket);
         let reading = ProgressReading::new(value, domain.0, domain.1);
-        let formatted = if value.is_none() {
-            String::new()
-        } else {
-            format.map_or_else(|| reading.formatted(), |f| f(reading))
+        let formatted = format.format(reading);
+        if !self.alive.get() || self.revision.get() != ticket {
+            return;
+        }
+        let formatted = match formatted {
+            Ok(value) => value,
+            Err(error) => {
+                // A locale may first become used after a null root receives a value.
+                // Report that real render error through preparation; never panic in an observer.
+                self.failure.replace(Some(error.to_string()));
+                self.redraw.set(true);
+                return;
+            }
         };
+        self.failure.borrow_mut().take();
         let value_text = override_text.map(str::to_owned).unwrap_or_else(|| {
             aria.map_or_else(
                 || reading.aria_value_text(&formatted),
@@ -122,6 +134,8 @@ impl Root {
             alive: Cell::new(true),
             revision: Cell::new(0),
             semantics: owner.semantics_handle(),
+            failure: RefCell::new(None),
+            redraw: owner.get_base().get_redraw_signal(),
         });
         model.bindings.attach(ctx, id)?;
         models
@@ -165,6 +179,10 @@ impl Root {
     ) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
         let domain = (props.min, props.max);
+        let formatter =
+            super::format::Formatter::new(props.locale.clone(), props.formatter.clone());
+        // Reject an already-used bad locale before replacing the accepted subscriptions.
+        formatter.prepare(value.get_val())?;
         self.model.bindings.clear();
         let colors = self.model.theme.tokens.clone();
         self.model
@@ -201,7 +219,7 @@ impl Root {
                 model.publish(
                     v,
                     domain,
-                    props.formatter.as_ref(),
+                    &formatter,
                     props.aria_formatter.as_ref(),
                     override_text.as_deref(),
                 );
@@ -210,6 +228,9 @@ impl Root {
         Ok(())
     }
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        if let Some(error) = self.model.failure.borrow().as_ref() {
+            return Err(anyhow::anyhow!(error.clone()).into());
+        }
         self.flow.prepare(ctx)?;
         self.provider.prepare(ctx)
     }

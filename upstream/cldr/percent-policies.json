@@ -1,0 +1,8366 @@
+{
+  "patterns": {
+    "ady-JO/latn": "#,##0%",
+    "ady-TR/latn": "#,##0%",
+    "ady/latn": "#,##0%",
+    "af-NA/latn": "#,##0%",
+    "af/latn": "#,##0%",
+    "agq/latn": "#,##0%",
+    "ak/latn": "#,##0%",
+    "am/latn": "#,##0%",
+    "ar-AE/arab": "#,##0%",
+    "ar-AE/latn": "#,##0%",
+    "ar-BH/arab": "#,##0%",
+    "ar-BH/latn": "#,##0%",
+    "ar-DJ/arab": "#,##0%",
+    "ar-DJ/latn": "#,##0%",
+    "ar-DZ/arab": "#,##0%",
+    "ar-DZ/latn": "#,##0%",
+    "ar-EG/arab": "#,##0%",
+    "ar-EG/latn": "#,##0%",
+    "ar-EH/arab": "#,##0%",
+    "ar-EH/latn": "#,##0%",
+    "ar-ER/arab": "#,##0%",
+    "ar-ER/latn": "#,##0%",
+    "ar-IL/arab": "#,##0%",
+    "ar-IL/latn": "#,##0%",
+    "ar-IQ/arab": "#,##0%",
+    "ar-IQ/latn": "#,##0%",
+    "ar-JO/arab": "#,##0%",
+    "ar-JO/latn": "#,##0%",
+    "ar-KM/arab": "#,##0%",
+    "ar-KM/latn": "#,##0%",
+    "ar-KW/arab": "#,##0%",
+    "ar-KW/latn": "#,##0%",
+    "ar-LB/arab": "#,##0%",
+    "ar-LB/latn": "#,##0%",
+    "ar-LY/arab": "#,##0%",
+    "ar-LY/latn": "#,##0%",
+    "ar-MA/arab": "#,##0%",
+    "ar-MA/latn": "#,##0%",
+    "ar-MR/arab": "#,##0%",
+    "ar-MR/latn": "#,##0%",
+    "ar-OM/arab": "#,##0%",
+    "ar-OM/latn": "#,##0%",
+    "ar-PS/arab": "#,##0%",
+    "ar-PS/latn": "#,##0%",
+    "ar-QA/arab": "#,##0%",
+    "ar-QA/latn": "#,##0%",
+    "ar-SA/arab": "#,##0%",
+    "ar-SA/latn": "#,##0%",
+    "ar-SD/arab": "#,##0%",
+    "ar-SD/latn": "#,##0%",
+    "ar-SO/arab": "#,##0%",
+    "ar-SO/latn": "#,##0%",
+    "ar-SS/arab": "#,##0%",
+    "ar-SS/latn": "#,##0%",
+    "ar-SY/arab": "#,##0%",
+    "ar-SY/latn": "#,##0%",
+    "ar-TD/arab": "#,##0%",
+    "ar-TD/latn": "#,##0%",
+    "ar-TN/arab": "#,##0%",
+    "ar-TN/latn": "#,##0%",
+    "ar-YE/arab": "#,##0%",
+    "ar-YE/latn": "#,##0%",
+    "ar/arab": "#,##0%",
+    "ar/latn": "#,##0%",
+    "as/beng": "#,##,##0%",
+    "as/latn": "#,##,##0%",
+    "asa/latn": "#,##0%",
+    "ast/latn": "#,##0%",
+    "az-Cyrl/latn": "#,##0%",
+    "az-Latn/latn": "#,##0%",
+    "az/latn": "#,##0%",
+    "ba/latn": "#,##0%",
+    "bal-Latn/latn": "#,##0%",
+    "bas/latn": "#,##0 %",
+    "be-tarask/latn": "#,##0 %",
+    "be/latn": "#,##0 %",
+    "bem/latn": "#,##0%",
+    "bez/latn": "#,##0%",
+    "bg/latn": "#,##0%",
+    "bgc/deva": "#,##0%",
+    "bgc/latn": "#,##0%",
+    "bho/deva": "#,##0%",
+    "bho/latn": "#,##0%",
+    "blo/latn": "% #,#0;% -#,#0",
+    "bm/latn": "#,##0%",
+    "bn-IN/beng": "#,##0%",
+    "bn-IN/latn": "#,##,##0%",
+    "bn/beng": "#,##0%",
+    "bn/latn": "#,##,##0%",
+    "bo-IN/latn": "#,##0%",
+    "bo-IN/tibt": "#,##0%",
+    "bo/latn": "#,##0%",
+    "bo/tibt": "#,##0%",
+    "br/latn": "#,##0 %",
+    "brx/deva": "#,##,##0%",
+    "brx/latn": "#,##,##0%",
+    "bs-Cyrl/latn": "#,##0%",
+    "bs-Latn/latn": "#,##0%",
+    "bs/latn": "#,##0%",
+    "bua/latn": "#,##0 %",
+    "ca-AD/latn": "#,##0 %",
+    "ca-ES-valencia/latn": "#,##0 %",
+    "ca-FR/latn": "#,##0 %",
+    "ca-IT/latn": "#,##0 %",
+    "ca/latn": "#,##0 %",
+    "ccp-IN/cakm": "#,##0%",
+    "ccp-IN/latn": "#,##,##0%",
+    "ccp/cakm": "#,##0%",
+    "ccp/latn": "#,##,##0%",
+    "ce/latn": "#,##0 %",
+    "ceb/latn": "#,##0%",
+    "cgg/latn": "#,##0%",
+    "chr/latn": "#,##0%",
+    "ckb-IR/arab": "#,##0 %",
+    "ckb-IR/latn": "#,##0%",
+    "ckb/arab": "#,##0 %",
+    "ckb/latn": "#,##0%",
+    "cop/latn": "#,##0%",
+    "cs/latn": "#,##0 %",
+    "csw/latn": "#,##0%",
+    "cv/latn": "#,##0 %",
+    "cy/latn": "#,##0%",
+    "da-GL/latn": "#,##0 %",
+    "da/latn": "#,##0 %",
+    "dav/latn": "#,##0%",
+    "de-AT/latn": "#,##0 %",
+    "de-BE/latn": "#,##0 %",
+    "de-CH/latn": "#,##0%",
+    "de-IT/latn": "#,##0 %",
+    "de-LI/latn": "#,##0%",
+    "de-LU/latn": "#,##0 %",
+    "de/latn": "#,##0 %",
+    "dje/latn": "#,##0%",
+    "doi/deva": "#,##0%",
+    "doi/latn": "#,##0%",
+    "dsb/latn": "#,##0 %",
+    "dua/latn": "#,##0 %",
+    "dyo/latn": "#,##0%",
+    "dz/latn": "#,##,##0 %",
+    "dz/tibt": "#,##,##0 %",
+    "ebu/latn": "#,##0%",
+    "ee-TG/latn": "#,##0%",
+    "ee/latn": "#,##0%",
+    "el-CY/latn": "#,##0%",
+    "el-polyton/latn": "#,##0%",
+    "el/latn": "#,##0%",
+    "en-001/latn": "#,##0%",
+    "en-150/latn": "#,##0%",
+    "en-AE/latn": "#,##0%",
+    "en-AG/latn": "#,##0%",
+    "en-AI/latn": "#,##0%",
+    "en-AS/latn": "#,##0%",
+    "en-AT/latn": "#,##0 %",
+    "en-AU/latn": "#,##0%",
+    "en-BB/latn": "#,##0%",
+    "en-BE/latn": "#,##0%",
+    "en-BI/latn": "#,##0%",
+    "en-BM/latn": "#,##0%",
+    "en-BS/latn": "#,##0%",
+    "en-BW/latn": "#,##0%",
+    "en-BZ/latn": "#,##0%",
+    "en-CA/latn": "#,##0%",
+    "en-CC/latn": "#,##0%",
+    "en-CH/latn": "#,##0%",
+    "en-CK/latn": "#,##0%",
+    "en-CM/latn": "#,##0%",
+    "en-CX/latn": "#,##0%",
+    "en-CY/latn": "#,##0%",
+    "en-CZ/latn": "#,##0%",
+    "en-DE/latn": "#,##0 %",
+    "en-DG/latn": "#,##0%",
+    "en-DK/latn": "#,##0 %",
+    "en-DM/latn": "#,##0%",
+    "en-EE/latn": "#,##0%",
+    "en-ER/latn": "#,##0%",
+    "en-ES/latn": "#,##0%",
+    "en-FI/latn": "#,##0 %",
+    "en-FJ/latn": "#,##0%",
+    "en-FK/latn": "#,##0%",
+    "en-FM/latn": "#,##0%",
+    "en-FR/latn": "#,##0%",
+    "en-GB/latn": "#,##0%",
+    "en-GD/latn": "#,##0%",
+    "en-GE/latn": "#,##0%",
+    "en-GG/latn": "#,##0%",
+    "en-GH/latn": "#,##0%",
+    "en-GI/latn": "#,##0%",
+    "en-GM/latn": "#,##0%",
+    "en-GS/latn": "#,##0%",
+    "en-GU/latn": "#,##0%",
+    "en-GY/latn": "#,##0%",
+    "en-HK/latn": "#,##0%",
+    "en-HU/latn": "#,##0%",
+    "en-ID/latn": "#,##0%",
+    "en-IE/latn": "#,##0%",
+    "en-IL/latn": "#,##0%",
+    "en-IM/latn": "#,##0%",
+    "en-IN/latn": "#,##,##0%",
+    "en-IO/latn": "#,##0%",
+    "en-IT/latn": "#,##0%",
+    "en-JE/latn": "#,##0%",
+    "en-JM/latn": "#,##0%",
+    "en-JP/latn": "#,##0%",
+    "en-KE/latn": "#,##0%",
+    "en-KI/latn": "#,##0%",
+    "en-KN/latn": "#,##0%",
+    "en-KY/latn": "#,##0%",
+    "en-LC/latn": "#,##0%",
+    "en-LR/latn": "#,##0%",
+    "en-LS/latn": "#,##0%",
+    "en-LT/latn": "#,##0%",
+    "en-LV/latn": "#,##0%",
+    "en-MG/latn": "#,##0%",
+    "en-MH/latn": "#,##0%",
+    "en-MO/latn": "#,##0%",
+    "en-MP/latn": "#,##0%",
+    "en-MS/latn": "#,##0%",
+    "en-MT/latn": "#,##0%",
+    "en-MU/latn": "#,##0%",
+    "en-MV/latn": "#,##0%",
+    "en-MW/latn": "#,##0%",
+    "en-MY/latn": "#,##0%",
+    "en-NA/latn": "#,##0%",
+    "en-NF/latn": "#,##0%",
+    "en-NG/latn": "#,##0%",
+    "en-NL/latn": "#,##0%",
+    "en-NO/latn": "#,##0 %",
+    "en-NR/latn": "#,##0%",
+    "en-NU/latn": "#,##0%",
+    "en-NZ/latn": "#,##0%",
+    "en-PG/latn": "#,##0%",
+    "en-PH/latn": "#,##0%",
+    "en-PK/latn": "#,##0%",
+    "en-PL/latn": "#,##0%",
+    "en-PN/latn": "#,##0%",
+    "en-PR/latn": "#,##0%",
+    "en-PT/latn": "#,##0%",
+    "en-PW/latn": "#,##0%",
+    "en-RO/latn": "#,##0%",
+    "en-RW/latn": "#,##0%",
+    "en-SB/latn": "#,##0%",
+    "en-SC/latn": "#,##0%",
+    "en-SD/latn": "#,##0%",
+    "en-SE/latn": "#,##0 %",
+    "en-SG/latn": "#,##0%",
+    "en-SH/latn": "#,##0%",
+    "en-SI/latn": "#,##0%",
+    "en-SK/latn": "#,##0%",
+    "en-SL/latn": "#,##0%",
+    "en-SS/latn": "#,##0%",
+    "en-SX/latn": "#,##0%",
+    "en-SZ/latn": "#,##0%",
+    "en-TC/latn": "#,##0%",
+    "en-TK/latn": "#,##0%",
+    "en-TO/latn": "#,##0%",
+    "en-TT/latn": "#,##0%",
+    "en-TV/latn": "#,##0%",
+    "en-TZ/latn": "#,##0%",
+    "en-UA/latn": "#,##0%",
+    "en-UG/latn": "#,##0%",
+    "en-UM/latn": "#,##0%",
+    "en-VC/latn": "#,##0%",
+    "en-VG/latn": "#,##0%",
+    "en-VI/latn": "#,##0%",
+    "en-VU/latn": "#,##0%",
+    "en-WS/latn": "#,##0%",
+    "en-ZA/latn": "#,##0%",
+    "en-ZM/latn": "#,##0%",
+    "en-ZW/latn": "#,##0%",
+    "en/latn": "#,##0%",
+    "eo/latn": "#,##0%",
+    "es-419/latn": "#,##0%",
+    "es-AR/latn": "#,##0%",
+    "es-BO/latn": "#,##0%",
+    "es-BR/latn": "#,##0%",
+    "es-BZ/latn": "#,##0%",
+    "es-CL/latn": "#,##0%",
+    "es-CO/latn": "#,##0%",
+    "es-CR/latn": "#,##0%",
+    "es-CU/latn": "#,##0%",
+    "es-DO/latn": "#,##0%",
+    "es-EA/latn": "#,##0 %",
+    "es-EC/latn": "#,##0%",
+    "es-GQ/latn": "#,##0 %",
+    "es-GT/latn": "#,##0%",
+    "es-HN/latn": "#,##0%",
+    "es-IC/latn": "#,##0 %",
+    "es-MX/latn": "#,##0%",
+    "es-NI/latn": "#,##0%",
+    "es-PA/latn": "#,##0%",
+    "es-PE/latn": "#,##0%",
+    "es-PH/latn": "#,##0 %",
+    "es-PR/latn": "#,##0%",
+    "es-PY/latn": "#,##0%",
+    "es-SV/latn": "#,##0%",
+    "es-US/latn": "#,##0%",
+    "es-UY/latn": "#,##0%",
+    "es-VE/latn": "#,##0%",
+    "es/latn": "#,##0 %",
+    "et/latn": "#,##0%",
+    "eu/latn": "% #,##0",
+    "ewo/latn": "#,##0%",
+    "fa-AF/arabext": "#,##0%",
+    "fa-AF/latn": "#,##0%",
+    "fa/arabext": "#,##0%",
+    "fa/latn": "#,##0%",
+    "ff-Adlm-BF/adlm": "#,##0%",
+    "ff-Adlm-BF/latn": "#,##0%",
+    "ff-Adlm-CM/adlm": "#,##0%",
+    "ff-Adlm-CM/latn": "#,##0%",
+    "ff-Adlm-GH/adlm": "#,##0%",
+    "ff-Adlm-GH/latn": "#,##0%",
+    "ff-Adlm-GM/adlm": "#,##0%",
+    "ff-Adlm-GM/latn": "#,##0%",
+    "ff-Adlm-GW/adlm": "#,##0%",
+    "ff-Adlm-GW/latn": "#,##0%",
+    "ff-Adlm-LR/adlm": "#,##0%",
+    "ff-Adlm-LR/latn": "#,##0%",
+    "ff-Adlm-MR/adlm": "#,##0%",
+    "ff-Adlm-MR/latn": "#,##0%",
+    "ff-Adlm-NE/adlm": "#,##0%",
+    "ff-Adlm-NE/latn": "#,##0%",
+    "ff-Adlm-NG/adlm": "#,##0%",
+    "ff-Adlm-NG/latn": "#,##0%",
+    "ff-Adlm-SL/adlm": "#,##0%",
+    "ff-Adlm-SL/latn": "#,##0%",
+    "ff-Adlm-SN/adlm": "#,##0%",
+    "ff-Adlm-SN/latn": "#,##0%",
+    "ff-Adlm/adlm": "#,##0%",
+    "ff-Adlm/latn": "#,##0%",
+    "ff-Latn-BF/latn": "#,##0%",
+    "ff-Latn-CM/latn": "#,##0%",
+    "ff-Latn-GH/latn": "#,##0%",
+    "ff-Latn-GM/latn": "#,##0%",
+    "ff-Latn-GN/latn": "#,##0%",
+    "ff-Latn-GW/latn": "#,##0%",
+    "ff-Latn-LR/latn": "#,##0%",
+    "ff-Latn-MR/latn": "#,##0%",
+    "ff-Latn-NE/latn": "#,##0%",
+    "ff-Latn-NG/latn": "#,##0%",
+    "ff-Latn-SL/latn": "#,##0%",
+    "ff-Latn/latn": "#,##0%",
+    "ff/latn": "#,##0%",
+    "fi/latn": "#,##0 %",
+    "fil/latn": "#,##0%",
+    "fo-DK/latn": "#,##0 %",
+    "fo/latn": "#,##0 %",
+    "fr-BE/latn": "#,##0 %",
+    "fr-BF/latn": "#,##0 %",
+    "fr-BI/latn": "#,##0 %",
+    "fr-BJ/latn": "#,##0 %",
+    "fr-BL/latn": "#,##0 %",
+    "fr-CA/latn": "#,##0 %",
+    "fr-CD/latn": "#,##0 %",
+    "fr-CF/latn": "#,##0 %",
+    "fr-CG/latn": "#,##0 %",
+    "fr-CH/latn": "#,##0%",
+    "fr-CI/latn": "#,##0 %",
+    "fr-CM/latn": "#,##0 %",
+    "fr-DJ/latn": "#,##0 %",
+    "fr-DZ/latn": "#,##0 %",
+    "fr-GA/latn": "#,##0 %",
+    "fr-GF/latn": "#,##0 %",
+    "fr-GN/latn": "#,##0 %",
+    "fr-GP/latn": "#,##0 %",
+    "fr-GQ/latn": "#,##0 %",
+    "fr-HT/latn": "#,##0 %",
+    "fr-KM/latn": "#,##0 %",
+    "fr-LU/latn": "#,##0 %",
+    "fr-MA/latn": "#,##0 %",
+    "fr-MC/latn": "#,##0 %",
+    "fr-MF/latn": "#,##0 %",
+    "fr-MG/latn": "#,##0 %",
+    "fr-ML/latn": "#,##0 %",
+    "fr-MQ/latn": "#,##0 %",
+    "fr-MR/latn": "#,##0 %",
+    "fr-MU/latn": "#,##0 %",
+    "fr-NC/latn": "#,##0 %",
+    "fr-NE/latn": "#,##0 %",
+    "fr-PF/latn": "#,##0 %",
+    "fr-PM/latn": "#,##0 %",
+    "fr-RE/latn": "#,##0 %",
+    "fr-RW/latn": "#,##0 %",
+    "fr-SC/latn": "#,##0 %",
+    "fr-SN/latn": "#,##0 %",
+    "fr-SY/latn": "#,##0 %",
+    "fr-TD/latn": "#,##0 %",
+    "fr-TG/latn": "#,##0 %",
+    "fr-TN/latn": "#,##0 %",
+    "fr-VU/latn": "#,##0 %",
+    "fr-WF/latn": "#,##0 %",
+    "fr-YT/latn": "#,##0 %",
+    "fr/latn": "#,##0 %",
+    "fur/latn": "#,##0%",
+    "fy/latn": "#,##0%",
+    "ga-GB/latn": "#,##0%",
+    "ga/latn": "#,##0%",
+    "gaa/latn": "#,##0%",
+    "gd/latn": "#,##0%",
+    "gl/latn": "#,##0 %",
+    "gsw-FR/latn": "#,##0 %",
+    "gsw-LI/latn": "#,##0 %",
+    "gsw/latn": "#,##0 %",
+    "gu/gujr": "#,##0%",
+    "gu/latn": "#,##,##0%",
+    "guz/latn": "#,##0%",
+    "gv/latn": "#,##0%",
+    "ha-GH/latn": "#,##0%",
+    "ha-NE/latn": "#,##0%",
+    "ha/latn": "#,##0%",
+    "haw/latn": "#,##0%",
+    "he/latn": "#,##0%",
+    "hi-Latn/latn": "#,##,##0%",
+    "hi/deva": "#,##,##0%",
+    "hi/latn": "#,##,##0%",
+    "hr-BA/latn": "#,##0 %",
+    "hr/latn": "#,##0 %",
+    "hsb/latn": "#,##0 %",
+    "hu/latn": "#,##0%",
+    "hy/latn": "#,##0%",
+    "ia/latn": "#,##0%",
+    "id/latn": "#,##0%",
+    "ie/latn": "#,##0%",
+    "ig/latn": "#,##0%",
+    "ii/latn": "#,##0%",
+    "is/latn": "#,##0%",
+    "it-CH/latn": "#,##0%",
+    "it-SM/latn": "#,##0%",
+    "it-VA/latn": "#,##0%",
+    "it/latn": "#,##0%",
+    "ja/latn": "#,##0%",
+    "jgo/latn": "#,##0%",
+    "jmc/latn": "#,##0%",
+    "jv/latn": "#,##0%",
+    "ka/latn": "#,##0%",
+    "kab/latn": "#,##0%",
+    "kam/latn": "#,##0%",
+    "kbd-TR/latn": "#,##0%",
+    "kbd/latn": "#,##0%",
+    "kde/latn": "#,##0%",
+    "kea/latn": "#,##0%",
+    "kek/latn": "#,##0%",
+    "kgp/latn": "#,##0%",
+    "khq/latn": "#,##0%",
+    "ki/latn": "#,##0%",
+    "kk-Arab/latn": "#,##0%",
+    "kk-Cyrl/latn": "#,##0%",
+    "kk-KZ/latn": "#,##0%",
+    "kk/latn": "#,##0%",
+    "kkj/latn": "#,##0%",
+    "kl/latn": "#,##0 %",
+    "kln/latn": "#,##0%",
+    "km/khmr": "#,##0%",
+    "km/latn": "#,##0%",
+    "kn/knda": "#,##0%",
+    "kn/latn": "#,##0%",
+    "ko-CN/latn": "#,##0%",
+    "ko-KP/latn": "#,##0%",
+    "ko/latn": "#,##0%",
+    "kok-Deva/deva": "#,##0%",
+    "kok-Deva/latn": "#,##0%",
+    "kok-Latn/latn": "#,##0%",
+    "kok/deva": "#,##0%",
+    "kok/latn": "#,##0%",
+    "ks-Arab/arabext": "#,##0%",
+    "ks-Arab/latn": "#,##0%",
+    "ks-Deva/latn": "#,##0%",
+    "ks/arabext": "#,##0%",
+    "ks/latn": "#,##0%",
+    "ksb/latn": "#,##0%",
+    "ksf/latn": "#,##0%",
+    "ksh/latn": "#,##0 %",
+    "ku-Latn-IQ/latn": "%#,##0",
+    "ku-Latn-SY/latn": "%#,##0",
+    "ku-Latn/latn": "%#,##0",
+    "ku-TR/latn": "%#,##0",
+    "ku/latn": "%#,##0",
+    "kw/latn": "#,##0%",
+    "kxv-Deva/deva": "#,##0%",
+    "kxv-Deva/latn": "#,##0%",
+    "kxv-Latn/latn": "#,##0%",
+    "kxv-Orya/latn": "#,##0%",
+    "kxv-Orya/orya": "#,##0%",
+    "kxv-Telu/latn": "#,##0%",
+    "kxv-Telu/telu": "#,##0%",
+    "kxv/latn": "#,##0%",
+    "ky/latn": "#,##0%",
+    "lag/latn": "#,##0%",
+    "lb/latn": "#,##0 %",
+    "lg/latn": "#,##0%",
+    "lij/latn": "#,##0%",
+    "lkt/latn": "#,##0%",
+    "lld/latn": "#,##0%",
+    "lmo/latn": "#,##0%",
+    "ln-AO/latn": "#,##0%",
+    "ln-CF/latn": "#,##0%",
+    "ln-CG/latn": "#,##0%",
+    "ln/latn": "#,##0%",
+    "lo/laoo": "#,##0%",
+    "lo/latn": "#,##0%",
+    "lrc-IQ/arabext": "#,##0%",
+    "lrc-IQ/latn": "#,##0%",
+    "lrc/arabext": "#,##0%",
+    "lrc/latn": "#,##0%",
+    "lt/latn": "#,##0 %",
+    "lu/latn": "#,##0%",
+    "luo/latn": "#,##0%",
+    "luy/latn": "#,##0%",
+    "lv/latn": "#,##0%",
+    "mai/deva": "#,##0%",
+    "mai/latn": "#,##0%",
+    "mas-TZ/latn": "#,##0%",
+    "mas/latn": "#,##0%",
+    "mer/latn": "#,##0%",
+    "mfe/latn": "#,##0%",
+    "mg/latn": "#,##0%",
+    "mgh/latn": "#,##0%",
+    "mgo/latn": "#,##0%",
+    "mi/latn": "#,##0%",
+    "mk/latn": "#,##0 %",
+    "ml/latn": "#,##0%",
+    "ml/mlym": "#,##0%",
+    "mn/latn": "#,##0%",
+    "mni-Beng/beng": "#,##0%",
+    "mni-Beng/latn": "#,##0%",
+    "mni/beng": "#,##0%",
+    "mni/latn": "#,##0%",
+    "mr/deva": "#,##0%",
+    "mr/latn": "#,##0%",
+    "ms-BN/latn": "#,##0%",
+    "ms-ID/latn": "#,##0%",
+    "ms-SG/latn": "#,##0%",
+    "ms/latn": "#,##0%",
+    "mt/latn": "#,##0%",
+    "mua/latn": "#,##0%",
+    "my/latn": "#,##0%",
+    "my/mymr": "#,##0%",
+    "mzn/arabext": "#,##0%",
+    "mzn/latn": "#,##0%",
+    "naq/latn": "#,##0%",
+    "nb-SJ/latn": "#,##0 %",
+    "nb/latn": "#,##0 %",
+    "nd/latn": "#,##0%",
+    "nds-NL/latn": "#,##0 %",
+    "nds/latn": "#,##0 %",
+    "ne-IN/deva": "#,##,##0%",
+    "ne-IN/latn": "#,##0%",
+    "ne/deva": "#,##,##0%",
+    "ne/latn": "#,##0%",
+    "nl-AW/latn": "#,##0%",
+    "nl-BE/latn": "#,##0%",
+    "nl-BQ/latn": "#,##0%",
+    "nl-CW/latn": "#,##0%",
+    "nl-SR/latn": "#,##0%",
+    "nl-SX/latn": "#,##0%",
+    "nl/latn": "#,##0%",
+    "nmg/latn": "#,##0%",
+    "nn/latn": "#,##0 %",
+    "nnh/latn": "#,##0%",
+    "no/latn": "#,##0 %",
+    "nqo/latn": "#,##0%",
+    "nqo/nkoo": "#,##0%",
+    "nso/latn": "#,##0%",
+    "nus/latn": "#,##0%",
+    "nyn/latn": "#,##0%",
+    "oc-ES/latn": "#,##0 %",
+    "oc/latn": "#,##0 %",
+    "om-KE/latn": "#,##0%",
+    "om/latn": "#,##0%",
+    "or/latn": "#,##0%",
+    "or/orya": "#,##0%",
+    "os-RU/latn": "#,##0%",
+    "os/latn": "#,##0%",
+    "pa-Arab/arabext": "#,##0%",
+    "pa-Arab/latn": "#,##0%",
+    "pa-Guru/guru": "#,##,##0%",
+    "pa-Guru/latn": "#,##,##0%",
+    "pa/guru": "#,##,##0%",
+    "pa/latn": "#,##,##0%",
+    "pcm/latn": "#,##0%",
+    "pl/latn": "#,##0%",
+    "pms/latn": "#,##0%",
+    "prg/latn": "#,##0%",
+    "ps-PK/arabext": "#,##0%",
+    "ps-PK/latn": "#,##0%",
+    "ps/arabext": "#,##0%",
+    "ps/latn": "#,##0%",
+    "pt-AO/latn": "#,##0%",
+    "pt-CH/latn": "#,##0%",
+    "pt-CV/latn": "#,##0%",
+    "pt-GQ/latn": "#,##0%",
+    "pt-GW/latn": "#,##0%",
+    "pt-LU/latn": "#,##0%",
+    "pt-MO/latn": "#,##0%",
+    "pt-MZ/latn": "#,##0%",
+    "pt-PT/latn": "#,##0%",
+    "pt-ST/latn": "#,##0%",
+    "pt-TL/latn": "#,##0%",
+    "pt/latn": "#,##0%",
+    "qu-BO/latn": "#,##0 %",
+    "qu-EC/latn": "#,##0 %",
+    "qu/latn": "#,##0 %",
+    "quc/latn": "#,##0%",
+    "raj/deva": "#,##0%",
+    "raj/latn": "#,##0%",
+    "rm/latn": "#,##0%",
+    "rn/latn": "#,##0 %",
+    "ro-MD/latn": "#,##0 %",
+    "ro/latn": "#,##0 %",
+    "rof/latn": "#,##0%",
+    "ru-BY/latn": "#,##0 %",
+    "ru-KG/latn": "#,##0 %",
+    "ru-KZ/latn": "#,##0 %",
+    "ru-MD/latn": "#,##0 %",
+    "ru-UA/latn": "#,##0 %",
+    "ru/latn": "#,##0 %",
+    "rw/latn": "#,##0%",
+    "rwk/latn": "#,##0%",
+    "sa/deva": "#,##,##0%",
+    "sa/latn": "#,##,##0%",
+    "sah/latn": "#,##0%",
+    "saq/latn": "#,##0%",
+    "sat-Olck/latn": "#,##0%",
+    "sat-Olck/olck": "#,##0%",
+    "sat/latn": "#,##0%",
+    "sat/olck": "#,##0%",
+    "sbp/latn": "#,##0%",
+    "sc/latn": "#,##0%",
+    "scn/latn": "#,##0%",
+    "sd-Arab/arab": "#,##0%",
+    "sd-Arab/latn": "#,##0%",
+    "sd-Deva/latn": "#,##0%",
+    "sd/arab": "#,##0%",
+    "sd/latn": "#,##0%",
+    "se-FI/latn": "#,##0 %",
+    "se-SE/latn": "#,##0 %",
+    "se/latn": "#,##0 %",
+    "seh/latn": "#,##0%",
+    "ses/latn": "#,##0%",
+    "sg/latn": "#,##0%",
+    "shi-Latn/latn": "#,##0%",
+    "shi-Tfng/latn": "#,##0%",
+    "shi/latn": "#,##0%",
+    "shn-TH/latn": "#,##0%",
+    "shn/latn": "#,##0%",
+    "si/latn": "#,##0%",
+    "sk/latn": "#,##0 %",
+    "sl/latn": "#,##0 %",
+    "smn/latn": "#,##0 %",
+    "sn/latn": "#,##0%",
+    "so-DJ/latn": "#,##0%",
+    "so-ET/latn": "#,##0%",
+    "so-KE/latn": "#,##0%",
+    "so/latn": "#,##0%",
+    "sq-MK/latn": "#,##0%",
+    "sq-XK/latn": "#,##0%",
+    "sq/latn": "#,##0%",
+    "sr-Cyrl-BA/latn": "#,##0%",
+    "sr-Cyrl-ME/latn": "#,##0%",
+    "sr-Cyrl-XK/latn": "#,##0%",
+    "sr-Cyrl/latn": "#,##0%",
+    "sr-Latn-BA/latn": "#,##0%",
+    "sr-Latn-ME/latn": "#,##0%",
+    "sr-Latn-XK/latn": "#,##0%",
+    "sr-Latn/latn": "#,##0%",
+    "sr/latn": "#,##0%",
+    "st-LS/latn": "#,##0%",
+    "st/latn": "#,##0%",
+    "su-Latn/latn": "#,##0%",
+    "su/latn": "#,##0%",
+    "suz-Sunu/latn": "#,##0%",
+    "sv-AX/latn": "#,##0 %",
+    "sv-FI/latn": "#,##0 %",
+    "sv/latn": "#,##0 %",
+    "sw-CD/latn": "#,##0%",
+    "sw-KE/latn": "#,##0%",
+    "sw-UG/latn": "#,##0%",
+    "sw/latn": "#,##0%",
+    "syr-SY/latn": "#,##0%",
+    "syr/latn": "#,##0%",
+    "szl/latn": "#,##0%",
+    "ta-LK/latn": "#,##,##0%",
+    "ta-LK/tamldec": "#,##,##0%",
+    "ta-MY/latn": "#,##0%",
+    "ta-MY/tamldec": "#,##0%",
+    "ta-SG/latn": "#,##0%",
+    "ta-SG/tamldec": "#,##0%",
+    "ta/latn": "#,##,##0%",
+    "ta/tamldec": "#,##,##0%",
+    "te/latn": "#,##0%",
+    "te/telu": "#,##0%",
+    "teo-KE/latn": "#,##0%",
+    "teo/latn": "#,##0%",
+    "tg/latn": "#,##0%",
+    "th/latn": "#,##0%",
+    "th/thai": "#,##0%",
+    "ti-ER/latn": "#,##0%",
+    "ti/latn": "#,##0%",
+    "tk/latn": "#,##0 %",
+    "tn-BW/latn": "#,##0%",
+    "tn/latn": "#,##0%",
+    "to/latn": "#,##0%",
+    "tok/latn": "#,##0%",
+    "tr-CY/latn": "%#,##0",
+    "tr/latn": "%#,##0",
+    "tt/latn": "#,##0 %",
+    "twq/latn": "#,##0%",
+    "tyv/latn": "#,##0%",
+    "tzm/latn": "#,##0%",
+    "ug/arabext": "#,##0%",
+    "ug/latn": "#,##0%",
+    "uk/latn": "#,##0%",
+    "und/latn": "#,##0%",
+    "ur-IN/arabext": "#,##0%",
+    "ur-IN/latn": "#,##0%",
+    "ur/arabext": "#,##0%",
+    "ur/latn": "#,##0%",
+    "uz-Arab/arabext": "#,##0%",
+    "uz-Arab/latn": "#,##0%",
+    "uz-Cyrl/latn": "#,##0%",
+    "uz-Latn/latn": "#,##0%",
+    "uz/latn": "#,##0%",
+    "vai-Latn/latn": "#,##0%",
+    "vai-Latn/vaii": "#,##0%",
+    "vai-Vaii/latn": "#,##0%",
+    "vai-Vaii/vaii": "#,##0%",
+    "vai/latn": "#,##0%",
+    "vai/vaii": "#,##0%",
+    "vec/latn": "#,##0%",
+    "vi/latn": "#,##0%",
+    "vmw/latn": "#,##0%",
+    "vun/latn": "#,##0%",
+    "wae/latn": "#,##0%",
+    "wo/latn": "#,##0%",
+    "xh/latn": "#,##0%",
+    "xnr/deva": "#,##,##0%",
+    "xnr/latn": "#,##,##0%",
+    "xog/latn": "#,##0%",
+    "yav/latn": "#,##0%",
+    "yi/latn": "#,##0%",
+    "yo-BJ/latn": "#,##0%",
+    "yo/latn": "#,##0%",
+    "yrl-CO/latn": "#,##0%",
+    "yrl-VE/latn": "#,##0%",
+    "yrl/latn": "#,##0%",
+    "yue-Hans/hanidec": "#,##0%",
+    "yue-Hans/latn": "#,##0%",
+    "yue-Hant-CN/hanidec": "#,##0%",
+    "yue-Hant-CN/latn": "#,##0%",
+    "yue-Hant-MO/hanidec": "#,##0%",
+    "yue-Hant-MO/latn": "#,##0%",
+    "yue-Hant/hanidec": "#,##0%",
+    "yue-Hant/latn": "#,##0%",
+    "yue/hanidec": "#,##0%",
+    "yue/latn": "#,##0%",
+    "za/latn": "#,##0%",
+    "zgh/latn": "#,##0 %",
+    "zh-Hans-HK/hanidec": "#,##0%",
+    "zh-Hans-HK/latn": "#,##0%",
+    "zh-Hans-MO/hanidec": "#,##0%",
+    "zh-Hans-MO/latn": "#,##0%",
+    "zh-Hans-MY/hanidec": "#,##0%",
+    "zh-Hans-MY/latn": "#,##0%",
+    "zh-Hans-SG/hanidec": "#,##0%",
+    "zh-Hans-SG/latn": "#,##0%",
+    "zh-Hans/hanidec": "#,##0%",
+    "zh-Hans/latn": "#,##0%",
+    "zh-Hant-HK/hanidec": "#,##0%",
+    "zh-Hant-HK/latn": "#,##0%",
+    "zh-Hant-MO/hanidec": "#,##0%",
+    "zh-Hant-MO/latn": "#,##0%",
+    "zh-Hant-MY/hanidec": "#,##0%",
+    "zh-Hant-MY/latn": "#,##0%",
+    "zh-Hant/hanidec": "#,##0%",
+    "zh-Hant/latn": "#,##0%",
+    "zh/hanidec": "#,##0%",
+    "zh/latn": "#,##0%",
+    "zu/latn": "#,##0%"
+  },
+  "latin": {
+    "ady-JO": {
+      "percent": "%",
+      "nan": "пчъагъэп",
+      "infinity": "∞"
+    },
+    "ady-TR": {
+      "percent": "%",
+      "nan": "пчъагъэп",
+      "infinity": "∞"
+    },
+    "ady": {
+      "percent": "%",
+      "nan": "пчъагъэп",
+      "infinity": "∞"
+    },
+    "af-NA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "af": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "agq": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ak": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "am": {
+      "percent": "%",
+      "nan": "በቁጥር ሊገለጽ የማይችል",
+      "infinity": "∞"
+    },
+    "ar-AE": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-BH": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-DJ": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-DZ": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-EG": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-EH": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-ER": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-IL": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-IQ": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-JO": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-KM": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-KW": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-LB": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-LY": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-MA": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-MR": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-OM": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-PS": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-QA": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SA": {
+      "percent": "٪",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SD": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SO": {
+      "percent": "٪",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SS": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SY": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-TD": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-TN": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-YE": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "as": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "asa": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ast": {
+      "percent": "%",
+      "nan": "ND",
+      "infinity": "∞"
+    },
+    "az-Cyrl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "az-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "az": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ba": {
+      "percent": "%",
+      "nan": "һан түгел",
+      "infinity": "∞"
+    },
+    "bal-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bas": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "be-tarask": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "be": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bem": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bez": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bgc": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bho": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "blo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bn-IN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bo-IN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "br": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "brx": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bs-Cyrl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bs-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bs": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bua": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-AD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-ES-valencia": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-FR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-IT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ccp-IN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ccp": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ce": {
+      "percent": "%",
+      "nan": "Терхьаш дац",
+      "infinity": "∞"
+    },
+    "ceb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cgg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "chr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ckb-IR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ckb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cop": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cs": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "csw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cv": {
+      "percent": "%",
+      "nan": "хисеп мар",
+      "infinity": "∞"
+    },
+    "cy": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "da-GL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "da": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dav": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-AT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-BE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-CH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-IT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-LI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-LU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dje": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "doi": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dsb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dua": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dyo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dz": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ebu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ee-TG": {
+      "percent": "%",
+      "nan": "mnn",
+      "infinity": "∞"
+    },
+    "ee": {
+      "percent": "%",
+      "nan": "mnn",
+      "infinity": "∞"
+    },
+    "el-CY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "el-polyton": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "el": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-001": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-150": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BB": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CX": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-EE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ER": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ES": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FJ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GB": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-HK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-HU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ID": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-JE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-JM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-JP": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LV": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MP": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MV": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-RO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-RW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SB": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SX": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TV": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-UA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-UG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-UM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-WS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ZA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ZM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ZW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "eo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-419": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-AR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-BO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-BR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-BZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-DO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-EA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-EC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-GQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-GT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-HN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-IC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-MX": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-NI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-SV": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-US": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-UY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-VE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "et": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "eu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ewo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fa-AF": {
+      "percent": "%",
+      "nan": "ناعدد",
+      "infinity": "∞"
+    },
+    "fa": {
+      "percent": "%",
+      "nan": "ناعدد",
+      "infinity": "∞"
+    },
+    "ff-Adlm-BF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-CM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-LR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-MR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-NE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-NG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-SL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-SN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-BF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-CM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-LR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-MR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-NE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-NG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-SL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fi": {
+      "percent": "%",
+      "nan": "epäluku",
+      "infinity": "∞"
+    },
+    "fil": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fo-DK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BJ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-DJ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-DZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GP": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-HT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-KM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-LU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-ML": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-NC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-NE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-PF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-PM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-RE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-RW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-SC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-SN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-SY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-TD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-TG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-TN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-VU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-WF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-YT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fur": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fy": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ga-GB": {
+      "percent": "%",
+      "nan": "Nuimh",
+      "infinity": "∞"
+    },
+    "ga": {
+      "percent": "%",
+      "nan": "Nuimh",
+      "infinity": "∞"
+    },
+    "gaa": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gd": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gsw-FR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gsw-LI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gsw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "guz": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gv": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ha-GH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ha-NE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ha": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "haw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "he": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hi-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hi": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hr-BA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hsb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hy": {
+      "percent": "%",
+      "nan": "ՈչԹ",
+      "infinity": "∞"
+    },
+    "ia": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "id": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ie": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ig": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ii": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "is": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it-CH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it-SM": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it-VA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ja": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "jgo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "jmc": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "jv": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ka": {
+      "percent": "%",
+      "nan": "არ არის რიცხვი",
+      "infinity": "∞"
+    },
+    "kab": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kam": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kbd-TR": {
+      "percent": "%",
+      "nan": "бжыгъэкъым",
+      "infinity": "∞"
+    },
+    "kbd": {
+      "percent": "%",
+      "nan": "бжыгъэкъым",
+      "infinity": "∞"
+    },
+    "kde": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kea": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kek": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kgp": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "khq": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ki": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kk-Arab": {
+      "percent": "%",
+      "nan": "سان ەمەس",
+      "infinity": "∞"
+    },
+    "kk-Cyrl": {
+      "percent": "%",
+      "nan": "сан емес",
+      "infinity": "∞"
+    },
+    "kk-KZ": {
+      "percent": "%",
+      "nan": "сан емес",
+      "infinity": "∞"
+    },
+    "kk": {
+      "percent": "%",
+      "nan": "сан емес",
+      "infinity": "∞"
+    },
+    "kkj": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kln": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "km": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ko-CN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ko-KP": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ko": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kok-Deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kok-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kok": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks-Arab": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks-Deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ksb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ksf": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ksh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-Latn-IQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-Latn-SY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-TR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Orya": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Telu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ky": {
+      "percent": "%",
+      "nan": "сан эмес",
+      "infinity": "∞"
+    },
+    "lag": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lij": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lkt": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lld": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lmo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln-AO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln-CF": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln-CG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lo": {
+      "percent": "%",
+      "nan": "ບໍ່​ແມ່ນ​ໂຕ​ເລກ",
+      "infinity": "∞"
+    },
+    "lrc-IQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lrc": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lt": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "luo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "luy": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lv": {
+      "percent": "%",
+      "nan": "NS",
+      "infinity": "∞"
+    },
+    "mai": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mas-TZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mas": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mer": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mfe": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mgh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mgo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mi": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mk": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ml": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mni-Beng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mni": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms-BN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms-ID": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms-SG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mt": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mua": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "my": {
+      "percent": "%",
+      "nan": "ဂဏန်းမဟုတ်သော",
+      "infinity": "∞"
+    },
+    "mzn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "naq": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nb-SJ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nb": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nd": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nds-NL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nds": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ne-IN": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ne": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-AW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-BE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-BQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-CW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-SR": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-SX": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nmg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nnh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "no": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nqo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nso": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nus": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nyn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "oc-ES": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "oc": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "om-KE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "om": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "or": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "os-RU": {
+      "percent": "%",
+      "nan": "НН",
+      "infinity": "∞"
+    },
+    "os": {
+      "percent": "%",
+      "nan": "НН",
+      "infinity": "∞"
+    },
+    "pa-Arab": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa-Guru": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pcm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pms": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "prg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ps-PK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ps": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-AO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-CH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-CV": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-GQ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-GW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-LU": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-MO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-MZ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-PT": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-ST": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-TL": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "qu-BO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "qu-EC": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "qu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "quc": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "raj": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ro-MD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ro": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rof": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ru-BY": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-KG": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-KZ": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-MD": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-UA": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "rw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rwk": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sa": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sah": {
+      "percent": "%",
+      "nan": "чыыһыла буотах",
+      "infinity": "∞"
+    },
+    "saq": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sat-Olck": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sat": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sbp": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sc": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "scn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd-Arab": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd-Deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "se-FI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "se-SE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "se": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "seh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ses": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shi-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shi-Tfng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shi": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shn-TH": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "si": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sk": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "smn": {
+      "percent": "%",
+      "nan": "epiloho",
+      "infinity": "∞"
+    },
+    "sn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "so-DJ": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "so-ET": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "so-KE": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "so": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "sq-MK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sq-XK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sq": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl-BA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl-ME": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl-XK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn-BA": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn-ME": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn-XK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "st-LS": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "st": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "su-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "su": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "suz-Sunu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sv-AX": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sv-FI": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sv": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw-CD": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw-KE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw-UG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "syr-SY": {
+      "percent": "%",
+      "nan": "ܠܝܬ ܡܢܝܢܐ",
+      "infinity": "∞"
+    },
+    "syr": {
+      "percent": "%",
+      "nan": "ܠܝܬ ܡܢܝܢܐ",
+      "infinity": "∞"
+    },
+    "szl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-LK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-MY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-SG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "te": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "teo-KE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "teo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tg": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "th": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ti-ER": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ti": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tk": {
+      "percent": "%",
+      "nan": "san däl",
+      "infinity": "∞"
+    },
+    "tn-BW": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "to": {
+      "percent": "%",
+      "nan": "TF",
+      "infinity": "∞"
+    },
+    "tok": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tr-CY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tt": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "twq": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tyv": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tzm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ug": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uk": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "und": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ur-IN": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ur": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uz-Arab": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uz-Cyrl": {
+      "percent": "%",
+      "nan": "ҳақиқий сон эмас",
+      "infinity": "∞"
+    },
+    "uz-Latn": {
+      "percent": "%",
+      "nan": "son emas",
+      "infinity": "∞"
+    },
+    "uz": {
+      "percent": "%",
+      "nan": "son emas",
+      "infinity": "∞"
+    },
+    "vai-Latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai-Vaii": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vi": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vmw": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vun": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "wae": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "wo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xnr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xog": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yav": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yi": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yo-BJ": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yrl-CO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yrl-VE": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yrl": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yue-Hans": {
+      "percent": "%",
+      "nan": "非数值",
+      "infinity": "∞"
+    },
+    "yue-Hant-CN": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant-MO": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "za": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zgh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-HK": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-MO": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-MY": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-SG": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hant-HK": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-MO": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-MY": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    }
+  },
+  "specials": {
+    "ady-JO/latn": {
+      "percent": "%",
+      "nan": "пчъагъэп",
+      "infinity": "∞"
+    },
+    "ady-TR/latn": {
+      "percent": "%",
+      "nan": "пчъагъэп",
+      "infinity": "∞"
+    },
+    "ady/latn": {
+      "percent": "%",
+      "nan": "пчъагъэп",
+      "infinity": "∞"
+    },
+    "af-NA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "af/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "agq/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ak/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "am/latn": {
+      "percent": "%",
+      "nan": "በቁጥር ሊገለጽ የማይችል",
+      "infinity": "∞"
+    },
+    "ar-AE/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-AE/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-BH/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-BH/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-DJ/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-DJ/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-DZ/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-DZ/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-EG/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-EG/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-EH/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-EH/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-ER/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-ER/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-IL/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-IL/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-IQ/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-IQ/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-JO/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-JO/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-KM/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-KM/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-KW/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-KW/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-LB/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-LB/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-LY/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-LY/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-MA/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-MA/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-MR/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-MR/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-OM/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-OM/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-PS/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-PS/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-QA/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-QA/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SA/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SA/latn": {
+      "percent": "٪",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SD/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SD/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SO/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SO/latn": {
+      "percent": "٪",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SS/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SS/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SY/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-SY/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-TD/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-TD/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-TN/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-TN/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-YE/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar-YE/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar/arab": {
+      "percent": "٪؜",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "ar/latn": {
+      "percent": "‎%‎",
+      "nan": "ليس رقمًا",
+      "infinity": "∞"
+    },
+    "as/beng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "as/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "asa/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ast/latn": {
+      "percent": "%",
+      "nan": "ND",
+      "infinity": "∞"
+    },
+    "az-Cyrl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "az-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "az/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ba/latn": {
+      "percent": "%",
+      "nan": "һан түгел",
+      "infinity": "∞"
+    },
+    "bal-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bas/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "be-tarask/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "be/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bem/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bez/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bgc/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bgc/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bho/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bho/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "blo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bm/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bn-IN/beng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bn-IN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bn/beng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bo-IN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bo-IN/tibt": {
+      "percent": "%",
+      "nan": "ཨང་མེན་",
+      "infinity": "∞"
+    },
+    "bo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bo/tibt": {
+      "percent": "%",
+      "nan": "ཨང་མེན་",
+      "infinity": "∞"
+    },
+    "br/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "brx/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "brx/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bs-Cyrl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bs-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bs/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bua/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-AD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-ES-valencia/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-FR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca-IT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ca/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ccp-IN/cakm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ccp-IN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ccp/cakm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ccp/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ce/latn": {
+      "percent": "%",
+      "nan": "Терхьаш дац",
+      "infinity": "∞"
+    },
+    "ceb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cgg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "chr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ckb-IR/arab": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ckb-IR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ckb/arab": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ckb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cop/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cs/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "csw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "cv/latn": {
+      "percent": "%",
+      "nan": "хисеп мар",
+      "infinity": "∞"
+    },
+    "cy/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "da-GL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "da/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dav/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-AT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-BE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-CH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-IT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-LI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de-LU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "de/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dje/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "doi/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "doi/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dsb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dua/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dyo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dz/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "dz/tibt": {
+      "percent": "%",
+      "nan": "ཨང་མད",
+      "infinity": "གྲངས་མེད"
+    },
+    "ebu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ee-TG/latn": {
+      "percent": "%",
+      "nan": "mnn",
+      "infinity": "∞"
+    },
+    "ee/latn": {
+      "percent": "%",
+      "nan": "mnn",
+      "infinity": "∞"
+    },
+    "el-CY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "el-polyton/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "el/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-001/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-150/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-AU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BB/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-BZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CX/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-CZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-DM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-EE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ER/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ES/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FJ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-FR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GB/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-GY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-HK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-HU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ID/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-IT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-JE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-JM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-JP/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-KY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-LV/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MP/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MV/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-MY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-NZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-PW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-RO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-RW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SB/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SX/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-SZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TV/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-TZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-UA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-UG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-UM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-VU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-WS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ZA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ZM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en-ZW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "en/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "eo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-419/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-AR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-BO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-BR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-BZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-CU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-DO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-EA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-EC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-GQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-GT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-HN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-IC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-MX/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-NI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-PY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-SV/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-US/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-UY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es-VE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "es/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "et/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "eu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ewo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fa-AF/arabext": {
+      "percent": "٪",
+      "nan": "ناعدد",
+      "infinity": "∞"
+    },
+    "fa-AF/latn": {
+      "percent": "%",
+      "nan": "ناعدد",
+      "infinity": "∞"
+    },
+    "fa/arabext": {
+      "percent": "٪",
+      "nan": "ناعدد",
+      "infinity": "∞"
+    },
+    "fa/latn": {
+      "percent": "%",
+      "nan": "ناعدد",
+      "infinity": "∞"
+    },
+    "ff-Adlm-BF/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-BF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-CM/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-CM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GH/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GM/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GW/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-GW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-LR/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-LR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-MR/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-MR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-NE/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-NE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-NG/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-NG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-SL/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-SL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-SN/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm-SN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm/adlm": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Adlm/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-BF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-CM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-GW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-LR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-MR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-NE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-NG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn-SL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ff/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fi/latn": {
+      "percent": "%",
+      "nan": "epäluku",
+      "infinity": "∞"
+    },
+    "fil/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fo-DK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BJ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-BL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-CM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-DJ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-DZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GP/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-GQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-HT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-KM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-LU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-ML/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-MU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-NC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-NE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-PF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-PM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-RE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-RW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-SC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-SN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-SY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-TD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-TG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-TN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-VU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-WF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr-YT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fur/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "fy/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ga-GB/latn": {
+      "percent": "%",
+      "nan": "Nuimh",
+      "infinity": "∞"
+    },
+    "ga/latn": {
+      "percent": "%",
+      "nan": "Nuimh",
+      "infinity": "∞"
+    },
+    "gaa/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gd/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gsw-FR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gsw-LI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gsw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gu/gujr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "guz/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "gv/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ha-GH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ha-NE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ha/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "haw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "he/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hi-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hi/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hi/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hr-BA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hsb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "hy/latn": {
+      "percent": "%",
+      "nan": "ՈչԹ",
+      "infinity": "∞"
+    },
+    "ia/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "id/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ie/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ig/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ii/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "is/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it-CH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it-SM/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it-VA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "it/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ja/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "jgo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "jmc/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "jv/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ka/latn": {
+      "percent": "%",
+      "nan": "არ არის რიცხვი",
+      "infinity": "∞"
+    },
+    "kab/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kam/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kbd-TR/latn": {
+      "percent": "%",
+      "nan": "бжыгъэкъым",
+      "infinity": "∞"
+    },
+    "kbd/latn": {
+      "percent": "%",
+      "nan": "бжыгъэкъым",
+      "infinity": "∞"
+    },
+    "kde/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kea/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kek/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kgp/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "khq/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ki/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kk-Arab/latn": {
+      "percent": "%",
+      "nan": "سان ەمەس",
+      "infinity": "∞"
+    },
+    "kk-Cyrl/latn": {
+      "percent": "%",
+      "nan": "сан емес",
+      "infinity": "∞"
+    },
+    "kk-KZ/latn": {
+      "percent": "%",
+      "nan": "сан емес",
+      "infinity": "∞"
+    },
+    "kk/latn": {
+      "percent": "%",
+      "nan": "сан емес",
+      "infinity": "∞"
+    },
+    "kkj/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kln/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "km/khmr": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "km/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kn/knda": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ko-CN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ko-KP/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ko/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kok-Deva/deva": {
+      "percent": "%",
+      "nan": "0/0",
+      "infinity": "∞"
+    },
+    "kok-Deva/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kok-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kok/deva": {
+      "percent": "%",
+      "nan": "0/0",
+      "infinity": "∞"
+    },
+    "kok/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks-Arab/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks-Arab/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks-Deva/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ks/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ksb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ksf/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ksh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-Latn-IQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-Latn-SY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku-TR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ku/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Deva/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Deva/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Orya/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Orya/orya": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Telu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv-Telu/telu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "kxv/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ky/latn": {
+      "percent": "%",
+      "nan": "сан эмес",
+      "infinity": "∞"
+    },
+    "lag/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lij/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lkt/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lld/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lmo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln-AO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln-CF/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln-CG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ln/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lo/laoo": {
+      "percent": "%",
+      "nan": "ບໍ່​ແມ່ນ​ໂຕ​ເລກ",
+      "infinity": "∞"
+    },
+    "lo/latn": {
+      "percent": "%",
+      "nan": "ບໍ່​ແມ່ນ​ໂຕ​ເລກ",
+      "infinity": "∞"
+    },
+    "lrc-IQ/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lrc-IQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lrc/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lrc/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lt/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "luo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "luy/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lv/latn": {
+      "percent": "%",
+      "nan": "NS",
+      "infinity": "∞"
+    },
+    "mai/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mai/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mas-TZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mas/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mer/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mfe/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mgh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mgo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mi/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mk/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ml/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ml/mlym": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mni-Beng/beng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mni-Beng/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mni/beng": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mni/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mr/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms-BN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms-ID/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms-SG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ms/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mt/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mua/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "my/latn": {
+      "percent": "%",
+      "nan": "ဂဏန်းမဟုတ်သော",
+      "infinity": "∞"
+    },
+    "my/mymr": {
+      "percent": "%",
+      "nan": "ဂဏန်းမဟုတ်သော",
+      "infinity": "∞"
+    },
+    "mzn/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "mzn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "naq/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nb-SJ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nb/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nd/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nds-NL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nds/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ne-IN/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ne-IN/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ne/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ne/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-AW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-BE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-BQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-CW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-SR/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl-SX/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nmg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nnh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "no/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nqo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nqo/nkoo": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nso/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nus/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "nyn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "oc-ES/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "oc/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "om-KE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "om/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "or/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "or/orya": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "os-RU/latn": {
+      "percent": "%",
+      "nan": "НН",
+      "infinity": "∞"
+    },
+    "os/latn": {
+      "percent": "%",
+      "nan": "НН",
+      "infinity": "∞"
+    },
+    "pa-Arab/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa-Arab/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa-Guru/guru": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa-Guru/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa/guru": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pa/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pcm/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pms/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "prg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ps-PK/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ps-PK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ps/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ps/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-AO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-CH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-CV/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-GQ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-GW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-LU/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-MO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-MZ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-PT/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-ST/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt-TL/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "pt/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "qu-BO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "qu-EC/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "qu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "quc/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "raj/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "raj/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rm/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ro-MD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ro/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rof/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ru-BY/latn": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-KG/latn": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-KZ/latn": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-MD/latn": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru-UA/latn": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "ru/latn": {
+      "percent": "%",
+      "nan": "не число",
+      "infinity": "∞"
+    },
+    "rw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "rwk/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sa/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sa/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sah/latn": {
+      "percent": "%",
+      "nan": "чыыһыла буотах",
+      "infinity": "∞"
+    },
+    "saq/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sat-Olck/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sat-Olck/olck": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sat/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sat/olck": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sbp/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sc/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "scn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd-Arab/arab": {
+      "percent": "٪؜",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd-Arab/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd-Deva/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd/arab": {
+      "percent": "٪؜",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sd/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "se-FI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "se-SE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "se/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "seh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ses/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shi-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shi-Tfng/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shi/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shn-TH/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "shn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "si/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sk/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "smn/latn": {
+      "percent": "%",
+      "nan": "epiloho",
+      "infinity": "∞"
+    },
+    "sn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "so-DJ/latn": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "so-ET/latn": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "so-KE/latn": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "so/latn": {
+      "percent": "%",
+      "nan": "MaL",
+      "infinity": "∞"
+    },
+    "sq-MK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sq-XK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sq/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl-BA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl-ME/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl-XK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Cyrl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn-BA/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn-ME/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn-XK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "st-LS/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "st/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "su-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "su/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "suz-Sunu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sv-AX/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sv-FI/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sv/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw-CD/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw-KE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw-UG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "sw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "syr-SY/latn": {
+      "percent": "%",
+      "nan": "ܠܝܬ ܡܢܝܢܐ",
+      "infinity": "∞"
+    },
+    "syr/latn": {
+      "percent": "%",
+      "nan": "ܠܝܬ ܡܢܝܢܐ",
+      "infinity": "∞"
+    },
+    "szl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-LK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-LK/tamldec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-MY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-MY/tamldec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-SG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta-SG/tamldec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ta/tamldec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "te/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "te/telu": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "teo-KE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "teo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tg/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "th/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "th/thai": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ti-ER/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ti/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tk/latn": {
+      "percent": "%",
+      "nan": "san däl",
+      "infinity": "∞"
+    },
+    "tn-BW/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "to/latn": {
+      "percent": "%",
+      "nan": "TF",
+      "infinity": "∞"
+    },
+    "tok/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tr-CY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tt/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "twq/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tyv/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "tzm/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ug/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ug/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uk/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "und/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ur-IN/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ur-IN/latn": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ur/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "ur/latn": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uz-Arab/arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uz-Arab/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "uz-Cyrl/latn": {
+      "percent": "%",
+      "nan": "ҳақиқий сон эмас",
+      "infinity": "∞"
+    },
+    "uz-Latn/latn": {
+      "percent": "%",
+      "nan": "son emas",
+      "infinity": "∞"
+    },
+    "uz/latn": {
+      "percent": "%",
+      "nan": "son emas",
+      "infinity": "∞"
+    },
+    "vai-Latn/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai-Latn/vaii": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai-Vaii/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai-Vaii/vaii": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vai/vaii": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vec/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vi/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vmw/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "vun/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "wae/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "wo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xnr/deva": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xnr/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "xog/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yav/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yi/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yo-BJ/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yo/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yrl-CO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yrl-VE/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yrl/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "yue-Hans/hanidec": {
+      "percent": "%",
+      "nan": "非数值",
+      "infinity": "∞"
+    },
+    "yue-Hans/latn": {
+      "percent": "%",
+      "nan": "非数值",
+      "infinity": "∞"
+    },
+    "yue-Hant-CN/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant-CN/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant-MO/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant-MO/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue-Hant/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "yue/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "za/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zgh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-HK/hanidec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-HK/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-MO/hanidec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-MO/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-MY/hanidec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-MY/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-SG/hanidec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans-SG/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans/hanidec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hans/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh-Hant-HK/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-HK/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-MO/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-MO/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-MY/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant-MY/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant/hanidec": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh-Hant/latn": {
+      "percent": "%",
+      "nan": "非數值",
+      "infinity": "∞"
+    },
+    "zh/hanidec": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zh/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "zu/latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    }
+  },
+  "root": {
+    "adlm": {
+      "alias": "latn"
+    },
+    "ahom": {
+      "alias": "latn"
+    },
+    "arab": {
+      "percent": "٪؜",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "arabext": {
+      "percent": "٪",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "bali": {
+      "alias": "latn"
+    },
+    "beng": {
+      "alias": "latn"
+    },
+    "bhks": {
+      "alias": "latn"
+    },
+    "brah": {
+      "alias": "latn"
+    },
+    "cakm": {
+      "alias": "latn"
+    },
+    "cham": {
+      "alias": "latn"
+    },
+    "deva": {
+      "alias": "latn"
+    },
+    "diak": {
+      "alias": "latn"
+    },
+    "fullwide": {
+      "alias": "latn"
+    },
+    "gara": {
+      "alias": "latn"
+    },
+    "gong": {
+      "alias": "latn"
+    },
+    "gonm": {
+      "alias": "latn"
+    },
+    "gujr": {
+      "alias": "latn"
+    },
+    "gukh": {
+      "alias": "latn"
+    },
+    "guru": {
+      "alias": "latn"
+    },
+    "hanidec": {
+      "alias": "latn"
+    },
+    "hmng": {
+      "alias": "latn"
+    },
+    "hmnp": {
+      "alias": "latn"
+    },
+    "java": {
+      "alias": "latn"
+    },
+    "kali": {
+      "alias": "latn"
+    },
+    "kawi": {
+      "alias": "latn"
+    },
+    "khmr": {
+      "alias": "latn"
+    },
+    "knda": {
+      "alias": "latn"
+    },
+    "krai": {
+      "alias": "latn"
+    },
+    "lana": {
+      "alias": "latn"
+    },
+    "lanatham": {
+      "alias": "latn"
+    },
+    "laoo": {
+      "alias": "latn"
+    },
+    "latn": {
+      "percent": "%",
+      "nan": "NaN",
+      "infinity": "∞"
+    },
+    "lepc": {
+      "alias": "latn"
+    },
+    "limb": {
+      "alias": "latn"
+    },
+    "mathbold": {
+      "alias": "latn"
+    },
+    "mathdbl": {
+      "alias": "latn"
+    },
+    "mathmono": {
+      "alias": "latn"
+    },
+    "mathsanb": {
+      "alias": "latn"
+    },
+    "mathsans": {
+      "alias": "latn"
+    },
+    "mlym": {
+      "alias": "latn"
+    },
+    "modi": {
+      "alias": "latn"
+    },
+    "mong": {
+      "alias": "latn"
+    },
+    "mroo": {
+      "alias": "latn"
+    },
+    "mtei": {
+      "alias": "latn"
+    },
+    "mymr": {
+      "alias": "latn"
+    },
+    "mymrepka": {
+      "alias": "latn"
+    },
+    "mymrpao": {
+      "alias": "latn"
+    },
+    "mymrshan": {
+      "alias": "latn"
+    },
+    "mymrtlng": {
+      "alias": "latn"
+    },
+    "nagm": {
+      "alias": "latn"
+    },
+    "newa": {
+      "alias": "latn"
+    },
+    "nkoo": {
+      "alias": "latn"
+    },
+    "olck": {
+      "alias": "latn"
+    },
+    "onao": {
+      "alias": "latn"
+    },
+    "orya": {
+      "alias": "latn"
+    },
+    "osma": {
+      "alias": "latn"
+    },
+    "outlined": {
+      "alias": "latn"
+    },
+    "rohg": {
+      "alias": "latn"
+    },
+    "saur": {
+      "alias": "latn"
+    },
+    "segment": {
+      "alias": "latn"
+    },
+    "shrd": {
+      "alias": "latn"
+    },
+    "sind": {
+      "alias": "latn"
+    },
+    "sinh": {
+      "alias": "latn"
+    },
+    "sora": {
+      "alias": "latn"
+    },
+    "sund": {
+      "alias": "latn"
+    },
+    "sunu": {
+      "alias": "latn"
+    },
+    "takr": {
+      "alias": "latn"
+    },
+    "talu": {
+      "alias": "latn"
+    },
+    "tamldec": {
+      "alias": "latn"
+    },
+    "telu": {
+      "alias": "latn"
+    },
+    "thai": {
+      "alias": "latn"
+    },
+    "tibt": {
+      "alias": "latn"
+    },
+    "tirh": {
+      "alias": "latn"
+    },
+    "tnsa": {
+      "alias": "latn"
+    },
+    "tols": {
+      "alias": "latn"
+    },
+    "vaii": {
+      "alias": "latn"
+    },
+    "wara": {
+      "alias": "latn"
+    },
+    "wcho": {
+      "alias": "latn"
+    }
+  },
+  "overrides": {
+    "ar/arab": {
+      "nan": "ليس رقمًا"
+    },
+    "ar/arabext": {
+      "nan": "ليس رقمًا"
+    },
+    "ast/arab": {
+      "percent": "٪"
+    },
+    "az/arab": {
+      "percent": "٪"
+    },
+    "az/arabext": {
+      "percent": "~"
+    },
+    "bo/tibt": {
+      "nan": "ཨང་མེན་"
+    },
+    "bqi/arab": {
+      "percent": "٪"
+    },
+    "ckb/arab": {
+      "percent": "٪"
+    },
+    "cv/arab": {
+      "nan": "хисеп мар"
+    },
+    "cv/arabext": {
+      "nan": "хисеп мар"
+    },
+    "dz/tibt": {
+      "nan": "ཨང་མད",
+      "infinity": "གྲངས་མེད"
+    },
+    "fa/arab": {
+      "percent": "٪",
+      "nan": "ناعدد"
+    },
+    "fa/arabext": {
+      "nan": "ناعدد"
+    },
+    "fr/arab": {
+      "percent": "٪"
+    },
+    "gd/arab": {
+      "percent": "٪"
+    },
+    "ha-NE/arab": {
+      "percent": "%"
+    },
+    "ha-NE/arabext": {
+      "percent": "%"
+    },
+    "ha/arab": {
+      "percent": "%"
+    },
+    "ha/arabext": {
+      "percent": "%"
+    },
+    "ig/arab": {
+      "percent": "٪‏"
+    },
+    "kok/deva": {
+      "nan": "0/0"
+    },
+    "ks-Deva/arab": {
+      "percent": "%"
+    },
+    "pa/arab": {
+      "percent": "%"
+    },
+    "sd-Deva/arab": {
+      "percent": "%"
+    },
+    "so/bali": {
+      "nan": "NaN"
+    },
+    "so/cham": {
+      "nan": "NaN"
+    },
+    "so/gong": {
+      "nan": "NaN"
+    },
+    "so/kali": {
+      "nan": "NaN"
+    },
+    "so/knda": {
+      "nan": "NaN"
+    },
+    "so/lana": {
+      "nan": "NaN"
+    },
+    "so/lanatham": {
+      "nan": "NaN"
+    },
+    "so/lepc": {
+      "nan": "NaN"
+    },
+    "so/limb": {
+      "nan": "NaN"
+    },
+    "so/mong": {
+      "nan": "NaN"
+    },
+    "so/mymr": {
+      "nan": "NaN"
+    },
+    "so/mymrshan": {
+      "nan": "NaN"
+    },
+    "so/sund": {
+      "nan": "NaN"
+    },
+    "so/takr": {
+      "nan": "NaN"
+    },
+    "so/talu": {
+      "nan": "NaN"
+    },
+    "so/tamldec": {
+      "nan": "NaN"
+    },
+    "so/telu": {
+      "nan": "NaN"
+    },
+    "so/thai": {
+      "nan": "NaN"
+    },
+    "so/tibt": {
+      "nan": "NaN"
+    },
+    "so/vaii": {
+      "nan": "NaN"
+    },
+    "tk/arabext": {
+      "nan": "San däl"
+    },
+    "to/arab": {
+      "nan": "TF"
+    },
+    "to/arabext": {
+      "nan": "TF"
+    },
+    "ur/arab": {
+      "percent": "٪"
+    },
+    "uz-Cyrl/arab": {
+      "nan": "ҳақиқий сон эмас"
+    },
+    "uz-Cyrl/arabext": {
+      "nan": "ҳақиқий сон эмас"
+    },
+    "uz/arabext": {
+      "nan": "son emas"
+    },
+    "zh-Hant/arab": {
+      "nan": "非數值"
+    },
+    "zh-Hant/arabext": {
+      "nan": "非數值"
+    }
+  }
+}

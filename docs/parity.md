@@ -416,7 +416,7 @@ component to verified parity.
 | navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
-| progress | in_progress | src/progress.rs | 35 | 142 |
+| progress | in_progress | src/progress.rs | 44 | 179 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
@@ -1297,3 +1297,13 @@ on the shared native Motion runtime. Four actual native/browser profiles at five
 stay immediate and stable. See [native transitions](progress-transition.md) for root causes, tests
 and the remaining property, Intl, paint/hit order, platform AT and DPR/raster gates. Progress remains
 `in_progress`, and the full registry still has five verified components.
+
+## Progress default locale checkpoint
+
+The source-default percent branch now uses the root's locale and preserves raw readings, null,
+negative zero, affix placement and live owner/subscription identity. All 47,863 independent
+CLDR expectations pass; the untouched browser helper separately records version-dependent
+locale-data differences. Four actual native/browser profiles match 384 boxes, 256 text fields
+and 384 solid track samples. See [locale formatting](progress-locale.md). Full explicit Intl
+options and the remaining paint, platform AT and raster gates remain open; Progress is still
+in_progress and the registry remains 64 components / five verified.

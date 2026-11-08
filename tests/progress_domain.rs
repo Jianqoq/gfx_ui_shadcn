@@ -60,7 +60,11 @@ fn authored_progress_domains_match_official_readings_without_native_range_valida
         same(Some(reading.max), number(&row["max"]), id);
         same(reading.percent, number(&row["percent"]), id);
         assert_eq!(reading.status, status(&row["status"]), "{id}");
-        assert_eq!(reading.formatted(), row["text"].as_str().unwrap(), "{id}");
+        assert_eq!(
+            reading.formatted(&"en-US".into()).unwrap(),
+            row["text"].as_str().unwrap(),
+            "{id}"
+        );
     }
 }
 #[test]

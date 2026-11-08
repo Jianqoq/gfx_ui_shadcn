@@ -1,0 +1,11 @@
+{
+  "profiles": 4,
+  "frames_per_profile": 4,
+  "locales": 8,
+  "boxes": 384,
+  "text_pairs": 256,
+  "solid_samples": 384,
+  "max_box_delta": 0,
+  "status": "in_progress",
+  "scope": "Default locale formatting, raw inputs, Value render callbacks and stable owners. Explicit Intl options, platform AT and text/DPR raster gates remain."
+}

@@ -374,3 +374,26 @@ ignores), the compiled/running copied-source consumer, formatting, strict worksp
 Release Clippy, documentation tests and 23 evidence-tool tests. Eight actual final-Git native
 windows produce 180 animation boxes / 540 exact samples plus 120 border boxes / 120 exact samples.
 The exact component revision is sent once published, preserving the App HOLD.
+
+## App native-transition acknowledgement and Progress locale — 2026-11-08
+
+The App recorded component 53219f474fd00f79671f9f7a74898a50182ef31e with renderer
+e4463f6d394f98db6dd366fdf0285e6641169287, Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733 and Motion
+ed9807a0d35ecf6eb7270b73649fed67b7fce72f. Its documentation-only App/main commit
+bf30091b992b158d4de095e2e53b8931c3ba683c continues HOLD and leaves accepted dependencies,
+manifests, all three locks and the verified executable unchanged.
+
+The isolated codex/progress-intl-fidelity candidate keeps those exact dependency pins. Root
+accepts NumberLocale. ProgressReading::formatted now requires &NumberLocale and returns Result;
+callers migrate from an implicit English string to an explicit locale and error handling. This
+implements only the source-default percent branch; explicit Intl options remain open. No App
+manifest, lock or main change is made here. The final verified component revision and results
+are sent once published, preserving the App's integration authority and HOLD.
+
+The final locale candidate passes 1,244 Release tests in 119 library/integration suites (five
+original ignores), its compiled/running source-copy consumer, formatting, strict workspace/all-target
+Release Clippy, zero doc-test cases and 23 evidence-tool tests. Four actual final-source windows
+match 384 boxes, 256 text fields and 384 solid samples. All 47,863 independent CLDR expectations
+pass; browser data-version differences remain separately recorded. The component remains
+in_progress and the App HOLD is unchanged.

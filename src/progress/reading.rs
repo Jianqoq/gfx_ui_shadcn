@@ -60,13 +60,12 @@ impl ProgressReading {
             },
         }
     }
-    pub fn formatted(self) -> String {
+    pub fn formatted(self, locale: &crate::number_format::NumberLocale) -> anyhow::Result<String> {
         match self.value {
-            None => String::new(),
-            Some(v) if v.is_nan() => "NaN%".into(),
-            Some(f64::INFINITY) => "∞%".into(),
-            Some(f64::NEG_INFINITY) => "-∞%".into(),
-            Some(v) => format!("{:.0}%", v.round()),
+            None => Ok(String::new()),
+            Some(value) => Ok(
+                crate::number_format::DefaultPercentFormatter::new(locale)?.format(value / 100.)
+            ),
         }
     }
     pub(super) fn aria_value_text(self, formatted: &str) -> String {

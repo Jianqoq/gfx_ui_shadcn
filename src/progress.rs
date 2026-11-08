@@ -1,9 +1,11 @@
 //! Native Progress parts, using real logical ancestry and caller-authored content.
 mod context;
+mod format;
 mod part;
 mod reading;
 mod skin;
 mod value;
+pub use crate::number_format::NumberLocale;
 use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -51,6 +53,7 @@ pub struct ProgressProps<'a> {
     pub accessible_name: Option<&'a str>,
     pub min: f64,
     pub max: f64,
+    pub locale: NumberLocale,
     pub formatter: Option<ProgressFormatter>,
     pub aria_formatter: Option<ProgressAriaFormatter>,
     pub value_text: Option<&'a str>,
@@ -61,6 +64,7 @@ impl Default for ProgressProps<'_> {
             accessible_name: None,
             min: 0.,
             max: 100.,
+            locale: NumberLocale::default(),
             formatter: None,
             aria_formatter: None,
             value_text: None,

@@ -68,3 +68,10 @@ and [ECMA-402 locale validation](https://tc39.es/ecma402/#sec-isstructurallyvali
 Explicit Intl options (currency, percent, unit, notation, digit/sign/rounding policies), custom
 aria-valuetext callbacks and all Number Field integration still need their own implementation and
 acceptance. This default decimal seam does not complete the Slider component.
+
+## Progress default percent extension
+
+[Progress locale formatting](progress-locale.md) extends the official ICU/CLDR foundation with
+source-default percent patterns and localized nonfinite symbols. The shared finite shortest-decimal
+conversion retains the existing decimal formatter's behavior. The percent extension does not
+implement the full explicit Intl option bag and does not change the native custom formatter hook.

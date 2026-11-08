@@ -57,7 +57,7 @@ fn official_progress_readings_preserve_raw_values_and_separate_fill_percentage()
         };
         assert_eq!(reading.status, status, "{id}");
         if let Some(text) = row["text"].as_str() {
-            assert_eq!(reading.formatted(), text, "{id}");
+            assert_eq!(reading.formatted(&"en-US".into()).unwrap(), text, "{id}");
         }
     }
 }

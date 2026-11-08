@@ -1,0 +1,3192 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js": "0a6cd57d4ca5d0ce3a1e37fe4c4cce42728650706985fd88c43ecb9e997596b8",
+    "reference/node_modules/@base-ui/react/progress/value/ProgressValue.js": "2f367a6e6787d958368220bd637f2e5ce28cf7a3f84259082c7a2b9dc8fb53b2",
+    "reference/progress-locale.tsx": "03dd999ffd5a62ea116c83ed09378119f3be9b7c30a334eca91970e61376bb6f",
+    "reference/progress-locale.html": "39b05fef2b76669b3eac6465e3bb11f5c56308c4f07ec28ca87d6a253411a6ee",
+    "reference/capture-progress-locale-view.mjs": "b7e7aa64cfb9423eba38e6e80912cf644acfcb405bbfab16725b2cda3e8a039a",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "40934a0000000000",
+              "text": "1.235 %",
+              "value_text": "1.235 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "40934a0000000000",
+              "text": "1 235 %",
+              "value_text": "1 235 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "40934a0000000000",
+              "text": "%1.235",
+              "value_text": "%1.235",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "40934a0000000000",
+              "text": "١٬٢٣٥٪؜",
+              "value_text": "١٬٢٣٥٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "40934a0000000000",
+              "text": "۱٬۲۳۵٪",
+              "value_text": "۱٬۲۳۵٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "8000000000000000",
+              "text": "-%0",
+              "value_text": "-%0",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "8000000000000000",
+              "text": "؜-٠٪؜",
+              "value_text": "؜-٠٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "8000000000000000",
+              "text": "‎−۰٪",
+              "value_text": "‎−۰٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "infinity",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "7ff0000000000000",
+              "text": "%∞",
+              "value_text": "%∞",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "7ff0000000000000",
+              "text": "∞٪؜",
+              "value_text": "∞٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "7ff0000000000000",
+              "text": "∞٪",
+              "value_text": "∞٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "40934a0000000000",
+              "text": "1.235 %",
+              "value_text": "1.235 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "40934a0000000000",
+              "text": "1 235 %",
+              "value_text": "1 235 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "40934a0000000000",
+              "text": "%1.235",
+              "value_text": "%1.235",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "40934a0000000000",
+              "text": "١٬٢٣٥٪؜",
+              "value_text": "١٬٢٣٥٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "40934a0000000000",
+              "text": "۱٬۲۳۵٪",
+              "value_text": "۱٬۲۳۵٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "8000000000000000",
+              "text": "-%0",
+              "value_text": "-%0",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "8000000000000000",
+              "text": "؜-٠٪؜",
+              "value_text": "؜-٠٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "8000000000000000",
+              "text": "‎−۰٪",
+              "value_text": "‎−۰٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "infinity",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "7ff0000000000000",
+              "text": "%∞",
+              "value_text": "%∞",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "7ff0000000000000",
+              "text": "∞٪؜",
+              "value_text": "∞٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "7ff0000000000000",
+              "text": "∞٪",
+              "value_text": "∞٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "40934a0000000000",
+              "text": "1.235 %",
+              "value_text": "1.235 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "40934a0000000000",
+              "text": "1 235 %",
+              "value_text": "1 235 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "40934a0000000000",
+              "text": "%1.235",
+              "value_text": "%1.235",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "40934a0000000000",
+              "text": "١٬٢٣٥٪؜",
+              "value_text": "١٬٢٣٥٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "40934a0000000000",
+              "text": "۱٬۲۳۵٪",
+              "value_text": "۱٬۲۳۵٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "8000000000000000",
+              "text": "-%0",
+              "value_text": "-%0",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "8000000000000000",
+              "text": "؜-٠٪؜",
+              "value_text": "؜-٠٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "8000000000000000",
+              "text": "‎−۰٪",
+              "value_text": "‎−۰٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "infinity",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "7ff0000000000000",
+              "text": "%∞",
+              "value_text": "%∞",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "7ff0000000000000",
+              "text": "∞٪؜",
+              "value_text": "∞٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "7ff0000000000000",
+              "text": "∞٪",
+              "value_text": "∞٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "40934a0000000000",
+              "text": "1.235 %",
+              "value_text": "1.235 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "40934a0000000000",
+              "text": "1 235 %",
+              "value_text": "1 235 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "40934a0000000000",
+              "text": "%1.235",
+              "value_text": "%1.235",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "40934a0000000000",
+              "text": "١٬٢٣٥٪؜",
+              "value_text": "١٬٢٣٥٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "40934a0000000000",
+              "text": "۱٬۲۳۵٪",
+              "value_text": "۱٬۲۳۵٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "40934a0000000000",
+              "text": "1,235%",
+              "value_text": "1,235%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "8000000000000000",
+              "text": "-0 %",
+              "value_text": "-0 %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "8000000000000000",
+              "text": "-%0",
+              "value_text": "-%0",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "8000000000000000",
+              "text": "؜-٠٪؜",
+              "value_text": "؜-٠٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "8000000000000000",
+              "text": "‎−۰٪",
+              "value_text": "‎−۰٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "8000000000000000",
+              "text": "-0%",
+              "value_text": "-0%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "infinity",
+          "rows": [
+            {
+              "locale": "en-US",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "de-DE",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fr-FR",
+              "bits": "7ff0000000000000",
+              "text": "∞ %",
+              "value_text": "∞ %",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "tr",
+              "bits": "7ff0000000000000",
+              "text": "%∞",
+              "value_text": "%∞",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "so",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "ar-EG",
+              "bits": "7ff0000000000000",
+              "text": "∞٪؜",
+              "value_text": "∞٪؜",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "fa",
+              "bits": "7ff0000000000000",
+              "text": "∞٪",
+              "value_text": "∞٪",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "locale": "hi-IN",
+              "bits": "7ff0000000000000",
+              "text": "∞%",
+              "value_text": "∞%",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -196,7 +196,7 @@ fn removing_a_retained_root_cancels_inputs_and_theme_observers() {
             ProgressProps {
                 formatter: Some(Rc::new(move |value| {
                     count.set(count.get() + 1);
-                    value.formatted()
+                    value.formatted(&"en-US".into()).unwrap()
                 })),
                 ..Default::default()
             },

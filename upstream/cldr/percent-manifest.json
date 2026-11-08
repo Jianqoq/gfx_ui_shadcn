@@ -1,0 +1,9 @@
+{
+  "version": "49.0.0",
+  "commit": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+  "source_archive_sha256": "b40d8a6dc156a1538cf217184d399756f70727cea02ca9a9a99761df353c9156",
+  "numbers_integrity": "sha512-8Ww1u18Sbl7h8UA1tJ7pKFuzV4wKLYHk20wRJE8wewNKS0Ex83DoYawoIrLfzTGWjUt41rjrBRJv9TC3THiznA==",
+  "subset_sha256": "09f44ec7ebdb5e375d685e438f55802e905b15521aa19d0633ff0b73227a49be",
+  "generator_sha256": "041482924b98734a57d6477fa2ee336bfb0a246a86527ffeb9dbad4c838c54ce",
+  "generated_sha256": "a1802bdd1bf162e139236a6178ab5a160f04a899af1533a42344fc727b1d3100"
+}

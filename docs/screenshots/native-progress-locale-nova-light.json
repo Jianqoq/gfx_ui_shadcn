@@ -1,0 +1,822 @@
+[
+  {
+    "phase": "initial",
+    "rows": [
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "locale": "en-US",
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "1,235%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "1,235%"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "locale": "de-DE",
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "1.235 %",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "1.235 %"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "locale": "fr-FR",
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "1 235 %",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "1 235 %"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "locale": "tr",
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "%1.235",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "%1.235"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "locale": "so",
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "1,235%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "1,235%"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "locale": "ar-EG",
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "١٬٢٣٥٪؜",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "١٬٢٣٥٪؜"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "locale": "fa",
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "۱٬۲۳۵٪",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "۱٬۲۳۵٪"
+      },
+      {
+        "bits": "40934a0000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "locale": "hi-IN",
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "1,235%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "1,235%"
+      }
+    ]
+  },
+  {
+    "phase": "negative-zero",
+    "rows": [
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "locale": "en-US",
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "-0%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "-0%"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "locale": "de-DE",
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "-0 %",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "-0 %"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "locale": "fr-FR",
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "-0 %",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "-0 %"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "locale": "tr",
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "-%0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "-%0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "locale": "so",
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "-0%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "-0%"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "locale": "ar-EG",
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "؜-٠٪؜",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "؜-٠٪؜"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "locale": "fa",
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "‎−۰٪",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "‎−۰٪"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "locale": "hi-IN",
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "-0%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "-0%"
+      }
+    ]
+  },
+  {
+    "phase": "indeterminate",
+    "rows": [
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "locale": "en-US",
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "locale": "de-DE",
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "locale": "fr-FR",
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "locale": "tr",
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "locale": "so",
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "locale": "ar-EG",
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "locale": "fa",
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "locale": "hi-IN",
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      }
+    ]
+  },
+  {
+    "phase": "infinity",
+    "rows": [
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "locale": "en-US",
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "∞%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "∞%"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "locale": "de-DE",
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "∞ %",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "∞ %"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "locale": "fr-FR",
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "∞ %",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "∞ %"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "locale": "tr",
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "%∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "%∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "locale": "so",
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "∞%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "∞%"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "locale": "ar-EG",
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "∞٪؜",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "∞٪؜"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "locale": "fa",
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "∞٪",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "∞٪"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "locale": "hi-IN",
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "∞%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "∞%"
+      }
+    ]
+  }
+]
