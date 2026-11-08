@@ -83,3 +83,9 @@ special-symbol data between native defaults and explicit decimal/percent policie
 fraction/significant bounds, priority, increments and signed zero retain their standard semantics.
 Currency/unit styles, alternate notation and complete Intl integration remain open; browser data
 and numeric differences are recorded separately from independent mathematical/data correctness.
+
+## Standard currency follow-up
+
+[Currency formatting](number-currency.md) adds official patterns, symbols, names and currency
+fraction defaults around the same once-rounded Decimal. It retains full resolved identity and
+separator semantics without maintaining an ICU fork. Full Intl and browser fidelity remain open.

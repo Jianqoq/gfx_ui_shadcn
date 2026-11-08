@@ -49,8 +49,8 @@ impl NumberFormatter {
                     .set(key!("nu"), system.parse()?);
             }
         }
-        let precision = Precision::new(options)?;
-        let provider = NumberProvider::new(options.style, options.use_grouping);
+        let currency = super::currency::Spec::resolve(options)?;
+        let provider = NumberProvider::new(options.style, options.use_grouping, currency);
         let grouping = match options.use_grouping {
             NumberGrouping::Auto | NumberGrouping::Always => GroupingStrategy::Auto,
             NumberGrouping::Never => GroupingStrategy::Never,
@@ -58,6 +58,19 @@ impl NumberFormatter {
         };
         let inner = DecimalFormatter::try_new_unstable(&provider, locale.into(), grouping.into())?;
         let prepared = provider.finish()?;
+        let defaults = match options.style {
+            NumberStyle::Decimal => (0, 3),
+            NumberStyle::Percent => (0, 0),
+            NumberStyle::Currency => {
+                let digits = prepared
+                    .currency
+                    .as_ref()
+                    .expect("prepared currency style")
+                    .digits;
+                (digits, digits)
+            }
+        };
+        let precision = Precision::new(options, defaults)?;
         Ok(Self {
             inner,
             prepared,
@@ -67,22 +80,33 @@ impl NumberFormatter {
         })
     }
     pub fn format(&self, value: f64) -> String {
-        let (number, zero) = if value.is_nan() {
-            (self.prepared.nan.to_owned(), true)
-        } else if value.is_infinite() {
-            (self.prepared.infinity.to_owned(), false)
-        } else {
+        let rounded = value.is_finite().then(|| {
             let mut number = decimal(value);
             if self.style == NumberStyle::Percent {
                 number.multiply_pow10(2);
             }
             let mut number = self.precision.round(number);
-            let zero = number.absolute.is_zero();
             number.sign = Sign::None;
-            (self.inner.format_to_string(&number), zero)
-        };
+            number
+        });
+        let zero = rounded
+            .as_ref()
+            .map_or(value.is_nan(), |number| number.absolute.is_zero());
+        let number = rounded.as_ref().map_or_else(
+            || {
+                if value.is_nan() {
+                    self.prepared.nan.to_owned()
+                } else {
+                    self.prepared.infinity.to_owned()
+                }
+            },
+            |number| self.inner.format_to_string(number),
+        );
         // NaN is unsigned; ExceptZero also leaves it unsigned. Always still emits +NaN.
         let sign = sign(self.sign, value.is_sign_negative() && !value.is_nan(), zero);
-        self.prepared.decorate(&number, sign)
+        self.prepared.currency.as_ref().map_or_else(
+            || self.prepared.decorate(&number, sign),
+            |currency| currency.format(&number, rounded.as_ref(), sign, &self.prepared),
+        )
     }
 }

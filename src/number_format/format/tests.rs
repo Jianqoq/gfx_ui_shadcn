@@ -9,7 +9,25 @@ fn options(value: &serde_json::Value) -> NumberFormatOptions {
                 result.style = match value.as_str().unwrap() {
                     "decimal" => NumberStyle::Decimal,
                     "percent" => NumberStyle::Percent,
+                    "currency" => NumberStyle::Currency,
                     _ => panic!("unimplemented style in oracle"),
+                }
+            }
+            "currency" => result.currency = Some(value.as_str().unwrap().into()),
+            "currencyDisplay" => {
+                result.currency_display = match value.as_str().unwrap() {
+                    "symbol" => NumberCurrencyDisplay::Symbol,
+                    "narrowSymbol" => NumberCurrencyDisplay::NarrowSymbol,
+                    "code" => NumberCurrencyDisplay::Code,
+                    "name" => NumberCurrencyDisplay::Name,
+                    _ => panic!("currency display"),
+                }
+            }
+            "currencySign" => {
+                result.currency_sign = match value.as_str().unwrap() {
+                    "standard" => NumberCurrencySign::Standard,
+                    "accounting" => NumberCurrencySign::Accounting,
+                    _ => panic!("currency sign"),
                 }
             }
             "numberingSystem" => result.numbering_system = Some(value.as_str().unwrap().into()),
@@ -206,4 +224,122 @@ fn explicit_number_options_oracle_keeps_the_official_helper_and_capture_pinned()
             }
         }
     }
+}
+
+#[test]
+fn currency_options_match_independent_decimal_and_cldr_data() {
+    let browser: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/number-currency-browser.json"
+    ))
+    .unwrap();
+    let independent: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/number-currency-cldr.json"
+    ))
+    .unwrap();
+    let mut failures = Vec::new();
+    let mut differences = 0;
+    let mut native_differences = 0;
+    let mut checked = 0;
+    for (row, expected) in browser["reports"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .zip(independent["reports"].as_array().unwrap())
+    {
+        let formatter = NumberFormatter::new(
+            &row["locale"].as_str().unwrap().into(),
+            &options(&row["options"]),
+        );
+        for ((input, expected), source) in browser["input_bits"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .zip(expected["values"].as_array().unwrap())
+            .zip(row["values"].as_array().unwrap())
+        {
+            checked += 1;
+            differences += usize::from(expected != source);
+            if input.is_null() {
+                assert_eq!(expected, "");
+                assert_eq!(source, "");
+                continue;
+            }
+            if expected.is_object() {
+                assert_eq!(expected, source);
+                assert!(formatter.is_err(), "{row:?}");
+                continue;
+            }
+            let value = f64::from_bits(u64::from_str_radix(input.as_str().unwrap(), 16).unwrap());
+            let actual = formatter.as_ref().map(|formatter| formatter.format(value));
+            native_differences +=
+                usize::from(actual.as_ref().ok().map(String::as_str) != source.as_str());
+            if actual.as_ref().ok().map(String::as_str) != expected.as_str() {
+                failures.push(format!(
+                    "{} {:?}/{value:?}: {actual:?} != {expected:?}",
+                    row["locale"], row["options"]
+                ));
+            }
+        }
+    }
+    assert_eq!(checked, 91_908);
+    assert!(
+        failures.is_empty(),
+        "{} independent differences; first: {:?}",
+        failures.len(),
+        &failures[..failures.len().min(20)]
+    );
+    assert_eq!(native_differences, differences);
+}
+
+#[test]
+fn currency_oracles_and_official_data_keep_their_frozen_provenance() {
+    use sha2::{Digest, Sha256};
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let browser: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/number-currency-browser.json"
+    ))
+    .unwrap();
+    for (path, expected) in browser["sources"].as_object().unwrap() {
+        assert_eq!(
+            format!(
+                "{:x}",
+                Sha256::digest(std::fs::read(root.join(path)).unwrap())
+            ),
+            expected.as_str().unwrap(),
+            "{path}"
+        );
+    }
+    let independent: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../tests/fixtures/number-currency-cldr.json"
+    ))
+    .unwrap();
+    for (key, path) in [
+        (
+            "browser_sha256",
+            "tests/fixtures/number-currency-browser.json",
+        ),
+        ("generator_sha256", "tools/generate_cldr_currency.py"),
+        ("loader_sha256", "tools/cldr_oracle.py"),
+        ("numeric_sha256", "tools/generate_cldr_number_options.py"),
+    ] {
+        assert_eq!(
+            format!(
+                "{:x}",
+                Sha256::digest(std::fs::read(root.join(path)).unwrap())
+            ),
+            independent[key].as_str().unwrap(),
+            "{path}"
+        );
+    }
+    let receipt: serde_json::Value =
+        serde_json::from_str(include_str!("../../../upstream/cldr/currency-data.json")).unwrap();
+    let bytes = include_bytes!("../../../assets/number-currency.postcard");
+    assert_eq!(bytes.len(), receipt["bytes"].as_u64().unwrap() as usize);
+    assert_eq!(
+        format!("{:x}", Sha256::digest(bytes)),
+        receipt["sha256"].as_str().unwrap()
+    );
+    assert_eq!(receipt["official_datagen"], "icu4x-datagen 2.4.0");
+    assert_eq!(receipt["icu_experimental"], "0.7.0");
+    assert_eq!(receipt["attribute_filters"], serde_json::json!([]));
 }

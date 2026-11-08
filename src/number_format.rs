@@ -1,7 +1,9 @@
 //! Shared native number formatting. Raw control values never pass through formatted text.
 use fixed_decimal::{Decimal, Sign};
+mod currency;
 mod data;
 mod format;
+mod grouping;
 mod locale;
 mod options;
 mod percent;

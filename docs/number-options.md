@@ -85,3 +85,10 @@ Release Clippy, zero doc-test cases and 23 evidence-tool tests. Both data checks
 checked-in outputs. The final-source native windows retain all 384 boxes, 256 text fields and
 384 solid samples exactly. Source, executable and capture hashes are in
 screenshots/progress-options-native.json. These results do not close the documented remaining gates.
+
+## Currency follow-up
+
+Standard currency style is now implemented in the [currency checkpoint](number-currency.md).
+It reuses the exact numeric core and preserves explicit precision, full CLDR identity rules and
+numbering-system-safe separator overrides. Units, alternate notation, explicit locale matcher
+and the documented complete-browser/paint/AT/raster gates remain open.

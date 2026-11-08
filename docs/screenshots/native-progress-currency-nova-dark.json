@@ -1,0 +1,822 @@
+[
+  {
+    "phase": "initial",
+    "rows": [
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "USD",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "$12.50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "$12.50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "￥13",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "￥13"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "KWD code",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "KWD 12.500",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "KWD 12.500"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Name",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "13 US dollars",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "13 US dollars"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Accounting",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "$12.50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "$12.50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "ML code",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "USD 12.50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "USD 12.50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Narrow CAD",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "$12.50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "$12.50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "$12.5",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "$12.5"
+      }
+    ]
+  },
+  {
+    "phase": "negative",
+    "rows": [
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "USD",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "-$1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "-$1.25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "-￥1",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "-￥1"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "KWD code",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "-KWD 1.250",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "-KWD 1.250"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Name",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "-1 US dollar",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "-1 US dollar"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Accounting",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "($1.25)",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "($1.25)"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "ML code",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "-USD 1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "-USD 1.25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Narrow CAD",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "-$1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "-$1.25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "-$1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "-$1.25"
+      }
+    ]
+  },
+  {
+    "phase": "indeterminate",
+    "rows": [
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "USD",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "KWD code",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Name",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Accounting",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "ML code",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Narrow CAD",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      }
+    ]
+  },
+  {
+    "phase": "large",
+    "rows": [
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "USD",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "$1,234,567.89",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "$1,234,567.89"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "￥1,234,568",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "￥1,234,568"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "KWD code",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "KWD 1,234,567.890",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "KWD 1,234,567.890"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Name",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "1,234,568 US dollars",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "1,234,568 US dollars"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Accounting",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "$1,234,567.89",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "$1,234,567.89"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "ML code",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "USD 1,234,567.89",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "USD 1,234,567.89"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Narrow CAD",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "$1,234,567.89",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "$1,234,567.89"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "$1,230,000",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "$1,230,000"
+      }
+    ]
+  }
+]

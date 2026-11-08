@@ -39,6 +39,7 @@ pub(super) struct SpecialOverride {
 }
 #[derive(Debug)]
 pub(super) struct Prepared {
+    pub currency: Option<super::currency::Currency>,
     positive: (String, String),
     negative: (String, String),
     plus: (String, String),
@@ -133,13 +134,19 @@ fn pattern(locales: &[DataLocale], system: &str) -> Result<&'static Pattern, Dat
 pub(super) struct NumberProvider {
     style: NumberStyle,
     grouping: NumberGrouping,
+    currency: Option<super::currency::Spec>,
     prepared: RefCell<Option<Prepared>>,
 }
 impl NumberProvider {
-    pub fn new(style: NumberStyle, grouping: NumberGrouping) -> Self {
+    pub fn new(
+        style: NumberStyle,
+        grouping: NumberGrouping,
+        currency: Option<super::currency::Spec>,
+    ) -> Self {
         Self {
             style,
             grouping,
+            currency,
             prepared: RefCell::new(None),
         }
     }
@@ -156,7 +163,12 @@ impl DataProvider<DecimalDigitsV1> for NumberProvider {
 }
 impl DataProvider<DecimalSymbolsV1> for NumberProvider {
     fn load(&self, request: DataRequest) -> Result<DataResponse<DecimalSymbolsV1>, DataError> {
-        let mut response: DataResponse<DecimalSymbolsV1> = SymbolsProvider.load(request)?;
+        // Currency separators are universal overrides. Apply only the authored fields
+        // to the accepted numbering system; sparse ICU payloads omit default-system attributes.
+        let overrides = self
+            .currency
+            .and_then(|currency| currency.separators(request.id.locale));
+        let mut response = SymbolsProvider.with_separators(request, overrides)?;
         let symbols = response.payload.get();
         let locales = ancestry(request.id.locale);
         let special = specials(&locales, symbols.numsys())?;
@@ -171,7 +183,14 @@ impl DataProvider<DecimalSymbolsV1> for NumberProvider {
             symbols.plus_sign_suffix()
         );
         let mut grouping = symbols.grouping_sizes;
-        let prepared = if self.style == NumberStyle::Percent {
+        if let Some((primary, secondary)) = self
+            .currency
+            .and_then(|currency| currency.grouping(request.id.locale, symbols.numsys()))
+        {
+            grouping.primary = primary;
+            grouping.secondary = secondary;
+        }
+        let mut prepared = if self.style == NumberStyle::Percent {
             let pattern = pattern(&locales, symbols.numsys())?;
             grouping.primary = pattern.primary;
             grouping.secondary = pattern.secondary;
@@ -187,6 +206,7 @@ impl DataProvider<DecimalSymbolsV1> for NumberProvider {
                 result
             };
             Prepared {
+                currency: None,
                 positive: (
                     expand(pattern.positive.0, &minus),
                     expand(pattern.positive.1, &minus),
@@ -204,6 +224,7 @@ impl DataProvider<DecimalSymbolsV1> for NumberProvider {
             }
         } else {
             Prepared {
+                currency: None,
                 positive: (String::new(), String::new()),
                 negative: (minus, String::new()),
                 plus: (plus, String::new()),
@@ -211,6 +232,10 @@ impl DataProvider<DecimalSymbolsV1> for NumberProvider {
                 infinity: special.infinity,
             }
         };
+        prepared.currency = self
+            .currency
+            .map(|spec| super::currency::Currency::new(spec, request.id.locale, symbols.numsys()))
+            .transpose()?;
         if self.grouping == NumberGrouping::Always {
             grouping.min_grouping = 1;
         }

@@ -5,7 +5,23 @@ pub enum NumberStyle {
     #[default]
     Decimal,
     Percent,
+    Currency,
 }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NumberCurrencyDisplay {
+    #[default]
+    Symbol,
+    NarrowSymbol,
+    Code,
+    Name,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NumberCurrencySign {
+    #[default]
+    Standard,
+    Accounting,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum NumberGrouping {
     #[default]
@@ -52,6 +68,9 @@ pub enum NumberTrailingZeroDisplay {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NumberFormatOptions {
     pub style: NumberStyle,
+    pub currency: Option<String>,
+    pub currency_display: NumberCurrencyDisplay,
+    pub currency_sign: NumberCurrencySign,
     pub numbering_system: Option<String>,
     pub use_grouping: NumberGrouping,
     pub sign_display: NumberSignDisplay,
@@ -69,6 +88,9 @@ impl Default for NumberFormatOptions {
     fn default() -> Self {
         Self {
             style: NumberStyle::Decimal,
+            currency: None,
+            currency_display: NumberCurrencyDisplay::Symbol,
+            currency_sign: NumberCurrencySign::Standard,
             numbering_system: None,
             use_grouping: NumberGrouping::Auto,
             sign_display: NumberSignDisplay::Auto,

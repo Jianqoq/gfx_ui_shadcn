@@ -21,6 +21,9 @@ unicode-segmentation = "1.12"
 unicode-properties = "0.1.4"
 ryu-js = "1.0.3"
 icu_collator = { version = "=2.4.0", default-features = false, features = ["serde"] }
+icu_experimental = { version = "=0.7.0", default-features = false, features = ["serde"] }
+icu_plurals = { version = "=2.4.0", default-features = false, features = ["serde"] }
+writeable = "=0.6.4"
 icu_decimal = { version = "=2.4.0", default-features = false, features = ["alloc"] }
 icu_provider = { version = "=2.4.0", default-features = false }
 fixed_decimal = "=0.7.3"

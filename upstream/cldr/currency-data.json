@@ -1,0 +1,24 @@
+{
+  "official_datagen": "icu4x-datagen 2.4.0",
+  "features": [
+    "unstable"
+  ],
+  "icu_experimental": "0.7.0",
+  "cldr": "49.0.0",
+  "icuexport": "release-79.1rc",
+  "unicode": "18.0.0",
+  "locales": "full",
+  "attribute_filters": [],
+  "markers": [
+    "CurrencyEssentialsV1",
+    "CurrencySymbolsV1",
+    "CurrencyExtendedDataV1",
+    "CurrencyPatternsDataV1",
+    "CurrencyPatternsNoCurrencyV1",
+    "CurrencyFractionsV1",
+    "PluralsCardinalV1"
+  ],
+  "asset": "assets/number-currency.postcard",
+  "bytes": 2971833,
+  "sha256": "8a66ab8fe12a684699cc4e5a3795fda5847f0f8825d68ddfdf39998b98b737b7"
+}

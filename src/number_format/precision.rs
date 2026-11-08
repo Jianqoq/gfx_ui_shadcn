@@ -1,7 +1,7 @@
 //! ECMA-402 digit resolution and rounding on exact shortest-decimal inputs.
 use super::{
     NumberFormatOptions, NumberRoundingMode as Mode, NumberRoundingPriority as Priority,
-    NumberStyle, NumberTrailingZeroDisplay,
+    NumberTrailingZeroDisplay,
 };
 use fixed_decimal::{Decimal, RoundingIncrement, SignedRoundingMode, UnsignedRoundingMode};
 
@@ -37,7 +37,7 @@ fn bound(value: u8, min: u8, max: u8, name: &str) -> anyhow::Result<u8> {
     Ok(value)
 }
 impl Precision {
-    pub fn new(options: &NumberFormatOptions) -> anyhow::Result<Self> {
+    pub fn new(options: &NumberFormatOptions, defaults: (u8, u8)) -> anyhow::Result<Self> {
         let minimum_integer = bound(
             options.minimum_integer_digits,
             1,
@@ -72,22 +72,21 @@ impl Precision {
         let need_fraction = options.rounding_priority != Priority::Auto || !has_significant;
         let need_significant = options.rounding_priority != Priority::Auto || has_significant;
         let fraction = if need_fraction {
-            let default_max =
-                if options.style == NumberStyle::Percent || options.rounding_increment != 1 {
-                    0
-                } else {
-                    3
-                };
-            let min = options
+            let minimum = options
                 .minimum_fraction_digits
                 .map(|v| bound(v, 0, 100, "minimumFractionDigits"))
-                .transpose()?
-                .unwrap_or(0);
-            let max = options
+                .transpose()?;
+            let maximum = options
                 .maximum_fraction_digits
                 .map(|v| bound(v, 0, 100, "maximumFractionDigits"))
-                .transpose()?
-                .unwrap_or(default_max.max(min));
+                .transpose()?;
+            let default_max = if options.rounding_increment == 1 {
+                defaults.1
+            } else {
+                defaults.0
+            };
+            let min = minimum.unwrap_or_else(|| defaults.0.min(maximum.unwrap_or(100)));
+            let max = maximum.unwrap_or_else(|| default_max.max(min));
             anyhow::ensure!(
                 min <= max,
                 "minimumFractionDigits exceeds maximumFractionDigits"

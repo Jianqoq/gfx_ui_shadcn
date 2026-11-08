@@ -417,3 +417,28 @@ Clippy, zero doc-test cases and 23 evidence-tool tests. Four final-source window
 256 text fields and 384 solid samples. All 87,030 independent standard/CLDR expectations pass;
 899 browser differences remain explicit, alongside full option/style/paint/AT/raster gates.
 Progress remains in_progress and App integration remains HOLD.
+
+## App options acknowledgement and currency candidate — 2026-11-08
+
+The App acknowledged published component 6ca9eb347649f6e324a5e3482adf5d7fb1d5c8d2 and continues
+HOLD while separately preparing clickable design previews. Its accepted pins, main, manifests
+and three locks remain unchanged. The user reaffirmed permission to send verified private
+component versions/results to the App integration chat; no unverified work is sent as a candidate.
+
+The isolated codex/currency-format-fidelity branch keeps renderer
+e4463f6d394f98db6dd366fdf0285e6641169287, Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733 and Motion
+ed9807a0d35ecf6eb7270b73649fed67b7fce72f. It adds typed standard currency display/sign options,
+full resolved currency identities and numbering-system-safe separators. Units, alternate notation,
+locale matcher and recorded browser/data/paint/AT/raster gates remain open. The exact verified
+revision/results are sent once published; this does not authorize changing App dependencies.
+
+The final currency candidate passes 1,266 Release tests /122 suites (five original ignores),
+its compiled/running source-copy consumer, fmt, strict all-target Release Clippy, zero doc-test
+cases and 29 evidence-tool tests. All 91,908 independent currency expectations pass; 8,362
+browser differences remain recorded and open alongside the older standard matrix's 899.
+Four final-source windows match 384 boxes, 256 text fields and 384 solid samples exactly.
+No App main, manifest or lock is changed here. The App separately owns retirement of the
+legacy ColorPicker/Devtools/old App paths and has confirmed preserving this work. Its accepted
+pins and HOLD remain authoritative; the new library has no gfx_components dependency and this
+candidate does not add a standalone ColorPicker or Inspector provider.

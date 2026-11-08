@@ -89,3 +89,13 @@ separate reusable consumer target directory avoids waiting on the parent Cargo b
 The offline consumer compile expects the renderer's dependencies to be present in Cargo's
 cache, as they are after building the full workspace. Platform shader-tool prerequisites are
 shared with the normal renderer build.
+
+## Includes inside macro bodies
+
+Asset discovery and relocation traverse Rust token groups, including opaque macro bodies such as
+thread_local declarations. Every literal include_bytes/include_str path resolves relative to its
+original source file, must remain in bundled assets, and is then rewritten relative to the emitted
+file. String literals that merely contain macro-looking text are untouched. This fixes the
+AST-only visitor's missed nested includes, which left the copied currency provider without its
+blob. Two failed-first macro regressions cover nested binary/text includes and escape rejection;
+the existing independent source-copy consumer validates compilation and execution.

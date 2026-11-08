@@ -89,6 +89,15 @@ fn locale_policy(request: DataRequest) -> Result<(Policy, Policy), DataError> {
 
 impl DataProvider<DecimalSymbolsV1> for SymbolsProvider {
     fn load(&self, request: DataRequest) -> Result<DataResponse<DecimalSymbolsV1>, DataError> {
+        self.with_separators(request, None)
+    }
+}
+impl SymbolsProvider {
+    pub(super) fn with_separators(
+        &self,
+        request: DataRequest,
+        overrides: Option<(Option<&'static str>, Option<&'static str>)>,
+    ) -> Result<DataResponse<DecimalSymbolsV1>, DataError> {
         let (default, latin) = locale_policy(request)?;
         let requested = request.id.marker_attributes.as_str();
         let policy = if requested.is_empty() || requested == default.system {
@@ -126,27 +135,38 @@ impl DataProvider<DecimalSymbolsV1> for SymbolsProvider {
             }
             Policy { symbols, ..default }
         };
+        let system = if requested.is_empty() {
+            policy.system
+        } else {
+            requested
+        };
+        let mut grouping = policy.grouping;
+        if let Some((primary, secondary)) = super::grouping::sizes(request.id.locale, system) {
+            grouping.primary = primary;
+            grouping.secondary = secondary;
+        }
         let symbols = policy.symbols;
         let strings = DecimalSymbolStrsBuilder {
-            decimal_separator: symbols.decimal.into(),
-            grouping_separator: symbols.group.into(),
+            decimal_separator: overrides
+                .and_then(|value| value.0)
+                .unwrap_or(symbols.decimal)
+                .into(),
+            grouping_separator: overrides
+                .and_then(|value| value.1)
+                .unwrap_or(symbols.group)
+                .into(),
             plus_sign_prefix: symbols.plus.into(),
             plus_sign_suffix: "".into(),
             minus_sign_prefix: symbols.minus.into(),
             minus_sign_suffix: "".into(),
-            numsys: if requested.is_empty() {
-                policy.system
-            } else {
-                requested
-            }
-            .into(),
+            numsys: system.into(),
         }
         .build();
         Ok(DataResponse {
             metadata: Default::default(),
             payload: DataPayload::from_owned(DecimalSymbols {
                 strings,
-                grouping_sizes: policy.grouping,
+                grouping_sizes: grouping,
             }),
         })
     }

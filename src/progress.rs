@@ -6,8 +6,9 @@ mod reading;
 mod skin;
 mod value;
 pub use crate::number_format::{
-    NumberFormatOptions, NumberGrouping, NumberLocale, NumberRoundingMode, NumberRoundingPriority,
-    NumberSignDisplay, NumberStyle, NumberTrailingZeroDisplay,
+    NumberCurrencyDisplay, NumberCurrencySign, NumberFormatOptions, NumberGrouping, NumberLocale,
+    NumberRoundingMode, NumberRoundingPriority, NumberSignDisplay, NumberStyle,
+    NumberTrailingZeroDisplay,
 };
 use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{

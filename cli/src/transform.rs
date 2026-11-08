@@ -1,5 +1,6 @@
 //! Parse Rust before transforming it: retain production modules, relocate only real crate paths.
 use anyhow::{Context, Result, bail};
+mod assets;
 use proc_macro2::{Group, Ident, Span, TokenStream, TokenTree};
 use quote::{ToTokens, quote};
 use std::{
@@ -239,40 +240,6 @@ impl VisitMut for Reexports {
         visit_mut::visit_item_use_mut(self, item);
     }
 }
-struct Assets<'a> {
-    source: &'a Path,
-    target: &'a Path,
-    files: BTreeSet<String>,
-    error: Option<anyhow::Error>,
-}
-impl VisitMut for Assets<'_> {
-    fn visit_macro_mut(&mut self, node: &mut syn::Macro) {
-        if node.path.is_ident("include_bytes") || node.path.is_ident("include_str") {
-            let result = (|| -> Result<()> {
-                let value = syn::parse2::<syn::LitStr>(node.tokens.clone())
-                    .context("native asset must use a literal include path")?;
-                let original = normalize(&self.source.parent().unwrap().join(value.value()))?;
-                let asset = original
-                    .strip_prefix("assets")
-                    .context("production include must refer to a bundled asset")?;
-                let target = Path::new("assets").join(asset);
-                let emitted = relative(self.target.parent().unwrap_or(Path::new("")), &target)
-                    .to_string_lossy()
-                    .replace('\\', "/");
-                let literal = syn::LitStr::new(&emitted, value.span());
-                node.tokens = quote!(#literal);
-                self.files
-                    .insert(original.to_string_lossy().replace('\\', "/"));
-                Ok(())
-            })();
-            if let Err(error) = result {
-                self.error = Some(error);
-            }
-        } else {
-            visit_mut::visit_macro_mut(self, node);
-        }
-    }
-}
 pub fn emit(
     file: &syn::File,
     source: &Path,
@@ -281,19 +248,10 @@ pub fn emit(
 ) -> Result<(String, BTreeSet<String>)> {
     let mut file = file.clone();
     Reexports.visit_file_mut(&mut file);
-    let mut assets = Assets {
-        source,
-        target,
-        files: BTreeSet::new(),
-        error: None,
-    };
-    assets.visit_file_mut(&mut file);
-    if let Some(error) = assets.error {
-        return Err(error);
-    }
-    let tokens = relocate(file.into_token_stream(), module);
+    let (tokens, assets) = assets::relocate(file.into_token_stream(), source, target)?;
+    let tokens = relocate(tokens, module);
     let file = syn::parse2::<syn::File>(tokens).context("validate relocated Rust module")?;
-    Ok((prettyplease::unparse(&file), assets.files))
+    Ok((prettyplease::unparse(&file), assets))
 }
 #[cfg(test)]
 mod tests {
@@ -347,5 +305,35 @@ mod tests {
         .unwrap();
         assert!(s.contains("../assets/Inter.ttf"));
         assert!(a.contains("assets/Inter.ttf"));
+    }
+
+    #[test]
+    fn binary_assets_inside_thread_local_macro_bodies_are_relocated_and_installed() {
+        let file = parse(r#"thread_local! { static DATA: &'static [u8] = include_bytes!("../../../assets/table.postcard"); }"#).unwrap();
+        let (source, assets) = emit(
+            &file,
+            Path::new("src/number_format/currency/data.rs"),
+            Path::new("number_format/currency/data.rs"),
+            "ui",
+        )
+        .unwrap();
+        assert!(assets.contains("assets/table.postcard"));
+        assert!(source.contains("\"../../assets/table.postcard\""));
+    }
+    #[test]
+    fn nested_macro_assets_preserve_literal_strings_and_reject_registry_escapes() {
+        let file = parse(r#"wrapper! { { include_str!("../../../assets/license.txt") } "include_bytes!(\"fake.bin\")" }"#).unwrap();
+        let (source, assets) = emit(
+            &file,
+            Path::new("src/a/b/c.rs"),
+            Path::new("a/b/c.rs"),
+            "ui",
+        )
+        .unwrap();
+        assert_eq!(assets, ["assets/license.txt".to_owned()].into());
+        assert!(source.contains("\"../../assets/license.txt\""));
+        assert!(source.contains("fake.bin"));
+        let bad = parse(r#"wrapper! { include_str!("../../../../outside.txt") }"#).unwrap();
+        assert!(emit(&bad, Path::new("src/a/b/c.rs"), Path::new("a/b/c.rs"), "ui").is_err());
     }
 }

@@ -416,7 +416,7 @@ component to verified parity.
 | navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
-| progress | in_progress | src/progress.rs | 54 | 216 |
+| progress | in_progress | src/progress.rs | 64 | 253 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
@@ -1316,3 +1316,13 @@ browser differences remain recorded and open. Four real native/browser profiles 
 256 text fields and 384 solid samples. A failed-first width regression now retains accepted
 CSS declarations across invalid assignments and clears them on null. Full Intl options, remaining
 style/paint, platform AT and raster gates remain; the registry stays 64 components / five verified.
+
+## Progress standard currency formats
+
+[Currency formatting](number-currency.md) composes official currency data with the shared exact
+precision core. All 91,908 independent standard/CLDR expectations pass; 8,362 browser
+numeric/data differences remain recorded and open. Four actual native/browser profiles match
+384 boxes, 256 text fields and 384 solid samples. Full resolved identity metadata prevents
+sparse code records falling through to parent symbols, and field-wise separator overrides
+preserve numbering systems. Unit/notation, locale matcher and full paint/AT/raster gates
+remain open. The registry remains 64 components / five verified; App adoption stays on HOLD.
