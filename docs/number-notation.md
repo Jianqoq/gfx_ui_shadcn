@@ -76,3 +76,10 @@ and browser-data differences remain open.
 ![Actual native notation](screenshots/native-progress-notation-nova-light-initial.png)
 
 ![Pinned official browser notation](screenshots/browser-progress-notation-nova-light-initial.png)
+
+## Explicit matching follow-up
+
+The later [locale matching checkpoint](number-matching.md) adds both typed matcher options and
+fixes negotiation before data fallback. Its BestFit policy matches the pinned Chromium default;
+earlier checkpoint counts and limitations above remain historical. Remaining full-port gates
+are recorded in the newer report. App dependency adoption remains a separate HOLD decision.

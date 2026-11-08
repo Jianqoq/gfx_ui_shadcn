@@ -8,6 +8,14 @@ pub enum NumberStyle {
     Currency,
     Unit,
 }
+/// Locale negotiation strategy. Both modes use the pinned Chromium default prefix policy.
+/// BestFit is implementation-defined; no experimental browser engine flag is enabled here.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NumberLocaleMatcher {
+    Lookup,
+    #[default]
+    BestFit,
+}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum NumberCurrencyDisplay {
     #[default]
@@ -90,6 +98,7 @@ pub enum NumberCompactDisplay {
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NumberFormatOptions {
+    pub locale_matcher: NumberLocaleMatcher,
     pub style: NumberStyle,
     pub currency: Option<String>,
     pub currency_display: NumberCurrencyDisplay,
@@ -114,6 +123,7 @@ pub struct NumberFormatOptions {
 impl Default for NumberFormatOptions {
     fn default() -> Self {
         Self {
+            locale_matcher: NumberLocaleMatcher::BestFit,
             style: NumberStyle::Decimal,
             currency: None,
             currency_display: NumberCurrencyDisplay::Symbol,

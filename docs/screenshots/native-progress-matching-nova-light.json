@@ -1,0 +1,822 @@
+[
+  {
+    "phase": "initial",
+    "rows": [
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Lookup sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "12.345,67",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "12.345,67"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Best fit sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "12.345,67",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "12.345,67"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Lookup zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "12,345.67",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "12,345.67"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Best fit zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "12,345.67",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "12,345.67"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Arabic digits",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "١٢٬٣٤٥٫٦٧",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "١٢٬٣٤٥٫٦٧"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Unknown preference",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "12 345,67",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "12 345,67"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Language variant",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "12.345,67",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "12.345,67"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Transform extension",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "١٢٬٣٤٥٫٦٧",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "١٢٬٣٤٥٫٦٧"
+      }
+    ]
+  },
+  {
+    "phase": "negative-zero",
+    "rows": [
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Lookup sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "-0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "-0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Best fit sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "-0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "-0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Lookup zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "-0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "-0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Best fit zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "-0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "-0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Arabic digits",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "؜-٠",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "؜-٠"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Unknown preference",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "-0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "-0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Language variant",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "-0",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "-0"
+      },
+      {
+        "bits": "8000000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Transform extension",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "؜-٠",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "؜-٠"
+      }
+    ]
+  },
+  {
+    "phase": "indeterminate",
+    "rows": [
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Lookup sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Best fit sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Lookup zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Best fit zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Arabic digits",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Unknown preference",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Language variant",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Transform extension",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      }
+    ]
+  },
+  {
+    "phase": "infinity",
+    "rows": [
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Lookup sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Best fit sr-Arab",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Lookup zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Best fit zh-Latn",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Arabic digits",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Unknown preference",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Language variant",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "∞"
+      },
+      {
+        "bits": "7ff0000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Transform extension",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "∞",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "∞"
+      }
+    ]
+  }
+]

@@ -95,3 +95,10 @@ separator semantics without maintaining an ICU fork. Full Intl and browser fidel
 [Units](number-unit.md) and [alternate notation](number-notation.md) add shared exact plural operands,
 scientific/engineering exponents and short/long compact patterns. Their independent matrices and
 remaining browser differences are recorded separately. These checkpoints do not complete Slider.
+
+## Explicit matching follow-up
+
+The later [locale matching checkpoint](number-matching.md) adds both typed matcher options and
+fixes negotiation before data fallback. Its BestFit policy matches the pinned Chromium default;
+earlier checkpoint counts and limitations above remain historical. Remaining full-port gates
+are recorded in the newer report. App dependency adoption remains a separate HOLD decision.

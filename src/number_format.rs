@@ -5,6 +5,7 @@ mod data;
 mod format;
 mod grouping;
 mod locale;
+mod locale_data;
 mod notation;
 mod options;
 mod percent;

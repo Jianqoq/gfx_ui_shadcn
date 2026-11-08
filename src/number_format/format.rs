@@ -35,7 +35,7 @@ fn sign(mode: NumberSignDisplay, negative: bool, zero: bool) -> Sign {
 }
 impl NumberFormatter {
     pub fn new(locale: &NumberLocale, options: &NumberFormatOptions) -> anyhow::Result<Self> {
-        let mut locale = locale.resolve()?;
+        let mut locale = locale.resolve(options.locale_matcher)?;
         if let Some(system) = options.numbering_system.as_deref() {
             anyhow::ensure!(
                 system.split('-').all(|part| (3..=8).contains(&part.len())

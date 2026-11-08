@@ -5,6 +5,13 @@ pub(super) fn options(value: &serde_json::Value) -> NumberFormatOptions {
     let mut result = NumberFormatOptions::default();
     for (key, value) in value.as_object().unwrap() {
         match key.as_str() {
+            "localeMatcher" => {
+                result.locale_matcher = match value.as_str().unwrap() {
+                    "lookup" => NumberLocaleMatcher::Lookup,
+                    "best fit" => NumberLocaleMatcher::BestFit,
+                    _ => panic!("locale matcher"),
+                }
+            }
             "style" => {
                 result.style = match value.as_str().unwrap() {
                     "decimal" => NumberStyle::Decimal,

@@ -75,3 +75,10 @@ Four final-source DX12 windows reproduce the recorded 384 boxes, 256 text fields
 samples exactly. The source, executable, official inputs and captures are bound in
 screenshots/progress-locale-native.json. The actual RTL/digit ink is retained for review; matching
 formatted strings does not establish font fallback, shaping or text-raster equivalence.
+
+## Explicit matching follow-up
+
+The later [locale matching checkpoint](number-matching.md) adds both typed matcher options and
+fixes negotiation before data fallback. Its BestFit policy matches the pinned Chromium default;
+earlier checkpoint counts and limitations above remain historical. Remaining full-port gates
+are recorded in the newer report. App dependency adoption remains a separate HOLD decision.

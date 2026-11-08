@@ -52,3 +52,10 @@ Progress and Empty remain in_progress. Explicit localeMatcher, full Intl/browser
 remaining CSS properties and painter/hit order, full text raster/DPR fidelity and platform AT
 remain open. The entire pinned registry still has 64 entries and five fully verified components.
 These successful integration checks do not redefine full completion.
+
+## Explicit matching follow-up
+
+The later [locale matching checkpoint](number-matching.md) adds both typed matcher options and
+fixes negotiation before data fallback. Its BestFit policy matches the pinned Chromium default;
+earlier checkpoint counts and limitations above remain historical. Remaining full-port gates
+are recorded in the newer report. App dependency adoption remains a separate HOLD decision.

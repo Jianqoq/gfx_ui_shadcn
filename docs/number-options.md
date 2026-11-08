@@ -98,3 +98,10 @@ and the documented complete-browser/paint/AT/raster gates remain open.
 The later [notation checkpoint](number-notation.md) adds scientific, engineering and compact formats
 to the same numeric core. Earlier checkpoint limits and counts above remain historical; explicit
 localeMatcher and the documented complete-browser, platform-AT and raster/DPR gates remain open.
+
+## Explicit matching follow-up
+
+The later [locale matching checkpoint](number-matching.md) adds both typed matcher options and
+fixes negotiation before data fallback. Its BestFit policy matches the pinned Chromium default;
+earlier checkpoint counts and limitations above remain historical. Remaining full-port gates
+are recorded in the newer report. App dependency adoption remains a separate HOLD decision.

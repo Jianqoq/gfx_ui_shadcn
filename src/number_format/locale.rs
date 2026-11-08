@@ -1,7 +1,6 @@
-use super::data::AVAILABLE_LOCALES;
+use super::{NumberLocaleMatcher, data::AVAILABLE_LOCALES, locale_data::INHERITED_LOCALES};
 use icu_locale::LocaleCanonicalizer;
-use icu_locale_core::{DataLocale, Locale};
-use icu_locale_fallback::LocaleFallbacker;
+use icu_locale_core::Locale;
 
 /// Ordered BCP-47 language preferences. An empty list uses the native system locale.
 /// Validation is deferred until a component actually needs formatted text.
@@ -12,13 +11,24 @@ impl NumberLocale {
     pub fn new(locales: impl IntoIterator<Item = impl Into<String>>) -> Self {
         Self(locales.into_iter().map(Into::into).collect())
     }
-
     pub fn locales(&self) -> &[String] {
         &self.0
     }
 
-    pub(super) fn resolve(&self) -> anyhow::Result<Locale> {
-        // Intl validates every requested tag before choosing a supported language.
+    pub(super) fn resolve(&self, matcher: NumberLocaleMatcher) -> anyhow::Result<Locale> {
+        if let Some(locale) = self.matched(matcher)? {
+            return Ok(locale);
+        }
+        // Only platform identifiers may use POSIX separators; authored tags remain strict.
+        let system = sys_locale::get_locale().unwrap_or_else(|| "en-US".into());
+        let mut locale: Locale = system.replace('_', "-").parse()?;
+        LocaleCanonicalizer::new_extended().canonicalize(&mut locale);
+        Ok(locale)
+    }
+
+    fn matched(&self, _matcher: NumberLocaleMatcher) -> anyhow::Result<Option<Locale>> {
+        // Pinned Chromium's default BestFit policy is Prefix, just like explicit Lookup.
+        // Negotiation must choose that prefix before ICU performs per-item data fallback.
         let requested = self
             .0
             .iter()
@@ -27,16 +37,40 @@ impl NumberLocale {
         let canonicalizer = LocaleCanonicalizer::new_extended();
         for mut locale in requested.into_iter().flatten() {
             canonicalizer.canonicalize(&mut locale);
-            if supported(&locale) {
-                return Ok(locale);
+            if let Some(matched) = lookup_prefix(locale) {
+                return Ok(Some(matched));
             }
         }
-        // Only platform identifiers may use POSIX separators; authored tags remain strict.
-        let system = sys_locale::get_locale().unwrap_or_else(|| "en-US".into());
-        let mut locale: Locale = system.replace('_', "-").parse()?;
-        canonicalizer.canonicalize(&mut locale);
-        Ok(locale)
+        Ok(None)
     }
+}
+
+// This data index contains "und" for storage, but undefined language is not a requested
+// human-language match. Unicode options belong to the matched request, not its fallback data.
+fn lookup_prefix(mut locale: Locale) -> Option<Locale> {
+    if locale.id.language.is_unknown() {
+        return None;
+    }
+    let unicode = std::mem::take(&mut locale.extensions.unicode);
+    let mut prefix = locale.to_string();
+    while !prefix.is_empty() {
+        if AVAILABLE_LOCALES.binary_search(&prefix.as_str()).is_ok()
+            || INHERITED_LOCALES.binary_search(&prefix.as_str()).is_ok()
+        {
+            let mut matched: Locale = prefix.parse().expect("valid official locale index");
+            matched.extensions.unicode = unicode;
+            return Some(matched);
+        }
+        let Some(mut end) = prefix.rfind('-') else {
+            break;
+        };
+        // RFC 4647 removes an extension singleton together with its final subtag.
+        while end >= 2 && prefix.as_bytes()[end - 2] == b'-' {
+            end -= 2;
+        }
+        prefix.truncate(end);
+    }
+    None
 }
 
 // Unicode permits 5..8-letter unregistered language subtags, while ICU's Language type
@@ -63,24 +97,6 @@ fn parse_requested(tag: &str) -> anyhow::Result<Option<Locale>> {
     let locale = parts.join("-").parse()?;
     Ok((!unknown).then_some(locale))
 }
-
-// Decimal data deduplicates English into "und". That storage optimization does not mean
-// English is unsupported. Negotiate against CLDR's locale index and retain all extensions.
-fn supported(locale: &Locale) -> bool {
-    let fallbacker = LocaleFallbacker::new().for_config(Default::default());
-    let mut fallback = fallbacker.fallback_for(DataLocale::from(locale));
-    while !fallback.get().is_unknown() {
-        if AVAILABLE_LOCALES
-            .binary_search(&fallback.get().to_string().as_str())
-            .is_ok()
-        {
-            return true;
-        }
-        fallback.step();
-    }
-    false
-}
-
 impl From<&str> for NumberLocale {
     fn from(locale: &str) -> Self {
         Self(vec![locale.to_owned()])
@@ -91,3 +107,5 @@ impl From<String> for NumberLocale {
         Self(vec![locale])
     }
 }
+#[cfg(test)]
+mod tests;

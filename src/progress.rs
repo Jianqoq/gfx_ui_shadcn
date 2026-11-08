@@ -7,8 +7,9 @@ mod skin;
 mod value;
 pub use crate::number_format::{
     NumberCompactDisplay, NumberCurrencyDisplay, NumberCurrencySign, NumberFormatOptions,
-    NumberGrouping, NumberLocale, NumberNotation, NumberRoundingMode, NumberRoundingPriority,
-    NumberSignDisplay, NumberStyle, NumberTrailingZeroDisplay, NumberUnitDisplay,
+    NumberGrouping, NumberLocale, NumberLocaleMatcher, NumberNotation, NumberRoundingMode,
+    NumberRoundingPriority, NumberSignDisplay, NumberStyle, NumberTrailingZeroDisplay,
+    NumberUnitDisplay,
 };
 use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{
