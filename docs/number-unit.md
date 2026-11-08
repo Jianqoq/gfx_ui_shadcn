@@ -72,3 +72,9 @@ and 384 exact solid-color samples; maximum box delta is zero. Native evidence is
 Generated Rust spells invisible format controls as explicit Unicode escapes. Failed-first
 literal regressions ensure both auditable source and exact CLDR text roundtrips, including
 non-Latin names, direction controls, quotes and backslashes. Formatting characters are preserved.
+
+## Alternate notation follow-up
+
+The later [notation checkpoint](number-notation.md) adds scientific, engineering and compact formats
+to the same numeric core. Earlier checkpoint limits and counts above remain historical; explicit
+localeMatcher and the documented complete-browser, platform-AT and raster/DPR gates remain open.

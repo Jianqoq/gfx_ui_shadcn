@@ -40,6 +40,9 @@ pub(super) struct SpecialOverride {
 #[derive(Debug)]
 pub(super) struct Prepared {
     pub currency: Option<super::currency::Currency>,
+    pub system: String,
+    pub minus_sign: String,
+    pub plus_sign: String,
     positive: (String, String),
     negative: (String, String),
     plus: (String, String),
@@ -207,6 +210,9 @@ impl DataProvider<DecimalSymbolsV1> for NumberProvider {
             };
             Prepared {
                 currency: None,
+                system: symbols.numsys().to_owned(),
+                minus_sign: minus.clone(),
+                plus_sign: plus.clone(),
                 positive: (
                     expand(pattern.positive.0, &minus),
                     expand(pattern.positive.1, &minus),
@@ -225,6 +231,9 @@ impl DataProvider<DecimalSymbolsV1> for NumberProvider {
         } else {
             Prepared {
                 currency: None,
+                system: symbols.numsys().to_owned(),
+                minus_sign: minus.clone(),
+                plus_sign: plus.clone(),
                 positive: (String::new(), String::new()),
                 negative: (minus, String::new()),
                 plus: (plus, String::new()),

@@ -3,7 +3,7 @@
 use super::{
     NumberCurrencyDisplay as Display, NumberCurrencySign, NumberFormatOptions, NumberStyle,
 };
-use fixed_decimal::{Decimal, Sign};
+use fixed_decimal::Sign;
 use icu_experimental::dimension::{
     currency::CurrencyType,
     provider::currency::{
@@ -16,7 +16,7 @@ use icu_experimental::dimension::{
     },
 };
 use icu_locale_core::DataLocale;
-use icu_plurals::PluralRules;
+use icu_plurals::{PluralOperands, PluralRules};
 use icu_provider::prelude::*;
 use writeable::Writeable;
 
@@ -188,10 +188,19 @@ impl Currency {
             digits,
         })
     }
+    pub fn needs_operands(&self) -> bool {
+        matches!(self.presentation, Presentation::Name { .. })
+    }
+    pub fn symbol(&self) -> Option<&CurrencySymbol<'static>> {
+        match &self.presentation {
+            Presentation::Symbol { symbol, .. } => Some(symbol),
+            _ => None,
+        }
+    }
     pub fn format(
         &self,
         number: &str,
-        rounded: Option<&Decimal>,
+        operands: Option<PluralOperands>,
         sign: Sign,
         signs: &super::percent::Prepared,
     ) -> String {
@@ -249,7 +258,7 @@ impl Currency {
             } => {
                 // The visible rounded decimal retains trailing zeros for CLDR plural operands.
                 // NaN and infinities select "other", not the plural category of a fake zero.
-                let operands = rounded.map(super::plurals::operands);
+                // The sign belongs to the numeric slot even when the localized name precedes it.
                 let pattern = operands.map_or_else(
                     || patterns.get().elements.get_default().1,
                     |operands| patterns.get().get(operands, rules),
@@ -260,7 +269,10 @@ impl Currency {
                         |operands| names.get().get(operands, rules),
                     )
                 });
-                (pattern, name, sign)
+                return pattern
+                    .interpolate((signs.decorate(number, sign), name))
+                    .write_to_string()
+                    .into_owned();
             }
         };
         signs.decorate(

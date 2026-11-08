@@ -1,4 +1,4 @@
-//! Typed native number options. Alternate notation options remain a separate source gate.
+//! Typed native ECMA-402 number options; raw values remain independent from presentation.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum NumberStyle {
@@ -33,6 +33,7 @@ pub enum NumberUnitDisplay {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum NumberGrouping {
     #[default]
+    Default,
     Auto,
     Always,
     Never,
@@ -73,6 +74,20 @@ pub enum NumberTrailingZeroDisplay {
     Auto,
     StripIfInteger,
 }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NumberNotation {
+    #[default]
+    Standard,
+    Scientific,
+    Engineering,
+    Compact,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NumberCompactDisplay {
+    #[default]
+    Short,
+    Long,
+}
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NumberFormatOptions {
     pub style: NumberStyle,
@@ -83,6 +98,8 @@ pub struct NumberFormatOptions {
     pub unit_display: NumberUnitDisplay,
     pub numbering_system: Option<String>,
     pub use_grouping: NumberGrouping,
+    pub notation: NumberNotation,
+    pub compact_display: NumberCompactDisplay,
     pub sign_display: NumberSignDisplay,
     pub minimum_integer_digits: u8,
     pub minimum_fraction_digits: Option<u8>,
@@ -104,7 +121,9 @@ impl Default for NumberFormatOptions {
             unit: None,
             unit_display: NumberUnitDisplay::Short,
             numbering_system: None,
-            use_grouping: NumberGrouping::Auto,
+            use_grouping: NumberGrouping::Default,
+            notation: NumberNotation::Standard,
+            compact_display: NumberCompactDisplay::Short,
             sign_display: NumberSignDisplay::Auto,
             minimum_integer_digits: 1,
             minimum_fraction_digits: None,

@@ -118,3 +118,9 @@ Progress remains in_progress and the full registry remains five of 64 verified.
 The separately reported controlled TextField submit reentrancy defect is owned by the App integration repair branch and is not fixed in this currency candidate.
 This branch does not change Editor::submit or its renderer pin. The integration owner will
 provide the exact verified repair revision; Progress adoption remains HOLD.
+
+## Alternate notation follow-up
+
+The later [notation checkpoint](number-notation.md) adds scientific, engineering and compact formats
+to the same numeric core. Earlier checkpoint limits and counts above remain historical; explicit
+localeMatcher and the documented complete-browser, platform-AT and raster/DPR gates remain open.

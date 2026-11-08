@@ -4,9 +4,8 @@ mod data;
 #[cfg(test)]
 mod tests;
 use super::{NumberFormatOptions, NumberStyle, NumberUnitDisplay};
-use fixed_decimal::Decimal;
 use icu_locale_core::DataLocale;
-use icu_plurals::{PluralCategory, PluralRules};
+use icu_plurals::{PluralCategory, PluralOperands, PluralRules};
 
 pub(super) struct Record {
     forms: [&'static str; 6],
@@ -102,9 +101,9 @@ impl Unit {
             rules: super::plurals::cardinal(locale)?,
         })
     }
-    pub fn format(&self, signed_number: &str, rounded: Option<&Decimal>) -> String {
-        let category = rounded.map_or(PluralCategory::Other, |number| {
-            self.rules.category_for(super::plurals::operands(number))
+    pub fn format(&self, signed_number: &str, operands: Option<PluralOperands>) -> String {
+        let category = operands.map_or(PluralCategory::Other, |operands| {
+            self.rules.category_for(operands)
         });
         let index = match category {
             PluralCategory::Zero => 0,

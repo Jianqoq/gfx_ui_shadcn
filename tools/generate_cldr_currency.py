@@ -35,24 +35,10 @@ class Currencies(CldrNumbers):
         formats=data.get("currencyFormats-numberSystem-"+system,data["currencyFormats-numberSystem-latn"])
         return locale,formats,self.lookup(tag,option.get("numberingSystem"),"currency"),ancestry
     def category(self,text,ancestry):
-        if text is None:return "other"
-        integer,_,fraction=text.partition(".")
-        values={"n":Decimal(text),"i":int(integer),"v":len(fraction),"w":len(fraction.rstrip("0")),
-                "f":int(fraction or "0"),"t":int(fraction.rstrip("0") or "0"),"e":0,"c":0}
+        from cldr_plurals import category
         rules=next(self.rules[name] for name in ancestry+["root"] if name in self.rules)
-        def relation(condition):
-            operand,mod,operator,ranges=re.fullmatch(r"([nivwftce])(?: % ([0-9]+))? (=|!=) (.*)",condition).groups()
-            value=values[operand]
-            if mod:
-                with localcontext() as context:
-                    context.prec=1000;value%=int(mod)
-            matches=False
-            for item in ranges.split(","):
-                ends=item.strip().split("..");low=int(ends[0]);high=int(ends[-1])
-                matches|=low<=value<=high and value==int(value)
-            return not matches if operator=="!=" else matches
-        return next((category for category,condition in rules if category!="other"
-                     and any(all(relation(term.strip()) for term in alternative.split(" and ")) for alternative in condition.split(" or "))),"other")
+        return category(text,rules)
+
 
 def currency_policy(option,digits):
     if not isinstance(option.get("currency"),str):raise FormatError("TypeError")
@@ -130,8 +116,8 @@ def evaluate(raw,option,tag,cldr):
         category=cldr.category(text,ancestry)
         name=currency.get("displayName-count-"+category,currency.get("displayName-count-other",code))
         unit=formats.get("unitPattern-count-"+category,formats["unitPattern-count-other"])
-        result=unit.replace("{0}",number).replace("{1}",name)
-        return (data["symbols"]["minusSign"] if sign=="-" else data["symbols"]["plusSign"] if sign=="+" else "")+result
+        signed=(data["symbols"]["minusSign"] if sign=="-" else data["symbols"]["plusSign"] if sign=="+" else "")+number
+        return unit.replace("{0}",signed).replace("{1}",name)
     symbol=code if display=="code" else currency.get("symbol-alt-narrow",currency.get("symbol",code)) if display=="narrowSymbol" else currency.get("symbol",code)
     category="accounting" if option.get("currencySign")=="accounting" else "standard"
     pattern=formats.get(category,formats["standard"])
@@ -153,7 +139,7 @@ def main():
     browser_path=ROOT/"tests/fixtures/number-currency-browser.json";browser=json.loads(browser_path.read_text(encoding="utf-8"))
     reports=[{"values":[evaluate(raw,row["options"],row["locale"],cldr) for raw in browser["input_decimal"]]} for row in browser["reports"]]
     result={"cldr_commit":COMMIT,"source_archive_sha256":ARCHIVE_SHA256,"numbers_integrity":NUMBERS_INTEGRITY,
-            "browser_sha256":sha(browser_path),"generator_sha256":sha(Path(__file__)),"loader_sha256":sha(ROOT/"tools/cldr_oracle.py"),
+            "plural_helper_sha256":sha(ROOT/"tools/cldr_plurals.py"),"browser_sha256":sha(browser_path),"generator_sha256":sha(Path(__file__)),"loader_sha256":sha(ROOT/"tools/cldr_oracle.py"),
             "numeric_sha256":sha(ROOT/"tools/generate_cldr_number_options.py"),"reports":reports}
     text=json.dumps(result,indent=2,ensure_ascii=False)+"\n";path=ROOT/"tests/fixtures/number-currency-cldr.json"
     if args.check:assert path.read_text(encoding="utf-8")==text

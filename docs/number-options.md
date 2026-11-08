@@ -92,3 +92,9 @@ Standard currency style is now implemented in the [currency checkpoint](number-c
 It reuses the exact numeric core and preserves explicit precision, full CLDR identity rules and
 numbering-system-safe separator overrides. Units, alternate notation, explicit locale matcher
 and the documented complete-browser/paint/AT/raster gates remain open.
+
+## Alternate notation follow-up
+
+The later [notation checkpoint](number-notation.md) adds scientific, engineering and compact formats
+to the same numeric core. Earlier checkpoint limits and counts above remain historical; explicit
+localeMatcher and the documented complete-browser, platform-AT and raster/DPR gates remain open.

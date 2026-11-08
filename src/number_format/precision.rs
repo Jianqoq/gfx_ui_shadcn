@@ -1,7 +1,7 @@
 //! ECMA-402 digit resolution and rounding on exact shortest-decimal inputs.
 use super::{
-    NumberFormatOptions, NumberRoundingMode as Mode, NumberRoundingPriority as Priority,
-    NumberTrailingZeroDisplay,
+    NumberFormatOptions, NumberNotation, NumberRoundingMode as Mode,
+    NumberRoundingPriority as Priority, NumberTrailingZeroDisplay,
 };
 use fixed_decimal::{Decimal, RoundingIncrement, SignedRoundingMode, UnsignedRoundingMode};
 
@@ -69,8 +69,15 @@ impl Precision {
         );
         let has_significant = options.minimum_significant_digits.is_some()
             || options.maximum_significant_digits.is_some();
-        let need_fraction = options.rounding_priority != Priority::Auto || !has_significant;
-        let need_significant = options.rounding_priority != Priority::Auto || has_significant;
+        let compact_default = options.notation == NumberNotation::Compact
+            && options.rounding_priority == Priority::Auto
+            && !has_significant
+            && options.minimum_fraction_digits.is_none()
+            && options.maximum_fraction_digits.is_none();
+        let need_fraction =
+            !compact_default && (options.rounding_priority != Priority::Auto || !has_significant);
+        let need_significant =
+            !compact_default && (options.rounding_priority != Priority::Auto || has_significant);
         let fraction = if need_fraction {
             let minimum = options
                 .minimum_fraction_digits
@@ -112,20 +119,28 @@ impl Precision {
         } else {
             (1, 21)
         };
-        let digits = match options.rounding_priority {
-            Priority::MorePrecision | Priority::LessPrecision => Digits::Both {
-                fraction,
-                significant,
-                more: options.rounding_priority == Priority::MorePrecision,
-            },
-            Priority::Auto if has_significant => Digits::Significant {
-                min: significant.0,
-                max: significant.1,
-            },
-            Priority::Auto => Digits::Fraction {
-                min: fraction.0,
-                max: fraction.1,
-            },
+        let digits = if compact_default {
+            Digits::Both {
+                fraction: (0, 0),
+                significant: (1, 2),
+                more: true,
+            }
+        } else {
+            match options.rounding_priority {
+                Priority::MorePrecision | Priority::LessPrecision => Digits::Both {
+                    fraction,
+                    significant,
+                    more: options.rounding_priority == Priority::MorePrecision,
+                },
+                Priority::Auto if has_significant => Digits::Significant {
+                    min: significant.0,
+                    max: significant.1,
+                },
+                Priority::Auto => Digits::Fraction {
+                    min: fraction.0,
+                    max: fraction.1,
+                },
+            }
         };
         if options.rounding_increment != 1 {
             anyhow::ensure!(

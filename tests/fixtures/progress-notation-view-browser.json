@@ -1,0 +1,3194 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js": "0a6cd57d4ca5d0ce3a1e37fe4c4cce42728650706985fd88c43ecb9e997596b8",
+    "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js": "e7a5e4c808817d8f5fde47d5681295747eb7d091d7e0886383d54966ef722e9a",
+    "reference/node_modules/@base-ui/react/utils/valueToPercent.js": "5aeaf770dd9dff22d32323819802e9d831be6481c36d4db1390023491f6ed210",
+    "reference/node_modules/@base-ui/react/progress/value/ProgressValue.js": "2f367a6e6787d958368220bd637f2e5ce28cf7a3f84259082c7a2b9dc8fb53b2",
+    "reference/progress-notation.tsx": "39c96f6f9d4e3bdaacd0c3d2d570c43dd5fabd572653808a5bcd93dcbcb3c27d",
+    "reference/progress-notation.html": "d2803c698e1d2a1b4d8575127d186c9ed0fc985965c52eb66a015fd528756c57",
+    "reference/capture-progress-notation-view.mjs": "fdf40af9366f82da311d51f2201d10c8c410662c2f232eb94269f50822c5e585",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1.235E4",
+              "value_text": "1.235E4",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12.346E3",
+              "value_text": "12.346E3",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12K",
+              "value_text": "12K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 thousand",
+              "value_text": "12 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "40c81cd5c28f5c29",
+              "text": "$12K",
+              "value_text": "$12K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 mille",
+              "value_text": "12 mille",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1,235×10^4",
+              "value_text": "1,235×10^4",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "40c81cd5c28f5c29",
+              "text": "¥1.235E4",
+              "value_text": "¥1.235E4",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1E3",
+              "value_text": "-1E3",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-999.999E0",
+              "value_text": "-999.999E0",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1K",
+              "value_text": "-1K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 thousand",
+              "value_text": "-1 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-$1K",
+              "value_text": "-$1K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 millier",
+              "value_text": "-1 millier",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "−1×10^3",
+              "value_text": "−1×10^3",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-¥1E3",
+              "value_text": "-¥1E3",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "412e847f00000000",
+              "text": "1M",
+              "value_text": "1M",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "412e847f00000000",
+              "text": "$1M",
+              "value_text": "$1M",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "412e847f00000000",
+              "text": "1×10^6",
+              "value_text": "1×10^6",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "412e847f00000000",
+              "text": "¥1E6",
+              "value_text": "¥1E6",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1.235E4",
+              "value_text": "1.235E4",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12.346E3",
+              "value_text": "12.346E3",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12K",
+              "value_text": "12K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 thousand",
+              "value_text": "12 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "40c81cd5c28f5c29",
+              "text": "$12K",
+              "value_text": "$12K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 mille",
+              "value_text": "12 mille",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1,235×10^4",
+              "value_text": "1,235×10^4",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "40c81cd5c28f5c29",
+              "text": "¥1.235E4",
+              "value_text": "¥1.235E4",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1E3",
+              "value_text": "-1E3",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-999.999E0",
+              "value_text": "-999.999E0",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1K",
+              "value_text": "-1K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 thousand",
+              "value_text": "-1 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-$1K",
+              "value_text": "-$1K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 millier",
+              "value_text": "-1 millier",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "−1×10^3",
+              "value_text": "−1×10^3",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-¥1E3",
+              "value_text": "-¥1E3",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "412e847f00000000",
+              "text": "1M",
+              "value_text": "1M",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "412e847f00000000",
+              "text": "$1M",
+              "value_text": "$1M",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "412e847f00000000",
+              "text": "1×10^6",
+              "value_text": "1×10^6",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "412e847f00000000",
+              "text": "¥1E6",
+              "value_text": "¥1E6",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1.235E4",
+              "value_text": "1.235E4",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12.346E3",
+              "value_text": "12.346E3",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12K",
+              "value_text": "12K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 thousand",
+              "value_text": "12 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "40c81cd5c28f5c29",
+              "text": "$12K",
+              "value_text": "$12K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 mille",
+              "value_text": "12 mille",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1,235×10^4",
+              "value_text": "1,235×10^4",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "40c81cd5c28f5c29",
+              "text": "¥1.235E4",
+              "value_text": "¥1.235E4",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1E3",
+              "value_text": "-1E3",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-999.999E0",
+              "value_text": "-999.999E0",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1K",
+              "value_text": "-1K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 thousand",
+              "value_text": "-1 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-$1K",
+              "value_text": "-$1K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 millier",
+              "value_text": "-1 millier",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "−1×10^3",
+              "value_text": "−1×10^3",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-¥1E3",
+              "value_text": "-¥1E3",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "412e847f00000000",
+              "text": "1M",
+              "value_text": "1M",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "412e847f00000000",
+              "text": "$1M",
+              "value_text": "$1M",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "412e847f00000000",
+              "text": "1×10^6",
+              "value_text": "1×10^6",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "412e847f00000000",
+              "text": "¥1E6",
+              "value_text": "¥1E6",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1.235E4",
+              "value_text": "1.235E4",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12.346E3",
+              "value_text": "12.346E3",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12K",
+              "value_text": "12K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 thousand",
+              "value_text": "12 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "40c81cd5c28f5c29",
+              "text": "$12K",
+              "value_text": "$12K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "40c81cd5c28f5c29",
+              "text": "12 mille",
+              "value_text": "12 mille",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "40c81cd5c28f5c29",
+              "text": "1,235×10^4",
+              "value_text": "1,235×10^4",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "40c81cd5c28f5c29",
+              "text": "¥1.235E4",
+              "value_text": "¥1.235E4",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1E3",
+              "value_text": "-1E3",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-999.999E0",
+              "value_text": "-999.999E0",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1K",
+              "value_text": "-1K",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 thousand",
+              "value_text": "-1 thousand",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-$1K",
+              "value_text": "-$1K",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-1 millier",
+              "value_text": "-1 millier",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "−1×10^3",
+              "value_text": "−1×10^3",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "c08f3ffdf3b645a2",
+              "text": "-¥1E3",
+              "value_text": "-¥1E3",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Scientific",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Engineering",
+              "bits": "412e847f00000000",
+              "text": "1E6",
+              "value_text": "1E6",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Compact",
+              "bits": "412e847f00000000",
+              "text": "1M",
+              "value_text": "1M",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Long",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Currency",
+              "bits": "412e847f00000000",
+              "text": "$1M",
+              "value_text": "$1M",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "412e847f00000000",
+              "text": "1 million",
+              "value_text": "1 million",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Swedish",
+              "bits": "412e847f00000000",
+              "text": "1×10^6",
+              "value_text": "1×10^6",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "JPY",
+              "bits": "412e847f00000000",
+              "text": "¥1E6",
+              "value_text": "¥1E6",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

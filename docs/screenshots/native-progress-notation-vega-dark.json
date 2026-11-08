@@ -1,0 +1,822 @@
+[
+  {
+    "phase": "initial",
+    "rows": [
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Scientific",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "1.235E4",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "1.235E4"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Engineering",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "12.346E3",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "12.346E3"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Compact",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "12K",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "12K"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Long",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "12 thousand",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "12 thousand"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Currency",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "$12K",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "$12K"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "12 mille",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "12 mille"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Swedish",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "1,235×10^4",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "1,235×10^4"
+      },
+      {
+        "bits": "40c81cd5c28f5c29",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "¥1.235E4",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "¥1.235E4"
+      }
+    ]
+  },
+  {
+    "phase": "negative",
+    "rows": [
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Scientific",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "-1E3",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "-1E3"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Engineering",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "-999.999E0",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "-999.999E0"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Compact",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "-1K",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "-1K"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Long",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "-1 thousand",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "-1 thousand"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Currency",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "-$1K",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "-$1K"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "-1 millier",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "-1 millier"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Swedish",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "−1×10^3",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "−1×10^3"
+      },
+      {
+        "bits": "c08f3ffdf3b645a2",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "-¥1E3",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "-¥1E3"
+      }
+    ]
+  },
+  {
+    "phase": "indeterminate",
+    "rows": [
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Scientific",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Engineering",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Compact",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Long",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Currency",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Swedish",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      }
+    ]
+  },
+  {
+    "phase": "large",
+    "rows": [
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Scientific",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "1E6",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "1E6"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Engineering",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "1E6",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "1E6"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Compact",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "1M",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "1M"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Long",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "1 million",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "1 million"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Currency",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "$1M",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "$1M"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "1 million",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "1 million"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Swedish",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "1×10^6",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "1×10^6"
+      },
+      {
+        "bits": "412e847f00000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "JPY",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "¥1E6",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "¥1E6"
+      }
+    ]
+  }
+]

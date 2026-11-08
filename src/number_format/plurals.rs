@@ -26,6 +26,13 @@ pub(super) fn cardinal(locale: &DataLocale) -> Result<PluralRules, DataError> {
 
 // Converted centrally so every localized name observes the same visible operands.
 pub(super) fn operands(number: &fixed_decimal::Decimal) -> icu_plurals::PluralOperands {
+    scaled_operands(number, 0, 0)
+}
+pub(super) fn scaled_operands(
+    number: &fixed_decimal::Decimal,
+    scale: i16,
+    compact_exponent: usize,
+) -> icu_plurals::PluralOperands {
     use icu_plurals::RawPluralOperands;
     // ICU's default Decimal conversion clips the first 18 fractional digits, which can
     // turn a tiny nonzero fraction into zero. Retain all visible lengths and the last
@@ -49,15 +56,15 @@ pub(super) fn operands(number: &fixed_decimal::Decimal) -> icu_plurals::PluralOp
     }
     let range = number.absolute.magnitude_range();
     let mut integer = Digits::default();
-    for magnitude in (0..=(*range.end()).max(0)).rev() {
-        integer.push(number.absolute.digit_at(magnitude));
+    for magnitude in (0..=(*range.end() + scale).max(0)).rev() {
+        integer.push(number.absolute.digit_at(magnitude - scale));
     }
-    let lower = (*range.start()).min(0);
+    let lower = (*range.start() + scale).min(0);
     let mut fraction = Digits::default();
     let mut t = 0;
     let mut w = 0;
     for magnitude in (lower..=-1).rev() {
-        let digit = number.absolute.digit_at(magnitude);
+        let digit = number.absolute.digit_at(magnitude - scale);
         fraction.push(digit);
         if digit != 0 {
             t = fraction.value();
@@ -70,7 +77,7 @@ pub(super) fn operands(number: &fixed_decimal::Decimal) -> icu_plurals::PluralOp
         w,
         f: fraction.value(),
         t,
-        c: 0,
+        c: compact_exponent,
     }
     .into()
 }

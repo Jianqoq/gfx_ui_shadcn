@@ -87,6 +87,7 @@ fn unit_oracles_and_plural_data_keep_their_frozen_provenance() {
     for (key, path) in [
         ("browser_sha256", "tests/fixtures/number-unit-browser.json"),
         ("generator_sha256", "tools/generate_cldr_units.py"),
+        ("plural_helper_sha256", "tools/cldr_plurals.py"),
         ("loader_sha256", "tools/cldr_oracle.py"),
         ("numeric_sha256", "tools/generate_cldr_number_options.py"),
         ("plural_sha256", "tools/generate_cldr_currency.py"),

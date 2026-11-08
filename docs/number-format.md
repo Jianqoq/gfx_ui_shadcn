@@ -81,11 +81,17 @@ implement the full explicit Intl option bag and does not change the native custo
 [Standard options](number-options.md) now share exact rounding, grouping, signs and raw CLDR
 special-symbol data between native defaults and explicit decimal/percent policies. Integer,
 fraction/significant bounds, priority, increments and signed zero retain their standard semantics.
-Currency/unit styles, alternate notation and complete Intl integration remain open; browser data
-and numeric differences are recorded separately from independent mathematical/data correctness.
+Currency and unit styles and alternate notation now have separate verified checkpoints; complete
+Intl integration remains open. Browser differences remain separate from independent correctness.
 
 ## Standard currency follow-up
 
 [Currency formatting](number-currency.md) adds official patterns, symbols, names and currency
 fraction defaults around the same once-rounded Decimal. It retains full resolved identity and
 separator semantics without maintaining an ICU fork. Full Intl and browser fidelity remain open.
+
+## Unit and alternate notation follow-ups
+
+[Units](number-unit.md) and [alternate notation](number-notation.md) add shared exact plural operands,
+scientific/engineering exponents and short/long compact patterns. Their independent matrices and
+remaining browser differences are recorded separately. These checkpoints do not complete Slider.

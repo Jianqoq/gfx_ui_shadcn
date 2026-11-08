@@ -14,6 +14,22 @@ pub(super) fn options(value: &serde_json::Value) -> NumberFormatOptions {
                     _ => panic!("unimplemented style in oracle"),
                 }
             }
+            "notation" => {
+                result.notation = match value.as_str().unwrap() {
+                    "standard" => NumberNotation::Standard,
+                    "scientific" => NumberNotation::Scientific,
+                    "engineering" => NumberNotation::Engineering,
+                    "compact" => NumberNotation::Compact,
+                    _ => panic!("notation"),
+                }
+            }
+            "compactDisplay" => {
+                result.compact_display = match value.as_str().unwrap() {
+                    "short" => NumberCompactDisplay::Short,
+                    "long" => NumberCompactDisplay::Long,
+                    _ => panic!("compact display"),
+                }
+            }
             "currency" => result.currency = Some(value.as_str().unwrap().into()),
             "unit" => result.unit = Some(value.as_str().unwrap().into()),
             "unitDisplay" => {
@@ -329,6 +345,7 @@ fn currency_oracles_and_official_data_keep_their_frozen_provenance() {
             "tests/fixtures/number-currency-browser.json",
         ),
         ("generator_sha256", "tools/generate_cldr_currency.py"),
+        ("plural_helper_sha256", "tools/cldr_plurals.py"),
         ("loader_sha256", "tools/cldr_oracle.py"),
         ("numeric_sha256", "tools/generate_cldr_number_options.py"),
     ] {

@@ -60,7 +60,7 @@ def main():
     browser_path=ROOT/"tests/fixtures/number-unit-browser.json";browser=json.loads(browser_path.read_text(encoding="utf-8"))
     reports=[{"values":[data.evaluate(raw,row["options"],row["locale"]) for raw in browser["input_decimal"]]} for row in browser["reports"]]
     sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
-    result={"cldr_commit":COMMIT,"source_archive_sha256":ARCHIVE_SHA256,"units_integrity":INTEGRITY,"browser_sha256":sha(browser_path),"generator_sha256":sha(Path(__file__)),"loader_sha256":sha(ROOT/"tools/cldr_oracle.py"),"numeric_sha256":sha(ROOT/"tools/generate_cldr_number_options.py"),"plural_sha256":sha(ROOT/"tools/generate_cldr_currency.py"),"reports":reports}
+    result={"cldr_commit":COMMIT,"source_archive_sha256":ARCHIVE_SHA256,"units_integrity":INTEGRITY,"browser_sha256":sha(browser_path),"generator_sha256":sha(Path(__file__)),"loader_sha256":sha(ROOT/"tools/cldr_oracle.py"),"numeric_sha256":sha(ROOT/"tools/generate_cldr_number_options.py"),"plural_sha256":sha(ROOT/"tools/generate_cldr_currency.py"),"plural_helper_sha256":sha(ROOT/"tools/cldr_plurals.py"),"reports":reports}
     text=json.dumps(result,ensure_ascii=False,indent=2)+"\n";path=ROOT/"tests/fixtures/number-unit-cldr.json"
     if args.check:assert path.read_text(encoding="utf-8")==text
     else:path.write_text(text,encoding="utf-8",newline="\n")
