@@ -76,6 +76,13 @@ impl SliderContext {
     pub fn snapshot(&self) -> anyhow::Result<SliderSnapshot> {
         self.model()?.snapshot()
     }
+    /// Ends an outstanding pointer gesture without firing a commit or changing its value.
+    /// Composite session resets use this instead of reconfiguring styled native parts.
+    pub fn cancel_interaction(&self) -> anyhow::Result<()> {
+        let model = self.model()?;
+        model.configuration()?;
+        model.release(true)
+    }
     pub fn state(&self) -> anyhow::Result<SliderState> {
         Ok(self.model()?.configuration()?.state)
     }
