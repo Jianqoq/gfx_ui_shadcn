@@ -49,11 +49,12 @@ surface pixels and verifies real text ink. Default font parity is not claimed by
 No source snapshot, default screenshot, Taffy implementation or component geometry is changed to
 conceal the difference.
 
-Remaining full-contract work includes automatic descendant SVG color/size/pointer defaults,
-direct-child link underline/hover decoration, balanced text wrapping, dashed borders when a caller
-adds border width, the general optical-size axis, unusual inline/RTL compositions and broad raster
-review. The current fixture authors SVG sizes explicitly on both sides, so it does not establish
-automatic SVG selector parity. These are remaining implementation/verification gates, not waivers.
+The original capture explicitly authored SVG sizes. The subsequent automatic-SVG checkpoint below
+removes that native fixture override and adds fresh evidence instead of relabelling these pictures.
+Remaining full-contract work includes direct-child link underline/hover decoration, balanced text
+wrapping, dashed borders when a caller adds border width, native intrinsic SVG sizing in Default
+media without authored widget dimensions, the general optical-size axis, unusual inline/RTL
+compositions and broad raster review. These are implementation/verification gates, not waivers.
 App replacement and legacy component retirement remain part of the full registry objective.
 
 ![Actual native Empty](screenshots/native-empty-nova.png)
@@ -69,3 +70,76 @@ condition compares 108 boxes (maximum 0.019531 logical px), 12 surface samples a
 checks. The unmodified optical-auto browser maximum box difference remains 2.638275px and is
 reported separately. Source hashes and the full 64-component/387-export inventory still validate;
 this entry and the whole registry remain unverified against their complete fidelity contracts.
+
+
+## Automatic SVG descendants — 2026-11-07
+
+The pinned source targets all SVG descendants, including nested authored wrappers: no pointer
+targeting and no flex shrinking in either Media variant. Icon additionally supplies a 16px Nova
+or 24px Vega fallback; returning to Default withdraws that size. Both variants inherit native
+currentColor from the closest text declaration, with Icon providing the theme foreground.
+Explicit SVG dimensions, reactive shrink declarations (including an explicit 1.0), pointer Auto
+and currentColor remain caller-owned overrides.
+
+This is a root fix in the shared native SVG scope rather than a loop mutating supplied widgets.
+The containing Media owns derived declarations; the real SVG leaf resolves ancestry through the
+existing registry/tree revision cache. Equal declarations do not invalidate stable frames.
+Colors use native text inheritance, not a duplicated theme subscription on every icon. Dynamic
+insertion and reparenting use the same owner matching as static children.
+
+The renderer introduces SvgDescendantDefaults and provide_svg_descendant_defaults. Existing
+provide_svg_descendant_size changes only size, retaining other fields. Nearest nonempty fields
+merge independently; invalid sizes/shrink reject replacement atomically. Svg::inherit_flex_shrink
+withdraws a caller declaration, retires its source and restores outer/native defaults without
+writing into the caller's state. Renderer revision:
+f9120a831a81e666bc3344d04dff314aba9db1ca (extends bd68c421; official Taffy/Cosmic unchanged).
+A failed-first generated-root-alias regression additionally requires the flex declaration marker
+on the shared native StyleExt/Style path; a concrete-SVG-only setter would miss that override.
+
+A separate failed-first regression found that a same-window dynamic candidate could clear an
+accepted Media's bindings before owner validation rejected configuration. Every Empty part now
+validates candidate ownership before clearing bindings or changing its surface. Failed candidates
+preserve the existing sources. Removed/foreign-window rejection and window teardown retain their
+previous cleanup contract.
+
+The four new integration regressions cover nested/dynamic SVGs, live style/variant changes,
+authored per-axis sizes including zero, live shrink/explicit pointer overrides, retired sources,
+and candidate rejection. All six existing Empty regressions still pass, including the 108-box
+official layout comparison under explicitly matched optical sizing. Default Media does not invent
+a generated icon size; intrinsic SVG measurement remains a separate native primitive gap.
+
+
+The fresh native checkpoint runs Nova/Vega with light/dark columns, automatic SVGs and actual
+button click/focus. Nova resolves 16×16 with 31 foreground pixels in each mode; Vega resolves
+24×24 with 120 foreground pixels in each mode. The unchanged official oracle still matches 108
+boxes (maximum 0.019531 logical px), 12 surface samples and 20 text-ink checks under the labelled
+optical-none condition. The unmodified optical-auto maximum difference remains 2.638275px.
+
+[Native source/executable/capture proof](screenshots/empty-svg-native.json) records 659 native
+input hashes, the exact renderer Git revision, raw-byte policy, executable hash, fresh layout and
+SVG pixel observations, plus the unchanged historical browser oracle hashes. It does not claim
+a fresh browser capture or promote this component to full verification. The fixture no longer
+supplies native SVG dimensions/currentColor manually.
+
+Reproduce with the normal Release DX12 environment:
+
+~~~powershell
+$env:SHADCN_CAPTURE='1'
+$env:SHADCN_STYLE='nova'
+cargo run --release --features dx12 --example empties
+$env:SHADCN_STYLE='vega'
+cargo run --release --features dx12 --example empties
+~~~
+
+![Fresh native Nova automatic SVGs](screenshots/native-empty-svg-nova.png)
+
+![Fresh native Vega automatic SVGs](screenshots/native-empty-svg-vega.png)
+
+
+Final verification uses only the immutable Git SDK dependency above: 1,191 workspace library and
+integration Release tests in 107 suites, including the source-installed consumer (five existing
+ignores), plus formatting and strict workspace/all-target Release Clippy. The SDK passed 1,769
+library/integration Release tests in 38 suites (three existing ignores), four documentation tests
+(one existing ignore), formatting and strict all-target Release Clippy. Frozen official reference
+inputs were restored only after matching their recorded hashes: 196 inputs verified, 71 absent
+ignored development files restored. No expected result or source snapshot was changed.

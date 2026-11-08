@@ -32,7 +32,7 @@ enum Kind {
 
 macro_rules! part {
     ($name:ident) => {
-        #[component(hierarchy:root,initialize:initialize)]
+        #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
         pub struct $name {
             #[child]
             pub root: DynChildren,
@@ -40,19 +40,27 @@ macro_rules! part {
             bindings: Bindings,
             #[default(None)]
             window: Option<LayoutTreeScope>,
+            #[default(None)]
+            runtime: Option<skin::Runtime>,
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.window = Some(ctx.tree.scope().clone());
                 self.bindings.attach(ctx, self.id())
             }
+            fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                if let Some(runtime) = &self.runtime {
+                    runtime.prepare(ctx, self.id())?;
+                }
+                Ok(())
+            }
             fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
                 anyhow::ensure!(
                     self.window.as_ref() == Some(ctx.tree.scope()),
                     "Empty part belongs to another window"
                 );
-                anyhow::ensure!(ctx.tree.has_node(self.id()), "Empty part has retired");
-                Ok(())
+                // Candidate ownership must be checked before retiring the accepted bindings.
+                ctx.validate_owner(self.id())
             }
             fn bind(
                 &mut self,
@@ -62,7 +70,14 @@ macro_rules! part {
             ) -> gfx_ui::errors::Result<()> {
                 self.validate(ctx)?;
                 self.bindings.clear();
-                skin::install(ctx, &mut self.root, &self.bindings, theme, kind)
+                self.runtime = Some(skin::install(
+                    ctx,
+                    &mut self.root,
+                    &self.bindings,
+                    theme,
+                    kind,
+                )?);
+                Ok(())
             }
         }
     };

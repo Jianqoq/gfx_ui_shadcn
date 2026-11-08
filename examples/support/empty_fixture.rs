@@ -117,14 +117,6 @@ fn append(
             handle
                 .push_with::<Svg, _>(move |icon, _| {
                     icon.data(FOLDER)?;
-                    let size = if theme.style.get_val() == Style::Nova {
-                        16.0
-                    } else {
-                        24.0
-                    };
-                    icon.width(px(size))
-                        .height(px(size))
-                        .current_color(theme.tokens.get_val().foreground);
                     decorate(icon.as_mut(), &node, &prefix);
                     Ok(())
                 })

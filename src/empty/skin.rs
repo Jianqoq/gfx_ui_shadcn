@@ -7,13 +7,35 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::DynChildren,
+    elements::{DynChildren, SvgDescendantDefaults, SvgDescendantStyle},
+    ids::ElementId,
+    interaction::PointerEvents,
     layout::StyleExt,
     lib::taffy,
     prelude::*,
     props::BorderRadius,
     text::{TextAlign, TextStyle, TextWeight},
+    var::DerivedCell,
 };
+
+#[derive(Default)]
+pub(super) struct Runtime {
+    svg: Option<DerivedCell<SvgDescendantDefaults>>,
+}
+impl Runtime {
+    pub(super) fn prepare(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+    ) -> gfx_ui::errors::Result<()> {
+        if let Some(defaults) = &self.svg {
+            // The shared SVG registry compares declarations; stable frames neither rewalk the
+            // tree nor invalidate layout. Never mutate arbitrary caller-owned SVG widgets.
+            ctx.provide_svg_descendant_defaults(owner, defaults.get_val())?;
+        }
+        Ok(())
+    }
+}
 
 pub(super) fn install(
     ctx: &mut BuildContext,
@@ -21,7 +43,8 @@ pub(super) fn install(
     bindings: &Bindings,
     theme: &Theme,
     kind: Kind,
-) -> gfx_ui::errors::Result<()> {
+) -> gfx_ui::errors::Result<Runtime> {
+    let mut runtime = Runtime::default();
     root.display(flex());
     match kind {
         Kind::Root => {
@@ -129,6 +152,30 @@ pub(super) fn install(
             )?;
         }
         Kind::Media(variant) => {
+            ctx.provide_svg_descendant_style(
+                root.id(),
+                SvgDescendantStyle {
+                    inherit_current_color: true,
+                    ..Default::default()
+                },
+            )?;
+            let style = theme.style.clone();
+            let svg_variant = variant.clone();
+            runtime.svg = Some(bindings.cell(
+                [style.dependency(), svg_variant.dependency()],
+                move || SvgDescendantDefaults {
+                    size: (svg_variant.get_val() == EmptyMediaVariant::Icon).then(|| {
+                        let size = if style.get_val() == Style::Nova {
+                            16.0
+                        } else {
+                            24.0
+                        };
+                        [size, size]
+                    }),
+                    flex_shrink: Some(0.0),
+                    pointer_events: Some(PointerEvents::None),
+                },
+            ));
             root.flex_shrink(0.0)
                 .align_items(align_center())
                 .justify_content(justify_center())
@@ -186,5 +233,6 @@ pub(super) fn install(
             )?;
         }
     }
-    Ok(())
+    runtime.prepare(ctx, root.id())?;
+    Ok(runtime)
 }

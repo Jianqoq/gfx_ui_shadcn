@@ -90,9 +90,9 @@ allocation follow the rebased matrix. This fixes missing or displaced half-open 
 without enlarging padding, disabling clipping or changing Motion. Physical filter parameters
 retain their existing contract; a new procedural-filter coordinate-frame ABI is outside this fix.
 
-The dependency commits are initially local review candidates. They must not be described as
-published or accepted until their release/native validation and the authorized remote publication
-are complete. Historical password screenshots keep their original source hashes and limitations.
+These dependency commits were published and accepted by the App at the `4a2b87f0` component
+checkpoint, and retained by the Select styling integration below. Historical password screenshots
+keep their original source hashes and limitations.
 
 The exact SDK Git combination passes 3,164 release tests (six existing ignores); Tileink passes
 1,044 all-target release tests (228 existing opt-in ignores) and all 1,712 SVG outputs are
@@ -100,4 +100,41 @@ byte-identical to the original baseline. The component workspace, including its 
 consumer, passes release verification with five existing ignores. Formatting and strict all-target
 release Clippy pass. The isolated checkout restores ignored official reference inputs only after
 verifying their frozen SHA-256 values; no test is skipped or changed to accept missing evidence.
-App integration and publication are separate checkpoints still to be reported by the App chat.
+App integration and publication remain separate from component validation.
+
+## Accepted Select styling integration — 2026-11-07
+
+The App published main `8b0db14329aca9208b34cc76b2ccf3d1e80e0414` with this exact Git pair:
+
+- shadcn `3fb49211b0fff92ff877202e6c7cf1e6d2fae873` (instance-local SelectTriggerStyle).
+- renderer `bd68c421982c2ac558d03c039c7492e176870f4c`.
+- Tileink `1fb6f7602bc99d5a19dfec421b19e56c532a059b`.
+
+The authorized App chat confirmed 527 UI, 37 Host and 181 shared Release tests, formatting,
+strict Release Clippy, and 19 actual native window regressions. Its final staged-source export
+also built the connected launcher with all targets using only these Git revisions; all three
+workspace locks agree and no local development patch is used. Its release launcher was rebuilt.
+The optional Select style changes colors only; native selection, focus, invalid/read-only/disabled
+behavior, metrics and Motion retain their original controller. Subsequent Empty/SVG work is an
+independent candidate and does not silently replace this accepted pair.
+
+
+## Empty SVG candidate — 2026-11-07
+
+The independent Empty branch pins renderer f9120a831a81e666bc3344d04dff314aba9db1ca and retains
+Tileink 1fb6f7602bc99d5a19dfec421b19e56c532a059b. It extends the accepted renderer with opt-in
+SvgDescendantDefaults for all SVG descendants. Explicit dimensions, shrink and pointer policies
+remain caller-owned; the shared StyleExt declaration marker also covers generated root aliases.
+The earlier 7c0bc9e8 candidate is superseded by the failed-first root-alias correction.
+
+The component adds Empty's automatic nested SVG dimensions/currentColor/shrink/pointer rules,
+and validates same-window candidate ownership before retiring accepted Empty bindings. It passes
+1,191 workspace library/integration Release tests with five existing ignores, formatting, strict
+workspace/all-target Release Clippy and two actual native windows (four style/mode panels).
+The SDK passes 1,769 library/integration Release tests, four documentation tests, formatting and
+strict all-target Release Clippy. Native images, executable/source hashes and remaining fidelity
+gates are recorded in docs/empty.md and its immutable capture report.
+
+Publication of this candidate does not change the accepted App pair above. The authorized App
+chat owns integration, three lockfiles and main advancement, including any concurrent ButtonStyle
+extension. RGBA picker publication remains a separate branch and is not silently folded in here.

@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/empty_fixture.rs"]
 mod fixture;
+#[path = "empties/svg_capture.rs"]
+mod svg_capture;
 use gfx_ui_shadcn::{
     gfx_ui::{
         self,
@@ -50,7 +52,8 @@ fn main() -> anyhow::Result<()> {
     })
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
-        let style = if style() == Style::Nova {
+        let recipe = style();
+        let style = if recipe == Style::Nova {
             "nova"
         } else {
             "vega"
@@ -69,9 +72,13 @@ fn main() -> anyhow::Result<()> {
                         format!("artifacts/native-empty-{style}.json"),
                         serde_json::to_string_pretty(&capture::metrics(&snapshot))?,
                     )?;
-                    ui.screenshot_full()
-                        .await?
-                        .save(format!("artifacts/native-empty-{style}.png"))?;
+                    let image = ui.screenshot_full().await?;
+                    let ink = svg_capture::verify(&image, &snapshot, recipe)?;
+                    std::fs::write(
+                        format!("artifacts/native-empty-svg-ink-{style}.json"),
+                        serde_json::to_string_pretty(&ink)?,
+                    )?;
+                    image.save(format!("artifacts/native-empty-{style}.png"))?;
                     assert_eq!(
                         snapshot
                             .unique_node_by_automation_id("light-icon-title")
