@@ -1,0 +1,366 @@
+{
+  "frames": [
+    {
+      "phase": "collapsed",
+      "rows": [
+        {
+          "caption": {
+            "height": 20.0,
+            "width": 148.900390625,
+            "x": 484.0,
+            "y": 46.0
+          },
+          "caption_owner": "AutomationNodeId(4294967370)",
+          "child": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "child_owner": "AutomationNodeId(4294967368)",
+          "id": "c",
+          "mark": {
+            "height": 32.0,
+            "width": 20.0,
+            "x": 452.0,
+            "y": 40.0
+          },
+          "owner": "AutomationNodeId(4294967302)",
+          "row": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "scale": 1.0
+        },
+        {
+          "caption": {
+            "height": 19.0,
+            "width": 141.4553680419922,
+            "x": 490.6999816894531,
+            "y": 60.5
+          },
+          "caption_owner": "AutomationNodeId(4294967373)",
+          "child": {
+            "height": 60.79999923706055,
+            "width": 338.1999816894531,
+            "x": 448.8999938964844,
+            "y": 39.599998474121094
+          },
+          "child_owner": "AutomationNodeId(4294967371)",
+          "id": "b",
+          "mark": {
+            "height": 30.399999618530273,
+            "width": 19.0,
+            "x": 460.29998779296875,
+            "y": 54.79999923706055
+          },
+          "owner": "AutomationNodeId(4294967324)",
+          "row": {
+            "height": 60.79999923706055,
+            "width": 338.1999816894531,
+            "x": 448.8999938964844,
+            "y": 39.599998474121094
+          },
+          "scale": 0.949999988079071
+        },
+        {
+          "caption": {
+            "height": 18.0,
+            "width": 134.01034545898438,
+            "x": 497.4000244140625,
+            "y": 75.0
+          },
+          "caption_owner": "AutomationNodeId(4294967376)",
+          "child": {
+            "height": 57.599998474121094,
+            "width": 320.3999938964844,
+            "x": 457.8000183105469,
+            "y": 55.20000076293945
+          },
+          "child_owner": "AutomationNodeId(4294967374)",
+          "id": "a",
+          "mark": {
+            "height": 28.799999237060547,
+            "width": 18.0,
+            "x": 468.6000061035156,
+            "y": 69.5999984741211
+          },
+          "owner": "AutomationNodeId(4294967346)",
+          "row": {
+            "height": 57.599998474121094,
+            "width": 320.3999938964844,
+            "x": 457.8000183105469,
+            "y": 55.20000076293945
+          },
+          "scale": 0.8999999761581421
+        }
+      ]
+    },
+    {
+      "phase": "expanded",
+      "rows": [
+        {
+          "caption": {
+            "height": 20.0,
+            "width": 148.900390625,
+            "x": 484.0,
+            "y": 46.0
+          },
+          "caption_owner": "AutomationNodeId(4294967370)",
+          "child": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "child_owner": "AutomationNodeId(4294967368)",
+          "id": "c",
+          "mark": {
+            "height": 32.0,
+            "width": 20.0,
+            "x": 452.0,
+            "y": 40.0
+          },
+          "owner": "AutomationNodeId(4294967302)",
+          "row": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "scale": 1.0
+        },
+        {
+          "caption": {
+            "height": 20.0,
+            "width": 148.900390625,
+            "x": 484.0,
+            "y": 124.0
+          },
+          "caption_owner": "AutomationNodeId(4294967373)",
+          "child": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 102.0
+          },
+          "child_owner": "AutomationNodeId(4294967371)",
+          "id": "b",
+          "mark": {
+            "height": 32.0,
+            "width": 20.0,
+            "x": 452.0,
+            "y": 118.0
+          },
+          "owner": "AutomationNodeId(4294967324)",
+          "row": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 102.0
+          },
+          "scale": 1.0
+        },
+        {
+          "caption": {
+            "height": 20.0,
+            "width": 148.900390625,
+            "x": 484.0,
+            "y": 202.0
+          },
+          "caption_owner": "AutomationNodeId(4294967376)",
+          "child": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 180.0
+          },
+          "child_owner": "AutomationNodeId(4294967374)",
+          "id": "a",
+          "mark": {
+            "height": 32.0,
+            "width": 20.0,
+            "x": 452.0,
+            "y": 196.0
+          },
+          "owner": "AutomationNodeId(4294967346)",
+          "row": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 180.0
+          },
+          "scale": 1.0
+        }
+      ]
+    },
+    {
+      "phase": "collapsed-again",
+      "rows": [
+        {
+          "caption": {
+            "height": 20.0,
+            "width": 148.900390625,
+            "x": 484.0,
+            "y": 46.0
+          },
+          "caption_owner": "AutomationNodeId(4294967370)",
+          "child": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "child_owner": "AutomationNodeId(4294967368)",
+          "id": "c",
+          "mark": {
+            "height": 32.0,
+            "width": 20.0,
+            "x": 452.0,
+            "y": 40.0
+          },
+          "owner": "AutomationNodeId(4294967302)",
+          "row": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "scale": 1.0
+        },
+        {
+          "caption": {
+            "height": 19.0,
+            "width": 141.4553680419922,
+            "x": 490.6999816894531,
+            "y": 60.5
+          },
+          "caption_owner": "AutomationNodeId(4294967373)",
+          "child": {
+            "height": 60.79999923706055,
+            "width": 338.1999816894531,
+            "x": 448.8999938964844,
+            "y": 39.599998474121094
+          },
+          "child_owner": "AutomationNodeId(4294967371)",
+          "id": "b",
+          "mark": {
+            "height": 30.399999618530273,
+            "width": 19.0,
+            "x": 460.29998779296875,
+            "y": 54.79999923706055
+          },
+          "owner": "AutomationNodeId(4294967324)",
+          "row": {
+            "height": 60.79999923706055,
+            "width": 338.1999816894531,
+            "x": 448.8999938964844,
+            "y": 39.599998474121094
+          },
+          "scale": 0.949999988079071
+        },
+        {
+          "caption": {
+            "height": 18.0,
+            "width": 134.01034545898438,
+            "x": 497.4000244140625,
+            "y": 75.0
+          },
+          "caption_owner": "AutomationNodeId(4294967376)",
+          "child": {
+            "height": 57.599998474121094,
+            "width": 320.3999938964844,
+            "x": 457.8000183105469,
+            "y": 55.20000076293945
+          },
+          "child_owner": "AutomationNodeId(4294967374)",
+          "id": "a",
+          "mark": {
+            "height": 28.799999237060547,
+            "width": 18.0,
+            "x": 468.6000061035156,
+            "y": 69.5999984741211
+          },
+          "owner": "AutomationNodeId(4294967346)",
+          "row": {
+            "height": 57.599998474121094,
+            "width": 320.3999938964844,
+            "x": 457.8000183105469,
+            "y": 55.20000076293945
+          },
+          "scale": 0.8999999761581421
+        }
+      ]
+    },
+    {
+      "phase": "promoted",
+      "rows": [
+        {
+          "caption": {
+            "height": 20.0,
+            "width": 148.900390625,
+            "x": 484.0,
+            "y": 46.0
+          },
+          "caption_owner": "AutomationNodeId(4294967373)",
+          "child": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "child_owner": "AutomationNodeId(4294967371)",
+          "id": "b",
+          "mark": {
+            "height": 32.0,
+            "width": 20.0,
+            "x": 452.0,
+            "y": 40.0
+          },
+          "owner": "AutomationNodeId(4294967324)",
+          "row": {
+            "height": 64.0,
+            "width": 356.0,
+            "x": 440.0,
+            "y": 24.0
+          },
+          "scale": 1.0
+        },
+        {
+          "caption": {
+            "height": 19.0,
+            "width": 141.4553680419922,
+            "x": 490.6999816894531,
+            "y": 60.5
+          },
+          "caption_owner": "AutomationNodeId(4294967376)",
+          "child": {
+            "height": 60.79999923706055,
+            "width": 338.1999816894531,
+            "x": 448.8999938964844,
+            "y": 39.599998474121094
+          },
+          "child_owner": "AutomationNodeId(4294967374)",
+          "id": "a",
+          "mark": {
+            "height": 30.399999618530273,
+            "width": 19.0,
+            "x": 460.29998779296875,
+            "y": 54.79999923706055
+          },
+          "owner": "AutomationNodeId(4294967346)",
+          "row": {
+            "height": 60.79999923706055,
+            "width": 338.1999816894531,
+            "x": 448.8999938964844,
+            "y": 39.599998474121094
+          },
+          "scale": 0.949999988079071
+        }
+      ]
+    }
+  ],
+  "profile": "nova-light-820"
+}

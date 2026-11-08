@@ -30,7 +30,8 @@ may publish during manager replacement. Their callbacks run after the row borrow
   widths through 600 px the layout switches to its mobile offset. The same pinned
   mobile RTL position calculations can overlap the left and center columns.
 - The stack scales older cards around their centers when collapsed and keeps their
-  own measured heights for expansion. Rows above the visible limit retain their
+  own measured heights for expansion. The row pose is a subtree view transform: its
+  ordinary controls, text and caller-owned dynamic children share the same affine. Rows above the visible limit retain their
   data and become eligible when newer entries retire.
 - Windows resolves the reference's system font to Segoe UI. The 13 px title uses its
   semibold face and the description uses regular weight. The wrapper supplies the
@@ -48,7 +49,9 @@ may publish during manager replacement. Their callbacks run after the row borrow
   The action handler can keep a notification open. Cancel closes after its handler,
   while automatic expiry and explicit dismissal have distinct callbacks.
 - `SonnerManager::custom` mounts a caller-owned native widget using a dynamic child
-  transaction. `SonnerManager::promise` returns a task to poll on the UI thread.
+  transaction. Unstyled content fills the flex-only native wrapper so a caller's
+  percent-width root resolves against the notice, including after a resize. Styled
+  content retains the official intrinsic content column. `SonnerManager::promise` returns a task to poll on the UI thread.
   A stale task cannot publish into a replaced notification.
 
 ## Verification
@@ -75,3 +78,6 @@ announcements. RTL aligns the native blocks and controls. Terminal punctuation i
 text still uses native paragraph direction, so its visual position can differ from Chromium.
 Final removal currently restores the last native control after pointer
 actions, while the browser fixture leaves focus on the document in that sequence.
+
+The isolated custom-stack regression, actual animated native acceptance and exact
+App-compatible dependency baseline are recorded in [sonner-custom-stack.md](sonner-custom-stack.md).

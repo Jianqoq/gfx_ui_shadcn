@@ -156,7 +156,13 @@ impl SonnerRow {
                     FlexDirection::Row
                 }
             }));
+        // Sonner's unstyled content is block flow. Fill the native flex-only wrapper so
+        // percentages resolve against the row; styled content keeps its intrinsic column.
+        let active = styled.clone();
         self.content
+            .flex_grow(&scope.cell([active.dependency()], move || {
+                if active.get_val() { 0.0 } else { 1.0 }
+            }))
             .flex_direction(flex_column())
             .gap(px(2.0))
             .min_width(px(0.0));

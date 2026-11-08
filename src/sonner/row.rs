@@ -37,7 +37,9 @@ struct Pending {
 #[component(hierarchy:root {body {icon {status spinner} content {title description custom} cancel action} close ring},
     initialize:initialize,prepare:prepare)]
 pub(super) struct SonnerRow {
+    // The pose scales/translates the whole notice, including caller-owned descendants.
     #[child]
+    #[view_transform]
     #[opacity]
     pub root: Rect,
     #[child]
@@ -263,3 +265,6 @@ impl Drop for RowLease {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;
