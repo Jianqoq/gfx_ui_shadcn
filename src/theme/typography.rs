@@ -37,14 +37,15 @@ impl Theme {
     /// Provide theme font family and foreground to arbitrary native descendants. Preserve outer
     /// size/line-height/weight declarations and explicit child overrides. Call at an application or
     /// light/dark surface root, just as the browser reference imports its global body styles.
-    /// Authored fields at the same owner take priority, regardless of registration order.
+    /// Component recipes and authored fields at the same owner take priority over this
+    /// foundation, regardless of registration order. Applying a theme never replaces a recipe.
     /// Rebinding and actual owner removal release the previous theme producer.
     pub fn provide_text_style(
         &self,
         ctx: &mut BuildContext,
         owner: ElementId,
     ) -> gfx_ui::errors::Result<()> {
-        ctx.provide_default_text_style(
+        ctx.provide_base_text_style(
             owner,
             self.tokens.map_state(|tokens| TextStyle {
                 family: Some(FONT_FAMILY),

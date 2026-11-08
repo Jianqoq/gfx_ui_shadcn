@@ -218,3 +218,31 @@ component was rebuilt against this exact Git commit; all 16 states were freshly 
 native and browser windows with unchanged zero box/solid-ink deltas. All 1,202 component Release
 tests, the real source consumer, formatting and strict all-target Clippy passed again. This is
 the final pair for integration review; the intermediate SDK revision need not be adopted.
+
+## Balanced Empty candidate — 2026-11-08
+
+This independent candidate extends the c292cfed/a9399db6 Empty intrinsic checkpoint. It pins
+renderer f43de35a0b95555d417f4260ce30fac17f20f450 and Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733. Both are published on independent branches.
+The component branch is codex/empty-text-balance; publication sends its exact commit to the
+authorized App chat. App main and all three App dependency locks remain owned by that chat.
+
+The SDK adds TextStyle.wrap_style / TextWrapStyle, Text::wrap_style,
+Text::with_prepared_layout and BuildContext::provide_base_text_style. Fully explicit TextStyle
+struct literals need the added optional field or ..Default::default(). The existing Theme
+provider uses the base layer automatically, preserving component defaults on the same owner.
+Source get_buffer remains logical/greedy cached data; the callback API reads actual visual rows.
+The SDK also fixes offscreen visual navigation and immediate source/marker cache retirement.
+
+The exact Git combination passes 1,204 component Release tests in 111 suites, copied-source
+installation, formatting and strict all-target Release Clippy. Four native windows and four
+official browser profiles were freshly rebuilt/captured: 36 boxes have zero delta, and 48 row
+extents differ by at most one pixel across 12 states. Source/executable/capture hashes are in
+screenshots/empty-balance-native.json. This is a limited Empty fidelity checkpoint, with the
+full inventory still 64 components / five verified; no completion gate is waived.
+
+The latest App report is main 777aa5f615de3e12e60dba81138aba416073c118 and Worker
+75ba766ea01a992ec75efd571a3ed57a1b762800, retaining the accepted
+3a7aec03/f9120a83/1fb6f760 dependency baseline. It reports 551 UI, 53 Host and 662 Engine/Library
+Release tests plus 32 native regressions. Those are its unchanged-baseline results, not validation
+of this candidate. Await its accepted/deferred disposition; do not rewrite its manifests or locks.

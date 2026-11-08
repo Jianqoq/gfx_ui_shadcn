@@ -16,16 +16,26 @@ are changed. Caller Text declarations take priority over inherited component typ
 
 | Part | Official recipe represented natively |
 | --- | --- |
-| Empty | Full width, min-width zero, flex:1, centered column and inherited centered text, 16px gap. Nova 24px padding/rounded-xl; Vega 48px/rounded-lg. No default visible border or background. |
+| Empty | Full width, min-width zero, flex:1, centered column and inherited centered/balanced text, 16px gap. Nova 24px padding/rounded-xl; Vega 48px/rounded-lg. No default visible border or background. |
 | Header | Centered column, max-width 384px, 8px gap. |
 | Title | Neutral div, heading font, weight 500 and tracking -0.025em. Nova 14px/20px; Vega 18px/28px. |
 | Description | Neutral div (including the upstream p-typed/div-rendered detail), muted 14px/22.75px text. |
 | Media | Nonshrinking centered row, 8px bottom margin. Default is transparent and auto-sized; Icon is muted/foreground, rounded-lg and 32px Nova/40px Vega. |
-| Content | Full width/max 384px/min zero, centered column and 14px/20px text. Gap 10px Nova/16px Vega. |
+| Content | Full width/max 384px/min zero, centered column and inherited balanced 14px/20px text. Gap 10px Nova/16px Vega. |
 
 Native tracking already uses em. Multiplying the source -0.025em by font size before passing it
 into the native API incorrectly compressed headings. The official-layout regression first failed
 on the title bounds and protects the corrected unit, with no position or width compensation.
+
+## Balanced wrapping
+
+Empty and Content now provide the pinned inherited Balance policy. This uses the SDK's
+prepared native row view, not inserted line breaks or a narrower host box. Both standalone
+parts retain their recipe when a theme is registered on the same native owner. Theme defaults
+use the separate base layer; component defaults and authored fields remain independent.
+The source buffer still contains exact logical text. Public prepared-layout reads expose the
+actual visual rows; get_buffer is not a display-row API. Arbitrary browser text layouts and
+font-axis equality still require their own review.
 
 ## Actual evidence and its scope
 
@@ -310,3 +320,62 @@ library/integration Release tests, four documentation tests and strict checks. T
 was rebuilt and all native/browser phases recaptured: 128 box and 64 solid-ink comparisons still
 have zero delta. The component workspace again passes all 1,202 Release tests in 110 suites
 (five original ignores), actual source installation, formatting and strict all-target Clippy.
+
+## Inherited balanced text — 2026-11-08
+
+Empty and Content now apply the official inherited text-balance recipe. With Inter 14/400 in a
+260px host, "No tasks to show right now. Add a task to get started." displays one sentence on
+each line. Auto retains its ordinary long first row and short final row. Neither transition
+changes the source, host width or native owners; removing the authored Auto override restores
+the inherited recipe.
+
+The root issue was below component styling: native Text had no shared reflow view, and applying
+a theme to a component's aliased owner replaced that owner's default recipe. Renderer
+f43de35a0b95555d417f4260ce30fac17f20f450 adds a sparse wrap_style declaration, independent base
+theme declarations, and one prepared row view for measurement, glyph paint, underlines,
+selection, pointer hits and keyboard movement. It uses official Cosmic's cached shaped words
+and the same full Taffy host. Tileink 3691b054d103f4e7f2e57ea114cb92a2a50f7733 borrows individual
+rows, so a clamped/reflowed prefix can retain its unchanged source tail without copying it.
+Ordinary LineClamp source/range geometry and caller-owned clipping remain intact.
+
+Failed-first tests also caught mixed-font reflow revealing an unprepared paragraph, navigation
+stopping at the viewport, and input events reusing stale rows/ellipsis cursors before the next
+frame. Source mutations now retire those caches immediately. Color-only changes and repeated
+navigation reuse glyphs; no source rewrite, component coordinate correction, dependency fork,
+second painter or rasterization change is introduced.
+
+Two new component tests exercise Root and standalone Content in Nova/Vega, including applying
+the theme after configuring the component. The final immutable Git combination passes 1,204
+workspace library/integration Release tests in 111 suites, including actual copied-source
+installation (five existing ignores), formatting and strict all-target Release Clippy. The SDK
+passes 1,795 Release tests plus four documentation tests; Tileink separately passes 1,049
+all-target Release tests and 1,712 unchanged actual SVG renders.
+
+The final Git SDK was rebuilt and all native/browser captures repeated. Four actual native
+windows and four pinned official Chromium profiles each cover inherited Balance, authored Auto
+and restoration. All 36 boxes agree exactly; all 48 text-row ink extents are within one pixel.
+Chrome's optical sizing is unchanged. These two-text cases do not establish universal text
+raster, bidi composition, variable-font-axis or balance-algorithm equality. Empty and the full
+registry remain in_progress with five verified entries.
+
+[Source-bound capture proof](screenshots/empty-balance-native.json) binds 659 native/test inputs,
+34 immutable SDK inputs, nine raw browser inputs, four generated source snapshots, the actual
+native executable and all 24 fresh images. [Comparison](screenshots/empty-balance-comparison.json)
+records the measured limits. Historical captures retain their original versions and hashes.
+
+~~~powershell
+node reference/capture-empty-balance.mjs
+$env:SHADCN_CAPTURE='1'
+foreach ($styleName in @('nova', 'vega')) {
+    foreach ($modeName in @('light', 'dark')) {
+        $env:SHADCN_STYLE=$styleName
+        $env:SHADCN_MODE=$modeName
+        cargo run --release --features dx12 --example empty_balance
+    }
+}
+python tools/compare_empty_balance.py
+~~~
+
+![Actual native balanced text](screenshots/native-empty-balance-nova-light-balanced.png)
+
+![Pinned official browser balanced text](screenshots/browser-empty-balance-nova-light-balanced.png)

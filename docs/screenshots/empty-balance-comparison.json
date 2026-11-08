@@ -1,0 +1,935 @@
+{
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "balanced",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 210,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 231,
+                  "bottom": 244
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 232,
+                  "bottom": 244
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 215,
+                  "right": 384,
+                  "top": 268,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 269,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 290,
+                  "bottom": 302
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "auto",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now. Add a task",
+                "to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 173,
+                  "right": 427,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 254,
+                  "right": 344,
+                  "top": 231,
+                  "bottom": 244
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 172,
+                  "right": 428,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 254,
+                  "right": 345,
+                  "top": 232,
+                  "bottom": 244
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here when you",
+                "upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 181,
+                  "right": 418,
+                  "top": 268,
+                  "bottom": 282
+                },
+                {
+                  "left": 235,
+                  "right": 364,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 180,
+                  "right": 418,
+                  "top": 269,
+                  "bottom": 282
+                },
+                {
+                  "left": 235,
+                  "right": 364,
+                  "top": 290,
+                  "bottom": 302
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 210,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 231,
+                  "bottom": 244
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 232,
+                  "bottom": 244
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 215,
+                  "right": 384,
+                  "top": 268,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 269,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 290,
+                  "bottom": 302
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "balanced",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 231,
+                  "bottom": 244
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 232,
+                  "bottom": 244
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 214,
+                  "right": 384,
+                  "top": 268,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 269,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 399,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "auto",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now. Add a task",
+                "to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 172,
+                  "right": 427,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 254,
+                  "right": 344,
+                  "top": 231,
+                  "bottom": 244
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 172,
+                  "right": 428,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 253,
+                  "right": 345,
+                  "top": 232,
+                  "bottom": 244
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here when you",
+                "upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 180,
+                  "right": 418,
+                  "top": 268,
+                  "bottom": 282
+                },
+                {
+                  "left": 235,
+                  "right": 364,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 180,
+                  "right": 418,
+                  "top": 269,
+                  "bottom": 282
+                },
+                {
+                  "left": 235,
+                  "right": 365,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 231,
+                  "bottom": 244
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 208,
+                  "bottom": 221
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 232,
+                  "bottom": 244
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 214,
+                  "right": 384,
+                  "top": 268,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 269,
+                  "bottom": 282
+                },
+                {
+                  "left": 200,
+                  "right": 399,
+                  "top": 289,
+                  "bottom": 302
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "balanced",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 210,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 235,
+                  "bottom": 248
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 236,
+                  "bottom": 248
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 215,
+                  "right": 384,
+                  "top": 272,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 273,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 294,
+                  "bottom": 306
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "auto",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now. Add a task",
+                "to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 173,
+                  "right": 427,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 254,
+                  "right": 344,
+                  "top": 235,
+                  "bottom": 248
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 172,
+                  "right": 428,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 254,
+                  "right": 345,
+                  "top": 236,
+                  "bottom": 248
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here when you",
+                "upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 181,
+                  "right": 418,
+                  "top": 272,
+                  "bottom": 286
+                },
+                {
+                  "left": 235,
+                  "right": 364,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 180,
+                  "right": 418,
+                  "top": 273,
+                  "bottom": 286
+                },
+                {
+                  "left": 235,
+                  "right": 364,
+                  "top": 294,
+                  "bottom": 306
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 210,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 235,
+                  "bottom": 248
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 236,
+                  "bottom": 248
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 215,
+                  "right": 384,
+                  "top": 272,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 273,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 294,
+                  "bottom": 306
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "balanced",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 235,
+                  "bottom": 248
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 236,
+                  "bottom": 248
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 214,
+                  "right": 384,
+                  "top": 272,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 273,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 399,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "auto",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now. Add a task",
+                "to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 172,
+                  "right": 427,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 254,
+                  "right": 344,
+                  "top": 235,
+                  "bottom": 248
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 172,
+                  "right": 428,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 253,
+                  "right": 345,
+                  "top": 236,
+                  "bottom": 248
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here when you",
+                "upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 180,
+                  "right": 418,
+                  "top": 272,
+                  "bottom": 286
+                },
+                {
+                  "left": 235,
+                  "right": 364,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 180,
+                  "right": 418,
+                  "top": 273,
+                  "bottom": 286
+                },
+                {
+                  "left": 235,
+                  "right": 365,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "samples": [
+            {
+              "id": "message",
+              "lines": [
+                "No tasks to show right now.",
+                "Add a task to get started."
+              ],
+              "native_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 381,
+                  "top": 235,
+                  "bottom": 248
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 209,
+                  "right": 390,
+                  "top": 212,
+                  "bottom": 225
+                },
+                {
+                  "left": 217,
+                  "right": 382,
+                  "top": 236,
+                  "bottom": 248
+                }
+              ]
+            },
+            {
+              "id": "detail",
+              "lines": [
+                "Your files will appear here",
+                "when you upload a document."
+              ],
+              "native_ink": [
+                {
+                  "left": 214,
+                  "right": 384,
+                  "top": 272,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 398,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ],
+              "browser_ink": [
+                {
+                  "left": 214,
+                  "right": 385,
+                  "top": 273,
+                  "bottom": 286
+                },
+                {
+                  "left": 200,
+                  "right": 399,
+                  "top": 293,
+                  "bottom": 306
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "states": 12,
+  "boxes": 36,
+  "text_ink_pairs": 48,
+  "max_box_delta": 0,
+  "max_text_extent_delta_px": 1,
+  "full_empty_status": "in_progress",
+  "scope": "Two real Empty texts, inherited Balance/authored Auto/restoration; browser optical sizing unchanged. No universal raster or algorithm equality claim."
+}

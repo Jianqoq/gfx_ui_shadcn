@@ -14,7 +14,7 @@ use gfx_ui::{
     lib::taffy,
     prelude::*,
     props::{BorderRadius, BorderStyle},
-    text::{TextAlign, TextStyle, TextWeight},
+    text::{TextAlign, TextStyle, TextWeight, TextWrapStyle},
     var::DerivedCell,
 };
 
@@ -94,6 +94,7 @@ pub(super) fn install(
                 root.id(),
                 TextStyle {
                     align: Some(TextAlign::Center),
+                    wrap_style: Some(TextWrapStyle::Balance),
                     ..Default::default()
                 },
             )?;
@@ -123,6 +124,7 @@ pub(super) fn install(
                 TextStyle {
                     font_size: Some(14.0),
                     line_height: Some(20.0.into()),
+                    wrap_style: Some(TextWrapStyle::Balance),
                     ..Default::default()
                 },
             )?;
