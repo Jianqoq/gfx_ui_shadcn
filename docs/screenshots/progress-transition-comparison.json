@@ -1,0 +1,10 @@
+{
+  "profiles": 4,
+  "frames_per_profile": 5,
+  "boxes": 180,
+  "solid_samples": 540,
+  "max_box_delta": 0.0106201171875,
+  "max_rgb_delta": 0,
+  "status": "in_progress",
+  "scope": "Actual source/consumer width, solid color, radius and opacity transitions. Full Intl, remaining CSS properties, platform AT and DPR/raster gates remain."
+}

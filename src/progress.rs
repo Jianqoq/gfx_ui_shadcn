@@ -196,6 +196,7 @@ fn append_default_track(
 }
 impl Progress {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root.group_opacity(true);
         self.context = Some(context::Root::new(ctx, self.root.as_mut())?);
         self.attributes = Some(Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())?;

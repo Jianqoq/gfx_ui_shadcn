@@ -16,6 +16,7 @@ pub(super) fn initialize(
     part: &Part,
     kind: Kind,
 ) -> gfx_ui::errors::Result<()> {
+    root.group_opacity(true);
     let theme = &part.theme;
     border(root, &part.defaults, theme);
     let flow = part.flow.source();
@@ -82,6 +83,10 @@ pub(super) fn initialize(
                 }));
         }
         Kind::Indicator => {
+            root.surface_mut().style_transition(
+                ctx,
+                Some(gfx_ui::motion::StyleTransition::controlled(&theme.motion)),
+            )?;
             let data = part.reading.display.clone();
             root.height(&part.height)
                 .width(&part.defaults.cell([data.dependency()], {
@@ -114,10 +119,12 @@ pub(super) fn initialize(
                 }
             }));
             let tokens = theme.tokens.clone();
-            root.surface_mut()
-                .color(part.defaults.value([tokens.dependency()], move || {
+            root.surface_mut().color_in(
+                part.defaults.value([tokens.dependency()], move || {
                     Brush::Solid(tokens.get_val().primary)
-                }));
+                }),
+                gfx_ui::motion::StyleColorSpace::Oklab,
+            );
         }
     }
     Ok(())
@@ -127,10 +134,12 @@ pub(super) fn border(root: &mut DynChildren, bindings: &Bindings, theme: &Theme)
     // Install it once: Rect's transparent default hid borders, while rebinding would erase
     // a consumer's own color. The stable theme facade still follows live token changes.
     let tokens = theme.tokens.clone();
-    root.surface_mut()
-        .border_color(bindings.value([tokens.dependency()], move || {
+    root.surface_mut().border_color_in(
+        bindings.value([tokens.dependency()], move || {
             Brush::Solid(tokens.get_val().border)
-        }));
+        }),
+        gfx_ui::motion::StyleColorSpace::Oklab,
+    );
 }
 fn direction(flow: Option<taffy::Direction>) -> TextAlignDirection {
     if flow == Some(taffy::Direction::Rtl) {

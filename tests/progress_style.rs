@@ -10,6 +10,7 @@ use gfx_ui_shadcn::{
         build::Widget,
         layout::StyleExt,
         lib::taffy::LengthPercentage,
+        motion::MotionPolicy,
         prelude::*,
         props::{BorderStyle, BorderWidths},
         var::StateCell,
@@ -22,6 +23,9 @@ fn all_progress_surfaces_keep_zero_default_width_and_consumer_borders_on_rebind(
     fonts::with_fonts(|ctx| {
         let mut case = scene::Case::build(ctx).unwrap();
         let theme = Theme::default();
+        // This case verifies final border declarations. Actual animated frames have a
+        // separate native/browser oracle and must not be mistaken for their endpoints.
+        theme.motion.set(MotionPolicy::Instant);
         let widths = StateCell::new(BorderWidths::all(2.));
         case.configure(
             ctx,
@@ -49,9 +53,11 @@ fn all_progress_surfaces_keep_zero_default_width_and_consumer_borders_on_rebind(
                 .border_style(BorderStyle::Dashed);
         }
         case.progress.width(px(300.)).height(px(120.));
+        let replacement_theme = Theme::default();
+        replacement_theme.motion.set(MotionPolicy::Instant);
         case.configure(
             ctx,
-            &Theme::default(),
+            &replacement_theme,
             &StateCell::new(Some(75.)),
             ProgressProps::default(),
             "Transfer",

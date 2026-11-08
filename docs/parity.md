@@ -416,7 +416,7 @@ component to verified parity.
 | navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
-| progress | in_progress | src/progress.rs | 30 | 80 |
+| progress | in_progress | src/progress.rs | 35 | 142 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
@@ -1288,3 +1288,12 @@ The five surfaces now retain the official universal border color with zero defau
 Consumer widths/colors/styles survive rebinding and live theme updates. Four actual native/browser
 profiles match 120 boxes and 120 solid border samples exactly. Progress remains in_progress;
 [scope and root cause](progress-style.md) distinguish this checkpoint from full style/transition parity.
+
+## Progress live declaration transitions
+
+The Indicator now presents source and caller-owned width, color, border, radius and opacity changes
+on the shared native Motion runtime. Four actual native/browser profiles at five times match
+180 boxes within 0.010621px and 540 solid/edge samples exactly. Raw values and owner identities
+stay immediate and stable. See [native transitions](progress-transition.md) for root causes, tests
+and the remaining property, Intl, paint/hit order, platform AT and DPR/raster gates. Progress remains
+`in_progress`, and the full registry still has five verified components.

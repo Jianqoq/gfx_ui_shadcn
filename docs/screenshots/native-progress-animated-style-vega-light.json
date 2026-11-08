@@ -1,0 +1,472 @@
+{
+  "mode": "light",
+  "phases": [
+    {
+      "phase": "zero",
+      "rows": [
+        {
+          "box": {
+            "height": 92.0,
+            "width": 640.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "theme-root",
+          "owner": "ElementId(NodeId(4294967299))",
+          "pixel": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 180.0,
+            "x": 36.0,
+            "y": 84.0
+          },
+          "id": "theme-label",
+          "owner": "ElementId(NodeId(4294967302))",
+          "pixel": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 80.0,
+            "x": 572.0,
+            "y": 84.0
+          },
+          "id": "theme-value",
+          "owner": "ElementId(NodeId(4294967304))",
+          "pixel": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 616.0,
+            "x": 36.0,
+            "y": 124.0
+          },
+          "id": "theme-track",
+          "owner": "ElementId(NodeId(4294967300))",
+          "pixel": [
+            245,
+            245,
+            245
+          ]
+        },
+        {
+          "box": {
+            "height": 16.0,
+            "width": 462.0,
+            "x": 36.0,
+            "y": 128.0
+          },
+          "id": "theme-indicator",
+          "owner": "ElementId(NodeId(4294967301))",
+          "pixel": [
+            23,
+            23,
+            23
+          ]
+        },
+        {
+          "box": {
+            "height": 92.0,
+            "width": 640.0,
+            "x": 24.0,
+            "y": 188.0
+          },
+          "id": "custom-root",
+          "owner": "ElementId(NodeId(4294967306))",
+          "pixel": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 180.0,
+            "x": 36.0,
+            "y": 200.0
+          },
+          "id": "custom-label",
+          "owner": "ElementId(NodeId(4294967309))",
+          "pixel": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 80.0,
+            "x": 572.0,
+            "y": 200.0
+          },
+          "id": "custom-value",
+          "owner": "ElementId(NodeId(4294967311))",
+          "pixel": [
+            255,
+            255,
+            255
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 616.0,
+            "x": 36.0,
+            "y": 240.0
+          },
+          "id": "custom-track",
+          "owner": "ElementId(NodeId(4294967307))",
+          "pixel": [
+            245,
+            245,
+            245
+          ]
+        },
+        {
+          "box": {
+            "height": 16.0,
+            "width": 462.0,
+            "x": 36.0,
+            "y": 244.0
+          },
+          "id": "custom-indicator",
+          "owner": "ElementId(NodeId(4294967308))",
+          "pixel": [
+            23,
+            23,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "width",
+      "rows": [
+        {
+          "box": {
+            "height": 92.0,
+            "width": 640.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "theme-root",
+          "owner": "ElementId(NodeId(4294967299))",
+          "pixel": [
+            80,
+            110,
+            140
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 180.0,
+            "x": 38.0,
+            "y": 86.0
+          },
+          "id": "theme-label",
+          "owner": "ElementId(NodeId(4294967302))",
+          "pixel": [
+            80,
+            110,
+            140
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 80.0,
+            "x": 570.0,
+            "y": 86.0
+          },
+          "id": "theme-value",
+          "owner": "ElementId(NodeId(4294967304))",
+          "pixel": [
+            80,
+            110,
+            140
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 612.0,
+            "x": 38.0,
+            "y": 124.0
+          },
+          "id": "theme-track",
+          "owner": "ElementId(NodeId(4294967300))",
+          "pixel": [
+            80,
+            110,
+            140
+          ]
+        },
+        {
+          "box": {
+            "height": 16.0,
+            "width": 456.0,
+            "x": 40.0,
+            "y": 128.0
+          },
+          "id": "theme-indicator",
+          "owner": "ElementId(NodeId(4294967301))",
+          "pixel": [
+            80,
+            110,
+            140
+          ]
+        },
+        {
+          "box": {
+            "height": 92.0,
+            "width": 640.0,
+            "x": 24.0,
+            "y": 188.0
+          },
+          "id": "custom-root",
+          "owner": "ElementId(NodeId(4294967306))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 180.0,
+            "x": 38.0,
+            "y": 202.0
+          },
+          "id": "custom-label",
+          "owner": "ElementId(NodeId(4294967309))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 80.0,
+            "x": 570.0,
+            "y": 202.0
+          },
+          "id": "custom-value",
+          "owner": "ElementId(NodeId(4294967311))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 612.0,
+            "x": 38.0,
+            "y": 240.0
+          },
+          "id": "custom-track",
+          "owner": "ElementId(NodeId(4294967307))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 16.0,
+            "width": 456.0,
+            "x": 40.0,
+            "y": 244.0
+          },
+          "id": "custom-indicator",
+          "owner": "ElementId(NodeId(4294967308))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "token",
+      "rows": [
+        {
+          "box": {
+            "height": 92.0,
+            "width": 640.0,
+            "x": 24.0,
+            "y": 72.0
+          },
+          "id": "theme-root",
+          "owner": "ElementId(NodeId(4294967299))",
+          "pixel": [
+            40,
+            150,
+            100
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 180.0,
+            "x": 38.0,
+            "y": 86.0
+          },
+          "id": "theme-label",
+          "owner": "ElementId(NodeId(4294967302))",
+          "pixel": [
+            40,
+            150,
+            100
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 80.0,
+            "x": 570.0,
+            "y": 86.0
+          },
+          "id": "theme-value",
+          "owner": "ElementId(NodeId(4294967304))",
+          "pixel": [
+            40,
+            150,
+            100
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 612.0,
+            "x": 38.0,
+            "y": 124.0
+          },
+          "id": "theme-track",
+          "owner": "ElementId(NodeId(4294967300))",
+          "pixel": [
+            40,
+            150,
+            100
+          ]
+        },
+        {
+          "box": {
+            "height": 16.0,
+            "width": 456.0,
+            "x": 40.0,
+            "y": 128.0
+          },
+          "id": "theme-indicator",
+          "owner": "ElementId(NodeId(4294967301))",
+          "pixel": [
+            40,
+            150,
+            100
+          ]
+        },
+        {
+          "box": {
+            "height": 92.0,
+            "width": 640.0,
+            "x": 24.0,
+            "y": 188.0
+          },
+          "id": "custom-root",
+          "owner": "ElementId(NodeId(4294967306))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 180.0,
+            "x": 38.0,
+            "y": 202.0
+          },
+          "id": "custom-label",
+          "owner": "ElementId(NodeId(4294967309))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 80.0,
+            "x": 570.0,
+            "y": 202.0
+          },
+          "id": "custom-value",
+          "owner": "ElementId(NodeId(4294967311))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 24.0,
+            "width": 612.0,
+            "x": 38.0,
+            "y": 240.0
+          },
+          "id": "custom-track",
+          "owner": "ElementId(NodeId(4294967307))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        },
+        {
+          "box": {
+            "height": 16.0,
+            "width": 456.0,
+            "x": 40.0,
+            "y": 244.0
+          },
+          "id": "custom-indicator",
+          "owner": "ElementId(NodeId(4294967308))",
+          "pixel": [
+            190,
+            90,
+            40
+          ]
+        }
+      ]
+    }
+  ],
+  "stable_owners": true,
+  "style": "vega"
+}

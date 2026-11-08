@@ -91,6 +91,9 @@ impl Part {
         let colors = self.theme.tokens.clone();
         self.bindings
             .watch(&theme.tokens, move |v| colors.set_if_changed(v));
+        let motion = self.theme.motion.clone();
+        self.bindings
+            .watch(&theme.motion, move |value| motion.set_if_changed(value));
         let style = self.theme.style.clone();
         self.bindings
             .watch(&theme.style, move |v| style.set_if_changed(v));

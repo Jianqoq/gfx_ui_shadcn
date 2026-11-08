@@ -170,6 +170,10 @@ impl Root {
         self.model
             .bindings
             .watch(&theme.tokens, move |v| colors.set_if_changed(v));
+        let motion = self.model.theme.motion.clone();
+        self.model
+            .bindings
+            .watch(&theme.motion, move |value| motion.set_if_changed(value));
         let style = self.model.theme.style.clone();
         self.model
             .bindings

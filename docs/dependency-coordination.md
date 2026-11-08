@@ -345,3 +345,32 @@ This candidate passes 1,230 Release tests in 117 suites (five original ignores),
 source-copy consumer, formatting, strict all-target Release Clippy, documentation tests and 23
 evidence-tool tests. Four actual native windows match 120 boxes and 120 border samples exactly.
 These are border-contract results; Progress and the full registry retain their incomplete status.
+
+## App consumer-style acknowledgement and native transitions — 2026-11-08
+
+The App recorded component 1ef46f783a55977ddaadf9dd56d2dd70c5d0bef2 with renderer
+9710f5b877729e6f8e3669a017e000ee4e1b5a05 and Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733, and continues HOLD. Its documentation-only
+App/main commit 2df6a2d4c33367fa6de560017484cecede34b99c leaves the accepted pair,
+manifests, three locks and verified executable unchanged.
+
+The isolated codex/progress-native-transitions candidate consumes published renderer
+e4463f6d394f98db6dd366fdf0285e6641169287 on codex/native-style-transitions.
+This additive native API observes live declarations through Rect::style_transition and executes
+on the existing shared Motion runtime. StyleColorSpace preserves ordinary caller RGB versus modern
+theme interpolation. It does not replace authored bindings, allocate wrapper nodes or change
+Taffy, Cosmic Text, normal brush interpolation or text compositing.
+
+Progress installs its source Indicator transition once, forwards live MotionPolicy and enables
+the source surfaces' subtree opacity. Consumers can disable or replace the transition without
+reconfiguration restoring defaults. App manifests/main and its locks remain owned by the App chat.
+The native dependency passes 1,830 Release tests, four doc tests, formatting and strict
+affected-crate/all-target Release Clippy. Mixed nonzero pixel/percentage interpolation and remaining
+CSS properties stay open, alongside the full Progress gates. See progress-transition.md.
+
+
+The final candidate passes 1,235 Release tests in 118 library/integration suites (five original
+ignores), the compiled/running copied-source consumer, formatting, strict workspace/all-target
+Release Clippy, documentation tests and 23 evidence-tool tests. Eight actual final-Git native
+windows produce 180 animation boxes / 540 exact samples plus 120 border boxes / 120 exact samples.
+The exact component revision is sent once published, preserving the App HOLD.
