@@ -81,3 +81,7 @@ actions, while the browser fixture leaves focus on the document in that sequence
 
 The isolated custom-stack regression, actual animated native acceptance and exact
 App-compatible dependency baseline are recorded in [sonner-custom-stack.md](sonner-custom-stack.md).
+
+The global viewport is an explicit native modal branch. Active modal isolation preserves
+notification actions while continuing to hide ordinary background UI; see
+[sonner-modal.md](sonner-modal.md).

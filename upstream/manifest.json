@@ -3357,7 +3357,10 @@
         "percent_custom_root_fills_the_notice_without_a_fixed_pixel_width",
         "scaled_custom_descendants_keep_the_row_width_and_center",
         "examples/sonner_custom_stack/verify.rs",
-        "tools/compare_sonner_custom_stack.py"
+        "tools/compare_sonner_custom_stack.py",
+        "examples/sonner_modal.rs",
+        "reference/capture-sonner-modal.mjs",
+        "official_modal_notification_reference_keeps_source_hashes_and_modal_ownership"
       ],
       "visual_captures": [
         "docs/screenshots/browser-sonner-nova-light-820-single.png",
@@ -3400,7 +3403,22 @@
         "docs/screenshots/native-sonner-custom-vega-dark-820.json",
         "docs/screenshots/native-sonner-custom-vega-light-820.json",
         "docs/screenshots/sonner-custom-stack-comparison.json",
-        "docs/screenshots/sonner-custom-stack-native.json"
+        "docs/screenshots/sonner-custom-stack-native.json",
+        "docs/screenshots/browser-sonner-modal-dark-after.png",
+        "docs/screenshots/browser-sonner-modal-dark-before.png",
+        "docs/screenshots/browser-sonner-modal-light-after.png",
+        "docs/screenshots/browser-sonner-modal-light-before.png",
+        "docs/screenshots/native-sonner-modal-light-0.png",
+        "docs/screenshots/native-sonner-modal-light-1.png",
+        "docs/screenshots/native-sonner-modal-dark-0.png",
+        "docs/screenshots/native-sonner-modal-dark-1.png",
+        "docs/screenshots/native-sonner-modal-light-0.txt",
+        "docs/screenshots/native-sonner-modal-light-1.txt",
+        "docs/screenshots/native-sonner-modal-dark-0.txt",
+        "docs/screenshots/native-sonner-modal-dark-1.txt",
+        "docs/screenshots/native-sonner-modal-before-fix.png",
+        "docs/screenshots/native-sonner-modal-before-fix.txt",
+        "docs/screenshots/sonner-modal-native.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
