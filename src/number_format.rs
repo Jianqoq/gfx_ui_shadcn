@@ -1,12 +1,16 @@
 //! Shared native number formatting. Raw control values never pass through formatted text.
-use fixed_decimal::{Decimal, Sign, SignedRoundingMode, UnsignedRoundingMode};
-use icu_decimal::DecimalFormatter;
+use fixed_decimal::{Decimal, Sign};
 mod data;
+mod format;
 mod locale;
+mod options;
 mod percent;
 mod percent_data;
+mod precision;
 mod symbols;
+pub(crate) use format::NumberFormatter;
 pub use locale::NumberLocale;
+pub use options::*;
 pub(crate) use percent::DefaultPercentFormatter;
 
 /// Exact shortest ECMAScript decimal input. All finite f64 spellings fit fixed_decimal's limits.
@@ -33,31 +37,19 @@ fn decimal(value: f64) -> Decimal {
     };
     result
 }
-
 /// Intl's default decimal policy, shared by range descriptions without format options.
 #[derive(Debug)]
-pub(crate) struct DefaultDecimalFormatter {
-    inner: DecimalFormatter,
-}
+pub(crate) struct DefaultDecimalFormatter(NumberFormatter);
 impl DefaultDecimalFormatter {
     pub fn new(locale: &NumberLocale) -> anyhow::Result<Self> {
-        Ok(Self {
-            inner: DecimalFormatter::try_new_unstable(
-                &symbols::SymbolsProvider,
-                locale.resolve()?.into(),
-                Default::default(),
-            )?,
-        })
+        Ok(Self(NumberFormatter::new(
+            locale,
+            &NumberFormatOptions::default(),
+        )?))
     }
     pub fn format(&self, value: f64) -> anyhow::Result<String> {
         anyhow::ensure!(value.is_finite(), "Formatted control values must be finite");
-        let mut decimal = decimal(value);
-        decimal.round_with_mode(
-            -3,
-            SignedRoundingMode::Unsigned(UnsignedRoundingMode::HalfExpand),
-        );
-        decimal.absolute.trim_end();
-        Ok(self.inner.format_to_string(&decimal))
+        Ok(self.0.format(value))
     }
 }
 #[cfg(test)]

@@ -179,8 +179,11 @@ impl Root {
     ) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
         let domain = (props.min, props.max);
-        let formatter =
-            super::format::Formatter::new(props.locale.clone(), props.formatter.clone());
+        let formatter = super::format::Formatter::new(
+            props.locale.clone(),
+            props.format.clone(),
+            props.formatter.clone(),
+        );
         // Reject an already-used bad locale before replacing the accepted subscriptions.
         formatter.prepare(value.get_val())?;
         self.model.bindings.clear();

@@ -1,20 +1,30 @@
-//! Root-owned format preparation. Null never constructs Intl or validates an unused locale.
-use super::{NumberLocale, ProgressFormatter, ProgressReading};
-use crate::number_format::DefaultPercentFormatter;
+//! Root-owned format preparation. Null never validates unused locale/options.
+use super::{NumberFormatOptions, NumberLocale, NumberStyle, ProgressFormatter, ProgressReading};
+use crate::number_format::NumberFormatter;
 use std::cell::RefCell;
-
 pub(super) enum Formatter {
     Native {
         locale: NumberLocale,
-        prepared: RefCell<Option<Box<DefaultPercentFormatter>>>,
+        options: NumberFormatOptions,
+        default_percent: bool,
+        prepared: RefCell<Option<Box<NumberFormatter>>>,
     },
     Custom(ProgressFormatter),
 }
 impl Formatter {
-    pub fn new(locale: NumberLocale, custom: Option<ProgressFormatter>) -> Self {
+    pub fn new(
+        locale: NumberLocale,
+        options: Option<NumberFormatOptions>,
+        custom: Option<ProgressFormatter>,
+    ) -> Self {
         custom.map_or_else(
             || Self::Native {
                 locale,
+                default_percent: options.is_none(),
+                options: options.unwrap_or_else(|| NumberFormatOptions {
+                    style: NumberStyle::Percent,
+                    ..Default::default()
+                }),
                 prepared: RefCell::new(None),
             },
             Self::Custom,
@@ -22,10 +32,15 @@ impl Formatter {
     }
     pub fn prepare(&self, value: Option<f64>) -> anyhow::Result<()> {
         if value.is_some()
-            && let Self::Native { locale, prepared } = self
+            && let Self::Native {
+                locale,
+                options,
+                prepared,
+                ..
+            } = self
             && prepared.borrow().is_none()
         {
-            *prepared.borrow_mut() = Some(Box::new(DefaultPercentFormatter::new(locale)?));
+            *prepared.borrow_mut() = Some(Box::new(NumberFormatter::new(locale, options)?));
         }
         Ok(())
     }
@@ -35,11 +50,19 @@ impl Formatter {
         };
         self.prepare(Some(value))?;
         Ok(match self {
-            Self::Native { prepared, .. } => prepared
+            Self::Native {
+                prepared,
+                default_percent,
+                ..
+            } => prepared
                 .borrow()
                 .as_ref()
                 .expect("non-null format was prepared")
-                .format(value / 100.),
+                .format(if *default_percent {
+                    value / 100.
+                } else {
+                    value
+                }),
             Self::Custom(formatter) => formatter(reading),
         })
     }

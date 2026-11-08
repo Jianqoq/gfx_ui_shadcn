@@ -1,0 +1,822 @@
+[
+  {
+    "phase": "initial",
+    "rows": [
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Decimal",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "12.5",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "12.5"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Percent",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "1,250%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "1,250%"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Fixed fraction",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "12,50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "12,50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "12.50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "12.50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Signed",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "+12.5",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "+12.5"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Nickel",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "12.50",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "12.50"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Grouping",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "00.012,5",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "00.012,5"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Ceil",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "١٣",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "١٣"
+      }
+    ]
+  },
+  {
+    "phase": "negative",
+    "rows": [
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Decimal",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "-1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "-1.25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Percent",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "-125%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "-125%"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Fixed fraction",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "-1,25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "-1,25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "-1.250",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "-1.250"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Signed",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "-1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "-1.25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Nickel",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "-1.25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "-1.25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Grouping",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "-00.001,25",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "-00.001,25"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Ceil",
+        "indicator": {
+          "height": 4.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "؜-١",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "؜-١"
+      }
+    ]
+  },
+  {
+    "phase": "indeterminate",
+    "rows": [
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Decimal",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Percent",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Fixed fraction",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Signed",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Nickel",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Grouping",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Ceil",
+        "indicator": {
+          "height": 4.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      }
+    ]
+  },
+  {
+    "phase": "rounded",
+    "rows": [
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Decimal",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "999.95",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "999.95"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Percent",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "99,995%",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "99,995%"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Fixed fraction",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "999,95",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "999,95"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "1,000",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "1,000"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Signed",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "+999.95",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "+999.95"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Nickel",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "999.95",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "999.95"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Grouping",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "00.999,95",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "00.999,95"
+      },
+      {
+        "bits": "408f3f999999999a",
+        "box": {
+          "height": 36.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Ceil",
+        "indicator": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "١٬٠٠٠",
+        "track": {
+          "height": 4.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "١٬٠٠٠"
+      }
+    ]
+  }
+]

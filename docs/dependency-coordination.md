@@ -397,3 +397,23 @@ Release Clippy, zero doc-test cases and 23 evidence-tool tests. Four actual fina
 match 384 boxes, 256 text fields and 384 solid samples. All 47,863 independent CLDR expectations
 pass; browser data-version differences remain separately recorded. The component remains
 in_progress and the App HOLD is unchanged.
+
+## App locale acknowledgement and standard options — 2026-11-08
+
+The App recorded component 57a487043b25175711a6be3d01c19ccd2b70ff7f in documentation-only
+commit 810eea97602d0db350f07128237a0fe11d4a97fe and continues HOLD. Its separate Appearance
+fix 3d3af22479bdb68dcf2b43afbc4d8e8649fc734b does not adopt the candidate. The accepted App
+pair, manifests and three locks remain unchanged and owned by the App chat.
+
+The isolated codex/progress-number-options follow-up keeps the same renderer e4463f6d394f98db6dd366fdf0285e6641169287,
+Tileink 3691b054d103f4e7f2e57ea114cb92a2a50f7733 and Motion ed9807a0d35ecf6eb7270b73649fed67b7fce72f.
+It adds typed standard numeric options to ProgressProps::format and fixes invalid CSS width
+assignment retention. It does not yet implement full Intl options or close the recorded browser
+numeric/data, platform AT and raster gates. Final verified revision/results are sent once published.
+
+The final standard-options candidate passes 1,254 Release tests /121 suites (five original
+ignores), its compiled/running source-copy consumer, fmt, strict workspace/all-target Release
+Clippy, zero doc-test cases and 23 evidence-tool tests. Four final-source windows match 384 boxes,
+256 text fields and 384 solid samples. All 87,030 independent standard/CLDR expectations pass;
+899 browser differences remain explicit, alongside full option/style/paint/AT/raster gates.
+Progress remains in_progress and App integration remains HOLD.

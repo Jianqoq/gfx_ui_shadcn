@@ -416,7 +416,7 @@ component to verified parity.
 | navigation-menu | in_progress | src/navigation_menu.rs | 5 | 16 |
 | pagination | in_progress | src/pagination.rs | 1 | 8 |
 | popover | in_progress | src/popover.rs | 8 | 8 |
-| progress | in_progress | src/progress.rs | 44 | 179 |
+| progress | in_progress | src/progress.rs | 54 | 216 |
 | questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
 | radio-group | in_progress | src/radio_group.rs | 5 | 6 |
 | resizable | in_progress | src/resizable.rs | 5 | 32 |
@@ -1307,3 +1307,12 @@ locale-data differences. Four actual native/browser profiles match 384 boxes, 25
 and 384 solid track samples. See [locale formatting](progress-locale.md). Full explicit Intl
 options and the remaining paint, platform AT and raster gates remain open; Progress is still
 in_progress and the registry remains 64 components / five verified.
+
+## Progress explicit standard numeric options
+
+[Standard numeric options](number-options.md) distinguish absent/default percent formatting from
+an explicit decimal option bag. All 87,030 independent standard/CLDR expectations pass. The 899
+browser differences remain recorded and open. Four real native/browser profiles match 384 boxes,
+256 text fields and 384 solid samples. A failed-first width regression now retains accepted
+CSS declarations across invalid assignments and clears them on null. Full Intl options, remaining
+style/paint, platform AT and raster gates remain; the registry stays 64 components / five verified.

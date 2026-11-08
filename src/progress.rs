@@ -5,7 +5,10 @@ mod part;
 mod reading;
 mod skin;
 mod value;
-pub use crate::number_format::NumberLocale;
+pub use crate::number_format::{
+    NumberFormatOptions, NumberGrouping, NumberLocale, NumberRoundingMode, NumberRoundingPriority,
+    NumberSignDisplay, NumberStyle, NumberTrailingZeroDisplay,
+};
 use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -54,6 +57,7 @@ pub struct ProgressProps<'a> {
     pub min: f64,
     pub max: f64,
     pub locale: NumberLocale,
+    pub format: Option<NumberFormatOptions>,
     pub formatter: Option<ProgressFormatter>,
     pub aria_formatter: Option<ProgressAriaFormatter>,
     pub value_text: Option<&'a str>,
@@ -65,6 +69,7 @@ impl Default for ProgressProps<'_> {
             min: 0.,
             max: 100.,
             locale: NumberLocale::default(),
+            format: None,
             formatter: None,
             aria_formatter: None,
             value_text: None,

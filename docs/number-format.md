@@ -75,3 +75,11 @@ acceptance. This default decimal seam does not complete the Slider component.
 source-default percent patterns and localized nonfinite symbols. The shared finite shortest-decimal
 conversion retains the existing decimal formatter's behavior. The percent extension does not
 implement the full explicit Intl option bag and does not change the native custom formatter hook.
+
+## Shared explicit standard options
+
+[Standard options](number-options.md) now share exact rounding, grouping, signs and raw CLDR
+special-symbol data between native defaults and explicit decimal/percent policies. Integer,
+fraction/significant bounds, priority, increments and signed zero retain their standard semantics.
+Currency/unit styles, alternate notation and complete Intl integration remain open; browser data
+and numeric differences are recorded separately from independent mathematical/data correctness.

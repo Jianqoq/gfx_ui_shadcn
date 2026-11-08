@@ -91,7 +91,21 @@ pub(super) fn initialize(
             root.height(&part.height)
                 .width(&part.defaults.cell([data.dependency()], {
                     let data = data.clone();
-                    move || data.get_ref().reading.dimension()
+                    let accepted = std::cell::Cell::new(Dimension::auto());
+                    move || {
+                        let reading = data.get_ref().reading;
+                        // CSS rejects an invalid assignment; it does not remove the accepted
+                        // declaration. Null removes it. This stores declarations, never layout.
+                        if reading
+                            .percent
+                            .is_some_and(|value| !value.is_finite() || value < 0.)
+                        {
+                            return accepted.get();
+                        }
+                        let width = reading.dimension();
+                        accepted.set(width);
+                        width
+                    }
                 }));
             let positioned =
                 part.defaults

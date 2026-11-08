@@ -1,17 +1,16 @@
-//! Source-default percentage formatting. Locale data is prepared, never inferred from samples.
+//! Official percent patterns and shared nonfinite/sign decoration data.
 #[cfg(test)]
 mod tests;
-use super::{NumberLocale, decimal, percent_data as data, symbols::SymbolsProvider};
-use fixed_decimal::{Sign, SignedRoundingMode, UnsignedRoundingMode};
-use icu_decimal::{
-    DecimalFormatter,
-    provider::{DecimalDigitsV1, DecimalSymbolsV1},
+use super::{
+    NumberFormatOptions, NumberGrouping, NumberLocale, NumberStyle, format::NumberFormatter,
+    percent_data as data, symbols::SymbolsProvider,
 };
+use fixed_decimal::Sign;
+use icu_decimal::provider::{DecimalDigitsV1, DecimalSymbolsV1};
 use icu_locale_core::DataLocale;
 use icu_locale_fallback::LocaleFallbacker;
 use icu_provider::prelude::*;
 use std::cell::RefCell;
-
 pub(super) enum Affix {
     Literal(&'static str),
     Percent,
@@ -39,11 +38,22 @@ pub(super) struct SpecialOverride {
     pub infinity: Option<&'static str>,
 }
 #[derive(Debug)]
-struct Prepared {
+pub(super) struct Prepared {
     positive: (String, String),
     negative: (String, String),
-    nan: &'static str,
-    infinity: &'static str,
+    plus: (String, String),
+    pub nan: &'static str,
+    pub infinity: &'static str,
+}
+impl Prepared {
+    pub fn decorate(&self, number: &str, sign: Sign) -> String {
+        let (prefix, suffix) = match sign {
+            Sign::None => &self.positive,
+            Sign::Negative => &self.negative,
+            Sign::Positive => &self.plus,
+        };
+        format!("{prefix}{number}{suffix}")
+    }
 }
 fn ancestry(locale: &DataLocale) -> Vec<DataLocale> {
     let fallbacker = LocaleFallbacker::new().for_config(Default::default());
@@ -55,12 +65,7 @@ fn ancestry(locale: &DataLocale) -> Vec<DataLocale> {
     }
     result
 }
-fn policy(
-    locale: &DataLocale,
-    system: &str,
-    minus: &str,
-) -> Result<(Prepared, &'static Pattern), DataError> {
-    let locales = ancestry(locale);
+fn specials(locales: &[DataLocale], system: &str) -> Result<Specials, DataError> {
     let missing = || DataErrorKind::IdentifierNotFound.into_error();
     let latin = locales
         .iter()
@@ -68,19 +73,7 @@ fn policy(
             data::LATIN_SPECIALS
                 .binary_search_by_key(&locale.to_string().as_str(), |(name, _)| *name)
                 .ok()
-                .map(|index| data::LATIN_SPECIALS[index].1)
-        })
-        .ok_or_else(missing)?;
-    let pattern = locales
-        .iter()
-        .find_map(|locale| {
-            [system, "latn"].into_iter().find_map(|system| {
-                let key = format!("{locale}/{system}");
-                data::LOCALE_PATTERNS
-                    .binary_search_by_key(&key.as_str(), |(name, _)| *name)
-                    .ok()
-                    .map(|index| &data::PATTERNS[data::LOCALE_PATTERNS[index].1])
-            })
+                .map(|i| data::LATIN_SPECIALS[i].1)
         })
         .ok_or_else(missing)?;
     let direct = locales.iter().find_map(|locale| {
@@ -88,12 +81,12 @@ fn policy(
         data::LOCALE_SPECIALS
             .binary_search_by_key(&key.as_str(), |(name, _)| *name)
             .ok()
-            .map(|index| data::LOCALE_SPECIALS[index].1)
+            .map(|i| data::LOCALE_SPECIALS[i].1)
     });
-    let mut selected = system;
     // Published resolved data already includes CLDR inheritance and draft policy.
-    let mut specials = if let Some(specials) = direct {
-        specials
+    let mut selected = system;
+    let mut symbols = if let Some(symbols) = direct {
+        symbols
     } else if system == "latn" {
         latin
     } else {
@@ -108,114 +101,140 @@ fn policy(
             }
         }
     };
-    for locale in locales.iter().rev().filter(|_| direct.is_none()) {
-        let key = format!("{locale}/{system}");
-        if let Ok(index) =
-            data::SPECIAL_OVERRIDES.binary_search_by_key(&key.as_str(), |(name, _)| *name)
-        {
-            let values = &data::SPECIAL_OVERRIDES[index].1;
-            specials.percent = values.percent.unwrap_or(specials.percent);
-            specials.nan = values.nan.unwrap_or(specials.nan);
-            specials.infinity = values.infinity.unwrap_or(specials.infinity);
+    if direct.is_none() {
+        for locale in locales.iter().rev() {
+            let key = format!("{locale}/{system}");
+            if let Ok(index) =
+                data::SPECIAL_OVERRIDES.binary_search_by_key(&key.as_str(), |(name, _)| *name)
+            {
+                let overlay = &data::SPECIAL_OVERRIDES[index].1;
+                symbols.percent = overlay.percent.unwrap_or(symbols.percent);
+                symbols.nan = overlay.nan.unwrap_or(symbols.nan);
+                symbols.infinity = overlay.infinity.unwrap_or(symbols.infinity);
+            }
         }
     }
-    let expand = |tokens: &[Affix]| {
-        let mut result = String::new();
-        for token in tokens {
-            result.push_str(match token {
-                Affix::Literal(value) => value,
-                Affix::Percent => specials.percent,
-                Affix::Minus => minus,
-            });
-        }
-        result
-    };
-    Ok((
-        Prepared {
-            positive: (expand(pattern.positive.0), expand(pattern.positive.1)),
-            negative: (expand(pattern.negative.0), expand(pattern.negative.1)),
-            nan: specials.nan,
-            infinity: specials.infinity,
-        },
-        pattern,
-    ))
+    Ok(symbols)
 }
-// Capture the actual successful ICU symbol request, including its numbering-system fallback.
-// Parsing the requested tag again here could choose a different system from the decimal formatter.
-#[derive(Default)]
-struct PercentProvider(RefCell<Option<Prepared>>);
-impl DataProvider<DecimalDigitsV1> for PercentProvider {
+fn pattern(locales: &[DataLocale], system: &str) -> Result<&'static Pattern, DataError> {
+    locales
+        .iter()
+        .find_map(|locale| {
+            [system, "latn"].into_iter().find_map(|system| {
+                let key = format!("{locale}/{system}");
+                data::LOCALE_PATTERNS
+                    .binary_search_by_key(&key.as_str(), |(name, _)| *name)
+                    .ok()
+                    .map(|i| &data::PATTERNS[data::LOCALE_PATTERNS[i].1])
+            })
+        })
+        .ok_or_else(|| DataErrorKind::IdentifierNotFound.into_error())
+}
+pub(super) struct NumberProvider {
+    style: NumberStyle,
+    grouping: NumberGrouping,
+    prepared: RefCell<Option<Prepared>>,
+}
+impl NumberProvider {
+    pub fn new(style: NumberStyle, grouping: NumberGrouping) -> Self {
+        Self {
+            style,
+            grouping,
+            prepared: RefCell::new(None),
+        }
+    }
+    pub fn finish(self) -> anyhow::Result<Prepared> {
+        self.prepared
+            .into_inner()
+            .ok_or_else(|| anyhow::anyhow!("ICU did not select number symbols"))
+    }
+}
+impl DataProvider<DecimalDigitsV1> for NumberProvider {
     fn load(&self, request: DataRequest) -> Result<DataResponse<DecimalDigitsV1>, DataError> {
         SymbolsProvider.load(request)
     }
 }
-impl DataProvider<DecimalSymbolsV1> for PercentProvider {
+impl DataProvider<DecimalSymbolsV1> for NumberProvider {
     fn load(&self, request: DataRequest) -> Result<DataResponse<DecimalSymbolsV1>, DataError> {
         let mut response: DataResponse<DecimalSymbolsV1> = SymbolsProvider.load(request)?;
         let symbols = response.payload.get();
+        let locales = ancestry(request.id.locale);
+        let special = specials(&locales, symbols.numsys())?;
         let minus = format!(
             "{}{}",
             symbols.minus_sign_prefix(),
             symbols.minus_sign_suffix()
         );
-        let (prepared, pattern) = policy(request.id.locale, symbols.numsys(), &minus)?;
-        let mut grouping_sizes = symbols.grouping_sizes;
-        grouping_sizes.primary = pattern.primary;
-        grouping_sizes.secondary = pattern.secondary;
-        self.0.replace(Some(prepared));
+        let plus = format!(
+            "{}{}",
+            symbols.plus_sign_prefix(),
+            symbols.plus_sign_suffix()
+        );
+        let mut grouping = symbols.grouping_sizes;
+        let prepared = if self.style == NumberStyle::Percent {
+            let pattern = pattern(&locales, symbols.numsys())?;
+            grouping.primary = pattern.primary;
+            grouping.secondary = pattern.secondary;
+            let expand = |tokens: &[Affix], sign: &str| {
+                let mut result = String::new();
+                for token in tokens {
+                    result.push_str(match token {
+                        Affix::Literal(value) => value,
+                        Affix::Percent => special.percent,
+                        Affix::Minus => sign,
+                    });
+                }
+                result
+            };
+            Prepared {
+                positive: (
+                    expand(pattern.positive.0, &minus),
+                    expand(pattern.positive.1, &minus),
+                ),
+                negative: (
+                    expand(pattern.negative.0, &minus),
+                    expand(pattern.negative.1, &minus),
+                ),
+                plus: (
+                    expand(pattern.negative.0, &plus),
+                    expand(pattern.negative.1, &plus),
+                ),
+                nan: special.nan,
+                infinity: special.infinity,
+            }
+        } else {
+            Prepared {
+                positive: (String::new(), String::new()),
+                negative: (minus, String::new()),
+                plus: (plus, String::new()),
+                nan: special.nan,
+                infinity: special.infinity,
+            }
+        };
+        if self.grouping == NumberGrouping::Always {
+            grouping.min_grouping = 1;
+        }
+        self.prepared.replace(Some(prepared));
         response
             .payload
-            .with_mut(move |symbols| symbols.grouping_sizes = grouping_sizes);
+            .with_mut(move |symbols| symbols.grouping_sizes = grouping);
         Ok(response)
     }
 }
+/// Source-default Progress inputs are already ratios; the shared percent formatter scales once.
 #[derive(Debug)]
-pub(crate) struct DefaultPercentFormatter {
-    inner: DecimalFormatter,
-    prepared: Prepared,
-}
+pub(crate) struct DefaultPercentFormatter(NumberFormatter);
 impl DefaultPercentFormatter {
     pub fn new(locale: &NumberLocale) -> anyhow::Result<Self> {
-        let provider = PercentProvider::default();
-        let inner = DecimalFormatter::try_new_unstable(
-            &provider,
-            locale.resolve()?.into(),
-            Default::default(),
-        )?;
-        let prepared = provider
-            .0
-            .into_inner()
-            .ok_or_else(|| anyhow::anyhow!("ICU did not select percent symbols"))?;
-        Ok(Self { inner, prepared })
+        Ok(Self(NumberFormatter::new(
+            locale,
+            &NumberFormatOptions {
+                style: NumberStyle::Percent,
+                ..Default::default()
+            },
+        )?))
     }
-    /// The argument is a ratio, matching Intl's percent style (0.5 => 50%).
     pub fn format(&self, value: f64) -> String {
-        let negative = value.is_sign_negative() && !value.is_nan();
-        let number = if value.is_nan() {
-            self.prepared.nan.to_owned()
-        } else if value.is_infinite() {
-            self.prepared.infinity.to_owned()
-        } else {
-            let mut number = decimal(value);
-            number.multiply_pow10(2);
-            number.round_with_mode(
-                0,
-                SignedRoundingMode::Unsigned(UnsignedRoundingMode::HalfExpand),
-            );
-            number.absolute.trim_end();
-            // Scaling 0.x by 100 shifts its visible bounds too; it must not request
-            // three integer digits (000%, 002%) as a side effect of that arithmetic.
-            number.absolute.trim_start();
-            // Signs belong to the CLDR affix, not inside a prefix percent unit. This also
-            // preserves negative zero and explicit patterns such as Somali's "% -number".
-            number.sign = Sign::None;
-            self.inner.format_to_string(&number)
-        };
-        let (prefix, suffix) = if negative {
-            &self.prepared.negative
-        } else {
-            &self.prepared.positive
-        };
-        format!("{prefix}{number}{suffix}")
+        self.0.format(value)
     }
 }
