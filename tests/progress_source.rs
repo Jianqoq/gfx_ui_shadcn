@@ -46,8 +46,7 @@ fn official_progress_readings_preserve_raw_values_and_separate_fill_percentage()
             number(&row["value"]),
             number(&row["min"]).unwrap(),
             number(&row["max"]).unwrap(),
-        )
-        .unwrap();
+        );
         same_number(reading.value, number(&row["value"]), id);
         same_number(reading.percent, number(&row["percent"]), id);
         let status = match row["status"].as_str().unwrap() {

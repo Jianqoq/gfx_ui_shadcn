@@ -10,7 +10,8 @@ and adds independent composition, state, ownership and settled-layout evidence.
 Progress owns one actual DynChildren surface. Like the official wrapper, it appends only its
 generated Track and Indicator after caller-authored children. It invents no heading, Label or
 Value. An additional ProgressTrack is empty unless the caller authors children inside it.
-All five parts remain directly styleable native primitives.
+All five parts remain directly styleable native primitives. The later [domain checkpoint](progress-domain.md)
+makes ProgressReading::new infallible and exposes raw min/max.
 
 Author Label and Value in the component hierarchy, as [the real example](../examples/progress_parts.rs)
 does. Progress::configure now receives BuildContext, Theme, the controlled value and ProgressProps.
@@ -74,7 +75,8 @@ updates. This is settled geometry and solid paint, not whole-page text-raster eq
 The earlier source-reading evidence remains a separate checkpoint.
 
 Remaining gates include source transition execution through gfx_motion, locale/Intl options,
-reversed/nonfinite browser domains, full consumer-style coverage and DPR/text raster review.
+full consumer-style coverage and DPR/text raster review. Reversed/nonfinite source domains are
+handled by the later [domain fidelity checkpoint](progress-domain.md).
 Platform accessibility-name resolution also remains outside this checkpoint. Generated/native
 root aliases still need explicit overlapping paint/hit-order acceptance; layout
 child order is not proof of painter order. Padded Tracks also retain the official Taffy overflow

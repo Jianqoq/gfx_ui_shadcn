@@ -7,21 +7,21 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "artifacts"
 
 
-def compare():
-    source = json.loads((ROOT / "tests/fixtures/progress-reading-browser.json").read_text(encoding="utf-8"))
+def compare(dataset="progress-reading", size=(840, 600), scope=None):
+    source = json.loads((ROOT / ("tests/fixtures/" + dataset + "-browser.json")).read_text(encoding="utf-8"))
     boxes = samples = 0
     maximum_box = maximum_rgb = 0
     results = []
     for profile in source["profiles"]:
         name = profile["style"] + "-" + profile["mode"]
-        native = json.loads((ART / ("native-progress-reading-" + name + ".json")).read_text(encoding="utf-8-sig"))
+        native = json.loads((ART / ("native-" + dataset + "-" + name + ".json")).read_text(encoding="utf-8-sig"))
         assert (native["style"], native["mode"]) == (profile["style"], profile["mode"])
         observed = {row["id"]: row for row in native["rows"]}
         expected = {row["id"]: row for row in profile["rows"]}
         assert observed.keys() == expected.keys()
-        actual_image = Image.open(ART / ("native-progress-reading-" + name + ".png")).convert("RGB")
-        expected_image = Image.open(ART / ("browser-progress-reading-" + name + ".png")).convert("RGB")
-        assert actual_image.size == expected_image.size == (840, 600)
+        actual_image = Image.open(ART / ("native-" + dataset + "-" + name + ".png")).convert("RGB")
+        expected_image = Image.open(ART / ("browser-" + dataset + "-" + name + ".png")).convert("RGB")
+        assert actual_image.size == expected_image.size == size
         owners = set()
         for identifier, row in observed.items():
             target = expected[identifier]
@@ -45,8 +45,8 @@ def compare():
     result = {"profiles":results,"boxes":boxes,"track_samples":samples,
               "max_box_delta":maximum_box,"max_rgb_delta":maximum_rgb,
               "status":"in_progress",
-              "scope":"Source-value and indicator-geometry checkpoint; no complete composition, Intl, direction, transition, or full raster claim."}
-    (ART / "progress-reading-comparison.json").write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8", newline="\n")
+              "scope":scope or "Source-value and indicator-geometry checkpoint; no complete composition, Intl, direction, transition, or full raster claim."}
+    (ART / (dataset + "-comparison.json")).write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8", newline="\n")
     print(json.dumps(result))
 
 

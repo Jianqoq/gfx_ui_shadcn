@@ -31,7 +31,7 @@ impl Model {
     fn publish(
         &self,
         value: Option<f64>,
-        domain: SemanticNumericRange,
+        domain: (f64, f64),
         format: Option<&super::ProgressFormatter>,
         aria: Option<&super::ProgressAriaFormatter>,
         override_text: Option<&str>,
@@ -41,7 +41,7 @@ impl Model {
         }
         let ticket = self.revision.get().wrapping_add(1);
         self.revision.set(ticket);
-        let reading = ProgressReading::in_domain(value, domain);
+        let reading = ProgressReading::new(value, domain.0, domain.1);
         let formatted = if value.is_none() {
             String::new()
         } else {
@@ -49,13 +49,7 @@ impl Model {
         };
         let value_text = override_text.map(str::to_owned).unwrap_or_else(|| {
             aria.map_or_else(
-                || {
-                    if value.is_none() {
-                        "indeterminate progress".into()
-                    } else {
-                        formatted.clone()
-                    }
-                },
+                || reading.aria_value_text(&formatted),
                 |f| f(&formatted, value),
             )
         });
@@ -170,7 +164,7 @@ impl Root {
         props: ProgressProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;
-        let domain = SemanticNumericRange::new(props.min, props.max).map_err(anyhow::Error::new)?;
+        let domain = (props.min, props.max);
         self.model.bindings.clear();
         let colors = self.model.theme.tokens.clone();
         self.model
@@ -180,7 +174,13 @@ impl Root {
         self.model
             .bindings
             .watch(&theme.style, move |v| style.set_if_changed(v));
-        self.model.semantics.set_numeric_range(domain);
+        // Base keeps raw bounds for rendering. Native automation can represent only finite,
+        // ordered ranges; omit that optional property without rejecting or rewriting the source.
+        if let Ok(range) = SemanticNumericRange::new(domain.0, domain.1) {
+            self.model.semantics.set_numeric_range(range);
+        } else {
+            self.model.semantics.clear_numeric_range();
+        }
         match props.accessible_name {
             Some(name) => self.model.semantics.set_name(name.to_owned()),
             None => self.model.semantics.clear_name(),

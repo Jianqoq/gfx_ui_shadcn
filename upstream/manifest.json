@@ -2672,7 +2672,6 @@
       ],
       "native_module": "src/progress.rs",
       "semantic_tests": [
-        "invalid_progress_domains_preserve_the_accepted_source_and_semantics",
         "progress_rebinding_retires_old_values_and_style_updates_track_size_in_place",
         "official_progress_readings_preserve_raw_values_and_separate_fill_percentage",
         "actual_progress_semantics_keep_source_values_and_readable_text_through_transitions",
@@ -2694,7 +2693,13 @@
         "every_native_part_publishes_source_slots_and_only_status_changes_republish_attributes",
         "a_reentrant_value_formatter_observes_and_presents_the_latest_controlled_reading",
         "retained_value_renderers_release_caller_captures_on_window_teardown",
-        "a_dynamic_value_renderer_never_observes_a_fake_indeterminate_parent_before_mount"
+        "a_dynamic_value_renderer_never_observes_a_fake_indeterminate_parent_before_mount",
+        "authored_progress_domains_match_official_readings_without_native_range_validation",
+        "raw_domain_reconfiguration_updates_live_parts_and_clears_unrepresentable_native_ranges",
+        "empty_native_formatting_uses_the_pinned_default_aria_fallback",
+        "explicit_empty_aria_text_and_custom_aria_formatter_keep_precedence",
+        "progress_domain_oracle_inputs_are_the_frozen_official_sources",
+        "domain_only_updates_preserve_signed_zero_and_notify_existing_context_consumers"
       ],
       "visual_captures": [
         "docs/screenshots/native-controls.png",
@@ -2739,7 +2744,15 @@
         "docs/screenshots/native-progress-parts-vega-dark-indeterminate.png",
         "docs/screenshots/browser-progress-parts-vega-dark-indeterminate.png",
         "docs/screenshots/native-progress-parts-vega-dark-negative-zero.png",
-        "docs/screenshots/browser-progress-parts-vega-dark-negative-zero.png"
+        "docs/screenshots/browser-progress-parts-vega-dark-negative-zero.png",
+        "docs/screenshots/native-progress-domain-nova-light.png",
+        "docs/screenshots/browser-progress-domain-nova-light.png",
+        "docs/screenshots/native-progress-domain-nova-dark.png",
+        "docs/screenshots/browser-progress-domain-nova-dark.png",
+        "docs/screenshots/native-progress-domain-vega-light.png",
+        "docs/screenshots/browser-progress-domain-vega-light.png",
+        "docs/screenshots/native-progress-domain-vega-dark.png",
+        "docs/screenshots/browser-progress-domain-vega-dark.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

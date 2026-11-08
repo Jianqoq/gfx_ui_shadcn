@@ -1,0 +1,2183 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js": "0a6cd57d4ca5d0ce3a1e37fe4c4cce42728650706985fd88c43ecb9e997596b8",
+    "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js": "e7a5e4c808817d8f5fde47d5681295747eb7d091d7e0886383d54966ef722e9a",
+    "reference/node_modules/@base-ui/react/utils/formatNumber.js": "22f661983229a798230743041607b611edb0c3287a21e1dc9d3d87efb953a0bd",
+    "reference/node_modules/@base-ui/react/utils/valueToPercent.js": "5aeaf770dd9dff22d32323819802e9d831be6481c36d4db1390023491f6ed210",
+    "tests/fixtures/progress-domain-cases.json": "7dc49e43f631ce43924a24d7566880467ded666ec0846ca4d3be9e61fb0c2934",
+    "reference/progress-domain.tsx": "3ac77f6f869c6e8feaa55f5a703d97ac00b9722f0115e61099d2d84d83e1ec70",
+    "reference/progress-domain.html": "e8d913b62c15988f16ec62b5c7b8fbe0fa236f82528945a82128aa00e7161f45",
+    "reference/capture-progress-domain.mjs": "7d64d6e495446dc19dec036e9ab146a14e2a1e6a457cddea4f15605cfbf0be2a",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "rows": [
+        {
+          "id": "normal",
+          "min": 0,
+          "max": 100,
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": 40,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 72,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 104,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 104,
+            "width": 148.796875,
+            "height": 4
+          },
+          "declared_width": "40%"
+        },
+        {
+          "id": "reversed",
+          "min": 100,
+          "max": 0,
+          "value": 40,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "40",
+          "percent": 60,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 140,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 172,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 172,
+            "width": 223.1875,
+            "height": 4
+          },
+          "declared_width": "60%"
+        },
+        {
+          "id": "reversed-complete",
+          "min": 100,
+          "max": 0,
+          "value": 0,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": 100,
+          "status": "complete",
+          "text": "0%",
+          "value_text": "0%",
+          "box": {
+            "x": 24,
+            "y": 208,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 4
+          },
+          "declared_width": "100%"
+        },
+        {
+          "id": "equal",
+          "min": 40,
+          "max": 40,
+          "value": 40,
+          "aria_min": "40",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 276,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 308,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 308,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-minimum",
+          "min": "NaN",
+          "max": 100,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 344,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 376,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 376,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-maximum",
+          "min": 0,
+          "max": "NaN",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "NaN",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 412,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 444,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 444,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-domain-complete",
+          "min": "NaN",
+          "max": 40,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 480,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 512,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 512,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-upper",
+          "min": 0,
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": 0,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 548,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 580,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 580,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "infinite-lower",
+          "min": "-Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 72,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 104,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 104,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-both",
+          "min": "-Infinity",
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 140,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 172,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 172,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "negative-infinite-upper",
+          "min": 0,
+          "max": "-Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "-Infinity",
+          "aria_now": "40",
+          "percent": "-0",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 208,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 240,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 240,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "positive-infinite-lower",
+          "min": "Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 276,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 308,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 308,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "signed-zero-domain",
+          "min": "-0",
+          "max": 0,
+          "value": "-0",
+          "aria_min": "0",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "-0%",
+          "value_text": "-0%",
+          "box": {
+            "x": 444,
+            "y": 344,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 376,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 376,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-value",
+          "min": 0,
+          "max": "Infinity",
+          "value": "Infinity",
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "Infinity",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "∞%",
+          "value_text": "∞%",
+          "box": {
+            "x": 444,
+            "y": 412,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 444,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 444,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-value",
+          "min": "NaN",
+          "max": "NaN",
+          "value": "NaN",
+          "aria_min": "NaN",
+          "aria_max": "NaN",
+          "aria_now": "NaN",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "NaN%",
+          "value_text": "NaN%",
+          "box": {
+            "x": 444,
+            "y": 480,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 512,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 512,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "null-invalid-domain",
+          "min": "Infinity",
+          "max": "-Infinity",
+          "value": null,
+          "aria_min": "Infinity",
+          "aria_max": "-Infinity",
+          "aria_now": null,
+          "percent": null,
+          "status": "indeterminate",
+          "text": "",
+          "value_text": "indeterminate progress",
+          "box": {
+            "x": 444,
+            "y": 548,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 580,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 580,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "rows": [
+        {
+          "id": "normal",
+          "min": 0,
+          "max": 100,
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": 40,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 72,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 104,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 104,
+            "width": 148.796875,
+            "height": 4
+          },
+          "declared_width": "40%"
+        },
+        {
+          "id": "reversed",
+          "min": 100,
+          "max": 0,
+          "value": 40,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "40",
+          "percent": 60,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 140,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 172,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 172,
+            "width": 223.1875,
+            "height": 4
+          },
+          "declared_width": "60%"
+        },
+        {
+          "id": "reversed-complete",
+          "min": 100,
+          "max": 0,
+          "value": 0,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": 100,
+          "status": "complete",
+          "text": "0%",
+          "value_text": "0%",
+          "box": {
+            "x": 24,
+            "y": 208,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 4
+          },
+          "declared_width": "100%"
+        },
+        {
+          "id": "equal",
+          "min": 40,
+          "max": 40,
+          "value": 40,
+          "aria_min": "40",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 276,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 308,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 308,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-minimum",
+          "min": "NaN",
+          "max": 100,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 344,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 376,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 376,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-maximum",
+          "min": 0,
+          "max": "NaN",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "NaN",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 412,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 444,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 444,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-domain-complete",
+          "min": "NaN",
+          "max": 40,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 480,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 512,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 512,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-upper",
+          "min": 0,
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": 0,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 548,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 24,
+            "y": 580,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 24,
+            "y": 580,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "infinite-lower",
+          "min": "-Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 72,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 104,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 104,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-both",
+          "min": "-Infinity",
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 140,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 172,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 172,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "negative-infinite-upper",
+          "min": 0,
+          "max": "-Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "-Infinity",
+          "aria_now": "40",
+          "percent": "-0",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 208,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 240,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 240,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "positive-infinite-lower",
+          "min": "Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 276,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 308,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 308,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "signed-zero-domain",
+          "min": "-0",
+          "max": 0,
+          "value": "-0",
+          "aria_min": "0",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "-0%",
+          "value_text": "-0%",
+          "box": {
+            "x": 444,
+            "y": 344,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 376,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 376,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-value",
+          "min": 0,
+          "max": "Infinity",
+          "value": "Infinity",
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "Infinity",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "∞%",
+          "value_text": "∞%",
+          "box": {
+            "x": 444,
+            "y": 412,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 444,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 444,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-value",
+          "min": "NaN",
+          "max": "NaN",
+          "value": "NaN",
+          "aria_min": "NaN",
+          "aria_max": "NaN",
+          "aria_now": "NaN",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "NaN%",
+          "value_text": "NaN%",
+          "box": {
+            "x": 444,
+            "y": 480,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 512,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 512,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "null-invalid-domain",
+          "min": "Infinity",
+          "max": "-Infinity",
+          "value": null,
+          "aria_min": "Infinity",
+          "aria_max": "-Infinity",
+          "aria_now": null,
+          "percent": null,
+          "status": "indeterminate",
+          "text": "",
+          "value_text": "indeterminate progress",
+          "box": {
+            "x": 444,
+            "y": 548,
+            "width": 372,
+            "height": 36
+          },
+          "track": {
+            "x": 444,
+            "y": 580,
+            "width": 372,
+            "height": 4
+          },
+          "indicator": {
+            "x": 444,
+            "y": 580,
+            "width": 0,
+            "height": 4
+          },
+          "declared_width": ""
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "rows": [
+        {
+          "id": "normal",
+          "min": 0,
+          "max": 100,
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": 40,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 72,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 104,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 104,
+            "width": 148.796875,
+            "height": 6
+          },
+          "declared_width": "40%"
+        },
+        {
+          "id": "reversed",
+          "min": 100,
+          "max": 0,
+          "value": 40,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "40",
+          "percent": 60,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 140,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 172,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 172,
+            "width": 223.1875,
+            "height": 6
+          },
+          "declared_width": "60%"
+        },
+        {
+          "id": "reversed-complete",
+          "min": 100,
+          "max": 0,
+          "value": 0,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": 100,
+          "status": "complete",
+          "text": "0%",
+          "value_text": "0%",
+          "box": {
+            "x": 24,
+            "y": 208,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 6
+          },
+          "declared_width": "100%"
+        },
+        {
+          "id": "equal",
+          "min": 40,
+          "max": 40,
+          "value": 40,
+          "aria_min": "40",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 276,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 308,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 308,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-minimum",
+          "min": "NaN",
+          "max": 100,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 344,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 376,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 376,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-maximum",
+          "min": 0,
+          "max": "NaN",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "NaN",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 412,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 444,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 444,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-domain-complete",
+          "min": "NaN",
+          "max": 40,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 480,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 512,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 512,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-upper",
+          "min": 0,
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": 0,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 548,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 580,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 580,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "infinite-lower",
+          "min": "-Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 72,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 104,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 104,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-both",
+          "min": "-Infinity",
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 140,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 172,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 172,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "negative-infinite-upper",
+          "min": 0,
+          "max": "-Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "-Infinity",
+          "aria_now": "40",
+          "percent": "-0",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 208,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 240,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 240,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "positive-infinite-lower",
+          "min": "Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 276,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 308,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 308,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "signed-zero-domain",
+          "min": "-0",
+          "max": 0,
+          "value": "-0",
+          "aria_min": "0",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "-0%",
+          "value_text": "-0%",
+          "box": {
+            "x": 444,
+            "y": 344,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 376,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 376,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-value",
+          "min": 0,
+          "max": "Infinity",
+          "value": "Infinity",
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "Infinity",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "∞%",
+          "value_text": "∞%",
+          "box": {
+            "x": 444,
+            "y": 412,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 444,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 444,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-value",
+          "min": "NaN",
+          "max": "NaN",
+          "value": "NaN",
+          "aria_min": "NaN",
+          "aria_max": "NaN",
+          "aria_now": "NaN",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "NaN%",
+          "value_text": "NaN%",
+          "box": {
+            "x": 444,
+            "y": 480,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 512,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 512,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "null-invalid-domain",
+          "min": "Infinity",
+          "max": "-Infinity",
+          "value": null,
+          "aria_min": "Infinity",
+          "aria_max": "-Infinity",
+          "aria_now": null,
+          "percent": null,
+          "status": "indeterminate",
+          "text": "",
+          "value_text": "indeterminate progress",
+          "box": {
+            "x": 444,
+            "y": 548,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 580,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 580,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "rows": [
+        {
+          "id": "normal",
+          "min": 0,
+          "max": 100,
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": 40,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 72,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 104,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 104,
+            "width": 148.796875,
+            "height": 6
+          },
+          "declared_width": "40%"
+        },
+        {
+          "id": "reversed",
+          "min": 100,
+          "max": 0,
+          "value": 40,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "40",
+          "percent": 60,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 140,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 172,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 172,
+            "width": 223.1875,
+            "height": 6
+          },
+          "declared_width": "60%"
+        },
+        {
+          "id": "reversed-complete",
+          "min": 100,
+          "max": 0,
+          "value": 0,
+          "aria_min": "100",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": 100,
+          "status": "complete",
+          "text": "0%",
+          "value_text": "0%",
+          "box": {
+            "x": 24,
+            "y": 208,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 240,
+            "width": 372,
+            "height": 6
+          },
+          "declared_width": "100%"
+        },
+        {
+          "id": "equal",
+          "min": 40,
+          "max": 40,
+          "value": 40,
+          "aria_min": "40",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 276,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 308,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 308,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-minimum",
+          "min": "NaN",
+          "max": 100,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 344,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 376,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 376,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-maximum",
+          "min": 0,
+          "max": "NaN",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "NaN",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 412,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 444,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 444,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-domain-complete",
+          "min": "NaN",
+          "max": 40,
+          "value": 40,
+          "aria_min": "NaN",
+          "aria_max": "40",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 480,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 512,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 512,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-upper",
+          "min": 0,
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": 0,
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 24,
+            "y": 548,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 24,
+            "y": 580,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 24,
+            "y": 580,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "infinite-lower",
+          "min": "-Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 72,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 104,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 104,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-both",
+          "min": "-Infinity",
+          "max": "Infinity",
+          "value": 40,
+          "aria_min": "-Infinity",
+          "aria_max": "Infinity",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 140,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 172,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 172,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "negative-infinite-upper",
+          "min": 0,
+          "max": "-Infinity",
+          "value": 40,
+          "aria_min": "0",
+          "aria_max": "-Infinity",
+          "aria_now": "40",
+          "percent": "-0",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 208,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 240,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 240,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": "0%"
+        },
+        {
+          "id": "positive-infinite-lower",
+          "min": "Infinity",
+          "max": 100,
+          "value": 40,
+          "aria_min": "Infinity",
+          "aria_max": "100",
+          "aria_now": "40",
+          "percent": "NaN",
+          "status": "progressing",
+          "text": "40%",
+          "value_text": "40%",
+          "box": {
+            "x": 444,
+            "y": 276,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 308,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 308,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "signed-zero-domain",
+          "min": "-0",
+          "max": 0,
+          "value": "-0",
+          "aria_min": "0",
+          "aria_max": "0",
+          "aria_now": "0",
+          "percent": "NaN",
+          "status": "complete",
+          "text": "-0%",
+          "value_text": "-0%",
+          "box": {
+            "x": 444,
+            "y": 344,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 376,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 376,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "infinite-value",
+          "min": 0,
+          "max": "Infinity",
+          "value": "Infinity",
+          "aria_min": "0",
+          "aria_max": "Infinity",
+          "aria_now": "Infinity",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "∞%",
+          "value_text": "∞%",
+          "box": {
+            "x": 444,
+            "y": 412,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 444,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 444,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "nan-value",
+          "min": "NaN",
+          "max": "NaN",
+          "value": "NaN",
+          "aria_min": "NaN",
+          "aria_max": "NaN",
+          "aria_now": "NaN",
+          "percent": null,
+          "status": "indeterminate",
+          "text": "NaN%",
+          "value_text": "NaN%",
+          "box": {
+            "x": 444,
+            "y": 480,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 512,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 512,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        },
+        {
+          "id": "null-invalid-domain",
+          "min": "Infinity",
+          "max": "-Infinity",
+          "value": null,
+          "aria_min": "Infinity",
+          "aria_max": "-Infinity",
+          "aria_now": null,
+          "percent": null,
+          "status": "indeterminate",
+          "text": "",
+          "value_text": "indeterminate progress",
+          "box": {
+            "x": 444,
+            "y": 548,
+            "width": 372,
+            "height": 38
+          },
+          "track": {
+            "x": 444,
+            "y": 580,
+            "width": 372,
+            "height": 6
+          },
+          "indicator": {
+            "x": 444,
+            "y": 580,
+            "width": 0,
+            "height": 6
+          },
+          "declared_width": ""
+        }
+      ]
+    }
+  ],
+  "fallback": [
+    {
+      "value": null,
+      "formatted": "",
+      "expected": "indeterminate progress"
+    },
+    {
+      "value": null,
+      "formatted": "ready",
+      "expected": "indeterminate progress"
+    },
+    {
+      "value": 0,
+      "formatted": "",
+      "expected": "0%"
+    },
+    {
+      "value": 0,
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": "-0",
+      "formatted": "",
+      "expected": "0%"
+    },
+    {
+      "value": "-0",
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": 2.5,
+      "formatted": "",
+      "expected": "2.5%"
+    },
+    {
+      "value": 2.5,
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": 1e-7,
+      "formatted": "",
+      "expected": "1e-7%"
+    },
+    {
+      "value": 1e-7,
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": 1e+21,
+      "formatted": "",
+      "expected": "1e+21%"
+    },
+    {
+      "value": 1e+21,
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": "NaN",
+      "formatted": "",
+      "expected": "NaN%"
+    },
+    {
+      "value": "NaN",
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": "Infinity",
+      "formatted": "",
+      "expected": "Infinity%"
+    },
+    {
+      "value": "Infinity",
+      "formatted": "ready",
+      "expected": "ready"
+    },
+    {
+      "value": "-Infinity",
+      "formatted": "",
+      "expected": "-Infinity%"
+    },
+    {
+      "value": "-Infinity",
+      "formatted": "ready",
+      "expected": "ready"
+    }
+  ]
+}

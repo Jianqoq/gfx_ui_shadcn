@@ -30,7 +30,7 @@ pub struct ProgressDisplay {
 impl Default for ProgressDisplay {
     fn default() -> Self {
         Self {
-            reading: ProgressReading::new(None, 0., 100.).unwrap(),
+            reading: ProgressReading::new(None, 0., 100.),
             formatted_value: String::new(),
             value_text: "indeterminate progress".into(),
         }

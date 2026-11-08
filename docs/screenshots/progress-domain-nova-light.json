@@ -1,0 +1,358 @@
+{
+  "mode": "light",
+  "rows": [
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 72.0
+      },
+      "id": "normal",
+      "indicator": {
+        "height": 4.0,
+        "width": 148.8000030517578,
+        "x": 24.0,
+        "y": 104.0
+      },
+      "owner": "AutomationNodeId(4294967300)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 104.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 140.0
+      },
+      "id": "reversed",
+      "indicator": {
+        "height": 4.0,
+        "width": 223.20001220703125,
+        "x": 24.0,
+        "y": 172.0
+      },
+      "owner": "AutomationNodeId(4294967307)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 172.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 208.0
+      },
+      "id": "reversed-complete",
+      "indicator": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 240.0
+      },
+      "owner": "AutomationNodeId(4294967314)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 240.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 276.0
+      },
+      "id": "equal",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 308.0
+      },
+      "owner": "AutomationNodeId(4294967321)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 308.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 344.0
+      },
+      "id": "nan-minimum",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 376.0
+      },
+      "owner": "AutomationNodeId(4294967328)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 376.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 412.0
+      },
+      "id": "nan-maximum",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 444.0
+      },
+      "owner": "AutomationNodeId(4294967335)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 444.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 480.0
+      },
+      "id": "nan-domain-complete",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 512.0
+      },
+      "owner": "AutomationNodeId(4294967342)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 512.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 548.0
+      },
+      "id": "infinite-upper",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 24.0,
+        "y": 580.0
+      },
+      "owner": "AutomationNodeId(4294967349)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 24.0,
+        "y": 580.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 72.0
+      },
+      "id": "infinite-lower",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 104.0
+      },
+      "owner": "AutomationNodeId(4294967356)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 104.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 140.0
+      },
+      "id": "infinite-both",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 172.0
+      },
+      "owner": "AutomationNodeId(4294967363)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 172.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 208.0
+      },
+      "id": "negative-infinite-upper",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 240.0
+      },
+      "owner": "AutomationNodeId(4294967370)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 240.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 276.0
+      },
+      "id": "positive-infinite-lower",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 308.0
+      },
+      "owner": "AutomationNodeId(4294967377)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 308.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 344.0
+      },
+      "id": "signed-zero-domain",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 376.0
+      },
+      "owner": "AutomationNodeId(4294967384)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 376.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 412.0
+      },
+      "id": "infinite-value",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 444.0
+      },
+      "owner": "AutomationNodeId(4294967391)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 444.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 480.0
+      },
+      "id": "nan-value",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 512.0
+      },
+      "owner": "AutomationNodeId(4294967398)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 512.0
+      }
+    },
+    {
+      "box": {
+        "height": 36.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 548.0
+      },
+      "id": "null-invalid-domain",
+      "indicator": {
+        "height": 4.0,
+        "width": 0.0,
+        "x": 444.0,
+        "y": 580.0
+      },
+      "owner": "AutomationNodeId(4294967405)",
+      "track": {
+        "height": 4.0,
+        "width": 372.0,
+        "x": 444.0,
+        "y": 580.0
+      }
+    }
+  ],
+  "style": "nova"
+}

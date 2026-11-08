@@ -1,0 +1,98 @@
+[
+  {
+    "id": "normal",
+    "value": 40,
+    "min": 0,
+    "max": 100
+  },
+  {
+    "id": "reversed",
+    "value": 40,
+    "min": 100,
+    "max": 0
+  },
+  {
+    "id": "reversed-complete",
+    "value": 0,
+    "min": 100,
+    "max": 0
+  },
+  {
+    "id": "equal",
+    "value": 40,
+    "min": 40,
+    "max": 40
+  },
+  {
+    "id": "nan-minimum",
+    "value": 40,
+    "min": "NaN",
+    "max": 100
+  },
+  {
+    "id": "nan-maximum",
+    "value": 40,
+    "min": 0,
+    "max": "NaN"
+  },
+  {
+    "id": "nan-domain-complete",
+    "value": 40,
+    "min": "NaN",
+    "max": 40
+  },
+  {
+    "id": "infinite-upper",
+    "value": 40,
+    "min": 0,
+    "max": "Infinity"
+  },
+  {
+    "id": "infinite-lower",
+    "value": 40,
+    "min": "-Infinity",
+    "max": 100
+  },
+  {
+    "id": "infinite-both",
+    "value": 40,
+    "min": "-Infinity",
+    "max": "Infinity"
+  },
+  {
+    "id": "negative-infinite-upper",
+    "value": 40,
+    "min": 0,
+    "max": "-Infinity"
+  },
+  {
+    "id": "positive-infinite-lower",
+    "value": 40,
+    "min": "Infinity",
+    "max": 100
+  },
+  {
+    "id": "signed-zero-domain",
+    "value": "-0",
+    "min": "-0",
+    "max": 0
+  },
+  {
+    "id": "infinite-value",
+    "value": "Infinity",
+    "min": 0,
+    "max": "Infinity"
+  },
+  {
+    "id": "nan-value",
+    "value": "NaN",
+    "min": "NaN",
+    "max": "NaN"
+  },
+  {
+    "id": "null-invalid-domain",
+    "value": null,
+    "min": "Infinity",
+    "max": "-Infinity"
+  }
+]

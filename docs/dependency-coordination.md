@@ -305,3 +305,25 @@ produce 608 new part boxes and 640 exact ink samples, plus the original 168-box/
 recheck and Controls interactions. Value callbacks also wait for a real mounted root and support
 safe synchronous source updates. The exact published revision and proof hashes accompany the one
 authorized App notification; the earlier HOLD is preserved.
+
+## App acknowledgement and raw-domain follow-up — 2026-11-08
+
+The App recorded Progress-parts component e7cf8fd28ca675284882060aede13e8d923bd895 /
+renderer 9710f5b877729e6f8e3669a017e000ee4e1b5a05 /
+Tileink 3691b054d103f4e7f2e57ea114cb92a2a50f7733 and explicitly continues HOLD. Its
+documentation-only App/main commit 9290af8754fb2579fc931415949a6c16796be296 preserves the
+accepted dependency combination, manifests, locks and verified executable; it did not rerun
+the baseline for a documentation update.
+
+The isolated codex/progress-domain-fidelity follow-up keeps the exact same dependency pins.
+ProgressReading::new becomes infallible and exposes authored min/max. Reversed/nonfinite
+source endpoints are rendered, while only the optional unrepresentable platform range is cleared.
+Default aria fallback now uses the pinned helper's ECMAScript number spelling; explicit empty
+aria overrides remain intact. This is an API migration from new(...).unwrap() to new(...),
+not an SDK upgrade. App/main/manifests and its three locks remain owned by the App chat.
+
+The raw-domain candidate passes 1,228 Release tests in 116 suites (five original ignores), the
+compiled/running source consumer, formatting, documentation tests and strict all-target Release
+Clippy. Eight actual native windows retain 192 domain boxes / 320 exact samples plus the prior
+168 reading boxes / 280 exact samples. No dependency revision is changed. The exact component
+commit is sent once published; the App HOLD and its own integration authority remain in place.

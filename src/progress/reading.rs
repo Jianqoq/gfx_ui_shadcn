@@ -1,4 +1,4 @@
-use gfx_ui::{lib::taffy::Dimension, semantics::SemanticNumericRange};
+use gfx_ui::lib::taffy::Dimension;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ProgressStatus {
     Indeterminate,
@@ -17,6 +17,8 @@ impl ProgressStatus {
 #[derive(Clone, Copy, Debug)]
 pub struct ProgressReading {
     pub value: Option<f64>,
+    pub min: f64,
+    pub max: f64,
     pub percent: Option<f64>,
     pub status: ProgressStatus,
 }
@@ -35,21 +37,24 @@ impl PartialEq for ProgressReading {
         // React's Object.is distinguishes signed zero and treats NaN as unchanged. Ordinary
         // f64 equality dropped the real "0%" -> "-0%" text update in computed native readings.
         same_optional(self.value, other.value)
+            && same_number(self.min, other.min)
+            && same_number(self.max, other.max)
             && same_optional(self.percent, other.percent)
             && self.status == other.status
     }
 }
 impl ProgressReading {
-    pub fn new(value: Option<f64>, min: f64, max: f64) -> anyhow::Result<Self> {
-        Ok(Self::in_domain(value, SemanticNumericRange::new(min, max)?))
-    }
-    pub(super) fn in_domain(value: Option<f64>, domain: SemanticNumericRange) -> Self {
+    /// Preserve the source domain, including reversed and nonfinite endpoints.
+    /// Platform accessibility range validation is separate from the authored reading.
+    pub fn new(value: Option<f64>, min: f64, max: f64) -> Self {
         let finite = value.filter(|v| v.is_finite());
         Self {
             value,
-            percent: finite.map(|v| (v - domain.min()) * 100.0 / (domain.max() - domain.min())),
+            min,
+            max,
+            percent: finite.map(|v| (v - min) * 100.0 / (max - min)),
             status: match finite {
-                Some(v) if v == domain.max() => ProgressStatus::Complete,
+                Some(v) if v == max => ProgressStatus::Complete,
                 Some(_) => ProgressStatus::Progressing,
                 None => ProgressStatus::Indeterminate,
             },
@@ -62,6 +67,15 @@ impl ProgressReading {
             Some(f64::INFINITY) => "∞%".into(),
             Some(f64::NEG_INFINITY) => "-∞%".into(),
             Some(v) => format!("{:.0}%", v.round()),
+        }
+    }
+    pub(super) fn aria_value_text(self, formatted: &str) -> String {
+        match self.value {
+            None => "indeterminate progress".into(),
+            Some(_) if !formatted.is_empty() => formatted.to_owned(),
+            // Base's template-literal fallback uses ECMAScript Number::toString, including
+            // signed zero, exponent spelling and nonfinite values; it is not Intl formatting.
+            Some(value) => format!("{}%", ryu_js::Buffer::new().format(value)),
         }
     }
     pub(super) fn dimension(self) -> Dimension {

@@ -53,8 +53,8 @@ associations, state attributes, style precedence, custom aria-value text and dir
 [native-parts report](progress-parts.md) records their independent evidence and the current
 remaining transition, Intl, browser-domain, style and raster/DPR boundaries. It also replaces this
 checkpoint's fixed convenience template. English default numeric formatting still does not implement
-the full locale/Intl contract. Reversed/nonfinite native domains are still rejected; the documented
-boundary is not evidence of source parity.
+the full locale/Intl contract. At that checkpoint, reversed/nonfinite native domains were rejected. The later
+[domain fidelity checkpoint](progress-domain.md) removes that native-only restriction.
 
 The full registry remains 64 components with five verified. This checkpoint does not promote
 Progress, Empty or the entire port.
