@@ -442,3 +442,9 @@ No App main, manifest or lock is changed here. The App separately owns retiremen
 legacy ColorPicker/Devtools/old App paths and has confirmed preserving this work. Its accepted
 pins and HOLD remain authoritative; the new library has no gfx_components dependency and this
 candidate does not add a standalone ColorPicker or Inspector provider.
+
+## Concurrent TextField repair
+
+The separately reported controlled TextField submit reentrancy defect is owned by the App integration repair branch and is not fixed in this currency candidate.
+This branch does not change Editor::submit or its renderer pin. The integration owner will
+provide the exact verified repair revision; Progress adoption remains HOLD.

@@ -63,7 +63,7 @@
     "docs/cosmic-text-optical-sizing.md": "f2479dcc13b9bb37ac3c72cad6d1d0fd422baf37e7cb775033766e5ebbfa1a77",
     "docs/cosmic-text-rtl-upstream-status.md": "951d776419e8622598fbab264d11d625466887139bfa4eee737514f4c408ab8f",
     "docs/data-attributes.md": "359bfc265c0e548f7a216f7a052acf4c24c561c066a1663b1d6b2ae92c97bbd1",
-    "docs/dependency-coordination.md": "7503343725cc92f9970673133991d49e401a3522c4bef5b206d9b7e0b1e6eea4",
+    "docs/dependency-coordination.md": "2a372aa79f6ab104738acdb87f8ab7435ebeffc5435a1665baed408dd57e90fe",
     "docs/dialog.md": "e3a443f8b6528fa502aa72ae9dd282d8205aaf305d664d2a92385bd95c472061",
     "docs/direction.md": "a5378aace25612e8ca6eabe2f6630357218a873645a8dbc061da89e48e177897",
     "docs/document-selection.md": "a0836fdf80f1115cd9f3ed4ba7587a5fbc6282d3a616b3789b32f707dbf43e63",
@@ -88,7 +88,7 @@
     "docs/native-pressables-fieldset.md": "176eda53aee04f4ee44f7629955ee0b5362df4b4558f1eaddcbd61ae08237b8d",
     "docs/native-select.md": "0bd0f65ffb30eea9fa2577d0c055b6cfc89cf0e6e397bbe3512fb0841eb7b309",
     "docs/navigation-menu.md": "e4ba7426e4af9a36828b3fec330c82e8976eef571dd519cc58fc82d55e2bff8c",
-    "docs/number-currency.md": "05f3e3692fa3b8db44e5c1f004f527f882e763abc4476faacb3e2cff63c04745",
+    "docs/number-currency.md": "ec89d3f01053be26b6b83af88b4a4191f10c1866a1973719d1f82b2c71647217",
     "docs/number-format.md": "936a55f72fd34302d41ea27d2f6d287f26758024e6a10bfd227c362fa443f2bc",
     "docs/number-options.md": "59a39ef3765dd9361ade4f67eecf4f437215062ea576db207d83a631b1c77013",
     "docs/pagination.md": "48b89d58ecf87a5717f25e5a2a6e56e535ca2398672770396ef01b1d03ac43ef",
@@ -1792,6 +1792,7 @@
     "Unit/alternate notation and explicit locale matcher remain open.",
     "Browser numeric/data differences are retained; full browser fidelity is not claimed.",
     "Full style/paint-hit, glyph/fallback/shaping, DPR/raster and platform AT gates remain.",
-    "App integration remains HOLD; its main/manifests/locks are owned by its integration chat."
+    "App integration remains HOLD; its main/manifests/locks are owned by its integration chat.",
+    "The separately reported controlled TextField submit reentrancy defect is owned by the App integration repair branch and is not fixed in this currency candidate."
   ]
 }

@@ -112,3 +112,9 @@ Progress remains in_progress and the full registry remains five of 64 verified.
 ![Actual native currency formats](screenshots/native-progress-currency-nova-light-large.png)
 
 ![Official browser currency formats](screenshots/browser-progress-currency-nova-light-large.png)
+
+## Concurrent TextField repair
+
+The separately reported controlled TextField submit reentrancy defect is owned by the App integration repair branch and is not fixed in this currency candidate.
+This branch does not change Editor::submit or its renderer pin. The integration owner will
+provide the exact verified repair revision; Progress adoption remains HOLD.
