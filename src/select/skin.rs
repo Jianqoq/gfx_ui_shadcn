@@ -92,6 +92,12 @@ pub(super) fn item(
     Ok(())
 }
 
+pub(super) struct TriggerPaint {
+    pub view: super::model::View,
+    pub interaction: StateCell<crate::style::Interaction>,
+    pub size: super::SelectSize,
+    pub style: Option<std::rc::Rc<dyn super::SelectTriggerStyle>>,
+}
 pub(super) fn trigger<
     W: gfx_ui::build::Widget + gfx_ui::layout::StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
 >(
@@ -99,11 +105,15 @@ pub(super) fn trigger<
     s: &mut super::trigger::Surface<W>,
     b: &Bindings,
     theme: &Theme,
-    view: super::model::View,
-    interaction: StateCell<crate::style::Interaction>,
-    size: super::trigger::SelectSize,
+    inputs: TriggerPaint,
 ) -> gfx_ui::errors::Result<()> {
     use gfx_ui::{layout::StyleExt, prelude::*, props::BorderWidths, text::TextStyle};
+    let TriggerPaint {
+        view,
+        interaction,
+        size,
+        style: custom,
+    } = inputs;
     let style = theme.style.clone();
     s.root.height(&b.cell([style.dependency()], move || {
         gfx_ui::lib::taffy::Dimension::length(match (style.get_val(), size) {
@@ -140,45 +150,36 @@ pub(super) fn trigger<
     let t = theme.tokens.clone();
     let a = interaction.clone();
     let v = view.clone();
-    let target = b.cell(
-        [
-            t.dependency(),
-            a.dependency(),
-            v.invalid.dependency(),
-            v.empty.dependency(),
-        ],
-        move || {
-            let t = t.get_val();
-            let a = a.get_val();
-            let dark = t.mode == crate::theme::Mode::Dark;
-            crate::style::ControlColors {
-                background: if dark {
-                    crate::theme::alpha(t.input, if a.hovered { 0.5 } else { 0.3 })
-                } else {
-                    Color::TRANSPARENT
-                },
-                foreground: if v.empty.get_val() {
-                    t.muted_foreground
-                } else {
-                    t.foreground
-                },
-                border: if v.invalid.get_val() {
-                    crate::theme::alpha(t.destructive, if dark { 0.5 } else { 1. })
-                } else if a.focused {
-                    t.ring
-                } else {
-                    t.input
-                },
-                ring: if v.invalid.get_val() {
-                    crate::theme::alpha(t.destructive, if dark { 0.4 } else { 0.2 })
-                } else if a.focused {
-                    crate::theme::alpha(t.ring, 0.5)
-                } else {
-                    Color::TRANSPARENT
-                },
-            }
-        },
-    );
+    let mut dependencies = vec![
+        t.dependency(),
+        a.dependency(),
+        v.invalid.dependency(),
+        v.empty.dependency(),
+    ];
+    if let Some(style) = &custom {
+        dependencies.extend([v.open.dependency(), v.read_only.dependency()]);
+        dependencies.extend(style.color_dependencies());
+    }
+    let target = b.cell(dependencies, move || {
+        let tokens = t.get_val();
+        let interaction = a.get_val();
+        super::appearance::resolve(
+            tokens,
+            super::SelectTriggerVisualState {
+                size,
+                mode: tokens.mode,
+                hovered: interaction.hovered,
+                pressed: interaction.pressed,
+                focus_visible: interaction.focused,
+                disabled: interaction.disabled,
+                expanded: v.open.get_val(),
+                invalid: v.invalid.get_val(),
+                read_only: v.read_only.get_val(),
+                placeholder: v.empty.get_val(),
+            },
+            custom.as_deref(),
+        )
+    });
     let colors = crate::motion::bind(ctx, s.root.id(), b, target.as_state(), &theme.motion);
     let style = theme.style.clone();
     let shadow_target = b.cell([style.dependency()], move || {

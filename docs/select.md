@@ -474,6 +474,9 @@ The HTML entry-list and constraint rules are specified in the
 
 The full 64-component port and actual App migration/retirement remain required.
 
+Instance-local live colors are available through [SelectTriggerStyle](select-trigger-style.md),
+without changing the pinned default recipe, source metrics or native interaction.
+
 
 ## Physical native FieldSet scopes — 2026-11-04
 

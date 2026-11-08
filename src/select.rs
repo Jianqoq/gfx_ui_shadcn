@@ -1,4 +1,6 @@
 //! Native typed Select state and parts, translated against the immutable Base source.
+mod appearance;
+pub use appearance::{ControlColors, SelectTriggerStyle, SelectTriggerVisualState};
 mod form;
 pub use form::SelectFormSnapshot;
 mod state;

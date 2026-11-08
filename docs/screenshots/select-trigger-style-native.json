@@ -1,0 +1,42 @@
+{
+  "scope": "Instance-local SelectTrigger colors; pinned default recipe and behavior preserved.",
+  "base_commit": "4a2b87f0a2ad08bd3ac2ff40ea7388573070a835",
+  "renderer_revision": "bd68c421982c2ac558d03c039c7492e176870f4c",
+  "release_tests": 701,
+  "native_modes": [
+    "light",
+    "dark"
+  ],
+  "native_checks": [
+    "default-hover",
+    "custom-hover",
+    "live-tokens",
+    "extra-dependency",
+    "focus-priority",
+    "invalid-priority",
+    "readonly",
+    "disabled",
+    "retained-owner-and-geometry"
+  ],
+  "native_executable_sha256": "0cb8ff96b6fdf7e49725cc068154ae119fc1bdb856e5986dea422de814beceaf",
+  "sources": {
+    "src/select.rs": "64f69aa4588f89f3dc23d7c17bbc89950e1c8fc7dbc2aea7b92183542fa18b61",
+    "src/select/trigger.rs": "67c11d1fca3c18bf434417d2380a2f234c3b879b4d4bb4bad92322280c2ae0ee",
+    "src/select/appearance.rs": "3aa67da1ccf2912cf2b2a592f5f35da2362363d1bad72d678b087a86b653345d",
+    "src/select/skin.rs": "b337f88297c733213c60d81f891a13651f22a97a92c3083edb62dd2f5bf58a41",
+    "src/interaction.rs": "7ef778a7ef0ccf69812fdfb18d3d01b26cebba0d3f937cd01f7d3b88a1446832",
+    "src/bindings.rs": "24bb974e8f35edf67b9ca6c24ed533aded6862619fd2771a848e1229092c3ea0",
+    "src/motion.rs": "5e22f9cecfca95f1cf51df2b7b2a4adfc263f143edf20648196379b285522a3e",
+    "src/style.rs": "4479108c3e275eb22bdd3fa5191c5459d0c7b78874b9c80be2b87350f397d8a1",
+    "src/theme.rs": "bceb1af1e930261a4669dbf40fcbe61e2e6c1f6964a8ca3b6f8dc468f36aa24a",
+    "Cargo.toml": "513e35d09a34bdf19bfc060c81382acf655a2de542b33ec86b11da4b59873c5f",
+    "Cargo.lock": "48b6bfe869a25f3ce58394131d879bd26f7d0de7c43189ec837d07864b4970fd",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "examples/select_trigger_style.rs": "5f667b21f2a8c763a9dc16519ca4727e1e879ff2b21d19e7659cacee5f489841",
+    "examples/select_trigger_style/capture.rs": "82b06b20189614f1d8dc26dbb14e3d3a7d8ccc3472a8072a3819c1066252ef00"
+  },
+  "screenshots": {
+    "docs/screenshots/native-select-style-light-custom-hover.png": "e8bcaf7f75e2846f08547f885cb2a3ad77b01b758b808b21fc6fcc6c7e8d3d71",
+    "docs/screenshots/native-select-style-dark-custom-hover.png": "928a7e7576d6bb4b0de1640b5b5e171aa623dcbd2baf4c480e96f2b999fcdd04"
+  }
+}

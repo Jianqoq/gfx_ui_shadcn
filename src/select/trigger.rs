@@ -1,5 +1,5 @@
 //! Open on primary press; owner-delivered release can select a dragged-to popup item.
-use super::SelectContext;
+use super::{SelectContext, SelectTriggerStyle};
 use crate::{bindings::Bindings, interaction::Control, owner::Owner, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -13,7 +13,8 @@ use gfx_ui::{
     semantics::{SemanticPopup, SemanticRole},
     var::StateCell,
 };
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
+use std::rc::Rc;
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SelectSize {
     #[default]
     Default,
@@ -157,6 +158,28 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         theme: &Theme,
         context: &SelectContext<T>,
         props: SelectTriggerProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_inner(ctx, theme, context, props, None)
+    }
+    /// Apply an instance-local color policy after the pinned source recipe.
+    /// Color dependencies retarget motion without resolving layout or changing selection behavior.
+    pub fn configure_with_style<S: SelectTriggerStyle>(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &SelectContext<T>,
+        props: SelectTriggerProps<'_>,
+        style: S,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_inner(ctx, theme, context, props, Some(Rc::new(style)))
+    }
+    fn configure_inner(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &SelectContext<T>,
+        props: SelectTriggerProps<'_>,
+        style: Option<Rc<dyn SelectTriggerStyle>>,
     ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
         let model = context.model()?;
@@ -325,9 +348,12 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             &mut self.inner,
             &self.bindings,
             theme,
-            paint,
-            self.control.state.clone(),
-            props.size,
+            super::skin::TriggerPaint {
+                view: paint,
+                interaction: self.control.state.clone(),
+                size: props.size,
+                style,
+            },
         )?;
         self.context = Some(context.clone());
         Ok(())
@@ -416,6 +442,102 @@ mod tests {
                     }),
                 );
             }
+        });
+    }
+
+    #[test]
+    fn custom_color_style_tracks_extra_state_theme_and_visual_states_without_relayout() {
+        use crate::select::{ControlColors, SelectTriggerStyle, SelectTriggerVisualState};
+        use gfx_ui::{Color, var::Dependency};
+        use std::{cell::RefCell, rc::Rc};
+        struct AppStyle {
+            color: StateCell<Color>,
+            seen: Rc<RefCell<Vec<(SelectTriggerVisualState, ControlColors)>>>,
+        }
+        impl SelectTriggerStyle for AppStyle {
+            fn color_dependencies(&self) -> Vec<Dependency> {
+                vec![self.color.dependency()]
+            }
+            fn colors(
+                &self,
+                tokens: crate::theme::Tokens,
+                state: SelectTriggerVisualState,
+                mut base: ControlColors,
+            ) -> ControlColors {
+                self.seen.borrow_mut().push((state, base));
+                if !state.disabled && !state.invalid && !state.focus_visible {
+                    base.border = tokens.border;
+                    if state.hovered {
+                        base.background = self.color.get_val();
+                    }
+                }
+                base
+            }
+        }
+        with_build_context(|ctx| {
+            let mut host = TriggerFixture::build(ctx).unwrap();
+            host.root.width(px(260.)).height(px(140.));
+            let state = SelectState::new(Some("UTC".to_owned()));
+            host.select
+                .configure(ctx, &state, SelectEvents::default())
+                .unwrap();
+            let theme = Theme::default();
+            let color = StateCell::new(Color::rgb(12, 34, 56));
+            let seen = Rc::new(RefCell::new(Vec::new()));
+            host.trigger
+                .configure_with_style(
+                    ctx,
+                    &theme,
+                    &host.select.context(),
+                    SelectTriggerProps::default(),
+                    AppStyle {
+                        color: color.clone(),
+                        seen: seen.clone(),
+                    },
+                )
+                .unwrap();
+            host.trigger.width(px(160.));
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            let bounds = host.trigger.get_base().world_bounds();
+            let mut interaction = host.trigger.control.state.get_val();
+            interaction.hovered = true;
+            host.trigger.control.state.set(interaction);
+            color.set(Color::rgb(98, 76, 54));
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(seen.borrow().last().unwrap().0.hovered);
+            assert_eq!(host.trigger.get_base().world_bounds(), bounds);
+            state.invalid.set(true);
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(seen.borrow().last().unwrap().0.invalid);
+            theme.tokens.set(crate::theme::Tokens::neutral(Mode::Dark));
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert_eq!(seen.borrow().last().unwrap().0.mode, Mode::Dark);
+            state.read_only.set(true);
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(seen.borrow().last().unwrap().0.read_only);
+            state.read_only.set(false);
+            state.open.set(true);
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(seen.borrow().last().unwrap().0.expanded);
+            state.disabled.set(true);
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(seen.borrow().last().unwrap().0.disabled);
+            let count = seen.borrow().len();
+            host.trigger
+                .configure(
+                    ctx,
+                    &theme,
+                    &host.select.context(),
+                    SelectTriggerProps::default(),
+                )
+                .unwrap();
+            color.set(Color::WHITE);
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert_eq!(
+                seen.borrow().len(),
+                count,
+                "reconfiguring default must retire the old style"
+            );
         });
     }
 
