@@ -172,3 +172,23 @@ semantic cases cover inherited/live color, nested exclusion, outer fallback, cal
 reconfiguration, reparenting and dynamic commitment. Native checks also exercise actual pointer,
 Enter and Space routing and stable geometry; eight fresh phase images remain executable/source-
 bound. Main and all App locks stay owned by the cooperating App chat until it reports acceptance.
+
+The App explicitly deferred adopting the published d534d53fa899b2bf151415a34df3fe9f03e45255
+link checkpoint because it has no Empty/EmptyDescription consumers. Its accepted combination
+remains App 49ed6d2b / shadcn 3a7aec03 / renderer f9120a83 / Tileink 1fb6f760; do not bump the three App
+locks solely for that independent library-only improvement. Send final verified revisions or
+material App impact rather than routine progress when no concurrent conflict exists.
+
+
+## Empty border candidate — 2026-11-07
+
+This independent follow-up starts from the published d534d53f link candidate and retains the
+accepted renderer f9120a83 and Tileink 1fb6f760. It supplies Empty's source dashed style and the
+official global theme border-color default without adding widths or backgrounds. Native caller
+style, color and width overrides stay live; no public API or SDK change is required. Source/
+executable-bound native evidence and the remaining fidelity gates are recorded in empty.md.
+This follow-up does not change main, App locks or the separately published RGBA picker branch.
+The App's earlier no-Empty-consumer deferral still applies unless its integration scope changes.
+Validation passes 1,201 workspace library/integration Release tests in 109 suites (five original
+ignores), formatting, strict workspace/all-target Release Clippy and four actual native windows
+with twelve phase images. No upstream snapshot or expected reference result was changed.

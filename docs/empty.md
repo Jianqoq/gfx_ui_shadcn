@@ -51,8 +51,7 @@ conceal the difference.
 
 The original capture explicitly authored SVG sizes. The subsequent automatic-SVG checkpoint below
 removes that native fixture override and adds fresh evidence instead of relabelling these pictures.
-Remaining full-contract work includes balanced text wrapping, dashed borders when a caller adds
-border width, native intrinsic SVG sizing in Default
+Remaining full-contract work includes balanced text wrapping, native intrinsic SVG sizing in Default
 media without authored widget dimensions, the general optical-size axis, unusual inline/RTL
 compositions and broad raster review. These are implementation/verification gates, not waivers.
 App replacement and legacy component retirement remain part of the full registry objective.
@@ -193,3 +192,53 @@ library/integration Release tests in 108 suites, including the real installed-so
 official reference inputs were restored only after their recorded hashes matched; no gate or
 expected result changed. The four new semantic cases are included in the full run. No SDK or
 public configuration API changes are required, and the component/full registry stay in_progress.
+
+
+## Dashed borders and theme defaults — 2026-11-07
+
+The pinned Empty recipe sets border-dashed without adding width, while the official global
+border-border rule supplies the theme color. All six native Empty surfaces now receive that live
+default color; only Empty itself receives Dashed. Header and the other parts retain Solid unless
+the caller changes them. Zero-width surfaces remain invisible, and no background is invented.
+Authored nonuniform widths, colors and live style declarations keep their normal native priority.
+Reconfiguration restores the source recipe and retires prior style sources without replacing
+caller width bindings. Border decoration does not change widget identity or outer geometry.
+
+This fixes two root causes rather than compensating in the example. Failed-first semantic tests
+found Solid in place of Dashed. The real native pixel regression then still found zero expected
+border pixels across a 352px top-edge sample: the native Rect default was transparent, whereas
+the official global rule is not. Supplying the existing native dash style and theme border binding
+corrects both omissions. No renderer, Taffy or Cosmic change is needed.
+
+Two semantic regressions cover both styles/modes, absent widths, nonuniform caller widths, live
+style overrides, reconfiguration and stable ownership/layout. Four actual native windows cover
+Nova/Vega and light/dark. Each checks initial decoration, a live token change and adding width
+later. Default one-pixel borders contain both colored dashes and background gaps; the caller's
+solid custom color covers all 352 sampled pixels before and after the theme changes. Zero width
+contains no border ink. The same owners and outer bounds survive every transition.
+
+[Fresh border proof](screenshots/empty-borders-native.json) binds 659 native/test source inputs,
+five pinned upstream inputs (including the global border rule), the unchanged f9120a83 SDK,
+the native executable and twelve new phase images. It does not claim a fresh browser capture or
+replace the historical SVG/link evidence. These are additional verified cases within an
+in_progress component, not a full fidelity promotion.
+
+~~~powershell
+$env:SHADCN_CAPTURE='1'
+foreach ($styleName in @('nova', 'vega')) {
+    foreach ($modeName in @('light', 'dark')) {
+        $env:SHADCN_STYLE=$styleName
+        $env:SHADCN_MODE=$modeName
+        cargo run --release --features dx12 --example empty_borders
+    }
+}
+~~~
+
+![Actual Nova caller borders](screenshots/native-empty-borders-nova-light-idle.png)
+
+![Actual Vega live theme border](screenshots/native-empty-borders-vega-dark-token.png)
+
+The final d534d53f/f9120a83 combination with this change passes 1,201 workspace library/integration
+Release tests in 109 suites, including the real installed-source consumer (five original ignores),
+formatting and strict workspace/all-target Release Clippy. Source hashes still validate the
+64-component inventory with five verified entries; no status or fidelity gate was waived.

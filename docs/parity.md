@@ -929,8 +929,11 @@ Automatic SVG size/color/shrink/pointer defaults now resolve at the actual nativ
 nested children and generated root aliases, while explicit caller declarations retain priority.
 Same-window candidate rejection is validated before replacing accepted bindings. EmptyDescription
 also supplies automatic direct-child link underline/hover rules, with no manual prose context and
-no invented clipping or paragraph spacing. Balanced wrapping, caller-added dashed borders, Default-media intrinsic SVG measurement,
-the general font optical axis and broader composition/raster cases keep this entry `in_progress`.
+no invented clipping or paragraph spacing. Caller-added border widths now paint the source dashed
+style with live theme defaults, while explicit styles/colors remain caller-owned. Four actual native
+windows cover zero, uniform/nonuniform, solid override and live-token cases. Balanced wrapping,
+Default-media intrinsic SVG measurement, the general font optical axis and broader composition/raster
+cases keep this entry `in_progress`.
 
 
 ## Native Collapsible

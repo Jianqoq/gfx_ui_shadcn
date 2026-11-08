@@ -13,7 +13,7 @@ use gfx_ui::{
     layout::StyleExt,
     lib::taffy,
     prelude::*,
-    props::BorderRadius,
+    props::{BorderRadius, BorderStyle},
     text::{TextAlign, TextStyle, TextWeight},
     var::DerivedCell,
 };
@@ -46,8 +46,17 @@ pub(super) fn install(
 ) -> gfx_ui::errors::Result<Runtime> {
     let mut runtime = Runtime::default();
     root.display(flex());
+    // The official universal border-border rule supplies color even before a caller adds width.
+    // A native Rect defaults to transparent; omitting this made caller-added borders invisible.
+    let tokens = theme.tokens.clone();
+    root.surface_mut()
+        .border_color(bindings.value([tokens.dependency()], move || {
+            Brush::Solid(tokens.get_val().border)
+        }));
     match kind {
         Kind::Root => {
+            // The source sets border-dashed even at zero width; caller-added widths reuse it.
+            root.surface_mut().border_style(BorderStyle::Dashed);
             root.width(pct(100.0))
                 .min_width(px(0.0))
                 .flex_grow(1.0)
