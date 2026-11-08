@@ -330,3 +330,20 @@ that provider so already mounted TextLink/InlineText descendants keep their weak
 node/window removal retires it; neither a copied weak context nor a retained child may keep it
 active after removal. Marker follows the existing ItemDescription initialization pattern. See
 [Marker](marker.md) for the regression that first failed on premature provider replacement.
+
+
+## Automatic direct-child link scopes
+
+EmptyDescription uses a constructor-owned automatic direct-link scope: offset 4px, primary
+hover, no paragraph spacing and no clipping viewport. Explicit-only Item contexts keep their
+existing behavior. For automatic scopes the nearest applicable declaration wins: rejecting a
+non-direct anchor must continue searching outer scopes rather than suppress their descendant
+rules. Only after that search does the existing explicit-context fallback apply.
+
+The scope is retained by its actual native container rather than rebuilt during configuration.
+The window-local weak registry and owner cleanup therefore cover static and runtime children,
+reparenting, rejected construction, provider removal and whole-window teardown. Unchanged
+structure/registry keys skip ancestry lookup; pointer paint changes and palette updates retain the
+same prepared links. The private factory is a source rule provider, not a separate text renderer.
+The four EmptyDescription regressions live beside the existing TextLink semantics and exercise
+actual native color resolution, direct/outer selection, caller priority and dynamic commitment.

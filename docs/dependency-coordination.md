@@ -138,3 +138,37 @@ gates are recorded in docs/empty.md and its immutable capture report.
 Publication of this candidate does not change the accepted App pair above. The authorized App
 chat owns integration, three lockfiles and main advancement, including any concurrent ButtonStyle
 extension. RGBA picker publication remains a separate branch and is not silently folded in here.
+
+
+## Accepted composed trigger and Empty integration — 2026-11-07
+
+The authorized App chat confirmed main App 49ed6d2bd7bf10b1a566338444954acab86ef9e3 with
+shadcn main 3a7aec034a8fb5eb9f51e78d6f091512d19fa2e3, renderer main
+f9120a831a81e666bc3344d04dff314aba9db1ca and Tileink
+1fb6f7602bc99d5a19dfec421b19e56c532a059b. UI, launcher and Host lockfiles share that exact Git
+graph, with no local path overrides. The App passed 534 UI and 42 Host Release tests, formatting,
+strict all-target Release Clippy, 25 actual native windows and its rebuilt Release launcher.
+The combined component library passed 1,195 Release tests with five original ignores and strict
+all-target Release Clippy. The independent composed-trigger native evidence stays bound to its
+cb4d9e67 source; the App revalidated the actual combined Git revision.
+
+The combination retains Select styling and adds public configure_with_style on composed
+Dialog/Popover triggers/actions, together with the accepted popup, scrolling and SVG fixes.
+Future upgrades preserve these APIs and behavior. The next private Empty link-rule branch starts
+from this accepted main, without changing this App checkpoint or folding in the separate RGBA
+branch. Main advancement and all three App locks remain the cooperating App chat's responsibility.
+
+
+## Empty direct-link candidate — 2026-11-07
+
+This independent branch extends accepted shadcn main 3a7aec03 with EmptyDescription's constructor-
+owned automatic direct-child link recipe, plus applicable-outer-rule fallback in the existing
+private prose registry. It preserves every accepted configure_with_style, Select, popup and
+scrolling interface and keeps renderer f9120a83/Tileink1fb6f760 unchanged. No RGBA change is folded in.
+
+Validation: 1,199 workspace library/integration Release tests (five original ignores), formatting,
+strict workspace/all-target Release Clippy, and two real light/dark native windows. The four new
+semantic cases cover inherited/live color, nested exclusion, outer fallback, caller priority,
+reconfiguration, reparenting and dynamic commitment. Native checks also exercise actual pointer,
+Enter and Space routing and stable geometry; eight fresh phase images remain executable/source-
+bound. Main and all App locks stay owned by the cooperating App chat until it reports acceptance.

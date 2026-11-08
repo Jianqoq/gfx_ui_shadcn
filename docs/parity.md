@@ -927,8 +927,9 @@ with retained action interaction. Layout under an explicitly matched optical-siz
 checked separately from the unmodified default browser appearance; see [Empty evidence](empty.md).
 Automatic SVG size/color/shrink/pointer defaults now resolve at the actual native leaves, including
 nested children and generated root aliases, while explicit caller declarations retain priority.
-Same-window candidate rejection is validated before replacing accepted bindings. Link descendant
-rules, balance wrapping, caller-added dashed borders, Default-media intrinsic SVG measurement,
+Same-window candidate rejection is validated before replacing accepted bindings. EmptyDescription
+also supplies automatic direct-child link underline/hover rules, with no manual prose context and
+no invented clipping or paragraph spacing. Balanced wrapping, caller-added dashed borders, Default-media intrinsic SVG measurement,
 the general font optical axis and broader composition/raster cases keep this entry `in_progress`.
 
 

@@ -1,6 +1,6 @@
 //! Independently authored parts of the pinned Base Empty component.
 mod skin;
-use crate::{bindings::Bindings, theme::Theme};
+use crate::{bindings::Bindings, prose::ProseScope, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynChildren,
@@ -31,7 +31,7 @@ enum Kind {
 }
 
 macro_rules! part {
-    ($name:ident) => {
+    ($name:ident $(, $links:ident)?) => {
         #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
         pub struct $name {
             #[child]
@@ -42,11 +42,14 @@ macro_rules! part {
             window: Option<LayoutTreeScope>,
             #[default(None)]
             runtime: Option<skin::Runtime>,
+            $(#[default(None)] $links: Option<ProseScope>,)?
         }
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.window = Some(ctx.tree.scope().clone());
-                self.bindings.attach(ctx, self.id())
+                self.bindings.attach(ctx, self.id())?;
+                $(self.$links = Some(ProseScope::direct_link_descendants(ctx, self.root.as_ref())?);)?
+                Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 if let Some(runtime) = &self.runtime {
@@ -85,7 +88,7 @@ macro_rules! part {
 part!(Empty);
 part!(EmptyHeader);
 part!(EmptyTitle);
-part!(EmptyDescription);
+part!(EmptyDescription, _links);
 part!(EmptyContent);
 part!(EmptyMedia);
 macro_rules! plain {

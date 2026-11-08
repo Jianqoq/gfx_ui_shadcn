@@ -1,3 +1,4 @@
+mod empty_description;
 use super::*;
 use crate::prose::ProseScope;
 use gfx_ui::text::TextStyle;

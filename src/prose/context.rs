@@ -113,6 +113,23 @@ impl ProseScope {
             inherited,
         )
     }
+    /// Source direct-child anchor rules, discovered automatically through native ancestry.
+    /// This container does not establish a clipping viewport or paragraph spacing.
+    pub fn direct_link_descendants(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+    ) -> anyhow::Result<Self> {
+        let inherited = Descendants::new(ctx, owner);
+        Self::with_links(
+            ctx,
+            owner.id(),
+            None,
+            LinkRecipe::direct(4, true),
+            None,
+            inherited,
+        )
+    }
+
     pub fn direct_links(ctx: &mut BuildContext, owner: &mut impl StyleExt) -> anyhow::Result<Self> {
         Self::direct_links_with_style(ctx, owner, 4, true)
     }

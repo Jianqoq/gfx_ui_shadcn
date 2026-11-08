@@ -51,8 +51,8 @@ conceal the difference.
 
 The original capture explicitly authored SVG sizes. The subsequent automatic-SVG checkpoint below
 removes that native fixture override and adds fresh evidence instead of relabelling these pictures.
-Remaining full-contract work includes direct-child link underline/hover decoration, balanced text
-wrapping, dashed borders when a caller adds border width, native intrinsic SVG sizing in Default
+Remaining full-contract work includes balanced text wrapping, dashed borders when a caller adds
+border width, native intrinsic SVG sizing in Default
 media without authored widget dimensions, the general optical-size axis, unusual inline/RTL
 compositions and broad raster review. These are implementation/verification gates, not waivers.
 App replacement and legacy component retirement remain part of the full registry objective.
@@ -143,3 +143,53 @@ library/integration Release tests in 38 suites (three existing ignores), four do
 (one existing ignore), formatting and strict all-target Release Clippy. Frozen official reference
 inputs were restored only after matching their recorded hashes: 196 inputs verified, 71 absent
 ignored development files restored. No expected result or source snapshot was changed.
+
+
+## Automatic direct description links — 2026-11-07
+
+EmptyDescription now supplies the exact source direct-child anchor recipe automatically:
+underline with a 4px offset and hover using primary. Other descendants retain normal inherited
+muted text unless another applicable outer recipe styles them. A direct-only scope that does not
+match an anchor does not mask an outer descendant selector. Native parent identity, including
+component root aliases, determines direct attachment; no caller registration is required.
+
+The description owns this scope from construction to removal/window teardown. Reconfiguring its
+theme does not tear down and replace its source owner. Dynamic committed links resolve the same
+scope through the existing topology/registry revision cache. Hover and primary-color changes
+update paint through existing bindings; they do not rerun ancestry lookup, reshape text or recreate
+link widgets. Caller text declarations keep priority. The rule adds neither paragraph margins nor
+a clipping viewport: those belong to other prose hosts.
+
+Four failed-first/edge regressions cover direct/nested selection, outer-rule fallback, inherited
+and live hover colors, caller overrides, scope-preserving reconfiguration, moving out of the
+owner, and runtime insertion. The 35-prose-test run passed before the additional dynamic test;
+all four focused tests then passed. The native light/dark fixture observes a 77px underline for
+the direct anchor and none for the nested anchor, 480 blue hover pixels on the direct anchor
+and zero on the nested one, and 459 green pixels after the live primary update. Actual pointer
+and Enter activation work, Space does not activate, and link owner/geometry remain unchanged.
+
+[Fresh direct-link proof](screenshots/empty-links-native.json) binds 657 native input hashes,
+the exact unchanged f9120a83 renderer, executable hash and eight actual native phase images.
+No fresh browser capture is claimed. The prior SVG pictures/report above stay bound to the
+aab83014 checkpoint; this change does not relabel them. This independent feature starts from
+the App-accepted 3a7aec03 main and preserves its configure_with_style, Select and popup interfaces.
+
+~~~powershell
+$env:SHADCN_CAPTURE='1'
+$env:SHADCN_MODE='light'
+cargo run --release --features dx12 --example empty_links
+$env:SHADCN_MODE='dark'
+cargo run --release --features dx12 --example empty_links
+~~~
+
+![Native direct-link hover](screenshots/native-empty-links-light-hover.png)
+
+![Native dark direct-link hover](screenshots/native-empty-links-dark-hover.png)
+
+
+The final 3a7aec03/f9120a83 Git combination with this independent change passes 1,199 workspace
+library/integration Release tests in 108 suites, including the real installed-source consumer
+(five original ignores), formatting and strict workspace/all-target Release Clippy. The frozen
+official reference inputs were restored only after their recorded hashes matched; no gate or
+expected result changed. The four new semantic cases are included in the full run. No SDK or
+public configuration API changes are required, and the component/full registry stay in_progress.

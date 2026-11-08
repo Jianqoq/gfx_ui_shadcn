@@ -77,7 +77,14 @@ impl Descendants {
         id: ElementId,
         explicit: Option<&ProseContext>,
     ) -> anyhow::Result<Option<LinkRecipe>> {
-        if let Some(recipe) = self.find(ctx, id, |scope| Some(scope.links))? {
+        let parent = ctx.tree.parent(id)?;
+        // Missing a direct-child selector must not mask applicable outer descendant rules.
+        if let Some(recipe) = self.find(ctx, id, |scope| {
+            scope
+                .links
+                .accepts(parent == Some(scope.owner))
+                .then_some(scope.links)
+        })? {
             return Ok(Some(recipe));
         }
         explicit.map_or(Ok(None), |scope| scope.link_recipe(ctx, id))
