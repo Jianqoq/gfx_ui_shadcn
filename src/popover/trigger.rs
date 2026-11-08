@@ -2,6 +2,7 @@
 use super::{AnchorRect, PopoverContext, PopoverHoverOptions};
 use crate::{
     bindings::Bindings,
+    button::{Button, ButtonProps, ButtonStyle},
     dialog::{DialogAction, DialogActionEvents, DialogButton, DialogTrigger},
     native_alias::native_alias,
     theme::Theme,
@@ -128,13 +129,29 @@ impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
         props: PopoverTriggerProps<'a, W::Props<'a>, P>,
         events: DialogActionEvents,
     ) -> gfx_ui::errors::Result<()> {
+        self.configure_trigger(ctx, context, props, |trigger, ctx, action, payload| {
+            trigger.configure(ctx, theme, context, action, payload, events)
+        })
+    }
+
+    fn configure_trigger<'a>(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        context: &PopoverContext<P>,
+        props: PopoverTriggerProps<'a, W::Props<'a>, P>,
+        configure: impl FnOnce(
+            &mut Box<DialogTrigger<W, P>>,
+            &mut BuildContext,
+            W::Props<'a>,
+            Option<P>,
+        ) -> gfx_ui::errors::Result<()>,
+    ) -> gfx_ui::errors::Result<()> {
         let options = props
             .hover_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.hover));
         options.get_val().validate()?;
-        self.inner
-            .configure(ctx, theme, context, props.action, props.payload, events)?;
+        configure(&mut self.inner, ctx, props.action, props.payload)?;
         self.bindings.clear();
         context.register_anchor(ctx, self.id(), &self.geometry, &self.bindings)?;
         let link = context.register_hover(ctx, self.id(), &options, &self.bindings)?;
@@ -145,5 +162,23 @@ impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
         });
         self.ensure_hover_handlers(ctx);
         Ok(())
+    }
+}
+
+impl<P: Clone + 'static> PopoverTrigger<Button, P> {
+    /// Style the native Button without replacing its live anchor or hover registration.
+    /// Uses Button's existing color/metrics dependencies and Motion policy.
+    pub fn configure_with_style<'a>(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &PopoverContext<P>,
+        props: PopoverTriggerProps<'a, ButtonProps<'a>, P>,
+        events: DialogActionEvents,
+        style: impl ButtonStyle,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_trigger(ctx, context, props, |trigger, ctx, action, payload| {
+            trigger.configure_with_style(ctx, theme, context, action, payload, events, style)
+        })
     }
 }

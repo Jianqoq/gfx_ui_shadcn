@@ -37,19 +37,23 @@ impl DialogAction for Button {
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
         // Reborrow props so the context-owned sources live through this configuration call.
-        self.configure(
-            ctx,
-            theme,
-            ButtonProps {
-                disabled: Some(state.disabled),
-                expanded: state.expanded,
-                has_popup: state.has_popup,
-                ..props
-            },
-            events,
-        )
+        self.configure(ctx, theme, button_props(props, state), events)
     }
 }
+// The render action must receive the transaction's disabled and expanded sources,
+// regardless of whether its visual policy is the recipe or an application style.
+pub(super) fn button_props<'a>(
+    props: ButtonProps<'a>,
+    state: DialogActionState<'a>,
+) -> ButtonProps<'a> {
+    ButtonProps {
+        disabled: Some(state.disabled),
+        expanded: state.expanded,
+        has_popup: state.has_popup,
+        ..props
+    }
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct DialogButtonProps<'a> {
     pub label: &'a str,
@@ -151,63 +155,6 @@ impl DialogActionEvents {
         Self {
             on_activate: Some(Rc::new(f)),
         }
-    }
-}
-#[component(hierarchy:root,initialize:initialize)]
-pub struct DialogTrigger<W: DialogAction = DialogButton, P: Clone + 'static = ()> {
-    #[child]
-    pub root: W,
-    #[default(Bindings::default())]
-    bindings: Bindings,
-    #[default(std::marker::PhantomData)]
-    payload_type: std::marker::PhantomData<P>,
-}
-impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
-    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
-    }
-    pub fn configure(
-        self: &mut Box<Self>,
-        ctx: &mut BuildContext,
-        theme: &Theme,
-        context: &DialogContext<P>,
-        props: W::Props<'_>,
-        payload: Option<P>,
-        events: DialogActionEvents,
-    ) -> gfx_ui::errors::Result<()> {
-        let model = context.validate(ctx)?;
-        let id = self.id();
-        let disabled = W::disabled(&props);
-        let guard = disabled.clone();
-        let expanded = StateCell::new(false);
-        let weak = context.clone();
-        self.root.configure_action(
-            ctx,
-            theme,
-            props,
-            DialogActionState {
-                disabled: &disabled,
-                expanded: Some(&expanded),
-                has_popup: true,
-            },
-            ButtonEvents::new(move |e| {
-                if guard.get_val() {
-                    return Ok(());
-                }
-                if let Some(f) = &events.on_activate
-                    && f(e)? == ChangeDecision::Cancel
-                {
-                    return Ok(());
-                }
-                if !guard.get_val() {
-                    weak.model()?.trigger(id, e.event.source)?;
-                }
-                Ok(())
-            }),
-        )?;
-        self.bindings.clear();
-        model.register_trigger(ctx, id, payload, disabled, &self.bindings, expanded);
-        Ok(())
     }
 }
 #[component(hierarchy:root,initialize:initialize)]
