@@ -1,0 +1,55 @@
+{
+  "recorded_at_utc": "2026-11-08T01:53:03.653028+00:00",
+  "component_baseline": "3fb49211b0fff92ff877202e6c7cf1e6d2fae873",
+  "tested_core_commit": "c318fa45a2a602824d52eddf0bcf37a8d595ce2a",
+  "renderer": "bd68c421982c2ac558d03c039c7492e176870f4c",
+  "tileink": "1fb6f7602bc99d5a19dfec421b19e56c532a059b",
+  "motion": "ed9807a0d35ecf6eb7270b73649fed67b7fce72f",
+  "profile": "Release / DX12 / Nova / light / one native window",
+  "scenario": "composed-trigger-style",
+  "exit_code": 0,
+  "assertions": [
+    "Dialog and Popover native hover/press/focus paint",
+    "Popover expanded paint has no selected fill",
+    "Popup Button press policy and stable identity/geometry",
+    "Pointer and Enter activation, Escape close",
+    "Canceled activation does not open",
+    "Live ButtonStyle color dependency paint",
+    "Popover hover open/leave close",
+    "Disabled semantic and input gate"
+  ],
+  "limitation": "Dialog expanded background is captured under its authored blur/dim backdrop; exact expanded fill pixels are asserted on Popover. This window is Nova/light; App combination acceptance is separate.",
+  "executable_sha256": "12d0291f0b4eaf3c28fdc5362f6de1c1e73e371e06a17f06cccdfbc378b82441",
+  "sources": {
+    "src/dialog.rs": "d3ecffda6669c46e937e9acf85986a718edc0783d6810cab4670b808d81336b9",
+    "src/dialog/action.rs": "81d407aa6e162a144b0be477b1fcdf912910159472edbd221eeeb30e3820d3ae",
+    "src/dialog/trigger.rs": "bb1293d0220561640e9673bdd154ea9b44dcd5822cecf2802c02ef9a61267c68",
+    "src/popover/trigger.rs": "232997c2344a3c9abac7330d2dab25a6417386a97bd4e3c3341c8edb023ca159",
+    "src/button.rs": "66ace487abfcc277a0ec52cec7b9e984bb3b433d3a6552d92263afdc21762ada",
+    "src/button/appearance.rs": "a758d136ef3cf0ef8fb7988f47f17bd9af26d087725192a9465e19d452783c3e",
+    "src/motion.rs": "5e22f9cecfca95f1cf51df2b7b2a4adfc263f143edf20648196379b285522a3e",
+    "tests/composed_trigger_style.rs": "5ecdfe8badb1e3c0f6c62b74059fbd0e0e2303b1082775fc5af2804769eacfa8",
+    "examples/composed_trigger_style.rs": "f00b0be2b799ca25797e6bfed8f9d3635413f23e6fa93c654dfe3f744aff0cb9",
+    "examples/composed_trigger_style/capture.rs": "3784d25cb1893b9a7f580c6a174759c0ebb0fec92283f5e30efd716f0b5a845b"
+  },
+  "screenshots": {
+    "native-composed-trigger-style-dialog-hover.png": "2164930e291a351b6d0ceefca7703b5dc616d620520beb0ab5e0af85f3d475cd",
+    "native-composed-trigger-style-dialog-pressed.png": "b5dd95f9ccdcc8cd82fc0e730e58ac38399136f0fc0f696527ae3e659399f705",
+    "native-composed-trigger-style-dialog-focus.png": "86c97848269d15c1ba0c0166663e8406d91815f96ee20726a85e7619f3a1744e",
+    "native-composed-trigger-style-popover-expanded.png": "eaa63fe0459f9a5eaed7a2f41962908e8fb1f4e766fbcc2d865dd732530063c2",
+    "native-composed-trigger-style-popover-live.png": "95664da4295ce45f1e073fb12690bb4f513ec5692a5307ecb21fc1b0dbaa21b7"
+  },
+  "validation": {
+    "release_command": "cargo test --offline --locked --release --features dx12 --workspace",
+    "release_passed": 1191,
+    "release_failed": 0,
+    "existing_ignored_tests": 5,
+    "source_install_consumer": "passed",
+    "format_command": "cargo fmt --check",
+    "format": "passed",
+    "clippy_command": "cargo clippy --offline --locked --release --features dx12 --workspace --all-targets -- -D warnings",
+    "clippy": "passed",
+    "frozen_reference_inputs_restored": 71,
+    "existing_test_gates": "unchanged"
+  }
+}

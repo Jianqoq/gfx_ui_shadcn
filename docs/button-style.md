@@ -165,3 +165,12 @@ The [native example](../examples/composed_trigger_style.rs) checks painted
 hover/press/expanded/keyboard-focus states, pointer/keyboard activation, canceled
 activation, live paint, Popover hover and disabled input. Run it in Release with
 `SHADCN_CAPTURE=1` to execute its automated scenario.
+
+The Nova/light native scenario passed on the frozen renderer/Tileink pair. Its
+[evidence record](screenshots/native-composed-trigger-style.json) retains exact
+source, executable and screenshot SHA-256 values. Dialog's own backdrop dims and
+blurs its background trigger, so exact expanded fill pixels are asserted on
+Popover; both triggers' focus, press and input transactions are checked directly.
+
+![Dialog keyboard focus](screenshots/native-composed-trigger-style-dialog-focus.png)
+![Popover expanded without selected fill](screenshots/native-composed-trigger-style-popover-expanded.png)

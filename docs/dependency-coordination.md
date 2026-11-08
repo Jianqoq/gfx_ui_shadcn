@@ -101,3 +101,29 @@ consumer, passes release verification with five existing ignores. Formatting and
 release Clippy pass. The isolated checkout restores ignored official reference inputs only after
 verifying their frozen SHA-256 values; no test is skipped or changed to accept missing evidence.
 App integration and publication are separate checkpoints still to be reported by the App chat.
+
+## Button render-action style extension — 2026-11-07
+
+This extension starts from published shadcn `3fb49211b0fff92ff877202e6c7cf1e6d2fae873`.
+The renderer remains `bd68c421982c2ac558d03c039c7492e176870f4c` and its Tileink dependency
+remains `1fb6f7602bc99d5a19dfec421b19e56c532a059b`. No concurrent Empty, SVG or RGBA work is
+included, and the SDK manifests and lockfiles are unchanged.
+
+`DialogTrigger<Button, P>::configure_with_style` and
+`PopoverTrigger<Button, P>::configure_with_style` append `style: impl ButtonStyle` to the
+ordinary configure arguments. They configure the existing Button once in the normal trigger
+transaction. Expanded/disabled state, activation cancellation, payload, focus, popup press policy,
+Popover anchor/hover and Motion ownership are preserved. `ButtonProps` stays `Copy`; default
+recipes/metrics and complete components' internal palettes/press transforms are unchanged.
+See [the interface and invariants](button-style.md#button-styles-in-popup-triggers).
+
+The original frozen pair passes 1,191 workspace Release tests with five existing ignores,
+including the independent copied-source consumer. Formatting and strict workspace/all-target
+Release Clippy pass. One Nova/light native window verifies hover/press/focus paint, Popover's
+expanded fill, pointer/keyboard activation, cancellation, live color dependencies, hover opening
+and disabled input. [The evidence record](screenshots/native-composed-trigger-style.json) retains
+exact source/executable/screenshot hashes and the Dialog-backdrop sampling limitation. The
+isolated checkout restored 71 ignored official inputs only after frozen SHA-256 verification;
+no existing test gate or source hash was changed.
+
+App pin acceptance and integration remain the authorized App chat's separate checkpoint.
