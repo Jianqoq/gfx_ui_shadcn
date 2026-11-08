@@ -116,6 +116,52 @@ Native screenshots: [configured](screenshots/native-button-style-idle.png),
 [hover](screenshots/native-button-style-hover.png),
 [live resizing with retained keyboard focus](screenshots/native-button-style-roomy.png).
 
-The interface currently belongs to Button. Color and layout overrides cover the
-exposed fields. Other presentation details, including the shadow, opacity
-transition, and press translation, follow the component recipe.
+Color and layout overrides cover the exposed Button fields. Other presentation
+details, including the shadow, opacity transition, and press translation, follow
+the component recipe.
+
+## Button styles in popup triggers
+
+`DialogTrigger<Button, P>::configure_with_style` and
+`PopoverTrigger<Button, P>::configure_with_style` accept the same arguments as
+their ordinary `configure` methods, followed by `style: impl ButtonStyle`:
+
+```rust,ignore
+dialog_trigger.configure_with_style(
+    ctx, theme, &dialog.context(), button_props, payload, events, AppButtonStyle,
+)?;
+popover_trigger.configure_with_style(
+    ctx, theme, &popover.context(),
+    PopoverTriggerProps::new(button_props), events, AppButtonStyle,
+)?;
+```
+
+The style configures the existing native Button. Its effective disabled source,
+managed expanded source, popup press policy, activation cancellation, payload,
+focus ownership and semantic target remain in the normal trigger transaction.
+Popover also retains its measured anchor and hover registration. Live color and
+metrics dependencies use Button's existing bindings; all animated color targets
+still pass through the same `motion::bind`. Reconfiguration or removal retires the
+old style and subscriptions. Invalid initial geometry preserves the prior style,
+events and trigger registration. `ButtonProps` remains `Copy`.
+Window ownership is validated before evaluating any render-action props, for both
+default and styled configuration.
+
+Ordinary trigger configuration keeps its original recipe and metrics. This seam
+does not alter complete components' internally composed palettes or their outer
+press transforms. It applies only when the trigger's render action is a Button.
+Other render actions continue to implement `DialogAction` directly.
+
+Root cause: styling the Button after configuring its trigger replaced the
+trigger-owned activation and expanded bindings; configuring the trigger again
+replaced that style. Both presentation paths now enter one transaction and
+configure the render action exactly once. This fixes the missing composition
+interface without copying components or duplicating input/animation controllers.
+
+[Semantic regressions](../tests/composed_trigger_style.rs) cover actual Dialog and
+Popover composition, open/close state, payload, disabled semantics, live theme,
+color/metrics dependencies, anchor updates, rejected styles and retirement.
+The [native example](../examples/composed_trigger_style.rs) checks painted
+hover/press/expanded/keyboard-focus states, pointer/keyboard activation, canceled
+activation, live paint, Popover hover and disabled input. Run it in Release with
+`SHADCN_CAPTURE=1` to execute its automated scenario.

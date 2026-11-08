@@ -155,3 +155,8 @@ Popover's native surface now selects its own recipe on the shared anchored panel
 HoverCard. Existing public props, 288px width, style-dependent gap/radius and Dialog semantics
 remain source-specific. Geometry, native portal and authored-body ownership are common. The
 HoverCard recipe has different defaults rather than overwriting Popover's configuration later.
+
+`PopoverTrigger<Button, P>::configure_with_style` forwards an application ButtonStyle
+while retaining the trigger's anchor observation and hover registration. Default
+configure keeps the original recipe. See
+[Button styles in popup triggers](button-style.md#button-styles-in-popup-triggers).

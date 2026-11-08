@@ -192,3 +192,8 @@ contexts. Its viewport carrier positions and renders the content but no longer
 acts as an implicit full-window pointer surface. Actual content, nested portals
 and explicit backdrops determine hits. See [portal scopes](portal-fieldset.md)
 for failed-first hit regressions, native input ownership and current acceptance limits.
+
+`DialogTrigger<Button, P>::configure_with_style` passes an application ButtonStyle
+through the same trigger transaction. Managed expanded/disabled state, payload,
+activation cancellation and native focus stay on the original root. See
+[Button styles in popup triggers](button-style.md#button-styles-in-popup-triggers).
