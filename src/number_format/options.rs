@@ -1,4 +1,4 @@
-//! Typed native number options. Additional unit/notation options are separate source gates.
+//! Typed native number options. Alternate notation options remain a separate source gate.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum NumberStyle {
@@ -6,6 +6,7 @@ pub enum NumberStyle {
     Decimal,
     Percent,
     Currency,
+    Unit,
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum NumberCurrencyDisplay {
@@ -22,6 +23,13 @@ pub enum NumberCurrencySign {
     Accounting,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum NumberUnitDisplay {
+    #[default]
+    Short,
+    Narrow,
+    Long,
+}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum NumberGrouping {
     #[default]
@@ -71,6 +79,8 @@ pub struct NumberFormatOptions {
     pub currency: Option<String>,
     pub currency_display: NumberCurrencyDisplay,
     pub currency_sign: NumberCurrencySign,
+    pub unit: Option<String>,
+    pub unit_display: NumberUnitDisplay,
     pub numbering_system: Option<String>,
     pub use_grouping: NumberGrouping,
     pub sign_display: NumberSignDisplay,
@@ -91,6 +101,8 @@ impl Default for NumberFormatOptions {
             currency: None,
             currency_display: NumberCurrencyDisplay::Symbol,
             currency_sign: NumberCurrencySign::Standard,
+            unit: None,
+            unit_display: NumberUnitDisplay::Short,
             numbering_system: None,
             use_grouping: NumberGrouping::Auto,
             sign_display: NumberSignDisplay::Auto,

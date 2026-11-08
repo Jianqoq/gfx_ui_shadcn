@@ -1,0 +1,19 @@
+{
+  "cldr": "49.0.0",
+  "units_package": "cldr-units-full",
+  "units_integrity": "sha512-mN0hQU8m8PGUxBfkEexMJDu1jOFPtu7yArCA8SSOKmmiYj05f1OwxzpkzXt7l9/yzfF2xKZM64m/JmMM8bhhxg==",
+  "cldr_commit": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
+  "source_archive_sha256": "b40d8a6dc156a1538cf217184d399756f70727cea02ca9a9a99761df353c9156",
+  "generator": "tools/generate_unit_tables.py",
+  "generator_sha256": "8b3c4c64059ac5ae36aa7eb757fbd64e48c81249d524ced05cf69c0612d75c73",
+  "asset": "src/number_format/unit/data.rs",
+  "sha256": "414e5d04790d5a21e44854276351b7f6c79aaf5f84c9358d0bfe5e09a19b0140",
+  "counts": {
+    "locales": 657,
+    "simple_units": 45,
+    "precomposed_units": 5,
+    "patterns": 8619,
+    "sets": 495
+  },
+  "plural_operand_contract": "all literals < 10^18; every modulo divides 10^18"
+}

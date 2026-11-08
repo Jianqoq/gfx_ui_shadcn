@@ -3,7 +3,7 @@ import argparse, hashlib, json, subprocess, tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 MARKERS=["CurrencyEssentialsV1","CurrencySymbolsV1","CurrencyExtendedDataV1","CurrencyPatternsDataV1",
-         "CurrencyPatternsNoCurrencyV1","CurrencyFractionsV1","PluralsCardinalV1"]
+         "CurrencyPatternsNoCurrencyV1","CurrencyFractionsV1"]
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--datagen",type=Path,required=True);args=parser.parse_args()
     receipt=json.loads((ROOT/"upstream/cldr/currency-data.json").read_text(encoding="utf-8"))

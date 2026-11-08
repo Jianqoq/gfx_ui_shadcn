@@ -1,0 +1,822 @@
+[
+  {
+    "phase": "initial",
+    "rows": [
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Meters",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "12.5 meters",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "12.5 meters"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Speed",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "12.5 m/s",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "12.5 m/s"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Byte rate",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "12.5 bytes per second",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "12.5 bytes per second"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "12,5 mètres",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "12,5 mètres"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Percent unit",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "12.5 percent",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "12.5 percent"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Narrow",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "12.5°",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "12.5°"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Padded",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "12.50 meters",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "12.50 meters"
+      },
+      {
+        "bits": "4029000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "12.5 bytes per second",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "12.5 bytes per second"
+      }
+    ]
+  },
+  {
+    "phase": "negative",
+    "rows": [
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Meters",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "-1.25 meters",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "-1.25 meters"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Speed",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "-1.25 m/s",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "-1.25 m/s"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Byte rate",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "-1.25 bytes per second",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "-1.25 bytes per second"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "-1,25 mètre",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "-1,25 mètre"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Percent unit",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "-1.25 percent",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "-1.25 percent"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Narrow",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "-1.25°",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "-1.25°"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Padded",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "-1.25 meters",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "-1.25 meters"
+      },
+      {
+        "bits": "bff4000000000000",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 6.0,
+          "width": 46.5,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "-1.25 bytes per second",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "-1.25 bytes per second"
+      }
+    ]
+  },
+  {
+    "phase": "indeterminate",
+    "rows": [
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Meters",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Speed",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Byte rate",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Percent unit",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Narrow",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Padded",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      },
+      {
+        "bits": null,
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 6.0,
+          "width": 0.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "indeterminate progress"
+      }
+    ]
+  },
+  {
+    "phase": "large",
+    "rows": [
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 92.0
+        },
+        "case_name": "Meters",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967299)",
+        "text": "1,234,567.89 meters",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 124.0
+        },
+        "value_text": "1,234,567.89 meters"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 92.0
+        },
+        "case_name": "Speed",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "owner": "AutomationNodeId(4294967306)",
+        "text": "1,234,567.89 m/s",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 124.0
+        },
+        "value_text": "1,234,567.89 m/s"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 196.0
+        },
+        "case_name": "Byte rate",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967313)",
+        "text": "1,234,567.89 bytes per second",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 228.0
+        },
+        "value_text": "1,234,567.89 bytes per second"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 196.0
+        },
+        "case_name": "French",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "owner": "AutomationNodeId(4294967320)",
+        "text": "1 234 567,89 mètres",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 228.0
+        },
+        "value_text": "1 234 567,89 mètres"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 300.0
+        },
+        "case_name": "Percent unit",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967327)",
+        "text": "1,234,567.89 percent",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 332.0
+        },
+        "value_text": "1,234,567.89 percent"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 300.0
+        },
+        "case_name": "Narrow",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "owner": "AutomationNodeId(4294967334)",
+        "text": "1,234,567.89°",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 332.0
+        },
+        "value_text": "1,234,567.89°"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 404.0
+        },
+        "case_name": "Padded",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967341)",
+        "text": "1,234,567.89 meters",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 24.0,
+          "y": 436.0
+        },
+        "value_text": "1,234,567.89 meters"
+      },
+      {
+        "bits": "4132d687e3d70a3d",
+        "box": {
+          "height": 38.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 404.0
+        },
+        "case_name": "Significant",
+        "indicator": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "owner": "AutomationNodeId(4294967348)",
+        "text": "1,230,000 bytes per second",
+        "track": {
+          "height": 6.0,
+          "width": 372.0,
+          "x": 444.0,
+          "y": 436.0
+        },
+        "value_text": "1,230,000 bytes per second"
+      }
+    ]
+  }
+]

@@ -51,8 +51,8 @@ The ordinary decimal/percent branch does not load the currency blob.
 
 ## Provenance and scope
 
-Official ICU4X datagen 2.4.0 with its unstable feature generates the seven required currency/plural
-markers for full locales from CLDR 49.0.0, ICU export release-79.1rc and Unicode 18.0.0.
+Official ICU4X datagen 2.4.0 with its unstable feature generates six currency markers plus a
+separate shared cardinal plural asset for full locales from CLDR 49.0.0, ICU export release-79.1rc and Unicode 18.0.0.
 The exact receipt is upstream/cldr/currency-data.json. Production uses the unmodified pinned
 icu_experimental 0.7.0 / ICU 2.4.0 crates; no dependency fork is introduced. Unicode licensing is
 already retained with the bundled CLDR data.
@@ -66,8 +66,8 @@ raw CLDR archive. It never reads production Rust tables or native formatter outp
 The unchanged official browser helper records 2,484 option/locale combinations and 91,908 input
 expectations. Browser output and the independent standard/CLDR expectations are both retained.
 The browser's numeric/data differences are not corrected with sample-specific production logic.
-Unit formatting, alternate notation, explicit locale matcher and full browser/data/raster/AT
-fidelity remain open source gates. This checkpoint is not a complete Intl or Progress claim.
+Unit formatting is implemented in the successor [unit checkpoint](number-unit.md). Alternate
+notation, explicit locale matcher and full browser/data/raster/AT fidelity remain open source gates. This checkpoint is not a complete Intl or Progress claim.
 
 ## Pattern-specific grouping and source installation
 

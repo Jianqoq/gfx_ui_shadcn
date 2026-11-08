@@ -1,0 +1,3194 @@
+{
+  "browser": "156.0.8078.82",
+  "sources": {
+    "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js": "0a6cd57d4ca5d0ce3a1e37fe4c4cce42728650706985fd88c43ecb9e997596b8",
+    "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js": "e7a5e4c808817d8f5fde47d5681295747eb7d091d7e0886383d54966ef722e9a",
+    "reference/node_modules/@base-ui/react/utils/valueToPercent.js": "5aeaf770dd9dff22d32323819802e9d831be6481c36d4db1390023491f6ed210",
+    "reference/node_modules/@base-ui/react/progress/value/ProgressValue.js": "2f367a6e6787d958368220bd637f2e5ce28cf7a3f84259082c7a2b9dc8fb53b2",
+    "reference/progress-unit.tsx": "a1b06f5c0c0d781c8ec7e24acfa5da7594fa48a53cf8f17d35d1a696943a83bb",
+    "reference/progress-unit.html": "0683bec7d86980a96da51e5d5c46889d3d7eea630ad3f4a7e0a1bb2b4443584a",
+    "reference/capture-progress-unit-view.mjs": "f7baed2dffd878afbb607c2671d6b6de16b6bb295eaeb947b8a585a2bd1ee9a9",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4029000000000000",
+              "text": "12.5 meters",
+              "value_text": "12.5 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4029000000000000",
+              "text": "12.5 m/s",
+              "value_text": "12.5 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4029000000000000",
+              "text": "12,5 mètres",
+              "value_text": "12,5 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4029000000000000",
+              "text": "12.5 percent",
+              "value_text": "12.5 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4029000000000000",
+              "text": "12.5°",
+              "value_text": "12.5°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4029000000000000",
+              "text": "12.50 meters",
+              "value_text": "12.50 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "bff4000000000000",
+              "text": "-1.25 m/s",
+              "value_text": "-1.25 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "bff4000000000000",
+              "text": "-1,25 mètre",
+              "value_text": "-1,25 mètre",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "bff4000000000000",
+              "text": "-1.25 percent",
+              "value_text": "-1.25 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "bff4000000000000",
+              "text": "-1.25°",
+              "value_text": "-1.25°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 m/s",
+              "value_text": "1,234,567.89 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 bytes per second",
+              "value_text": "1,234,567.89 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4132d687e3d70a3d",
+              "text": "1 234 567,89 mètres",
+              "value_text": "1 234 567,89 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 percent",
+              "value_text": "1,234,567.89 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89°",
+              "value_text": "1,234,567.89°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,230,000 bytes per second",
+              "value_text": "1,230,000 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4029000000000000",
+              "text": "12.5 meters",
+              "value_text": "12.5 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4029000000000000",
+              "text": "12.5 m/s",
+              "value_text": "12.5 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4029000000000000",
+              "text": "12,5 mètres",
+              "value_text": "12,5 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4029000000000000",
+              "text": "12.5 percent",
+              "value_text": "12.5 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4029000000000000",
+              "text": "12.5°",
+              "value_text": "12.5°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4029000000000000",
+              "text": "12.50 meters",
+              "value_text": "12.50 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "bff4000000000000",
+              "text": "-1.25 m/s",
+              "value_text": "-1.25 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "bff4000000000000",
+              "text": "-1,25 mètre",
+              "value_text": "-1,25 mètre",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "bff4000000000000",
+              "text": "-1.25 percent",
+              "value_text": "-1.25 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "bff4000000000000",
+              "text": "-1.25°",
+              "value_text": "-1.25°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 4
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 m/s",
+              "value_text": "1,234,567.89 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 bytes per second",
+              "value_text": "1,234,567.89 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4132d687e3d70a3d",
+              "text": "1 234 567,89 mètres",
+              "value_text": "1 234 567,89 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 percent",
+              "value_text": "1,234,567.89 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89°",
+              "value_text": "1,234,567.89°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,230,000 bytes per second",
+              "value_text": "1,230,000 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 36
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4029000000000000",
+              "text": "12.5 meters",
+              "value_text": "12.5 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4029000000000000",
+              "text": "12.5 m/s",
+              "value_text": "12.5 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4029000000000000",
+              "text": "12,5 mètres",
+              "value_text": "12,5 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4029000000000000",
+              "text": "12.5 percent",
+              "value_text": "12.5 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4029000000000000",
+              "text": "12.5°",
+              "value_text": "12.5°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4029000000000000",
+              "text": "12.50 meters",
+              "value_text": "12.50 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "bff4000000000000",
+              "text": "-1.25 m/s",
+              "value_text": "-1.25 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "bff4000000000000",
+              "text": "-1,25 mètre",
+              "value_text": "-1,25 mètre",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "bff4000000000000",
+              "text": "-1.25 percent",
+              "value_text": "-1.25 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "bff4000000000000",
+              "text": "-1.25°",
+              "value_text": "-1.25°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 m/s",
+              "value_text": "1,234,567.89 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 bytes per second",
+              "value_text": "1,234,567.89 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4132d687e3d70a3d",
+              "text": "1 234 567,89 mètres",
+              "value_text": "1 234 567,89 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 percent",
+              "value_text": "1,234,567.89 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89°",
+              "value_text": "1,234,567.89°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,230,000 bytes per second",
+              "value_text": "1,230,000 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "frames": [
+        {
+          "phase": "initial",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4029000000000000",
+              "text": "12.5 meters",
+              "value_text": "12.5 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4029000000000000",
+              "text": "12.5 m/s",
+              "value_text": "12.5 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4029000000000000",
+              "text": "12,5 mètres",
+              "value_text": "12,5 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4029000000000000",
+              "text": "12.5 percent",
+              "value_text": "12.5 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4029000000000000",
+              "text": "12.5°",
+              "value_text": "12.5°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4029000000000000",
+              "text": "12.50 meters",
+              "value_text": "12.50 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4029000000000000",
+              "text": "12.5 bytes per second",
+              "value_text": "12.5 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "negative",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "bff4000000000000",
+              "text": "-1.25 m/s",
+              "value_text": "-1.25 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "bff4000000000000",
+              "text": "-1,25 mètre",
+              "value_text": "-1,25 mètre",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "bff4000000000000",
+              "text": "-1.25 percent",
+              "value_text": "-1.25 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "bff4000000000000",
+              "text": "-1.25°",
+              "value_text": "-1.25°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "bff4000000000000",
+              "text": "-1.25 meters",
+              "value_text": "-1.25 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "bff4000000000000",
+              "text": "-1.25 bytes per second",
+              "value_text": "-1.25 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 46.5,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": null,
+              "text": "",
+              "value_text": "indeterminate progress",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 0,
+                "height": 6
+              }
+            }
+          ]
+        },
+        {
+          "phase": "large",
+          "rows": [
+            {
+              "case_name": "Meters",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Speed",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 m/s",
+              "value_text": "1,234,567.89 m/s",
+              "box": {
+                "x": 444,
+                "y": 92,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 124,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Byte rate",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 bytes per second",
+              "value_text": "1,234,567.89 bytes per second",
+              "box": {
+                "x": 24,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "French",
+              "bits": "4132d687e3d70a3d",
+              "text": "1 234 567,89 mètres",
+              "value_text": "1 234 567,89 mètres",
+              "box": {
+                "x": 444,
+                "y": 196,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 228,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Percent unit",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 percent",
+              "value_text": "1,234,567.89 percent",
+              "box": {
+                "x": 24,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Narrow",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89°",
+              "value_text": "1,234,567.89°",
+              "box": {
+                "x": 444,
+                "y": 300,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 332,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Padded",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,234,567.89 meters",
+              "value_text": "1,234,567.89 meters",
+              "box": {
+                "x": 24,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 24,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            },
+            {
+              "case_name": "Significant",
+              "bits": "4132d687e3d70a3d",
+              "text": "1,230,000 bytes per second",
+              "value_text": "1,230,000 bytes per second",
+              "box": {
+                "x": 444,
+                "y": 404,
+                "width": 372,
+                "height": 38
+              },
+              "track": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              },
+              "indicator": {
+                "x": 444,
+                "y": 436,
+                "width": 372,
+                "height": 6
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

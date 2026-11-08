@@ -16,7 +16,7 @@ use icu_experimental::dimension::{
     },
 };
 use icu_locale_core::DataLocale;
-use icu_plurals::{PluralOperands, PluralRules};
+use icu_plurals::PluralRules;
 use icu_provider::prelude::*;
 use writeable::Writeable;
 
@@ -119,10 +119,7 @@ impl Currency {
             Presentation::Name {
                 names: names.map(|response| response.payload),
                 patterns: patterns.payload,
-                rules: PluralRules::try_new_cardinal_unstable(
-                    &provider,
-                    locale.into_locale().into(),
-                )?,
+                rules: super::plurals::cardinal(locale)?,
                 code: spec.code.iso_code().as_str().to_owned(),
             }
         } else {
@@ -252,7 +249,7 @@ impl Currency {
             } => {
                 // The visible rounded decimal retains trailing zeros for CLDR plural operands.
                 // NaN and infinities select "other", not the plural category of a fake zero.
-                let operands = rounded.map(PluralOperands::from);
+                let operands = rounded.map(super::plurals::operands);
                 let pattern = operands.map_or_else(
                     || patterns.get().elements.get_default().1,
                     |operands| patterns.get().get(operands, rules),

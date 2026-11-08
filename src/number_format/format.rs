@@ -8,6 +8,8 @@ use icu_decimal::{DecimalFormatter, options::GroupingStrategy};
 use icu_locale_core::extensions::unicode::key;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod unit_tests;
 
 #[derive(Debug)]
 pub(crate) struct NumberFormatter {
@@ -16,6 +18,7 @@ pub(crate) struct NumberFormatter {
     precision: Precision,
     style: NumberStyle,
     sign: NumberSignDisplay,
+    unit: Option<super::unit::Unit>,
 }
 fn sign(mode: NumberSignDisplay, negative: bool, zero: bool) -> Sign {
     match mode {
@@ -50,6 +53,9 @@ impl NumberFormatter {
             }
         }
         let currency = super::currency::Spec::resolve(options)?;
+        let unit = super::unit::Spec::resolve(options)?
+            .map(|spec| super::unit::Unit::new(spec, &icu_locale_core::DataLocale::from(&locale)))
+            .transpose()?;
         let provider = NumberProvider::new(options.style, options.use_grouping, currency);
         let grouping = match options.use_grouping {
             NumberGrouping::Auto | NumberGrouping::Always => GroupingStrategy::Auto,
@@ -59,7 +65,7 @@ impl NumberFormatter {
         let inner = DecimalFormatter::try_new_unstable(&provider, locale.into(), grouping.into())?;
         let prepared = provider.finish()?;
         let defaults = match options.style {
-            NumberStyle::Decimal => (0, 3),
+            NumberStyle::Decimal | NumberStyle::Unit => (0, 3),
             NumberStyle::Percent => (0, 0),
             NumberStyle::Currency => {
                 let digits = prepared
@@ -77,6 +83,7 @@ impl NumberFormatter {
             precision,
             style: options.style,
             sign: options.sign_display,
+            unit,
         })
     }
     pub fn format(&self, value: f64) -> String {
@@ -104,6 +111,9 @@ impl NumberFormatter {
         );
         // NaN is unsigned; ExceptZero also leaves it unsigned. Always still emits +NaN.
         let sign = sign(self.sign, value.is_sign_negative() && !value.is_nan(), zero);
+        if let Some(unit) = &self.unit {
+            return unit.format(&self.prepared.decorate(&number, sign), rounded.as_ref());
+        }
         self.prepared.currency.as_ref().map_or_else(
             || self.prepared.decorate(&number, sign),
             |currency| currency.format(&number, rounded.as_ref(), sign, &self.prepared),

@@ -1,0 +1,17 @@
+{
+  "official_datagen": "icu4x-datagen 2.4.0",
+  "features": [
+    "unstable"
+  ],
+  "cldr": "49.0.0",
+  "icuexport": "release-79.1rc",
+  "unicode": "18.0.0",
+  "locales": "full",
+  "attribute_filters": [],
+  "markers": [
+    "PluralsCardinalV1"
+  ],
+  "asset": "assets/number-plural.postcard",
+  "bytes": 4657,
+  "sha256": "2dc4654f044dc692d3e5334610d20c7c5f406cd898608669178adcfb3c401e91"
+}

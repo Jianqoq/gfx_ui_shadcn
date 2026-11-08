@@ -8,7 +8,7 @@ mod value;
 pub use crate::number_format::{
     NumberCurrencyDisplay, NumberCurrencySign, NumberFormatOptions, NumberGrouping, NumberLocale,
     NumberRoundingMode, NumberRoundingPriority, NumberSignDisplay, NumberStyle,
-    NumberTrailingZeroDisplay,
+    NumberTrailingZeroDisplay, NumberUnitDisplay,
 };
 use crate::{bindings::Bindings, data::Provider, theme::Theme};
 use gfx_ui::{

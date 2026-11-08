@@ -448,3 +448,26 @@ candidate does not add a standalone ColorPicker or Inspector provider.
 The separately reported controlled TextField submit reentrancy defect is owned by the App integration repair branch and is not fixed in this currency candidate.
 This branch does not change Editor::submit or its renderer pin. The integration owner will
 provide the exact verified repair revision; Progress adoption remains HOLD.
+
+
+## Unit formatting candidate — 2026-11-08
+
+The isolated codex/progress-unit-format branch starts at currency d026237d827364a09553eded64ff9b7f461e175d.
+It keeps renderer e4463f6d394f98db6dd366fdf0285e6641169287, Tileink
+3691b054d103f4e7f2e57ea114cb92a2a50f7733 and Motion ed9807a0d35ecf6eb7270b73649fed67b7fce72f.
+It adds NumberStyle::Unit and NumberUnitDisplay with complete sanctioned identifiers, full CLDR
+unit data and a shared exact plural-operand adapter. The exact-version official icu_plurals
+raw-operands API is enabled; no dependency fork or SDK modification is introduced.
+
+The workspace passes 1,277 Release tests /123 suites (five original ignores), the real
+compiled/running source-install consumer, formatting and strict all-target Release Clippy.
+All 84,900 independent unit and 91,908 currency expectations pass; 34 evidence-tool tests pass.
+Four native theme windows match 384 boxes, 256 text fields and 384 exact solid samples.
+The 3,224 unit browser differences and the earlier standard/currency differences remain open.
+Progress stays in_progress; the full registry stays at five verified entries.
+
+App pins remain HOLD. The App accepted the separate ColorPicker 1bfe673 extension and owns the
+matching submit-reentrancy / built-in Devtools integration. Its acknowledgement says the App's
+duplicate Picker has been removed. This unit candidate does not change that accepted integration
+branch, the App manifests, or any App lockfile. Await the App's next verified matching revision
+pair before integrating its independent fixes into this candidate line.

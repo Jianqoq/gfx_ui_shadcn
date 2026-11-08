@@ -3,7 +3,6 @@
   "features": [
     "unstable"
   ],
-  "icu_experimental": "0.7.0",
   "cldr": "49.0.0",
   "icuexport": "release-79.1rc",
   "unicode": "18.0.0",
@@ -15,10 +14,10 @@
     "CurrencyExtendedDataV1",
     "CurrencyPatternsDataV1",
     "CurrencyPatternsNoCurrencyV1",
-    "CurrencyFractionsV1",
-    "PluralsCardinalV1"
+    "CurrencyFractionsV1"
   ],
   "asset": "assets/number-currency.postcard",
-  "bytes": 2971833,
-  "sha256": "8a66ab8fe12a684699cc4e5a3795fda5847f0f8825d68ddfdf39998b98b737b7"
+  "bytes": 2945502,
+  "sha256": "e8f60919e3db7f396117a7ec507860ace6649f5fd3c37c8724b77c19ead8d64a",
+  "icu_experimental": "0.7.0"
 }

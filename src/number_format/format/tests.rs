@@ -1,7 +1,7 @@
 //! Differential options are captured from the unmodified pinned browser helper.
 use super::*;
 use crate::number_format::*;
-fn options(value: &serde_json::Value) -> NumberFormatOptions {
+pub(super) fn options(value: &serde_json::Value) -> NumberFormatOptions {
     let mut result = NumberFormatOptions::default();
     for (key, value) in value.as_object().unwrap() {
         match key.as_str() {
@@ -10,10 +10,20 @@ fn options(value: &serde_json::Value) -> NumberFormatOptions {
                     "decimal" => NumberStyle::Decimal,
                     "percent" => NumberStyle::Percent,
                     "currency" => NumberStyle::Currency,
+                    "unit" => NumberStyle::Unit,
                     _ => panic!("unimplemented style in oracle"),
                 }
             }
             "currency" => result.currency = Some(value.as_str().unwrap().into()),
+            "unit" => result.unit = Some(value.as_str().unwrap().into()),
+            "unitDisplay" => {
+                result.unit_display = match value.as_str().unwrap() {
+                    "short" => NumberUnitDisplay::Short,
+                    "narrow" => NumberUnitDisplay::Narrow,
+                    "long" => NumberUnitDisplay::Long,
+                    _ => panic!("unit display"),
+                }
+            }
             "currencyDisplay" => {
                 result.currency_display = match value.as_str().unwrap() {
                     "symbol" => NumberCurrencyDisplay::Symbol,
