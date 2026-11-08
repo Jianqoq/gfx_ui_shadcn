@@ -192,3 +192,29 @@ The App's earlier no-Empty-consumer deferral still applies unless its integratio
 Validation passes 1,201 workspace library/integration Release tests in 109 suites (five original
 ignores), formatting, strict workspace/all-target Release Clippy and four actual native windows
 with twelve phase images. No upstream snapshot or expected reference result was changed.
+
+
+## Empty intrinsic-SVG candidate — 2026-11-07
+
+This independent follow-up starts from published component 861fc626 and pins published renderer
+a9399db6f174a6ebc84c3b40505954a2b912b5ee, retaining Tileink 1fb6f760. It changes only native SVG
+measurement and document-commit wakeups; no public configuration API or dependency fork is added.
+Text retains its existing measurement path behind a private Text/SVG context. Default media no
+longer collapses without authored SVG dimensions; Icon fallback, explicit pairs and retained owner
+identities keep their existing behavior. The prior composed-trigger, Select and popup APIs remain.
+
+The SDK passes 1,775 library/integration Release tests (three original ignores), four documentation
+tests (one original ignore), fmt and strict all-target Release Clippy. Four actual native windows
+and four official browser profiles verify 16 states, 128 exact boxes and 64 exact solid-ink pairs.
+The independent source/executable proof preserves earlier SVG, link and border reports unchanged.
+App/main and all three App locks remain the App chat's responsibility; no RGBA branch is folded in.
+The initial 11dd5559 Git-only checkpoint passed 1,202 workspace library/integration Release tests
+in 110 suites (five original ignores), including the real source-install consumer, formatting and
+strict workspace/all-target Release Clippy. All 196 frozen reference input hashes remain unchanged.
+
+The final renderer a9399db6 supersedes intermediate 11dd5559 with the failed-first finite-ratio
+boundary fix. It passes 1,775 SDK Release tests, four documentation tests and strict checks. The
+component was rebuilt against this exact Git commit; all 16 states were freshly recaptured in
+native and browser windows with unchanged zero box/solid-ink deltas. All 1,202 component Release
+tests, the real source consumer, formatting and strict all-target Clippy passed again. This is
+the final pair for integration review; the intermediate SDK revision need not be adopted.

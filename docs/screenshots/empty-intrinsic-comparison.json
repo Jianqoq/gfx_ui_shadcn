@@ -1,0 +1,435 @@
+{
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "idle",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "icon",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "swap",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "idle",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "icon",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "swap",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 128,
+              "browser_green": 128
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "idle",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "icon",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "swap",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "idle",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "icon",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        },
+        {
+          "phase": "swap",
+          "ink": [
+            {
+              "id": "natural-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "tall-svg",
+              "native_green": 210,
+              "browser_green": 210
+            },
+            {
+              "id": "icon-svg",
+              "native_green": 288,
+              "browser_green": 288
+            },
+            {
+              "id": "authored-svg",
+              "native_green": 648,
+              "browser_green": 648
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "states": 16,
+  "boxes": 128,
+  "svg_ink_pairs": 64,
+  "max_box_delta": 0,
+  "max_green_pixel_delta": 0,
+  "font_optical_sizing": "unmodified browser auto; text raster is outside this geometry/solid-ink checkpoint",
+  "full_empty_status": "in_progress"
+}

@@ -931,8 +931,10 @@ Same-window candidate rejection is validated before replacing accepted bindings.
 also supplies automatic direct-child link underline/hover rules, with no manual prose context and
 no invented clipping or paragraph spacing. Caller-added border widths now paint the source dashed
 style with live theme defaults, while explicit styles/colors remain caller-owned. Four actual native
-windows cover zero, uniform/nonuniform, solid override and live-token cases. Balanced wrapping,
-Default-media intrinsic SVG measurement, the general font optical axis and broader composition/raster
+windows cover zero, uniform/nonuniform, solid override and live-token cases. Renderer a9399db6
+also supplies Default-media SVG measurement without fixture-authored dimensions: four fresh native/
+official profiles cover 16 phases, 128 identical boxes and 64 identical solid-ink pairs. Balanced
+wrapping, broader SVG source sizing, the general font optical axis and broader composition/raster
 cases keep this entry `in_progress`.
 
 

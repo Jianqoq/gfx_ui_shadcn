@@ -20,7 +20,7 @@ are changed. Caller Text declarations take priority over inherited component typ
 | Header | Centered column, max-width 384px, 8px gap. |
 | Title | Neutral div, heading font, weight 500 and tracking -0.025em. Nova 14px/20px; Vega 18px/28px. |
 | Description | Neutral div (including the upstream p-typed/div-rendered detail), muted 14px/22.75px text. |
-| Media | Nonshrinking centered row, 8px bottom margin. Default is transparent, auto-sized and square; Icon is muted/foreground, rounded-lg and 32px Nova/40px Vega. |
+| Media | Nonshrinking centered row, 8px bottom margin. Default is transparent and auto-sized; Icon is muted/foreground, rounded-lg and 32px Nova/40px Vega. |
 | Content | Full width/max 384px/min zero, centered column and 14px/20px text. Gap 10px Nova/16px Vega. |
 
 Native tracking already uses em. Multiplying the source -0.025em by font size before passing it
@@ -51,9 +51,8 @@ conceal the difference.
 
 The original capture explicitly authored SVG sizes. The subsequent automatic-SVG checkpoint below
 removes that native fixture override and adds fresh evidence instead of relabelling these pictures.
-Remaining full-contract work includes balanced text wrapping, native intrinsic SVG sizing in Default
-media without authored widget dimensions, the general optical-size axis, unusual inline/RTL
-compositions and broad raster review. These are implementation/verification gates, not waivers.
+Remaining full-contract work includes balanced text wrapping, broader SVG source sizing, the general
+optical-size axis, unusual inline/RTL compositions and broad raster review. These are implementation/verification gates, not waivers.
 App replacement and legacy component retirement remain part of the full registry objective.
 
 ![Actual native Empty](screenshots/native-empty-nova.png)
@@ -242,3 +241,72 @@ The final d534d53f/f9120a83 combination with this change passes 1,201 workspace 
 Release tests in 109 suites, including the real installed-source consumer (five original ignores),
 formatting and strict workspace/all-target Release Clippy. Source hashes still validate the
 64-component inventory with five verified entries; no status or fidelity gate was waived.
+
+
+## Default-media intrinsic SVGs — 2026-11-07
+
+Default Media now measures its SVG content without caller width/height declarations. The root
+fix is renderer a9399db6f174a6ebc84c3b40505954a2b912b5ee: a parsed SVG supplies viewport dimensions
+to the same official Taffy leaf measurement path used by Text. Native text keeps its existing
+shared shaping buffer; SVG stores two dimensions. A size change replaces its measurement once,
+while stable frames and equal-size source changes retain layout caches. A validated document
+commit also wakes idle paint; invalid input commits nothing. Scoped Icon sizing and authored
+paired axes retain priority, and returning to Default restores the document's natural size.
+No component-specific SVG size, coordinate compensation or dependency fork is added.
+
+The failed-first component test observed 0×0 instead of a 24×12 document with the preceding
+f9120a83 Git SDK. It now covers Nova/Vega, non-square and fractional documents, Icon round trips,
+source replacement and retained IDs. Six SDK regressions separately cover extreme representable-ratio boundaries, auto-axis min/max and
+zero constraints, live dimensions, equal-size paint changes, idle wakeups and rejected input.
+The earlier documentation's description of Default as square was incorrect: the pinned recipe
+contains no square/aspect class. Only that description was corrected; no invented geometry was
+added to the implementation or source oracle.
+
+Four fresh real native windows and four official Chromium profiles each capture Default, Icon,
+restored and replacement phases. The browser uses the pinned official install transform and
+EmptyMedia export, the exact same raw SVG assets, and its unmodified/default optical sizing.
+All 128 measured media/SVG boxes agree exactly. All 64 solid SVG ink pairs also agree exactly;
+these checks do not claim whole-page or text raster equality. Pixel images, owner-retention
+observations, executable/source hashes and the immutable SDK pair are recorded in
+[the combined capture proof](screenshots/empty-intrinsic-native.json) and
+[the actual comparison](screenshots/empty-intrinsic-comparison.json).
+
+Native host width/height are layout declarations; SVG body dimensions describe its parsed
+viewport. The broader DOM presentation-attribute and percentage-viewport cases are not proven
+by this matrix and remain part of SVG-source fidelity review. Balanced text, general font axes,
+unusual inline/RTL compositions and broad raster review also remain. This component and the
+full registry stay in_progress; the current five verified entries are unchanged.
+
+~~~powershell
+node reference/capture-empty-intrinsic.mjs
+$env:SHADCN_CAPTURE='1'
+foreach ($styleName in @('nova', 'vega')) {
+    foreach ($modeName in @('light', 'dark')) {
+        $env:SHADCN_STYLE=$styleName
+        $env:SHADCN_MODE=$modeName
+        cargo run --release --features dx12 --example empty_intrinsic
+    }
+}
+python tools/compare_empty_intrinsic.py
+~~~
+
+![Native Default-media SVGs](screenshots/native-empty-intrinsic-nova-light-idle.png)
+
+![Pinned official Default-media SVGs](screenshots/browser-empty-intrinsic-nova-light-idle.png)
+
+The initial 861fc626/11dd5559 checkpoint with this independent change passed 1,202 workspace
+library/integration Release tests in 110 suites, including the actual installed-source consumer
+(five original ignores), formatting and strict workspace/all-target Release Clippy. All 196 frozen
+reference inputs retain their original hashes. Temporary dependency duplicates were verified byte-
+identical and removed; no expected source, gate or reference result changed. The capture proof
+binds 662 native/test inputs, eleven immutable SDK files, nine raw browser inputs, four generated
+source snapshots and all 32 actual phase images. Earlier reports remain bound to their own commits.
+
+Final review found one additional numeric-domain bug: finite positive viewport dimensions can
+produce infinity or zero when their ratio is calculated as f32. A failed-first SDK regression
+now requires omitting only that unrepresentable natural ratio while retaining the valid intrinsic
+dimensions. No invented clamp or Taffy modification is used. The final a9399db6 SDK passes 1,775
+library/integration Release tests, four documentation tests and strict checks. The final Git pair
+was rebuilt and all native/browser phases recaptured: 128 box and 64 solid-ink comparisons still
+have zero delta. The component workspace again passes all 1,202 Release tests in 110 suites
+(five original ignores), actual source installation, formatting and strict all-target Clippy.
